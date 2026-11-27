@@ -190,17 +190,14 @@ const tierTitle = (t: { name: string; low: number; high: number | null }) =>
   :global(.tag-tip) { position: fixed; z-index: 50; max-width: min(18rem, calc(100vw - 32px)); padding: 0.45rem 0.6rem;
     border-radius: 8px; background: var(--panel-solid); border: 1px solid var(--line-strong); color: var(--text);
     font: 400 0.8rem/1.35 var(--font-body); box-shadow: var(--shadow-panel); pointer-events: none; }
-  /* phones: the table runs edge to edge (its text 12px in); rank and model stay pinned on the left while the other
-     columns scroll sideways */
+  /* phones: the table runs edge to edge (its text 12px in) and every column scrolls sideways together. No pinned
+     columns: X's in-app browser drew sticky cells a row out of line with the rest (Nov 2026) */
   @media (max-width: 700px) {
     .lb-scroll { margin-inline: -16px; border-radius: 0; border-left: 0; border-right: 0; }
     .leaderboard th, .leaderboard td { padding-left: 0.3rem; padding-right: 0.3rem; }
     .leaderboard th { letter-spacing: 0.04em; }
+    .leaderboard tr > :first-child { width: 2.6rem; min-width: 2.6rem; padding-left: 12px; }
     .leaderboard tr > :last-child { padding-right: 12px; }
-    .leaderboard tr > :first-child { position: sticky; left: 0; z-index: 2; width: 2.6rem; min-width: 2.6rem;
-      padding-left: 12px; background: var(--panel-solid); }
-    .leaderboard tr > :nth-child(2) { position: sticky; left: 2.6rem; z-index: 2; background: var(--panel-solid);
-      box-shadow: 6px 0 8px -6px rgba(0, 0, 0, 0.7); }
     .leaderboard td.model a { display: inline-block; max-width: 9.5rem; overflow: hidden; text-overflow: ellipsis;
       vertical-align: bottom; }
   }
