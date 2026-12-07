@@ -159,9 +159,8 @@ rulesets:
       pokechamp: 4   # 12 Oct: damaging moves listed first (ties mean attacking); Sucker Punch fails against status moves
   # c6 (docs/plan-epoch-verified.md): frozen whole on its first draft, two ladders (own-team and mirror) and Main,
   # every team a model's own, three control bots in mirrors, a check run as the gate, a $60 cap. Not played yet:
-  # play: stays c5 and there is no benchmarks: entry until launch. The values that are the user's are unset
-  # (schedule.roster, bridges, credit_funded, decision_draft_sampling; local_ctx after the local 20-turn game), and
-  # freezing refuses to run until they are set (rulesets.freeze_problems).
+  # play: stays c5 and there is no benchmarks: entry until launch. Freezing refuses to run until every value that is
+  # the user's is set (rulesets.freeze_problems).
   c6:
     format: "gen9championsrotomarenabssregmb"
     team_mode: "draft"
@@ -180,6 +179,15 @@ rulesets:
     notes_shown: 3
     drafts: 6
     min_legal_drafts: 3
+    # default taken 7 Dec; reversible until the freeze: a decision model draws its six Pokémon from its
+    # probabilities and takes its top choice for every set (moves, items), so its drafts differ but stay its own
+    decision_draft_sampling: "species_sample"
+    # default taken 7 Dec; reversible until the freeze: local servers' context per slot. The longest local battle
+    # prompt (Bonsai, 9,282 tokens at turn 89 on c5, same battle prompt) plus the 8,192 cap, ~3,000 spare; the
+    # largest draft request (a retry, ~4,150 on the largest tokenizer) plus the 16,384 cap, ~4,000 spare
+    # (measured on scratch version c6-local; every local model fits in VRAM at these sizes without spilling)
+    local_ctx: 20480
+    local_draft_ctx: 24576
     # what counts: only infrastructure voids (2 failed turns and over 10% of a side's decisions); DNF past 10% of
     # decisions ending in a default move, judged from 40 decisions; the check run is a model's first 10 games
     infra_void_turns: 2
@@ -214,9 +222,13 @@ rulesets:
         gpt_6_2_sol, gpt_6_1_sol, minimax_m3, deepseek_v4_pro, gemini_4_hydrogen,
         # very expensive: held
         gemini_4_argon, qwen3_8_max_prime, gemini_4_neon, muse_wonder, claude_opus_5_5, grok_4_7]
+      # default taken 7 Dec; reversible until the freeze: paid by Anthropic's API credits, outside the cap and the
+      # per-entrant ceiling, disclosed on /methods
+      credit_funded: {claude_haiku_5_5: "Anthropic", claude_sonnet_5_5: "Anthropic", claude_opus_5_5: "Anthropic"}
       cap_usd: 60
       per_entrant_usd: 10
-      # proposals (not in the plan): slow local models' neighbour sets, the provisional thresholds
+      # proposals (not in the plan): slow local models' neighbour sets, the provisional thresholds; kept as proposed
+      # (default taken 7 Dec; reversible until the freeze), as is the $60 cap
       free: {own_neighbour_sets: 8, mirror_model_pairs: 4}
       provisional_own_games: 12
       provisional_mirror_games: 10

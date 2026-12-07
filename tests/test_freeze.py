@@ -278,15 +278,16 @@ def test_effort_models_get_the_battle_budgets_effort_in_drafts_too():
     assert claude.thinking(cfg.ruleset)[1] == 4096
 
 
-def test_the_tracked_c6_entry_waits_only_on_the_users_values_and_the_local_measurement():
+def test_the_tracked_c6_entry_has_every_value_set_and_is_not_played_or_stored():
     from rotomarena.rulesets import freeze_problems
 
-    tracked = AppConfig.load(Path(__file__).resolve().parents[1] / "config.yaml")
+    root = Path(__file__).resolve().parents[1]
+    tracked = AppConfig.load(root / "config.yaml")
     assert tracked.play != "c6"
     cfg = tracked.playing("c6")
     assert cfg.ruleset.frozen
-    problems = freeze_problems(cfg)
-    assert problems and all("the user's choice" in p or "local-context" in p for p in problems)
+    assert freeze_problems(cfg) == []  # 7 Dec: the user's values and the local measurement are in
+    assert not (root / "data" / "rulesets" / "c6.json").exists()  # frozen only by its first draft or game
 
 
 def test_setting_or_lifting_a_hold_changes_no_fingerprint():
