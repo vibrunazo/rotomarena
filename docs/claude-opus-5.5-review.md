@@ -1,347 +1,302 @@
-Round one, 2026-12-01
+Round two, 2026-12-06
 
-# Review of docs/plan-epoch-verified.md (Claude Opus 5.5)
-
-Each finding gives the plan section it concerns, the source, and whether it was **read** in source/data or
-**inferred**. "Read" for a runs/ fact means a count-mode grep or one opened turn, not a sweep of the directory.
-Findings come most important first.
+Review of `docs/plan-epoch-verified.md` (c6 design). "Source" = I read it in the repo; "inferred" = my reasoning, not
+checked by running anything. Plan lines are cited as `plan:N`.
 
 ---
 
-## 1. The plan over-diagnoses. Make the closed c5 run the review target and don't build c6 for the verdict (§1.2, §2, §6 Q1)
+## Q1. The dual-ladder design (Main 50/50, Mirror Elo, Own-Team Elo)
 
-Under Rubric v1, only Section 1 (reviewability) and the four Section 2 items can produce **Flawed**. Section 3
-(statistics, construct validity, human baseline, score range) is "not necessarily disqualifying"
-(`docs/epoch-benchmark-review-rubric.md:85-87`). The plan's own axis column puts D4 ("Reporting Accuracy"), D6
-("Construct Validity") and D7 ("Statistical Adequacy") outside Section 2, yet Track 1 spends most of its work
-there (WS1.2, WS1.3) and Track 2 is built around them. Sorted by what actually gates the verdict:
+**Short answer:** it answers "how well does a model play" and "how does it compare to PokéChamp, Max Damage and random"
+reasonably well, on the Mirror column. It doesn't measure drafting on its own anywhere, and the headline Main is not
+the 50/50 split of drafting and playing that its name suggests.
 
-| Gate | What would trip it today | Plan |
-|---|---|---|
-| "Interpreted as described" (verdict definition, rubric `:17`) | The site describes a different benchmark (finding 3) | D5, but undersized |
-| 2.4 Bias | 13 relay games for the #1 model, undisclosed (11–2 if the plan's 14–0 API record holds; finding 4); providers ignoring the budget (finding 2) | D1, D3 |
-| 2.2 Consistency | 32 rated pre-amendment games (`c5.json:54-63`); the "Overall" board pools two benchmarks under a third anchor (finding 8) | D2, D6a |
-| 2.1 Scoring | Provider and harness failures scored as the model's own moves (finding 6) | **missing** |
-| 1 Reviewability | Exclusions and per-game settings are not in the public data (finding 7) | **missed**: the plan rates it "Full" |
+| Number | What it measures | What it can't | What a reader could wrongly conclude |
+|---|---|---|---|
+| **Own-Team Elo** (`plan:46,171`) | Draft plus piloting of the model's own teams, against other models' drafts plus piloting | Drafting on its own: a good pilot carries a weak team and a weak pilot wastes a good one. The repo has evidence that the pilot dominates: the same Laya RotomArena team rated 105th of 230 with PokéChamp piloting and 189th in Laya's own league (`config.yaml:864-868`, source) | "Model X drafts better than Y" from Own-Team alone; also comparing LLMs with decision models here, whose drafting is a menu of 9 preset spreads and pre-filtered items (`draft_decisions.py:35-45,134`, source) |
+| **Mirror Elo** (`plan:45,171`) | Piloting with the team held equal; the only column with bots and Chimps on the same scale | Pure play. For a paid model about 12 of its ~18 mirror games are against bots (`plan:179`), and all of those use **the model's own draft** (`plan:216`; `ladder.py:286-291`, source). So Mirror includes the choice of a team the bot pilots badly, plus the model knowing its own team's plan. The information is also lopsided: the model is told the bot has an exact copy of its sets (`prompts.py:390-391`, source), but PokéChamp only models moves it has seen revealed, or placeholder attacks by type (`search/opponent_model.py:27-42`, source). Nothing in `agents/pokechamp.py` or `search/` reads `mirror_of`, and the search code reads only its own `battle.team` (`search/heuristics.py:158-171`, grep). As far as that code goes, it answers the plan's open "document whether PokéChamp reads opponent sets" (`plan:166`): **it does not** (`minimax.py` and `simulator.py` not read in full) | "X out-plays PokéChamp", when X may have drafted a team PokéChamp misplays, or used information the bot never had |
+| **Main** (`plan:44,172`) | `(own + mirror)/2`. With own ≈ play + team and mirror ≈ play, Main ≈ play + ½·team, a 2:1 weighting: **about ⅔ piloting and ⅓ drafting**, not 50/50 (inferred). Its real weights also depend on how spread out each ladder is: the wider ladder dominates the average | Any win-probability meaning (an average of two Elo scales predicts no matchup); any bot or random reference, because bots show `—` (`plan:44`) | "Main weighs drafting and battling equally"; "a 1700 Main beats a 1500 Main 76% of the time"; that bots rank below every model because they have no Main |
 
-c5 is a finished dataset: commit `88a11ef` is "own-teams round robin, 2877 rated games overall (run ended)"
-(read, git log). A closed run with frozen rules is the easiest thing to have reviewed. Cleaning it costs no API
-money, and each fix can be checked against data that won't move. Recommendation on Q1: ship a **slimmed** Track 1
-on c5 (findings 3–9), ask Epoch to review *Rotom Champ Bench c5* by name, and start c6 only when a rule has to
-change. New models don't need c6: a frozen version accepts newcomers under the same rules, which is the whole
-point of `register()` (`src/rotomarena/rulesets.py:85-101`). §2 ties c6 to "upcoming frontier onboarding such
-as Gemini 4 Hydrogen/Neon", which conflates new models with new rules. (Read for the sources; the strategy is inferred.)
+- **Precision makes the split unreadable at the planned counts.** On c5's single ladder, 30 games gave about ±155 Elo
+  (GLM 5.3 1498-1805, Sonnet 1557-1868), 20 games ±183 (Beam) and 90 games ±117 (Gemma) (`site/src/data/models.json`,
+  board `champions-bss-own-teams`, source). At 24 own-team and 18 mirror games, each column will be about ±180-200,
+  Main about ±135, and the gap Own minus Mirror about ±270 (inferred, treating the two as independent). The one
+  comparison that would show drafting skill is noise for nearly every model. `ladder.precision` is 100
+  (`meta.json` ladder), which no paid model reaches.
+- **Consequence of the fixed decisions the plan doesn't state:** with no maintainer teams, drafting can't be compared
+  with chance (there is no random-team floor), and bots can only appear on Mirror. "Compared to random chance" exists
+  for piloting only.
+- **Better design (my recommendation):** fit one additive logistic model on all games:
+  `P(A beats B) = σ(play_A − play_B + team_tA − team_tB)`. In mirror games the team terms cancel, so they identify
+  play. Own-team games then identify each draft's strength on the same Elo scale. That gives three columns that mean
+  what they say: **Play** (bots and Chimps on the same scale), **Draft** (the mean strength of the model's 6 teams)
+  and **Overall** = play + mean team, which is the own-team expectation and replaces an arbitrary 50/50. It is about
+  20 lines on top of `rating.py`'s Newton solver (`rating.py:44-66`). An optional free extra: a bot-piloted team
+  league (PokéChamp against PokéChamp on competitors' drafts, which the Laya work already did,
+  `config.yaml:864-866`) measures Draft at no API cost. This one is the user's call. No maintainer invents a team
+  there, but a bot would be playing a team that isn't its opponent's copy, and PokéChamp's taste is a known bias
+  (`config.yaml:866`).
+- **Epoch:** the dual ladder doesn't endanger Verified by itself. The risk is the "as described" bar: `/methods` and
+  the site must call Own-Team "drafting and battling", and must not call Main "half drafting".
 
-## 2. c6's elicitation policy brings back what c5 abandoned, and a higher cap widens the compute gap (§4 WS2.1, §6 Q5)
+## Q2. The new c6 drafting prompt and harness: would it fix c5's errors?
 
-- **"Medium" effort is the setting c5 dropped on 13 Oct for exactly this reason.** `config.yaml:125-127`:
-  "instead of medium effort, which providers read their own way (Sonnet thought 0 tokens, some spiralled to the
-  cap)". The measurements behind it are at `config.yaml:138-149` and `docs/plan-c5.md:164-171`: Sonnet 0 tokens
-  in 85 turns, Qwen3.8 Flash spiralling to 8,192, Argon barely thinking. WS2.1's "Deterministic
-  provider-translation rule" gives budget APIs and local servers 8,192 tokens, and effort APIs whatever their
-  provider means by "medium". That makes the budgets uneven by design, which is the 2.4 example "uneven compute/token budgets"
-  (rubric `:78`). (Read.)
-- **Caps are not enforced uniformly either, so raising one to 16,384 mostly helps the models that already
-  overshoot.** I opened one untagged (post-amendment) Grok 4.7 game. Its recorded rules are
-  `thinking_budget: 4096` and `max_output_tokens: 8192` (`:8-9` of the file below). On one turn the provider
-  returned `completion_tokens: 11078`, `reasoning_tokens: 10991`, `finish_reason: "stop"`, `attempts: 1`,
-  `upstream: "xAI"` (`runs/match_20261013_152616_Grok 4_7_vs_PokeChamp_g2/breadcrumbs.json:505-521`). Metrics
-  are summed only across attempts (`src/rotomarena/agents/direct_llm.py:86-93`), so this is one call. xAI ignores
-  both the budget and `max_tokens`. Under c6's rule, the models whose upstream enforces the budget would stop at
-  8,192, while xAI-like upstreams run to whatever they choose; a 16k or 32k `max_tokens` doesn't bind them. The
-  bigger cap fixes D3c (the verbose models that got cut off) without touching D3b (unequal thinking), and gives
-  the non-compliant models more room. The plan's own figure, Grok reaching 16,441, is above c5's 8,192 cap. It
-  should have flagged this, but it didn't. (Read for the one game; the plan's 16,441, 7,803 and 7,024–7,733
-  maxima are not verified here.)
-- **Cheaper, already-built alternative:** keep c5's single requested ceiling. Measure compliance per model in the
-  smoke test (median, p95, max reasoning tokens, % over budget). Pin compliant upstreams with `provider_routing`,
-  which is a per-model rule that already exists for exactly this (`config.yaml:58-61`,
-  `src/rotomarena/rulesets.py:61-64`; DeepSeek V4.1 Flash precedent). Publish the compliance table. If the
-  ceiling has to be truly uniform, enforce it in the harness: stream, and stop at N completion tokens, so the
-  ceiling belongs to RotomArena and not to each provider. That also caps the cost of runaway turns (the Grok turn
-  above cost $0.072). (Inferred.)
-- **2.3 needs evidence, not a policy change.** The repo already holds a medium-vs-high ablation: 80 games,
-  44 → 50 wins, "about one standard error", $2.24 (`docs/plan-c5.md:149-162`). The plan never cites it. Re-run it
-  at c5's real setting (4,096 vs uncapped, 3–4 cheap compliant models, ~100 games against PokéChamp, a few
-  dollars) and publish it. That is the direct answer to "substantially reduced performance compared to reasonable
-  alternatives" (rubric `:73`). (Inferred.)
-- **Q5:** neither 16k nor 32k. The cap is not the lever. Models that cannot keep to a budget (Hy4, Mistral
-  Large 4, Step 5, Ling 3.1 Flash) go in a disclosed non-compliance list with their transcripts; they are not the
-  reason to loosen everyone's rules.
+Draft evidence comes from 10 c5 draft files I opened: Nemotron 3.5, MiniCPM5 2B, Ling 3.1 Flash, GPT-OSS 20B, Gemma 4,
+Clef and Luna Decisions, plus costs only for Opus, Argon and Sol. That is not a random sample, so I project no rates
+from it.
 
-## 3. The public description is wrong in more places than D5 lists, and that is the likeliest Flawed trigger (§1.2 D5, §3 WS1.4)
+| c5 error (plan's list) | Evidence (source) | c6 change | Would it have caught it? |
+|---|---|---|---|
+| Mega Evolution, no Tera, Stat Points and the item pool absent from Step 1 | `draft.py:36-54` (Step 1 = system prompt + `PICK_PROMPT`); the Champions sentence only replaces `BUILD_PROMPT` text (`draft.py:135-140`) | Rules into `DRAFT_SYSTEM_PROMPT` (`plan:126`) | **Yes for the rules.** Two corrections. (1) **Item Clause is already in Step 1**: `format_rules.js:34-49` lists the format's clauses in the system prompt, and Nemotron's Step-1 reasoning quotes "Species Clause, Item Clause". The `plan:126`/§1.2 claim is wrong on that point. (2) Step 1 says **"Banned items: none"** (`draft.py:45`): `format_rules.js:36-43` only lists `-item:` bans, and Champions' small pool isn't expressed that way. Adding the pool isn't enough; that line has to go |
+| Zero Megas picked by pre-Champions models | Nemotron reasoning: "megas aren't in Gen 9 anyway" | Rules in Step 1; each species' Mega Stone and Mega stats printed **in Step 2** (`plan:130`) | **Partly.** Step 1 is where species are chosen, and it still won't say which legal species have a Mega in Champions. The species list leaves out battle-only formes (`format_rules.js:21`). Annotate the Step-1 list ("Lucario (Mega: Lucarionite)") |
+| 252-EV spreads | GPT-OSS draft 0 attempts 1 and 4, draft 1 attempt 1: "508 total Stat Points" | Stat Point callout and EV>32 diagnostic (`plan:128,133`) | **Likely yes** on the first attempt. Showdown's message was already clear, and GPT-OSS fixed it unaided in draft 1 |
+| Gen 9 items | GPT-OSS draft 0 attempt 2: "Choice Band does not exist" | Staples warning (`plan:130`) | **Yes** |
+| A cut-off reply erasing earlier fixes | GPT-OSS draft 0: attempt 2 had one problem left, attempt 3 cut off, attempt 4 back to 508 EVs. The retry carries only the latest answer (`draft.py:267-270,332`) | Keep the last valid team (`plan:131`) | **Yes**, if the kept team goes into the retry *message*. The final repair already takes the last non-empty team (`draft.py:334`), but the last one, not the least broken |
+| Cut off at 8,192 tokens | Gemma: first build attempt of all 3 drafts was cut off, the retries finished; Ling 3.1: 13 cut-offs in 3 drafts (4 picks, 9 builds) | `draft_max_output_tokens: 16384` plus a retry at less thinking (`plan:132`) | **Gemma: yes. Ling: the cap probably yes; the reduced-thinking retry no,** since Ling ignores thinking controls (`config.yaml:563-566`). **Local models: no.** A 16,384-token output plus the prompt overflows a slot of either 12,288 tokens (today, `config.yaml:278`, passed as `--ctx` at `local_servers.py:157-158`) or the plan's 16,384 (`plan:194`). Their thinking budget is also fixed when the server starts (`local_servers.py:163-164`, `client.py:259-260`) |
+| Empty `""`/`"\n"` replies ending in `stop` | Not seen in the files I opened | Retry with backoff without using up an attempt (`plan:132`) | Can't judge from my sample; the change is sound for drafting |
+| Sets merged into one block | MiniCPM, all 3 drafts: six sets with no blank lines and bare "Jolly"; Showdown reads one Alcremie with 24 moves. The identical answer came back 4 times despite the exact message | Blank-line, multi-`<team>` and missing-Nature diagnostics (`plan:129,133`) | **The diagnosis fits; the fix probably won't work.** A 2B model ignored a precise message four times. Normalising the format on the harness side would work (split at each `X @ Y` header, add "Nature"). There's precedent in the lead parser accepting "MOVE: dragonite" (`direct_llm.py:189-190`) |
+| Decision models' identical drafts | Luna Decisions: 3 byte-identical teams; Clef: drafts 1 and 2 have the same six species | Sample from the probabilities (`plan:150`) | **Yes.** The sampling temperature then becomes a scaffold setting only decision models have; pre-register it |
+| Cross-species Mega Stones | Clef: Incineroar @ Pyroarite, Rotom-Wash @ Abomasite (also @ Light Ball). Every item is offered (`draft_decisions.py:134`) | Own stone only (`plan:149`) | **Yes for stones**; dead items like Light Ball stay |
+| Illegal options (Greninja) | `species_options.js:23` filters abilities only by explicit bans | Validator filter (`plan:134`) | Plausible; not verifiable without running Showdown |
+| Repair strips a valid later item | `repair_team.js:79-81,130` (confirmed: a repaired early slot takes Leftovers, and a later legal Leftovers is replaced) | Pre-fill `usedItems` (`plan:136`) | **Yes, but** pre-filling from every set would strip *both* holders of a genuine duplicate. Pre-fill with the first holder of each item only (inferred) |
 
-"Verified: the benchmark can broadly be interpreted as described" (rubric `:17`). A reviewer reads the paper and
-FAQ first. Beyond D5's list (read in source):
+**Errors c6 leaves uncovered:**
+1. Decision models never saw the Champions build rules. Their drafting uses only `system_prompt(...)`
+   (`draft_decisions.py:94`), and the Mega/Stat Point sentence lives in `BUILD_PROMPT`. Moving the rules into the
+   system prompt fixes this as a side effect; the plan should say so.
+2. The prompt says "You will play this team yourself, against other players" (`draft.py:37`, the same in
+   `draft_decisions.py:50-52`). In c6 the team is also handed to the opponent in model-vs-model mirrors and to every
+   bot. A drafter who knows that could draft differently: a team that is hard to pilot is an advantage in mirrors.
+   For the task to be "as described", the prompt has to say how the team is used.
+3. Repairs are seeded `seed=agent.name` for every draft (`draft.py:299,335`, `draft_decisions.py:162`). All three of
+   MiniCPM's drafts got the **same five fillers** (Mudsdale, Goodra, Bellibolt, Typhlosion-Hisui, Emboar). With K=6,
+   a model that can't format plays six near-identical teams that are mostly the maintainer's. See F4.
+4. Nothing escalates when a retry returns the identical answer (MiniCPM's attempts 2-5).
+5. `repaired` is a yes/no flag: GPT-OSS's single item swap and MiniCPM's five replaced Pokémon count the same. Record
+   how many slots were replaced.
 
-- `site/src/pages/paper.mdx:73`: "All games are Generation 9 OverUsed singles on a local Pokémon Showdown
-  server". `:75`: "Every language model plays every other one", false under c5's `pairing: neighbours`
-  (`config.yaml:339,377,476`…). `:81-82`: "the events of the last three turns" (c5 shows the whole log).
-  `:86`: "Reasoning effort is set to {r.reasoning}", which renders "medium" (`c5.json:7`), whereas c5 actually
-  plays a 4,096-token budget. `:97-101`: a placement schedule (sparring partner, closest-rated model) that c5
-  doesn't follow.
-- `site/src/pages/faq.astro:25` says the same "medium" claim. `:29` says "There are 2 [teams] in use, and every
-  pairing plays both". `:15` says the lineup is open weights on one GPU. `:7,16-17` name the anchor from
-  `meta.ladder.anchor`, which is **Bonsai** (`config.yaml:252`), while the c5 board is pinned to **GPT-OSS 20B**
-  (`config.yaml:219`).
-- The paper's Results table and Figure 1 read the top-level `rating` of `models.json` (`paper.mdx:15-22,114-120`).
-  The export fills that field from `boards[0]`, the pooled "Overall" board (`src/rotomarena/export/site.py:518-519`),
-  so the paper's numbers are not the leaderboard's (finding 8).
-- `site/src/pages/changelog.mdx` stops at s3 (`:14`).
-- Relay play appears nowhere on the site: a grep for "relay", "Gemini app" and "by hand" over `site/src` finds
-  nothing.
+## Q3. Pre-run test, cut-off retry, and the budget
 
-WS1.4's plan to pull the numbers "dynamically from `meta.rulesets[…]`" doesn't fix this: these lines are already dynamic, and they print the
-wrong field. Fix: give c5 one factual **benchmark card** (task, format, version, exact settings, per-model
-exceptions, pairing, anchor, exclusions, known limitations mapped onto Section 3), and point the paper and FAQ at
-it. Keep the jokes. "We report bootstrap intervals for a random number generator" can stay, as long as the
-factual sentences around it are true. This is the most verdict-relevant fix per hour of work. (Read; the fix is
-inferred.)
+**Where providers are treated differently, and what an auditor would object to:**
+1. **The thinking budget is still enforced by the upstream.** c6 keeps `thinking_budget` 8,192 inside a 16,384 cap
+   (`plan:194`). Strict endpoints stop at 8k, while loose ones (c5: DeepSeek, MiniMax and Grok ran to 7k-16k,
+   `plan:35`) get up to 16k, twice the thinking. Pinning compliant upstreams works only "where available". *Objection
+   (2.4): uneven compute, the c5 defect halved but not gone.* Fix: make the **total cap the rule** (16,384 for everyone
+   for thinking plus answer), keep the budget only as a hint, and report realised thinking per model (`plan:196`).
+2. **What the budget means depends on the provider.** OpenRouter receives `reasoning.max_tokens` (`client.py:266`).
+   Anthropic applies it as a hard budget; effort-based models get it converted to an effort level (`config.yaml:126-127`
+   says so). By c5's own arithmetic, 50% of the cap reads as medium (`config.yaml:116-117`). So 8,192/16,384 stays
+   medium, but **the ablation's 4,096/16,384 alternative would silently move GPT and Gemini to roughly "low"**, and a
+   retry at 1,024 would mean "minimal" for them but exactly 1,024 tokens for Claude (inferred from the comments; I didn't
+   check OpenRouter's mapping). *Objection (2.4): one rule, different resources per provider family.*
+3. **The retry can't reach local models the same way.** `llama.cpp` fixes the budget at server start
+   (`local_servers.py:163-164`, `client.py:259-260`). Per request, only the chat-template switches exist
+   (`client.py:272-279`): `reasoning_effort` for GPT-OSS, `enable_thinking` on or off for Qwen-style models. So "less
+   thinking" would be "low" for GPT-OSS, "none at all" for Qwen-style models, and impossible for the rest. Local
+   models also have `ctx - prompt` of room, not 16,384 (`config.yaml:278`; the plan's `--ctx-size 16384` at `plan:194`
+   leaves about 10k for output once a late game's ~6k prompt is in). *Objection (2.4/2.3): local models get a smaller
+   cap and a harsher retry than API models.*
+4. **Models that ignore the controls** (Ling 3.1, Hy4, Mistral, Step: `config.yaml:563-566,623,634,727`) get a retry
+   that changes nothing: they are billed twice and cut off twice. *Objection: the rescue exists only for models whose
+   provider honours the control. Acceptable if disclosed and the DNF rule is mechanical.*
+5. **Empty replies:** the plan retries an empty `stop` reply only in drafting (`plan:132`), not in battles
+   (`plan:146` triggers on `length` alone). A provider that signals a cut-off as an empty `stop` misses the battle
+   retry that a provider sending `length` gets. *Objection: how the provider reports a cut-off decides whether the
+   model gets a second chance.* Trigger on "no usable `<decision>`", whatever the finish reason.
+6. **Batched models:** the probe presumably calls directly while play goes through the Batch API. Claude's
+   temperature is dropped there (`batch.py:55-58`). A failed batch turns every waiting turn into an `api_error`
+   (`batch.py:89-92`), so under the new ">10% infra voids the game" rule (`plan:147`) batched models lose more games to
+   voids and replays. *Objection: the probe qualified a different endpoint than the one played, and voids land
+   unevenly by provider.* Probe batched models through the batch path.
+7. **The 5-state probe is a coin toss at the threshold.** There is one sample per state, and the gate is ">20%
+   truncated" (`plan:199`), i.e. at least 2 of 5. A model with a true 10% rate fails 8% of the time; one with a true
+   30% rate passes 53% of the time (binomial, inferred). On OpenRouter the five requests also sample the upstream mix.
+   *Objection: exclusion decided by chance.* Fix: ~20 probe turns (still cents) and a pre-registered rule of one probe
+   with no reruns.
+8. **`thinking_exceptions`:** c5 had four (`config.yaml:137-149`); the plan doesn't say whether c6 allows any.
+   Hand-made exceptions are "only a subset optimised" (2.4); none at all under-elicits Argon-like models (2.3). Fix: a
+   mechanical, pre-registered rule applied by the probe, e.g. "a model whose median thinking at the budget is under X
+   gets the effort level whose median is nearest the budget".
+9. **The ablation is tuned on, and gated by, two named models** (`plan:193-195`). $2-4 of PokéChamp games can't show
+   "zero gain at 8k" (detecting a 10-point win-rate change takes hundreds of games). *Objection (2.4): the global
+   setting is chosen for a subset of models on evidence too thin to support it.* Decide on truncation and cost, not
+   win rate.
 
-## 4. Argon: void the relay games in place. Removing its exception hides its games and hits its opponents (§3 WS1.1.1, §1.3)
+What the auditor would accept: one uniform cap; per-model realised-thinking quantiles; the share of turns each model
+played at reduced thinking; the probe's states, transcripts and rule published before any c6 game.
 
-- Settled: the 13 relay games exist (count-mode grep of `"relay:gemini-app-max:gemini_4_argon"` over
-  `runs/**/breadcrumbs.json`: 13 files). The plan's "13 of 30 non-void `c5` games" doesn't reconcile with its own
-  "remaining 14 API matches" (13 + 14 = 27). `site/src/data/models.json:1082-1091` shows Argon at 27 rated games, 25–2.
-  `config.yaml:595-597` says "its 18 played stand". The extra games are unsettled; my inference is that early
-  Argon games played before its 13 Oct exception are excluded by `settings_current`.
-- **Removing `gemini_4_argon: "high"` (WS1.1.1) silently unrates *and unpublishes* every Argon game.**
-  Per-model rules are compared game by game (`src/rotomarena/rulesets.py:61-82`). Games that no longer match are
-  dropped in `versions_state` (`src/rotomarena/ladder.py:112-117`), and the export writes only `state.matches`
-  (`src/rotomarena/export/site.py:525-526`). The same goes for the "move to `runs/withdrawn/`" option:
-  `load_matches` globs `*/breadcrumbs.json` one level deep (`src/rotomarena/results.py:32`). Either path keeps
-  the data on disk but removes it from public view. Under §1.3's zero-deletion rule, the only path that keeps it
-  auditable is `voided` set in place, which the export publishes as `void_reason` (`site.py:143`). (Read.)
-- **Knock-on not drawn:** voiding the 13 relay games also removes them from the opponents' records. From the file
-  names: GPT-6.1 Sol loses 4 (25 → 21), Gemini 3.8 Flash 4 (30 → 26), Muse Wonder 4 (13 → 9), MiMo V2.6 Flash 1.
-  (Read: file names.)
-- Whether to also withdraw Argon's 14 API games is a judgement call. The plan's reason, the "sole non-4096
-  override", is weak: "high" was granted because Argon under-thinks at any budget (`config.yaml:141-143`), and at
-  1,943 tokens a turn (`models.json:1054`, an all-version figure) it stays inside what others get. Keeping them
-  with the exception disclosed is defensible. Withdrawing them is too. Either is fine once the relay games are
-  void. "Recently abandoned by Google" has no source in the repo.
+**Estimate of the whole run** (inferred; my assumptions):
+- c5 cost per game is the `tier_cost_usd` field of `models.json` (taken as the c5 figure: tiers use the main
+  benchmark's cost, `config.yaml:160-161`). The top-level `cost_per_game_usd` covers all versions.
+- Batched models pay half, since c5's cost columns leave batched turns out (`plan:71`).
+- c6 costs ×1.3 per game (twice the thinking budget, but most flagships thought well under 4k in c5: Opus 714 tokens
+  a turn, Sol 212).
+- Cheap and mid models play ~120 games (c5's caps: `config.yaml:461,500,743`); paid ones 42.
+- Gemini 4 Hydrogen, Gemini 4 Neon and GPT-6.2 Sol **aren't in `config.yaml`**, so they have no price. I assume
+  $0.25-0.50 a game for the two Geminis (Argon's $0.24 came at half launch price, `config.yaml:588`) and Sol 6.1's
+  cost for Sol 6.2.
 
-## 5. Track 1 as written removes four models from c5 entirely, and the plan doesn't say so (§3 WS1.1.2 + WS1.3.2, §6 Q6)
+| Group (26 LLMs + 7 decision models) | c5 $/game | Games | c6 $ |
+|---|---|---|---|
+| 5 local + 2 free API | 0 | ~120 | 0 |
+| 6 cheap (Haiku, Luna, MiMo Flash, GLM Flash, Muse Spark 1.3, Gemma) | 0.0035-0.0142 (mean 0.0077) | 120 | ~7 |
+| 5 mid (DeepSeek Flash, Solar, Qwen Flash, GLM 5.3, MiMo Pro) | 0.011-0.022 | 120 | ~12 |
+| 4 expensive direct (Gemini 3.8 Flash, Kimi K3, Muse Open, DeepSeek Pro) | 0.059-0.107 | 42 | ~17 |
+| 4 batched (Opus, Sonnet, Sol 6.1, Sol 6.2) | 0.275/0.079/0.091 halved | 42 | ~15 |
+| Gemini 4 Hydrogen + Neon | 0.25-0.50 (assumed) | 42 | 27-55 |
+| 7 decision models | ≤0.003 | ~120 | ~2 |
+| Drafts (6 per model; c5 Opus $0.06, Argon $0.02-0.07, Sol $0.02) and probes/ablation | | | ~15 |
+| **Total, plus 15% voids and replays** | | | **~$110-140** (high case: thinking ×2, Geminis at $0.50: ~$210) |
 
-Every one of the 32 superseded games is against the anchor or PokéChamp (count-mode grep: 32 tags, matching the
-plan's per-model split). Grok 4.7's nine c5 games are 3 vs GPT-OSS 20B (all tagged), 3 vs PokéChamp and 3 vs the
-chimps (read: file names under `runs/`). DeepSeek V4 Pro has the same shape. Qwen3.8 Max Prime has its anchor and
-PokéChamp games tagged. So voiding the superseded games (WS1.1.2) and then fitting without control games
-(WS1.3.2) leaves Grok 4.7, DeepSeek V4 Pro, Qwen3.8 Max Prime and Nemotron 3 Ultra with **no own-team games and no
-link to the anchor**: unrated, not merely provisional. That may be the right outcome, but Q6 ("Should models below
-`provisional_games` be moved to a separate … table") assumes they still have ratings to show. Decide it
-explicitly, and if they are to stay, budget the replacement games: 3–6 per model, not priced in the plan. Grok's
-turns run up to $0.07 each (finding 2).
+**Wall clock** (inferred):
+- **Games:** about 1,800. The everyone tier's own-team round robin is C(25,2)×3 = 900; paid own-team ~200; 33
+  contestants × 12 bot mirrors = 396; model-vs-model mirrors ~300.
+- **GPU stream:** ~600 local games. At 11 decisions a side (c5's turns per match), 30-45 s a local turn (Bonsai
+  45 tok/s, "about 25 s a turn" for slow models, `config.yaml:254,365`) and the 1.6-2.4× batching gain
+  (`config.yaml:267`), that's ~35-45 h.
+- **API stream:** ~20 h, but `neighbours()` plays one model at a time (`ladder.py:429-477`). A batched turn waits ~8
+  min (`batch.py:120`), so a batched game takes ~90 min. Four batched models × 14 sets come to **~84 h serially, or
+  ~28 h** with the plan's 3-set waves (`plan:200`).
+- **Total:** about **3-4 days of continuous running at best**. c5's 27-hour batch stall (`config.yaml:585-586`) and
+  provider rests make **1-2 weeks of calendar time** realistic.
 
-On Q6, my recommendation: keep every non-void game in the graph. Show models under `provisional_games` in a
-separate, unnumbered table with their CIs. Don't show a model with no own-team link to the anchor at all. List it
-in the derived DNF list (finding 18) with its games linked. (Inferred from read file names and tags.)
+**If that doesn't fit**, the levers in order:
+1. The two Gemini 4 flagships are about 30-45% of the spend: run one, or give each 30 games.
+2. Everyone tier at 2 games a pair (900 → 600 own-team games: a third less GPU time and cheap/mid spend; about 48
+   own-team games each, roughly ±150, since c5's 60-game models had ±130-141: DeepSeek Flash, Solar).
+3. Paid models: 1 game against Chimps and 2 against Max Damage instead of 3 and 3 (they carry almost no
+   information; the free models pin the bots down).
+4. With the joint model from Q1, paid own-team can drop to 18 (3 per draft): about 33 games a paid model, each
+   rating about as precise as c5's 30-game ±155.
 
-## 6. Missed 2.1 risk: provider and harness failures play the model's move and count against it (§1.2, absent)
+What I'd run under a ~$80 cap: 6 drafts; paid models 18 own + 15 mirror (6 PokéChamp, 2 Max Damage, 1 Chimps, 6
+model mirrors); the everyone tier at 2 a pair; one Gemini 4.
 
-A turn whose source is `api_error`, `timeout` or `error` plays the first legal move. The game is void only when
-autopilot passes 50% (`src/rotomarena/results.py:50-56,70-73`; `config.yaml:269`). That is the rubric's
-false-negative example "sandbox failure independent of the agent" (rubric `:55`). The all-version
-`decision_sources` in `models.json` show it isn't rare: Drex v1.5 199 `api_error` turns (`:803`), Gemma 4 31B 126
-(`:1125`), Nemotron 3 Ultra 122 (`:3850`), **the c5 anchor GPT-OSS 20B 108** (`:1872`), Gemini 3.8 Flash 41
-(`:957`). The leaderboard then shows these under "Halluc." ("turns with no usable answer"): the column renders
-`autopilot_rate` (`site/src/components/LeaderboardTable.astro:50,72`), so a provider's 502 is labelled the
-model's hallucination. The client already retries 5xx and connection errors three times, and backs off on 429s
-(`src/rotomarena/llm/client.py:289,338-352`). These are the failures left over after those retries. The c5 share
-is **unmeasured** here, because these counts mix versions (D4). Measure it from `runs/`. Then:
+## Q4. Would c6 as written pass as Verified?
 
-1. Split autopilot into *model failures* (parse, invalid, cut-off) and *infrastructure failures*.
-2. Retry infrastructure failures at the turn level (the battle waits; there is no clock), or void games where
-   they pass a small threshold such as 10%.
-3. Relabel the column.
+| Rubric item | Verdict as written | What earns it (plan) | Gap, or what flips it |
+|---|---|---|---|
+| **1 Reviewability** | **Full** (once Phase 1 lands) | Per-turn tokens, finish, upstream and served model, seeds, input logs, ruleset (`plan:64-68`); per-model settings table (`plan:102`); local-model manifest (`plan:110`); `verify_audit.py` (`plan:111`) | Export the **thinking setting of each attempt** (the reduced-thinking retry): `plan:67` lists `attempts` but no per-attempt `reasoning_sent`. Hydrogen, Neon and GPT-6.2 have no registry entries yet |
+| **2.1 Scoring** | **Pass, at risk** | Step-1 rules (`plan:126`); separating infra from model failures (`plan:147`); draw semantics (`plan:106`) | (a) Voiding games where a *model* fell back >20% (`plan:147`; `results.py:59-74`) drops that model's worst games: a systematic bias (F1). (b) Games with repaired (maintainer-filled) teams (F4). (c) Mirror-vs-bot games favour bot-exploitable teams and lopsided information (Q1). Any of these near 20% of Epoch's 50-game sample flips it |
+| **2.2 Consistency** | **Pass** | A fresh version, exact key-set equality (`plan:139`), pinned Showdown commit (`plan:138`), c5 and s4 archived | The amendment mechanism (`data/rulesets/c5.json:54-62`) isn't ruled out for c6 (F11). Upstream models can drift over 1-2 weeks; disclose `served_model` changes |
+| **2.3 Elicitation** | **Pass** | 16k cap, 8k thinking, the whole log plus notes; no tools stated as the construct (`plan:103`); truncation DNF (`plan:199`) | Local models' effective cap is ctx minus prompt (Q3.3). Models that play many turns at reduced thinking are constrained, and the rate goes unreported |
+| **2.4 Bias in setup** | **At risk: the item most likely to Flag** | Uniform budget, routing pins, realised-thinking export (`plan:194-196`) | Enforcement still depends on the upstream (Q3.1-3.4); `thinking_exceptions` policy unstated; a sampling temperature only for decision models (`plan:150`). It passes if the realised-thinking table shows no subset systematically above budget |
+| 3 Elicitation adequacy | Unknown | Ablation (`plan:193`) | Underpowered: it can't show "sufficient" (Q3.9) |
+| 3 Scaffold fairness | Mix of model-specific and common | `plan:47,104` | — |
+| 3 Contamination | Environment 100% public; past teams public | `plan:105` | c5 drafts are public and Laya was trained on them (`config.yaml:863-868`): fresh drafts limit this |
+| 3 Human completability | Not established | `plan:223` | Acceptable |
+| 3 Score range | Floor = Chimps on Mirror only; none on Main or Own-Team | `plan:171` | State it |
+| 3 Statistical adequacy | ≥5 runs met (42 games) | `plan:203` | Per draft, about 4 games each; Own minus Mirror ±270 (Q1) |
+| 3 Construct validity | Partially measures | `plan:104` | Own-Team ≠ drafting; Main ≠ 50/50 (Q1) |
 
-If the c5 share is a few percent, scattered across models, it is a caveat. If it is concentrated in a few models,
-it is a scoring defect for them. (Read for the code and counts; the c5 share is inferred as unknown.)
+**Overall, as written:** more likely Verified than Flawed, but not secure. Section 1 should be Full. 2.2 and 2.3
+pass. 2.4 is close to a coin flip: provider-dependent budget enforcement, carried over from c5 at half the spread,
+will be judged on the realised-thinking table the plan itself promises (`plan:196`). 2.1 passes unless voided model
+failures and repaired-team games together reach Epoch's 20% sample threshold. **What would secure it:** one uniform
+output cap as the rule (F2), model fallbacks counted instead of voided (F1), the repair rule and sensitivity board
+(F4), and Own-Team/Main described as what they measure (Q1).
 
-## 7. Reviewability is "Full" only for someone with the maintainer's disk; `verify_audit.py` can't check what matters (§1.2, §3 WS1.4.4)
+---
 
-- `runs/` is gitignored (`.gitignore`, "Match Runs" block). So the seeded input logs (`battle_log.json`) and the
-  breadcrumbs, with per-turn `reasoning_tokens`, `finish_reason`, `upstream`, `attempts` and `first_try`, are
-  not public. The plan's "exact seeded replay logs" (§1.2) are private.
-- `match_record` exports no `tags` and no recorded `ruleset` (`src/rotomarena/export/site.py:118-146`). Turn
-  entries carry only `total_tokens`, latency and cost (`:62-80`). A reviewer can't see which games were relayed,
-  batched or superseded, or which thinking setting each player had.
-- Games excluded by `same_rules` or `settings_current` are never exported (`ladder.py:112-117`, `site.py:525`).
-  `verify_audit.py` "reads `site/src/data/`" and "recomputes every … void/exclusion count", but the excluded
-  games aren't there to count. As specified, it would pass while proving nothing about exclusions.
-- The plan's own D3 evidence (token maxima, % over budget) can't be reproduced from public data.
-- Fix, cheaper than a standalone BT re-implementation: export per match `tags`, the recorded `ruleset`, and per
-  turn `reasoning_tokens`, `finish_reason`, `upstream` and `attempts`. Add a per-board `outcomes` file listing
-  *every* game of the version with its rated/excluded status and reason. Publish c5's `battle_log.json` seeds and
-  input logs, or a compact form of them. The audit script can then reuse `rating.compute_ratings`; a parallel
-  implementation in "stdlib + numpy" adds upkeep without adding trust.
+## Other findings, most important first
 
-Also, `git ls-files site/src/data/matches` tracks 2,948 files, not the plan's 3,009 (read; files on disk not
-counted). (Read; fixes inferred.)
+**F1. Voiding games where a model is on autopilot biases the ratings, and the plan makes it stricter.** §2.1.4,
+`plan:147`; `results.py:50-74`, `ladder.py:118`. Source plus inferred. `void_reason()` drops a game whenever either
+side's non-model share exceeds `max_autopilot`, so a model's breakdowns never count as losses, and the opponent loses
+a win it earned. Tightening from 0.5 to 0.2 removes more of the failing models' worst games. Fix: model-caused
+fallbacks (`invalid`, `parse_error`, `length`) always count, playing the default move as now; only infra failures
+void the game. Report the fallback rate in the `Fallback` column. Today `check_halt` (`ladder.py:202-216`) rests a
+model after two voids; c6 needs the same trigger on fallback rate instead of voids.
 
-## 8. Per-model settings and the "Overall" board are disclosure and consistency issues the plan half-sees (§1.2 D4/D6a, §3 WS1.2–1.3)
+**F2. Make one total output cap the rule.** §2.3.1, `plan:194-195`. Inferred from `client.py:258-280` and
+`local_servers.py:157-164`. The primary/fallback switch hinges on whether Hydrogen and Neon honour `max_tokens`. The
+fallback, "provider-default reasoning", is c5's medium-effort problem again: Sonnet thought 0 tokens and Qwen Flash
+spiralled (`config.yaml:138-146`). A uniform `max_output_tokens` (with local ctx ≥ prompt + cap) is the one resource
+every provider enforces. Keep the budget as a request, not as the rule.
 
-- **Per-model settings aren't in the stored rules, and the site doesn't show them.** `data/rulesets/c5.json:12-14`
-  lists only Sonnet's exception. The *current* exceptions (Argon "high", Qwen3.8 Flash and MiniMax M3 at 4,096)
-  are exported, but only as the played ruleset in `site/src/data/meta.json:441-443` (written by `site.py:565`).
-  Nothing renders them: the site's Rules table is per version (`site/src/components/LeaderboardBoard.astro:81-92`).
-  Batch use (a `batch:` tag) and per-game settings aren't exported at all (finding 7). Rubric Section 1 asks for
-  "harness/API settings used for each model" (rubric `:42`). Add one settings line per model page: requested
-  thinking, cap, provider routing, batch, quantization, and upstreams seen. It's mostly rendering data that already
-  exists, and probably the cheapest reviewability gain available. (Read.)
-- **"Overall" is worse than cross-format pooling.** It is anchored at `ladder.anchor` = Bonsai
-  (`src/rotomarena/config.py:538`, `config.yaml:252`). The c5 board is anchored at GPT-OSS 20B
-  (`config.yaml:219`), so the same games carry two different absolute numbers on the site. That top-level number
-  also feeds the paper (finding 3) and the "top model" finding (`site.py:220-228`). Agree with removing it. Also
-  set `models.json` top-level fields from the main board, as WS1.2 proposes. The `aggregate_boards` flag is
-  unnecessary: delete the code path (the user's standing preference is to replace old paths, not gate them).
-  (Read; recommendation inferred.)
-- **D4 is real but Section 3.** Model stats come from `all_versions` (`site.py:504-507`), including archived
-  c1–c4. Fix it as WS1.2 says. One addition: the plan's own cost argument in WS2.1 (Sol 212, Sonnet 447 and Opus
-  714 tokens per turn) quotes those same contaminated all-version figures (`models.json:1448,453,371`). (Read.)
+**F3. The pair-hashed draft rotation doesn't balance draft use.** §2.4.1, `plan:213-215`. Inferred. For the 3-game
+sets the plan uses, `game // K_b` is 0, so `idx_b - idx_a` is constant within a pair: the diagonal just shifts.
+Across pairs, each set covers 3 consecutive drafts starting at a hash, so over 8 sets a draft's use varies roughly
+from 2 to 6, not 4 each. "Every draft plays equally" (`plan:215`) doesn't hold. Fix: give each model's next game its
+least-used draft so far (ties broken by hash), counted per `match_kind`. That is exact under the resumable,
+two-stream scheduler too. The mirror rule "(g % 6) against a bot" (`plan:216`) also gives Max Damage and Chimps
+drafts 0-2 only. Offset them (3-5) or use least-used.
 
-## 9. Control bots: in c5, measure before removing; in c6, adopt fixed teams and make PokéChamp the anchor (§1.2 D6b, §3 WS1.3.2, §4 WS2.2, §6 Q2)
+**F4. Repaired teams are maintainer content, a consequence of the "no maintainer team" decision the plan doesn't
+draw.** §1.3, §2.1.2; `repair_team.js:5-14,41-58`; `draft.py:297-302,333-338`. Source. Failed slots become the
+middle of Random Battles sets, chosen by the harness: MiniCPM played 5 of 6 maintainer-chosen Pokémon in all three
+c5 drafts. Epoch samples 50 games (rubric footnote 3). If p of drafts end up repaired, about 1−(1−p)² of own-team
+games carry one; at p = 10% that's 19%. Pre-register in `/methods` that a repaired team is a scored model failure,
+export the number of replaced slots per draft, and add a sensitivity board without games involving a replaced
+Pokémon (the plan's "repaired-team sensitivity check", `plan:111`, should be defined this way). Vary the repair seed
+per draft (Q2, uncovered item 3).
 
-- D6b's "57%–67% of rated games" overstates the information involved. The three chimps games carry almost
-  nothing for a model rated near 1,700 against the chimps' 1,109 (`models.json:4647-4648`); only a loss moves
-  the fit. Most models have 3 PokéChamp games out of 30–150. The plan already ran a sensitivity check for decision
-  models (WS1.3.3). Run the same check for controls: refit c5 without control games, publish the differences,
-  and disclose. Excluding them outright, combined with finding 5, deletes models from the board and rewrites
-  the headline "N of M models rate above PokéChamp" (`site/src/pages/index.astro:12-16,55-57`), all to fix a
-  Section 3 item. (Inferred.)
-- **A construct difference the plan misses:** against a control the model is told it faces a copy of its own
-  team (`docs/plan-c5.md:224`), so it plays with full knowledge of the opposing sets. Grok's hidden reasoning in
-  the turn above discusses exactly that. Control games measure play *with perfect information about the
-  opposing team*, which is a different task from model-vs-model play. That argues for publishing them as a
-  separate "play" diagnostic, which is what they are good for, and against pooling them in c6. (Read.)
-- **c6:** `fixed_reference` is right. Two gaps, though:
-  - `control_team` is already fingerprinted, hard-coded as `"opponent's"` (`src/rotomarena/rulesets.py:49`).
-    Turning it into a field whose default is `"opponent"` breaks c5: `register()` would see a changed value and
-    raise `RulesChanged` (`rulesets.py:96-100`, `c5.json:50`). The same applies to adding `temperature` with a
-    non-None default (`rulesets.py:34-35`). New rule fields need `None` defaults, or a default that equals
-    c5's stored string. (Read.)
-  - No file under `data/teams/` has "champ" in its name (glob; `data/teams/smogon/index.json` not opened). If
-    there are none, the "3–6 standard Champions BSS Regulation M-B teams" need a credited source. (Inferred.)
-- **Make PokéChamp (pinned `agent_versions`) on the fixed team pool c6's anchor.** It is free and CPU-only, it
-  can't be deprecated, it has no `api_error`s (GPT-OSS 20B has 108, finding 6), and it doesn't depend on a
-  llama.cpp build or a GPU. That is a better fixed point than a quantized local LLM. (Inferred.)
+**F5. The smoke test's "vs heuristic (own_team)" is actually an untold mirror.** §5.3, `plan:242`;
+`cli.py:433-445`, `config.yaml:912-913`, `factory.py:326-329`. Source. `heuristic` has no draft, so `battle` gives
+it Nemotron's team. It has no `role: control`, so `mirror_of` isn't set and the model isn't told. The test can't
+check `own_team` labelling or the mirror prompt. Use two free drafted models (Nemotron against MiniMax M3.1 Flash, or
+a local model) for `own_team`.
 
-## 10. Statistics: draft identity is recoverable now, and the r = 0.9 doesn't show what D7 needs (§1.2 D7, §4 WS2.3, §6 Q4)
+**F6. The mirror note has to be rewritten for model-vs-model mirrors.** §2.2.2, `plan:166`; `prompts.py:390-391`.
+Source. It says "a scripted control bot, not a language model", false in a model mirror. It is also shown to decision
+models (`decision.py:82,104,125`). The new text changes `battle_prompt`'s fingerprint, so it belongs before the
+freeze. Decide whether it names the opponent: knowing it faces Chimps changes optimal play.
 
-- "cannot be changed retroactively" (§4 intro) is wrong for clustering. Game *g* of a pair plays draft
-  `g mod n` for both sides (`src/rotomarena/teams/draft.py:344-348`, `ladder.py:645`). The match id ends in
-  `_gN`, and the public log lists all six species at team preview (e.g.
-  `site/src/data/matches/match_20261020_175643_GPT-6_1 Sol_vs_MiMo V2_6 Flash_g1.json:51-62`). The repo already
-  attributes c5 games to drafts this way (`scripts/laya/draft_ladder.py:1-5,43-60`). (Read.)
-- `docs/plan-c5.md:20`'s r = 0.9 is *between* models: good models build good teams. It says nothing about
-  variance *within* a model across its three drafts, and only within-model variance inflates the CIs. The repo
-  already has per-draft ladder records for c5, in `data/laya/draft_ladder.json`. That file is untracked. Its
-  `within_model_r: 0.113` at `:6` correlates a PokéChamp league's team ratings with ladder records, so it is not a
-  variance measure. But its per-draft W–L rows are exactly the input for one: e.g. Muse Spark Open's three drafts
-  went 4–4, 4–4 and 5–3 (end of the file). (Read; whether the rows are homogeneous is a glance, not a test.)
-- Recommendation: estimate the design effect on c5 now. Run a draft-level Bayesian bootstrap (Dirichlet weights
-  over each model's drafts, so none gets weight 0; option (a) of Q4) next to the current parametric one, and
-  publish the ratio. If the CIs barely widen, write a one-line caveat and move on. If they widen a lot, make the
-  Dirichlet version the headline CI. No GLMM and no synthetic coverage study: they cost much, and Section 3 can't
-  make the benchmark Flawed. (Inferred.)
-- Human baseline (WS2.3.4): it is Section 3, so defer it. Under `engine: simulator` there are no logins
-  (AGENTS.md §3), so a human can't join a c5/c6 game without new client work. Running PokéChamp on the public
-  Showdown ladder would need Showdown's permission, and the ladder doesn't play RotomArena's custom format
-  (`config.yaml:44-46`). (Inferred.)
+**F7. Caps and scheduling are per version, not per ladder.** §2.2.3-2.2.4; `ladder.py:225-266,128-140,422-477`.
+Source plus inferred. `games_played`, `game_cap` and `strongest_opponents` count all games together, so without
+per-`match_kind` caps the own-team schedule can spend a model's mirror budget. In `ladder place` only (its sole caller,
+`ladder.py:678`), `control_opponents()` skips the bots for models estimated over $2 a game (`ladder.py:134-139`,
+`config.yaml:272`). That conflicts with "every contestant plays all 3 bots" (`plan:179`) for any model placed that
+way. The round robin's `schedule()` includes the bots without that test. `neighbours()` is serial per model (`ladder.py:429`), the
+wall-clock bottleneck in Q3.
 
-## 11. "drafts: 5" plus the current rotation would leave drafts 4–5 nearly unplayed (§4 WS2.3.2)
+**F8. Free bot-vs-bot mirror games would pin the bots down.** §2.2.4; `ladder.py:395-397`. Source plus inferred.
+Control pairs are excluded because neither bot had a team (the 11 Oct crash). A competitor's draft could give
+both bots a team, so PokéChamp, Max Damage and Chimps could play each other for nothing, tightening the reference
+points the headline relies on (`plan:185`). **This is the user's call:** the bots would be playing a third party's
+draft, not their opponent's copy, which goes beyond the fixed decision.
 
-The draft index restarts at 0 for every pair: `rounds(already_played, …)` with `already_played` counted per pair
-(`src/rotomarena/ladder.py:602-605,612,638`), and both sides take the same index (`ladder.py:286-292`). With
-3-game sets (the `_g1…_g3` sets in `site/src/data/matches/`), drafts 3 and 4 would play only in pairs that reach
-a 4th or 5th game. Draft 0 is over-represented already in c5, wherever a cap cuts a set short. The claim that
-pairings rise "from `3 × 3 = 9` to `5 × 5 = 25`" is also wrong: pairing is diagonal (draft *i* meets draft *i*),
-so the count goes 3 → 5. If c6 does add drafts, offset each pair's start, e.g. by a hash of the pair, and pick
-the opponent's index independently. Drafting is pennies, as the plan says, but *playing* five drafts enough to
-learn anything multiplies games, and that cost is not estimated. (Read.)
+**F9. Anchor.** §2.2.3, `plan:169`. Inferred. Anchoring both ladders to `gpt_oss_20b` ties every rating to one local
+server's uptime. For Mirror, PokéChamp ("free and deterministic", `pokechamp.py:22`, pinned in `agent_versions`) is
+steadier, and it makes Mirror numbers comparable across versions. Rankings are anchor-invariant, Main included (only
+a constant shift).
 
-## 12. There is no budget, which is the constraint that decides most of this (§4 throughout, §6 Q5–Q6)
+**F10. Leave-one-draft-out on ~4 games per draft is noise.** §2.4.2, `plan:221-222`. Inferred. Dropping 4 of 24
+games moves a rating about ±40 Elo by chance, so the range will look like "depends on one draft" for everyone. Use
+the draft-cluster bootstrap always; it is correct whether or not drafts vary. Don't make it conditional on a c5
+check with only 3 drafts a model. Note that the current parametric bootstrap (`rating.py:112-120`) is what keeps a
+small undefeated record's interval wide; a cluster bootstrap loses that, so keep the `prior_draws` regulariser and
+say so.
 
-The plan never prices c6. The levers it pulls all raise cost: a 16k cap (the non-compliant models are the
-expensive per turn), `provisional_games: 24–25` (now 16, `config.yaml:268`), and `precision: 120`. On
-`precision`: the setting exists with a default of 100 (`src/rotomarena/config.py:269-273`), not as a new field.
-The observed half-widths at 30 games are already about ±150 (Opus `[1609, 1905]`, `models.json:399-404`), and a
-draft-clustered CI would be wider still. Hitting ±120 therefore means roughly 45–60 games per neighbours-paired
-model, 15–30 more than c5 gave them. At up to $0.20 a game (the "expensive" tier edge, `config.yaml:170`), that is
-~$3–6 extra per expensive-tier model, and more for verbose models like Grok. Local models: a budget of 8,192 inside `--ctx-size 24576` doubles each
-slot. Ornith already fits only 2 slots of 12,288 (`config.yaml:411`), and Bonsai runs at 45 tok/s
-(`config.yaml:365`): an 8k-token turn takes ~3 minutes on the run's critical path. Add a cost and wall-clock
-table before any c6 decision. (Read for the sources; the arithmetic is inferred.)
+**F11. The plan doesn't forbid amendments in c6.** §4, `plan:137-140`; `data/rulesets/c5.json:54-62`. Source. c5's
+2.2 defect came from an in-version amendment. State that c6 takes none: any rule change is c7, and per-model changes
+go through `settings_current` retirement only (`rulesets.py:61-82`).
 
-## 13. Decision models: one graph, a filter, and no three-way toggle (§3 WS1.3.3, §4 WS2.4, §6 Q3)
+**F12. Pre-registration gaps.** `plan:184,199,203`. Source. The values of `provisional_own` and `provisional_mirror`,
+`max_projected_entry_usd`, the dollar budget, the stop rule if money runs out mid-run, and the decision-model
+sampling temperature are all unset. Freeze them in `data/rulesets/c6.json` or `/methods` before the first game.
 
-LLMs and decision models play each other. Refitting the LLM board on LLM-vs-LLM games only would discard every
-game an LLM played against a decision model (how many per model was not counted here), and ratings would move
-because of the schedule rather than skill. Keep one
-Bradley-Terry graph, show a type badge (the export already carries `type`), and add a filter. Name the
-scaffold difference in the benchmark card ("Mix of model-specific and common scaffolds" is an honest Section 3
-answer). The headline r = 0.9962 has no script or data behind it in the repo, so it is unverified; publish it
-with code or drop it. The `docs/TODO.md:6-39` descriptions A/B test is reasonable c6 work, but it isn't needed for
-the verdict. (Inferred; the TODO was read.)
+**F13. Hydrogen, Neon and GPT-6.2 Sol aren't in the registry.** §2.3, `plan:193,203`. Source (no match in
+`config.yaml` or `src/`). Their price, endpoint behaviour and batch support are unknown. The plan's primary/fallback
+switch (`plan:194-195`) depends on two models that haven't been added.
 
-## 14. Consequences of the §1.3 constraints the document doesn't draw
+**F14. The tests check that text is present, not that it works.** §5.2, `plan:238`. Inferred. Add a free regression:
+rerun the c5 drafts' failure cases (MiniCPM, GPT-OSS, Ling Tiny, Nemotron, all local or free) with the new prompts,
+and pre-register first-attempt legality and slots replaced. Add a synthetic-data test of the rating step: known play
+and team strengths should be recovered, which would catch F3 and Q1's weighting. Add unit tests of
+`_reasoning_kwargs` and the reduced-thinking retry for each `api_style` (`client.py:258-280`), and a test that
+`prompt + max_output_tokens ≤ local ctx`.
 
-- **No relay for rated games:** the relay feature is still a first-class path: `ladder relay` (`src/rotomarena/cli.py:675-695`),
-  the dashboard's Relay panel (`src/rotomarena/dashboard/page.html:111-122`), `llm/relay.py`, and
-  `tests/test_relay.py`. AGENTS.md says relay games are "rated, left out of cost figures". WS1.1.3 adds a guard
-  in `void_reason`. The user's standing preference ("replace old code paths instead of keeping compatibility
-  layers") points to removing the feature, or relabelling it as unrated exhibitions, and changing AGENTS.md.
-  Otherwise a future session following AGENTS.md will play rated relay games. Also, the guard would apply only
-  through `void_reason`; the `relay:` tags would still not be exported (finding 7). (Read.)
-- **No ultra-premium models required:** fine for 2.4, but the site's "which model is best at Pokémon" framing
-  (`paper.mdx:40-41`) then needs "among the models tested" wording. The price tier also systematically shapes
-  each model's schedule. Expensive models are paired by `neighbours` after a 9-game placement against bots
-  (`config.yaml:476,510,…`; `ladder.py:398-401`), so a larger share of their rating comes from control and
-  anchor games. That correlation should be in the benchmark card. (Inferred.)
-- **Zero deletion:** as finding 4 shows, two of the existing mechanisms (per-model rule changes and
-  `runs/withdrawn/`) keep data on disk but take it off the public site. "Archived on disk" isn't "auditable".
-  Make hand voiding in place the single retirement mechanism, and export everything (finding 7). (Read.)
+**F15. Headline wording.** §2.2.5, `plan:185`. Inferred. Count "out-rates PokéChamp" only where the CIs separate,
+and say "among the models run". The cost-curated roster cuts off the top of the field (a consequence of the
+"unaffordable models need not run" decision).
 
-## 15. Superseded games: void by hand, and skip the second mechanism (§3 WS1.1.2–1.1.3)
+**F16. Part of §2.2.1 is already in place.** `plan:160-163`; `config.yaml:296-300,905-909`, `factory.py:290-291`.
+Source. `pokechamp` and `random_ai` (display name "Chimps at the Zoo") are registered as controls; only the
+`max_damage` entry is new. Chunked decision questions keep species in dex order (`format_rules.js:20`), and only
+items and moves are alphabetical (`format_rules.js:52`, `species_options.js:25`). Shuffling (`plan:151`) turns the
+bracket bias into noise; it doesn't remove it.
 
-Voiding the 32 superseded games carries out what `docs/plan-c5.md:170-171` and `c5.json:61` already promised. The
-cleanup is right. But WS1.1.3 *also* makes every `superseded:` tag auto-unrated in `void_reason`. That
-redefines the documented amendment mechanism ("still counts until retired", `breadcrumbs.py:79-81`; AGENTS.md)
-and leaves two sources of truth. Pick one: hand voiding, which is public through `void_reason`. Then the
-`exclude_tags` parameter isn't needed either. Note that applying any c5 re-fit change (finding 9) to all c5
-games at once is a scorer change, but a uniform one: log it in the changelog and it is not a 2.2 problem.
-(Read; recommendation inferred.)
-
-## 16. Scope: say which bench is under review, and freeze or archive Rotom Gen9 Bench (§1.2, §3 WS1.3.1)
-
-s4 is a live, unarchived benchmark (`config.yaml:192-197`). It has 107 games (`docs/plan-c5.md:30`), one draft,
-a 1,024 budget, and its own per-model effort exception (`muse_spark_1_3: "minimal"`, `config.yaml:41-42`). It
-carries the same classes of issue the plan fixes for c5, and the plan never mentions it except as an Overall
-ingredient. Either label it "paused, not maintained" and ask Epoch to review Rotom Champ Bench only, or put it
-through the same cleanup. (Read; recommendation inferred.)
-
-## 17. Missed 2.4 risk: upstream variance for open-weights models on OpenRouter (§1.2, §4 WS2.1.3)
-
-Open-weights models without `provider_routing` are served by whichever upstream OpenRouter picks, and upstreams
-can differ in quantization and in context and token handling (the plan cites Vending-Bench 2 being flagged for
-"inconsistent provider token/context handling", §1.1). The `upstream` field is logged per turn
-(`src/rotomarena/llm/client.py:385`), so a per-model breakdown of upstreams and results is a cheap check on
-c5's existing data. Pin providers in c6 where results differ. (Read for the field; the risk is inferred.)
-
-## 18. Smaller corrections
-
-- D7: "`MatchPlayer.team` (`ladder.py:276`)". `MatchPlayer` is at `src/rotomarena/telemetry/breadcrumbs.py:28-35`,
-  and `team` holds the team's *name* (`src/rotomarena/matchmaker/runner.py:114-117,204`). (Read.)
-- §5 lists `tests/test_rulesets.py` as an existing file to extend, but it doesn't exist (`tests/` listing). The
-  others are marked "(new)". The only rating coverage is three `compute_ratings` uses in `tests/test_ladder.py`.
-  (Read.)
-- WS2.1.3 says the provider-returned slug and the upstream are "already partially present". Settled: each turn
-  records the *requested* slug (`model=target_model`) and OpenRouter's `upstream` (`src/rotomarena/llm/client.py:383,385`).
-  The slug actually served (`response.model`) is not recorded. (Read.)
-- WS1.1.4's hand-kept `excluded_reason` map duplicates data the export can derive: models with c5 games but no
-  rated game, each with its void reasons. Derive the DNF list rather than maintaining it in `config.yaml`. The
-  site already lists retired models (`LeaderboardBoard.astro:70-74`). (Inferred.)
-- WS1.2.3's quantization badge: the model page already shows it (`site/src/pages/models/[id].astro:68`).
-  Adding it to the leaderboard row is trivial and Section 3. (Read.)
-- Not checked: the §1.2 licence claim (MIT-0 / CC0), `site/src/components/CostRatingChart.astro` line refs,
-  `src/rotomarena/teams/draft_decisions.py:35-45,97-135`, and the plan's 26-model sensitivity numbers.
+**F17. What c6 needs from Phase 1.** §3.1, `plan:111`. Inferred. `verify_audit.py` must recompute the composite (or
+the joint model) and the cluster CIs, not just `compute_ratings`. `outcomes.json` needs `match_kind` and
+`draft_index` (listed), plus the replaced-slot count (F4) and each turn's thinking setting (Q4, item 1).

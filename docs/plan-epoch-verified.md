@@ -1,6 +1,6 @@
 # Implementation Plan: Adapting RotomArena for Epoch AI "Verified" Status
 
-**Status:** Revised after Round 1 multi-agent review (`2026-12-06`; see [`docs/plan-epoch-verified-reviews.md`](plan-epoch-verified-reviews.md))  
+**Status:** Revised after Round 2 multi-agent review (`2026-12-06`; see [`docs/plan-epoch-verified-reviews.md`](plan-epoch-verified-reviews.md), section 2)  
 **Target repository:** `rotomarena` (retire `c5` + `s4` to archive; target Epoch `Verified` on **`c6`**)  
 **Reference rubric (local, offline-readable copy):** [`docs/epoch-benchmark-review-rubric.md`](epoch-benchmark-review-rubric.md) (verbatim Epoch AI Benchmark Reviews **Rubric v1**, sourced from <https://epoch.ai/data/benchmark-reviews-documentation/methodology>)  
 
@@ -37,14 +37,23 @@ Direct source and data inspection (confirmed in Round 1) established why `c5` sh
 
 ### 1.3 Standing User Constraints & Settled Design Decisions
 - **No consumer-subscription crowdsourcing or manual chat-app relay for official rated games.** `ladder relay` stays strictly for **unrated fun/exhibition games** saved outside official `runs/`.
-- **No requirement to include unaffordable ultra-premium models.** Skip `$10/$50`-tier models (`gpt_6_astra`, `claude_fable_5_1`) unless funded via capped official API keys / credits and executed by the maintainer's frozen harness; disclose them transparently under *"Not run (cost)"* so absence is never mistaken for failure.
+- **No requirement to include unaffordable ultra-premium models.** Skip `$10/$50`-tier models (e.g. `gpt_6_astra`) unless funded via capped official API keys / credits and executed by the maintainer's frozen harness (the Claude models are: the maintainer holds Anthropic API credits, WS 2.3); disclose them transparently under *"Not run (cost)"* so absence is never mistaken for failure.
 - **Zero data deletion.** Historical, retired, archived, and voided match records remain publicly exported with explicit reasons — never silently unlinked or hidden inside nested directories.
 - **Retire `c5` (and `s4`) to the archive page.** Once `c6` launches, `c5` and `s4` are marked `archived: true` and removed completely from the main page (appearing only on `/archive` for curiosity with honest archive notes). No `c5` replay games and no heavy `c5` score surgery.
-- **Zero maintainer-invented teams — Dual-Ladder Mirror + Own-Team Design in `c6`:** Every team in the ladder is drafted by the competitors. Three control bots (**PokéChamp**, **Max Damage**, and **Chimps at the Zoo**) compete in **Mirror** matches (borrowing the opponent's team, open-team-sheet). Models compete in **both** own-team matches and mirror matches, scored cleanly as:
-  - **`Main Rating`** (headline): 50/50 composite of `Own-Team Elo` and `Mirror Elo` (bots show `—`).
-  - **`Mirror Elo`** (dedicated column): pure in-battle play across all mirror games, where **all 3 bots sit directly on the Elo ladder** alongside LLMs and Decision models.
-  - **`Own-Team Elo`** (dedicated column): drafting + battling across own-team games only (bots show `—`).
+- **Zero maintainer-invented teams: two ladders in `c6`.** Every team on the ladder is drafted by a competitor. Three control bots (**PokéChamp**, **Max Damage**, **Chimps at the Zoo**) play only **Mirror** matches, on a copy of the opponent's draft with every set known to the model. Models play both own-team and mirror matches. Three numbers, each described as what it is (WS 2.2):
+  - **`Own-Team Elo`**: draft, bring three and play, against others doing the same (bots show `—`).
+  - **`Mirror Elo`**: bring three and play when both sides hold the same six; the only scale the three bots are on. Not draft-free: bot mirrors use the model's own drafts.
+  - **`Main Rating`** (headline): the mean of the two. Play counts in both halves, so it is play plus half the draft effect, not a drafting/battling split (bots show `—`).
+  - No column isolates drafting, and drafting has no bot or chance baseline. `Own-Team − Mirror` with its interval is shown on `/methods` and a Drafts view only.
 - **Decision models (`System-1`) keep fighting LLMs directly.** Disclose interface differences honestly (Rubric Section 3: `Mix of model-specific and common scaffolds`) and also export an LLM-only Bradley-Terry refit (`<0.2s` CPU) as a transparency check.
+- **Settled in Round 2 (`2026-12-06`):**
+  - **Thinking:** a 4,096-token budget inside an 8,192 cap for every model, no provider-default fallback, no per-model setting chosen by hand, the second attempt at identical settings. No gate on realised thinking: upstreams that ignore the budget are not excluded, and each model's realised thinking is published (WS 2.3).
+  - **Games a model spoils count.** Only infrastructure failures void a game; a model past a published fault rate is withdrawn as DNF (WS 2.1, WS 2.3).
+  - **The check run's first real games are the gate** for every entrant, in place of a synthetic probe (WS 2.3).
+  - **A $60 cap** on the maintainer's own spend, $10 at most on one model, and game counts by price tier: 42 games under $0.20 a game, 30 above. Models paid for by API credits (the Claude models) are outside both dollar limits, and the funding is disclosed (WS 2.2, WS 2.3).
+  - **A draft with a replaced Pokémon is not rated** (WS 2.1).
+  - **PokéChamp is unchanged:** it plays from revealed moves while the model is told the bot's sets; disclosed, not fixed, in `c6`.
+  - **Deferred past `c6`:** PokéChamp reading the shared sets, a PokéChamp-piloted draft league, a draft-cluster bootstrap.
 
 ---
 
@@ -62,21 +71,22 @@ Fixes `Reviewability` (`Partial → Full`), eliminates cross-version stat/quanti
 
 **Changes in `src/rotomarena/export/site.py` & `site/src/content.config.ts`:**
 1. **Audit-complete match records (`match_record()` at `site.py:118-146`, `_turn_entries()` at `site.py:62-80`):**
-   - Export per match: `tags`, `match_kind` (`"own_team"` | `"mirror"`), `ruleset` (version snapshot / `rules_hash`), `seed`, and `input_log` (from `battle_log.json`, enabling deterministic simulator replay without `runs/`).
+   - Export per match: `tags`, `match_kind` (`"own_team"` | `"mirror"`), `ruleset` (version snapshot / `rules_hash`), `seed`, and `input_log` (from `battle_log.json`, enabling deterministic simulator replay without `runs/`: the replay path is the drafts + `draft_index` + `seed` + `input_log` at the recorded repo commit). Every attempted game is logged, crashed ones too. A small fixture pack of rendered prompts (one per kind of turn and per draft step) is published with the options hash of each draft.
    - Export per player: `draft_index` (`1..K`, when drafted), `team_hash`, `reasoning_sent`, `temperature_sent`, and `quantization`.
-   - Export per turn: `prompt_tokens`, `completion_tokens`, `reasoning_tokens`, `finish_reason`, `upstream`, `served_model` (provider-returned `response.model`, logged in `client.py:383`), and `attempts`.
-   - Export a flat machine-readable outcomes ledger (`site/src/data/outcomes.json`) listing every match of every exported version with `id`, `version`, `match_kind`, `players`, `winner_role`, `status` (`rated` | `void` | `excluded_rules` | `excluded_settings`), `reason`, `tags`, `seed`, and `draft_indices` — and never unlink excluded/voided match files from `site/src/data/matches/`.
+   - Export per turn: `prompt_tokens`, `completion_tokens`, `reasoning_tokens`, and **for each attempt** its `finish_reason`, `upstream`, `served_model` (the provider-returned `response.model`; `client.py:383` stores the requested slug today) and the thinking setting sent, plus `attempts` and the decision source (with `length` as its own source).
+   - Export a flat machine-readable outcomes ledger (`site/src/data/outcomes.json`) listing every match of every exported version with `id`, `version`, `match_kind`, `players`, `winner_role`, `status` (`rated` | `void` | `excluded_rules` | `excluded_settings`), `reason`, `tags`, `seed`, `draft_indices`, and each draft's replaced-slot, item/move-fix and `normalised` counts — and never unlink excluded/voided match files from `site/src/data/matches/`.
 2. **Board-scoped stats & fixed `model_stats()` (`site.py:154-208, 395-459, 504-520`):**
    - Filter `model_stats()` to **rated non-void matches** (`void_reason(m) is None`) for leaderboard metrics (`autopilot_rate`, `model_error_rate`, `infra_error_rate`, `hallucinated_move_rate`, `tokens_per_turn`, `cost_per_game_usd`), exporting `void_games` separately.
-   - Include `batch:` turns in `tokens_per_turn` (line `166` currently drops them, which would export 100%-batched `c6` models as `tokens_per_turn: null` and `"free"`). Report both actual billed cost and normalized direct list-price cost (or tag batched cost clearly), and exclude `:free` historical turns when computing paid cost for models that migrated off `:free` (e.g., `gemma_4_31b`).
+   - Include `batch:` turns in `tokens_per_turn` (line `166` currently drops them, which would export 100%-batched `c6` models as `tokens_per_turn: null` and `"free"`). Report both actual billed cost and normalized direct list-price cost (or tag batched cost clearly), export cost as `None`, never `0.0`, when no game was priced (`site.py:198`), show `—` for decision models' tokens, and exclude `:free` historical turns when computing paid cost for models that migrated off `:free` (e.g., `gemma_4_31b`).
    - Compute board-scoped `provider`, `model`, `quantization`, `upstreams` (observed upstream mix), `model_error_rate`, `infra_error_rate`, `tokens_per_turn`, `cost_per_game_usd`, `repaired_draft_share`, and `excluded_count` inside `_board_rating()`, and mirror them in `site/src/content.config.ts:93-96`.
    - Label API models with no local quant as `"provider-served"` (with observed upstreams listed) rather than asserting `"unquantized"`.
    - Scope top-level `models.json` fields (`rating`, `ci_low`, `ci_high`, `games`, `wins`, `losses`, `win_rate`, `autopilot_rate`, `tokens_per_turn`, `cost_per_game_usd`, `quantization`, `provider`, `model`) to `main_id` (the primary live bench's main board), never an all-versions union or `boards[0]`.
 3. **Remove cross-format `Overall` pooling (`src/rotomarena/config.py:531-551`):**
    - Delete the pooled `overall` and multi-format `category` board generation in `AppConfig.boards()` outright (no `aggregate_boards` flag). Every leaderboard rates a single format and frozen ruleset version.
 4. **Separate infra failures from model errors & rename `"Halluc."` (`site/src/components/LeaderboardTable.astro:50,72`):**
-   - Rename the `"Halluc."` column to **`Fallback`** (rendering `model_error_rate` + `infra_error_rate` breakdown in its tooltip: `invalid`, `parse_error`, `length` vs. `api_error`, `timeout`, `error`).
+   - Rename the `"Halluc."` column to **`Fallback`** (rendering `model_error_rate` + `infra_error_rate` breakdown in its tooltip: `invalid`, `parse_error`, `length` vs. `api_error`, `timeout`, `error`), with the share of turns answered on a second attempt.
    - Display local quantization badges (`PQ2_0`, `MXFP4`, `Q4_K_M`, `Q8_0`) directly beside model names on the leaderboard row using existing `quantTitle()` (`site/src/lib/data.ts:121-130`).
+   - The export and `site/src/content.config.ts` carry three ratings (`main`, `mirror`, `own_team`) under explicit keys; Zod drops unknown keys without an error, so the build passing is not the check (§5).
 
 **Acceptance criteria:**
 - `site/src/data/matches/*.json` contains `tags`, `ruleset`, `seed`, `input_log`, and per-turn token/finish/upstream fields.
@@ -99,16 +109,16 @@ Fixes `Reviewability` (`Partial → Full`), eliminates cross-version stat/quanti
 3. **Add a dry, version-generated `/methods` benchmark card + update `paper.mdx`, `faq.astro`, and `changelog.mdx`:**
    - Keep `paper.mdx`'s humorous voice intact while fixing all stale factual sentences (format, simulator engine, full log + `<notes>`, 6 drafts, dual-ladder scoring, actual anchor, scoped "among the models tested" wording).
    - Add a structured **`/methods` page** generated from `meta.json` and `data/rulesets/<version>.json` that explicitly covers every Epoch Rubric v1 Section 1–3 item:
-     - Exact ruleset, format, prompts, and **per-model effective settings table** (requested budget/cap, provider routing, batch flag, observed upstreams, quantization, temperature sent).
+     - Exact ruleset, format, prompts, and **per-model effective settings table** (requested budget/cap, provider routing, batch flag, observed upstreams, quantization, temperature sent) and each model's **realised thinking** (median, 90th percentile, share of turns at or over the budget, share answered on a second attempt).
      - **No-tools player-view construct (Rubric 2.3):** Explicitly state that single-request play from Showdown's player UI without damage calculators or external tools is the intentional capability under test.
-     - **Dual-ladder construct (`Own-Team` vs. `Mirror` vs. 50/50 `Main`)** and **Multi-architecture scaffold disclosure (Section 3):** Document LLM vs. System-1 decision-model interfaces honestly (including `draft_decisions.py` preset spreads, clause filtering, chunking, and zero `<notes>`).
+     - **What each column is (WS 2.2):** `Own-Team` is draft and play; `Mirror` is play with known sets, on the model's own drafts against bots; `Main` is their mean and counts play in both halves. No column isolates drafting; drafting has no chance or bot baseline; the bots never play each other; PokéChamp plays from revealed moves while the model is told its sets. `Own-Team − Mirror` with its interval. The anchor (`gpt_oss_20b = 1500` on both ladders, which fixes its draft effect at zero). The resolution (about ±160 on `Main` at 42 games: tiers, not neighbours), and that intervals don't include draft-to-draft variance. **Multi-architecture scaffold disclosure (Section 3):** Document LLM vs. System-1 decision-model interfaces honestly (including `draft_decisions.py` preset spreads, clause filtering, chunking, and zero `<notes>`).
      - **Contamination statement (Section 3):** Public environment and published transcripts are inherent; fresh drafts and seeds per version bound memorization, and known benchmark-trained models (`laya_rotomarena`) are disclosed/separated.
      - **Draw/stall/forfeit semantics (Rubric 2.1):** Document Showdown turn limits/endless-battle clause, draw = `0.5`, fallback policy, and infra-void vs. model-fallback separation.
-     - **Three-category exclusions table** derived from data + config: (a) *Failed / DNF* (budget/truncation/autopilot failure with recorded stats), (b) *Withdrawn / Deprecated*, and (c) *Not run (cost cap)* (e.g., `gpt_6_astra`, `claude_fable_5_1`).
+     - **Exclusions table** derived from data + config: (a) *DNF (fault rate)* and *DNF (no legal team)*, with recorded stats and transcripts, (b) *Withdrawn / Deprecated*, and (c) *Not run (cost)* (e.g., `gpt_6_astra`, and any model the check run priced over the per-entrant ceiling). Models run on API credits are marked as such, with the provider that issued them. Beside it, what was pre-registered before game one: the cap, both formulas, the thresholds, the roster and its inclusion rule, the stop rule.
    - Complete `site/src/pages/changelog.mdx` through `s4`, `c1`–`c5` archival, and `c6` launch.
 4. **Reproducibility & audit verification:**
-   - Add a committed local-model manifest (`data/local_models.json` or section in `config.yaml`) listing exact GGUF Hugging Face repos, quant filenames, and verified `llama-server` flags (`--ctx-size`, `--parallel`, `--reasoning-budget`, temperature) alongside `scripts/serve_local_llamacpp.ps1` so external auditors never depend on the private `local_llm.gen` script.
-   - Add **`scripts/verify_audit.py`**: imports `rotomarena.rating.compute_ratings` directly (avoiding a drifting duplicate solver), reads `site/src/data/` (`outcomes.json`, `matches/*.json`, `models.json`, `meta.json`), verifies every match/void/exclusion count and point rating within `0.1` Elo (and CIs within stated tolerance), and computes both the **Combined vs. LLM-only sensitivity check** and **repaired-team sensitivity check**.
+   - Add a committed local-model manifest (`data/local_models.json` or section in `config.yaml`) listing exact GGUF Hugging Face repos, quant filenames, and verified `llama-server` flags (`--ctx-size`, `--parallel`, `--reasoning-budget`, temperature) and a `scripts/serve_local_llamacpp.ps1` (to be written) so external auditors never depend on the private `local_llm.gen` script.
+   - Add **`scripts/verify_audit.py`**: reads `site/src/data/` (`outcomes.json`, `matches/*.json`, `models.json`, `meta.json`), verifies every match/void/exclusion count, recomputes both ladders, `Main` and its interval, and checks point ratings within `0.1` Elo. It checks the solver with about twenty independent lines of logistic regression (importing `rotomarena.rating.compute_ratings` alone would catch no solver bug), refits with a different anchor to show ranks don't move, and computes the **Combined vs. LLM-only** check and a refit without the drafts that had flagged item/move fixes.
 
 **Acceptance criteria:**
 - `cd site && $env:NODE_OPTIONS="--max-old-space-size=6144"; pnpm run build` passes with zero errors and zero dead `/leaderboard/overall/` links.
@@ -120,107 +130,147 @@ Fixes `Reviewability` (`Partial → Full`), eliminates cross-version stat/quanti
 ## 4. Phase 2: `c6` Ruleset, Harness Fixes & Dual-Ladder Launch
 
 ### Workstream 2.1: Pre-`c6` Harness, Drafting & Provenance Bug Fixes
-Fix all verified codebase and drafting bugs (including the `c5` audit findings across 144 drafts where only 93/144 passed on Attempt 1) before playing a single `c6` match:
+Fix all verified codebase and drafting bugs before playing a single `c6` match. The `c5` baseline over 144 drafts by 48 models: 93 legal on the first attempt, 6 repaired, 405 attempt records of which 48 ended `length` and 7 came back empty with `stop`; 16 of 48 models put no Mega Stone on any team; 6 of 11 decision models drafted three identical teams.
 
-1. **Overhaul drafting prompts & retry harness (`src/rotomarena/teams/draft.py`, `species_options.js`):**
-   - **Step-1 & Step-2 complete Champions rules (`draft.py:132-179`):** Move all Champions format rules — **Singles, level 50, bring 3 of 6, Mega Evolution (once per battle via species Mega Stone), no Terastallization, Item Clause (6 distinct items), Champions Stat Points (`0–32` per stat, `<= 66` total), and Champions' reduced item pool** — into **Step 1 (`DRAFT_SYSTEM_PROMPT`)** *and* **Step 2 (`BUILD_PROMPT`)**. Explicitly instruct Step 1: *"Pick base species names only (e.g., `Lucario`, not `Mega Lucario`); Mega Stones are equipped in Step 2."*
-   - **Make Stat Points, format, and Gen 9 traps unmissable in Step 2:**
-     - Add a prominent `CHAMPIONS STAT POINTS (NOT 252 EVs! Max 32/stat, 66 total)` callout right above the template with concrete spreads (`EVs: 32 Atk / 2 Def / 32 Spe`, `EVs: 32 HP / 32 Def / 2 SpD`).
-     - Show a **2-Pokémon example separated by a blank line inside ONE `<team>...</team>` block** with the full `Nature` suffix (`Jolly Nature`), explicitly warning *"Put all 6 Pokémon inside a single `<team>...</team>` block, separated by a blank line."*
-     - Warn that common Gen 9 staples (`Choice Band`, `Choice Specs`, `Heavy-Duty Boots`, `Rocky Helmet`, `Air Balloon`) are not in Champions, separate held items from Mega Stones in the prompt, and print each Mega-capable species' exact Mega Stone + Mega types/base stats/ability directly under that species (for both LLMs and decision models).
-   - **Preserve best/last valid `<team>` across retries (`draft.py:267-270`):** Never overwrite `last` with an empty/truncated reply so a `length` cutoff never wipes out earlier Stat Point or move fixes.
-   - **Cutoff & empty-reply retry handling:** Raise `draft_max_output_tokens` to `16384`; when a draft attempt hits `finish_reason == "length"`, retry at reduced/off reasoning (`thinking_budget=1024` or `reasoning="low"`). When a provider returns an empty `""`/`"\n"` reply with `finish_reason == "stop"`, retry up to 2–3 times with backoff as a transient API glitch without burning a legality attempt.
-   - **Targeted format diagnostics (`draft.py:188,313-326`):** Before falling back to raw Showdown errors, detect and explain: (a) multiple `<team>` blocks in one reply, (b) multiple `@`/`Ability:` headers merged without blank lines (*"Separate each Pokémon with a blank line"*), (c) bare nature words missing `"Nature"`, and (d) any EV > 32 or total > 66 (*"Use Champions Stat Points: max 32/stat, 66 total"*).
-   - **Fix `teams/species_options.js:23-24` illegal-option leak:** Filter candidate abilities and moves through Showdown's `validator.validateSet(...)` for the active format so the harness never advertises illegal Champions options (such as `Battle Bond` / `Greninja-Bond` or `Flip Turn` on Greninja).
-2. **Fix `teams/repair_team.js:79-82,129-130` Item Clause mutation bug:**
-   - Pre-populate `usedItems` from all valid non-repaired sets *before* iterating and assigning fallback items to broken sets, so repairing an early slot can never strip a valid item (e.g., `Leftovers`) from a later slot.
-3. **Tighten rule fingerprinting & ingest provenance (`src/rotomarena/rulesets.py`, `cli.py`, `server/manager.py`):**
-   - Pin Pokémon Showdown to an explicit git commit SHA in `server/manager.py` and record `showdown_commit` + `server.engine` in `current_rules()` for `c6` (optional `None` default so archived `s1`–`c5` never trigger `RulesChanged`).
-   - Tighten `same_rules()` (`rulesets.py:104-107`) to require exact key-set equality between `recorded` and `stored` for `c6+` (preserving the forgiving subset check strictly for archived `s1`–`c5`).
-   - Add `batch` to `PER_MODEL_RULES` (`rulesets.py:64`) and record resolved per-player inference config (`provider`, `model`, `quantization`, `reasoning_sent`, `temperature_sent`, `batch`, `local_ctx`) inside every match's `MatchPlayer` / `llm_metrics` (`client.py:372-385`, `schemas.py:10-40`) — logging `served_model = response.model` (not only `target_model`) and `temperature_sent = None` when stripped for Anthropic thinking (`batch.py:55-58`).
-   - Default ad-hoc `rotomarena battle` runs (`cli.py:379-474`) to a separate scratch output directory (`./runs_scratch`) unless explicitly pointed at an official run, so ad-hoc tests can never leak into `runs/`.
-   - Isolate `ladder relay` (`cli.py:675-695`, `dashboard/`, `llm/relay.py`) to write strictly into `./runs/exhibitions/` (unrated fun/human games only), and add a hard ingest exclusion in `versions_state()` (`ladder.py:108-118`) rejecting any match carrying a `relay` prefix tag (`relay:*`, `relay-finished-by-api:*`) — keeping `void_reason()` purely for in-game validity so `check_halt()` and `games_played()` are never conflated.
-4. **Fix battle prompt & parser edge cases (`prompts.py:549-573`, `direct_llm.py:97,230-266`):**
-   - Remove unqualified faster/slower speed verdicts in `prompts.py:549-573` when Choice Scarf, abilities, weather, or Mega Evolution could invert speed (show the stat range cleanly without misleading claims).
-   - Unify `bring_preview` (`direct_llm.py:230-266`) with strict `<decision>...</decision>` validation (no silent team-order backfill on truncated output).
-   - Fix retry-on-truncation (`direct_llm.py:97`, `client.py:412`): when Attempt 1 stops with `finish_reason == "length"`, run Attempt 2 at reduced reasoning (`thinking_budget=1024` or `reasoning="low"`) so retries emit `<decision>` instead of double-truncating and double-billing.
-   - Separate infrastructure failures (`api_error`, `timeout`, `error`) from model failures (`invalid`, `parse_error`, `length`) in `results.py:50-74`: retry transient infra faults, void a `c6` match if either side has `> 10%` infra failures, and tighten model `max_autopilot` from `0.5` to **`0.2`** for `c6` (as a per-version `LadderConfig` setting alongside per-version `provisional_games` and `precision`).
-5. **Fix `draft_decisions.py` diversity & Mega Stones (`teams/draft_decisions.py:134`, `llm/decisions.py`):**
-   - **Always filter out cross-species Mega Stones** so each species is only offered its *own* Mega Stone (eliminating dead equips like `Incineroar @ Pyroarite` or `Rotom-Wash @ Abomasite` seen on `clef`), and optionally attach Showdown one-line item/ability/move tooltips after running the `docs/TODO.md` cheap scratch A/B test.
-   - When `drafts > 1`, sample stochastically from the Choice probability distribution (with temperature/top-p and recorded seed) so decision models like `gpt_6_luna_decisions` draft `K = 6` distinct teams instead of 6 identical byte-for-byte copies.
-   - Shuffle option order with a deterministic seed before chunking (`llm/decisions.py:163-186`) to remove alphabetical bracket bias on `laya`/`solar_decide_flash`.
+1. **Draft prompts (`src/rotomarena/teams/draft.py`):**
+   - **Step 1 (`PICK_PROMPT`).** Item Clause already reaches it through `{clauses}` (`teams/format_rules.js:44-48`), and level 50 and bring-3 are in the system prompt (`draft.py:133-134`). What it lacks, and gets: Mega Evolution (once per battle, by the species' own Mega Stone), no Terastallization, Stat Points (`0–32` a stat, `<= 66` in all), and the legal item pool in place of the line `Banned items: none` (`draft.py:45`). Mark which legal species Mega Evolve (stone and Mega typing), give the legal list its own heading, and say *"Pick base species names only (e.g., `Lucario`, not `Mega Lucario`); Mega Stones are equipped in Step 2."*
+   - **Who plays the team.** Replace *"You will play this team yourself, against other players"* (`draft.py:36-37`) with the truth in `c6`: the model plays it against other models' teams, and rivals and three bots also play a copy of it in mirror games where every set is known.
+   - **Step 2 (`BUILD_PROMPT`).** A `CHAMPIONS STAT POINTS` callout above the template: one Stat Point is one point of the stat (not a quarter, as an EV is), at most 32 in a stat and 66 in all, with concrete spreads (`EVs: 32 Atk / 2 Def / 32 Spe`). List the 25 natures. Show a two-Pokémon example separated by a blank line inside **one** `<team>...</team>` block, with the full `Jolly Nature` form. Print each Mega-capable species' stone and its Mega's types, base stats and ability under that species, and keep held items apart from Mega Stones. No fixed list of Gen 9 items: the warning is built from the item the validator rejected (the earlier list named one item never seen in `c5` and missed two that were).
+   - Bump `PROMPT_VERSION` and word the two steps differently (`draft.py:166` asserts a single match).
+2. **Reading the answer, diagnostics and retries (`draft.py`):**
+   - **Extraction.** Strip `<thought>` first. When a reply holds several complete `<team>` blocks, take the last.
+   - **Two lossless normalisations, and no others:** a blank line before each `Name @ Item` header, and a bare nature word read as `<word> Nature`. Each attempt that needed one records `normalised: true` with the raw answer; the flag is exported and is never counted as a repair. The retry diagnostics stay.
+   - **Diagnostics before raw Showdown errors:** (a) several `<team>` blocks, (b) sets run together without blank lines, (c) a bare nature word, (d) a Stat Point over 32 or a total over 66, with Showdown's own "508 EVs" line suppressed when (d) fires, (e) the rejected item named.
+   - **Keep the least-broken team.** The team carried into the retry message and into repair is the attempt with the fewest validator problems, at `draft.py:334` (today: the last attempt with any `<team>`) and in Step 1's same pattern (`draft.py:296-300`). A cut-off or empty reply never replaces it.
+   - **Cut-off and empty replies, the same in both steps.** `draft_max_output_tokens: 16384`. A reply that ends `length` is retried at the same settings (no reduced-thinking retry; WS 2.3). An empty reply with `finish_reason == "stop"` is retried at most twice without using a legality attempt, and each such retry is recorded, since they lower the measured error rate.
+3. **`teams/species_options.js`:**
+   - Test options with legal witness sets on a **cloned** set (`validateSet` mutates its argument and needs a whole set). Fixtures: `Battle Bond` is not offered on Greninja; Greninja with `Flip Turn` **is** legal (the earlier plan had this example wrong).
+   - Add each Mega forme's stone, types, base stats and ability (the helper holds none today).
+   - Drop species-locked items (e.g. `Light Ball`) and off-species Mega Stones from what both LLMs and decision models are offered.
+   - Store the options text's hash and the prompt's provenance (`PROMPT_VERSION`, repo commit) with every draft attempt.
+4. **Repair (`teams/repair_team.js`) and which drafts are rated:**
+   - **First-holder rule** for items and species: reserve what the valid sets hold before any filler is chosen. (A blanket pre-fill of `usedItems` would make every set find its own item taken at `repair_team.js:79`; the species set has the same order bug at `:109-112,129`.)
+   - Seed repairs by draft index (`draft.py:299,335` seed by the model's name, which gave one model the same five fillers in all three `c5` drafts). Record how many Pokémon were replaced and how many item- or move-level fixes were made.
+   - Refuse to play a team the validator still rejects after repair (`draft.py:333-340` logs it and plays).
+   - **A draft with a replaced Pokémon is not rated and not played.** Item- and move-level fixes are allowed and flagged. A model with fewer than three legal drafts is listed as *"DNF (no legal team)"*; one with three to five rotates over those it has.
+5. **Fingerprint, freeze and provenance (`src/rotomarena/rulesets.py`, `cli.py`, `server/manager.py`, `llm/`):**
+   - Pin Pokémon Showdown to a commit SHA and **fetch that commit** (`server/manager.py:141` clones with `--depth 1`, which can't check out an older one); tie the dex text in `data/dex/` to it; record `showdown_commit` and `server.engine` in `current_rules()`.
+   - Extend `current_rules()` (`rulesets.py:35-52`) to hash the code that writes prompt text (the state formatter with the mirror note and speed line in `llm/prompts.py`, the retry messages, the draft diagnostics, and the three JS helpers `format_rules.js`, `species_options.js`, `repair_team.js`) and to hold the scoring settings: the infra-void thresholds, the fault-rate threshold, the rotation rule, sampling settings, game targets and price tiers.
+   - Exact key-set equality between `recorded` and `stored` for `c6+` (the forgiving subset check stays for archived `s1`–`c5` only).
+   - **Per-model rules are frozen too.** Store them in `data/rulesets/c6.json` (`register()` drops them from the comparison and never updates the stored file, `rulesets.py:96`, which is how `c5.json` lost three exceptions), check every draft against the per-model rules it was made under, and have `teams draft` call `register()` (its only call today is `cli.py:571`). Record `batch` and local context per model as their own map (adding `batch` to `PER_MODEL_RULES` would do nothing: that tuple filters ruleset keys).
+   - **`c6` takes no amendment.** Any rule change is `c7`.
+   - **If the model a provider serves changes mid-run** (`served_model` or the pinned upstream differs from the model's first games), that model's games stop; what it played stays rated and its row is marked *"incomplete: served model changed"*.
+   - **Published before game one:** the hash of `c6.json`, the hash of every draft, and the repo commit.
+   - **Per-attempt record.** A turn's two attempts are summed today, keeping only the last one's `finish_reason` and `upstream` (`llm/schemas.py:26-40`). Keep each attempt's finish reason, upstream, served model and the thinking setting sent. Capture `served_model` from `response.model` (`client.py:383` stores the requested slug). Add `length` as a decision source (`telemetry/breadcrumbs.py:14` has none). Record `temperature_sent = None` when it is stripped for Anthropic thinking (`batch.py:55-58`).
+   - Ad-hoc `rotomarena battle` runs default to `./runs_scratch`; the batch heartbeat follows `telemetry.output_dir` (`llm/batch.py:27` writes to `runs/live` whatever the config).
+   - `ladder relay` writes only to `./runs/exhibitions/`, and `versions_state()` (`ladder.py:108-118`) rejects any match with a `relay` tag.
+6. **Battle prompt, parser and what counts (`llm/prompts.py`, `agents/direct_llm.py`, `results.py`, `ladder.py`):**
+   - `speed_line()` (`prompts.py:52-73`) already compares against the possible range and hedges. Add what it misses: Choice Scarf, speed abilities, weather, Tailwind, a Mega Evolution this turn.
+   - `bring_preview` (`direct_llm.py:230-266`) validates `<decision>...</decision>` strictly, with no silent team-order backfill on a cut-off answer.
+   - **The second attempt uses the same settings as the first, for every model.**
+   - **Games a model spoils count.** A turn that ends in the default move after two attempts (`invalid`, `parse_error`, `length`) is the model's play, and the game is rated. `max_autopilot` no longer voids a `c6` game. (At `0.2` on `c5` it voided three more games than at `0.5`, and the failing side had lost all three.)
+   - **Only infrastructure failures void a game:** a side with at least two infra-failed turns (`api_error`, `timeout`, `error`) that are also over 10% of its non-forced decisions. One failed turn in a nine-decision game is not enough (the median `c5` side makes 10). Transient infra faults are retried first, and `check_halt` names infra culprits (`ladder.py:212` names them by autopilot only).
+   - **Fault rate.** A model's fault rate is the share of its non-forced decisions that end in a default move. Past the published threshold (WS 2.3) it is withdrawn as *"DNF (fault rate)"*.
+7. **Decision models' drafts (`teams/draft_decisions.py`, `llm/decisions.py`):**
+   - Put Champions' build rules in what they read (`draft_decisions.py:94` sends only the system prompt today), and offer each species only its own Mega Stone and no item locked to another species (`draft_decisions.py:133-134` offers every item for every species).
+   - Shuffle option order with a deterministic seed before chunking (`llm/decisions.py:163-186`).
+   - **Whether to sample the six drafts is decided by a scratch test** (§5): sampling from the choice distribution, species-only sampling at low temperature, or keeping the argmax team and showing the duplicates. The setting is pre-registered before the drafts are made.
 
 ---
 
-### Workstream 2.2: `c6` Dual-Ladder Design (`Main 50/50`, `Mirror Elo`, `Own-Team Elo`) & Control Bots
+### Workstream 2.2: `c6` Two Ladders (`Main`, `Mirror Elo`, `Own-Team Elo`) & Control Bots
 
-**Goal:** Zero maintainer-invented teams; include all three control bots (**PokéChamp**, **Max Damage**, **Chimps at the Zoo**) as real rated competitors on the **Mirror Elo** ladder; combine Own-Team and Mirror play cleanly in a **50/50 Main Rating** where bots show `—`.
+**Goal:** Zero maintainer-invented teams; the three control bots as rated competitors on the **Mirror** ladder; three numbers that are each described as what they measure.
+
+| Number | What it measures | What it does not |
+|---|---|---|
+| `Own-Team Elo` | Draft, bring three and play, against others doing the same, sets hidden | Drafting apart from play; anything about bots or chance (no bot is on it) |
+| `Mirror Elo` | Bring three and play when both sides hold the same six and are told so; the only scale with the bots | It is not draft-free: bot mirrors use the model's own drafts. Hidden-information play |
+| `Main Rating` | The mean of the two. Play counts in both halves, so it is play plus half the draft effect | A drafting/battling split; a win probability; any bot or chance reference (bots show `—`) |
+
+No column isolates drafting, and drafting has no bot or chance baseline (Chimps is a floor for play only). `Own-Team − Mirror`, centred on the field's mean and shown with its interval (about ±250 to ±315 at these counts, so it separates only the extremes), goes on `/methods` and a Drafts view, **not** on the main table.
 
 **Changes:**
-1. **Register all three control bots (`config.yaml`):**
-   - `pokechamp` (`type: "pokechamp"`, `role: "control"`, pinned `agent_versions`)
-   - `max_damage` (`type: "max_damage"`, `display_name: "Max Damage"`, `role: "control"` — already wired in `factory.py:290`)
-   - `random_ai` (`type: "random"`, `display_name: "Chimps at the Zoo"`, `role: "control"`)
-2. **Explicit `match_kind` & uniform open-team-sheet mirror prompt:**
-   - Add `match_kind: Literal["own_team", "mirror"] = "own_team"` to `MatchTelemetry` (`src/rotomarena/telemetry/breadcrumbs.py:66-85`) and pass it explicitly from `ladder.py` → `MatchRunner.run_single_battle()`.
-   - Update `create_players()` (`src/rotomarena/agents/factory.py:325-329`) to set `mirror_of` on **both** players whenever `match_kind == "mirror"` — whether `Model vs. Bot` **or** `Model vs. Model` — and **never** from `cfg.role == "control"` alone. Every mirror match in `c6` is then an identical open-team-sheet game. *(Document on `/methods` whether PokéChamp's 1-turn minimax search reads opponent sets or uses standard battle state.)*
-3. **Two separate Bradley-Terry fits + 50/50 composite `Main Rating` (`src/rotomarena/rating.py`, `ladder.py`, `export/site.py`):**
-   - In `versions_state()`, keep `pair_games` keyed by `(frozenset((p1, p2)), match_kind)` over **all** valid matches so `round_robin()` and `place()` accurately track both own-team and mirror set completion without ever infinite-looping.
-   - Fit two independent Bradley-Terry models, **both anchored to `gpt_oss_20b = 1500`** (an own-team model that plays both ladders heavily):
-     - **`own_team_ratings`**: fitted strictly on `match_kind == "own_team"` outcomes (LLMs + Decision models; bots have `None` / `—`).
-     - **`mirror_ratings`**: fitted strictly on `match_kind == "mirror"` outcomes (`Model vs. Model` mirrors + `Model vs. PokéChamp / Max Damage / Chimps`). **All 3 bots receive full Elo ratings and 95% CIs on this scale.**
-   - Compute **`main_rating = (own_team_elo + mirror_elo) / 2`** for every contestant that is ranked on both ladders (bots show `—`). Compute its 95% CI via **joint lockstep bootstrap** (in each bootstrap replicate `s`, refit both BT models and compute `(own_s + mirror_s) / 2`), guaranteeing exact 50/50 weighting regardless of whether a model played 24 or 90 own-team games.
-   - Also compute an **LLM-only refit** of both `own_team_ratings` and `mirror_ratings` (excluding `type == "decision"` matches, `<0.2s` CPU) and export it alongside the combined ratings for transparency and `scripts/verify_audit.py`.
-4. **Mirror + Own-Team schedule (`src/rotomarena/ladder.py`):**
-   - **Own-team schedule:**
-     - Cheap/free `everyone` models play full own-team round robin (`3` or `6` games/pair).
-     - Paid `neighbours` models start with **3 free/cheap own-team placement bridges** spanning the ladder (weak local + mid `gpt_oss_20b` + strong free/cheap API model = `9` own-team games) to triangulate `Own-Team Elo`, then play interleaved `neighbours()` sets (one set per model round-robin, not exhausting capped opponents sequentially) up to `>= 24` own-team games.
-   - **Mirror schedule:**
-     - Every contestant plays mirror games against all 3 bots (**`6` vs. PokéChamp** — 1 per draft; **`3` vs. Max Damage**; **`3` vs. Chimps** = `12` bot mirrors; bot side is free) **plus** model-vs-model mirror pairs (`2` games per mirror pair: Game 1 both use `A`'s draft, Game 2 both use `B`'s draft; `>= 6` model-vs-model mirrors for paid `neighbours` models against nearby Mirror-Elo rivals = `~18` mirrors total per paid model).
+1. **Control bots (`config.yaml`, `agents/heuristic.py`):**
+   - `pokechamp` and `random_ai` ("Chimps at the Zoo") are registered already. Pin both in `agent_versions`, and seed Chimps' random choices per match.
+   - `max_damage` is new: a registry entry (`factory.py:290` only constructs it), Mega Evolution when it is available (`heuristic.py:60` passes `terastallize` and never `mega`), a deterministic team preview of its own (it has none, so poke-env sends a random order, `player.py:705`), and a pinned `agent_versions` entry.
+   - **PokéChamp is not changed for `c6`:** it plays from revealed moves and does not read the shared sets (nothing under `search/` or `agents/pokechamp.py` reads `mirror_of`). The model is told the bot holds its exact sets. This asymmetry is stated beside any PokéChamp headline and on `/methods`.
+   - The bots never play each other (control pairs are left out of the schedule, `ladder.py:395-397`); `/methods` says so.
+2. **`match_kind` and the mirror note:**
+   - Add `match_kind: Literal["own_team", "mirror"] = "own_team"` to `MatchTelemetry` (`telemetry/breadcrumbs.py:66-85`), pass it from `ladder.py` to `MatchRunner.run_single_battle()`, and carry it through `Outcome`, `games_between` and every `state.games()` call (a dozen call sites read it with no kind today).
+   - `create_players()` (`agents/factory.py:325-329`) sets `mirror_of` on both players whenever `match_kind == "mirror"`, never from `role == "control"` alone; `set_teams` (`ladder.py:286-292`) picks the mirrored draft by `match_kind` too.
+   - **Two note texts**, replacing today's single one (`llm/prompts.py:385-391`: *"a scripted control bot, not a language model. Its six are an exact copy of your team"*): one for a bot opponent and one for a model opponent. Neither calls a model a scripted bot, and each says whose draft both sides hold (the model's own, or the opponent's). Neither names the opponent.
+   - In a mirror the prompt shows the built sets of all six shared Pokémon (today only the three the player brought, `prompts.py:520-523`).
+   - The note changes the battle prompt, so it lands before the freeze, with a test of both texts.
+3. **Two Bradley-Terry fits and their mean (`src/rotomarena/rating.py`, `ladder.py`, `export/site.py`):**
+   - `versions_state()` keeps `pair_games` keyed by `(frozenset((p1, p2)), match_kind)`.
+   - Two independent fits, both anchored to `gpt_oss_20b = 1500` so `Main` stays on one scale: `own_team_ratings` on own-team games (bots `—`) and `mirror_ratings` on mirror games (all three bots rated, with intervals). `/methods` states that this fixes GPT-OSS's draft effect at zero and that ranks don't depend on the anchor.
+   - `main_rating = (own_team_elo + mirror_elo) / 2` for every contestant on both ladders. Its interval is taken per bootstrap replicate over both fits, which needs `rating.py` to return samples (it returns percentiles, `rating.py:112-120`).
+   - The bootstrap stays parametric for `c6` (`rating.py:112-113`: resampling real games gives an unbeaten model no width). The intervals therefore don't include draft-to-draft variance, and `/methods` says so. A draft-cluster bootstrap is deferred past `c6` (it needs a coverage test first).
+   - A one-solver joint Play/Draft fit is **not** built: with a free draft term per model it gives the same numbers as these two fits (checked on synthetic games, within 0.0001 Elo).
+   - Export an LLM-only refit of both ladders beside the combined ratings.
+4. **Schedule (`src/rotomarena/ladder.py`): fixed game counts per kind, by price tier.** The tier comes from the cost per game measured in the check run (WS 2.3), by the rule published before game one, and is not changed by hand afterwards.
+
+   | Tier | Own-team | Mirror | Total |
+   |---|---|---|---|
+   | Free (local models, free endpoints) | Round robin with the rest of the free tier at 3 games a pair; the slow local models (`bonsai_2_27b`, `ornith_1_5_35b_a3b`) by neighbours | 6 PokéChamp, 2 Max Damage, 2 Chimps, 8 against models | at least 42 |
+   | Paid, under $0.20 a game | 3 bridge games (one against each of three named bridges, on three different drafts) + 7 neighbour sets of 3 = 24 | 6 PokéChamp, 2 Max Damage, 2 Chimps, 8 against models (4 pairs) = 18 | 42 |
+   | Very expensive, $0.20 a game or more | 3 bridge games + 5 neighbour sets of 3 = 18 | 6 PokéChamp, 2 Max Damage, 2 Chimps, 2 against models (1 pair) = 12 | 30 |
+
+   - Fewer games widen a model's interval without biasing its rating: about ±156 on a ladder at 42 games and ±185 at 30, from `c5`'s widths. That is a ranking of tiers, not of neighbours, and the board and `/methods` say so.
+   - A model-against-model mirror pair is two games: one on each side's draft.
+   - Sets are 3 games (`games_per_set` is 4 today, `config.yaml:263`). A wave is one set per model across several models (`neighbours()` takes one model at a time, `ladder.py:429`).
+   - Caps, counts and provisional thresholds are per kind, with these values, in place of `ladder.precision`.
+   - Every contestant plays the three bots whatever its cost estimate: `control_opponents` drops them for a model estimated over $2 a game (`ladder.py:128-140`, reached only from `ladder place`), and the estimate takes half the output cap (`costs.py:46`).
+   - The three bridges are named in `c6.json`, and none is a free endpoint for a batched model.
 5. **Leaderboard UI (`LeaderboardTable.astro`, `LeaderboardBoard.astro`, `index.astro`, `CostRatingChart.astro`):**
-   - Columns on the main `c6` table: `# | Model | Main Rating (50/50) | Mirror Elo | Own-Team Elo | Games (Own/Mirror) | Fallback | Tokens/turn | Cost/game`.
-   - Clicking **Mirror Elo** sorts the table with PokéChamp, Max Damage, and Chimps right in line with the models so readers immediately see who outplays each bot.
-   - Keep `Structure: all | LLM | System-1 | bot` filters intact (defaulting to `all` so LLMs, Decision models, and the 3 bots' Mirror Elos are all visible, with `LLM` filter toggling cleanly and showing the LLM-only sensitivity note).
-   - Keep `provisional` models (`own_games < provisional_own` or `mirror_games < provisional_mirror`) in the fit and shown clearly with unnumbered `—` rank and dimmed CI bars until they complete placement.
-   - Homepage headline (`index.astro`): *"N of M models out-rate PokéChamp in mirror battles (exact same team)."*
+   - Main table: `# | Model | Main | Mirror Elo | Own-Team Elo | Games (Own/Mirror) | Fallback | Tokens/turn | Cost/game`. No "50/50" label anywhere.
+   - Sorting by **Mirror Elo** puts PokéChamp, Max Damage and Chimps in line with the models; bot reference lines appear on the Mirror view only.
+   - `Structure: all | LLM | System-1 | bot` filters stay (default `all`).
+   - `provisional` models (`own_games < provisional_own` or `mirror_games < provisional_mirror`) stay in the fit, shown with no rank number and dimmed interval bars.
+   - Homepage headline (`index.astro`): *"N of M models run have a Mirror rating whose interval clears PokéChamp's"*, with the count on point ratings beside it and the sentence that the model is told the bot's sets while the bot plays from revealed moves. (On `c5`: 15 entries above PokéChamp's point rating, 2 with intervals clear of its interval.)
 
 ---
 
-### Workstream 2.3: `c6` Elicitation Policy, Budget Table & Pre-Flight Qualification
-Replaces the rejected `reasoning: "medium"` + `thinking_budget: null` proposal with a cost-bounded, VRAM-safe policy verified before freezing `c6`.
+### Workstream 2.3: `c6` Thinking Policy, Check Run & Budget
 
-1. **Pre-freeze ablation (`~$2–$4` total on scratch config):**
-   - Run a small PokéChamp ablation on 3–4 models (including **Gemini 4 Hydrogen** and **Gemini 4 Neon**, plus `qwen3_8_flash` / `deepseek_v4_1_flash`) testing `thinking_budget: 4096` vs. `8192` vs. uncapped inside `max_output_tokens: 16384`.
-   - **Primary `c6` setting (if Hydrogen/Neon honor `max_tokens`):** Explicit `thinking_budget: 8192` (or `4096` if ablation shows zero gain at 8k) inside `max_output_tokens: 16384` (`draft_max_output_tokens: 16384`), `provider_routing` pinning compliant OpenRouter upstreams where available, and local `llama.cpp` at `--ctx-size 16384` + `--reasoning-budget 4096/8192` with `max_parallel_games: 1` for 35B MoE models (`ornith_1_5_35b_a3b`) so KV cache stays safely inside `12.5 GB` VRAM (`vram_budget_gb: 12.5`).
-   - **Fallback `c6` setting (only if Hydrogen/Neon ignore `max_tokens` like Argon did):** Single uniform `max_output_tokens: 16384` total cap, no `thinking_budget`, provider-default reasoning, and strict pre-flight cost qualification.
-   - Export realised `reasoning_tokens` (median, p90, max, `% > budget`) per model on `/methods` so upstream compliance is 100% transparent.
-2. **Pre-flight qualification & dollar cap (replaces paid 6-game DNFs):**
-   - Before admitting any paid model to `c6`, run a curated **5-state calibration probe** (draft pick, draft build, team preview, mid-game turn, long late-game turn) logging actual `reasoning_sent`, `temperature_sent`, `served_model`, `upstream`, `finish_reason`, and projected `cost_per_game_usd`.
-   - Enforce a pre-registered **cost gate** (e.g., `max_projected_entry_usd`, budgeted for `24 own-team + 18 mirror = 42` games plus 6 drafts) and a **truncation gate** (if `> 20%` of calibration turns truncate even after reduced-reasoning retry). Models failing the cost gate are listed publicly under *"Not run (exceeds solo budget)"*; models failing truncation are listed under *"DNF (failed turn cap)"* with calibration transcripts saved.
-   - Keep `batch: true` **only** for verified 50%-discount fast providers (Anthropic & OpenAI), with multi-opponent wave batching in `neighbours()` (launch 3 neighbour sets in parallel per wave instead of 1 set serially).
-3. **Curated `c6` roster & budget (`ladder.ceiling: {c6: N}`):**
-   - Start `c6` with `ladder.ceiling: {c6: 6}` check run against free opponents before lifting caps, per `AGENTS.md`.
-   - Budget by **dollars per entrant** rather than spreading thin 9-game stubs across 40 models: curate ~20–25 models that can each afford the full settled target (`>= 24` own-team + `>= 18` mirror games; e.g., local + free APIs + cheap/mid APIs + budgeted flagships like Gemini 4 Hydrogen/Neon, GPT-6.1/6.2 Sol, Claude Sonnet/Opus 5.5 via Batch API), and publish a pre-run cost/wall-clock estimate table before lifting the ceiling.
+1. **One thinking rule for every model, none set by hand:**
+   - **Battles:** `thinking_budget: 4096` inside `max_output_tokens: 8192`, as `c5` played. **Drafts:** the same thinking setting inside `draft_max_output_tokens: 16384`.
+   - **No provider-default fallback** (the setting `c5` left on 13 Oct), and no `thinking_exceptions` entry chosen by hand. How a budget becomes a request is one mechanical mapping per API style (`llm/client.py:258-281`): a token budget where the provider takes one, an effort from the budget's share of the cap where it takes an effort (50% reads as medium, `config.yaml:116-127`), chat-template switches and a server-side budget for `llama.cpp` (`local_servers.py:149-164`).
+   - **No gate on realised thinking.** The cap is the one limit every provider enforces. Some upstreams ignore the budget and think to about 7,000 tokens inside the same cap; they are not excluded. Each model's realised thinking (median, 90th percentile, share of turns at or over the budget) and its share of turns answered on a second attempt are published beside its rating and on `/methods`, and the unevenness is stated as a limitation. On `c5`, at these same numbers, four of the five upstreams that ran past the budget still answered inside the cap (default moves on 0% to 3.8% of turns); the fifth is the fault-rate case below.
+   - **Local context** is sized as the longest prompt (measured on a 20-turn game) plus the battle cap, and for drafts as the draft prompt plus the draft cap, with parallel slots cut to fit the GPU; `--reasoning-budget 4096`. `--ctx-size 16384` cannot hold a 16,384 draft answer, and `vram_budget_gb` (`config.py:433`) governs which two models stay loaded, not this. The value is set by the smoke test (§5), not here.
+2. **Scratch measurement before the freeze (cheap, on a scratch config, registered models only):** it decides nothing about admission. It is for (a) the per-family table of realised thinking that `/methods` publishes, (b) checking what each effort-based provider does with the draft request, where 4,096 of 16,384 would read as a lower effort than a battle turn's 4,096 of 8,192 (if it does, the draft request sends the battle pair's effort), (c) the cost estimate, and (d) registering `Gemini 4 Hydrogen`, `Gemini 4 Neon` and `GPT-6.2 Sol` with list prices, since none is in `config.yaml` or `models.json` today.
+3. **The check run is the gate, for every entrant (free, local and paid):**
+   - `ladder.ceiling: {c6: 10}`: a model's first games are its ten bot mirrors (6 PokéChamp, 2 Max Damage, 2 Chimps), which it plays anyway and which spend no other paid model's money. They run through the path the model will play (batch included) on its pinned upstream.
+   - **Judged once the model has at least 40 non-forced decisions**, on two published numbers:
+     - **Fault rate:** over 10% of non-forced decisions ending in a default move after the second attempt → *"DNF (fault rate)"*. First-attempt cut-offs are published and are not a gate. (On `c5` this withdraws `ling_3_1_flash` at 26% and keeps `minimax_m3` at 3.8%.)
+     - **Cost:** measured cost per game × the tier's game target, plus drafts, over the per-entrant ceiling or over what is left of the cap → *"Not run (cost)"*. A credit-funded model (item 4) skips this test; its cost is measured and published all the same.
+   - A model that passes keeps its check-run games as rated games. A model that fails has its games published and unrated. The same fault-rate threshold applies over the whole run: a model that passes it later is withdrawn as DNF, its games published and left out of the fit.
+   - The states, both formulas, the thresholds and the dollar figures are published before any `c6` game; every transcript afterwards, passed or failed.
+   - `batch: true` only for verified 50%-discount providers (Anthropic, OpenAI).
+4. **Budget and roster, pre-registered in `c6.json` or `/methods` before the first game:**
+   - **A cap of $60** on the maintainer's own spend for games, drafts and probes; a per-entrant ceiling of **$10**; the tier edge at **$0.20 a game** (the site's existing "very expensive" edge).
+   - **Credit-funded models are outside both dollar limits.** The rule is about who pays, not which lab: a model whose API use is covered by credits the maintainer holds doesn't draw on the $60 and isn't tested against the $10. For `c6` that is the Claude models (Anthropic API credits). Which models ran on credits, and whose, is stated on `/methods` and in the exclusions table; their cost per game is reported at list price like everyone's. Nothing else differs for them: same harness, same thinking rule, same fault-rate gate, and the game count still follows the price tier.
+   - 20 to 24 models, with the roster and its inclusion rule published; one `Gemini 4` model, not two, if they price in the top tier.
+   - The stop rule if money runs out: models are admitted in a published order, and one whose projected entry cost exceeds what is left is listed *"Not run (cost)"*; no admitted model's games are cut short.
+   - A pre-run cost and wall-clock table. Every review estimate put the local GPU stream, not dollars, as the limit on the run's length.
 
 ---
 
-### Workstream 2.4: `K = 6` Drafts, Non-Diagonal Rotation & Draft-Stability Reporting
-Fixes the verified diagonal-pairing and unplayed-draft bugs without GLMM or ad-hoc human-baseline over-engineering.
+### Workstream 2.4: `K = 6` Drafts, Draft Rotation & Draft Reporting
 
-1. **`drafts: 6` + independent non-diagonal draft rotation (`ladder.py:269-292,638-647`):**
-   - Each model drafts **6 independent teams** (divides 3-game sets and 24-game targets evenly).
-   - Replace lockstep `set_teams(..., game)` with deterministic pair-hashed offsets:
-     `idx_a = (pair_hash(a, b, match_kind) + game) % K_a`  
-     `idx_b = (pair_hash(b, a, match_kind) + game + game // K_b) % K_b`  
-     so every draft `1..6` plays equally across 3-game sets and across distinct opponent drafts (not diagonal `(i, i)`).
-   - For mirror games (`match_kind == "mirror"`), Game `g` uses `team_owner = a if g % 2 == 0 else b` (or the contestant's draft `(g % 6)` against a bot) so both sides alternate whose draft is mirrored and every draft is tested in mirrors too.
-   - Persist `draft_index` (`1..6`) and `team_hash` on `MatchPlayer` (`breadcrumbs.py:28-35`, `runner.py:113-118`).
-2. **Honest draft-stability uncertainty (no GLMM, no ad-hoc human baseline):**
-   - First, run a **free offline check on `c5`** (recovering `c5` draft indices via `scripts/laya/draft_ladder.py` / `battle_log.json`) to measure how much actual within-model draft variance widens CIs vs. the game-level parametric bootstrap.
-   - For `c6`:
-     - Show each model's **per-draft W–L record** and a **leave-one-draft-out Elo range** (6 refits dropping one draft at a time) on its model page and in `/methods` — directly showing whether a model's Own-Team Elo depends on one lucky draft.
-     - If the `c5` offline check shows large within-model draft variance, upgrade the `Own-Team Elo` CI to **Rubin's Bayesian (Dirichlet) cluster bootstrap** over each model's `K = 6` drafts (strictly positive weights `w > 0`, ~15 lines of NumPy, no zero-weight graph disconnects) and note in `/methods` that `rating.py:58-59` uses a weak `prior_draws = 1.0` regularizer.
-   - Defer human baselines (Rubric Section 3 explicitly accepts `Not established` and penalizes small ad-hoc human samples as `Poor implementation`).
+1. **Six drafts and least-used rotation (`ladder.py:269-292,638-647`):**
+   - Each model drafts **6 teams**.
+   - **Rotation:** a model's next game of a kind uses its least-used draft of that kind, ties broken by a fixed digest of `(model, opponent, match_kind, game)` (not Python's `hash()`, which changes per process). This replaces the pair-hashed offset formula, which kept one offset inside a pair and used a draft anywhere from two to six times.
+   - Bot mirrors cover all six drafts: PokéChamp one game on each; Max Damage and Chimps on four different drafts between them.
+   - In a model-against-model mirror the team's owner is decided apart from the side (`p1`/`p2`).
+   - Persist `draft_index` and `team_hash` on `MatchPlayer` (`breadcrumbs.py:28-35`, `runner.py:113-118`).
+2. **Draft reporting, as description:**
+   - Each model's per-draft W–L and a leave-one-draft-out Elo range on its model page and `/methods`. At 24 own-team games over six drafts a draft has four games, so these describe; they are not a stability test and say so.
+   - `Own-Team − Mirror` with its interval on `/methods` and the Drafts view (WS 2.2).
+   - `/methods` notes the weak `prior_draws = 1.0` regulariser (`rating.py:74`: virtual draws against a fixed strength 0).
+   - Deferred past `c6`: a draft-cluster bootstrap, and a PokéChamp-piloted draft league on `c6`'s frozen drafts (a rating for each team with no model's play in it; nothing in `c6` depends on it).
+   - Human baselines stay deferred (Rubric Section 3 accepts `Not established`).
 
 ---
 
@@ -228,19 +278,28 @@ Fixes the verified diagonal-pairing and unplayed-draft bugs without GLMM or ad-h
 
 All automated tests obey `AGENTS.md`'s free-model testing policy (**never use paid LLMs for automated tests**; use bots or `nvidia/nemotron-3.5-super-vl:free` on a scratch config).
 
-1. **Pre-freeze Diagnostics (free / cheap):**
-   - Run the free `c5` offline draft-variance script (`battle_log.json` / `draft_ladder.py` mapping) to check whether `c6` needs Dirichlet cluster CIs alongside leave-one-draft-out range.
-   - Run the `$2–$4` scratch ablation (4k vs. 8k vs. uncapped inside 16k) including Gemini 4 Hydrogen & Neon before locking `c6`'s `thinking_budget`.
-2. **Python Unit & Integration Tests (`uv run pytest`):**
-   - Extend `tests/test_ladder.py` (where existing ruleset & rating tests live) and add `tests/test_export.py` (new) + `tests/test_rating.py` (new):
-     - **Dual-ladder & anti-loop:** verify `versions_state()` keeps `(pair, match_kind)` counts intact (no infinite control loop), fits `own_team_ratings` and `mirror_ratings` separately, computes the 50/50 `main_rating` + joint bootstrap CI, gives bots `None` on Main/Own-Team and valid ratings on Mirror, and rejects `relay*` tagged matches without affecting `void_reason()`/`check_halt()`.
-     - **Export integrity:** verify board-scoped `model_stats()` excludes void matches, includes `batch:` turns in `tokens_per_turn`, exports `tags`/`ruleset`/`seed`/`input_log`/`draft_index`/per-turn fields, never deletes archived/voided match files, removes `overall`, and restricts `zero-token-wins` to `retracted`.
-     - **Harness & drafting bug fixes:** verify `teams/draft.py` Step 1 & Step 2 contain full Champions rules (Mega Evolution, Stat Points `32/66`, Item Clause, base-species-only pick rule, 2-Pokémon blank-line example); verify `draft.py` preserves the last non-empty team across cutoffs, retries empty `stop` replies without burning legality attempts, retries `length` cutoffs at reduced reasoning, and emits actionable blank-line / multi-`<team>` / missing-`Nature` / Stat-Point diagnostics; verify `species_options.js` excludes illegal Champions abilities/moves (`Battle Bond` / `Flip Turn` on Greninja); verify `draft_decisions.py` never offers cross-species Mega Stones and generates distinct teams across `K = 6`; verify `repair_team.js` never strips a valid later Pokémon's `Leftovers`; verify `factory.py` sets `mirror_of` iff `match_kind == "mirror"`; verify `same_rules()` rejects missing keys on `c6` while still passing stored `s1`–`c5` rulesets; verify `ladder.py` non-diagonal draft rotation visits all `K = 6` drafts across 3-game sets; verify `direct_llm.py` retries `length` cutoffs at reduced reasoning; verify `cli.py` `battle` defaults outside `runs/`.
-     - **Miniature end-to-end fixture:** run a synthetic multi-entrant `c6` schedule (own-team + mirror + all 3 bots + invalid/relay/infra-error matches) through `ladder` → `export-site` → `scripts/verify_audit.py`.
-3. **Scratch `c6` Live Smoke Test (free only):**
-   - Scratch config (`ruleset.version: "c6-smoke"`, `telemetry.output_dir: "./runs_smoke"`):
-     - Run `nvidia/nemotron-3.5-super-vl:free` vs. `pokechamp` (`mirror`), vs. `max_damage` (`mirror`), and vs. `heuristic` (`own_team`), verifying `draft_index`, `match_kind`, `mirror_of` prompt presence/absence, `reasoning_sent`, `temperature_sent`, `served_model`, and zero truncation.
+1. **Pre-freeze checks (free unless marked):**
+   - **Replay `c5`'s 405 recorded draft answers** through the new extraction, normalisation and diagnostics, offline: do they fire on what models actually wrote?
+   - **Loader check:** a unit test that `Nature: Jolly`-style lines and a `Stat Points:` line that pass Showdown's validator are not broken or zeroed by the Python loader (`teams/loader.py:223-224`).
+   - **Decision-model sampling:** scratch drafts of six on three or four decision models at each candidate setting (distinct teams, legality, cost in cents); then pre-register the setting.
+   - **Scratch measurement** of WS 2.3 item 2 (cheap, paid: realised thinking, the draft request's effort, cost).
+2. **Python Unit & Integration Tests (`uv run pytest`):** extend `tests/test_ladder.py` and add `tests/test_export.py` and `tests/test_rating.py`:
+   - **Two ladders:** `versions_state()` keeps `(pair, match_kind)` counts; two fits; `main_rating` and its per-replicate interval; bots `None` on Main and Own-Team and rated on Mirror; `relay*` matches rejected.
+   - **Scoring rules:** a game with model-fault default moves is rated; a game voids only at two or more infra-failed turns and over 10%; the fault-rate DNF at the threshold.
+   - **Export integrity:** void matches out of board stats; `batch:` turns in `tokens_per_turn`; unpriced cost is `None`, not `0.0`; per-attempt fields, `tags`, `ruleset`, `seed`, `input_log`, `draft_index` exported; archived and voided match files never deleted; no `overall`; the three ratings present under explicit keys (Zod drops unknown keys without an error, so a clean build proves nothing).
+   - **Fingerprint:** changing any prompt-bearing string (mirror note, retry message, draft diagnostic, a JS helper) or a scoring setting changes the rules; `same_rules()` rejects missing keys on `c6` and still passes stored `s1`–`c5`.
+   - **Rotation:** every model's drafts are used within one of equally per kind (not "visits all"); the tie-break digest is stable across processes.
+   - **Repair:** first-holder keeps a later valid slot's item and species; seed by draft index; a team still illegal after repair is refused; a draft with a replaced Pokémon is not scheduled.
+   - **Options:** `Battle Bond` not offered on Greninja, Greninja with `Flip Turn` legal; no species-locked item or off-species stone offered on either path.
+   - **Drafting:** Step 1 and Step 2 texts hold the rules above; least-broken team kept across a cut-off; empty `stop` replies retried without using a legality attempt and counted; the two normalisations set the flag and keep the raw answer.
+   - **Replay:** a recorded seed and input log give the same winner.
+   - **`_reasoning_kwargs`** per API style: budget, effort and local, and identical on the second attempt.
+   - **`factory.py`** sets `mirror_of` iff `match_kind == "mirror"`, with the right note text for a bot and for a model opponent.
+   - **Miniature end-to-end fixture:** a synthetic `c6` schedule (own-team, mirror, all three bots, model-fault, relay and infra-error matches) through `ladder` → `export-site` → `scripts/verify_audit.py`.
+3. **Scratch `c6` live smoke test (free only):** scratch config (`ruleset.version: "c6-smoke"`, `telemetry.output_dir: "./runs_smoke"`):
+   - `nvidia/nemotron-3.5-super-vl:free` in a mirror against `pokechamp` and against `max_damage`, and **two drafted free models against each other** for the own-team game (`battle` lends a player without a draft the other's team, `cli.py:444-445`, so a game against `heuristic` is an untold mirror, not an own-team game). Verify `draft_index`, `match_kind`, the mirror note's presence and text, per-attempt records, `served_model`, and no truncation.
+   - **A 20-turn local game at the context size computed for `c6`**, and one local draft at the draft cap.
 4. **Site & Audit Build Check:**
-   - Run `uv run rotomarena export-site --out site/src/data`
-   - Run `uv run python scripts/verify_audit.py` (must exit `0`)
-   - Run `cd site && $env:NODE_OPTIONS="--max-old-space-size=6144"; pnpm run build` (zero Zod schema, Astro, or broken-route errors).
+   - `uv run rotomarena export-site --out site/src/data`
+   - `uv run python scripts/verify_audit.py` (must exit `0`)
+   - `cd site && $env:NODE_OPTIONS="--max-old-space-size=6144"; pnpm run build` (zero Zod schema, Astro, or broken-route errors).
