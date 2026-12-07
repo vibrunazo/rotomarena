@@ -1,32 +1,36 @@
 ---
 import { routes } from '../lib/routes';
 import Base from '../layouts/Base.astro';
-import { meta, modelsById } from '../lib/data';
+import { benches, mainBoard, meta, modelsById } from '../lib/data';
 
 const models = await modelsById();
-const anchor = models.get(meta.ladder.anchor)?.display_name;
-const r = meta.ruleset;
+const anchor = models.get(mainBoard.anchor)?.display_name;
+// the main leaderboard's version, from its stored rules: what is played today
+const r = (meta.rulesets as Record<string, any>)[mainBoard.versions[mainBoard.versions.length - 1]];
+const bench = benches.find((b) => b.main === mainBoard.id);
 const faq: [string, string][] = [
   ['Is this a real benchmark?',
     `Every game on this site was played, every rating was fitted, and every interval was bootstrapped. Whether that makes it a real benchmark is between you and your conscience.`],
   ['Why Pokémon?',
     `Because it is what people want to know. Other benchmarks measure how good models are at writing code. We focus on what people actually care about.`],
   ['Why is the model I use every day not on the leaderboard?',
-    `So far the lineup is open-weights models that run on a single consumer GPU, plus two free sparring partners. Commercial models are expected in a later season, subject to funding, which is to say subject to whether we feel like paying for it.`],
-  ['Why is a heavily quantized model the 1500 reference?',
-    `A rating scale needs a fixed point. ${anchor} runs locally, costs nothing per game and cannot be withdrawn by its vendor, which makes it the most reliable model we have access to. Nobody expects it to be the best. Being the reference and being good are different jobs.`],
+    `We pay for every game, so the lineup is what we can afford: free and local models play the most games, expensive ones fewer, and the most expensive not at all. Subject to funding, which is to say subject to whether we feel like paying for it.`],
+  ['Why is a small local model the 1500 reference?',
+    `A rating scale needs a fixed point. ${anchor} runs on our own GPU, costs nothing per game and cannot be withdrawn by its vendor, which makes it the most reliable model we have access to. Nobody expects it to be the best. Being the reference and being good are different jobs.`],
   ['What is autopilot?',
     `When a model fails to give a usable answer, the harness plays the first legal move for it. The share of turns this happens is published for every model. A match where either side spends more than ${meta.ladder.max_autopilot * 100}% of its turns on autopilot is void, because at that point we are rating the first legal move.`],
   ['Why are Chimps at the Zoo on the leaderboard?',
-    `They are a control, named for Hans Rosling's chimpanzees: they pick a legal action uniformly at random. With models' own teams they borrow their opponent's, so only the play differs. If a model is rated below them, you should know that, and now you do.`],
+    `They are a control, named for Hans Rosling's chimpanzees: they pick a legal action uniformly at random. They borrow their opponent's team, so only the play differs. If a model is rated below them, you should know that, and now you do.`],
   ['Do you help the models? Type charts, damage calculators?',
     `No. Models get the game state and the list of legal actions. Knowing that Water beats Fire is the skill being measured. Some models know it.`],
   ['How much do models get to think?',
-    `Reasoning effort is set to ${r.reasoning} wherever a provider supports it, and each answer must fit in ${r.max_output_tokens.toLocaleString('en-US')} output tokens, reasoning included. Answers that run out of budget play the default move. Real Pokémon tournaments have a clock. Ours has a token budget.`],
+    r.thinking_budget
+      ? `Every model is sent a thinking budget of ${r.thinking_budget.toLocaleString('en-US')} tokens a turn, inside a cap of ${r.max_output_tokens.toLocaleString('en-US')} output tokens on everything it writes. Some providers think past the budget; nobody gets past the cap. An answer cut off at the cap gets one more try, then plays the default move. Real Pokémon tournaments have a clock. Ours has a token budget.`
+      : `Reasoning effort is set to ${r.reasoning} wherever a provider supports it, and each answer must fit in ${r.max_output_tokens.toLocaleString('en-US')} output tokens, reasoning included. Answers that run out of budget play the default move. Real Pokémon tournaments have a clock. Ours has a token budget.`],
   ['Is the reasoning on the replay pages real?',
     `Yes. The short explanation is what the model wrote in its answer. The longer trace, where shown, is the reasoning the provider returned. We have not edited either, which is evident.`],
   ['Who made the teams?',
-    `A language model. The AI assistant that scaffolded this project wrote them from memory of the Gen 9 OU metagame, which is to say from sets that Smogon's players developed and nobody can now attribute. Pokémon Showdown rejected its first attempt because one of its Pokémon had been banned; it was replaced. There are ${r.teams.length} in use, and every pairing plays both from both sides of the board, so no model is helped or hurt by its draw. If you recognize your team, tell us and we will credit you. Since then, the models have started building their own teams from the rules of the format; see the Teams page.`],
+    `The models. In ${bench?.title ?? 'every current benchmark'}, each model builds its own teams from the rules of the format alone, with Pokémon Showdown's validator as referee; see the Teams page. The two fixed teams of the first, archived Gen 9 OU version were written by the AI assistant that scaffolded this project, from memory of sets that Smogon's players developed and nobody can now attribute. If you recognize your team, tell us and we will credit you.`],
   ['Can I trust these rankings?',
     `Look at the width of the intervals on the leaderboard, then decide.`],
   ['Is this affiliated with Nintendo, Game Freak, The Pokémon Company, Smogon or any AI lab?',

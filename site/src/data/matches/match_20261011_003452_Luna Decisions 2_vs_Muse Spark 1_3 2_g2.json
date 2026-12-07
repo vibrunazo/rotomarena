@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c4",
   "date": "20261011",
+  "status": "rated",
+  "rules_hash": "1a270d4f983badf16a4f9a7efd6dd0d517759a031e205ac0f8744ce86f8f19aa",
+  "tags": [],
   "players": [
     {
       "config_id": "gpt_6_luna_decisions",
@@ -183,6 +186,7 @@
     "|win|GPT-6 Luna Decisions",
     "|deinit"
   ],
+  "reasoning_traces": 14,
   "decisions": [
     {
       "turn": 0,
@@ -195,12 +199,16 @@
       },
       "source": "model",
       "thought": "Lead: 44% BRING: garchomp, 29% BRING: ninetalesalola, 18% BRING: rotomwash\nPick 2: 73% BRING: rotomwash, 11% BRING: ninetalesalola, 7% BRING: gholdengo\nPick 3: 83% BRING: gholdengo, 9% BRING: scizor, 5% BRING: ninetalesalola",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 4799,
       "latency_ms": 1199,
       "cost_usd": 0.0004799,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 4799,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 0,
@@ -213,12 +221,17 @@
       },
       "source": "model",
       "thought": "Fake Out priority lets Incineroar stop Ninetales-Alola Aurora Veil before it moves, the deciding speed factor. Gholdengo then threatens a 4x knockout on Ninetales and Rotom-Wash, while Primarina beats opposing Garchomp and Incineroar.",
-      "hidden_reasoning": "Evaluating speed, knockout potential, and matchup to select the single best legal action within format constraints.Switching to team selection and enforcing legal-action validation with a retry limit.Evaluating team matchups and move coverage to choose three Pokémon and a lead.Assessing type matchups and speed tiers to finalize the three-Pokémon core and lead.Evaluating type interactions and speed to adjust the lead and cover Ground and Ice weaknesses.",
       "note": "",
       "tokens": 5481,
       "latency_ms": 41903,
       "cost_usd": 0.000902282,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1703,
+      "completion_tokens": 3778,
+      "reasoning_tokens": 3573,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 1,
@@ -231,7 +244,6 @@
       },
       "source": "model",
       "thought": "98% MOVE: earthquake, 1% MOVE: swordsdance, 1% SWITCH: rotomwash",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1215,
       "latency_ms": 511,
@@ -243,7 +255,12 @@
         "MOVE: dragonclaw": 0.0,
         "SWITCH: rotomwash": 0.01,
         "SWITCH: gholdengo": 0.0
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1215,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -256,12 +273,17 @@
       },
       "source": "model",
       "thought": "Garchomp is faster and threatens a super-effective Earthquake, so speed is the deciding factor. Fake Out has +3 priority to move first, flinch it, and block that attack for free.",
-      "hidden_reasoning": "Analyzing the Pokémon battle rules and deciding the single best turn action based on speed, knockout, or matchup.Evaluating speed disadvantage and attack drop to choose the safest legal move for turn one.Selecting fakeout to secure priority flinch and enable a safe pivot to primarina.",
       "note": "",
       "tokens": 3032,
       "latency_ms": 16847,
       "cost_usd": 0.0004718,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1346,
+      "completion_tokens": 1686,
+      "reasoning_tokens": 1550,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 2,
@@ -274,7 +296,6 @@
       },
       "source": "model",
       "thought": "96% MOVE: earthquake, 3% SWITCH: rotomwash, 1% SWITCH: gholdengo",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1288,
       "latency_ms": 540,
@@ -286,7 +307,12 @@
         "MOVE: dragonclaw": 0.0,
         "SWITCH: rotomwash": 0.03,
         "SWITCH: gholdengo": 0.01
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1288,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -299,12 +325,17 @@
       },
       "source": "model",
       "thought": "Garchomp moves first and threatens a likely knockout with Earthquake on Incineroar's Fire-typing. This is a bad matchup to stay in on. Parting Shot weakens it further and pivots to safety.",
-      "hidden_reasoning": "Evaluating Incineroar's matchup against Garchomp and weighing move options against predicted Earthquake or Swords Dance.Assessing Parting Shot pivot viability and comparing Primarina versus Gholdengo switch options against Earthquake.",
       "note": "",
       "tokens": 2532,
       "latency_ms": 18970,
       "cost_usd": 0.0003736,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1328,
+      "completion_tokens": 1204,
+      "reasoning_tokens": 1079,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 2,
@@ -317,12 +348,17 @@
       },
       "source": "model",
       "thought": "Gholdengo is weak to Earthquake due to Steel, a bad matchup to switch into. Primarina takes neutral damage and threatens a likely knockout with super-effective Moonblast. Garchomp is faster but weakened to -2 Attack.",
-      "hidden_reasoning": "Analyzing Pokemon battle state and type matchups to choose between switching to Gholdengo or Primarina.Evaluating type resistances and damage modifiers to compare Gholdengo and Primarina against Garchomp.Resolving type matchups to pick Primarina over Gholdengo against Garchomp.",
       "note": "",
       "tokens": 2816,
       "latency_ms": 20702,
       "cost_usd": 0.0004328,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1304,
+      "completion_tokens": 1512,
+      "reasoning_tokens": 1366,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 3,
@@ -335,7 +371,6 @@
       },
       "source": "model",
       "thought": "91% SWITCH: rotomwash, 6% SWITCH: gholdengo, 2% MOVE: earthquake",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1499,
       "latency_ms": 400,
@@ -347,7 +382,12 @@
         "MOVE: dragonclaw": 0.0,
         "SWITCH: rotomwash": 0.91,
         "SWITCH: gholdengo": 0.06
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1499,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -360,12 +400,17 @@
       },
       "source": "model",
       "thought": "Garchomp is at 76% with -2 Attack so it can't threaten Primarina, and Moonblast is super effective. A likely knockout keeps momentum and prevents a free switch.",
-      "hidden_reasoning": "Analyzing Pokémon battle state to select the optimal single move or switch under level 50 rules.Evaluating legal move and switch options against Garchomp within the level 50 constraints.",
       "note": "",
       "tokens": 2718,
       "latency_ms": 12852,
       "cost_usd": 0.0003962,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1474,
+      "completion_tokens": 1244,
+      "reasoning_tokens": 1135,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 4,
@@ -378,7 +423,6 @@
       },
       "source": "model",
       "thought": "93% MOVE: voltswitch, 5% SWITCH: gholdengo, 1% MOVE: willowisp",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1525,
       "latency_ms": 897,
@@ -390,7 +434,12 @@
         "MOVE: painsplit": 0.0,
         "SWITCH: garchomp": 0.01,
         "SWITCH: gholdengo": 0.05
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1525,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -403,12 +452,17 @@
       },
       "source": "model",
       "thought": "Rotom moves first but at 49% HP and -1 SpA it cannot knock out full HP Primarina. Moonblast already did over half, so a second one should secure the knockout.",
-      "hidden_reasoning": "Evaluating speed and knockout priority to select the single legal action under format constraints.Assessing move effectiveness and switch options against the faster opponent within the legal action set.Evaluating staying to KO Rotom-Wash with Moonblast versus pivoting out with Flip Turn given speed and type matchups.",
       "note": "",
       "tokens": 3665,
       "latency_ms": 23547,
       "cost_usd": 0.0005736,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1594,
+      "completion_tokens": 2071,
+      "reasoning_tokens": 1933,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 4,
@@ -421,7 +475,6 @@
       },
       "source": "model",
       "thought": "69% SWITCH: gholdengo, 31% SWITCH: garchomp",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1349,
       "latency_ms": 570,
@@ -429,7 +482,12 @@
       "probabilities": {
         "SWITCH: garchomp": 0.31,
         "SWITCH: gholdengo": 0.69
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1349,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -442,7 +500,6 @@
       },
       "source": "model",
       "thought": "98% MOVE: makeitrain, 2% MOVE: shadowball, 0% MOVE: nastyplot",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1541,
       "latency_ms": 527,
@@ -454,7 +511,12 @@
         "MOVE: focusblast": 0.0,
         "SWITCH: garchomp": 0.0,
         "SWITCH: rotomwash": 0.0
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1541,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -467,12 +529,17 @@
       },
       "source": "model",
       "thought": "Primarina is slower and faces a bad matchup, as opposing Gholdengo likely KOs with super-effective Steel STAB before Primarina moves. Staying risks losing Primarina for little damage.",
-      "hidden_reasoning": "Evaluating turn action for Pokémon Champions singles by applying speed, knockout, and matchup constraints under format rules.Comparing damage and matchup risk to choose between attacking and switching.Evaluating switch options and health tradeoffs to avoid a likely KO from the opposing move.",
       "note": "",
       "tokens": 3396,
       "latency_ms": 26330,
       "cost_usd": 0.000469094,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1614,
+      "completion_tokens": 1782,
+      "reasoning_tokens": 1651,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 6,
@@ -485,7 +552,6 @@
       },
       "source": "model",
       "thought": "100% MOVE: shadowball, 0% MOVE: makeitrain, 0% MOVE: nastyplot",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1607,
       "latency_ms": 418,
@@ -497,7 +563,12 @@
         "MOVE: focusblast": 0.0,
         "SWITCH: garchomp": 0.0,
         "SWITCH: rotomwash": 0.0
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1607,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 6,
@@ -510,12 +581,17 @@
       },
       "source": "model",
       "thought": "Opponent Gholdengo is dropped to -2 SpA and sitting at 56% HP, so it can't threaten much. Shadowball is super effective and should secure the likely knockout even if they move first.",
-      "hidden_reasoning": "Analyzing Pokémon battle rules and legal actions to select the single best turn under speed, knockout, and matchup constraints.Evaluating damage ranges and speed uncertainty to confirm a one-turn knockout versus a protective switch.",
       "note": "",
       "tokens": 3045,
       "latency_ms": 20412,
       "cost_usd": 0.0004441,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1649,
+      "completion_tokens": 1396,
+      "reasoning_tokens": 1278,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 6,
@@ -528,12 +604,17 @@
       },
       "source": "model",
       "thought": "Incineroar resists both Make It Rain and Shadow Ball, while Primarina is weak to Make It Rain, so that's a bad matchup to switch out of. Flare Blitz should get the likely knockout on the weakened -2 Gholdengo.",
-      "hidden_reasoning": "Analyzing Pokémon battle state and selecting the single best turn action under the specified format and constraints.Validating the chosen move against the legal action set and handling the retry fallback.Selecting Incineroar as the switch-in due to dual resistance to the opponent's STAB moves.",
       "note": "",
       "tokens": 4019,
       "latency_ms": 22889,
       "cost_usd": 0.0006547,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1491,
+      "completion_tokens": 2528,
+      "reasoning_tokens": 2377,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 7,
@@ -546,7 +627,6 @@
       },
       "source": "model",
       "thought": "40% MOVE: focusblast, 18% MOVE: shadowball, 15% SWITCH: rotomwash",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1621,
       "latency_ms": 578,
@@ -558,7 +638,12 @@
         "MOVE: focusblast": 0.4,
         "SWITCH: garchomp": 0.13,
         "SWITCH: rotomwash": 0.15
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1621,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 7,
@@ -571,12 +656,17 @@
       },
       "source": "model",
       "thought": "Incineroar is slower but resists both Make It Rain and Shadow Ball, and foe is at -2 SpA so it cannot KO. Flare Blitz is super effective and should knockout the 46% Gholdengo.",
-      "hidden_reasoning": "Analyzing Pokémon Champions turn constraints and selecting a single legal action based on speed, knockout, or matchup.Evaluating priority and type matchup to pick the highest-damage legal move against the active opponent.",
       "note": "",
       "tokens": 3030,
       "latency_ms": 15252,
       "cost_usd": 0.0004384,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1676,
+      "completion_tokens": 1354,
+      "reasoning_tokens": 1231,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 7,
@@ -589,7 +679,6 @@
       },
       "source": "model",
       "thought": "90% SWITCH: garchomp, 10% SWITCH: rotomwash",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1365,
       "latency_ms": 622,
@@ -597,7 +686,12 @@
       "probabilities": {
         "SWITCH: garchomp": 0.9,
         "SWITCH: rotomwash": 0.1
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1365,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 8,
@@ -610,7 +704,6 @@
       },
       "source": "model",
       "thought": "100% MOVE: earthquake, 0% MOVE: stoneedge, 0% MOVE: swordsdance",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1554,
       "latency_ms": 615,
@@ -621,7 +714,12 @@
         "MOVE: swordsdance": 0.0,
         "MOVE: dragonclaw": 0.0,
         "SWITCH: rotomwash": 0.0
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1554,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 8,
@@ -634,12 +732,17 @@
       },
       "source": "model",
       "thought": "Incineroar is slower than Garchomp and will likely be knocked out by Earthquake before Parting Shot can work. This is a bad matchup to stay in, so preserve Incineroar and bring Fairy coverage.",
-      "hidden_reasoning": "Analyzing turn constraints and selecting the single best action based on speed, knockout potential, or matchup for a Pokémon Champions singles battle.Evaluating Primarina's move options against Rotom-Wash given HP and item states.Assessing whether Incineroar survives Earthquake to enable Parting Shot before switching to Primarina.",
       "note": "",
       "tokens": 4022,
       "latency_ms": 26969,
       "cost_usd": 0.000644,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1604,
+      "completion_tokens": 2418,
+      "reasoning_tokens": 2267,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 8,
@@ -652,12 +755,17 @@
       },
       "source": "model",
       "thought": "Primarina fainted so I must send out my last Pokemon. Incineroar is slower than Garchomp and likely to be knocked out by Earthquake at low HP, but it is the only legal switch.",
-      "hidden_reasoning": "Evaluating the only legal switch to Incineroar given the current team state and matchup.",
       "note": "",
       "tokens": 1933,
       "latency_ms": 5315,
       "cost_usd": 0.000203038,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1474,
+      "completion_tokens": 459,
+      "reasoning_tokens": 364,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 9,
@@ -670,7 +778,6 @@
       },
       "source": "model",
       "thought": "100% MOVE: earthquake, 0% MOVE: stoneedge, 0% MOVE: swordsdance",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1541,
       "latency_ms": 641,
@@ -681,7 +788,12 @@
         "MOVE: swordsdance": 0.0,
         "MOVE: dragonclaw": 0.0,
         "SWITCH: rotomwash": 0.0
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1541,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 9,
@@ -694,12 +806,17 @@
       },
       "source": "model",
       "thought": "Garchomp is faster and Earthquake will likely knock out 58 HP Incineroar before it moves. Only Fake Out has priority to go first. Flinching buys a turn and gets chip damage.",
-      "hidden_reasoning": "Evaluating Incineroar's available moves and win condition given only Incineroar remains against two opponents.Assessing Fake Out priority and damage calculations for Incineroar's first turn on field.Evaluating Parting Shot's switch behavior with no bench and its stat-drop impact on Earthquake damage versus Fake Out's flinch and recoil.",
       "note": "",
       "tokens": 3354,
       "latency_ms": 23036,
       "cost_usd": 0.0005083,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1625,
+      "completion_tokens": 1729,
+      "reasoning_tokens": 1578,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 10,
@@ -712,7 +829,6 @@
       },
       "source": "model",
       "thought": "100% MOVE: earthquake, 0% MOVE: stoneedge, 0% MOVE: swordsdance",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1519,
       "latency_ms": 437,
@@ -723,7 +839,12 @@
         "MOVE: swordsdance": 0.0,
         "MOVE: dragonclaw": 0.0,
         "SWITCH: rotomwash": 0.0
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1519,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 10,
@@ -736,12 +857,17 @@
       },
       "source": "model",
       "thought": "Garchomp is faster than Incineroar and Earthquake should knock out our last 33 HP before we move. Parting Shot has no teammate to pivot to and Taunt stops no damage. Flare Blitz is the only move that deals damage if they switch or miss.",
-      "hidden_reasoning": "Analyzing the battle state with Incineroar as the last Pokémon against Garchomp and Rotom Wash, evaluating legal moves.Resolving Parting Shot's behavior with no bench and reconciling Flare Blitz's type effectiveness against Garchomp.Evaluating Parting Shot failure with no switch and Rough Skin recoil interaction.Assessing that Earthquake always KOs and Flare Blitz recoil plus Rough Skin causes a loss regardless.",
       "note": "",
       "tokens": 4517,
       "latency_ms": 46874,
       "cost_usd": 0.0007484,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1550,
+      "completion_tokens": 2967,
+      "reasoning_tokens": 2779,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     }
   ]
 }

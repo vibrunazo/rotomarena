@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c5",
   "date": "20261014",
+  "status": "rated",
+  "rules_hash": "2242ef916d73a99e8ae697fe891ddf632ce90d73a0c13af96ba21618d0dc3a4d",
+  "tags": [],
   "players": [
     {
       "config_id": "jev_1_13",
@@ -38,6 +41,34 @@
   "turns": 8,
   "duration_seconds": 213.42,
   "void_reason": null,
+  "seed": "sodium,2c7d84736435807d22e4049eac13bf9e",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,2c7d84736435807d22e4049eac13bf9e\"}",
+    ">player p1 {\"name\":\"Jev 1.13\",\"team\":\"Rotom|RotomWash|ChoiceScarf|Levitate|VoltSwitch,Thunderbolt,HydroPump,Trick|Timid|,,,32,2,32|N|||50|]Aegislash||FocusSash|StanceChange|KingsShield,ShadowBall,SwordsDance,SacredSword|Adamant|32,,2,,,32||||50|]Garchomp||LifeOrb|RoughSkin|Earthquake,SwordsDance,Flamethrower,StoneEdge|Jolly|,32,,,2,32||||50|]Corviknight||Leftovers|MirrorArmor|Defog,Roost,Tailwind,Uturn|Bold|32,,2,,,32||||50|]Dragapult||ExpertBelt|Infiltrator|ShadowBall,DragonDarts,Uturn,DragonDance|Timid|,,,32,2,32||||50|]Gholdengo||WiseGlasses|GoodasGold|Poltergeist,NastyPlot,ShadowBall,Trick|Timid|,,,32,2,32|N|||50|\"}",
+    ">player p2 {\"name\":\"Muse Spark 1.3\",\"team\":\"Dragonite||Dragoninite|Multiscale|DragonDance,ExtremeSpeed,Earthquake,Roost|Adamant|2,32,,,,32||||50|]Gholdengo||ChoiceScarf|GoodasGold|MakeItRain,ShadowBall,FocusBlast,Trick|Timid|2,,,32,,32|N|||50|]Annihilape||Leftovers|VitalSpirit|BulkUp,RageFist,DrainPunch,Taunt|Adamant|32,32,,,2,||||50|]Volcarona||LifeOrb|FlameBody|QuiverDance,FieryDance,BugBuzz,MorningSun|Timid|2,,,32,,32||||50|]Kingambit||BlackGlasses|SupremeOverlord|SwordsDance,KowtowCleave,SuckerPunch,IronHead|Adamant|32,32,,,2,||||50|]Rotom|RotomWash|SitrusBerry|Levitate|VoltSwitch,HydroPump,WillOWisp,ThunderWave|Bold|32,,32,,2,|N|||50|\"}",
+    ">p1 team 5, 3, 1",
+    ">p2 team 1, 2, 4",
+    ">p1 move dragondarts",
+    ">p2 switch 2",
+    ">p1 move shadowball",
+    ">p2 move shadowball",
+    ">p1 switch 3",
+    ">p1 move thunderbolt",
+    ">p2 move shadowball",
+    ">p1 move thunderbolt",
+    ">p2 move shadowball",
+    ">p2 switch 2",
+    ">p1 switch 2",
+    ">p2 move extremespeed",
+    ">p1 move stoneedge",
+    ">p2 move earthquake",
+    ">p2 switch 3",
+    ">p1 move stoneedge",
+    ">p2 move bugbuzz",
+    ">p1 switch 2",
+    ">p1 move hydropump",
+    ">p2 move bugbuzz"
+  ],
   "log": [
     "|init|battle",
     "|gametype|singles",
@@ -145,6 +176,7 @@
     "|",
     "|win|Jev 1.13"
   ],
+  "reasoning_traces": 10,
   "decisions": [
     {
       "turn": 0,
@@ -157,12 +189,16 @@
       },
       "source": "model",
       "thought": "Lead: 52% BRING: dragapult, 12% BRING: rotomwash, 11% BRING: aegislash\nPick 2: 29% BRING: garchomp, 29% BRING: gholdengo, 20% BRING: rotomwash\nPick 3: 35% BRING: rotomwash, 34% BRING: gholdengo, 22% BRING: aegislash",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 6508,
       "latency_ms": 1339,
       "cost_usd": 0.000273336,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 6508,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 0,
@@ -175,12 +211,17 @@
       },
       "source": "model",
       "thought": "Plan: Mega Dragonite sweeps with DD + Espeed, immune to Garchomp EQ. Scarf Gholdengo revenges Dragapult and pressures Rotom-W. Volcarona beats Corv and Aegislash with Fire. Lead Dragonite to setup vs Garchomp.",
-      "hidden_reasoning": "Applying team preview selection and move choice under Pokémon Showdown battle constraints.Evaluating coverage and speed tiers against the opponent's steel and ghost core.Assessing type matchups and role coverage to finalize the three-Pokémon team.Selecting Dragonite, Volcarona, and Gholdengo for complementary coverage against the opponent's steel-heavy team.",
       "note": "",
       "tokens": 4681,
       "latency_ms": 25783,
       "cost_usd": 0.0007542,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1820,
+      "completion_tokens": 2861,
+      "reasoning_tokens": 2678,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 1,
@@ -193,7 +234,6 @@
       },
       "source": "model",
       "thought": "48% MOVE: dragondarts, 19% MOVE: shadowball, 13% SWITCH: rotomwash",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2253,
       "latency_ms": 613,
@@ -205,7 +245,12 @@
         "MOVE: dragondance": 0.05,
         "SWITCH: garchomp": 0.11,
         "SWITCH: rotomwash": 0.13
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2253,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -218,12 +263,17 @@
       },
       "source": "model",
       "thought": "Plan: Dragonite can't hit Pult with Espeed, must pivot. Expect Dragon STAB vs Dragonite, so Scarf Gholdengo resists and revenges with Shadow Ball. Save Volcarona for Corv/Aegislash, Mega Dnite to sweep later.",
-      "hidden_reasoning": "Evaluating damage calculations and lead matchup tradeoffs for Dragonite versus Dragapult.Assessing type resistance interactions and switching options against Gholdengo and Volcarona.Evaluating switch options and move matchups to counter Dragapult with Gholdengo.",
       "note": "",
       "tokens": 3611,
       "latency_ms": 13725,
       "cost_usd": 0.0005204,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2018,
+      "completion_tokens": 1593,
+      "reasoning_tokens": 1445,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 2,
@@ -236,7 +286,6 @@
       },
       "source": "model",
       "thought": "80% MOVE: shadowball, 11% SWITCH: garchomp, 6% SWITCH: rotomwash",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2401,
       "latency_ms": 629,
@@ -248,7 +297,12 @@
         "MOVE: dragondance": 0.01,
         "SWITCH: garchomp": 0.11,
         "SWITCH: rotomwash": 0.06
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2401,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -261,12 +315,17 @@
       },
       "source": "model",
       "thought": "Plan: Scarf Gholdengo outspeeds Pult (149x1.5) and revenges with Shadow Ball. Keep Mega Dragonite healthy to sweep late with DD+Espeed. Save Volcarona for Corv/Aegislash. Pult revealed only Dragon Darts physical.",
-      "hidden_reasoning": "Evaluating Choice Scarf lock timing and Gholdengo's speed stat to decide the next move.Calculating level-50 speed and damage to confirm Shadow Ball KOes Dragapult.",
       "note": "",
       "tokens": 2992,
       "latency_ms": 7486,
       "cost_usd": 0.0003914,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2070,
+      "completion_tokens": 922,
+      "reasoning_tokens": 790,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 2,
@@ -279,7 +338,6 @@
       },
       "source": "model",
       "thought": "54% SWITCH: rotomwash, 46% SWITCH: garchomp",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2054,
       "latency_ms": 461,
@@ -287,7 +345,12 @@
       "probabilities": {
         "SWITCH: garchomp": 0.46,
         "SWITCH: rotomwash": 0.54
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2054,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -300,7 +363,6 @@
       },
       "source": "model",
       "thought": "38% MOVE: thunderbolt, 29% SWITCH: garchomp, 18% MOVE: voltswitch",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2365,
       "latency_ms": 419,
@@ -311,7 +373,12 @@
         "MOVE: hydropump": 0.12,
         "MOVE: trick": 0.03,
         "SWITCH: garchomp": 0.29
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2365,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -324,12 +391,17 @@
       },
       "source": "model",
       "thought": "Plan: Stay locked Scarf Shadow Ball vs Rotom-W; Good as Gold blocks Wisp, chip it. Keep Mega Dragonite multiscale intact to DD sweep late. Save Volcarona for Corv/Aegislash. Expect Hydro Pump or Volt Switch to Garchomp/Gholdengo.",
-      "hidden_reasoning": "Evaluating Gholdengo's locked Shadow Ball move and switch options against Rotom-Wash type matchup and threats.Assessing switch targets and Trick timing against Rotom-Wash while weighing Volt Switch and type resistances.",
       "note": "",
       "tokens": 3535,
       "latency_ms": 14058,
       "cost_usd": 0.0004967,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2103,
+      "completion_tokens": 1432,
+      "reasoning_tokens": 1294,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 4,
@@ -342,7 +414,6 @@
       },
       "source": "model",
       "thought": "63% MOVE: thunderbolt, 37% SWITCH: garchomp",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2229,
       "latency_ms": 445,
@@ -350,7 +421,12 @@
       "probabilities": {
         "MOVE: thunderbolt": 0.63,
         "SWITCH: garchomp": 0.37
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2229,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -363,12 +439,17 @@
       },
       "source": "model",
       "thought": "Plan: Scarf Gholdengo outspeeds and KOs 42% Rotom with Shadow Ball. Keep Mega Dragonite multiscale intact for late DD sweep. Save Volcarona for Corv/Aegislash. Expect third foe Garchomp/Gholdengo after Rotom falls; then pivot accordingly.",
-      "hidden_reasoning": "Evaluating Gholdengo vs Rotom-W speed and damage to choose between continuing Shadow Ball or switching.Confirming the KO calculation and weighing the risk of a predicted switch to a Ghost-neutral target.",
       "note": "",
       "tokens": 3708,
       "latency_ms": 13584,
       "cost_usd": 0.0005258,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2158,
+      "completion_tokens": 1550,
+      "reasoning_tokens": 1412,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 4,
@@ -381,12 +462,17 @@
       },
       "source": "model",
       "thought": "Plan: Send Dragonite to tank Rotom safely with Multiscale; resists Hydro, neutral to Thunderbolt. Then DD + Espeed to KO Rotom. Save Volcarona healthy for Corv/Aegislash. Watch for Wisp/Volt Switch and unknown third Garchomp/Gholdengo.",
-      "hidden_reasoning": "Evaluating type matchups and damage to choose a switch against Rotom-Wash after Gholdengo fainted.Comparing Dragonite and Volcarona damage and resistances against Rotom-Wash at 42% HP.Evaluating Volcarona’s KO reliability versus Dragonite’s Hydro Pump resistance for the Rotom-Wash revenge kill.Comparing Dragonite’s Multiscale bulk and Rotom-Wash damage against Volcarona’s KO chance and Hydro Pump risk.Evaluating Dragon Dance sequencing and Thunderbolt risk for the Dragonite versus Volcarona switch.",
       "note": "",
       "tokens": 5998,
       "latency_ms": 34999,
       "cost_usd": 0.0009922,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2074,
+      "completion_tokens": 3924,
+      "reasoning_tokens": 3700,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 5,
@@ -399,7 +485,6 @@
       },
       "source": "model",
       "thought": "57% SWITCH: garchomp, 43% MOVE: thunderbolt",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2297,
       "latency_ms": 702,
@@ -407,7 +492,12 @@
       "probabilities": {
         "MOVE: thunderbolt": 0.43,
         "SWITCH: garchomp": 0.57
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2297,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -420,12 +510,17 @@
       },
       "source": "model",
       "thought": "Plan: ESpeed KOs 42% Rotom first, denies Wisp/Volt/Tbolt and keeps Multiscale full. Don't Mega yet to preserve bulk for third mon. Save Volcarona healthy for Corv/Aegislash. Expect Garchomp/Gholdengo last. Scarf Gholdengo done, Dragonite sweep next.",
-      "hidden_reasoning": "Evaluating Dragonite vs Rotom-W matchup and move options while weighing Multiscale damage reduction against the unknown third Pokemon threat.Assessing ExtremeSpeed KO chance versus Rotom-W while weighing Mega evolution timing and burn risk.Calculating ExtremeSpeed KO probability against Rotom-W and comparing Dragon Dance setup versus immediate attack.Evaluating ExtremeSpeed KO chance versus switch risk to Ghost or Steel types.Assessing ExtremeSpeed to block Volt Switch escape while preserving Multiscale for the next threat.",
       "note": "",
       "tokens": 5565,
       "latency_ms": 33913,
       "cost_usd": 0.0008751,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2379,
+      "completion_tokens": 3186,
+      "reasoning_tokens": 2972,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 6,
@@ -438,7 +533,6 @@
       },
       "source": "model",
       "thought": "81% MOVE: stoneedge, 8% SWITCH: rotomwash, 7% MOVE: swordsdance",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2583,
       "latency_ms": 778,
@@ -449,7 +543,12 @@
         "MOVE: flamethrower": 0.01,
         "MOVE: stoneedge": 0.81,
         "SWITCH: rotomwash": 0.08
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2583,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 6,
@@ -462,12 +561,17 @@
       },
       "source": "model",
       "thought": "Plan: Keep Dragonite healthy to handle Rotom+Garchomp, save Volcarona for late. Garchomp immune to Espeed switch? No, Espeed chips but Rough Skin hurts. Use Earthquake for no-contact chunk to ~25%. Don't Mega yet to keep Multiscale for Roost restore. Next Espeed KOs Garchomp then Rotom.",
-      "hidden_reasoning": "Evaluating Dragonite versus Garchomp damage and Mega Dragonite stats to choose the next turn.Comparing Earthquake versus Extreme Speed damage to determine the optimal move against Garchomp.Evaluating Dragon Dance versus Roost and switch options against Garchomp while weighing speed and damage risks.Assessing Mega Dragonite ability implications and damage thresholds for Extreme Speed versus Earthquake.Evaluating Roost versus Earthquake given Multiscale loss on mega and Rotom's Earthquake immunity.Comparing Earthquake and ExtremeSpeed damage and recoil against Garchomp to preserve Dragonite health.Evaluating Mega activation tradeoffs for Earthquake versus ExtremeSpeed damage and Multiscale retention.",
       "note": "",
       "tokens": 7271,
       "latency_ms": 46044,
       "cost_usd": 0.0012051,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2491,
+      "completion_tokens": 4780,
+      "reasoning_tokens": 4523,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 6,
@@ -480,7 +584,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -498,7 +601,6 @@
       },
       "source": "model",
       "thought": "77% MOVE: stoneedge, 9% MOVE: earthquake, 7% SWITCH: rotomwash",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2731,
       "latency_ms": 655,
@@ -509,7 +611,12 @@
         "MOVE: flamethrower": 0.04,
         "MOVE: stoneedge": 0.77,
         "SWITCH: rotomwash": 0.07
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2731,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 7,
@@ -522,12 +629,17 @@
       },
       "source": "model",
       "thought": "Plan: Only Volcarona left, must KO 56% Garchomp before Stone Edge 4x KO. Bugbuzz beats Fierydance resisted by Dragon and Water. Speed race 167 vs up to 169. If win, then handle 42% Rotom.",
-      "hidden_reasoning": "Evaluating speed tie risk and 4x weakness to Stone Edge before choosing Quiver Dance or attacking.Recalculating type matchups and damage to compare Bug Buzz versus Fiery Dance against Garchomp.Comparing Bug Buzz and Fiery Dance damage against Garchomp and Rotom-Wash while weighing the speed tie risk.",
       "note": "",
       "tokens": 4247,
       "latency_ms": 16856,
       "cost_usd": 0.0005984,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2510,
+      "completion_tokens": 1737,
+      "reasoning_tokens": 1572,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 7,
@@ -540,7 +652,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -558,7 +669,6 @@
       },
       "source": "model",
       "thought": "61% MOVE: hydropump, 14% MOVE: voltswitch, 14% MOVE: trick",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2791,
       "latency_ms": 402,
@@ -568,7 +678,12 @@
         "MOVE: thunderbolt": 0.11,
         "MOVE: hydropump": 0.61,
         "MOVE: trick": 0.14
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2791,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 8,
@@ -581,12 +696,17 @@
       },
       "source": "model",
       "thought": "Plan: Only Volcarona left vs 42% Rotom. Outspeed 167 vs max 151. Bug Buzz neutral KO even max bulk, Fiery Dance resisted. Survive Thunderbolt with SpD. Attack now to win.",
-      "hidden_reasoning": "Evaluating damage calculations to confirm Bugbuzz KOes Rotom at 42% HP versus Fiery Dance.",
       "note": "",
       "tokens": 3277,
       "latency_ms": 6468,
       "cost_usd": 0.0004005,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2549,
+      "completion_tokens": 728,
+      "reasoning_tokens": 626,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     }
   ]
 }

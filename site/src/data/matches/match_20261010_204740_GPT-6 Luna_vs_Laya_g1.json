@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c4",
   "date": "20261010",
+  "status": "rated",
+  "rules_hash": "3f7806e0dfa6053e55520c665eea4439ac66176636cb0a5347eb3b22c864934b",
+  "tags": [],
   "players": [
     {
       "config_id": "gpt_6_luna",
@@ -137,6 +140,7 @@
     "|win|GPT-6 Luna",
     "|deinit"
   ],
+  "reasoning_traces": 7,
   "decisions": [
     {
       "turn": 0,
@@ -149,12 +153,16 @@
       },
       "source": "model",
       "thought": "Lead: 33% BRING: rotom, 30% BRING: torterra, 24% BRING: torkoal\nPick 2: 41% BRING: torterra, 37% BRING: torkoal, 11% BRING: scrafty\nPick 3: 68% BRING: torkoal, 14% BRING: scrafty, 10% BRING: alcremierubyswirl",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 5302,
       "latency_ms": 1092,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 5302,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 0,
@@ -167,12 +175,17 @@
       },
       "source": "model",
       "thought": "Primarina is essential against Scrafty and the opposing Dragon types, while Garchomp pressures Torkoal and Gholdengo gives the team a strong Fairy matchup. The key is covering the opponent’s broad threats without bringing multiple Pokémon that are vulnerable to its Fairy options.",
-      "hidden_reasoning": "**Considering Pokémon team strategy**\n\nI'm thinking about my options for a Pokémon team. I could choose Primarina, Garchomp, or Dragonite, acknowledging Garchomp's heavy dragon vulnerability to fairy types, but Primarina and Garchomp can counter effectively. The opponent might bring Alcremie, Torterra, or Torkoal, so Gholdengo offers a good fairy matchup while being immune to poison. Garchomp can threaten Torkoal, and I’m leaning towards leading with it, but I need to consider the team order carefully. Perhaps Garchomp, Gholdengo, and Primarina?",
       "note": "",
       "tokens": 2265,
       "latency_ms": 8235,
       "cost_usd": 0.00030222,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1695,
+      "completion_tokens": 570,
+      "reasoning_tokens": 482,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 1,
@@ -185,7 +198,6 @@
       },
       "source": "model",
       "thought": "54% SWITCH: torkoal, 21% MOVE: discharge, 9% SWITCH: torterra",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1255,
       "latency_ms": 33,
@@ -197,7 +209,12 @@
         "MOVE: charge": 0.0577,
         "SWITCH: torterra": 0.088,
         "SWITCH: torkoal": 0.5392
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1255,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -210,12 +227,17 @@
       },
       "source": "model",
       "thought": "Rotom’s Levitate makes Earthquake ineffective despite the action summary, so Garchomp should use Dragon Claw for reliable damage. Garchomp is faster and can hit before Rotom acts.",
-      "hidden_reasoning": "**Evaluating battle strategies**\n\nI need to recognize that Rotom with Levitate is immune to Earthquake, even though the legal rules contradict this! Rotom is Electric/Ghost, so I might consider using Dragon Claw with Garchomp, which can outspeed. Dragon Claw is a solid neutral option. Alternatively, I could switch to Gholdengo. Rotom might use Will-O-Wisp or Hydro Pump, and I think Dragon Claw will deal decent damage. I want to trust the battle mechanics despite any claims of super effectiveness!",
       "note": "",
       "tokens": 1455,
       "latency_ms": 4638,
       "cost_usd": 0.000267675,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1226,
+      "completion_tokens": 229,
+      "reasoning_tokens": 165,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 2,
@@ -228,7 +250,6 @@
       },
       "source": "model",
       "thought": "33% SWITCH: rotom, 22% MOVE: flamethrower, 17% MOVE: flamecharge",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1356,
       "latency_ms": 36,
@@ -240,7 +261,12 @@
         "MOVE: fissure": 0.0898,
         "SWITCH: torterra": 0.0956,
         "SWITCH: rotom": 0.3285
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1356,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -253,12 +279,17 @@
       },
       "source": "model",
       "thought": "Garchomp is much faster, and Earthquake’s super-effective damage should knock out Torkoal before it can move. It’s the best chance to remove Torkoal now, despite Rotom being immune if it switches in.",
-      "hidden_reasoning": "**Considering earthquake strategy**\n\nI need to choose Earthquake with a 58% chance for a decisive knockout since it’s super effective and faster. However, the opponent might switch in Rotom, which is immune to ground. There’s complexity with Torkoal as well; it might stay despite being low on health. The recent entry of Torkoal contradicts active states, making the situation tricky. If Torkoal stays, Earthquake will likely achieve a knock out, but switching could threaten the strategy. It's a tough decision!**Analyzing battle decisions**\n\nThe opponent may have initially sent out Rotom and then switched to Torkoal to absorb Dragon Claw. They probably anticipate Earthquake now and might switch back. I’m considering the best move — Dragon Claw seems safer against Rotom but will leave Torkoal alive. However, Earthquake could be devastating for Torkoal due to its high defense, especially given Garchomp's attack and Life Orb. The calculations suggest that Earthquake is likely to score a knockout, so that seems to be the best choice!",
       "note": "",
       "tokens": 1866,
       "latency_ms": 7245,
       "cost_usd": 0.000412425,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1388,
+      "completion_tokens": 478,
+      "reasoning_tokens": 407,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 3,
@@ -271,7 +302,6 @@
       },
       "source": "model",
       "thought": "30% MOVE: discharge, 28% SWITCH: torkoal, 12% MOVE: charge",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1393,
       "latency_ms": 34,
@@ -283,7 +313,12 @@
         "MOVE: charge": 0.1166,
         "SWITCH: torterra": 0.0908,
         "SWITCH: torkoal": 0.2755
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1393,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -296,12 +331,17 @@
       },
       "source": "model",
       "thought": "Earthquake is ineffective against Rotom because Levitate, as the last turn confirmed. Garchomp is faster, and Dragon Claw reliably pressures Rotom or a likely switch.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1714,
       "latency_ms": 5611,
       "cost_usd": 0.000338675,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1382,
+      "completion_tokens": 332,
+      "reasoning_tokens": 272,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 4,
@@ -314,7 +354,6 @@
       },
       "source": "model",
       "thought": "31% MOVE: discharge, 20% MOVE: doubleteam, 17% MOVE: charge",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1460,
       "latency_ms": 35,
@@ -326,7 +365,12 @@
         "MOVE: charge": 0.1711,
         "SWITCH: torterra": 0.0821,
         "SWITCH: torkoal": 0.1233
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1460,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -339,12 +383,17 @@
       },
       "source": "model",
       "thought": "Garchomp is faster than Rotom, and Dragon Claw already took it below half before Leftovers; another should knock it out. Earthquake is ineffective because Rotom has Levitate.",
-      "hidden_reasoning": "**Analyzing battle moves**\n\nI'm considering dragon claw as a likely KO move at 50%. Torkoal is earthquake immune, and it took 56% damage from dragon claw previously. The opponent's Rotom was at 50% after taking a hit, and it seemed to lose 42% from dragon claw. Turn 3 shows Rotom at 44%, then leftovers brought it back to around 50%. I think another dragon claw will take it out before it can move since my speed is faster. This looks promising!",
       "note": "",
       "tokens": 1637,
       "latency_ms": 3785,
       "cost_usd": 0.000266425,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1472,
+      "completion_tokens": 165,
+      "reasoning_tokens": 102,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 4,
@@ -357,7 +406,6 @@
       },
       "source": "model",
       "thought": "64% SWITCH: torkoal, 36% SWITCH: torterra",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1183,
       "latency_ms": 30,
@@ -365,7 +413,12 @@
       "probabilities": {
         "SWITCH: torterra": 0.363,
         "SWITCH: torkoal": 0.637
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1183,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -378,7 +431,6 @@
       },
       "source": "model",
       "thought": "34% MOVE: flamethrower, 29% MOVE: flamecharge, 14% MOVE: flail",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1418,
       "latency_ms": 34,
@@ -389,7 +441,12 @@
         "MOVE: flail": 0.14,
         "MOVE: fissure": 0.109,
         "SWITCH: torterra": 0.1235
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1418,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -402,12 +459,17 @@
       },
       "source": "model",
       "thought": "Garchomp is much faster, and super-effective Earthquake should knock out Torkoal from 58% before it can move.",
-      "hidden_reasoning": "**Evaluating earthquake damage potential**\n\nI’m considering which Pokémon are likely to be knocked out by an Earthquake move. Torkoal seems to have a 58% chance of being knocked out, while Garchomp's Life Orb makes its attack super effective. Torkoal has high defense, but it could be a one-hit knockout. Garchomp has an attack power of 182 compared to Torkoal's 177 HP and 211 defense. The effect is likely about 75-90%, especially at a 58% rate. The Drought ability doesn’t really change this. Speed may play a role too.",
       "note": "",
       "tokens": 1617,
       "latency_ms": 3322,
       "cost_usd": 0.00025155,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1485,
+      "completion_tokens": 132,
+      "reasoning_tokens": 82,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 5,
@@ -420,14 +482,18 @@
       },
       "source": "model",
       "thought": "100% SWITCH: torterra",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
       "cost_usd": 0.0,
       "probabilities": {
         "SWITCH: torterra": 1.0
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 6,
@@ -440,7 +506,6 @@
       },
       "source": "model",
       "thought": "29% MOVE: seedbomb, 27% MOVE: bulletseed, 26% MOVE: shellsmash",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1408,
       "latency_ms": 33,
@@ -450,7 +515,12 @@
         "MOVE: bulletseed": 0.266,
         "MOVE: shellsmash": 0.2619,
         "MOVE: bulldoze": 0.18
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1408,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 6,
@@ -463,12 +533,17 @@
       },
       "source": "model",
       "thought": "Garchomp is faster than Torterra, and Fire Fang is super effective, making it the strongest immediate hit to pressure this matchup.",
-      "hidden_reasoning": "**Evaluating matchup effectiveness**\n\nI'm considering a decision factor: a bad matchup might be influenced by a Pokémon like Firefang being super effective and also having the advantage of moving first. It's interesting to think about how those elements can significantly impact the outcome of a battle. I wonder if there are other factors worth considering, such as type advantages or strategies. Hm, it appears there's a lot to unpack here!",
       "note": "",
       "tokens": 1878,
       "latency_ms": 5534,
       "cost_usd": 0.000348675,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1574,
+      "completion_tokens": 304,
+      "reasoning_tokens": 253,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 7,
@@ -481,7 +556,6 @@
       },
       "source": "model",
       "thought": "31% MOVE: bulletseed, 31% MOVE: shellsmash, 19% MOVE: seedbomb",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1412,
       "latency_ms": 36,
@@ -491,7 +565,12 @@
         "MOVE: bulletseed": 0.3103,
         "MOVE: shellsmash": 0.3103,
         "MOVE: bulldoze": 0.1853
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1412,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 7,
@@ -504,12 +583,17 @@
       },
       "source": "model",
       "thought": "Garchomp is faster, and Fire Fang’s super-effective damage should finish Torterra before Seed Bomb can move. The likely knockout is worth trading Garchomp at its low HP.",
-      "hidden_reasoning": "**Evaluating Pokémon moves**\n\nI’m comparing Torterra’s grass and ground dragon moves, specifically its neutral 80 BP against the fire fang, which has a same-type effectiveness at 65 BP. Fire fang at 1.3x stronger definitely has an edge. So, I'll need to phrase my final thoughts concisely for clarity and effectiveness. It's all about efficiency in this calculation! Let's make sure the summary captures that.",
       "note": "",
       "tokens": 1883,
       "latency_ms": 6278,
       "cost_usd": 0.00035155,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1573,
+      "completion_tokens": 310,
+      "reasoning_tokens": 249,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     }
   ]
 }

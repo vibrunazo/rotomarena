@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c5",
   "date": "20261014",
+  "status": "rated",
+  "rules_hash": "2242ef916d73a99e8ae697fe891ddf632ce90d73a0c13af96ba21618d0dc3a4d",
+  "tags": [],
   "players": [
     {
       "config_id": "laya",
@@ -38,6 +41,33 @@
   "turns": 8,
   "duration_seconds": 14.28,
   "void_reason": null,
+  "seed": "sodium,6e68d84528cafdb111c7ea4d26e19a25",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,6e68d84528cafdb111c7ea4d26e19a25\"}",
+    ">player p1 {\"name\":\"Laya\",\"team\":\"Rotom||Leftovers|Levitate|DoubleTeam,Discharge,RisingVoltage,Charge|Quirky|32,,,32,2,|N|||50|]Torkoal||Delphoxite|WhiteSmoke|Flamethrower,FlameCharge,Fissure,FireSpin|Quirky|32,32,,,2,||||50|]Torterra||Victreebelite|Overgrow|Trailblaze,Bulldoze,EnergyBall,Growth|Quirky|32,32,,,2,||||50|]Scrafty||Scraftinite|Intimidate|Trailblaze,Fling,ZenHeadbutt,Encore|Quirky|32,32,,,2,||||50|]Sinistcha|SinistchaMasterpiece|Tyranitarite|Heatproof|EnergyBall,RagePowder,Poltergeist,LifeDew|Quirky|32,32,,,2,|N|||50|]Simisear||BrightPowder|Blaze|BlazeKick,FlameCharge,Flamethrower,Fling|Quirky|32,32,,,2,||||50|\"}",
+    ">player p2 {\"name\":\"GLM 5.3 Flash\",\"team\":\"Garchomp||Leftovers|RoughSkin|StealthRock,Earthquake,DragonClaw,Protect|Jolly|,28,4,,,30||||50|]Dragapult||FocusSash|Infiltrator|DragonDance,DragonDarts,PhantomForce,Protect|Jolly|,30,,4,,32||||50|]Kingambit||BlackGlasses|SupremeOverlord|SwordsDance,KowtowCleave,IronHead,SuckerPunch|Adamant|30,32,,,4,||||50|]Gholdengo||ShucaBerry|GoodasGold|MakeItRain,ShadowBall,NastyPlot,Recover|Timid|,,,30,4,32|N|||50|]Primarina||MysticWater|Torrent|Moonblast,SparklingAria,CalmMind,Protect|Modest|32,,,30,4,||||50|]Rotom|RotomWash|SitrusBerry|Levitate|VoltSwitch,HydroPump,WillOWisp,Protect|Modest|32,,,30,4,|N|||50|\"}",
+    ">p1 team 3, 2, 1",
+    ">p2 team 1, 4, 5",
+    ">p1 move trailblaze",
+    ">p2 move dragonclaw",
+    ">p1 move trailblaze",
+    ">p2 move dragonclaw",
+    ">p1 move trailblaze",
+    ">p2 move dragonclaw",
+    ">p1 switch 3",
+    ">p1 move risingvoltage",
+    ">p2 move stealthrock",
+    ">p1 move risingvoltage",
+    ">p2 switch 2",
+    ">p1 move risingvoltage",
+    ">p2 move shadowball",
+    ">p1 switch 2",
+    ">p1 move flamethrower",
+    ">p2 move nastyplot",
+    ">p2 switch 3",
+    ">p1 move flamethrower",
+    ">p2 move sparklingaria"
+  ],
   "log": [
     "|init|battle",
     "|gametype|singles",
@@ -147,6 +177,7 @@
     "|",
     "|win|GLM 5.3 Flash"
   ],
+  "reasoning_traces": 8,
   "decisions": [
     {
       "turn": 0,
@@ -159,12 +190,16 @@
       },
       "source": "model",
       "thought": "Lead: 58% BRING: torterra, 12% BRING: torkoal, 10% BRING: scrafty\nPick 2: 38% BRING: torkoal, 28% BRING: scrafty, 14% BRING: sinistchamasterpiece\nPick 3: 45% BRING: rotom, 26% BRING: scrafty, 20% BRING: sinistchamasterpiece",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 5313,
       "latency_ms": 317,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 5313,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 0,
@@ -177,12 +212,17 @@
       },
       "source": "model",
       "thought": "Opponent has Fire (Torkoal, Simisear), Grass/Ground (Torterra, Sinistcha), Dark/Fighting (Scrafty), Rotom. Bring Garchomp lead (SR, EQ hits Fire), Gholdengo (walls Grass/Fairy, Good as Gold blocks status), Primarina (resists Dark/Fighting, handles Scrafty/Torterra). Kingambit weak to Fighting; Dragapult frail vs Simisear.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1925,
       "latency_ms": 1849,
       "cost_usd": 0.000233905,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1799,
+      "completion_tokens": 126,
+      "reasoning_tokens": 1,
+      "finish_reason": "stop",
+      "upstream": "Wafer"
     },
     {
       "turn": 1,
@@ -195,7 +235,6 @@
       },
       "source": "model",
       "thought": "50% MOVE: trailblaze, 17% MOVE: growth, 15% MOVE: bulldoze",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1861,
       "latency_ms": 42,
@@ -207,7 +246,12 @@
         "MOVE: growth": 0.1652,
         "SWITCH: torkoal": 0.0459,
         "SWITCH: rotom": 0.0536
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1861,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -220,12 +264,17 @@
       },
       "source": "model",
       "thought": "Torterra lead: resists EQ, weak to Dragon Claw (2x). Dragon Claw likely big damage; Garchomp outspeeds. Keep SR for later vs their likely switches. Watch for Torterra's move (Wood Hammer/Headlong Rush contact → Rough Skin). Gholdengo walls Grass moves later.",
-      "hidden_reasoning": "Torterra resists EQ, weak to Dragon Claw. Dragon Claw hits hard.",
       "note": "",
       "tokens": 2015,
       "latency_ms": 1334,
       "cost_usd": 0.00033795,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1913,
+      "completion_tokens": 102,
+      "reasoning_tokens": 17,
+      "finish_reason": "stop",
+      "upstream": "Parasail"
     },
     {
       "turn": 2,
@@ -238,7 +287,6 @@
       },
       "source": "model",
       "thought": "50% MOVE: trailblaze, 15% MOVE: growth, 12% MOVE: bulldoze",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1976,
       "latency_ms": 50,
@@ -250,7 +298,12 @@
         "MOVE: growth": 0.1492,
         "SWITCH: torkoal": 0.0575,
         "SWITCH: rotom": 0.0593
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1976,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -263,12 +316,17 @@
       },
       "source": "model",
       "thought": "Torterra at 54%, +1 Spe, may outspeed now. Dragon Claw did ~33%+Rough Skin; another should leave it low. Garchomp has Leftovers regen. Keep SR for their switches (Rotom/Torkoal likely). Gholdengo later walls Grass/status; Primarina handles Scrafty.",
-      "hidden_reasoning": "Torterra at 54%, +1 speed, may outspeed. Dragon Claw again could KO? First hit did 33%+roughskin. Another Dragon Claw ~33% → leaves ~20%. Risky but fine. Or set SR. Torterra +1 speed could outspeed and hit hard. Dragon Claw is best.",
       "note": "",
       "tokens": 2262,
       "latency_ms": 1514,
       "cost_usd": 0.0003953,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2102,
+      "completion_tokens": 160,
+      "reasoning_tokens": 68,
+      "finish_reason": "stop",
+      "upstream": "Parasail"
     },
     {
       "turn": 3,
@@ -281,7 +339,6 @@
       },
       "source": "model",
       "thought": "27% MOVE: trailblaze, 21% MOVE: growth, 18% MOVE: bulldoze",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2076,
       "latency_ms": 52,
@@ -293,7 +350,12 @@
         "MOVE: growth": 0.209,
         "SWITCH: torkoal": 0.0678,
         "SWITCH: rotom": 0.1287
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2076,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -306,12 +368,17 @@
       },
       "source": "model",
       "thought": "Torterra at 6%, +2 Spe (may outspeed). Dragon Claw kills it; Trailblaze can't KO me first. After it dies, set SR next turn. Expect Rotom/Torkoal/Sinistcha switches — Gholdengo walls Grass/status, Primarina handles Scrafty. Watch Simisear speed.",
-      "hidden_reasoning": "Torterra at 6%, +2 Spe possibly outspeeds. Dragon Claw kills. But if it's faster and KOs me first... Trailblaze at 6% won't KO me (89→100, took ~39%). Dragon Claw kills.",
       "note": "",
       "tokens": 2418,
       "latency_ms": 1325,
       "cost_usd": 0.0004138,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2272,
+      "completion_tokens": 146,
+      "reasoning_tokens": 54,
+      "finish_reason": "stop",
+      "upstream": "Parasail"
     },
     {
       "turn": 3,
@@ -324,7 +391,6 @@
       },
       "source": "model",
       "thought": "52% SWITCH: rotom, 48% SWITCH: torkoal",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1759,
       "latency_ms": 43,
@@ -332,7 +398,12 @@
       "probabilities": {
         "SWITCH: torkoal": 0.4766,
         "SWITCH: rotom": 0.5234
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1759,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -345,7 +416,6 @@
       },
       "source": "model",
       "thought": "30% MOVE: risingvoltage, 25% MOVE: charge, 22% MOVE: discharge",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2057,
       "latency_ms": 52,
@@ -356,7 +426,12 @@
         "MOVE: risingvoltage": 0.296,
         "MOVE: charge": 0.2454,
         "SWITCH: torkoal": 0.064
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2057,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -369,12 +444,17 @@
       },
       "source": "model",
       "thought": "Torterra down. Rotom is Levitate — EQ useless, switch to Gholdengo later (immune to its STABs, resists). Set SR now while Garchomp is safe-ish; Rotom may Volt Switch/Thunderbolt. Then bring Gholdengo to wall Rotom. Primarina saved for Scrafty/Simisear. Unknown third mon from Torkoal/Scrafty/Sinistcha/Simisear.",
-      "hidden_reasoning": "Rotom levitate, immune to EQ. Set SR.",
       "note": "",
       "tokens": 2467,
       "latency_ms": 1488,
       "cost_usd": 0.00041415,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2341,
+      "completion_tokens": 126,
+      "reasoning_tokens": 12,
+      "finish_reason": "stop",
+      "upstream": "Parasail"
     },
     {
       "turn": 5,
@@ -387,7 +467,6 @@
       },
       "source": "model",
       "thought": "34% MOVE: risingvoltage, 24% MOVE: charge, 22% MOVE: discharge",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2128,
       "latency_ms": 55,
@@ -398,7 +477,12 @@
         "MOVE: risingvoltage": 0.3369,
         "MOVE: charge": 0.2352,
         "SWITCH: torkoal": 0.0585
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2128,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -411,12 +495,17 @@
       },
       "source": "model",
       "thought": "Rotom is Levitate — EQ useless. Switch Gholdengo: immune to Rising Voltage/Shadow Ball, resists everything Rotom has. SR already up. Gholdengo can Nasty Plot/Make It Rain vs Rotom. Keep Primarina for Scrafty/Simisear. Third unknown: Torkoal/Scrafty/Sinistcha/Simisear.",
-      "hidden_reasoning": "Rotom Levitate, EQ useless. Switch to Gholdengo to wall it.",
       "note": "",
       "tokens": 2560,
       "latency_ms": 953,
       "cost_usd": 0.00042565,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2441,
+      "completion_tokens": 119,
+      "reasoning_tokens": 17,
+      "finish_reason": "stop",
+      "upstream": "Parasail"
     },
     {
       "turn": 6,
@@ -429,7 +518,6 @@
       },
       "source": "model",
       "thought": "37% MOVE: risingvoltage, 22% MOVE: discharge, 17% MOVE: charge",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2225,
       "latency_ms": 58,
@@ -440,7 +528,12 @@
         "MOVE: risingvoltage": 0.3737,
         "MOVE: charge": 0.1711,
         "SWITCH: torkoal": 0.0747
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2225,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 6,
@@ -453,12 +546,17 @@
       },
       "source": "model",
       "thought": "Gholdengo walls Rotom (immune to its STABs). Shadow Ball is 2x on Rotom; Make It Rain resisted. Rotom may switch — Shadow Ball still safe. Save Primarina for Scrafty/Simisear. Third mon unknown: Torkoal/Scrafty/Sinistcha/Simisear. Watch Rotom speed for future turns.",
-      "hidden_reasoning": "Gholdengo walls Rotom; Shadow Ball hits it. Rotom may switch. Shadow Ball is fine.",
       "note": "",
       "tokens": 2635,
       "latency_ms": 1194,
       "cost_usd": 0.00043795,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2513,
+      "completion_tokens": 122,
+      "reasoning_tokens": 22,
+      "finish_reason": "stop",
+      "upstream": "Parasail"
     },
     {
       "turn": 6,
@@ -471,7 +569,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -489,7 +586,6 @@
       },
       "source": "model",
       "thought": "36% MOVE: flamethrower, 24% MOVE: firespin, 22% MOVE: fissure",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2282,
       "latency_ms": 58,
@@ -499,7 +595,12 @@
         "MOVE: flamecharge": 0.1788,
         "MOVE: fissure": 0.2157,
         "MOVE: firespin": 0.2444
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2282,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 7,
@@ -512,12 +613,17 @@
       },
       "source": "model",
       "thought": "Torkoal resists Make It Rain; Shadow Ball neutral. Torkoal slow (36-79), I always move first. Good as Gold blocks status. Plan: Nasty Plot now (Torkoal unlikely to OHKO from 64%), then Shadow Ball/Make It Rain through it, Recover as needed. Primarina saved for Simisear/Scrafty. SR chip active on their switches.",
-      "hidden_reasoning": "Torkoal resists Make It Rain. Shadow Ball neutral. Torkoal likely Drought, slow. Nasty Plot then sweep? Torkoal may hit hard with Fire moves in sun. Gholdengo 64% HP. Shadow Ball now, or Nasty Plot. Torkoal bulky; Shadow Ball weak-ish. Nasty Plot risky if it has Body Press/Eruption. Recover to heal? I'd Nasty Plot — Torkoal can't status Gholdengo (Good as Gold), but can attack. Shadow Ball is safe chip. Take Nasty Plot; Torkoal's damage manageable, then Recover/attack.",
       "note": "",
       "tokens": 2894,
       "latency_ms": 2048,
       "cost_usd": 0.00051915,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2651,
+      "completion_tokens": 243,
+      "reasoning_tokens": 136,
+      "finish_reason": "stop",
+      "upstream": "Parasail"
     },
     {
       "turn": 7,
@@ -530,12 +636,17 @@
       },
       "source": "model",
       "thought": "Gholdengo fainted to Flamethrower. Torkoal at 75%, slow, only Flamethrower seen. Primarina resists Fire and hits hard with Sparkling Aria; SR chips switches. Garchomp (66%) saved for late. Opponent's third: Torkoal, Torterra, Rotom all seen — that's all 3, so only Torkoal remains. Win with Primarina + Garchomp.",
-      "hidden_reasoning": "Torkoal active, Gholdengo fainted. Primarina resists fire? Water resists fire, yes. Primarina in, Sparkling Aria strong. Switch Primarina.",
       "note": "",
       "tokens": 2671,
       "latency_ms": 1485,
       "cost_usd": 0.00045735,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2509,
+      "completion_tokens": 162,
+      "reasoning_tokens": 42,
+      "finish_reason": "stop",
+      "upstream": "Parasail"
     },
     {
       "turn": 8,
@@ -548,7 +659,6 @@
       },
       "source": "model",
       "thought": "29% MOVE: flamethrower, 28% MOVE: flamecharge, 26% MOVE: fissure",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2470,
       "latency_ms": 66,
@@ -558,7 +668,12 @@
         "MOVE: flamecharge": 0.2766,
         "MOVE: fissure": 0.2558,
         "MOVE: firespin": 0.1731
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2470,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 8,
@@ -571,12 +686,17 @@
       },
       "source": "model",
       "thought": "Torkoal 75%, slow, only Flamethrower seen. Primarina resists Fire, outspeeds, Sparkling Aria 2x with Mystic Water should KO or nearly. Then Garchomp cleans vs nothing left. Avoid Calm Mind setup—just win now.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2812,
       "latency_ms": 998,
       "cost_usd": 0.0004498,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2732,
+      "completion_tokens": 80,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop",
+      "upstream": "Parasail"
     }
   ]
 }

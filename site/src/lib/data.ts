@@ -1,4 +1,6 @@
 // Small helpers over the exported data. Numbers shown on the site come from here, never typed into copy.
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { routes } from './routes';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import metaJson from '../data/meta.json';
@@ -18,16 +20,17 @@ type H2H = { a: string; b: string; games: number; a_wins: number; b_wins: number
 /** Head-to-head records on one leaderboard. */
 export const headToHeadFor = (board: string): H2H[] => (headToHeadJson as Record<string, H2H[]>)[board] ?? [];
 
-export type Board = { id: string; title: string; description: string; kind: string; category: string | null; bench: string | null; versions: string[]; anchor: string; archived?: boolean; rated_matches: number; models: number };
-/** The rankings: Overall first, then categories, then each benchmark; each fits the rated games of some ruleset versions. */
+export type Board = { id: string; title: string; description: string; category: string | null; bench: string | null; versions: string[]; anchor: string; archived?: boolean; rated_matches: number; models: number;
+  exclusions?: { config_id: string; why: string }[]; credit_funded?: Record<string, string> };
+/** The rankings: one per benchmark, each fitted over the rated games of that benchmark's ruleset versions only. */
 export const boards = meta.leaderboards as Board[];
 
-export type Bench = { id: string; title: string; tagline: string; description: string; status: string; boards: string[]; main: string | null; rated_matches: number; models: number };
+export type Bench = { id: string; title: string; tagline: string; description: string; status: string; boards: string[]; main: string | null; archived?: boolean; rated_matches: number; models: number };
 /** The benchmark families, presented like SWE-bench's: each has a page and a leaderboard tab; its first board is its main one. */
 export const benches = (meta.benches ?? []) as Bench[];
 export const liveBenches = benches.filter((b) => b.status === 'live' && b.main);
 export const boardById = (id: string) => boards.find((b) => b.id === id);
-/** The leaderboard at /leaderboard/: the first live bench's main board (Overall if there are no benches). */
+/** The leaderboard at /leaderboard/: the first live bench's main board (the first board if there are no benches). */
 export const mainBoard = (liveBenches[0] && boardById(liveBenches[0].main!)) || boards[0];
 export const benchOf = (board: Board) => benches.find((b) => b.id === board.bench) ?? null;
 /** A bench's current leaderboards (main first); superseded versions are on the archive page. */
@@ -39,7 +42,8 @@ export const boardHref = (board: Board) => {
 };
 /** A cost in dollars, rounded up to a tenth of a cent so a paid model never reads as $0; 'free' only when it cost
  *  nothing (local models, free tiers). The tolerance keeps 0.013 from rounding up to 0.014. */
-export const fmtCost = (usd: number) => (usd > 0 ? `$${(Math.ceil(usd * 1000 - 1e-9) / 1000).toFixed(3)}` : 'free');
+export const fmtCost = (usd: number | null) =>
+  usd === null ? '—' : usd > 0 ? `$${(Math.ceil(usd * 1000 - 1e-9) / 1000).toFixed(3)}` : 'free';
 /** The leaderboard: the main benchmark's page. */
 export const leaderboardHref = () => routes.bench(liveBenches[0].id);
 export const archivedBoards = (bench: Bench) => bench.boards.map(boardById).filter((b): b is Board => !!b && !!b.archived);
@@ -53,10 +57,11 @@ export async function allModels(): Promise<Model[]> {
   return (await getCollection('models')).map((e) => e.data);
 }
 
-/** The models on one leaderboard, with that board's rating fields, best first; unrated ones last. */
+/** The models on one leaderboard, with that board's figures, best first; unrated ones last. A model whose games there
+ *  were all voided or excluded has an entry (its counts) but no row. */
 export async function boardModels(board: string = mainBoard.id): Promise<Model[]> {
   return (await allModels())
-    .filter((m) => m.boards[board])
+    .filter((m) => m.boards[board]?.games)
     .map((m) => ({ ...m, ...m.boards[board] }))
     .sort((a, b) => (b.rating ?? -Infinity) - (a.rating ?? -Infinity));
 }
@@ -66,6 +71,13 @@ export async function modelsById(): Promise<Map<string, Model>> {
 }
 
 export type MatchEntry = { slug: string; data: Match };
+
+/** A match's hidden reasoning traces, by decision number ({} when it has none): from reasoning/<match id>.json,
+ *  read by that match's page alone, since the build can't hold every trace at once. */
+export function reasoningTraces(matchId: string): Record<string, string> {
+  const path = join(process.cwd(), 'src', 'data', 'reasoning', `${matchId}.json`);
+  return existsSync(path) ? JSON.parse(readFileSync(path, 'utf-8')) : {};
+}
 
 /** Matches newest first; `slug` is the URL segment under /matches/ or /retracted/. */
 export async function matchEntries(collection: 'matches' | 'retracted' = 'matches'): Promise<MatchEntry[]> {
@@ -115,6 +127,12 @@ export const fmtDate = (d: string) => (d.length === 8 ? `${d.slice(0, 4)}-${d.sl
 
 export function winner(match: Match) {
   return match.players.find((p) => p.role === match.winner_role) ?? null;
+}
+
+/** An API model's precision isn't published: who served its requests instead, for the tooltip. */
+export function servedTitle(upstreams: { name: string; share: number }[]): string {
+  const who = upstreams.length ? ` Served by ${upstreams.map((u) => `${u.name} (${fmtPct(u.share)})`).join(', ')}.` : '';
+  return `Run by its provider through their API: the precision of the weights they serve is not published.${who}`;
 }
 
 /** What a quantization label means, for its tooltip: local models run with their weights compressed to fit the GPU. */

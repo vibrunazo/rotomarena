@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c5",
   "date": "20261014",
+  "status": "rated",
+  "rules_hash": "2242ef916d73a99e8ae697fe891ddf632ce90d73a0c13af96ba21618d0dc3a4d",
+  "tags": [],
   "players": [
     {
       "config_id": "solar_decide_flash",
@@ -38,6 +41,29 @@
   "turns": 6,
   "duration_seconds": 48.62,
   "void_reason": null,
+  "seed": "sodium,c147f853074e381d5782576b6d5a96f4",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,c147f853074e381d5782576b6d5a96f4\"}",
+    ">player p1 {\"name\":\"Solar Decide\",\"team\":\"Rotom||Abomasite|Levitate|VoltSwitch,RisingVoltage,Poltergeist,WillOWisp|Adamant|,,,32,2,32|N|||50|]Tauros|TaurosPaldeaBlaze|FocusSash|Intimidate|GigaImpact,RagingBull,Reversal,Overheat|Adamant|,,,32,2,32|M|||50|]Delphox||Delphoxite|Blaze|CalmMind,Hex,Overheat,MysticalFire|Careful|,,,32,2,32||||50|]Blaziken||Blazikenite|Blaze|BlastBurn,Overheat,Reversal,GigaImpact|Careful|,,,32,2,32||||50|]Sceptile||Sceptilite|Overgrow|FrenzyPlant,Trailblaze,WorrySeed,Endure|Careful|,,,32,2,32||||50|]Garchomp||Lopunnite|SandVeil|StoneEdge,Sandstorm,StealthRock,Spikes|Careful|,,,32,2,32||||50|\"}",
+    ">player p2 {\"name\":\"Claude Haiku 5.5\",\"team\":\"Incineroar||SitrusBerry|Intimidate|FakeOut,FlareBlitz,PartingShot,Protect|Adamant|32,32,,,2,||||50|]Garchomp||Garchompite|RoughSkin|DragonClaw,Earthquake,StoneEdge,SwordsDance|Jolly|2,32,,,,32||||50|]Kingambit||BlackGlasses|SupremeOverlord|KowtowCleave,SuckerPunch,SwordsDance,IronHead|Adamant|32,32,,,2,||||50|]Gholdengo||LifeOrb|GoodasGold|MakeItRain,ShadowBall,NastyPlot,Protect|Modest|2,,,32,,32|N|||50|]Sinistcha||Leftovers|Hospitality|MatchaGotcha,LifeDew,ShadowBall,Protect|Bold|32,,32,,2,|N|||50|]Corviknight||ShellBell|MirrorArmor|BraveBird,BodyPress,Roost,Uturn|Impish|32,2,32,,,||||50|\"}",
+    ">p1 team 6, 1, 4",
+    ">p2 team 1, 2, 4",
+    ">p1 switch 3",
+    ">p2 move fakeout",
+    ">p1 move blastburn mega",
+    ">p2 switch 3",
+    ">p2 switch 2",
+    ">p1 move recharge",
+    ">p2 move earthquake mega",
+    ">p1 switch 2",
+    ">p1 switch 3",
+    ">p2 move swordsdance",
+    ">p1 switch 3",
+    ">p2 move dragonclaw",
+    ">p1 switch 3",
+    ">p1 move spikes",
+    ">p2 move dragonclaw"
+  ],
   "log": [
     "|init|battle",
     "|gametype|singles",
@@ -131,6 +157,7 @@
     "|",
     "|win|Claude Haiku 5.5"
   ],
+  "reasoning_traces": 8,
   "decisions": [
     {
       "turn": 0,
@@ -143,12 +170,16 @@
       },
       "source": "model",
       "thought": "Lead: 49% BRING: garchomp, 21% BRING: rotom, 16% BRING: blaziken\nPick 2: 45% BRING: rotom, 21% BRING: sceptile, 19% BRING: blaziken\nPick 3: 47% BRING: blaziken, 29% BRING: taurospaldeablaze, 17% BRING: delphox",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 6431,
       "latency_ms": 2532,
       "cost_usd": 0.00032155,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 6431,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 0,
@@ -161,12 +192,17 @@
       },
       "source": "model",
       "thought": "Plan: Lead Incineroar to use Intimidate and Fake Out. Garchomp (Mega) is the main sweeper and Gholdengo covers special attacks. Opponent has many Fire types and Rotom (Levitate, so Earthquake won't hit it). Expect Fire and Fighting attacks, so keep Incineroar's Parting Shot for scouting or chip damage. Watch Blaziken and Delphox speed.",
-      "hidden_reasoning": "I need to pick a team of 3 against this fire-heavy opponent lineup with Rotom, Tauros, Delphox, Blaziken, Sceptile, and Garchomp. Kingambit seems solid against the Psychic and Fire threats, while Corviknight could struggle against fire moves, so I'm weighing Gholdengo and Incineroar as other options.\n\nSettling on Incineroar as lead for intimidate and fake out support, Garchomp for mega evolution power, and Gholdengo for coverage.\n\n",
       "note": "",
       "tokens": 3243,
       "latency_ms": 4694,
       "cost_usd": 0.000580425,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2639,
+      "completion_tokens": 604,
+      "reasoning_tokens": 416,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 1,
@@ -179,7 +215,6 @@
       },
       "source": "model",
       "thought": "50% SWITCH: blaziken, 30% SWITCH: rotom, 11% MOVE: stoneedge",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2196,
       "latency_ms": 854,
@@ -191,7 +226,12 @@
         "MOVE: stoneedge": 0.111012,
         "SWITCH: blaziken": 0.497522,
         "SWITCH: rotom": 0.301762
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2196,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -204,12 +244,17 @@
       },
       "source": "model",
       "thought": "Opponent lead Garchomp (Atk -1 from my Intimidate). It outspeeds Incineroar, so Fake Out (flinch, first-turn only) is the best opener. Possible Mega Garchomp threat: keep Gholdengo for special damage and Garchomp (mine, Mega) for sweeping later. Opponent threats: Blaziken, Delphox, Taurospaldea (Fire/Fighting), Sceptile, Rotom (Levitate, so no Earthquake on it). Save Parting Shot for scouting/switching.",
-      "hidden_reasoning": "It's turn 1 against Garchomp, already at -1 Attack from intimidate. Fake Out seems like a strong opening move here since it's neutral damage and would flinch Garchomp before it can act, even though it outspeeds us normally—though I should consider the possibility they're running Mega Garchomp.\n\n",
       "note": "",
       "tokens": 3388,
       "latency_ms": 3624,
       "cost_usd": 0.00047406,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2990,
+      "completion_tokens": 398,
+      "reasoning_tokens": 181,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 2,
@@ -222,7 +267,6 @@
       },
       "source": "model",
       "thought": "63% MOVE: blastburn [MEGA], 26% MOVE: blastburn, 2% MOVE: reversal [MEGA]",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2524,
       "latency_ms": 878,
@@ -238,7 +282,12 @@
         "MOVE: reversal [MEGA]": 0.021476,
         "SWITCH: garchomp": 0.01476,
         "SWITCH: rotom": 0.013026
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2524,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -251,12 +300,17 @@
       },
       "source": "model",
       "thought": "Opponent: Blaziken (Fire/Fighting, Speed Boost or Blaze) is active at 80%. Garchomp was their lead and is benched, with its Atk lowered by my Intimidate. Rotom, Taurospaldea, Delphox and Sceptile are unscouted. Fighting moves are dangerous to Incineroar, while Gholdengo is immune to Fighting and resists Fire. Plan: bring Gholdengo in now, use Shadow Ball or Make It Rain on Blaziken, and keep Garchomp for a later sweep. Expect a Garchomp switch-in later.",
-      "hidden_reasoning": "My Incineroar is active against Blaziken at 80%, while Garchomp, the opposing lead, got hit with Intimidate before switching out and is now benched with lowered Attack. I'm weighing Flare Blitz on Blaziken as the next move.\n\nFlare Blitz isn't great here since Fire is resisted by Fire. Parting Shot could lower Blaziken's Atk/SpA and pivot me to Garchomp or Gholdengo, but Blaziken likely outspeeds and could hit Incineroar hard with Close Combat since Fighting is super effective against Dark. Switching to Gholdengo looks promising since its Steel/Ghost typing makes it immune to Fighting-type moves entirely.\n\nActually switching directly to Gholdengo seems safer: it resists or is immune to whatever Blaziken throws, keeps Incineroar safe from a hit, though it sacrifices the scouting benefit Parting Shot would've given.\n\n",
       "note": "",
       "tokens": 4910,
       "latency_ms": 8442,
       "cost_usd": 0.000999525,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3256,
+      "completion_tokens": 1654,
+      "reasoning_tokens": 1415,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 2,
@@ -269,12 +323,17 @@
       },
       "source": "model",
       "thought": "Gholdengo fainted to Mega Blaziken's Blast Burn. Blaziken is Fire/Fighting, so Garchomp (Dragon/Ground) resists Fire and Earthquake hits it super effectively. Incineroar is weak to Fighting. Switching in Garchomp. Next turn, consider Mega Garchomp and Earthquake on Blaziken if Garchomp is faster. Opponent still has Rotom, Taurospaldea, Delphox or Sceptile to come, and Garchomp's Atk was lowered by my Intimidate.",
-      "hidden_reasoning": "With Gholdengo down, I need to switch to either Garchomp or Incineroar against their Speed-boosted Mega Blaziken, weighing how Fire/Fighting coverage interacts with Garchomp's Dragon/Ground typing.\n\nIncineroar's Dark typing is weak to Fighting, making it risky, while Garchomp resists Fire and can hit back with a super effective Earthquake. I'll switch to Garchomp as the safer, more offensive option, with mega evolution available on a later turn.\n\n",
       "note": "",
       "tokens": 4145,
       "latency_ms": 6413,
       "cost_usd": 0.00060756,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3272,
+      "completion_tokens": 873,
+      "reasoning_tokens": 649,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 3,
@@ -287,7 +346,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -305,12 +363,17 @@
       },
       "source": "model",
       "thought": "Mega Blaziken (Speed Boost, now +1) probably outspeeds my Garchomp, so I can't rely on moving first. Blast Burn is resisted by Garchomp's Dragon/Ground typing. Earthquake is 2x on Blaziken's Fire typing. I'm Mega-evolving Garchomp now and using Earthquake to knock Blaziken out. Opponent still has Garchomp (100%, unseen moves), Rotom, Taurospaldea, Delphox and Sceptile to come. Keep Incineroar's Intimidate and Parting Shot for later switches.",
-      "hidden_reasoning": "I'm tracking the battle state: my non-mega Garchomp at 169 speed against the opposing Mega Blaziken with speed boost, now at 80% health, while trying to recall whether the opposing Garchomp still on field is the same one that led and got hit by Intimidate.\n\nTyping-wise, Blaziken's Fire/Fighting attacks are only neutral-to-resisted against my Dragon/Ground Garchomp, while my Earthquake hits Blaziken for 2x since it's part Fire. I'm estimating that Earthquake from my Mega Garchomp, with its boosted attack stat, should do heavy damage to Blaziken's remaining ~150 HP, likely close to a KO.\n\nBut speed matters here: with its +1 boost, Blaziken now outspeeds my Garchomp significantly, so it moves first. Since Blast Burn is resisted, it would more likely switch to Close Combat for neutral damage instead. I'm weighing whether to Mega Evolve my Garchomp now to get Earthquake in, accepting that Blaziken strikes first with Close Combat before I can retaliate.\n\n",
       "note": "",
       "tokens": 5119,
       "latency_ms": 8527,
       "cost_usd": 0.000900435,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3758,
+      "completion_tokens": 1361,
+      "reasoning_tokens": 1122,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 3,
@@ -323,7 +386,6 @@
       },
       "source": "model",
       "thought": "62% SWITCH: rotom, 38% SWITCH: garchomp",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2251,
       "latency_ms": 873,
@@ -331,7 +393,12 @@
       "probabilities": {
         "SWITCH: garchomp": 0.377541,
         "SWITCH: rotom": 0.622459
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2251,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -344,7 +411,6 @@
       },
       "source": "model",
       "thought": "70% SWITCH: garchomp, 12% MOVE: poltergeist, 10% MOVE: voltswitch",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2564,
       "latency_ms": 876,
@@ -355,7 +421,12 @@
         "MOVE: voltswitch": 0.095176,
         "MOVE: willowisp": 0.039675,
         "SWITCH: garchomp": 0.703264
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2564,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -368,12 +439,17 @@
       },
       "source": "model",
       "thought": "Mega Garchomp is faster than Rotom and immune to its Electric moves. Earthquake won't hit Rotom because of Levitate, so don't use it there. Swords Dance now is safe: Rotom's likely attacks do little to Garchomp. Opponent still has an unseen Garchomp, which could come in and threaten my Garchomp. Incineroar (Intimidate, Parting Shot) and Stone Edge are available if needed.",
-      "hidden_reasoning": "My Mega Garchomp is at full HP facing the opponent's Rotom, which has levitate making it immune to Ground-type moves like Earthquake despite its Electric/Ghost typing. The opponent's team also includes a Garchomp and Blaziken still in reserve, so I need to factor that into my move choice here.\n\nStone Edge or Dragon Claw would be neutral hits on Rotom, but since Garchomp is immune to Electric and has no Ghost weakness, Rotom can't really punish me much. That makes Swords Dance a relatively safe setup option right now, boosting my attack before switching to Stone Edge or Dragon Claw, though I should watch out for the opponent's Garchomp coming in with its own Earthquake.\n\n",
       "note": "",
       "tokens": 4659,
       "latency_ms": 6268,
       "cost_usd": 0.000787035,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3813,
+      "completion_tokens": 846,
+      "reasoning_tokens": 666,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 5,
@@ -386,7 +462,6 @@
       },
       "source": "model",
       "thought": "87% SWITCH: rotom, 7% MOVE: stoneedge, 4% MOVE: sandstorm",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2609,
       "latency_ms": 787,
@@ -397,7 +472,12 @@
         "MOVE: stealthrock": 0.008514,
         "MOVE: stoneedge": 0.071287,
         "SWITCH: rotom": 0.868448
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2609,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -410,12 +490,17 @@
       },
       "source": "model",
       "thought": "Turn 5: My Mega Garchomp (Atk +2, faster than most Garchomp) faces their unseen Garchomp (Sand Veil or Rough Skin). Dragon Claw is super effective on it, so I'm attacking with that. Opponent still has Rotom (Levitate, Electric/Ghost) and possibly Taurospaldea, Delphox, or Sceptile to come. Keep Incineroar's Intimidate and Parting Shot for later switches. Avoid Earthquake on Rotom.",
-      "hidden_reasoning": "Opponent's Garchomp is at full health, and my Mega Garchomp has boosted attack with a speed edge. Dragon Claw would hit super effectively against it, and Earthquake is another strong option to consider.\n\n",
       "note": "",
       "tokens": 4741,
       "latency_ms": 5171,
       "cost_usd": 0.00063457,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3897,
+      "completion_tokens": 844,
+      "reasoning_tokens": 636,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 5,
@@ -428,7 +513,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -446,7 +530,6 @@
       },
       "source": "model",
       "thought": "35% MOVE: spikes, 27% MOVE: stoneedge, 21% MOVE: stealthrock",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2622,
       "latency_ms": 919,
@@ -456,7 +539,12 @@
         "MOVE: spikes": 0.349932,
         "MOVE: stealthrock": 0.212244,
         "MOVE: stoneedge": 0.272527
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2622,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 6,
@@ -469,12 +557,17 @@
       },
       "source": "model",
       "thought": "Mega Garchomp is at full HP with Atk +2 and is likely faster than their Garchomp. Their Blaziken, Rotom and the Gholdengo are down. Dragon Claw is 2x on their Garchomp, so keep attacking with it. Remaining opponent threats are Taurospaldea, Delphox and Sceptile. Save Incineroar's Intimidate and Parting Shot for switching in against a bad matchup. Avoid Earthquake on Rotom (Levitate).",
-      "hidden_reasoning": "My Mega Garchomp is at full HP with Attack boosted twice, facing an opposing Garchomp at full health with an unknown item. I'm checking the type matchup—Dragon Claw against a Dragon/Ground target should hit for double damage from the Dragon typing while the Ground typing is neutral against it.\n\nEarthquake would be resisted since Garchomp itself is Ground-type, and Stone Edge isn't very effective either, so Dragon Claw is clearly the best option here. The opposing Garchomp's ability and speed are uncertain, but sticking with Dragon Claw is the right call regardless.\n\n",
       "note": "",
       "tokens": 4549,
       "latency_ms": 4548,
       "cost_usd": 0.00051397,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3948,
+      "completion_tokens": 601,
+      "reasoning_tokens": 401,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     }
   ]
 }

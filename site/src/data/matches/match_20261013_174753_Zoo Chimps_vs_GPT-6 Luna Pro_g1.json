@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c5",
   "date": "20261013",
+  "status": "rated",
+  "rules_hash": "2242ef916d73a99e8ae697fe891ddf632ce90d73a0c13af96ba21618d0dc3a4d",
+  "tags": [],
   "players": [
     {
       "config_id": "random_ai",
@@ -38,6 +41,26 @@
   "turns": 5,
   "duration_seconds": 72.09,
   "void_reason": null,
+  "seed": "sodium,1c34378a1e142df5940e2f44199819a8",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,1c34378a1e142df5940e2f44199819a8\"}",
+    ">player p1 {\"name\":\"Zoo Chimps\",\"team\":\"Incineroar||SitrusBerry|Intimidate|FakeOut,PartingShot,FlareBlitz,WillOWisp|Careful|32,,20,,14,||||50|]Gliscor||Leftovers|HyperCutter|Earthquake,StealthRock,Toxic,Uturn|Impish|32,,18,,16,||||50|]Dragonite||Dragoninite|Multiscale|DragonDance,ExtremeSpeed,DragonClaw,Earthquake|Jolly|2,32,,,,32||||50|]Gholdengo||ChoiceScarf|GoodasGold|MakeItRain,ShadowBall,FocusBlast,Trick|Timid|2,,,32,,32|N|||50|]Kingambit||LumBerry|SupremeOverlord|SwordsDance,KowtowCleave,SuckerPunch,IronHead|Adamant|32,32,,,2,||||50|]Primarina||FairyFeather|Torrent|CalmMind,Moonblast,Surf,Encore|Modest|32,,,32,2,||||50|\"}",
+    ">player p2 {\"name\":\"GPT-6 Luna Pro\",\"team\":\"Incineroar||SitrusBerry|Intimidate|FakeOut,PartingShot,FlareBlitz,WillOWisp|Careful|32,,20,,14,||||50|]Gliscor||Leftovers|HyperCutter|Earthquake,StealthRock,Toxic,Uturn|Impish|32,,18,,16,||||50|]Dragonite||Dragoninite|Multiscale|DragonDance,ExtremeSpeed,DragonClaw,Earthquake|Jolly|2,32,,,,32||||50|]Gholdengo||ChoiceScarf|GoodasGold|MakeItRain,ShadowBall,FocusBlast,Trick|Timid|2,,,32,,32|N|||50|]Kingambit||LumBerry|SupremeOverlord|SwordsDance,KowtowCleave,SuckerPunch,IronHead|Adamant|32,32,,,2,||||50|]Primarina||FairyFeather|Torrent|CalmMind,Moonblast,Surf,Encore|Modest|32,,,32,2,||||50|\"}",
+    ">p1 team 3, 2, 1",
+    ">p2 team 6, 5, 3",
+    ">p1 move earthquake",
+    ">p2 move moonblast",
+    ">p1 move dragonclaw mega",
+    ">p2 move moonblast",
+    ">p1 switch 2",
+    ">p1 move toxic",
+    ">p2 move surf",
+    ">p1 switch 3",
+    ">p1 move willowisp",
+    ">p2 move surf",
+    ">p1 move willowisp",
+    ">p2 move surf"
+  ],
   "log": [
     "|init|battle",
     "|gametype|singles",
@@ -126,6 +149,7 @@
     "|",
     "|win|GPT-6 Luna Pro"
   ],
+  "reasoning_traces": 5,
   "decisions": [
     {
       "turn": 0,
@@ -138,7 +162,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -156,12 +179,17 @@
       },
       "source": "model",
       "thought": "Plan: Primarina pressures Incineroar and Gliscor; Kingambit checks Gholdengo and can clean late; preserve Dragonite for a setup opportunity. In this mirror, scout the opponent’s picks and avoid exposing Dragonite to Primarina.",
-      "hidden_reasoning": "**Considering lead strategies**\n\nI see that using Gholdengo as a lead seems strong, but then there’s the possibility of an opposing Gholdengo with a mirror match speed tie and the threat of Shadow Ball. Kingambit effectively counters it. If I choose Primarina instead, it can threaten Incineroar, Gliscor, and Dragonite with Moonblast. In the end, I’m thinking a team of Primarina, Kingambit, and Dragonite could be a solid choice.",
       "note": "",
       "tokens": 9877,
       "latency_ms": 21072,
       "cost_usd": 0.00164318,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 7938,
+      "completion_tokens": 1939,
+      "reasoning_tokens": 1760,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 1,
@@ -174,7 +202,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -192,12 +219,17 @@
       },
       "source": "model",
       "thought": "Plan: Use Primarina to pressure opposing Dragonite, then preserve Kingambit for Gholdengo or a late-game clean. Opposing Dragonite is still at full HP, so Multiscale may halve this hit; its moves and item are unknown.",
-      "hidden_reasoning": "**Evaluating battle moves**\n\nI need to choose Moonblast for Primarina against Dragonite. I think that Dragonite's multiscale ability will halve the damage, so it should take around 40-50% from Moonblast, given its high special bulk around 120. Dragonite might use Dragon Dance, which makes Moonblast a solid choice. I could switch to Gambit, but that risks an Earthquake. Overall, I’m leaning toward Moonblast for an immediate strike, even though the opponent's moves are still unknown.",
       "note": "",
       "tokens": 8082,
       "latency_ms": 8869,
       "cost_usd": 0.00084556,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 7553,
+      "completion_tokens": 529,
+      "reasoning_tokens": 363,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 2,
@@ -210,7 +242,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -228,12 +259,17 @@
       },
       "source": "model",
       "thought": "Primarina took Earthquake and left opposing Dragonite at 27%; Moonblast should finish it. Save Kingambit for possible Gholdengo and Dragonite for a setup opening.",
-      "hidden_reasoning": "**Evaluating Moonblast's effectiveness**\n\nI need to determine if Moonblast will likely KO Dragonite, which is currently at 27%. Previously, Moonblast did about 73% damage. Opponent's Primarina took an EQ hit and is at 55%. If Dragonite uses Extreme Speed, it might take out Primarina first. Moonblast has normal priority, so will it finish Dragonite off before it attacks again? Dragonite's Multiscale is broken, so Moonblast should be effective here. I need to consider these details as I strategize.",
       "note": "",
       "tokens": 8949,
       "latency_ms": 10881,
       "cost_usd": 0.00106818,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 8055,
+      "completion_tokens": 894,
+      "reasoning_tokens": 743,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 2,
@@ -246,7 +282,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -264,7 +299,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -282,12 +316,17 @@
       },
       "source": "model",
       "thought": "Primarina KO’d opposing Dragonite after its Earthquake; Dragon Claw was ineffective against Fairy. It is at 103 HP and now faces full-health Gliscor, which outspeeds it. Use super-effective Surf; preserve Kingambit for possible Gholdengo and Dragonite for a setup opportunity.",
-      "hidden_reasoning": "**Choosing surf strategy**\n\nI need to choose the most effective move. Gliscor has a 4x weakness to water, while Primarina at 55% health may be able to use surf without torrent. Gliscor is faster and may attack with earthquake, which Primarina can’t be hit by. Surf is strong with a 90 power and should likely knock out the opponent, while moonblast is neutral. I’ll have to stay cautious of the opposing Mega Dragonite and its moves. Surf should be the best choice!",
       "note": "",
       "tokens": 9610,
       "latency_ms": 10814,
       "cost_usd": 0.001143255,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 8785,
+      "completion_tokens": 825,
+      "reasoning_tokens": 640,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 3,
@@ -300,7 +339,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -318,7 +356,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -336,12 +373,17 @@
       },
       "source": "model",
       "thought": "Primarina took 92 HP and is badly poisoned; Surf is super effective against Incineroar and pressures it immediately. Opposing Dragonite and Gliscor are fainted; Incineroar has Intimidate. Preserve Kingambit for the remaining matchup and Dragonite for a setup opportunity.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 10409,
       "latency_ms": 10249,
       "cost_usd": 0.00127827,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 9422,
+      "completion_tokens": 987,
+      "reasoning_tokens": 797,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 5,
@@ -354,7 +396,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -372,12 +413,17 @@
       },
       "source": "model",
       "thought": "Primarina is badly poisoned at 70 HP, but Surf should finish Incineroar, which is at 46% after its Sitrus Berry. Opposing Dragonite and Gliscor are fainted; save Kingambit and Dragonite for the opponent’s last Pokémon.",
-      "hidden_reasoning": "**Calculating damage for Surf**\n\nI'm needing to decide if Surf can knock out Incineroar. After a berry, it’s at 46%. Surf did 54% damage from full health, meaning it took 79% in total. If Incineroar has around 180 HP, it's likely to be knocked out. For Primarina, it has about 70 HP left and will lose 12.5% unless Incineroar attacks first. Will-o-wisp failed because Primarina was already poisoned, so I need to consider my next move.",
       "note": "",
       "tokens": 10347,
       "latency_ms": 10162,
       "cost_usd": 0.00117188,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 9590,
+      "completion_tokens": 757,
+      "reasoning_tokens": 585,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     }
   ]
 }

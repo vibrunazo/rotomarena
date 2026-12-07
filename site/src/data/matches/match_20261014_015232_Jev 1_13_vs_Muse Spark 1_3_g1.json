@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c5",
   "date": "20261014",
+  "status": "rated",
+  "rules_hash": "2242ef916d73a99e8ae697fe891ddf632ce90d73a0c13af96ba21618d0dc3a4d",
+  "tags": [],
   "players": [
     {
       "config_id": "jev_1_13",
@@ -38,6 +41,30 @@
   "turns": 7,
   "duration_seconds": 183.53,
   "void_reason": null,
+  "seed": "sodium,91b4171a648fd757ac0b17909bc5f365",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,91b4171a648fd757ac0b17909bc5f365\"}",
+    ">player p1 {\"name\":\"Jev 1.13\",\"team\":\"Rotom|RotomWash|Leftovers|Levitate|VoltSwitch,Thunderbolt,HydroPump,WillOWisp|Timid|,,,32,2,32|N|||50|]Aegislash||FocusSash|StanceChange|KingsShield,ShadowBall,SwordsDance,SacredSword|Adamant|32,,2,,,32||||50|]Dragapult||ChoiceScarf|Infiltrator|ShadowBall,DragonDarts,Uturn,Thunderbolt|Timid|,,,32,2,32||||50|]Corviknight||IronBall|MirrorArmor|Defog,Roost,Protect,Uturn|Bold|32,,2,,,32||||50|]Gholdengo||LifeOrb|GoodasGold|Poltergeist,NastyPlot,Thunderbolt,ShadowBall|Timid|,,,32,2,32|N|||50|]Ditto||LeppaBerry|Imposter|Transform|Timid|32,,2,,,32|N|||50|\"}",
+    ">player p2 {\"name\":\"Muse Spark 1.3\",\"team\":\"Dragapult||LifeOrb|Infiltrator|DracoMeteor,ShadowBall,Flamethrower,Uturn|Timid|2,,,32,,32||||50|]Gholdengo||ChoiceScarf|GoodasGold|MakeItRain,ShadowBall,FocusBlast,Trick|Timid|2,,,32,,32|N|||50|]Incineroar||LumBerry|Intimidate|FakeOut,FlareBlitz,DarkestLariat,PartingShot|Careful|32,2,,,32,||||50|]Garganacl||Leftovers|PurifyingSalt|SaltCure,Recover,IronDefense,BodyPress|Impish|32,,32,,2,||||50|]Dragonite||Dragoninite|Multiscale|DragonDance,DragonClaw,Earthquake,ExtremeSpeed|Jolly|2,32,,,,32||||50|]Azumarill||SitrusBerry|HugePower|BellyDrum,AquaJet,PlayRough,Liquidation|Adamant|32,32,,,2,||||50|\"}",
+    ">p1 team 3, 5, 1",
+    ">p2 team 1, 3, 5",
+    ">p1 move shadowball",
+    ">p2 switch 2",
+    ">p1 switch 3",
+    ">p2 move darkestlariat",
+    ">p1 move hydropump",
+    ">p2 move darkestlariat",
+    ">p1 switch 2",
+    ">p1 move thunderbolt",
+    ">p2 switch 3",
+    ">p1 move thunderbolt",
+    ">p2 move earthquake mega",
+    ">p1 switch 3",
+    ">p2 move dragonclaw",
+    ">p1 switch 3",
+    ">p1 move thunderbolt",
+    ">p2 move earthquake"
+  ],
   "log": [
     "|init|battle",
     "|gametype|singles",
@@ -138,6 +165,7 @@
     "|",
     "|win|Muse Spark 1.3"
   ],
+  "reasoning_traces": 8,
   "decisions": [
     {
       "turn": 0,
@@ -150,12 +178,16 @@
       },
       "source": "model",
       "thought": "Lead: 47% BRING: dragapult, 17% BRING: rotomwash, 14% BRING: aegislash\nPick 2: 39% BRING: gholdengo, 27% BRING: rotomwash, 18% BRING: aegislash\nPick 3: 45% BRING: rotomwash, 35% BRING: aegislash, 14% BRING: corviknight",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 6274,
       "latency_ms": 1550,
       "cost_usd": 0.00026350799999999997,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 6274,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 0,
@@ -168,12 +200,17 @@
       },
       "source": "model",
       "thought": "Plan: Pult lead scout U-turn, Incin pivot, Mega Nite wincon. Foe steels weak to fire, Rotom to draco. Beware Ditto vs setup, only DD when Ditto removed. Their Pult speed tie, keep pressure.",
-      "hidden_reasoning": "Parsing team preview and battle format rules to select a turn action under specified output constraints.Evaluating matchup risks against a ditto copy threat when selecting the three-pokemon lineup.Assessing Ditto counterplay and type coverage to finalize the three-pokemon lineup.Evaluating Dragapult versus Gholdengo as the third slot for speed control and pivot utility.",
       "note": "",
       "tokens": 4722,
       "latency_ms": 32072,
       "cost_usd": 0.000763,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1814,
+      "completion_tokens": 2908,
+      "reasoning_tokens": 2729,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 1,
@@ -186,7 +223,6 @@
       },
       "source": "model",
       "thought": "66% MOVE: shadowball, 11% MOVE: dragondarts, 11% SWITCH: gholdengo",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2307,
       "latency_ms": 424,
@@ -198,7 +234,12 @@
         "MOVE: thunderbolt": 0.01,
         "SWITCH: gholdengo": 0.11,
         "SWITCH: rotomwash": 0.08
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2307,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -211,12 +252,17 @@
       },
       "source": "model",
       "thought": "Mirror Pult speed tie risky, preserve fast Pult. Pivot Incin to scout their move, keep Multiscale Nite healthy for late wincon. Beware Ditto vs setup, only DD when Ditto removed. Their steels weak to fire.",
-      "hidden_reasoning": "Analyzing a Dragapult mirror matchup speed tie and move damage tradeoffs between Draco Meteor and Shadow Ball with Life Orb.Estimating damage ranges for Draco Meteor versus Shadow Ball under the Life Orb modifier.Evaluating the speed-dependent mirror matchup and switching to Incineroar or Dragonite to absorb Draco Meteor.",
       "note": "",
       "tokens": 4479,
       "latency_ms": 31065,
       "cost_usd": 0.0007,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1958,
+      "completion_tokens": 2521,
+      "reasoning_tokens": 2362,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 2,
@@ -229,7 +275,6 @@
       },
       "source": "model",
       "thought": "49% SWITCH: rotomwash, 33% SWITCH: gholdengo, 18% MOVE: shadowball",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2211,
       "latency_ms": 888,
@@ -238,7 +283,12 @@
         "MOVE: shadowball": 0.18,
         "SWITCH: gholdengo": 0.33,
         "SWITCH: rotomwash": 0.49
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2211,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -251,12 +301,17 @@
       },
       "source": "model",
       "thought": "Plan: Incin pivot, Pult scout, Mega Nite wincon. Steels weak to fire, Rotom to draco. Beware Ditto vs setup, only DD when Ditto gone. Their Pult is special, Shadow Ball chipped Incin. Stay and chunk with Darkest, preserve Multiscale.",
-      "hidden_reasoning": "Evaluating Incineroar's legal moves against Dragapult while ruling out an invalid first-turn-only option.Comparing Parting Shot pivot utility against Darkest Lariat KO potential on Dragapult.Evaluating Parting Shot momentum versus direct Darkest Lariat damage against Dragapult.Comparing expected damage across likely switches to identify Darkest Lariat as the safer default over Flare Blitz.",
       "note": "",
       "tokens": 4869,
       "latency_ms": 36118,
       "cost_usd": 0.000652274,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2101,
+      "completion_tokens": 2768,
+      "reasoning_tokens": 2580,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 3,
@@ -269,7 +324,6 @@
       },
       "source": "model",
       "thought": "32% MOVE: hydropump, 26% SWITCH: gholdengo, 20% SWITCH: dragapult",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2450,
       "latency_ms": 450,
@@ -281,7 +335,12 @@
         "MOVE: willowisp": 0.07,
         "SWITCH: gholdengo": 0.26,
         "SWITCH: dragapult": 0.2
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2450,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -294,12 +353,17 @@
       },
       "source": "model",
       "thought": "Plan: KO low Rotom with Darkest, keep Pult healthy, Mega Nite wincon late. Beware Ditto vs setup, only DD when gone. Foe steels weak to fire. Incin tanks special hit, Lum vs WoW.",
-      "hidden_reasoning": "Evaluating damage ranges and speed to determine if Rotom-Wash can be KOed before it acts.Comparing Darkest Lariat and Flare Blitz damage while factoring Rotom's typing and Incineroar's bulk.",
       "note": "",
       "tokens": 3626,
       "latency_ms": 18004,
       "cost_usd": 0.0005035,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2217,
+      "completion_tokens": 1409,
+      "reasoning_tokens": 1276,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 3,
@@ -312,7 +376,6 @@
       },
       "source": "model",
       "thought": "69% SWITCH: gholdengo, 31% SWITCH: dragapult",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2155,
       "latency_ms": 478,
@@ -320,7 +383,12 @@
       "probabilities": {
         "SWITCH: gholdengo": 0.69,
         "SWITCH: dragapult": 0.31
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2155,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -333,7 +401,6 @@
       },
       "source": "model",
       "thought": "48% MOVE: thunderbolt, 22% SWITCH: dragapult, 13% MOVE: nastyplot",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2497,
       "latency_ms": 395,
@@ -344,7 +411,12 @@
         "MOVE: thunderbolt": 0.48,
         "MOVE: shadowball": 0.06,
         "SWITCH: dragapult": 0.22
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2497,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -357,12 +429,17 @@
       },
       "source": "model",
       "thought": "Plan: Rotom removed. Preserve 39 HP Incin for later Intimidate/Fake Out support. Pivot to full Multiscale Dragonite to tank Gholdengo hit, then threaten EQ. Keep Pult healthy fast. Steels weak to fire. Only DD once Ditto accounted for, Mega Nite late wincon.",
-      "hidden_reasoning": "Evaluating Incineroar's damage calculations and type matchups against Gholdengo to choose between attacking, pivoting, or switching.Assessing Flare Blitz versus Darkest Lariat damage and recoil against Gholdengo's defenses with low remaining HP.Evaluating Dragonite switch to leverage Multiscale against Gholdengo versus preserving Incineroar for utility.",
       "note": "",
       "tokens": 3959,
       "latency_ms": 20466,
       "cost_usd": 0.0005592,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2326,
+      "completion_tokens": 1633,
+      "reasoning_tokens": 1452,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 5,
@@ -375,7 +452,6 @@
       },
       "source": "model",
       "thought": "30% MOVE: thunderbolt, 25% SWITCH: dragapult, 23% MOVE: poltergeist",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2652,
       "latency_ms": 458,
@@ -386,7 +462,12 @@
         "MOVE: thunderbolt": 0.3,
         "MOVE: shadowball": 0.11,
         "SWITCH: dragapult": 0.25
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2652,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -399,12 +480,17 @@
       },
       "source": "model",
       "thought": "Plan: All three foes seen: Rotom gone, only Gholdengo + Pult left, no Ditto so setup is safe. Mega EQ now to KO/chunk Gholdengo. Keep Pult 100% for opposing Pult, save 39 HP Incin for Intimidate/Fake Out support.",
-      "hidden_reasoning": "Estimating damage for Dragonite’s Earthquake against Gholdengo using level 50 stats and random range, and checking KO probability.Evaluating Mega evolution timing and Dragapult switch versus Earthquake KO chance.",
       "note": "",
       "tokens": 3950,
       "latency_ms": 18320,
       "cost_usd": 0.0005342,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2558,
+      "completion_tokens": 1392,
+      "reasoning_tokens": 1249,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 6,
@@ -417,7 +503,6 @@
       },
       "source": "model",
       "thought": "67% SWITCH: dragapult, 17% MOVE: thunderbolt, 9% MOVE: poltergeist",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2741,
       "latency_ms": 404,
@@ -428,7 +513,12 @@
         "MOVE: thunderbolt": 0.17,
         "MOVE: shadowball": 0.04,
         "SWITCH: dragapult": 0.67
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2741,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 6,
@@ -441,12 +531,17 @@
       },
       "source": "model",
       "thought": "Plan: Gholdengo at 3% dies to any hit, even resisted. Use Dragon Claw to KO stay and punish Dragapult switch-in super-effectively. Then revenge opposing Pult with own full HP Pult. Save low Incin for Intimidate support.",
-      "hidden_reasoning": "Evaluating the optimal single move against low-HP Gholdengo while accounting for recoil and potential Dragapult switch.Comparing Dragonclaw and Earthquake for switch coverage while ruling out priority and setup options.",
       "note": "",
       "tokens": 3704,
       "latency_ms": 18303,
       "cost_usd": 0.000439894,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2522,
+      "completion_tokens": 1182,
+      "reasoning_tokens": 1051,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 6,
@@ -459,7 +554,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -477,7 +571,6 @@
       },
       "source": "model",
       "thought": "36% MOVE: thunderbolt, 31% MOVE: poltergeist, 18% MOVE: nastyplot",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2759,
       "latency_ms": 441,
@@ -487,7 +580,12 @@
         "MOVE: nastyplot": 0.18,
         "MOVE: thunderbolt": 0.36,
         "MOVE: shadowball": 0.15
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2759,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 7,
@@ -500,12 +598,17 @@
       },
       "source": "model",
       "thought": "Plan: Opponent down to last 3% Gholdengo, Rotom and Pult fainted. Mega Nite outspeeds and KOs with any damaging hit except Extreme Speed immune. Finish with Earthquake now for win.",
-      "hidden_reasoning": "Evaluating turn options for Mega Dragonite vs Gholdengo, weighing move effectiveness and Life Orb recoil KO.",
       "note": "",
       "tokens": 3213,
       "latency_ms": 8652,
       "cost_usd": 0.0003852,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2574,
+      "completion_tokens": 639,
+      "reasoning_tokens": 541,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     }
   ]
 }

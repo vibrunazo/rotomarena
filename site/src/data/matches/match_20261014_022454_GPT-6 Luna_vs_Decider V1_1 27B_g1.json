@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c5",
   "date": "20261014",
+  "status": "rated",
+  "rules_hash": "2242ef916d73a99e8ae697fe891ddf632ce90d73a0c13af96ba21618d0dc3a4d",
+  "tags": [],
   "players": [
     {
       "config_id": "gpt_6_luna",
@@ -38,6 +41,39 @@
   "turns": 9,
   "duration_seconds": 126.28,
   "void_reason": null,
+  "seed": "sodium,0745389ab2b4f776ac8e2ab4283f9e23",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,0745389ab2b4f776ac8e2ab4283f9e23\"}",
+    ">player p1 {\"name\":\"GPT-6 Luna\",\"team\":\"Incineroar||SitrusBerry|Intimidate|FakeOut,PartingShot,FlareBlitz,WillOWisp|Impish|32,,20,,14,||||50|]Gliscor||YacheBerry|HyperCutter|Earthquake,StealthRock,Toxic,Uturn|Impish|32,,20,,,14||||50|]Dragonite||LumBerry|Multiscale|DragonDance,DragonClaw,Earthquake,ExtremeSpeed|Jolly|2,32,,,,32||||50|]Primarina||ChoiceScarf|LiquidVoice|HyperVoice,Moonblast,EnergyBall,FlipTurn|Timid|2,,,32,,32||||50|]Gholdengo||Leftovers|GoodasGold|NastyPlot,MakeItRain,ShadowBall,Recover|Modest|32,,,32,,2|N|||50|]Kingambit||BlackGlasses|SupremeOverlord|SwordsDance,KowtowCleave,SuckerPunch,IronHead|Adamant|32,32,,,2,||||50|\"}",
+    ">player p2 {\"name\":\"Decider V1.1 27B\",\"team\":\"Gholdengo||Leftovers|GoodasGold|FlashCannon,NastyPlot,ShadowBall,Recover|Modest|,,,32,2,32|N|||50|]Palafin||LifeOrb|ZerotoHero|Waterfall,FlipTurn,CloseCombat,AquaJet|Jolly|,32,,,2,32||||50|]Dragapult||ChoiceScarf|Infiltrator|DragonPulse,ShadowBall,Flamethrower,PhantomForce|Jolly|,,,32,2,32||||50|]Toxapex||LightClay|Regenerator|LightScreen,Recover,ToxicSpikes,Toxic|Calm|32,,17,,17,||||50|]Chandelure||Chandelurite|Infiltrator|Hex,FireBlast,WillOWisp,CalmMind|Modest|,,,32,2,32||||50|]Whimsicott||FocusSash|Prankster|Taunt,LeechSeed,GrassyTerrain,DazzlingGleam|Timid|32,,2,,,32||||50|\"}",
+    ">p1 team 4, 1, 2",
+    ">p2 team 3, 5, 6",
+    ">p1 move moonblast",
+    ">p2 move shadowball",
+    ">p2 switch 2",
+    ">p1 switch 2",
+    ">p2 move hex mega",
+    ">p1 move partingshot",
+    ">p2 move willowisp",
+    ">p1 switch 2",
+    ">p1 move flipturn",
+    ">p2 move willowisp",
+    ">p1 switch 2",
+    ">p1 move partingshot",
+    ">p2 switch 3",
+    ">p1 switch 3",
+    ">p1 move uturn",
+    ">p2 move taunt",
+    ">p1 switch 3",
+    ">p1 move flareblitz",
+    ">p2 move dazzlinggleam",
+    ">p2 switch 3",
+    ">p1 move partingshot",
+    ">p2 move calmmind",
+    ">p1 switch 3",
+    ">p1 move earthquake",
+    ">p2 move fireblast"
+  ],
   "log": [
     "|init|battle",
     "|gametype|singles",
@@ -175,6 +211,7 @@
     "|",
     "|win|GPT-6 Luna"
   ],
+  "reasoning_traces": 12,
   "decisions": [
     {
       "turn": 0,
@@ -187,12 +224,16 @@
       },
       "source": "model",
       "thought": "Lead: 41% BRING: dragapult, 25% BRING: whimsicott, 12% BRING: palafin\nPick 2: 26% BRING: chandelure, 20% BRING: gholdengo, 20% BRING: whimsicott\nPick 3: 29% BRING: whimsicott, 26% BRING: palafin, 25% BRING: gholdengo",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 5616,
       "latency_ms": 2369,
       "cost_usd": 0.00011232000000000001,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 5616,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 0,
@@ -205,12 +246,17 @@
       },
       "source": "model",
       "thought": "Bring Primarina to pressure Palafin and Dragapult, with Incineroar for Gholdengo and Chandelure and Gliscor for Stealth Rock, Toxapex, and Gholdengo. Preserve Primarina against Palafin; use Incineroar’s Parting Shot to pivot.",
-      "hidden_reasoning": "**Considering team composition**\n\nI’m figuring out a Pokémon team. I need to plan for hazards and include Gliscor and Toxapex, while leaving out Kingambit, which could be good for the endgame. I’m considering Primarina and Incineroar, but I realize I need a way to manage Palafin and Toxapex. Primarina could lead with strong speed, while Incineroar might offer Intimidate and Fake Out but has a water weakness. So, I’ll opt for Primarina as the lead.",
       "note": "",
       "tokens": 2365,
       "latency_ms": 12900,
       "cost_usd": 0.00050555,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1805,
+      "completion_tokens": 560,
+      "reasoning_tokens": 465,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 1,
@@ -223,7 +269,6 @@
       },
       "source": "model",
       "thought": "32% MOVE: shadowball, 29% MOVE: dragonpulse, 28% MOVE: phantomforce",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1961,
       "latency_ms": 538,
@@ -235,7 +280,12 @@
         "MOVE: phantomforce": 0.27965430068204267,
         "SWITCH: chandelure": 0.03486561620870963,
         "SWITCH: whimsicott": 0.0334203072609421
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1961,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -248,12 +298,17 @@
       },
       "source": "model",
       "thought": "Plan: Primarina pressures Dragapult with super-effective Moonblast; preserve it for Palafin. Incineroar can pivot into Ghost attacks and threaten Gholdengo/Chandelure; Gliscor can set Stealth Rock. Dragapult’s set and speed are still unknown.",
-      "hidden_reasoning": "**Considering Primarina strategy**\n\nI need to think about whether to choose Moonblast for Primarina. With a speed likely around 184.5, it may outspeed some but not max-speed Dragapult, which can range from 145 to 213. Moonblast will do significant damage due to Dragapult's weakness to Fairy, but it might not OHKO given its SpD range. If Dragapult attacks, it could knock out Primarina. Switching to Incineroar seems smart, given its resistances. I need to weigh the risks here!**Planning Moonblast strategy**\n\nIf I use Moonblast after an attack, Primarina might take a hit. It's not particularly defensive, but it can usually handle common attacks. Dragapult’s Specs Shadow Ball could deal about 50-60% damage, and its Draco Meteor could potentially OHKO. However, since Draco is ineffective against Fairy, that might be a good consideration. Shadow Ball would do moderate damage, while a physical U-turn would hit harder. I should finalize a concise plan to keep track of this information!",
       "note": "",
       "tokens": 2336,
       "latency_ms": 7072,
       "cost_usd": 0.0004408,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1939,
+      "completion_tokens": 397,
+      "reasoning_tokens": 317,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 1,
@@ -266,7 +321,6 @@
       },
       "source": "model",
       "thought": "76% SWITCH: chandelure, 24% SWITCH: whimsicott",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1662,
       "latency_ms": 464,
@@ -274,7 +328,12 @@
       "probabilities": {
         "SWITCH: chandelure": 0.7575099884102001,
         "SWITCH: whimsicott": 0.24249001158979988
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1662,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -287,7 +346,6 @@
       },
       "source": "model",
       "thought": "66% MOVE: hex [MEGA], 12% MOVE: willowisp [MEGA], 9% MOVE: fireblast [MEGA]",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2213,
       "latency_ms": 509,
@@ -302,7 +360,12 @@
         "MOVE: calmmind": 0.004358873175991026,
         "MOVE: calmmind [MEGA]": 0.04963490867741703,
         "SWITCH: whimsicott": 0.015401390578262088
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2213,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -315,12 +378,17 @@
       },
       "source": "model",
       "thought": "Primarina is Choice Scarf-locked into Moonblast; preserve it for Palafin and later threats. Switch Incineroar into Chandelure, which resists Moonblast and may use Fire- or Ghost-type attacks. Dragapult revealed Shadow Ball before fainting. Opponent still has one of Gholdengo, Palafin, Toxapex, or Whimsicott to reveal.",
-      "hidden_reasoning": "**Choosing Pokémon strategy**\n\nI need to decide between Chandelure and Primarina for my scarf choice. Chandelure can effectively attack, likely with super effective hits, but Fire moves are resisted. Primarina's Fairy/Water typing is neutral, though I'm locked into Moonblast from last turn. Switching in Incineroar seems smart since it’s immune to Ghost and resists Fire. While Chandelure may use a resisted move, Incineroar is bulky and can pivot with Parting Shot. Overall, it feels like Incineroar is the right choice here.",
       "note": "",
       "tokens": 2292,
       "latency_ms": 4491,
       "cost_usd": 0.000377925,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2048,
+      "completion_tokens": 244,
+      "reasoning_tokens": 137,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 3,
@@ -333,7 +401,6 @@
       },
       "source": "model",
       "thought": "70% MOVE: willowisp, 15% MOVE: calmmind, 9% SWITCH: whimsicott",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2138,
       "latency_ms": 576,
@@ -344,7 +411,12 @@
         "MOVE: willowisp": 0.6997139249675497,
         "MOVE: calmmind": 0.14822418431413883,
         "SWITCH: whimsicott": 0.090824862368863
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2138,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -357,12 +429,17 @@
       },
       "source": "model",
       "thought": "Primarina is at 65% and Choice Scarf; switching resets its move lock. Chandelure is Mega, faster than Incineroar, and revealed Hex for 38 damage, resisted by Incineroar. Parting Shot can weaken it and pivot Primarina in; beware Gholdengo blocking status moves if it switches in.",
-      "hidden_reasoning": "**Analyzing battle options**\n\nIt seems that Gholdengo's ability to block status moves is crucial here, meaning that a move like Parting Shot won’t work if it switches in. I’m wondering if using Wisp could be beneficial, or should I go with Flare Blitz? If Gholdengo switches out, Flare Blitz would be super effective against it because of its Fire-type nature. But at the same time, Chandelure resists Fire moves, so that’s a consideration too.",
       "note": "",
       "tokens": 3050,
       "latency_ms": 11199,
       "cost_usd": 0.0006628,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2299,
+      "completion_tokens": 751,
+      "reasoning_tokens": 657,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 3,
@@ -375,12 +452,17 @@
       },
       "source": "model",
       "thought": "Dragapult fainted to Primarina’s Moonblast after revealing Shadow Ball. Mega Chandelure is at -1 SpA, -2 Atk; it revealed Hex and Will-O-Wisp, which Incineroar is immune to. Parting Shot pivoted out; bring Primarina in to threaten Chandelure and preserve Gliscor for hazards/coverage.",
-      "hidden_reasoning": "**Evaluating switch options**\n\nI need to choose a switch after using Parting Shot, since my opponent's Chandelure is still on the field. It seems like Primarina is a solid choice; it can resist fire and potentially knock out Chandelure with Moonblast. However, Chandelure's -1 Special Attack makes me wonder if Primarina can take hits. Primarina outspeeds it, and while Flipping Turn is weak, it’s still super effective. I could also consider Gliscor for its toxic options against Chandelure.**Choosing Primarina**\n\nI’m weighing my options with Gliscor's speed at 129 against Chandelure’s max of 156. It’s possible that Gliscor can survive, especially since Chandelure is at -1 Special Attack, but Hex could still do about 40-50 damage, and Gliscor’s Special Defense is not the best. Primarina seems like the better choice here; it can threaten with Flip Turn. If the opponent uses Energy, maybe burning it won’t be a problem since Primarina can handle that. So, I’ll go with Primarina!",
       "note": "",
       "tokens": 2653,
       "latency_ms": 8373,
       "cost_usd": 0.000493925,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2220,
+      "completion_tokens": 433,
+      "reasoning_tokens": 334,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 4,
@@ -393,7 +475,6 @@
       },
       "source": "model",
       "thought": "48% MOVE: willowisp, 22% MOVE: calmmind, 15% MOVE: hex",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2233,
       "latency_ms": 520,
@@ -404,7 +485,12 @@
         "MOVE: willowisp": 0.4815044558233622,
         "MOVE: calmmind": 0.21775752215427047,
         "SWITCH: whimsicott": 0.07265096429081527
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2233,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -417,12 +503,17 @@
       },
       "source": "model",
       "thought": "Mega Chandelure is at -1 SpA and has revealed Hex/Will-O-Wisp; Incineroar is immune to burn and resists Ghost. Use Primarina’s super-effective Flip Turn to chip it and pivot Incineroar in. Dragapult fainted; one of Gholdengo, Palafin, Toxapex, or Whimsicott remains unrevealed.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2847,
       "latency_ms": 7192,
       "cost_usd": 0.000527175,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2390,
+      "completion_tokens": 457,
+      "reasoning_tokens": 353,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 4,
@@ -435,12 +526,17 @@
       },
       "source": "model",
       "thought": "Dragapult fainted to Primarina’s Moonblast after revealing Shadow Ball. Mega Chandelure is at 60%, -1 SpA, and has revealed Hex/Will-O-Wisp; Incineroar resists Hex and is immune to burn, so switch it in. Primarina is Choice Scarf-locked into Flip Turn and is at 65%; preserve it for the remaining threats.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2510,
       "latency_ms": 3611,
       "cost_usd": 0.000398425,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2284,
+      "completion_tokens": 226,
+      "reasoning_tokens": 113,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 5,
@@ -453,7 +549,6 @@
       },
       "source": "model",
       "thought": "53% SWITCH: whimsicott, 38% MOVE: calmmind, 5% MOVE: hex",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2321,
       "latency_ms": 555,
@@ -464,7 +559,12 @@
         "MOVE: willowisp": 0.003912370506565369,
         "MOVE: calmmind": 0.37680955230241503,
         "SWITCH: whimsicott": 0.5311571237309596
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2321,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -477,12 +577,17 @@
       },
       "source": "model",
       "thought": "Chandelure is at 60%, -1 SpA/-3 Atk, and has revealed Hex and Will-O-Wisp; Incineroar resists Hex and is immune to burn. Pivot with Parting Shot into Primarina, which is at 65% and previously dealt 40% with Flip Turn. Dragapult is fainted; Gholdengo, Palafin, Toxapex, or Whimsicott remain possible.",
-      "hidden_reasoning": "**Considering switch strategies**\n\nI’m thinking about lowering SpA and switching to Gliscor. That gives me the option to use Earthquake, which could possibly knock out my opponent. But if I switch in, there's a risk: Chandelure might use Will-o-wisp on Gliscor, which would be really problematic. I wonder if Hex does neutral damage since Ground/Flying is weak to Ghost types. If Gliscor's SpA is at -2, the damage might end up being low.",
       "note": "",
       "tokens": 3723,
       "latency_ms": 16596,
       "cost_usd": 0.000923925,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2500,
+      "completion_tokens": 1223,
+      "reasoning_tokens": 1108,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 5,
@@ -495,12 +600,17 @@
       },
       "source": "model",
       "thought": "Dragapult is fainted. Mega Chandelure is at 60% and has revealed Hex/Will-O-Wisp; Incineroar is immune to burn and at 81%. Whimsicott is at full HP and -1 Atk/SpA after Parting Shot. Switch Gliscor in to avoid risking Primarina to a Grass move; preserve Primarina’s Scarf for cleanup.",
-      "hidden_reasoning": "**Analyzing Pokémon strategy**\n\nI need to make some choices. I'm considering Whimsicott with -1 special attack and how Incineroar fits in. If Primarina is locked with a Scarf, its last move with Parting Shot means it's not locked, right? I wonder about how resistances work; Grass/Fairy resists Water, which makes Moonblast neutral against Primarina. Whimsicott could threaten with Energy Ball, but Primarina probably resists that too. Gliscor’s immunity to Grass adds another layer. I’m contemplating Primarina's Moonblast against Gliscor. Overall, it's a complex matchup!**Assessing Primarina's matchup**\n\nPrimarina is at 65% health, and with a Speed of 184 from the Scarf, it likely outspeeds Whimsicott unless there's a speed tie. I think Moonblast could deal significant damage, but Whimsicott might hit back with Energy Ball first. Switching to Gliscor seems safer, especially since Incineroar is threatened by Fairy and Grass types. Gliscor could also take a neutral hit from Moonblast. Plus, has to be careful of Prankster status moves from Whimsicott. It might be best to switch to Gliscor after all!**Reviewing current Pokémon status**\n\nI have a few notes on the current situation. Incineroar is at 81%, and Chandelure is down to 60%. Dragapult is out of the game. Whimsicott's attack and special attack are reduced by 1 after using Parting Shot. My strategy might involve using Gliscor to set up Toxic or Rocks, while considering that Primarina is holding a Scarf. I need to think through this carefully to make solid decisions moving forward!",
       "note": "",
       "tokens": 3119,
       "latency_ms": 9952,
       "cost_usd": 0.00062005,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2505,
+      "completion_tokens": 614,
+      "reasoning_tokens": 506,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 6,
@@ -513,7 +623,6 @@
       },
       "source": "model",
       "thought": "36% MOVE: taunt, 32% MOVE: leechseed, 24% MOVE: dazzlinggleam",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2519,
       "latency_ms": 529,
@@ -524,7 +633,12 @@
         "MOVE: grassyterrain": 0.03579325686571502,
         "MOVE: dazzlinggleam": 0.2408712029072155,
         "SWITCH: chandeluremega": 0.041866116333296094
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2519,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 6,
@@ -537,12 +651,17 @@
       },
       "source": "model",
       "thought": "Dragapult is fainted. Mega Chandelure is at 60% and has revealed Hex/Will-O-Wisp; Incineroar is immune to burn. Whimsicott is full HP at -1 Atk/SpA. Pivot Gliscor out to Incineroar, which resists Grass and can threaten with Flare Blitz; preserve Primarina at 65% for cleanup.",
-      "hidden_reasoning": "**Considering battle strategy**\n\nI’m thinking that using Stealth Rock might be the optimal play if my opponent switches out. Chandelure seems to be threatened by Gliscor's Earthquake, but there’s a chance my opponent has Energy Ball. Using U-turn might allow me to bring in Primarina, or I could switch to Incineroar since U-turn does lower damage on Grass types. Overall, I'm leaning towards using U-turn. I'll keep my notes brief and under 60 words.",
       "note": "",
       "tokens": 3061,
       "latency_ms": 7209,
       "cost_usd": 0.00054755,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2621,
+      "completion_tokens": 440,
+      "reasoning_tokens": 334,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 6,
@@ -555,12 +674,17 @@
       },
       "source": "model",
       "thought": "Dragapult is fainted. Mega Chandelure is at 60% and has revealed Hex/Will-O-Wisp; Incineroar resists Hex and is immune to burn. Whimsicott is at 82%, -1 Atk/SpA, and revealed Taunt. Bring Incineroar in to threaten it with Flare Blitz; use Parting Shot if Chandelure switches in. Preserve Primarina at 65%.",
-      "hidden_reasoning": "**Evaluating strategy**\n\nI'm analyzing the attack power of 135 and 120 BP, which seems decent, maybe around 100%. It looks like Chandelure can resist fire and could potentially capitalize on that with moves like Parting Shot. Since Gliscor primarily switches, switching to Incineroar could be a good option. My notes need updating, and I think I should aim for around 60 words in my written strategy. Let’s refine this further!",
       "note": "",
       "tokens": 2994,
       "latency_ms": 6650,
       "cost_usd": 0.000535425,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2564,
+      "completion_tokens": 430,
+      "reasoning_tokens": 312,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 7,
@@ -573,7 +697,6 @@
       },
       "source": "model",
       "thought": "51% MOVE: dazzlinggleam, 27% SWITCH: chandeluremega, 13% MOVE: grassyterrain",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2562,
       "latency_ms": 504,
@@ -584,7 +707,12 @@
         "MOVE: grassyterrain": 0.1313968939459113,
         "MOVE: dazzlinggleam": 0.5062853453789692,
         "SWITCH: chandeluremega": 0.2679888153663861
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2562,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 7,
@@ -597,12 +725,17 @@
       },
       "source": "model",
       "thought": "Dragapult is fainted. Mega Chandelure is at 60% and has revealed Hex/Will-O-Wisp; Incineroar is immune to burn. Whimsicott is at 82%, -2 Atk/-1 SpA, and revealed Taunt. Flare Blitz threatens it; preserve Primarina at 65% and Gliscor at full for later.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 3032,
       "latency_ms": 4829,
       "cost_usd": 0.000480175,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2762,
+      "completion_tokens": 270,
+      "reasoning_tokens": 167,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 7,
@@ -615,7 +748,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -633,7 +765,6 @@
       },
       "source": "model",
       "thought": "79% MOVE: calmmind, 12% MOVE: hex, 7% MOVE: fireblast",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2655,
       "latency_ms": 495,
@@ -643,7 +774,12 @@
         "MOVE: fireblast": 0.07238499463271918,
         "MOVE: willowisp": 0.01460995288555085,
         "MOVE: calmmind": 0.7915155374766789
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2655,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 8,
@@ -656,12 +792,17 @@
       },
       "source": "model",
       "thought": "Dragapult and Whimsicott are fainted; Mega Chandelure is at 60% and has Hex/Will-O-Wisp. Incineroar is healthy and immune to burn. Parting Shot weakens Chandelure and pivots; Gliscor can threaten it with Earthquake, while Primarina is at 65%.",
-      "hidden_reasoning": "**Calculating damage reach**\n\nI’m thinking through Chandelure’s damage potential with Hex. If I assume a Special Attack (SpA) between 175-249 and consider Hex's base power of 65, although it doesn’t get STAB, it should still hit fairies and water types neutrally. If I compare it to Primarina’s Special Defense (SpD) of 136, I estimate the damage would be around 40-53. Primarina could survive at 102 HP, but a scarfed Moonblast could take it out next turn.",
       "note": "",
       "tokens": 3838,
       "latency_ms": 14577,
       "cost_usd": 0.000881675,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2766,
+      "completion_tokens": 1072,
+      "reasoning_tokens": 978,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 8,
@@ -674,12 +815,17 @@
       },
       "source": "model",
       "thought": "Dragapult and Whimsicott are fainted; Mega Chandelure is at 60% and has revealed Hex, Will-O-Wisp, and Calm Mind. Incineroar has lowered its Special Attack back to neutral. Switch Gliscor in at full health and threaten a super-effective Earthquake; preserve Primarina at 65%.",
-      "hidden_reasoning": "**Considering Gliscor's pivot options**\n\nI'm thinking Gliscor is a solid choice for a pivot here. It can take a hit and can also use Earthquake effectively, which is a real threat to the opponent. The Yache Berry doesn't seem relevant in this situation. I wonder about Chandelure; it might try to use Will-o-Wisp or Calm Mind. I want to stick with Gliscor for this match-up since it can handle the pressure well.",
       "note": "",
       "tokens": 3145,
       "latency_ms": 6671,
       "cost_usd": 0.00054155,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2749,
+      "completion_tokens": 396,
+      "reasoning_tokens": 301,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 9,
@@ -692,7 +838,6 @@
       },
       "source": "model",
       "thought": "50% MOVE: fireblast, 21% MOVE: willowisp, 18% MOVE: calmmind",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2789,
       "latency_ms": 534,
@@ -702,7 +847,12 @@
         "MOVE: fireblast": 0.5005983580411866,
         "MOVE: willowisp": 0.20850041335487943,
         "MOVE: calmmind": 0.17836179573428043
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2789,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 9,
@@ -715,12 +865,17 @@
       },
       "source": "model",
       "thought": "Dragapult and Whimsicott are fainted. Mega Chandelure is at 60%, has revealed Hex, Will-O-Wisp, and Calm Mind, and is at -1 SpA/+1 SpD; Incineroar is immune to its burn. Gliscor is full and should threaten it with super-effective Earthquake. Primarina is at 65% with Choice Scarf.",
-      "hidden_reasoning": "**Evaluating earthquake strategy**\n\nI need to choose an effective move for this scenario. Mega Chandelure has a 60% HP, and Gliscor’s Earthquake (EQ) is super effective against it. Gliscor’s attack is decent, so EQ should deal significant damage. Chandelure might outspeed and use Hex, but without status boosts, it'll likely do minimal damage to Gliscor. So, I'm thinking EQ is the best option to avoid Chandelure’s Will-O-Wisp, as Gliscor is immune to burn.",
       "note": "",
       "tokens": 3155,
       "latency_ms": 4435,
       "cost_usd": 0.0004858,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2911,
+      "completion_tokens": 244,
+      "reasoning_tokens": 140,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     }
   ]
 }

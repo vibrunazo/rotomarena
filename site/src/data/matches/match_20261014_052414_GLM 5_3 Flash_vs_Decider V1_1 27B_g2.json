@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c5",
   "date": "20261014",
+  "status": "rated",
+  "rules_hash": "2242ef916d73a99e8ae697fe891ddf632ce90d73a0c13af96ba21618d0dc3a4d",
+  "tags": [],
   "players": [
     {
       "config_id": "glm_5_3_flash",
@@ -38,6 +41,32 @@
   "turns": 7,
   "duration_seconds": 28.81,
   "void_reason": null,
+  "seed": "sodium,b769e2ae04be49c9610e2b99f7028cf0",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,b769e2ae04be49c9610e2b99f7028cf0\"}",
+    ">player p1 {\"name\":\"GLM 5.3 Flash\",\"team\":\"Gholdengo||LifeOrb|GoodasGold|MakeItRain,ShadowBall,NastyPlot,Recover|Timid|2,,,32,,32|N|||50|]Dragapult||ChoiceScarf|ClearBody|DracoMeteor,Thunderbolt,Uturn,ShadowBall|Timid|2,,,32,,32||||50|]Garchomp||Leftovers|RoughSkin|StealthRock,ScaleShot,Earthquake,SwordsDance|Jolly|,32,,,2,32||||50|]Kingambit||BlackGlasses|SupremeOverlord|SuckerPunch,KowtowCleave,IronHead,SwordsDance|Adamant|,32,,,2,32||||50|]Primarina||MysticWater|Torrent|Moonblast,SparklingAria,CalmMind,DrainingKiss|Modest|32,,,32,2,||||50|]Glimmora||FocusSash|ToxicDebris|StealthRock,PowerGem,EarthPower,MortalSpin|Timid|,,,32,,32||||50|\"}",
+    ">player p2 {\"name\":\"Decider V1.1 27B\",\"team\":\"Gholdengo||Leftovers|GoodasGold|FlashCannon,NastyPlot,ShadowBall,Recover|Modest|,,,32,2,32|N|||50|]Palafin||LifeOrb|ZerotoHero|Waterfall,FlipTurn,CloseCombat,AquaJet|Jolly|,32,,,2,32||||50|]Dragapult||ChoiceScarf|Infiltrator|DragonPulse,ShadowBall,Flamethrower,PhantomForce|Jolly|,,,32,2,32||||50|]Toxapex||LightClay|Regenerator|LightScreen,Recover,ToxicSpikes,Toxic|Calm|32,,17,,17,||||50|]Chandelure||Chandelurite|Infiltrator|Hex,FireBlast,WillOWisp,CalmMind|Modest|,,,32,2,32||||50|]Whimsicott||FocusSash|Prankster|Taunt,LeechSeed,GrassyTerrain,DazzlingGleam|Timid|32,,2,,,32||||50|\"}",
+    ">p1 team 1, 4, 2",
+    ">p2 team 3, 5, 2",
+    ">p1 move shadowball",
+    ">p2 move flamethrower",
+    ">p2 switch 3",
+    ">p1 switch 3",
+    ">p2 move waterfall",
+    ">p1 move thunderbolt",
+    ">p2 switch 2",
+    ">p1 move thunderbolt",
+    ">p2 move hex mega",
+    ">p1 switch 2",
+    ">p1 move kowtowcleave",
+    ">p2 move fireblast",
+    ">p1 switch 3",
+    ">p1 move shadowball",
+    ">p2 move fireblast",
+    ">p2 switch 2",
+    ">p1 move shadowball",
+    ">p2 move waterfall"
+  ],
   "log": [
     "|init|battle",
     "|gametype|singles",
@@ -146,6 +175,7 @@
     "|",
     "|win|Perplexity Decider V1.1 27B"
   ],
+  "reasoning_traces": 9,
   "decisions": [
     {
       "turn": 0,
@@ -158,12 +188,16 @@
       },
       "source": "model",
       "thought": "Lead: 39% BRING: dragapult, 25% BRING: whimsicott, 11% BRING: gholdengo\nPick 2: 33% BRING: chandelure, 20% BRING: palafin, 16% BRING: gholdengo\nPick 3: 30% BRING: palafin, 29% BRING: whimsicott, 23% BRING: toxapex",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 5616,
       "latency_ms": 1455,
       "cost_usd": 0.00011232000000000001,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 5616,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 0,
@@ -176,12 +210,17 @@
       },
       "source": "model",
       "thought": "Opponent: Gholdengo, Palafin, Dragapult, Toxapex, Chandelure, Whimsicott. Bring Gholdengo lead (Good as Gold blocks status, threatens Toxapex/Whimsicott), Kingambit (beats Chandelure/Whimsicott/Gholdengo), Dragapult scarf for speed control vs Palafin/Dragapult. Watch Palafin Hero transform speed. Keep Kingambit healthy for late Supreme Overlord.",
-      "hidden_reasoning": "Pick team: Gholdengo, Dragapult, Kingambit? Opponent has Toxapex/Chandelure — Gholdengo good. Palafin strong. Bring Gholdengo lead, Dragapult, Primarina? Kingambit for Chandelure? Chandelure resists dark? No, Dark neutral vs Ghost/Fire... Fire resists? Dark vs Ghost neutral, Steel weak to fire. Kingambit good vs Chandelure/Whimsicott. Bring Gholdengo, Kingambit, Dragapult.",
       "note": "",
       "tokens": 2059,
       "latency_ms": 3793,
       "cost_usd": 0.0003939,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1816,
+      "completion_tokens": 243,
+      "reasoning_tokens": 113,
+      "finish_reason": "stop",
+      "upstream": "Crusoe"
     },
     {
       "turn": 1,
@@ -194,7 +233,6 @@
       },
       "source": "model",
       "thought": "77% MOVE: flamethrower, 9% MOVE: phantomforce, 9% MOVE: shadowball",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1939,
       "latency_ms": 515,
@@ -206,7 +244,12 @@
         "MOVE: phantomforce": 0.08850811554954094,
         "SWITCH: chandelure": 0.015948463354631022,
         "SWITCH: palafin": 0.03731688235560371
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1939,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -219,12 +262,17 @@
       },
       "source": "model",
       "thought": "Lead Gholdengo vs their Dragapult. Shadowball is SE and likely OHKOs or nearly. Their Pult may outspeed. After it falls, expect Palafin/Chandelure; keep Kingambit for Chandelure/Whimsicott/Gholdengo. Watch Hero Palafin speed (167 max) vs my scarf Pult 213.",
-      "hidden_reasoning": "Shadowball hits Dragapult SE, likely big damage. Make It Rain also strong but Dragapult resists? Steel vs Dragon neutral, Ghost immune? No, Dragapult Dragon/Ghost: Steel neutral, Ghost... Make It Rain neutral. Shadowball SE. Do that.",
       "note": "",
       "tokens": 2133,
       "latency_ms": 1608,
       "cost_usd": 0.00037245,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1983,
+      "completion_tokens": 150,
+      "reasoning_tokens": 55,
+      "finish_reason": "stop",
+      "upstream": "BaseTen"
     },
     {
       "turn": 1,
@@ -237,7 +285,6 @@
       },
       "source": "model",
       "thought": "59% SWITCH: palafin, 41% SWITCH: chandelure",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1682,
       "latency_ms": 474,
@@ -245,7 +292,12 @@
       "probabilities": {
         "SWITCH: chandelure": 0.4088791498749031,
         "SWITCH: palafin": 0.5911208501250969
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1682,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -258,7 +310,6 @@
       },
       "source": "model",
       "thought": "83% MOVE: waterfall, 8% MOVE: flipturn, 6% SWITCH: chandelure",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2000,
       "latency_ms": 476,
@@ -269,7 +320,12 @@
         "MOVE: closecombat": 0.008042059315652694,
         "MOVE: aquajet": 0.01945303563314087,
         "SWITCH: chandelure": 0.05712387417757587
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2000,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -282,12 +338,17 @@
       },
       "source": "model",
       "thought": "Gholdengo nearly dead (56/164), Palafin Zero form will become Hero (speed up to 167) after switching. Scarf Dragapult (213) outspeeds everything they have. Bring Pult in to pivot with U-turn; keep Kingambit for Chandelure/Whimsicott/Gholdengo. Their 3rd mon unknown from Gholdengo/Toxapex/Chandelure/Whimsicott.",
-      "hidden_reasoning": "Gholdengo at 56 HP, Palafin likely switches to Hero form? No—Palafin is already in, Zero form; it may switch to transform. Gholdengo weak. Palafin Hero speed 167 > 149. Gholdengo at 56 HP is fragile. Best: switch to Dragapult (scarf, outspeeds Hero 167). Palafin likely Flip Turn/Wave Crash. Switch out.",
       "note": "",
       "tokens": 2408,
       "latency_ms": 2562,
       "cost_usd": 0.00043295,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2203,
+      "completion_tokens": 205,
+      "reasoning_tokens": 91,
+      "finish_reason": "stop",
+      "upstream": "BaseTen"
     },
     {
       "turn": 3,
@@ -300,7 +361,6 @@
       },
       "source": "model",
       "thought": "60% SWITCH: chandelure, 22% MOVE: flipturn, 13% MOVE: waterfall",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2221,
       "latency_ms": 552,
@@ -311,7 +371,12 @@
         "MOVE: closecombat": 0.009044684282312629,
         "MOVE: aquajet": 0.039960297687500465,
         "SWITCH: chandelure": 0.6008430990629372
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2221,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -324,12 +389,17 @@
       },
       "source": "model",
       "thought": "Palafin still Zero form (slow, weak). Thunderbolt SE should KO or nearly; scarf Pult outspeeds. If it survives, expect Hero transform next turn — keep Pult healthy to revenge. Kingambit saved for Chandelure/Whimsicott/Gholdengo. Gholdengo nearly dead, only use vs Toxapex/Whimsicott. Their 3rd mon unknown.",
-      "hidden_reasoning": "Thunderbolt likely OHKOs Palafin (SpA 152, SE, Life Orb... wait my Pult has scarf, no orb). Palafin Zero form weak defenses; Thunderbolt 90 BP SE vs 90% HP — likely KO. Do that.",
       "note": "",
       "tokens": 2549,
       "latency_ms": 1979,
       "cost_usd": 0.0004387,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2388,
+      "completion_tokens": 161,
+      "reasoning_tokens": 56,
+      "finish_reason": "stop",
+      "upstream": "BaseTen"
     },
     {
       "turn": 4,
@@ -342,7 +412,6 @@
       },
       "source": "model",
       "thought": "77% MOVE: hex [MEGA], 7% MOVE: willowisp [MEGA], 5% SWITCH: palafinhero",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2487,
       "latency_ms": 906,
@@ -357,7 +426,12 @@
         "MOVE: calmmind": 0.003310565359079233,
         "MOVE: calmmind [MEGA]": 0.038072319110081645,
         "SWITCH: palafinhero": 0.052866801123247535
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2487,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -370,12 +444,17 @@
       },
       "source": "model",
       "thought": "Scarf Pult (213) outspeeds all. Thunderbolt again should KO Chandelure (62%). Then expect Palafin Hero (167 spd, strong Waterfall) — Pult resists Water but Life Orb Waterfall hurts; keep Kingambit healthy for Palafin/Chandelure revenge. Gholdengo nearly dead, save vs Toxapex/Whimsicott. Choice-locked into Thunderbolt after this.",
-      "hidden_reasoning": "Thunderbolt again likely KOs Chandelure (62% after one). Scarf Pult outspeeds. Do it.",
       "note": "",
       "tokens": 2517,
       "latency_ms": 1759,
       "cost_usd": 0.0004255,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2380,
+      "completion_tokens": 137,
+      "reasoning_tokens": 26,
+      "finish_reason": "stop",
+      "upstream": "BaseTen"
     },
     {
       "turn": 4,
@@ -388,12 +467,17 @@
       },
       "source": "model",
       "thought": "Pult fainted to Mega Chandelure Hex (32% left). Send Kingambit: resists Ghost, can Sucker Punch/Kowtow it. Palafin 90% Hero form next — Kingambit resists Waterfall? No, neutral; Sucker Punch revenge works. Gholdengo 34% saved for Toxapex/Whimsicott cleanup. Chandelure may switch; watch for Fire moves.",
-      "hidden_reasoning": "Pult fainted; Chandelure at 32% with Hex. Bring Kingambit — resists Ghost? No, Dark weak to... Dark is neutral to Ghost? No, Ghost hits Dark neutrally? Ghost is not very effective vs Dark. Dark resists Ghost. Kingambit resists Hex. Fire hits Kingambit neutrally (Steel weak, Dark resists → neutral). Good.",
       "note": "",
       "tokens": 2507,
       "latency_ms": 3105,
       "cost_usd": 0.0004443,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2312,
+      "completion_tokens": 195,
+      "reasoning_tokens": 83,
+      "finish_reason": "stop",
+      "upstream": "BaseTen"
     },
     {
       "turn": 5,
@@ -406,7 +490,6 @@
       },
       "source": "model",
       "thought": "82% MOVE: fireblast, 9% MOVE: willowisp, 8% SWITCH: palafinhero",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2419,
       "latency_ms": 534,
@@ -417,7 +500,12 @@
         "MOVE: willowisp": 0.09478414565010662,
         "MOVE: calmmind": 0.0055108044304203975,
         "SWITCH: palafinhero": 0.07596259096949627
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2419,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -430,12 +518,17 @@
       },
       "source": "model",
       "thought": "Pult fainted; Kingambit active with Supreme Overlord (+10% per fainted ally = +10%). Chandelure at 32%, may outspeed. Kowtow Cleave KOs it even if it attacks first (Hex won't OHKO me). If it switches, I hit Palafin neutrally. Then Palafin Hero is main threat — Sucker Punch revenge later. Gholdengo 34% saved for cleanup.",
-      "hidden_reasoning": "Chandelure at 32%, faster possibly. Sucker Punch: if it attacks, KO. If it switches, fail. Kowtow Cleave SE, likely KO regardless. Chandelure could switch to Palafin. Kowtow is safe KO if it stays. Use kowtowcleave.",
       "note": "",
       "tokens": 2723,
       "latency_ms": 2236,
       "cost_usd": 0.00047075,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2545,
+      "completion_tokens": 178,
+      "reasoning_tokens": 64,
+      "finish_reason": "stop",
+      "upstream": "BaseTen"
     },
     {
       "turn": 5,
@@ -448,7 +541,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -466,7 +558,6 @@
       },
       "source": "model",
       "thought": "71% MOVE: fireblast, 22% MOVE: hex, 7% SWITCH: palafinhero",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2431,
       "latency_ms": 504,
@@ -477,7 +568,12 @@
         "MOVE: willowisp": 0.00146821442044488,
         "MOVE: calmmind": 0.0019139577351382922,
         "SWITCH: palafinhero": 0.07063062858955828
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2431,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 6,
@@ -490,12 +586,17 @@
       },
       "source": "model",
       "thought": "Only Gholdengo left (56 HP). Shadow Ball SE should KO 32% Chandelure. Then Palafin Hero (90%, Life Orb) remains — it outspeeds likely and Waterfall hits hard; I likely lose, but try: after KO, Recover if possible, else Shadow Ball/Make It Rain vs Palafin (resisted). Good as Gold blocks status.",
-      "hidden_reasoning": "Shadow Ball at 32% Chandelure: SE, likely KO. Gholdengo immune to status moves (Good as Gold) — Chandelure's Hex... Hex is damaging. Shadow Ball KOs.",
       "note": "",
       "tokens": 2718,
       "latency_ms": 8472,
       "cost_usd": 0.00017404,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2576,
+      "completion_tokens": 142,
+      "reasoning_tokens": 38,
+      "finish_reason": "stop",
+      "upstream": "Relace"
     },
     {
       "turn": 6,
@@ -508,7 +609,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -526,7 +626,6 @@
       },
       "source": "model",
       "thought": "82% MOVE: waterfall, 8% MOVE: aquajet, 7% MOVE: closecombat",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2470,
       "latency_ms": 532,
@@ -536,7 +635,12 @@
         "MOVE: flipturn": 0.02567657806976326,
         "MOVE: closecombat": 0.07248032576201273,
         "MOVE: aquajet": 0.08167333555614584
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2470,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 7,
@@ -549,12 +653,17 @@
       },
       "source": "model",
       "thought": "Only Gholdengo left, 40 HP. Palafin-Hero likely outspeeds and OHKOs with LO Waterfall; nothing survives. Shadow Ball is neutral (Make It Rain resisted) — best damage + SpD drop chance. If I somehow survive, Recover next turn. Palafin at 90%.",
-      "hidden_reasoning": "Palafin likely outspeeds and Waterfall OHKOs me (40 HP). I'm faster only if it's slow. Best: Shadow Ball (resisted? No—Palafin is Water, Shadow Ball neutral). Make It Rain resisted. Shadow Ball ~neutral, won't KO 90%. I likely lose either way; Recover to survive? Waterfall OHKOs probably. Try Shadow Ball hoping to chip + SpD drop... Actually best chance: Recover if I survive. Waterfall LO: 162-233 Atk, 80BP vs 40HP Gholdengo — definitely OHKO. So just Shadow Ball.",
       "note": "",
       "tokens": 2889,
       "latency_ms": 2755,
       "cost_usd": 0.00050965,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2671,
+      "completion_tokens": 218,
+      "reasoning_tokens": 132,
+      "finish_reason": "stop",
+      "upstream": "BaseTen"
     }
   ]
 }

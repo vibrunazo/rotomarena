@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c5",
   "date": "20261019",
+  "status": "rated",
+  "rules_hash": "2242ef916d73a99e8ae697fe891ddf632ce90d73a0c13af96ba21618d0dc3a4d",
+  "tags": [],
   "players": [
     {
       "config_id": "jev_1_13",
@@ -38,6 +41,26 @@
   "turns": 5,
   "duration_seconds": 24.6,
   "void_reason": null,
+  "seed": "sodium,b14ce155e9c2b29b4a0ef04f64bae9b7",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,b14ce155e9c2b29b4a0ef04f64bae9b7\"}",
+    ">player p1 {\"name\":\"Jev 1.13\",\"team\":\"Rotom|RotomWash|ChoiceScarf|Levitate|VoltSwitch,Thunderbolt,HydroPump,Trick|Timid|,,,32,2,32|N|||50|]Aegislash||FocusSash|StanceChange|KingsShield,ShadowBall,SwordsDance,SacredSword|Adamant|32,,2,,,32||||50|]Garchomp||LifeOrb|RoughSkin|Earthquake,SwordsDance,Flamethrower,StoneEdge|Jolly|,32,,,2,32||||50|]Corviknight||Leftovers|MirrorArmor|Defog,Roost,Tailwind,Uturn|Bold|32,,2,,,32||||50|]Dragapult||ExpertBelt|Infiltrator|ShadowBall,DragonDarts,Uturn,DragonDance|Timid|,,,32,2,32||||50|]Gholdengo||WiseGlasses|GoodasGold|Poltergeist,NastyPlot,ShadowBall,Trick|Timid|,,,32,2,32|N|||50|\"}",
+    ">player p2 {\"name\":\"MiniMax M3.1 Flash\",\"team\":\"Gholdengo||LifeOrb|GoodasGold|NastyPlot,ShadowBall,FocusBlast,MakeItRain|Timid|,,2,32,,32|N|||50|]Kingambit||Leftovers|Defiant|SwordsDance,IronHead,KowtowCleave,SuckerPunch|Jolly|,32,2,,,32||||50|]Corviknight||SharpBeak|Pressure|BraveBird,IronHead,Roost,Uturn|Bold|32,,4,,30,||||50|]Toxapex||BigRoot|Regenerator|ToxicSpikes,Toxic,Recover,Haze|Bold|32,,,,32,2||||50|]Scovillain||Scovillainite|Chlorophyll|FireBlast,EnergyBall,SpicyExtract,WillOWisp|Jolly|,32,2,,,32||||50|]Rotom|RotomWash|ChoiceScarf|Levitate|Thunderbolt,HydroPump,WillOWisp,VoltSwitch|Timid|,,2,32,,32|N|||50|\"}",
+    ">p1 team 5, 6, 3",
+    ">p2 team 1, 2, 5",
+    ">p1 move shadowball",
+    ">p2 move shadowball",
+    ">p2 switch 3",
+    ">p1 move shadowball",
+    ">p2 move willowisp",
+    ">p1 move shadowball",
+    ">p2 move fireblast",
+    ">p2 switch 2",
+    ">p1 switch 3",
+    ">p2 move suckerpunch",
+    ">p1 move earthquake",
+    ">p2 move swordsdance"
+  ],
   "log": [
     "|init|battle",
     "|gametype|singles",
@@ -111,6 +134,7 @@
     "|",
     "|win|Jev 1.13"
   ],
+  "reasoning_traces": 7,
   "decisions": [
     {
       "turn": 0,
@@ -123,12 +147,16 @@
       },
       "source": "model",
       "thought": "Lead: 54% BRING: dragapult, 12% BRING: rotomwash, 11% BRING: gholdengo\nPick 2: 31% BRING: gholdengo, 28% BRING: garchomp, 20% BRING: rotomwash\nPick 3: 46% BRING: garchomp, 30% BRING: rotomwash, 14% BRING: aegislash",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 6508,
       "latency_ms": 1263,
       "cost_usd": 0.000273336,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 6508,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 0,
@@ -141,12 +169,17 @@
       },
       "source": "model",
       "thought": "Bring Gholdengo as the balanced lead, with Kingambit for Aegislash/Garchomp and Mega Scovillain as flexible special offense plus status support. Preserve Toxapex and Corviknight as benched options. Scovillain can threaten Dragapult and Ground-types, while Kingambit handles physical threats.",
-      "hidden_reasoning": "We need choose team. Opponent no moves/items. Need best. Gholdengo lead? Dragapult speed threat, Garchomp. Bring gholdengo kingambit toxapex perhaps. Corviknight redundant and frail. Scovillain mega useful. Need three. Gholdengo, Kingambit, Scovillain gives mixed threats. Rotom mirror matchup. Toxapex physical wall but no offenses vs garchomp. Corviknight can bravebird garchomp. Maybe Gholdengo, Kingambit, Corviknight. Scovillain mega Choice? Mega Scovillain doesn't get choice lock from Scovillainite presumably becomes Mega and keeps item? Flower Gift, speed. Against Dragapult maybe useful, but frail. Gholdengo has no anti-ground. Kingambit threatens garchomp and Aegislash. Corviknight threatens garchomp, Dragapult. Lead Corviknight? Gholdengo strongest general and can switch. Bring Gholdengo, Kingambit, Scovillain perhaps broad special/physical. Mega Scovillain fireblast Garchomp, energyball Dragon, Spicy extract. Good.",
       "note": "",
       "tokens": 2319,
       "latency_ms": 3926,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1979,
+      "completion_tokens": 340,
+      "reasoning_tokens": 245,
+      "finish_reason": "stop",
+      "upstream": "Minimax"
     },
     {
       "turn": 1,
@@ -159,7 +192,6 @@
       },
       "source": "model",
       "thought": "79% MOVE: shadowball, 9% SWITCH: gholdengo, 9% SWITCH: garchomp",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2230,
       "latency_ms": 404,
@@ -171,7 +203,12 @@
         "MOVE: dragondance": 0.01,
         "SWITCH: gholdengo": 0.09,
         "SWITCH: garchomp": 0.09
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2230,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -184,12 +221,17 @@
       },
       "source": "model",
       "thought": "Lead with immediate damage against the super-effective Dragapult. Gholdengo is bulky enough versus Dragapult’s likely physical attacks, and Shadow Ball avoids setup risk. If another Gholdengo appears, focus on identifying the opposing set; preserve Kingambit for Aegislash/Garchomp and Mega Scovillain for Rotom-Wash.",
-      "hidden_reasoning": "We need choose. Gholdengo vs Dragapult. Nasty plot risks Dragon Pulse/Shadow Ball. Shadow ball immediate, super effective, likely safe, possibly 2HKO depending stats: 80 BP with Atk 72, SpA 185 against 163-195 HP and spdef 85-139. Rough calc neutral 120*? At level50 SpA 185 = 30; base60; damage 42? likely 42-52, 2HKO. Nasty plot then likely one shot with Shadow Ball. Opponent faster maybe. Make it rain odd. Could switch Scovillain who outspeeds? Dragapult 145+, Scov 139 potentially slower. Shadowball best immediate. But plot likely Dragapult hits first, yet Dragapult attacks physical (120 BP) against Gholdengo def117, maybe 60% and 2HKO, while Gholdengo gets perhaps 50%; Nasty then threatens. Best Shadowball now. Could infer move and KO. Choose shadowball. Notes under 60.",
       "note": "",
       "tokens": 2441,
       "latency_ms": 5287,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2133,
+      "completion_tokens": 308,
+      "reasoning_tokens": 221,
+      "finish_reason": "stop",
+      "upstream": "Minimax"
     },
     {
       "turn": 1,
@@ -202,12 +244,17 @@
       },
       "source": "model",
       "thought": "Gholdengo fainted without trading, so Dragapult remains full HP and revealed Shadow Ball. Scovillain is the best immediate switch: Fire Blast is super effective, Will-O-Wisp can blunt its offense, and Scovillain is likely faster. Preserve Kingambit for later physical threats.",
-      "hidden_reasoning": "We need choose. Dragapult full. Kingambit physical but frail. Scovillain special and status, perhaps Dragon not super effective. Scovillain outspeeds? 139 vs Dragapult min145, likely faster. Fireblast neutral? Fire vs Dragon super effective! So Scovillain best, can burn perhaps. But likely Dragapult attacks. Kingambit threatens and survives? Scovillain fireblast 2HKO likely. Use Scovillain.",
       "note": "",
       "tokens": 2200,
       "latency_ms": 2512,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2016,
+      "completion_tokens": 184,
+      "reasoning_tokens": 102,
+      "finish_reason": "stop",
+      "upstream": "Minimax"
     },
     {
       "turn": 2,
@@ -220,7 +267,6 @@
       },
       "source": "model",
       "thought": "40% MOVE: shadowball, 24% SWITCH: garchomp, 12% MOVE: dragondarts",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2409,
       "latency_ms": 415,
@@ -232,7 +278,12 @@
         "MOVE: dragondance": 0.04,
         "SWITCH: gholdengo": 0.11,
         "SWITCH: garchomp": 0.24
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2409,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -245,12 +296,17 @@
       },
       "source": "model",
       "thought": "Dragapult is faster and threatens Scovillain with Shadow Ball. Scovillain is bulky and Fire-type, so Will-O-Wisp can blunt it, though accuracy is imperfect. Avoid Mega Evolution until needed; preserve Kingambit for Aegislash, Garchomp, or Corviknight. Dragapult’s remaining set is unknown.",
-      "hidden_reasoning": "We need act. Dragapult faster, will kill likely. Scovillain mega maybe stats? Mega Scovillain gets SpA boost and perhaps speed? Fireblast still resisted and 85%. Status risky, mega sticky? Could switch Kingambit, who resists ghost? Dark immune? Kingambit takes neutral from ghost and threatens. Best Will-O-Wisp nonmega perhaps speed tie-ish and burn. But Dragapult faster regardless. Mega Scovillain speed likely 151? Dragapult range. Could outspeed. Use mega energyball accurate to do damage, though not very effective. Or fireblast 85. Need KO eventually. Spicy Extract boosts attack (bad). Will-o-wisp 85 allows survival perhaps. Dragapult likely has will-o-wisp itself, but revealed only shadowball maybe logging only used. Choose Will-o-Wisp, preserve mega? It can burn and Scovillain outspeed maybe. But opponent can switch. Burning Dragapult prevents. Use willowisp.",
       "note": "",
       "tokens": 2624,
       "latency_ms": 4049,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2329,
+      "completion_tokens": 295,
+      "reasoning_tokens": 207,
+      "finish_reason": "stop",
+      "upstream": "Minimax"
     },
     {
       "turn": 3,
@@ -263,7 +319,6 @@
       },
       "source": "model",
       "thought": "72% MOVE: shadowball, 11% SWITCH: garchomp, 7% MOVE: dragondarts",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2467,
       "latency_ms": 373,
@@ -275,7 +330,12 @@
         "MOVE: dragondance": 0.01,
         "SWITCH: gholdengo": 0.05,
         "SWITCH: garchomp": 0.11
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2467,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -288,12 +348,17 @@
       },
       "source": "model",
       "thought": "Scovillain is at 53 HP while Dragapult remains full HP and is faster. Fire Blast is Scovillain’s strongest immediate attack and has a burn chance; avoid Mega Evolution for now. If Scovillain is threatened again, switch to Kingambit, which can handle later physical threats.",
-      "hidden_reasoning": "We need choose. Scov low, drag full. Fireblast not very effective but hits. Will-o-wisp missed once. Spicy extract boosts its attack (bad, shadow ball special) and lowers def irrelevant, makes it maybe hurt physical? Drag special. Energyball. Need preserve? Fireblast 85% likely best, or switch Kingambit to avoid dying and counter. Scovillain can fireblast super effective? Dragon/Fire neutral, not very effective according chart? Fire vs Dragon = 0.5, Ghost? Dragapult Dragon/Ghost, fire neutral dragon resisted => .5. Energy ball grass vs dragon .5 ghost neutral. Fireblast stronger. Choose fireblast perhaps no mega.",
       "note": "",
       "tokens": 2679,
       "latency_ms": 3305,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2450,
+      "completion_tokens": 229,
+      "reasoning_tokens": 147,
+      "finish_reason": "stop",
+      "upstream": "Minimax"
     },
     {
       "turn": 3,
@@ -306,7 +371,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -324,7 +388,6 @@
       },
       "source": "model",
       "thought": "38% SWITCH: garchomp, 19% SWITCH: gholdengo, 17% MOVE: shadowball",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2615,
       "latency_ms": 409,
@@ -336,7 +399,12 @@
         "MOVE: dragondance": 0.09,
         "SWITCH: gholdengo": 0.19,
         "SWITCH: garchomp": 0.38
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2615,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -349,12 +417,17 @@
       },
       "source": "model",
       "thought": "Dragapult is full HP, very fast, and has repeatedly KOed weakened teammates with Shadow Ball. Use Sucker Punch to move first and exploit its Dragon weakness, ideally removing it immediately. If it survives, threaten Iron Head and preserve Kingambit for the two remaining opponents.",
-      "hidden_reasoning": "We need choose. Sucker punch priority guarantees kill likely. Dragapult no known protect. Kowtow 85 also. Sucker 70 priority, KO from full likely. Choose. Notes max 60.",
       "note": "",
       "tokens": 2471,
       "latency_ms": 1741,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2351,
+      "completion_tokens": 120,
+      "reasoning_tokens": 45,
+      "finish_reason": "stop",
+      "upstream": "Minimax"
     },
     {
       "turn": 5,
@@ -367,7 +440,6 @@
       },
       "source": "model",
       "thought": "78% MOVE: earthquake, 8% MOVE: flamethrower, 6% SWITCH: gholdengo",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2663,
       "latency_ms": 369,
@@ -379,7 +451,12 @@
         "MOVE: stoneedge": 0.0,
         "SWITCH: gholdengo": 0.06,
         "SWITCH: dragapult": 0.03
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2663,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -392,12 +469,17 @@
       },
       "source": "model",
       "thought": "Kingambit is my last survivor, so boost its Attack aggressively while at full HP. Swords Dance threatens the physical team (Garchomp, Corviknight, Aegislash); Garchomp may outspeed Kingambit, so Sucker Punch’s priority is inconsistent against non-attacking targets. Watch for Sandstorm or Rough Skin afterward.",
-      "hidden_reasoning": "We need decide. Sucker priority but Garchomp perhaps attack. Swords dance risky. Kowtow no accuracy and super effective dragon, 85. Iron head neutral. Sucker best priority but Garchomp may not select attacking, then fails. Iron head reliable and decent. Need preserve Kingambit? Only two alive opponent, could boost. But Garchomp physical likely. Swordsdance to 4x attack, but takes move. Could ironhead 2HKO? King 187 vs garch def maybe, 80 BP steel neutral. Garchomp 200 hp. 2 hits. Kowtow 85 super effective likely 2 hits too. Sucker 70 priority super effective likely 2. Choose Iron Head perhaps. But future Aegislash. Kingambit is best vs Aegislash, Corv, Garch. Maybe swords dance to sweep. Yet only King left and Gholdengo dead, opponent full two + third. SD needed. Garchomp likely attacks. Use SD.",
       "note": "",
       "tokens": 2735,
       "latency_ms": 3753,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2433,
+      "completion_tokens": 302,
+      "reasoning_tokens": 213,
+      "finish_reason": "stop",
+      "upstream": "Minimax"
     }
   ]
 }

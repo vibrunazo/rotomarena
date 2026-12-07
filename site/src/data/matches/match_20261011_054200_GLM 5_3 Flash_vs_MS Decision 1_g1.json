@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c4",
   "date": "20261011",
+  "status": "rated",
+  "rules_hash": "f1ab5184c951f5d1e6d57678759a2bcbf5042de84ec6f4d987884946310d407d",
+  "tags": [],
   "players": [
     {
       "config_id": "glm_5_3_flash",
@@ -132,6 +135,7 @@
     "|win|GLM 5.3 Flash",
     "|deinit"
   ],
+  "reasoning_traces": 7,
   "decisions": [
     {
       "turn": 0,
@@ -144,12 +148,17 @@
       },
       "source": "model",
       "thought": "Gholdengo blocks status and pressures their team; Kingambit provides priority and beats Gholdengo; Sylveon checks Dragapult and Greninja. This trio covers their fast attackers well.",
-      "hidden_reasoning": "Pick core: Gholdengo, Kingambit, Sylveon? Opponent has Dragapult/Greninja fast. Bring Gholdengo lead, Kingambit, Sylveon? Sylveon handles Dragapult/Greninja. Kingambit weak to Greninja? Greninja Dark/Water hits Kingambit with Dark? Kingambit resists Dark. Bring Gholdengo, Kingambit, Sylveon.",
       "note": "",
       "tokens": 1835,
       "latency_ms": 1962,
       "cost_usd": 0.00033055,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1677,
+      "completion_tokens": 158,
+      "reasoning_tokens": 89,
+      "finish_reason": "stop",
+      "upstream": "Together"
     },
     {
       "turn": 0,
@@ -162,12 +171,16 @@
       },
       "source": "model",
       "thought": "Lead: 65% BRING: dragapult, 19% BRING: garchomp, 6% BRING: gholdengo\nPick 2: 66% BRING: garchomp, 24% BRING: gholdengo, 5% BRING: scizor\nPick 3: 86% BRING: gholdengo, 8% BRING: scizor, 5% BRING: greninja",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 5457,
       "latency_ms": 2612,
       "cost_usd": 0.000229194,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 5457,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -180,7 +193,6 @@
       },
       "source": "model",
       "thought": "36% MOVE: shadowball, 22% MOVE: suckerpunch, 19% SWITCH: garchomp",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1301,
       "latency_ms": 434,
@@ -192,7 +204,12 @@
         "MOVE: uturn": 0.13307559733780264,
         "SWITCH: garchomp": 0.19362382853993118,
         "SWITCH: gholdengo": 0.048955776382186705
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1301,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -205,12 +222,17 @@
       },
       "source": "model",
       "thought": "Dragapult is Ghost/Dragon, so Shadowball hits it super effectively and can threaten a KO even if Dragapult outspeeds. Make It Rain is stronger but neutral and drops my Sp. Atk. Nasty Plot is too risky against a faster unknown Dragapult.",
-      "hidden_reasoning": "Shadowball hits Dragapult hard; Gholdengo likely faster or not, but Shadowball is safe damage. Make It Rain also strong but Dragapult may outspeed. Shadowball is best.",
       "note": "",
       "tokens": 1392,
       "latency_ms": 2002,
       "cost_usd": 9.518e-05,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1279,
+      "completion_tokens": 113,
+      "reasoning_tokens": 40,
+      "finish_reason": "stop",
+      "upstream": "InferenceNet"
     },
     {
       "turn": 1,
@@ -223,7 +245,6 @@
       },
       "source": "model",
       "thought": "90% SWITCH: garchomp, 10% SWITCH: gholdengo",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1049,
       "latency_ms": 454,
@@ -231,7 +252,12 @@
       "probabilities": {
         "SWITCH: garchomp": 0.9046505376715774,
         "SWITCH: gholdengo": 0.09534946232842245
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1049,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -244,7 +270,6 @@
       },
       "source": "model",
       "thought": "86% MOVE: earthquake, 6% MOVE: dracometeor, 3% MOVE: stealthrock",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1349,
       "latency_ms": 451,
@@ -255,7 +280,12 @@
         "MOVE: stealthrock": 0.029535532504120138,
         "MOVE: swordsdance": 0.02606501595107266,
         "SWITCH: gholdengo": 0.02606501595107266
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1349,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -268,12 +298,17 @@
       },
       "source": "model",
       "thought": "Gholdengo is at 56 HP and Garchomp may outspeed, but Make It Rain is 2x effective with Life Orb and very likely KOs Garchomp outright. Even if Garchomp moves first, trading Gholdengo for a full-health Garchomp is favorable. No switch needed.",
-      "hidden_reasoning": "Garchomp likely outspeeds and threatens with EQ/Outrage. Gholdengo at 56 HP, fragile. Make It Rain hits Garchomp hard (4x? no, 2x). Garchomp could KO with EQ? Gholdengo immune to EQ (Ghost? no—levitate? Gholdengo isn't immune to EQ... actually Steel/Ghost, EQ hits Ghost? Ground hits Ghost neutrally, yes hits). Gholdengo 56 HP, likely dies to EQ. Switch to Sylveon? Sylveon resists nothing Ground... takes EQ well. But Make It Rain likely KOs Garchomp first? Garchomp may be faster (up to 169). Risky. Make It Rain: 185 SpA, 120 BP 2x vs Garchomp — likely KO even with 0 SpA investment? Roughly yes, likely KO. If Garchomp outspeeds and EQs, Gholdengo dies but Garchomp dies too. Trade is fine. Choose Make It Rain.",
       "note": "",
       "tokens": 1726,
       "latency_ms": 4563,
       "cost_usd": 0.0001148,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1425,
+      "completion_tokens": 301,
+      "reasoning_tokens": 218,
+      "finish_reason": "stop",
+      "upstream": "InferenceNet"
     },
     {
       "turn": 2,
@@ -286,12 +321,17 @@
       },
       "source": "model",
       "thought": "Garchomp's Earthquake hits Kingambit super effectively, so Sylveon is the safer switch. Sylveon takes EQ neutrally and can Yawn to force Garchomp out or sleep, plus Wish support later.",
-      "hidden_reasoning": "Garchomp threatens EQ; Sylveon resists nothing—Ground hits Fairy neutral; Sylveon can tank EQ and Yawn/Wish. Kingambit weak to EQ. Sylveon better.",
       "note": "",
       "tokens": 1410,
       "latency_ms": 1803,
       "cost_usd": 7.6e-05,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1299,
+      "completion_tokens": 111,
+      "reasoning_tokens": 43,
+      "finish_reason": "stop",
+      "upstream": "InferenceNet"
     },
     {
       "turn": 3,
@@ -304,7 +344,6 @@
       },
       "source": "model",
       "thought": "72% MOVE: earthquake, 10% MOVE: dracometeor, 8% SWITCH: gholdengo",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1504,
       "latency_ms": 945,
@@ -315,7 +354,12 @@
         "MOVE: stealthrock": 0.05227990055188339,
         "MOVE: swordsdance": 0.05227990055188339,
         "SWITCH: gholdengo": 0.07606680646008371
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1504,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -328,12 +372,17 @@
       },
       "source": "model",
       "thought": "Sylveon takes Earthquake neutrally and survives easily with Leftovers, while Pixilate Hyper Voice hits Dragon-type Garchomp super effectively for huge damage. Staying in and attacking is the best play.",
-      "hidden_reasoning": "Garchomp likely EQs; Sylveon immune? No, Sylveon is Fairy, EQ doesn't hit Fairy? Ground hits Fairy neutrally... Ground is neutral vs Fairy. Sylveon tanks EQ fine. Hyper Voice hits Garchomp hard (SE? Fairy vs Dragon = 2x). Sylveon slower, takes EQ ~ fine. Hyper Voice big damage.",
       "note": "",
       "tokens": 1625,
       "latency_ms": 3873,
       "cost_usd": 0.000134826,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1484,
+      "completion_tokens": 141,
+      "reasoning_tokens": 78,
+      "finish_reason": "stop",
+      "upstream": "StreamLake"
     },
     {
       "turn": 3,
@@ -346,14 +395,18 @@
       },
       "source": "model",
       "thought": "100% SWITCH: gholdengo",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
       "cost_usd": 0.0,
       "probabilities": {
         "SWITCH: gholdengo": 1.0
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -366,7 +419,6 @@
       },
       "source": "model",
       "thought": "42% MOVE: flashcannon, 37% MOVE: ironhead, 14% MOVE: shadowball",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1591,
       "latency_ms": 435,
@@ -376,7 +428,12 @@
         "MOVE: ironhead": 0.36708589591184143,
         "MOVE: recover": 0.08190793474303902,
         "MOVE: shadowball": 0.13504335424996647
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1591,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -389,12 +446,17 @@
       },
       "source": "model",
       "thought": "Sylveon at 14% will likely be KO'd by Make It Rain, and Hyper Voice is resisted anyway. Kingambit resists Steel moves and threatens Gholdengo with Kowtow Cleave, so switching is clearly best.",
-      "hidden_reasoning": "Gholdengo immune to Hyper Voice (Steel/Ghost... Fairy hits Steel neutrally but Ghost immune to Normal→Fairy? Pixilate makes it Fairy, Ghost not immune to Fairy; Steel resists Fairy. Actually Hyper Voice becomes Fairy, resisted by Steel, hits. But Sylveon at 14% will die to Make It Rain. Switch to Kingambit—resists Make It Rain? Steel resists Steel, Dark neutral. Kingambit good vs Gholdengo.",
       "note": "",
       "tokens": 1743,
       "latency_ms": 4314,
       "cost_usd": 0.00019257,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1573,
+      "completion_tokens": 170,
+      "reasoning_tokens": 99,
+      "finish_reason": "stop",
+      "upstream": "GMICloud"
     },
     {
       "turn": 5,
@@ -407,7 +469,6 @@
       },
       "source": "model",
       "thought": "69% MOVE: shadowball, 18% MOVE: recover, 7% MOVE: ironhead",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1681,
       "latency_ms": 467,
@@ -417,7 +478,12 @@
         "MOVE: ironhead": 0.07317744718963294,
         "MOVE: recover": 0.17554357013879252,
         "MOVE: shadowball": 0.694288329497122
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1681,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -430,12 +496,17 @@
       },
       "source": "model",
       "thought": "Kowtow Cleave is 4x super effective on Gholdengo and with Supreme Overlord boost should knock it out before it can Make It Rain. Sucker Punch risks failing if it sets up, and Swords Dance wastes a turn.",
-      "hidden_reasoning": "Gholdengo likely Make It Rain next; Kowtow Cleave is 4x SE, likely KO.",
       "note": "",
       "tokens": 1692,
       "latency_ms": 1327,
       "cost_usd": 0.0002867,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1598,
+      "completion_tokens": 94,
+      "reasoning_tokens": 23,
+      "finish_reason": "stop",
+      "upstream": "Together"
     }
   ]
 }

@@ -30,7 +30,7 @@ const href = retracted ? routes.retractedMatch : routes.match;
               {w
                 ? <><strong>{w.display_name}</strong><span class="beat" aria-label="beat">&gt;</span>{(w === p1 ? p2 : p1)?.display_name}</>
                 : <>{p1?.display_name}<span class="vs muted">vs</span>{p2?.display_name} <span class="muted small">(draw)</span></>}
-              {!retracted && m.void_reason && <span class="pill bad" title={m.void_reason}>void</span>}
+              {!retracted && m.void_reason && <span class="pill bad" title={m.void_reason}>{m.status === 'void' ? 'void' : 'excluded'}</span>}
             </td>
             <td class="r num">{m.turns}</td>
             <td class="r num">{fmtDuration(m.duration_seconds)}</td>

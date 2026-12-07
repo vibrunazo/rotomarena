@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c5",
   "date": "20261014",
+  "status": "rated",
+  "rules_hash": "2242ef916d73a99e8ae697fe891ddf632ce90d73a0c13af96ba21618d0dc3a4d",
+  "tags": [],
   "players": [
     {
       "config_id": "glm_5_3_flash",
@@ -38,6 +41,28 @@
   "turns": 6,
   "duration_seconds": 23.61,
   "void_reason": null,
+  "seed": "sodium,42a2ab3ee72d11601c591fd9a150375c",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,42a2ab3ee72d11601c591fd9a150375c\"}",
+    ">player p1 {\"name\":\"GLM 5.3 Flash\",\"team\":\"Garchomp||LifeOrb|RoughSkin|SwordsDance,Earthquake,ScaleShot,FireFang|Jolly|,32,,,2,32||||50|]Dragapult||FocusSash|Infiltrator|DragonDarts,Uturn,WillOWisp,Thunderbolt|Jolly|,32,,2,,32||||50|]Kingambit||BlackGlasses|SupremeOverlord|SwordsDance,SuckerPunch,KowtowCleave,IronHead|Adamant|32,32,,,2,||||50|]Gholdengo||Leftovers|GoodasGold|NastyPlot,MakeItRain,ShadowBall,Recover|Timid|2,,,32,,32|N|||50|]Primarina||MysticWater|Torrent|CalmMind,Moonblast,SparklingAria,Protect|Modest|32,,,32,2,||||50|]Arcanine||LumBerry|Intimidate|FlareBlitz,ExtremeSpeed,WillOWisp,MorningSun|Jolly|32,32,,,,2||||50|\"}",
+    ">player p2 {\"name\":\"Drex v2.0\",\"team\":\"Aegislash||FocusSash|StanceChange|KingsShield,ShadowBall,Protect,Poltergeist|Bashful|32,,,32,2,||||50|]Gholdengo||Leftovers|GoodasGold|ShadowBall,Recover,Protect,Trick|Timid|32,,,32,2,|N|||50|]Corviknight||IronBall|Pressure|Defog,Roost,Protect,Tailwind|Bold|32,,32,,2,||||50|]Toxapex||BigRoot|Regenerator|Protect,Recover,Toxic,ToxicSpikes|Bold|32,,32,,2,||||50|]Dragapult||ChoiceScarf|Infiltrator|ShadowBall,Uturn,Protect,DragonClaw|Timid|,,,32,2,32||||50|]Incineroar||LifeOrb|Intimidate|FakeOut,Protect,Crunch,WillOWisp|Bashful|32,32,,,2,||||50|\"}",
+    ">p1 team 1, 3, 5",
+    ">p2 team 6, 2, 5",
+    ">p1 move earthquake",
+    ">p2 move fakeout",
+    ">p1 move earthquake",
+    ">p2 move crunch",
+    ">p2 switch 2",
+    ">p1 move earthquake",
+    ">p2 move shadowball",
+    ">p1 move earthquake",
+    ">p2 move shadowball",
+    ">p2 switch 3",
+    ">p1 switch 2",
+    ">p2 move shadowball",
+    ">p1 move suckerpunch",
+    ">p2 move shadowball"
+  ],
   "log": [
     "|init|battle",
     "|gametype|singles",
@@ -128,6 +153,7 @@
     "|",
     "|win|GLM 5.3 Flash"
   ],
+  "reasoning_traces": 7,
   "decisions": [
     {
       "turn": 0,
@@ -140,12 +166,17 @@
       },
       "source": "model",
       "thought": "Opponent is steel-heavy: Aegislash, Gholdengo, Corviknight, Toxapex. Garchomp (EQ+Fire Fang) breaks steels; Kingambit pressures Gholdengo/Aegislash; Primarina handles Toxapex/Incineroar. Watch their Dragapult speed. Lead Garchomp, keep Kingambit/Primarina back.",
-      "hidden_reasoning": "Choose 3. Opponent: steel-heavy team (Aegislash, Gholdengo, Corviknight, Toxapex, Dragapult, Incineroar). Garchomp with Fire Fang + EQ good vs steels. Primarina good vs Toxapex/Incineroar. Kingambit good vs Aegislash/Gholdengo (but Aegislash resists dark? Aegislash Steel/Ghost: Dark neutral? Ghost weak to dark, steel resists dark → neutral). Kingambit strong vs Gholdengo/Aegislash. Bring Garchomp lead, Kingambit, Primarina. Dragapult mirror risky.",
       "note": "",
       "tokens": 2059,
       "latency_ms": 2709,
       "cost_usd": 0.0003981,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1804,
+      "completion_tokens": 255,
+      "reasoning_tokens": 142,
+      "finish_reason": "stop",
+      "upstream": "Venice"
     },
     {
       "turn": 0,
@@ -158,12 +189,16 @@
       },
       "source": "model",
       "thought": "Lead: 23% BRING: incineroar, 22% BRING: dragapult, 18% BRING: toxapex\nPick 2: 25% BRING: gholdengo, 23% BRING: dragapult, 19% BRING: toxapex\nPick 3: 30% BRING: dragapult, 26% BRING: corviknight, 25% BRING: toxapex",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 5330,
       "latency_ms": 2835,
       "cost_usd": 0.0003198,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 5330,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -176,7 +211,6 @@
       },
       "source": "model",
       "thought": "43% MOVE: fakeout, 15% MOVE: protect, 14% SWITCH: gholdengo",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1889,
       "latency_ms": 732,
@@ -188,7 +222,12 @@
         "MOVE: willowisp": 0.1065,
         "SWITCH: gholdengo": 0.1448,
         "SWITCH: dragapult": 0.0677
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1889,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -201,12 +240,17 @@
       },
       "source": "model",
       "thought": "Lead Garchomp vs Incineroar (Intimidate dropped my Atk). EQ hits Incineroar hard; expect a switch to a steel (Aegislash/Gholdengo/Corviknight) — EQ also hits those. Keep Kingambit/Primarina fresh. Watch Dragapult speed (outspeeds me). Fire Fang for Corviknight/Skarmory-type steels later.",
-      "hidden_reasoning": "EQ Incineroar for big damage; it may switch. Swordsdance risky vs unknown. EQ now.",
       "note": "",
       "tokens": 2080,
       "latency_ms": 3295,
       "cost_usd": 0.00024863,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1954,
+      "completion_tokens": 126,
+      "reasoning_tokens": 23,
+      "finish_reason": "stop",
+      "upstream": "Wafer"
     },
     {
       "turn": 2,
@@ -219,7 +263,6 @@
       },
       "source": "model",
       "thought": "28% MOVE: crunch, 23% SWITCH: gholdengo, 17% SWITCH: dragapult",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1865,
       "latency_ms": 3015,
@@ -230,7 +273,12 @@
         "MOVE: willowisp": 0.1661,
         "SWITCH: gholdengo": 0.2271,
         "SWITCH: dragapult": 0.1695
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1865,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -243,12 +291,17 @@
       },
       "source": "model",
       "thought": "Incineroar at 77%, Life Orb + Fake Out. EQ now hits it hard; expect a switch to a steel — EQ still hits those. Garchomp is my steels-breaker; keep Kingambit/Primarina fresh. Dragapult likely outspeeds me. Watch for another Fake Out if Incineroar stays.",
-      "hidden_reasoning": "EQ Incineroar now.",
       "note": "",
       "tokens": 2259,
       "latency_ms": 3149,
       "cost_usd": 0.00025389,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2162,
+      "completion_tokens": 97,
+      "reasoning_tokens": 8,
+      "finish_reason": "stop",
+      "upstream": "Wafer"
     },
     {
       "turn": 2,
@@ -261,7 +314,6 @@
       },
       "source": "model",
       "thought": "66% SWITCH: gholdengo, 34% SWITCH: dragapult",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1704,
       "latency_ms": 731,
@@ -269,7 +321,12 @@
       "probabilities": {
         "SWITCH: gholdengo": 0.6556,
         "SWITCH: dragapult": 0.3444
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1704,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -282,7 +339,6 @@
       },
       "source": "model",
       "thought": "40% MOVE: shadowball, 22% SWITCH: dragapult, 17% MOVE: trick",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1975,
       "latency_ms": 1272,
@@ -293,7 +349,12 @@
         "MOVE: protect": 0.1318,
         "MOVE: trick": 0.1737,
         "SWITCH: dragapult": 0.2211
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1975,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -306,12 +367,17 @@
       },
       "source": "model",
       "thought": "Gholdengo in; Good as Gold blocks Swords Dance. EQ is SE and I outspeed — likely 2HKO/OHKO-ish. Incineroar dead; their third is from Aegislash/Corv/Toxapex/Dragapult. Dragapult outspeeds Garchomp — keep Kingambit (Sucker Punch) for it. Primarina for Toxapex.",
-      "hidden_reasoning": "Gholdengo immune to status (Good as Gold), so Swords Dance blocked. EQ is super effective and I outspeed. EQ.",
       "note": "",
       "tokens": 2483,
       "latency_ms": 1778,
       "cost_usd": 0.000193324,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2352,
+      "completion_tokens": 131,
+      "reasoning_tokens": 28,
+      "finish_reason": "stop",
+      "upstream": "Wafer"
     },
     {
       "turn": 4,
@@ -324,7 +390,6 @@
       },
       "source": "model",
       "thought": "51% MOVE: shadowball, 19% SWITCH: dragapult, 11% MOVE: recover",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2075,
       "latency_ms": 749,
@@ -335,7 +400,12 @@
         "MOVE: protect": 0.0937,
         "MOVE: trick": 0.0869,
         "SWITCH: dragapult": 0.1932
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2075,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -348,12 +418,17 @@
       },
       "source": "model",
       "thought": "Gholdengo at 17%, EQ SE should KO (last EQ left it at 11%). Accept Life Orb recoil (~18 dmg) — Garchomp survives at ~6 HP if recoil applies. Incineroar dead; their last pick from Aegislash/Corv/Toxapex/Dragapult. Keep Kingambit for Dragapult, Primarina for Toxapex. Garchomp nearly spent after this.",
-      "hidden_reasoning": "Gholdengo at 17%, EQ already did ~72%+... EQ last turn left it at 11%, then leftovers 17%. EQ should KO. Garchomp at 24 HP, Life Orb recoil risk? EQ KO doesn't trigger recoil if target faints? Life Orb recoil triggers on attack regardless... actually recoil only if the move hits; it does hit, so Garchomp takes 18 recoil → 6 HP. Risky but KO. Alternatively Fire Fang SE also likely KO. EQ is safest damage. Take EQ.",
       "note": "",
       "tokens": 2696,
       "latency_ms": 3832,
       "cost_usd": 0.000250009,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2475,
+      "completion_tokens": 221,
+      "reasoning_tokens": 112,
+      "finish_reason": "stop",
+      "upstream": "Wafer"
     },
     {
       "turn": 4,
@@ -366,7 +441,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -384,7 +458,6 @@
       },
       "source": "model",
       "thought": "55% MOVE: shadowball, 30% MOVE: dragonclaw, 9% MOVE: uturn",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2123,
       "latency_ms": 766,
@@ -394,7 +467,12 @@
         "MOVE: uturn": 0.09,
         "MOVE: protect": 0.0532,
         "MOVE: dragonclaw": 0.3035
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2123,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -407,12 +485,17 @@
       },
       "source": "model",
       "thought": "Garchomp at 6 HP, Dragapult likely outspeeds and KOs it. Save nothing—switch to Kingambit, who resists nothing relevant but Sucker Punch hits Dragapult hard (Ghost weak to Dark). Dragapult may be physical (Dragon Dart) — Kingambit tanks it. Keep Primarina for Toxapex/Aegislash. Garchomp is spent; use it only as a sac later.",
-      "hidden_reasoning": "Garchomp at 6 HP, Dragapult faster likely. Switch to Kingambit to save Garchomp? Garchomp nearly dead anyway; Dragapult likely outspeeds and KOs. Switch to Kingambit (Sucker Punch).",
       "note": "",
       "tokens": 2796,
       "latency_ms": 3552,
       "cost_usd": 0.000225395,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2633,
+      "completion_tokens": 163,
+      "reasoning_tokens": 52,
+      "finish_reason": "stop",
+      "upstream": "Wafer"
     },
     {
       "turn": 6,
@@ -425,7 +508,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -443,12 +525,17 @@
       },
       "source": "model",
       "thought": "Dragapult outspeeds Kingambit and only Shadow Ball revealed (resisted). Sucker Punch hits it SE with Black Glasses; if it attacks, big damage. If it switches, Sucker fails but I lose little. Keep Primarina for Toxapex/Aegislash; Garchomp is a sac.",
-      "hidden_reasoning": "Dragapult likely attacks; Sucker Punch hits hard (SE, blackglasses, Supreme Overlord 2 allies? none fainted—only 0 fainted allies actually, no boost). Sucker Punch 70*1.2 vs Dragapult frail — good. If it switches, Sucker fails but low cost.",
       "note": "",
       "tokens": 2830,
       "latency_ms": 4398,
       "cost_usd": 0.000219263,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2677,
+      "completion_tokens": 153,
+      "reasoning_tokens": 67,
+      "finish_reason": "stop",
+      "upstream": "Wafer"
     }
   ]
 }

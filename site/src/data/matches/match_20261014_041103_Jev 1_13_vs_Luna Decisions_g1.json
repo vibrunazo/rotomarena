@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c5",
   "date": "20261014",
+  "status": "rated",
+  "rules_hash": "2242ef916d73a99e8ae697fe891ddf632ce90d73a0c13af96ba21618d0dc3a4d",
+  "tags": [],
   "players": [
     {
       "config_id": "jev_1_13",
@@ -38,6 +41,36 @@
   "turns": 8,
   "duration_seconds": 7.36,
   "void_reason": null,
+  "seed": "sodium,cb2f08a728b8397b17ea59e935bbf95c",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,cb2f08a728b8397b17ea59e935bbf95c\"}",
+    ">player p1 {\"name\":\"Jev 1.13\",\"team\":\"Rotom|RotomWash|Leftovers|Levitate|VoltSwitch,Thunderbolt,HydroPump,WillOWisp|Timid|,,,32,2,32|N|||50|]Aegislash||FocusSash|StanceChange|KingsShield,ShadowBall,SwordsDance,SacredSword|Adamant|32,,2,,,32||||50|]Dragapult||ChoiceScarf|Infiltrator|ShadowBall,DragonDarts,Uturn,Thunderbolt|Timid|,,,32,2,32||||50|]Corviknight||IronBall|MirrorArmor|Defog,Roost,Protect,Uturn|Bold|32,,2,,,32||||50|]Gholdengo||LifeOrb|GoodasGold|Poltergeist,NastyPlot,Thunderbolt,ShadowBall|Timid|,,,32,2,32|N|||50|]Ditto||LeppaBerry|Imposter|Transform|Timid|32,,2,,,32|N|||50|\"}",
+    ">player p2 {\"name\":\"Luna Decisions\",\"team\":\"Garchomp||FocusSash|RoughSkin|Earthquake,SwordsDance,DragonClaw,StoneEdge|Jolly|,32,,,2,32||||50|]Rotom|RotomWash|Leftovers|Levitate|HydroPump,VoltSwitch,WillOWisp,PainSplit|Bold|32,,,32,2,|N|||50|]Scizor||Scizorite|Technician|BulletPunch,SwordsDance,Uturn,Roost|Adamant|32,32,,,2,||||50|]Clefable||Clefablite|MagicGuard|Moonblast,CalmMind,Wish,StealthRock|Bold|32,,,32,2,||||50|]Kingambit||LifeOrb|SupremeOverlord|KowtowCleave,SuckerPunch,SwordsDance,IronHead|Adamant|32,32,,,2,||||50|]Greninja||Greninjite|Protean|IceBeam,HydroPump,FlipTurn,DarkPulse|Jolly|,,,32,2,32||||50|\"}",
+    ">p1 team 3, 1, 2",
+    ">p2 team 1, 2, 4",
+    ">p1 move dragondarts",
+    ">p2 move dragonclaw",
+    ">p1 switch 3",
+    ">p1 move sacredsword",
+    ">p2 move earthquake",
+    ">p2 switch 2",
+    ">p1 switch 2",
+    ">p2 move hydropump",
+    ">p1 move thunderbolt",
+    ">p2 move voltswitch",
+    ">p2 switch 3",
+    ">p1 move thunderbolt",
+    ">p2 move moonblast mega",
+    ">p1 move thunderbolt",
+    ">p2 move moonblast",
+    ">p2 switch 3",
+    ">p1 move voltswitch",
+    ">p2 move hydropump",
+    ">p1 switch 2",
+    ">p1 switch 2",
+    ">p1 move thunderbolt",
+    ">p2 move hydropump"
+  ],
   "log": [
     "|init|battle",
     "|gametype|singles",
@@ -161,6 +194,7 @@
     "|",
     "|win|Jev 1.13"
   ],
+  "reasoning_traces": 0,
   "decisions": [
     {
       "turn": 0,
@@ -173,12 +207,16 @@
       },
       "source": "model",
       "thought": "Lead: 39% BRING: dragapult, 26% BRING: rotomwash, 14% BRING: aegislash\nPick 2: 34% BRING: rotomwash, 29% BRING: gholdengo, 22% BRING: aegislash\nPick 3: 40% BRING: aegislash, 39% BRING: gholdengo, 15% BRING: corviknight",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 6265,
       "latency_ms": 1225,
       "cost_usd": 0.00026313,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 6265,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 0,
@@ -191,12 +229,16 @@
       },
       "source": "model",
       "thought": "Lead: 41% BRING: garchomp, 28% BRING: greninja, 16% BRING: rotomwash\nPick 2: 50% BRING: rotomwash, 28% BRING: greninja, 10% BRING: scizor\nPick 3: 30% BRING: clefable, 26% BRING: greninja, 23% BRING: kingambit",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 4748,
       "latency_ms": 1395,
       "cost_usd": 0.00047480000000000005,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 4748,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -209,7 +251,6 @@
       },
       "source": "model",
       "thought": "36% MOVE: dragondarts, 21% SWITCH: rotomwash, 18% MOVE: shadowball",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2268,
       "latency_ms": 417,
@@ -221,7 +262,12 @@
         "MOVE: thunderbolt": 0.01,
         "SWITCH: rotomwash": 0.21,
         "SWITCH: aegislash": 0.18
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2268,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -234,7 +280,6 @@
       },
       "source": "model",
       "thought": "92% MOVE: dragonclaw, 5% SWITCH: rotomwash, 3% SWITCH: clefable",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1661,
       "latency_ms": 488,
@@ -246,7 +291,12 @@
         "MOVE: stoneedge": 0.0,
         "SWITCH: rotomwash": 0.05,
         "SWITCH: clefable": 0.03
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1661,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -259,7 +309,6 @@
       },
       "source": "model",
       "thought": "55% SWITCH: aegislash, 45% SWITCH: rotomwash",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1969,
       "latency_ms": 408,
@@ -267,7 +316,12 @@
       "probabilities": {
         "SWITCH: rotomwash": 0.45,
         "SWITCH: aegislash": 0.55
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1969,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -280,7 +334,6 @@
       },
       "source": "model",
       "thought": "44% MOVE: sacredsword, 26% MOVE: shadowball, 14% MOVE: kingsshield",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2306,
       "latency_ms": 425,
@@ -291,7 +344,12 @@
         "MOVE: swordsdance": 0.02,
         "MOVE: sacredsword": 0.44,
         "SWITCH: rotomwash": 0.14
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2306,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -304,7 +362,6 @@
       },
       "source": "model",
       "thought": "84% MOVE: earthquake, 13% SWITCH: rotomwash, 2% SWITCH: clefable",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1807,
       "latency_ms": 731,
@@ -316,7 +373,12 @@
         "MOVE: stoneedge": 0.0,
         "SWITCH: rotomwash": 0.13,
         "SWITCH: clefable": 0.02
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1807,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -329,7 +391,6 @@
       },
       "source": "model",
       "thought": "81% SWITCH: rotomwash, 19% SWITCH: clefable",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1590,
       "latency_ms": 455,
@@ -337,7 +398,12 @@
       "probabilities": {
         "SWITCH: rotomwash": 0.81,
         "SWITCH: clefable": 0.19
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1590,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -350,7 +416,6 @@
       },
       "source": "model",
       "thought": "65% SWITCH: rotomwash, 21% MOVE: kingsshield, 8% MOVE: shadowball",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2495,
       "latency_ms": 505,
@@ -361,7 +426,12 @@
         "MOVE: swordsdance": 0.01,
         "MOVE: sacredsword": 0.05,
         "SWITCH: rotomwash": 0.65
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2495,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -374,7 +444,6 @@
       },
       "source": "model",
       "thought": "33% MOVE: hydropump, 29% MOVE: voltswitch, 17% MOVE: willowisp",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1842,
       "latency_ms": 610,
@@ -385,7 +454,12 @@
         "MOVE: willowisp": 0.17,
         "MOVE: painsplit": 0.08,
         "SWITCH: clefable": 0.13
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1842,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -398,7 +472,6 @@
       },
       "source": "model",
       "thought": "43% MOVE: thunderbolt, 31% MOVE: voltswitch, 18% MOVE: willowisp",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2517,
       "latency_ms": 418,
@@ -409,7 +482,12 @@
         "MOVE: hydropump": 0.01,
         "MOVE: willowisp": 0.18,
         "SWITCH: aegislash": 0.07
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2517,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -422,7 +500,6 @@
       },
       "source": "model",
       "thought": "41% MOVE: voltswitch, 25% MOVE: willowisp, 17% SWITCH: clefable",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1945,
       "latency_ms": 835,
@@ -433,7 +510,12 @@
         "MOVE: willowisp": 0.25,
         "MOVE: painsplit": 0.11,
         "SWITCH: clefable": 0.17
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1945,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -446,7 +528,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -464,7 +545,6 @@
       },
       "source": "model",
       "thought": "39% MOVE: thunderbolt, 29% MOVE: voltswitch, 15% MOVE: hydropump",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2716,
       "latency_ms": 400,
@@ -475,7 +555,12 @@
         "MOVE: hydropump": 0.15,
         "MOVE: willowisp": 0.07,
         "SWITCH: aegislash": 0.1
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2716,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -488,7 +573,6 @@
       },
       "source": "model",
       "thought": "90% MOVE: moonblast [MEGA], 3% MOVE: moonblast, 3% SWITCH: rotomwash",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2286,
       "latency_ms": 752,
@@ -503,7 +587,12 @@
         "MOVE: stealthrock": 0.0,
         "MOVE: stealthrock [MEGA]": 0.01,
         "SWITCH: rotomwash": 0.03
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2286,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 6,
@@ -516,7 +605,6 @@
       },
       "source": "model",
       "thought": "40% MOVE: thunderbolt, 34% MOVE: voltswitch, 23% SWITCH: aegislash",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2814,
       "latency_ms": 539,
@@ -527,7 +615,12 @@
         "MOVE: hydropump": 0.02,
         "MOVE: willowisp": 0.01,
         "SWITCH: aegislash": 0.23
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2814,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 6,
@@ -540,7 +633,6 @@
       },
       "source": "model",
       "thought": "87% MOVE: moonblast, 7% SWITCH: rotomwash, 4% MOVE: wish",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2147,
       "latency_ms": 699,
@@ -551,7 +643,12 @@
         "MOVE: wish": 0.04,
         "MOVE: stealthrock": 0.01,
         "SWITCH: rotomwash": 0.07
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2147,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 6,
@@ -564,7 +661,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -582,7 +678,6 @@
       },
       "source": "model",
       "thought": "40% MOVE: hydropump, 37% MOVE: voltswitch, 18% MOVE: willowisp",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2157,
       "latency_ms": 374,
@@ -592,7 +687,12 @@
         "MOVE: voltswitch": 0.37,
         "MOVE: willowisp": 0.18,
         "MOVE: painsplit": 0.05
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2157,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 7,
@@ -605,7 +705,6 @@
       },
       "source": "model",
       "thought": "34% MOVE: voltswitch, 33% MOVE: thunderbolt, 26% SWITCH: aegislash",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2884,
       "latency_ms": 464,
@@ -616,7 +715,12 @@
         "MOVE: hydropump": 0.01,
         "MOVE: willowisp": 0.05,
         "SWITCH: aegislash": 0.26
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2884,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 7,
@@ -629,7 +733,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -647,7 +750,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -665,7 +767,6 @@
       },
       "source": "model",
       "thought": "57% MOVE: thunderbolt, 30% MOVE: voltswitch, 10% MOVE: willowisp",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2950,
       "latency_ms": 419,
@@ -675,7 +776,12 @@
         "MOVE: thunderbolt": 0.57,
         "MOVE: hydropump": 0.03,
         "MOVE: willowisp": 0.1
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2950,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 8,
@@ -688,7 +794,6 @@
       },
       "source": "model",
       "thought": "44% MOVE: hydropump, 26% MOVE: voltswitch, 22% MOVE: willowisp",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2253,
       "latency_ms": 467,
@@ -698,7 +803,12 @@
         "MOVE: voltswitch": 0.26,
         "MOVE: willowisp": 0.22,
         "MOVE: painsplit": 0.08
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2253,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     }
   ]
 }

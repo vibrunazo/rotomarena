@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c4",
   "date": "20261010",
+  "status": "rated",
+  "rules_hash": "3f7806e0dfa6053e55520c665eea4439ac66176636cb0a5347eb3b22c864934b",
+  "tags": [],
   "players": [
     {
       "config_id": "glm_5_3_flash",
@@ -167,6 +170,7 @@
     "|win|GLM 5.3 Flash",
     "|deinit"
   ],
+  "reasoning_traces": 10,
   "decisions": [
     {
       "turn": 0,
@@ -179,12 +183,16 @@
       },
       "source": "model",
       "thought": "Lead: 55% BRING: torterra, 20% BRING: torkoal, 15% BRING: rotom\nPick 2: 66% BRING: torkoal, 16% BRING: rotom, 8% BRING: scrafty\nPick 3: 72% BRING: rotom, 14% BRING: scrafty, 8% BRING: alcremierubyswirl",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 5304,
       "latency_ms": 868,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 5304,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 0,
@@ -197,12 +205,17 @@
       },
       "source": "model",
       "thought": "Opponent is Grass/Fire heavy, so Gholdengo (Steel, blocks status) and Kingambit (resists Fire, strong vs Torkoal/Alcremie) are core. Scarf Dragonite adds speed and Earthquake for Torterra/Appletun. Lead Gholdengo to safely scout and stack hazards later.",
-      "hidden_reasoning": "Opponent is grass/fire heavy; bring Gholdengo, Kingambit, Dragonite? Gholdengo blocks status, Kingambit strong vs Torkoal/Alcremie. Dragonite scarf for speed. Lead Gholdengo.",
       "note": "",
       "tokens": 1835,
       "latency_ms": 1511,
       "cost_usd": 0.0001347,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1688,
+      "completion_tokens": 147,
+      "reasoning_tokens": 50,
+      "finish_reason": "stop",
+      "upstream": "Together"
     },
     {
       "turn": 1,
@@ -215,7 +228,6 @@
       },
       "source": "model",
       "thought": "34% MOVE: shellsmash, 17% MOVE: seedbomb, 17% MOVE: bulletseed",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1240,
       "latency_ms": 26,
@@ -227,7 +239,12 @@
         "MOVE: bulldoze": 0.1401,
         "SWITCH: torkoal": 0.0738,
         "SWITCH: rotom": 0.1091
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1240,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -240,12 +257,17 @@
       },
       "source": "model",
       "thought": "Gholdengo outspeeds Torterra and Make It Rain from 185 SpA with Life Orb deals heavy damage, likely a big chunk or KO. Torterra's Ground moves threaten Gholdengo, so attacking first is safer than setting up.",
-      "hidden_reasoning": "Torterra likely physical, Gholdengo resists Grass/Ground? Ground neutral vs Steel/Ghost... Ground hits Steel super effectively. Torterra could Earthquake hard. But Gholdengo outspeeds; Make It Rain likely big damage, maybe OHKO. Torterra bulky though. Nasty Plot risky vs EQ. Make It Rain is fine.",
       "note": "",
       "tokens": 1400,
       "latency_ms": 1423,
       "cost_usd": 0.0002597,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1258,
+      "completion_tokens": 142,
+      "reasoning_tokens": 75,
+      "finish_reason": "stop",
+      "upstream": "Friendli"
     },
     {
       "turn": 2,
@@ -258,7 +280,6 @@
       },
       "source": "model",
       "thought": "29% MOVE: shellsmash, 23% MOVE: bulletseed, 17% SWITCH: rotom",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1422,
       "latency_ms": 30,
@@ -270,7 +291,12 @@
         "MOVE: bulldoze": 0.117,
         "SWITCH: torkoal": 0.0527,
         "SWITCH: rotom": 0.1675
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1422,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -283,12 +309,17 @@
       },
       "source": "model",
       "thought": "Torterra sits at 22% with +2 Speed, so it may outspeed and OHKO my weakened Gholdengo with boosted Earthquake. Even at -2 SpA, Life Orb Make It Rain should finish off 22% Torterra before it can move if I'm faster, and it's my only shot to remove the boosted threat now.",
-      "hidden_reasoning": "Torterra at 22%, +2 speed possibly faster. Make It Rain at -2 still likely KOs (Torterra weak to Steel? Grass/Ground neutral to Steel actually... 2x? Steel vs Grass neutral, vs Ground neutral — neutral). -2 SpA Make It Rain off 185 still huge with Life Orb; 22% HP likely KO. Risk: Torterra outspeeds and KOs with boosted Earthquake. Gholdengo 146 HP, +2 Atk EQ would KO. But speed uncertain. Make It Rain is best chance to KO; even if not, Torterra may KO us. Alternatively switch Dragonite (Multiscale) to tank. Torterra +2 EQ vs Dragonite... Multiscale survives, but Dragonite can't switch into EQ well after. Make It Rain likely KOs; go for it.",
       "note": "",
       "tokens": 1710,
       "latency_ms": 3607,
       "cost_usd": 0.00014138,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1439,
+      "completion_tokens": 271,
+      "reasoning_tokens": 179,
+      "finish_reason": "stop",
+      "upstream": "InferenceNet"
     },
     {
       "turn": 2,
@@ -301,7 +332,6 @@
       },
       "source": "model",
       "thought": "68% SWITCH: rotom, 32% SWITCH: torkoal",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1220,
       "latency_ms": 28,
@@ -309,7 +339,12 @@
       "probabilities": {
         "SWITCH: torkoal": 0.3174,
         "SWITCH: rotom": 0.6826
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1220,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -322,7 +357,6 @@
       },
       "source": "model",
       "thought": "69% SWITCH: torkoal, 13% MOVE: discharge, 7% MOVE: charge",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1474,
       "latency_ms": 32,
@@ -333,7 +367,12 @@
         "MOVE: eerieimpulse": 0.0527,
         "MOVE: charge": 0.0743,
         "SWITCH: torkoal": 0.6884
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1474,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -346,12 +385,17 @@
       },
       "source": "model",
       "thought": "Gholdengo's Sp. Atk is at -4, so Make It Rain would be weak and resisted by Rotom while dropping it further. Shadow Ball is super effective on Rotom-Wash and keeps Sp. Atk intact. Rotom may outspeed, but Shadow Ball still does solid damage.",
-      "hidden_reasoning": "Shadow Ball is SE on Rotom; Make It Rain resisted and drops SPA further. Shadow Ball.",
       "note": "",
       "tokens": 1707,
       "latency_ms": 1768,
       "cost_usd": 0.00012757,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1606,
+      "completion_tokens": 101,
+      "reasoning_tokens": 21,
+      "finish_reason": "stop",
+      "upstream": "InferenceNet"
     },
     {
       "turn": 4,
@@ -364,7 +408,6 @@
       },
       "source": "model",
       "thought": "36% MOVE: flamethrower, 24% SWITCH: rotom, 18% MOVE: flamecharge",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1548,
       "latency_ms": 36,
@@ -375,7 +418,12 @@
         "MOVE: flail": 0.1154,
         "MOVE: fissure": 0.0987,
         "SWITCH: rotom": 0.2405
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1548,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -388,12 +436,17 @@
       },
       "source": "model",
       "thought": "Gholdengo is at -4 SpA and Torkoal resists Steel, so attacking is weak. Torkoal is slow and unlikely to threaten much this turn, so Nasty Plot to recover offensive momentum is best.",
-      "hidden_reasoning": "Gholdengo at -4 SpA, Torkoal resists Steel. Nasty Plot to reset? -4 to -2. Torkoal slow, likely sets sun. Nasty Plot is best.",
       "note": "",
       "tokens": 1823,
       "latency_ms": 3669,
       "cost_usd": 0.00013657,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1711,
+      "completion_tokens": 112,
+      "reasoning_tokens": 46,
+      "finish_reason": "stop",
+      "upstream": "InferenceNet"
     },
     {
       "turn": 4,
@@ -406,12 +459,17 @@
       },
       "source": "model",
       "thought": "Kingambit resists Fire and outspeeds slow Torkoal, threatening Kowtow Cleave damage, while Dragonite takes neutral Flamethrowers. Kingambit is the better pivot into Torkoal.",
-      "hidden_reasoning": "Torkoal likely Drought sun; Dragonite resists fire? No, Dragon/Flying neutral to fire. Kingambit resists fire (Steel) and weak to... Torkoal fire moves only. Kingambit resists fire, can KO with Kowtow. Bring Kingambit.",
       "note": "",
       "tokens": 1696,
       "latency_ms": 1656,
       "cost_usd": 0.00012928,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1564,
+      "completion_tokens": 132,
+      "reasoning_tokens": 65,
+      "finish_reason": "stop",
+      "upstream": "InferenceNet"
     },
     {
       "turn": 5,
@@ -424,7 +482,6 @@
       },
       "source": "model",
       "thought": "33% MOVE: flamecharge, 23% SWITCH: rotom, 19% MOVE: flamethrower",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1631,
       "latency_ms": 37,
@@ -435,7 +492,12 @@
         "MOVE: flail": 0.1489,
         "MOVE: fissure": 0.0992,
         "SWITCH: rotom": 0.2271
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1631,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -448,12 +510,17 @@
       },
       "source": "model",
       "thought": "Kingambit outspeeds Torkoal and resists Flamethrower, so we can attack safely. With Supreme Overlord boost, Kowtow Cleave hits Torkoal hard while it's at 77%.",
-      "hidden_reasoning": "Torkoal likely Flamethrower (resisted by Kingambit). Kowtow Cleave hits Torkoal neutrally with Supreme Overlord boost; Torkoal slow, so we outspeed. Kowtow Cleave likely big damage. Sucker Punch risky if Torkoal sets up? Just Kowtow Cleave.",
       "note": "",
       "tokens": 1795,
       "latency_ms": 1529,
       "cost_usd": 0.00013725,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1650,
+      "completion_tokens": 145,
+      "reasoning_tokens": 75,
+      "finish_reason": "stop",
+      "upstream": "InferenceNet"
     },
     {
       "turn": 6,
@@ -466,7 +533,6 @@
       },
       "source": "model",
       "thought": "32% SWITCH: rotom, 22% MOVE: flamethrower, 18% MOVE: flail",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1612,
       "latency_ms": 37,
@@ -477,7 +543,12 @@
         "MOVE: flail": 0.1764,
         "MOVE: fissure": 0.1251,
         "SWITCH: rotom": 0.3194
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1612,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 6,
@@ -490,12 +561,17 @@
       },
       "source": "model",
       "thought": "Torkoal is at 38% and may outspeed with its Flame Charge boost. Sucker Punch gets priority and, boosted by Supreme Overlord, should finish it off before it can Flamethrower me again.",
-      "hidden_reasoning": "Torkoal at 38%, Kowtow Cleave likely KO. Torkoal may outspeed and Flamethrower—Kingambit resists? No, Fire is super effective on Steel. But Kowtow likely KOs; risk of speed tie. Sucker Punch safer: priority, Torkoal likely attacks. Sucker Punch 70 BP with Supreme Overlord boost likely KOs 38%? Kowtow 85 BP resisted? No, neutral. Sucker Punch probably enough and safe.",
       "note": "",
       "tokens": 1803,
       "latency_ms": 2023,
       "cost_usd": 0.000130994,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1628,
+      "completion_tokens": 175,
+      "reasoning_tokens": 110,
+      "finish_reason": "stop",
+      "upstream": "InferenceNet"
     },
     {
       "turn": 7,
@@ -508,7 +584,6 @@
       },
       "source": "model",
       "thought": "38% MOVE: discharge, 26% SWITCH: torkoal, 17% MOVE: charge",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1563,
       "latency_ms": 37,
@@ -519,7 +594,12 @@
         "MOVE: eerieimpulse": 0.0938,
         "MOVE: charge": 0.1673,
         "SWITCH: torkoal": 0.2591
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1563,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 7,
@@ -532,12 +612,17 @@
       },
       "source": "model",
       "thought": "Rotom may outspeed Kingambit, and Sucker Punch fails if it uses a status move like Will-O-Wisp or Nasty Plot. Kowtow Cleave is a safe super-effective STAB hit that chunks Rotom hard regardless of what it does.",
-      "hidden_reasoning": "Rotom likely faster; Sucker Punch risky if it status-sets. Kowtow Cleave is safe STAB super effective.",
       "note": "",
       "tokens": 1684,
       "latency_ms": 5141,
       "cost_usd": 0.000116904,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1581,
+      "completion_tokens": 103,
+      "reasoning_tokens": 28,
+      "finish_reason": "stop",
+      "upstream": "InferenceNet"
     },
     {
       "turn": 7,
@@ -550,14 +635,18 @@
       },
       "source": "model",
       "thought": "100% SWITCH: torkoal",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
       "cost_usd": 0.0,
       "probabilities": {
         "SWITCH: torkoal": 1.0
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 8,
@@ -570,7 +659,6 @@
       },
       "source": "model",
       "thought": "34% MOVE: flamethrower, 27% MOVE: flail, 20% MOVE: flamecharge",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1554,
       "latency_ms": 33,
@@ -580,7 +668,12 @@
         "MOVE: flamethrower": 0.3363,
         "MOVE: flail": 0.2745,
         "MOVE: fissure": 0.1916
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1554,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 8,
@@ -593,12 +686,17 @@
       },
       "source": "model",
       "thought": "Kingambit is faster and Kowtow Cleave gets +20% from two fainted allies; Torkoal is at 38% and weak to Dark, so it should KO. Sucker Punch risks failing if Torkoal switches or uses Flame Charge... actually Flame Charge is an attack, but Kowtow is stronger and safe.",
-      "hidden_reasoning": "Torkoal at 38%, Kingambit boosted Kowtow Cleave (2 fainted allies = +20%). Kowtow likely KO.",
       "note": "",
       "tokens": 1704,
       "latency_ms": 2057,
       "cost_usd": 0.00012936,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1578,
+      "completion_tokens": 126,
+      "reasoning_tokens": 33,
+      "finish_reason": "stop",
+      "upstream": "InferenceNet"
     }
   ]
 }

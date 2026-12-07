@@ -4,6 +4,11 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c5",
   "date": "20261018",
+  "status": "rated",
+  "rules_hash": "2242ef916d73a99e8ae697fe891ddf632ce90d73a0c13af96ba21618d0dc3a4d",
+  "tags": [
+    "relay:gemini-app-max:gemini_4_argon"
+  ],
   "players": [
     {
       "config_id": "muse_wonder",
@@ -38,6 +43,34 @@
   "turns": 8,
   "duration_seconds": 1914.97,
   "void_reason": null,
+  "seed": "sodium,08f8ed52d78fa3f48e9febd2c64c0412",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,08f8ed52d78fa3f48e9febd2c64c0412\"}",
+    ">player p1 {\"name\":\"Muse Wonder\",\"team\":\"Dragonite||Dragoninite|Multiscale|DragonDance,ExtremeSpeed,Earthquake,IceSpinner|Adamant|2,32,,,,32||||50|]Garchomp||Garchompite|RoughSkin|SwordsDance,Earthquake,DragonClaw,StoneEdge|Jolly|2,32,,,,32||||50|]Kingambit||BlackGlasses|SupremeOverlord|SwordsDance,KowtowCleave,IronHead,SuckerPunch|Adamant|32,32,,,2,||||50|]Gholdengo||Leftovers|GoodasGold|NastyPlot,MakeItRain,ShadowBall,Recover|Modest|32,,,32,,2|N|||50|]Rotom|RotomWash|SitrusBerry|Levitate|VoltSwitch,HydroPump,WillOWisp,PainSplit|Bold|32,,32,2,,|N|||50|]Mimikyu||LifeOrb|Disguise|SwordsDance,PlayRough,ShadowClaw,ShadowSneak|Jolly|2,32,,,,32||||50|\"}",
+    ">player p2 {\"name\":\"Gemini 4 Argon\",\"team\":\"Dragonite||LumBerry|Multiscale|DragonDance,Outrage,Earthquake,ExtremeSpeed|Adamant|2,32,,,,32||||50|]Gholdengo||ChoiceScarf|GoodasGold|MakeItRain,ShadowBall,Trick,Recover|Timid|2,,,32,,32|N|||50|]Primarina||SitrusBerry|Torrent|Moonblast,SparklingAria,AquaJet,Encore|Modest|32,,,32,2,||||50|]Kingambit||BlackGlasses|SupremeOverlord|KowtowCleave,SuckerPunch,IronHead,SwordsDance|Adamant|32,32,,,2,||||50|]Sneasler||WhiteHerb|Unburden|CloseCombat,DireClaw,Acrobatics,SwordsDance|Adamant|2,32,,,,32||||50|]Garganacl||Leftovers|PurifyingSalt|SaltCure,Recover,StealthRock,Protect|Careful|32,,2,,32,||||50|\"}",
+    ">p1 team 5, 4, 1",
+    ">p2 team 3, 1, 4",
+    ">p1 move voltswitch",
+    ">p2 move moonblast",
+    ">p1 switch 2",
+    ">p1 move nastyplot",
+    ">p2 move sparklingaria",
+    ">p1 move makeitrain",
+    ">p2 move sparklingaria",
+    ">p2 switch 2",
+    ">p1 switch 2",
+    ">p2 move dragondance",
+    ">p1 move willowisp",
+    ">p2 move dragondance",
+    ">p1 move willowisp",
+    ">p2 move outrage",
+    ">p1 switch 2",
+    ">p1 move makeitrain",
+    ">p2 move outrage",
+    ">p1 switch 3",
+    ">p1 move extremespeed mega",
+    ">p2 move outrage"
+  ],
   "log": [
     "|init|battle",
     "|gametype|singles",
@@ -150,6 +183,7 @@
     "|",
     "|win|Gemini 4 Argon"
   ],
+  "reasoning_traces": 9,
   "decisions": [
     {
       "turn": 0,
@@ -162,12 +196,17 @@
       },
       "source": "model",
       "thought": "Plan: Rotom leads to scout, Volt Switch and burn physical threats. Gholdengo handles Primarina, Garganacl and Dragonite, can Nasty Plot late. Dragonite saved as Mega Dragon Dance sweeper with Multiscale intact; Extreme Speed helps vs Sneasler. Avoid letting Kingambit set up freely.",
-      "hidden_reasoning": "Analyzing team preview matchups and selecting three Pokémon while weighing type advantages and mega evolution constraints.Finalizing the team as Rotom-Wash, Gholdengo, and Mimikyu after adjusting for type coverage and status immunity.",
       "note": "",
       "tokens": 2754,
       "latency_ms": 14033,
       "cost_usd": 0.0244504,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1826,
+      "completion_tokens": 928,
+      "reasoning_tokens": 778,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 0,
@@ -180,12 +219,16 @@
       },
       "source": "model",
       "thought": "Lead Primarina to handle Garchomp, Dragonite, and Kingambit, and use Encore on setup sweepers. Bring Dragonite (Lum Berry + Multiscale) as setup sweeper and check to Rotom-Wash/Garchomp. Bring Kingambit as late-game Supreme Overlord cleaner against Mimikyu and Gholdengo.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 1592723,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop"
     },
     {
       "turn": 1,
@@ -198,12 +241,17 @@
       },
       "source": "model",
       "thought": "Plan: Volt Switch Primarina to scout and pivot to Gholdengo, which resists Fairy and handles Primarina/Garganacl. Save Dragonite Mega with Multiscale intact as late Dragon Dance sweeper; Extreme Speed for Sneasler. Burn Kingambit/Sneasler with Rotom, avoid free Kingambit setup.",
-      "hidden_reasoning": "Analyzing Pokémon 3v3 matchup and Volt Switch pivot decision for Rotom versus Primarina.",
       "note": "",
       "tokens": 2245,
       "latency_ms": 5283,
       "cost_usd": 0.014388,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1907,
+      "completion_tokens": 338,
+      "reasoning_tokens": 224,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 1,
@@ -216,12 +264,16 @@
       },
       "source": "model",
       "thought": "Opposing lead is Rotom-Wash. Primarina has high SpD + Sitrus Berry to tank Volt Switch or Thunderbolt and hit hard with Moonblast. Keep Dragonite's Multiscale and Lum Berry intact for sweeping later rather than risking them on Volt Switch pivot. Kingambit cleans late game.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 28126,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop"
     },
     {
       "turn": 1,
@@ -234,12 +286,17 @@
       },
       "source": "model",
       "thought": "Primarina at 60% after Volt Switch. Pivot to Gholdengo: resists Fairy, threatens Make It Rain, can Nasty Plot/Recover. Save Dragonite Mega with Multiscale intact as late Dragon Dance sweeper; Extreme Speed for Sneasler. Rotom to burn Kingambit/Sneasler. Unknown 2 opponents remain.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2147,
       "latency_ms": 3322,
       "cost_usd": 0.01262,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1895,
+      "completion_tokens": 252,
+      "reasoning_tokens": 153,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 2,
@@ -252,12 +309,17 @@
       },
       "source": "model",
       "thought": "Primarina at 60% after Volt Switch; Moonblast only did ~26% to Gholdengo. Plan: Nasty Plot now while Primarina can't threaten, then +2 Make It Rain/Shadow Ball breaks Primarina, Garganacl, Dragonite. Save Dragonite Mega with Multiscale as late Dragon Dance sweeper; Rotom burns Kingambit/Sneasler. Two opponents still unknown.",
-      "hidden_reasoning": "Estimating damage ranges for Gholdengo moves against Primarina and evaluating Nasty Plot versus attacking.",
       "note": "",
       "tokens": 2633,
       "latency_ms": 6671,
       "cost_usd": 0.019428,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2077,
+      "completion_tokens": 556,
+      "reasoning_tokens": 426,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 2,
@@ -270,12 +332,16 @@
       },
       "source": "model",
       "thought": "Opponent has Rotom-Wash (Volt Switch) and Gholdengo (Leftovers, bulky/Nasty Plot likely). 3rd unseen. Primarina is at 113 HP with Sitrus Berry intact; it survives Make It Rain/Shadow Ball ( triggers Sitrus) and hits hard with Sparkling Aria (~50%). Keep Dragonite healthy for setup and Kingambit for late game.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 22089,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop"
     },
     {
       "turn": 3,
@@ -288,12 +354,17 @@
       },
       "source": "model",
       "thought": "Gholdengo outsped Primarina on Turn 2, so attack now. +2 Make It Rain is super-effective and should KO Primarina at 60% before Sparkling Aria KOs Gholdengo. Save Dragonite Mega with Multiscale as late Dragon Dance sweeper; Rotom burns Kingambit/Sneasler. Two opponents unknown.",
-      "hidden_reasoning": "Analyzing damage calculations and speed tiers to determine if Gholdengo can KO Primarina before being KOed.",
       "note": "",
       "tokens": 2747,
       "latency_ms": 7077,
       "cost_usd": 0.014608,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2250,
+      "completion_tokens": 497,
+      "reasoning_tokens": 376,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 3,
@@ -306,12 +377,16 @@
       },
       "source": "model",
       "thought": "Opponent has Rotom-Wash (Volt Switch) and Gholdengo (Leftovers, Nasty Plot, at 39% HP, +2 SpA). 3rd unseen. Good as Gold blocks Encore. Sparkling Aria did 47%, so it KOs Gholdengo here (or forces Recover). Even if +2 Gholdengo KOs Primarina (113 HP), Kingambit revenges with Sucker Punch/Kowtow Cleave or Dragonite sets up.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 20084,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop"
     },
     {
       "turn": 3,
@@ -324,12 +399,16 @@
       },
       "source": "model",
       "thought": "Opponent: Rotom-Wash (Volt Switch), Gholdengo (Leftovers, Nasty Plot, Make It Rain, 45% HP, +1 SpA), 3rd unseen.\nBring in Dragonite (Multiscale + Lum Berry). Even if Gholdengo is max Speed, Dragonite (132 Spe) likely outspeeds bulky Leftovers Gholdengo or tanks a hit with Multiscale to Dragon Dance or KO with Earthquake. Save Kingambit with Supreme Overlord for late game.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 26073,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop"
     },
     {
       "turn": 4,
@@ -342,12 +421,17 @@
       },
       "source": "model",
       "thought": "Primarina fainted to +2 Make It Rain; Gholdengo now neutral SpA, 45% vs fresh Dragonite (likely Multiscale). Preserve Gholdengo for Kingambit/Garganacl/Gholdengo. Rotom-Wash walls Dragonite: Levitate vs Earthquake, high Defense, Will-O-Wisp cripples it. Save own Dragonite Mega/Multiscale as late Dragon Dance sweeper, Extreme Speed for Sneasler. One opponent still unknown.",
-      "hidden_reasoning": "Analyzing Pokémon battle damage, type matchups, and move effects to choose Gholdengo's next action.",
       "note": "",
       "tokens": 3059,
       "latency_ms": 9604,
       "cost_usd": 0.0181696,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2387,
+      "completion_tokens": 672,
+      "reasoning_tokens": 523,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 4,
@@ -360,12 +444,16 @@
       },
       "source": "model",
       "thought": "Opponent: Gholdengo (Leftovers, Nasty Plot, Make It Rain, 45% HP, +0 SpA), Rotom-Wash (Volt Switch, Levitate), 3rd unseen (Dragonite/Garchomp/Kingambit/Mimikyu). Dragonite uses Dragon Dance: tanks any Gholdengo hit via Multiscale, cures Thunder Wave or Rotom's Will-O-Wisp with Lum Berry, and gets +1 Atk/Spe to sweep or force trades before Kingambit cleans.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 22062,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop"
     },
     {
       "turn": 5,
@@ -378,12 +466,17 @@
       },
       "source": "model",
       "thought": "Primarina fainted; Gholdengo 45% neutral SpA saved for later. Opponent Dragonite +1 Atk/Spe fresh vs Rotom. Burn it now to cripple sweep; Rotom bulky, Levitate immune to Earthquake. Then Hydro/Volt chip, break Multiscale. Save own Dragonite (Mega unavailable? item held) as late DD sweeper, Extreme Speed for Sneasler. Last foe unknown: Gholdengo/Kingambit/Sneasler/Garganacl.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2748,
       "latency_ms": 4090,
       "cost_usd": 0.015488,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2467,
+      "completion_tokens": 281,
+      "reasoning_tokens": 151,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 5,
@@ -396,12 +489,16 @@
       },
       "source": "model",
       "thought": "Opponent: Rotom-Wash (active, Levitate, Volt Switch), Gholdengo (45% HP, Leftovers, Nasty Plot, Make It Rain), 3rd unseen (Dragonite/Garchomp/Kingambit/Mimikyu). Dragonite is at 100% HP (Multiscale + Lum Berry intact, +1 Atk/Spe). Use Dragon Dance again: Lum cures Will-O-Wisp, Multiscale tanks Volt Switch, getting +2/+2 before attacking or letting Kingambit clean up.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 28119,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop"
     },
     {
       "turn": 6,
@@ -414,12 +511,17 @@
       },
       "source": "model",
       "thought": "Primarina fainted; Gholdengo 45% saved. Opponent Dragonite +2/+2, Multiscale intact, outspeeds Rotom. Burn is essential to stop sweep; Rotom's bulk, Sitrus and Levitate give best chance to survive and retry Will-O-Wisp. If Rotom falls, Gholdengo resists Dragon to chip, then own Dragonite Extreme Speed revenges. Last foe unknown.",
-      "hidden_reasoning": "Evaluating a Pokémon battle damage calculation and move risk for Rotom versus Dragonite.Comparing switch options and damage ranges to avoid a guaranteed KO while preserving Multiscale.",
       "note": "",
       "tokens": 3417,
       "latency_ms": 10745,
       "cost_usd": 0.027764,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2536,
+      "completion_tokens": 881,
+      "reasoning_tokens": 731,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 6,
@@ -432,12 +534,16 @@
       },
       "source": "model",
       "thought": "Opponent: Rotom-Wash (active, Levitate, Volt Switch, Will-O-Wisp), Gholdengo (45% HP, Leftovers, Nasty Plot, Make It Rain), 3rd unseen (Dragonite/Garchomp/Kingambit/Mimikyu). Dragonite is +2 Atk/+2 Spe with Multiscale and Lum Berry intact. Use Outrage to OHKO Rotom-Wash or heavily dent/KO Gholdengo on switch; Lum Berry cures Outrage confusion. Kingambit cleans late.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 114387,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop"
     },
     {
       "turn": 6,
@@ -450,12 +556,17 @@
       },
       "source": "model",
       "thought": "Primarina fainted; Rotom fell to +2/+2 Outrage, Multiscale still intact. Both switch-ins likely die to continued Outrage, so sacrifice weakened Gholdengo. Preserve full Dragonite: hope Outrage ends/confuses, then Ice Spinner (4x) breaks Multiscale and Extreme Speed can finish. Last foe unknown.",
-      "hidden_reasoning": "Evaluating Pokemon battle damage and switch options against a locked Outrage Dragonite while accounting for Multiscale and resistances.Calculating damage ranges for Outrage against Multiscale and resistances to determine KO thresholds.Evaluating sacrifice order and confusion chance to enable an Ice Spinner KO after Multiscale breaks.",
       "note": "",
       "tokens": 4506,
       "latency_ms": 22919,
       "cost_usd": 0.051768,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2397,
+      "completion_tokens": 2109,
+      "reasoning_tokens": 1952,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 7,
@@ -468,7 +579,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -486,12 +596,17 @@
       },
       "source": "model",
       "thought": "Primarina fainted; Rotom died to +2/+2 Outrage, foe Multiscale intact. Sacrifice 45% Gholdengo now: Make It Rain to break Multiscale/chip. Then Dragonite enters, tanks final Outrage via own Multiscale, and Ice Spinner (4x) should KO. Save Extreme Speed for possible Sneasler; last foe unknown.",
-      "hidden_reasoning": "Calculating optimal move for Gholdengo against locked Outrage Dragonite while preserving Multiscale break for next turn.Evaluating damage ranges to confirm Make It Rain breaks Multiscale and Shadow Ball is suboptimal.",
       "note": "",
       "tokens": 3605,
       "latency_ms": 10660,
       "cost_usd": 0.030996,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2569,
+      "completion_tokens": 1036,
+      "reasoning_tokens": 888,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 7,
@@ -504,7 +619,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -522,7 +636,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -540,12 +653,17 @@
       },
       "source": "model",
       "thought": "Primarina fainted; Rotom and Gholdengo died to foe Dragonite +2/+2 Outrage, its Multiscale intact. Our Dragonite is last, full HP. Outrage likely kills us if it hits, so priority Extreme Speed Mega to break Multiscale/chip, hope Outrage ends/confusion self-hit, then Ice Spinner KOs. Last foe unknown.",
-      "hidden_reasoning": "Analyzing Pokemon battle mechanics and ability interactions to determine the safe move.Evaluating damage ranges against Multiscale and estimating KO thresholds for the turn.Calculating Extreme Speed damage to break Multiscale and weighing survival versus confusion self-hit odds.",
       "note": "",
       "tokens": 4938,
       "latency_ms": 24358,
       "cost_usd": 0.0503992,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2691,
+      "completion_tokens": 2247,
+      "reasoning_tokens": 2091,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     }
   ]
 }

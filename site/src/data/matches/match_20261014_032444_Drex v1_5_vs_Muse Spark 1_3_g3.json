@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c5",
   "date": "20261014",
+  "status": "rated",
+  "rules_hash": "2242ef916d73a99e8ae697fe891ddf632ce90d73a0c13af96ba21618d0dc3a4d",
+  "tags": [],
   "players": [
     {
       "config_id": "drex_v1_5",
@@ -38,6 +41,58 @@
   "turns": 20,
   "duration_seconds": 735.12,
   "void_reason": null,
+  "seed": "sodium,6ac7e64ecb88cffbd8e2a255617f036c",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,6ac7e64ecb88cffbd8e2a255617f036c\"}",
+    ">player p1 {\"name\":\"Drex v1.5\",\"team\":\"Garchomp||LifeOrb|RoughSkin|Earthquake,DragonTail,StealthRock,StoneEdge|Jolly|32,32,,,2,||||50|]Dragapult||ChoiceScarf|Infiltrator|Uturn,DragonTail,ShadowBall,WillOWisp|Jolly|,32,,,2,32||||50|]Hydreigon||FocusSash|Levitate|Uturn,DragonTail,Earthquake,StealthRock|Jolly|,,,32,2,32||||50|]Kommo-o||Leftovers|Overcoat|Earthquake,DragonTail,StealthRock,FocusBlast|Jolly|32,32,,,2,||||50|]Gyarados||SitrusBerry|Intimidate|Earthquake,DragonTail,StoneEdge,Crunch|Jolly|,32,,,2,32||||50|]Sylveon||SilkScarf|CuteCharm|Moonblast,Protect,ShadowBall,LightScreen|Jolly|32,,,32,2,||||50|\"}",
+    ">player p2 {\"name\":\"Muse Spark 1.3\",\"team\":\"Dragonite||Dragoninite|Multiscale|DragonDance,ExtremeSpeed,Earthquake,Roost|Adamant|2,32,,,,32||||50|]Gholdengo||ChoiceScarf|GoodasGold|MakeItRain,ShadowBall,FocusBlast,Trick|Timid|2,,,32,,32|N|||50|]Annihilape||Leftovers|VitalSpirit|BulkUp,RageFist,DrainPunch,Taunt|Adamant|32,32,,,2,||||50|]Volcarona||LifeOrb|FlameBody|QuiverDance,FieryDance,BugBuzz,MorningSun|Timid|2,,,32,,32||||50|]Kingambit||BlackGlasses|SupremeOverlord|SwordsDance,KowtowCleave,SuckerPunch,IronHead|Adamant|32,32,,,2,||||50|]Rotom|RotomWash|SitrusBerry|Levitate|VoltSwitch,HydroPump,WillOWisp,ThunderWave|Bold|32,,32,,2,|N|||50|\"}",
+    ">p1 team 1, 3, 2",
+    ">p2 team 6, 2, 1",
+    ">p1 move stealthrock",
+    ">p2 move willowisp",
+    ">p1 move earthquake",
+    ">p2 move hydropump",
+    ">p1 move earthquake",
+    ">p2 move hydropump",
+    ">p1 switch 2",
+    ">p2 move hydropump",
+    ">p1 move earthquake",
+    ">p2 move thunderwave",
+    ">p1 switch 3",
+    ">p2 move voltswitch",
+    ">p2 switch 2",
+    ">p1 move shadowball",
+    ">p2 move shadowball",
+    ">p1 switch 3",
+    ">p1 move earthquake",
+    ">p2 switch 2",
+    ">p1 move earthquake",
+    ">p2 move hydropump",
+    ">p1 move earthquake",
+    ">p2 move voltswitch",
+    ">p2 switch 3",
+    ">p1 move dragontail",
+    ">p2 move dragondance",
+    ">p1 move earthquake",
+    ">p2 move hydropump",
+    ">p1 move earthquake",
+    ">p2 move hydropump",
+    ">p1 move earthquake",
+    ">p2 move hydropump",
+    ">p1 switch 2",
+    ">p2 move hydropump",
+    ">p1 move earthquake",
+    ">p2 move voltswitch",
+    ">p1 move earthquake",
+    ">p2 move voltswitch",
+    ">p1 move dragontail",
+    ">p2 move thunderwave",
+    ">p1 move earthquake",
+    ">p2 move makeitrain",
+    ">p1 switch 2",
+    ">p1 move earthquake",
+    ">p2 move makeitrain"
+  ],
   "log": [
     "|init|battle",
     "|gametype|singles",
@@ -257,6 +312,7 @@
     "|",
     "|win|Muse Spark 1.3"
   ],
+  "reasoning_traces": 21,
   "decisions": [
     {
       "turn": 0,
@@ -269,12 +325,16 @@
       },
       "source": "model",
       "thought": "Lead: 40% BRING: garchomp, 27% BRING: dragapult, 20% BRING: hydreigon\nPick 2: 43% BRING: hydreigon, 30% BRING: dragapult, 10% BRING: gyarados\nPick 3: 68% BRING: dragapult, 12% BRING: kommoo, 11% BRING: gyarados",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 5410,
       "latency_ms": 5068,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 5410,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 0,
@@ -287,12 +347,17 @@
       },
       "source": "model",
       "thought": "Plan: Expect Garchomp/Gyarados Mega, Dragapult, Sylveon. Bring Rotom to wall Grounds and cripple with status, Scarf Gholdengo to outspeed Dragapult and kill Sylveon, Mega Dragonite to sweep. Lead Rotom for safe pivot.",
-      "hidden_reasoning": "Analyzing Gen 9 Champions singles rules and team matchups to identify viable Mega Evolutions and threats.Evaluating speed tiers and type matchups to finalize the three-Pokémon selection.",
       "note": "",
       "tokens": 3640,
       "latency_ms": 30861,
       "cost_usd": 0.0005453,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1827,
+      "completion_tokens": 1813,
+      "reasoning_tokens": 1671,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 1,
@@ -305,7 +370,6 @@
       },
       "source": "model",
       "thought": "46% MOVE: stealthrock, 27% MOVE: earthquake, 10% MOVE: stoneedge",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1847,
       "latency_ms": 656,
@@ -317,7 +381,12 @@
         "MOVE: stoneedge": 0.1022,
         "SWITCH: hydreigon": 0.0387,
         "SWITCH: dragapult": 0.038
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1847,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -330,12 +399,17 @@
       },
       "source": "model",
       "thought": "Plan: Burn Garchomp with Rotom to cripple physical threat, then pivot. Save Scarf Gholdengo for Dragapult/Sylveon, Mega Dragonite to sweep. Expect Mega Garchomp/Gyarados. Garchomp outspeeds Rotom; Levitate blocks Earthquake.",
-      "hidden_reasoning": "Evaluating the lead matchup and team roles to choose a safe pivot and status move against Garchomp.Ruling out Volt Switch due to Ground immunity and weighing Will-O-Wisp against Hydro Pump for Garchomp.Evaluating Will-O-Wisp accuracy and burn versus Thunderwave speed control against Garchomp and switch options.",
       "note": "",
       "tokens": 3893,
       "latency_ms": 32902,
       "cost_usd": 0.0005894,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1892,
+      "completion_tokens": 2001,
+      "reasoning_tokens": 1834,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 2,
@@ -348,7 +422,6 @@
       },
       "source": "model",
       "thought": "40% MOVE: earthquake, 18% SWITCH: hydreigon, 12% MOVE: stoneedge",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1931,
       "latency_ms": 691,
@@ -360,7 +433,12 @@
         "MOVE: stoneedge": 0.1186,
         "SWITCH: hydreigon": 0.1753,
         "SWITCH: dragapult": 0.1
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1931,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -373,12 +451,17 @@
       },
       "source": "model",
       "thought": "Burn landed on Garchomp. Volt Switch immune vs Ground, status blocked by burn, so Hydropump for chip. Keep Rotom walling burned Garchomp, preserve Dragonite Multiscale from rocks. Save Scarf Gholdengo for Dragapult/Sylveon. Expect switch to Water-resist.",
-      "hidden_reasoning": "Evaluating Rotom vs burned Garchomp matchup and selecting a single action within 60-word note limit.Ruling out Volt Switch due to Ground immunity and weighing Hydropump damage against Thunderwave utility versus burned Garchomp.Eliminating status moves due to existing burn and selecting Hydropump while noting accuracy and type-resist risks.",
       "note": "",
       "tokens": 3887,
       "latency_ms": 29713,
       "cost_usd": 0.0005737,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2037,
+      "completion_tokens": 1850,
+      "reasoning_tokens": 1676,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 3,
@@ -391,7 +474,6 @@
       },
       "source": "model",
       "thought": "54% MOVE: earthquake, 12% MOVE: stoneedge, 12% SWITCH: hydreigon",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2009,
       "latency_ms": 1444,
@@ -403,7 +485,12 @@
         "MOVE: stoneedge": 0.1232,
         "SWITCH: hydreigon": 0.1207,
         "SWITCH: dragapult": 0.0841
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2009,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -416,12 +503,17 @@
       },
       "source": "model",
       "thought": "Plan: Burned Garchomp walled by Rotom Levitate. Keep Rotom healthy, chip with Hydro Pump. Save Scarf Gholdengo for Dragapult/Sylveon, Mega Dragonite to sweep later. Avoid breaking Multiscale on rocks. Expect switch to Dragon/Water resist; Thunder Wave immune vs Ground so don't risk.",
-      "hidden_reasoning": "Evaluating Pokemon battle options and ruling out ineffective moves due to type immunity and status interaction.Assessing switch options against type resistances and entry hazard damage.Evaluating Thunder Wave versus Hydro Pump for punishing a predicted switch to a Water-resistant threat.Assessing Thunder Wave's ground-type immunity risk against a potential Garchomp stay versus switch prediction.",
       "note": "",
       "tokens": 4624,
       "latency_ms": 45540,
       "cost_usd": 0.0007078,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2170,
+      "completion_tokens": 2454,
+      "reasoning_tokens": 2270,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 4,
@@ -434,7 +526,6 @@
       },
       "source": "model",
       "thought": "34% SWITCH: hydreigon, 21% MOVE: earthquake, 20% SWITCH: dragapult",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2085,
       "latency_ms": 765,
@@ -446,7 +537,12 @@
         "MOVE: stoneedge": 0.1222,
         "SWITCH: hydreigon": 0.3412,
         "SWITCH: dragapult": 0.2033
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2085,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -459,12 +555,17 @@
       },
       "source": "model",
       "thought": "Plan: Burned Garchomp walled by Rotom Levitate. Hydro Pump for KO, 36% last hit. Save Scarf Gholdengo for Dragapult/Sylveon, Mega Dragonite sweep later. Keep Multiscale intact, avoid rocks. Volt Switch fails vs Ground, T-Wave immune.",
-      "hidden_reasoning": "Evaluating damage and switch risk for Rotom versus burned Garchomp while preserving Dragonite’s Multiscale.Assessing Hydro Pump KO odds against accuracy and likely Water-resistant switches versus manual pivot options.",
       "note": "",
       "tokens": 3710,
       "latency_ms": 24401,
       "cost_usd": 0.0005175,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2245,
+      "completion_tokens": 1465,
+      "reasoning_tokens": 1324,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 5,
@@ -477,7 +578,6 @@
       },
       "source": "model",
       "thought": "46% MOVE: earthquake, 20% SWITCH: dragapult, 15% MOVE: uturn",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2113,
       "latency_ms": 745,
@@ -489,7 +589,12 @@
         "MOVE: stealthrock": 0.0651,
         "SWITCH: garchomp": 0.0239,
         "SWITCH: dragapult": 0.1966
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2113,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -502,12 +607,17 @@
       },
       "source": "model",
       "thought": "Plan: TWave Hydreigon to slow for Dragonite sweep. Keep Rotom healthy to wall burned Garchomp. Save Scarf Gholdengo for Dragapult/Sylveon. Avoid Dragonite into rocks to preserve Multiscale. Expect Draco/Dark Pulse.",
-      "hidden_reasoning": "Evaluating type matchups for Volt Switch and Hydropump against Hydreigon to assess Rotom's defensive viability.Assessing Thunderwave versus Volt Switch given speed ties and Hydreigon's type resistances.Evaluating Gholdengo's Focus Blast damage and Stealth Rock impact on Dragonite's Multiscale.",
       "note": "",
       "tokens": 4378,
       "latency_ms": 38139,
       "cost_usd": 0.0006407,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2349,
+      "completion_tokens": 2029,
+      "reasoning_tokens": 1871,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 6,
@@ -520,7 +630,6 @@
       },
       "source": "model",
       "thought": "59% SWITCH: dragapult, 14% MOVE: earthquake, 9% MOVE: uturn",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2165,
       "latency_ms": 754,
@@ -532,7 +641,12 @@
         "MOVE: stealthrock": 0.0533,
         "SWITCH: garchomp": 0.0316,
         "SWITCH: dragapult": 0.589
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2165,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 6,
@@ -545,12 +659,17 @@
       },
       "source": "model",
       "thought": "Hydreigon paralyzed, Rotom walls EQ. Expect Draco/Dark Pulse now. Volt Switch first for free pivot to Gholdengo who resists Dragon. Keep Rotom healthy for burned Garchomp. Preserve Dragonite Multiscale from rocks for late sweep.",
-      "hidden_reasoning": "Analyzing battle state to assess Hydreigon's set and Mega Evolution availability under format constraints.Evaluating Rotom's defensive matchups and Hydreigon's revealed Earthquake against type resistances.Assessing Volt Switch pivot options and Gholdengo's resistances versus Hydreigon's likely coverage.",
       "note": "",
       "tokens": 4378,
       "latency_ms": 33952,
       "cost_usd": 0.0006373,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2383,
+      "completion_tokens": 1995,
+      "reasoning_tokens": 1842,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 6,
@@ -563,12 +682,17 @@
       },
       "source": "model",
       "thought": "Plan: Scarf Gholdengo outspeeds Pult, Shadowball KO. Keep Rotom healthy for burned Garchomp. Preserve Dragonite Multiscale, avoid rocks until sweep. Hydreigon paralyzed, slowed.",
-      "hidden_reasoning": "Evaluating a Volt Switch pivot to choose between Gholdengo and Dragonite against Dragapult based on speed and damage.Selecting Gholdengo over Dragonite due to Stealth Rock breaking Multiscale, and drafting a sub-60-word state note.",
       "note": "",
       "tokens": 3139,
       "latency_ms": 13022,
       "cost_usd": 0.000251386,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2399,
+      "completion_tokens": 740,
+      "reasoning_tokens": 607,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 7,
@@ -581,7 +705,6 @@
       },
       "source": "model",
       "thought": "79% MOVE: shadowball, 12% MOVE: uturn, 3% MOVE: willowisp",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2362,
       "latency_ms": 854,
@@ -593,7 +716,12 @@
         "MOVE: willowisp": 0.028,
         "SWITCH: garchomp": 0.0119,
         "SWITCH: hydreigon": 0.0217
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2362,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 7,
@@ -606,12 +734,17 @@
       },
       "source": "model",
       "thought": "Plan: Scarf Gholdengo outspeeds Pult, Shadowball KO. Keep Rotom for burned Garchomp. Preserve Dragonite Multiscale, avoid rocks. Hydreigon paralyzed.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2945,
       "latency_ms": 5103,
       "cost_usd": 0.0003333,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2557,
+      "completion_tokens": 388,
+      "reasoning_tokens": 320,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 7,
@@ -624,7 +757,6 @@
       },
       "source": "model",
       "thought": "86% SWITCH: hydreigon, 14% SWITCH: garchomp",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2076,
       "latency_ms": 721,
@@ -632,7 +764,12 @@
       "probabilities": {
         "SWITCH: garchomp": 0.1386,
         "SWITCH: hydreigon": 0.8614
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2076,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 8,
@@ -645,7 +782,6 @@
       },
       "source": "model",
       "thought": "78% MOVE: earthquake, 9% MOVE: uturn, 7% SWITCH: garchomp",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2396,
       "latency_ms": 1053,
@@ -656,7 +792,12 @@
         "MOVE: earthquake": 0.7784,
         "MOVE: stealthrock": 0.0305,
         "SWITCH: garchomp": 0.0686
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2396,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 8,
@@ -669,12 +810,17 @@
       },
       "source": "model",
       "thought": "Gholdengo locked into resisted Shadowball and low, preserve it. Rotom walls Earthquake immune, healthy for burned Garchomp. Hydreigon paralyzed. Keep Dragonite multiscale intact, avoid rocks until sweep. Expect Dark/Draco.",
-      "hidden_reasoning": "Analyzing Pokémon battle state and Mega Evolution constraints to decide the move within the word limit.Evaluating the locked move penalty and type matchup to choose between switching or attacking.Comparing Rotom-Wash and Dragonite as pivots against the locked Hydreigon while weighing Stealth Rock damage and type coverage.",
       "note": "",
       "tokens": 4867,
       "latency_ms": 36573,
       "cost_usd": 0.0007278,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2456,
+      "completion_tokens": 2411,
+      "reasoning_tokens": 2257,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 9,
@@ -687,7 +833,6 @@
       },
       "source": "model",
       "thought": "64% MOVE: earthquake, 13% MOVE: dragontail, 12% MOVE: uturn",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2440,
       "latency_ms": 843,
@@ -698,7 +843,12 @@
         "MOVE: earthquake": 0.6412,
         "MOVE: stealthrock": 0.0405,
         "SWITCH: garchomp": 0.0675
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2440,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 9,
@@ -711,12 +861,17 @@
       },
       "source": "model",
       "thought": "Rotom best vs Hydreigon, immune EQ. Stay in, Hydro Pump chip. Don't go Dragonite rocks break multiscale, don't go Gholdengo EQ weak. Keep Rotom for burned Garchomp. Hydreigon paralyzed.",
-      "hidden_reasoning": "Analyzing type matchups and Stealth Rock damage to decide between keeping Rotom in or switching to Dragonite.Evaluating Volt Switch chip damage and Gholdengo’s Choice Scarf lock against Hydreigon’s Earthquake threat.Resolving type matchup inconsistency for Volt Switch and weighing pivot risk versus Hydro Pump accuracy.",
       "note": "",
       "tokens": 4566,
       "latency_ms": 36477,
       "cost_usd": 0.0006553,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2579,
+      "completion_tokens": 1987,
+      "reasoning_tokens": 1834,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 10,
@@ -729,7 +884,6 @@
       },
       "source": "model",
       "thought": "50% MOVE: earthquake, 18% MOVE: dragontail, 17% MOVE: uturn",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2479,
       "latency_ms": 857,
@@ -740,7 +894,12 @@
         "MOVE: earthquake": 0.4971,
         "MOVE: stealthrock": 0.0597,
         "SWITCH: garchomp": 0.0874
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2479,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 10,
@@ -753,12 +912,17 @@
       },
       "source": "model",
       "thought": "Plan: Hydreigon spams Earthquake into Rotom immune, likely Choice-locked. Volt Switch chips reliably vs Hydro miss, pivots to Dragonite for setup. Keep Rotom healthy for burned Garchomp 45%. Preserve Gholdengo scarf. Avoid rocks breaking Multiscale early.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 3769,
       "latency_ms": 24547,
       "cost_usd": 0.0004922,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2616,
+      "completion_tokens": 1153,
+      "reasoning_tokens": 1066,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 10,
@@ -771,12 +935,17 @@
       },
       "source": "model",
       "thought": "Plan: Hydreigon spams Earthquake, likely Choice-locked. Dragonite immune blocks it free, Gholdengo weak and low at 31% dies. Accept rocks chip to keep Gholdengo alive. Rotom healthy for burned Garchomp 45%. Setup Dragonite later, preserve ExtremeSpeed for finish.",
-      "hidden_reasoning": "Analyzing battle state to choose a pivot target after Volt Switch forced switch with Hydreigon paralyzed and likely Choice-locked.Evaluating Dragonite versus Gholdengo as the pivot given Earthquake immunity and Stealth Rock damage.Comparing Gholdengo's Stealth Rock resistance and Hydreigon matchup against Dragonite's Multiscale vulnerability and coverage limits.Evaluating Choice-lock risk and Earthquake immunity to preserve Multiscale via Roost timing.",
       "note": "",
       "tokens": 5013,
       "latency_ms": 49141,
       "cost_usd": 0.000747,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2556,
+      "completion_tokens": 2457,
+      "reasoning_tokens": 2259,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 11,
@@ -789,7 +958,6 @@
       },
       "source": "model",
       "thought": "66% MOVE: dragontail, 13% SWITCH: garchomp, 12% MOVE: uturn",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2679,
       "latency_ms": 924,
@@ -800,7 +968,12 @@
         "MOVE: earthquake": 0.0124,
         "MOVE: stealthrock": 0.0833,
         "SWITCH: garchomp": 0.127
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2679,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 11,
@@ -813,12 +986,17 @@
       },
       "source": "model",
       "thought": "Plan: Hydreigon choice-locked into Earthquake, Dragonite immune free setup. DD now to sweep burned Garchomp and par Hydreigon with ExtremeSpeed. Keep Rotom healthy, Gholdengo preserved. Delay Mega until after setup.",
-      "hidden_reasoning": "Evaluating Dragonite's matchup against a likely Choice-locked Hydreigon and considering Mega evolution options.Identifying Levitate immunity to Ground and recommending a Dragon Dance setup against the choice-locked opponent.Confirming the opponent is choice-locked into Earthquake and proceeding with a non-mega Dragon Dance setup.",
       "note": "",
       "tokens": 4400,
       "latency_ms": 30294,
       "cost_usd": 0.0005984,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2816,
+      "completion_tokens": 1584,
+      "reasoning_tokens": 1432,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 12,
@@ -831,7 +1009,6 @@
       },
       "source": "model",
       "thought": "62% MOVE: earthquake, 15% MOVE: uturn, 10% MOVE: dragontail",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2752,
       "latency_ms": 951,
@@ -842,7 +1019,12 @@
         "MOVE: earthquake": 0.616,
         "MOVE: stealthrock": 0.0423,
         "SWITCH: garchomp": 0.0863
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2752,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 12,
@@ -855,12 +1037,17 @@
       },
       "source": "model",
       "thought": "Plan: Only burned Garchomp 45% and par Hydreigon left. Rotom walls Earthquake immune, stay in to chip. Avoid Volt Switch pivot, rocks would kill Dragonite to ~6 HP and weaken Gholdengo. Hydro Pump for more damage than Volt. Preserve Dragonite ExtremeSpeed for finish.",
-      "hidden_reasoning": "Analyzing Hydreigon’s move pattern to rule out Choice lock and assess risk for Rotom, Dragonite, and Gholdengo.Evaluating type interactions and status constraints to compare Rotom, Dragonite, and Gholdengo switch options.Assessing Stealth Rock damage and paralysis to weigh Rotom's pivot versus direct attack options.",
       "note": "",
       "tokens": 4909,
       "latency_ms": 45656,
       "cost_usd": 0.0007008,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2810,
+      "completion_tokens": 2099,
+      "reasoning_tokens": 1924,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 13,
@@ -873,7 +1060,6 @@
       },
       "source": "model",
       "thought": "34% MOVE: earthquake, 29% MOVE: uturn, 19% MOVE: dragontail",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2811,
       "latency_ms": 966,
@@ -884,7 +1070,12 @@
         "MOVE: earthquake": 0.3408,
         "MOVE: stealthrock": 0.0658,
         "SWITCH: garchomp": 0.1177
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2811,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 13,
@@ -897,12 +1088,17 @@
       },
       "source": "model",
       "thought": "Plan: Hydreigon not Choice mixes EQ/Dragon Tail, par. Rotom immune to EQ walls it. Avoid Volt pivot, rocks leaves Dragonite ~6HP. Chip with Hydro staying in. Preserve Dragonite ExtremeSpeed to finish burned Garchomp 45% and weakened Hydreigon. Gholdengo low scarf backup.",
-      "hidden_reasoning": "Analyzing battle logs to determine if Hydreigon is choice-locked and assessing paralysis risk for Rotom.Evaluating move type matchups and phazing effects to prioritize targets and manage residual damage.Reassessing status interaction and hazard damage to compare Hydro Pump reliability against Volt Switch pivot risk.",
       "note": "",
       "tokens": 4988,
       "latency_ms": 40988,
       "cost_usd": 0.0007102,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2874,
+      "completion_tokens": 2114,
+      "reasoning_tokens": 1944,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 14,
@@ -915,7 +1111,6 @@
       },
       "source": "model",
       "thought": "39% MOVE: earthquake, 24% MOVE: uturn, 19% MOVE: dragontail",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2868,
       "latency_ms": 986,
@@ -926,7 +1121,12 @@
         "MOVE: earthquake": 0.3881,
         "MOVE: stealthrock": 0.0552,
         "SWITCH: garchomp": 0.1296
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2868,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 14,
@@ -939,12 +1139,17 @@
       },
       "source": "model",
       "thought": "Rotom walls EQ immune, chip Hydreigon 41% with Hydro. Avoid Volt pivot rocks would kill Dragonite to ~6HP. Preserve Dragonite ExtremeSpeed for finish burned Garchomp and weakened Hydreigon. Gholdengo low backup.",
-      "hidden_reasoning": "Evaluating Rotom matchup vs choice-locked Hydreigon, weighing Hydro Pump chip against preserving Dragonite ExtremeSpeed to sweep burned Garchomp and weakened Hydreigon.Calculating residual damage and entry-hazard risk to justify staying in with Rotom over pivoting.",
       "note": "",
       "tokens": 3754,
       "latency_ms": 13487,
       "cost_usd": 0.0004581,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2927,
+      "completion_tokens": 827,
+      "reasoning_tokens": 685,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 15,
@@ -957,7 +1162,6 @@
       },
       "source": "model",
       "thought": "35% SWITCH: garchomp, 22% MOVE: earthquake, 20% MOVE: dragontail",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2925,
       "latency_ms": 1027,
@@ -968,7 +1172,12 @@
         "MOVE: earthquake": 0.2182,
         "MOVE: stealthrock": 0.0515,
         "SWITCH: garchomp": 0.3502
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2925,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 15,
@@ -981,12 +1190,17 @@
       },
       "source": "model",
       "thought": "Plan: Hydreigon 17% par, Garchomp burned 45%, Pult dead. Rotom immune to EQ walls Hydreigon. Finish Hydreigon with Hydro, preserve Dragonite ExtremeSpeed for Garchomp. Avoid Volt pivot, rocks leaves Dragonite at ~6 HP. Gholdengo low backup.",
-      "hidden_reasoning": "Analyzing Rotom's move options against low-HP Hydreigon, weighing Hydro Pump's higher damage against its lower accuracy versus Volt Switch's reliability.Evaluating Dragon Tail's forced-switch risk and Stealth Rock damage against Dragonite versus Hydro Pump's miss chance.",
       "note": "",
       "tokens": 4425,
       "latency_ms": 34129,
       "cost_usd": 0.0005872,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2978,
+      "completion_tokens": 1447,
+      "reasoning_tokens": 1290,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 16,
@@ -999,7 +1213,6 @@
       },
       "source": "model",
       "thought": "68% MOVE: earthquake, 12% MOVE: stoneedge, 10% MOVE: dragontail",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2980,
       "latency_ms": 1023,
@@ -1010,7 +1223,12 @@
         "MOVE: stealthrock": 0.064,
         "MOVE: stoneedge": 0.1249,
         "SWITCH: hydreigon": 0.0328
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2980,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 16,
@@ -1023,12 +1241,17 @@
       },
       "source": "model",
       "thought": "Plan: Hydro 0 PP, Rotom can't hit Garchomp. Avoid Dragonite, rocks leaves ~6HP. Stall burn with Volt immune to EQ. Volt catches Hydreigon switch for KO. Save Gholdengo scarf and Dragonite ESpeed to finish.",
-      "hidden_reasoning": "Evaluating Pokemon battle options and ruling out ineffective status moves against Garchomp.Comparing Dragonite's priority move and Gholdengo's coverage against a weakened burned Garchomp.Evaluating Stealth Rock damage and burn stall to avoid a lethal switch into Dragonite.Assessing Volt Switch to hit a potential Hydreigon switch while Rotom walls Garchomp.",
       "note": "",
       "tokens": 5466,
       "latency_ms": 53305,
       "cost_usd": 0.0007913,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3019,
+      "completion_tokens": 2447,
+      "reasoning_tokens": 2273,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 17,
@@ -1041,7 +1264,6 @@
       },
       "source": "model",
       "thought": "36% MOVE: earthquake, 25% MOVE: dragontail, 18% MOVE: stealthrock",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 3045,
       "latency_ms": 1099,
@@ -1052,7 +1274,12 @@
         "MOVE: stealthrock": 0.1831,
         "MOVE: stoneedge": 0.1433,
         "SWITCH: hydreigon": 0.0589
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 3045,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 17,
@@ -1065,12 +1292,17 @@
       },
       "source": "model",
       "thought": "Plan: Rotom immune to EQ walls burned Garchomp. Hydro 0 PP, Volt immune stalls burn chip while punishing Hydreigon switch with damage+pivot. Avoid switching to save rocks chip; keep Dragonite ESpeed and scarf Gholdengo to finish.",
-      "hidden_reasoning": "Analyzing Rotom's ineffective moves against Garchomp and evaluating switch options between Gholdengo and Dragonite under hazard conditions.Calculating Stealth Rock damage for Gholdengo and Dragonite and assessing Garchomp's burned Earthquake threat.Evaluating stalling with a failing status move against the burned immune target to avoid switching into hazards.Comparing Volt Switch against status moves for stalling while accounting for switch-in immunities and pivot damage.",
       "note": "",
       "tokens": 5436,
       "latency_ms": 49676,
       "cost_usd": 0.0007808,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3064,
+      "completion_tokens": 2372,
+      "reasoning_tokens": 2183,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 18,
@@ -1083,7 +1315,6 @@
       },
       "source": "model",
       "thought": "32% MOVE: dragontail, 25% MOVE: earthquake, 21% MOVE: stealthrock",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 3110,
       "latency_ms": 1149,
@@ -1094,7 +1325,12 @@
         "MOVE: stealthrock": 0.2131,
         "MOVE: stoneedge": 0.1453,
         "SWITCH: hydreigon": 0.0757
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 3110,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 18,
@@ -1107,12 +1343,17 @@
       },
       "source": "model",
       "thought": "Plan: Burned Garchomp 26% can't hit Rotom with EQ, likely locked. Stall burn chip with status, avoid rocks chip on Dragonite/Gholdengo. Volt only if Hydreigon returns to pivot. Keep Gholdengo scarf to KO, Dragonite ESpeed backup.",
-      "hidden_reasoning": "Analyzing Pokemon battle mechanics for status and Volt Switch immunity to decide the next move.Evaluating burn damage and immunity to determine whether to stall or switch to Dragonite.Comparing stalling with a status move versus switching to Gholdengo for the revenge KO.",
       "note": "",
       "tokens": 4794,
       "latency_ms": 32114,
       "cost_usd": 0.0006462,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3126,
+      "completion_tokens": 1668,
+      "reasoning_tokens": 1515,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 19,
@@ -1125,7 +1366,6 @@
       },
       "source": "model",
       "thought": "68% MOVE: earthquake, 13% MOVE: dragontail, 12% SWITCH: hydreigon",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 3235,
       "latency_ms": 1164,
@@ -1136,7 +1376,12 @@
         "MOVE: stealthrock": 0.0307,
         "MOVE: stoneedge": 0.0341,
         "SWITCH: hydreigon": 0.1178
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 3235,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 19,
@@ -1149,12 +1394,17 @@
       },
       "source": "model",
       "thought": "Plan: Both foes low, burned/paralyzed. Scarf Gholdengo outspeeds. Make It Rain KOs Garchomp and Hydreigon switch, Shadow Ball resisted by Hydreigon. Keep Rotom EQ immune, Dragonite ESpeed backup.",
-      "hidden_reasoning": "Evaluating Choice Scarf lock mechanics and move legality after a switch for Gholdengo.Resolving damage math for Shadow Ball vs Garchomp and Hydreigon given burn and Life Orb recoil.",
       "note": "",
       "tokens": 4309,
       "latency_ms": 20588,
       "cost_usd": 0.0005293,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3325,
+      "completion_tokens": 984,
+      "reasoning_tokens": 851,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 19,
@@ -1167,7 +1417,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -1185,7 +1434,6 @@
       },
       "source": "model",
       "thought": "67% MOVE: earthquake, 21% MOVE: uturn, 8% MOVE: dragontail",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 3266,
       "latency_ms": 1117,
@@ -1195,7 +1443,12 @@
         "MOVE: dragontail": 0.0812,
         "MOVE: earthquake": 0.6722,
         "MOVE: stealthrock": 0.0346
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 3266,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 20,
@@ -1208,12 +1461,17 @@
       },
       "source": "model",
       "thought": "Plan: Last foe Hydreigon 17% par. Scarf Gholdengo outspeeds, Make It Rain KOs to win. Rotom walls EQ, Dragonite ESpeed backup if miss. No mega needed.",
-      "hidden_reasoning": "Analyzing battle state and move legality to evaluate the locked-in Make It Rain option against Hydreigon.Confirming Make It Rain KOs Hydreigon despite the SpA drop and ruling out switching risks.",
       "note": "",
       "tokens": 3994,
       "latency_ms": 13694,
       "cost_usd": 0.000265322,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3217,
+      "completion_tokens": 777,
+      "reasoning_tokens": 651,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     }
   ]
 }

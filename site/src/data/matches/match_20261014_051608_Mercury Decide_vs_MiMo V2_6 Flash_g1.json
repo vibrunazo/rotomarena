@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c5",
   "date": "20261014",
+  "status": "rated",
+  "rules_hash": "2242ef916d73a99e8ae697fe891ddf632ce90d73a0c13af96ba21618d0dc3a4d",
+  "tags": [],
   "players": [
     {
       "config_id": "mercury_decide",
@@ -38,6 +41,23 @@
   "turns": 3,
   "duration_seconds": 88.25,
   "void_reason": null,
+  "seed": "sodium,dcf5f0b0ae945faabe1c2ee37a996d30",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,dcf5f0b0ae945faabe1c2ee37a996d30\"}",
+    ">player p1 {\"name\":\"Mercury Decide\",\"team\":\"Garchomp||Garchompite|RoughSkin|Earthquake,SwordsDance,DragonClaw,StoneEdge|Adamant|,32,,,2,32||||50|]Scizor||Scizorite|Technician|XScissor,KnockOff,Uturn,Defog|Adamant|32,32,,,2,||||50|]Metagross||Metagrossite|ClearBody|MeteorMash,ZenHeadbutt,BulletPunch,StealthRock|Jolly|,32,,,2,32|N|||50|]Rotom|RotomWash|Leftovers|Levitate|Thunderbolt,HydroPump,VoltSwitch,WillOWisp|Timid|,,,32,2,32|N|||50|]Dragapult||LifeOrb|Infiltrator|DracoMeteor,ShadowBall,PhantomForce,Uturn|Jolly|,,,32,2,32||||50|]Toxapex||ShedShell|Regenerator|ToxicSpikes,Toxic,SludgeBomb,Protect|Bold|32,,17,,17,||||50|\"}",
+    ">player p2 {\"name\":\"MiMo V2.6 Flash\",\"team\":\"Garchomp||FocusSash|RoughSkin|StealthRock,SwordsDance,Earthquake,ScaleShot|Jolly|,32,,,2,32||||50|]Kingambit||BlackGlasses|Defiant|SwordsDance,SuckerPunch,KowtowCleave,IronHead|Adamant|32,32,,,2,||||50|]Gholdengo||LifeOrb|GoodasGold|NastyPlot,MakeItRain,ShadowBall,Recover|Modest|32,,,32,2,|N|||50|]Dragapult||ChoiceScarf|Infiltrator|DragonDarts,ShadowBall,Flamethrower,Uturn|Naive|2,32,,32,,||||50|]Corviknight||LumBerry|MirrorArmor|Roost,BodyPress,Defog,Uturn|Bold|32,,32,,2,||||50|]Slowking|SlowkingGalar|Leftovers|Regenerator|ChillyReception,FutureSight,SludgeBomb,Flamethrower|Modest|32,,,32,2,||||50|\"}",
+    ">p1 team 5, 1, 3",
+    ">p2 team 1, 2, 3",
+    ">p1 move dracometeor",
+    ">p2 move scaleshot",
+    ">p1 switch 2",
+    ">p1 move dragonclaw mega",
+    ">p2 move scaleshot",
+    ">p1 switch 3",
+    ">p2 switch 3",
+    ">p1 move stealthrock",
+    ">p2 move shadowball"
+  ],
   "log": [
     "|init|battle",
     "|gametype|singles",
@@ -129,6 +149,7 @@
     "|",
     "|win|MiMo V2.6 Flash"
   ],
+  "reasoning_traces": 5,
   "decisions": [
     {
       "turn": 0,
@@ -141,12 +162,16 @@
       },
       "source": "model",
       "thought": "Lead: 44% BRING: dragapult, 21% BRING: metagross, 13% BRING: rotomwash\nPick 2: 35% BRING: garchomp, 31% BRING: metagross, 19% BRING: rotomwash\nPick 3: 51% BRING: metagross, 24% BRING: rotomwash, 15% BRING: scizor",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 5659,
       "latency_ms": 1944,
       "cost_usd": 0.00011318,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 5659,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 0,
@@ -159,12 +184,17 @@
       },
       "source": "model",
       "thought": "Plan: Lead sash Garchomp for rocks/SD pressure. Core is Garchomp + Kingambit + Gholdengo: Kingambit's Sucker Punch checks their Dragapult, Gholdengo walls Toxapex/Scizor/Metagross, Garchomp breaks Rotom-Wash and Metagross. Watch their Garchomp's EQ — it threatens both Kingambit and Gholdengo, so keep Garchomp healthy to answer it.",
-      "hidden_reasoning": "My team: garchomp (focussash, SD, EQ, scaleshot, rocks), kingambit (blackglasses, defiant, SD, sucker, kowtow, ironhead), gholdengo (lifeorb, NP, makeitrain, shadowball, recover), dragapult (scarf), corviknight, slowkinggalar.\n\nOpponent: garchomp, scizor, metagross, rotomwash, dragapult, toxapex.\n\nGood core: garchomp (sash SD sweeper, EQ hits scizor/metagross/rotom/toxapex... rotom levitates), kingambit (sucker punch beats dragapult, kowtow beats toxapex/metagross), gholdengo (beats toxapex, scizor, garchomp? EQ from garchomp threatens).\n\nGholdengo is great vs toxapex/scizor/metagross/rotom (shadowball). Kingambit handles dragapult and garchomp (sucker). Garchomp leads with rocks/SD.\n\nBring: garchomp, kingambit, gholdengo.\n\nConsider dragapult scarf for opponent's dragapult — but kingambit sucker covers it. Gholdengo weak to garchomp EQ and dragapult. Kingambit weak to garchomp EQ too. Still, standard.\n\nBRING: garchomp, kingambit, gholdengo.",
       "note": "",
       "tokens": 2537,
       "latency_ms": 18450,
       "cost_usd": 0.00044103,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2105,
+      "completion_tokens": 432,
+      "reasoning_tokens": 304,
+      "finish_reason": "stop",
+      "upstream": "Io Net"
     },
     {
       "turn": 1,
@@ -177,7 +207,6 @@
       },
       "source": "model",
       "thought": "90% MOVE: dracometeor, 2% MOVE: phantomforce, 2% SWITCH: garchomp",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1951,
       "latency_ms": 585,
@@ -189,7 +218,12 @@
         "MOVE: uturn": 0.010042118309292013,
         "SWITCH: garchomp": 0.024089783767802554,
         "SWITCH: metagross": 0.021259159559018418
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1951,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -202,12 +236,17 @@
       },
       "source": "model",
       "thought": "Turn 1: Dragapult led vs my sash Garchomp. It's immune to EQ and likely faster, so it should stay in and attack — my sash guarantees I survive one hit. Scaleshot is super effective and gives +1 Spe after, letting me revenge or pressure whatever comes in. If it switches to Scizor/Metagross, scaleshot is resisted but I keep sash. Kingambit's Sucker Punch remains the long-term Dragapult check.",
-      "hidden_reasoning": "Dragapult vs Garchomp. Dragapult likely faster (range up to 213). Scaleshot is super effective but Dragapult is Ghost — Ground doesn't hit it. Scaleshot 25 BP x2-5, SE. Could KO? Dragapult HP 163-195, def 85-139. Garchomp Atk 182. Scaleshot 25 BP, SE = 50 effective... 2-5 hits. Roughly 25*2 = 50 base per... Actually each hit 25 BP, SE doubles. Damage per hit ~ (182*2/def)... Let's estimate: at def 110, damage per hit ≈ 25*182*2/(110*50)... formula: (2*50/50+2)*... let's just say each hit ~13-15 HP, 2-5 hits = 26-75. Not reliable KO.\n\nDragapult could be special or physical. If it attacks Garchomp, sash saves us. Scaleshot gives speed boost which helps. But if Dragapult is faster and uses Dragon Darts/Shadow Ball, we survive with sash.\n\nAlternative: switch to Kingambit to Sucker Punch. But we don't know if Dragapult attacks.\n\nScaleshot seems good: super effective, sash protects us, speed boost after. But if Dragapult is faster and hits first, sash triggers, then scaleshot still fires. Good.\n\nActually if Dragapult uses a non-damaging move or we miss (90%)... Risk.\n\nAlternatively set up Stealth Rock — but sash Garchomp taking a hit then rocks is fine too.\n\nI think scaleshot is the aggressive play: sash guarantees we survive one hit, then we hit back super effectively and gain speed. If Dragapult switches out, we still hit whatever comes in (unless it's a resist... Scizor/Metagross resist dragon, Toxapex resists). Hmm.\n\nIf Dragapult switches, scaleshot into Scizor/Metagross = resisted. Stealth Rock would be better value then.\n\nBut Dragapult likely stays and attacks — it's faster and has good matchup vs Garchomp (Ghost immune to Ground). Actually Dragapult has great matchup: immune to EQ, faster. It probably attacks.\n\nScaleshot: if it hits 4+ times with speed boost, we outspeed next turn. But sash already used.\n\nI'll go scaleshot.",
       "note": "",
       "tokens": 2883,
       "latency_ms": 25135,
       "cost_usd": 0.00047379,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2223,
+      "completion_tokens": 660,
+      "reasoning_tokens": 541,
+      "finish_reason": "stop",
+      "upstream": "Makora"
     },
     {
       "turn": 1,
@@ -220,7 +259,6 @@
       },
       "source": "model",
       "thought": "59% SWITCH: garchomp, 41% SWITCH: metagross",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1722,
       "latency_ms": 591,
@@ -228,7 +266,12 @@
       "probabilities": {
         "SWITCH: garchomp": 0.5926665999540697,
         "SWITCH: metagross": 0.4073334000459302
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1722,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -241,7 +284,6 @@
       },
       "source": "model",
       "thought": "44% MOVE: dragonclaw [MEGA], 30% MOVE: dragonclaw, 10% MOVE: earthquake [MEGA]",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2402,
       "latency_ms": 675,
@@ -256,7 +298,12 @@
         "MOVE: stoneedge": 0.0008529073607917902,
         "MOVE: stoneedge [MEGA]": 0.0002156487523614893,
         "SWITCH: metagross": 0.0049081429807974215
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2402,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -269,12 +316,17 @@
       },
       "source": "model",
       "thought": "Turn 2: My sash Garchomp is at 1 HP, +1 Spe, and I move first vs their Garchomp. Scale Shot is super effective with STAB — 2+ hits likely KO or heavily damage it, and it's my best damage option. I can't afford to set up rocks/SD at 1 HP. Neither Kingambit nor Gholdengo is immune to their Garchomp's EQ, so sacking Chomp for damage is correct. Their last mon is Scizor/Metagross/Rotom-Wash/Toxapex — Kingambit's Sucker Punch + Gholdengo's bulk should handle the endgame.",
-      "hidden_reasoning": "My Garchomp is at 1 HP, +1 Spe, -1 Def. Opposing Garchomp came in. I move first (253 vs 109-169).\n\nScale Shot is super effective on opposing Garchomp — 2-5 hits at 25 BP. At 1 HP, I should attack before dying. Scale Shot super effective: 25 BP * 2 = 50 per hit, 2-5 hits = 100-250 damage. Opposing Garchomp has 183-215 HP and 103-161 Def. My Atk 182.\n\nDamage per hit: (2*50/50+2) * 182 * 25 / Def / 50 ... let me estimate. Standard formula: ((2*50/5+2)*182*25/Def)/50+2 roughly. Actually simpler: base 100 EQ does about 100% to neutral. Scale shot hit at 25 BP super effective = 50 BP effective, so about half of a neutral 100 BP hit... roughly 40-50% per hit depending on Def. 2 hits = ~80-100%, 3 hits = kill.\n\nAlternatively, I could set up Stealth Rock or Swords Dance — but I'm at 1 HP, opposing Garchomp will kill me. I should attack. Scale Shot is super effective and also boosts my Spe further (already +1).\n\nActually, should I switch to Kingambit? Opposing Garchomp likely uses EQ which Kingambit is... Kingambit is Dark/Steel, not immune to Ground. Gholdengo is Steel/Ghost — also not immune. Neither is immune to EQ. So switching doesn't help much.\n\nBest: attack with Scale Shot for super effective damage. If it kills, great. If not, I go down but I've done damage.\n\nEarthquake is 100 BP neutral — Scale Shot 2-5 hits at 25 BP super effective = 50-125 effective BP with STAB... wait, Garchomp is Dragon/Ground, Scale Shot is Dragon — gets STAB. So 25*1.5 = 37.5 per hit, super effective = 75 effective per hit. 2 hits = 150, 3 hits = 225. EQ = 100*1.5 = 150 neutral. Scale Shot is better on average and has a chance to hit 3+ times for a KO.\n\nAlso Scale Shot lowers my Def (already -1) but boosts Spe.\n\nI'll use Scale Shot.",
       "note": "",
       "tokens": 3317,
       "latency_ms": 15921,
       "cost_usd": 0.00060241,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2568,
+      "completion_tokens": 749,
+      "reasoning_tokens": 588,
+      "finish_reason": "stop",
+      "upstream": "Io Net"
     },
     {
       "turn": 2,
@@ -287,7 +339,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -305,12 +356,17 @@
       },
       "source": "model",
       "thought": "Turn 2: Both Garchomps fainted. Their last mon is Scizor, Metagross, Rotom-Wash, or Toxapex. Gholdengo is the safer bring: it walls Toxapex/Scizor, hits Metagross with Shadow Ball, and resists Rotom-Wash's Water STAB. Kingambit's Sucker Punch is risky vs Toxapex/Scizor setup and Rotom Hydro Pump threatens it. Plan: Nasty Plot or attack based on matchup; keep Kingambit as cleaner with Sucker Punch.",
-      "hidden_reasoning": "Both fainted. Need to choose next. Opponent's last mon unknown: scizor, metagross, rotomwash, toxapex. Kingambit vs Gholdengo choice.\n\nGholdengo beats toxapex (make it rain/shadowball), scizor (make it rain), metagross (shadowball/make it rain), rotom-wash (shadowball, but levitate avoids EQ irrelevant). Kingambit: sucker punch, kowtow. Rotom-wash threatens Kingambit with hydro pump; scizor bullet punch resisted by Kingambit steel... actually Kingambit dark/steel takes neutral from fighting, resists... Scizor bullet punch steel hits steel 0.5x, dark neutral → 0.5x. Gholdengo steel/ghost: bullet punch 0.5x too.\n\nGholdengo seems generally good. But if toxapex, Gholdengo wins. If metagross, Gholdengo shadowball. If rotom, Gholdengo shadowball does decent, but hydro pump hurts Gholdengo (water neutral on steel/ghost? steel resists water 0.5, ghost neutral → 0.5x). Good.\n\nKingambit sucker punch could fail vs status moves (toxapex recover/scald). Gholdengo safer overall. Choose gholdengo.\n\nActually consider: if opponent sends scizor, Kingambit ironhead/kowtow does well; scizor bullet punch vs Kingambit resisted. Gholdengo make it rain also OHKOs scizor probably. Gholdengo fine.\n\nGo gholdengo.",
       "note": "",
       "tokens": 3121,
       "latency_ms": 4842,
       "cost_usd": 0.00047908,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2632,
+      "completion_tokens": 489,
+      "reasoning_tokens": 344,
+      "finish_reason": "stop",
+      "upstream": "Makora"
     },
     {
       "turn": 3,
@@ -323,7 +379,6 @@
       },
       "source": "model",
       "thought": "70% MOVE: stealthrock, 12% MOVE: meteormash, 11% MOVE: bulletpunch",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2312,
       "latency_ms": 600,
@@ -333,7 +388,12 @@
         "MOVE: zenheadbutt": 0.06549654720996229,
         "MOVE: bulletpunch": 0.10798555054247995,
         "MOVE: stealthrock": 0.7041542426967771
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2312,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -346,12 +406,17 @@
       },
       "source": "model",
       "thought": "Their team is Dragapult (dead), Mega Garchomp (dead), Metagross — Metagross is their last. Shadow Ball is super effective and strong with Life Orb; Nasty Plot risks eating an Earthquake (Metagross commonly runs EQ, super effective on my Steel/Ghost). Just attack. If Shadow Ball 2HKOs I win; Kingambit stays healthy in back as backup cleaner with Sucker Punch/Kowtow Cleave.",
-      "hidden_reasoning": "Gholdengo vs Metagross. Shadow Ball is super effective, 80 BP * 1.3 life orb = ~104 base. Metagross SpD... Gholdengo SpA 203. Shadow Ball likely 2HKO. Metagross could Earthquake? No, wait — Metagross is Steel/Psychic, EQ would hit Gholdengo. Actually Metagross often carries EQ. Gholdengo is Steel/Ghost, weak to Ground? No, Steel/Ghost is neutral to Ground... Ghost is neutral, Steel is neutral. Actually Ghost resists... no. Ground hits Steel (weak), Ghost (neutral) → super effective? Ground vs Steel = 2x, Ground vs Ghost = 1x → 2x super effective. So EQ would be super effective on Gholdengo.\n\nHmm, Metagross does learn EQ. Also Bullet Punch (steel, resisted... actually Steel vs Steel/Ghost: Steel resisted by Steel, and Ghost takes neutral → not very effective). Psychic moves vs Ghost = immune.\n\nShadow Ball is the obvious play — super effective and strong. Should I Nasty Plot first? If Metagross EQs, I take big damage. Shadow Ball 2HKO probably. Just attack.\n\nCould switch to Kingambit to tank EQ, but Kingambit is Dark/Steel, EQ super effective too. Just Shadow Ball.\n\nMetagross might have Zen Headbutt, Bullet Punch, EQ, Meteor Mash. Shadow Ball super effective. Attack.\n\nLife orb recoil each turn but fine.\n\nNotes: last mon is Metagross (they brought Dragapult, Garchomp, Metagross). Kingambit in back cleans up with Sucker Punch.",
       "note": "",
       "tokens": 3444,
       "latency_ms": 23268,
       "cost_usd": 0.00054824,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2972,
+      "completion_tokens": 472,
+      "reasoning_tokens": 358,
+      "finish_reason": "stop",
+      "upstream": "Novita"
     }
   ]
 }

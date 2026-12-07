@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c4",
   "date": "20261011",
+  "status": "rated",
+  "rules_hash": "f1ab5184c951f5d1e6d57678759a2bcbf5042de84ec6f4d987884946310d407d",
+  "tags": [],
   "players": [
     {
       "config_id": "mercury_decide",
@@ -140,6 +143,7 @@
     "|win|Mercury Decide",
     "|deinit"
   ],
+  "reasoning_traces": 9,
   "decisions": [
     {
       "turn": 0,
@@ -152,12 +156,16 @@
       },
       "source": "model",
       "thought": "Lead: 59% BRING: dragapult, 13% BRING: metagross, 10% BRING: scizor\nPick 2: 32% BRING: garchomp, 28% BRING: metagross, 19% BRING: rotomwash\nPick 3: 55% BRING: metagross, 20% BRING: rotomwash, 16% BRING: scizor",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 5542,
       "latency_ms": 1772,
       "cost_usd": 0.00011084,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 5542,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 0,
@@ -170,12 +178,17 @@
       },
       "source": "model",
       "thought": "Garchomp leads with Focus Sash to set Stealth Rock safely. Kingambit pressures their Steels and Dragapult, while Gholdengo blocks status and pivots. Sylveon stays back since their Steel-heavy team threatens it.",
-      "hidden_reasoning": "Bring Garchomp (rocks, sash), Kingambit, Gholdengo? Opponent has Scizor/Metagross steel — Gholdengo weak to them but Kingambit handles. Sylveon good vs Garchomp/Dragapult. Bring Garchomp, Kingambit, Sylveon? Gholdengo blocks status, good. I'll take Garchomp, Kingambit, Gholdengo.",
       "note": "",
       "tokens": 1851,
       "latency_ms": 1893,
       "cost_usd": 0.0003361,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1684,
+      "completion_tokens": 167,
+      "reasoning_tokens": 90,
+      "finish_reason": "stop",
+      "upstream": "Together"
     },
     {
       "turn": 1,
@@ -188,7 +201,6 @@
       },
       "source": "model",
       "thought": "93% MOVE: dracometeor, 2% SWITCH: garchomp, 2% MOVE: phantomforce",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1378,
       "latency_ms": 575,
@@ -200,7 +212,12 @@
         "MOVE: uturn": 0.005197726154049898,
         "SWITCH: garchomp": 0.021883244482922417,
         "SWITCH: metagross": 0.01033691275918689
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1378,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -213,12 +230,17 @@
       },
       "source": "model",
       "thought": "Dragapult may outspeed and could KO or U-turn out, so attacking is risky. With Focus Sash guaranteeing survival, setting Stealth Rock turn 1 is the safest value, pressuring Dragapult and future switches like Scizor.",
-      "hidden_reasoning": "Dragapult may outspeed and could be specs Draco or U-turn. Sash protects. Stealth Rock is safe value; scaleshot risky if faster. SR is best.",
       "note": "",
       "tokens": 1382,
       "latency_ms": 1678,
       "cost_usd": 9.47e-05,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1280,
+      "completion_tokens": 102,
+      "reasoning_tokens": 35,
+      "finish_reason": "stop",
+      "upstream": "InferenceNet"
     },
     {
       "turn": 2,
@@ -231,7 +253,6 @@
       },
       "source": "model",
       "thought": "55% MOVE: dracometeor, 16% MOVE: phantomforce, 10% MOVE: uturn",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1471,
       "latency_ms": 568,
@@ -243,7 +264,12 @@
         "MOVE: uturn": 0.09611064170263042,
         "SWITCH: garchomp": 0.0660558136199384,
         "SWITCH: metagross": 0.05144431937362679
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1471,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -256,12 +282,17 @@
       },
       "source": "model",
       "thought": "Garchomp is at 1 HP with its Sash used, and Dragapult may outspeed and KO it. Switching to Gholdengo preserves momentum: it takes Draco Meteor well and threatens Dragapult with Make It Rain while keeping Garchomp for later.",
-      "hidden_reasoning": "Garchomp at 1 HP, sash gone. Dragapult likely outspeeds and KOs. Switch to Gholdengo (immune to Draco? No, Dragon hits Dragon... Gholdengo resists? Dragon is neutral on Steel/Ghost). Gholdengo takes Draco fine and threatens. Switch.",
       "note": "",
       "tokens": 1529,
       "latency_ms": 2092,
       "cost_usd": 0.00010427,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1391,
+      "completion_tokens": 138,
+      "reasoning_tokens": 64,
+      "finish_reason": "stop",
+      "upstream": "InferenceNet"
     },
     {
       "turn": 3,
@@ -274,7 +305,6 @@
       },
       "source": "model",
       "thought": "54% MOVE: shadowball, 37% MOVE: phantomforce, 5% SWITCH: garchomp",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1627,
       "latency_ms": 594,
@@ -286,7 +316,12 @@
         "MOVE: uturn": 0.0015059319809227658,
         "SWITCH: garchomp": 0.04986960627746412,
         "SWITCH: metagross": 0.04134335571620983
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1627,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -299,12 +334,17 @@
       },
       "source": "model",
       "thought": "Dragapult is at -4 SpA, so its Draco Meteor is no longer a threat to Gholdengo. Shadowball is super effective and with Life Orb should KO the 80% Dragapult, removing their lead before it can recover momentum.",
-      "hidden_reasoning": "Dragapult at -4 SpA, Draco Meteor barely hurt Gholdengo. Shadowball likely KOs (SE, Life Orb, 80% HP). Gholdengo likely faster or not—risk. Shadowball is best.",
       "note": "",
       "tokens": 1605,
       "latency_ms": 1662,
       "cost_usd": 0.00011003,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1489,
+      "completion_tokens": 116,
+      "reasoning_tokens": 48,
+      "finish_reason": "stop",
+      "upstream": "InferenceNet"
     },
     {
       "turn": 3,
@@ -317,12 +357,17 @@
       },
       "source": "model",
       "thought": "Gholdengo is dead, so I must switch. Dragapult is at -4 SpA, so Kingambit resists its attacks and threatens it with Sucker Punch, while Garchomp is at 0.5% and useless. Kingambit is the clear switch.",
-      "hidden_reasoning": "Dragapult at -4 SpA; Kingambit resists Shadow Ball/Draco, can Sucker Punch. Bring in Kingambit.",
       "note": "",
       "tokens": 1445,
       "latency_ms": 1523,
       "cost_usd": 9.897e-05,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1336,
+      "completion_tokens": 109,
+      "reasoning_tokens": 31,
+      "finish_reason": "stop",
+      "upstream": "InferenceNet"
     },
     {
       "turn": 4,
@@ -335,7 +380,6 @@
       },
       "source": "model",
       "thought": "49% SWITCH: garchomp, 38% MOVE: uturn, 12% SWITCH: metagross",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1830,
       "latency_ms": 572,
@@ -347,7 +391,12 @@
         "MOVE: uturn": 0.3803255630900076,
         "SWITCH: garchomp": 0.48834768962364694,
         "SWITCH: metagross": 0.12347363245662467
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1830,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -360,12 +409,17 @@
       },
       "source": "model",
       "thought": "Dragapult is faster and at -4 SpA, but it will almost certainly attack, so Sucker Punch gets priority. With Supreme Overlord boost and super effectiveness, it should KO the 70% Dragapult before it moves.",
-      "hidden_reasoning": "Sucker Punch: Dragapult at -4 SpA likely attacks; Sucker Punch KO? Kingambit +2 Supreme Overlord (2 fallen? Gholdengo fainted, Garchomp at 1... only 1 fallen). Sucker Punch 70 BP SE with 10% boost likely KOs 70% Dragapult. Dragapult faster, may attack. Sucker Punch is safest.",
       "note": "",
       "tokens": 1700,
       "latency_ms": 1719,
       "cost_usd": 0.000116,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1550,
+      "completion_tokens": 150,
+      "reasoning_tokens": 84,
+      "finish_reason": "stop",
+      "upstream": "InferenceNet"
     },
     {
       "turn": 5,
@@ -378,7 +432,6 @@
       },
       "source": "model",
       "thought": "86% MOVE: earthquake [MEGA], 12% MOVE: earthquake, 1% SWITCH: metagross",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2041,
       "latency_ms": 580,
@@ -394,7 +447,12 @@
         "MOVE: stoneedge [MEGA]": 5.364249170366449e-05,
         "SWITCH: dragapult": 0.0010121595643259997,
         "SWITCH: metagross": 0.01233062777966975
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2041,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -407,12 +465,17 @@
       },
       "source": "model",
       "thought": "Garchomp outspeeds Kingambit, so Sucker Punch only helps if it attacks—and it could Swords Dance instead. Kowtow Cleave with Supreme Overlord boost deals huge neutral damage and is safe regardless of what Garchomp does.",
-      "hidden_reasoning": "Garchomp likely EQ/Kowtow? Garchomp faster; Kowtow Cleave hits hard with Supreme Overlord (1 ally fallen = +10%). Garchomp takes neutral Dark. Likely big damage; Sucker risky if it sets up. Kowtow Cleave is safe strong hit.",
       "note": "",
       "tokens": 1650,
       "latency_ms": 1626,
       "cost_usd": 0.0001128,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1515,
+      "completion_tokens": 135,
+      "reasoning_tokens": 63,
+      "finish_reason": "stop",
+      "upstream": "InferenceNet"
     },
     {
       "turn": 5,
@@ -425,12 +488,17 @@
       },
       "source": "model",
       "thought": "Kingambit just fainted and my only legal option is sending in Garchomp at 0.5% HP. It's forced, no better choice exists.",
-      "hidden_reasoning": "Only legal action is switch.",
       "note": "",
       "tokens": 1404,
       "latency_ms": 923,
       "cost_usd": 9.706e-05,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1343,
+      "completion_tokens": 61,
+      "reasoning_tokens": 7,
+      "finish_reason": "stop",
+      "upstream": "InferenceNet"
     },
     {
       "turn": 6,
@@ -443,7 +511,6 @@
       },
       "source": "model",
       "thought": "66% MOVE: dragonclaw, 27% MOVE: earthquake, 4% SWITCH: metagross",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1772,
       "latency_ms": 568,
@@ -455,7 +522,12 @@
         "MOVE: stoneedge": 0.0036633768041466463,
         "SWITCH: dragapult": 0.008787984107959534,
         "SWITCH: metagross": 0.04192512738644651
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1772,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 6,
@@ -468,12 +540,17 @@
       },
       "source": "model",
       "thought": "I'm at 1 HP with no healthy teammates left, so I'm dying regardless—maximizing damage is best. I outspeed their Mega Garchomp, so Earthquake lands first for solid chip before their Earthquake KOs me.",
-      "hidden_reasoning": "At 1 HP, anything hits me. Protect to scout? Opponent likely EQ, which kills me. I'm dead anyway; best is deal damage? EQ from 182 Atk vs 93% Garchomp won't KO. Protect wastes turn but I die next turn regardless. Actually Scale Shot could chip. But I'll die to EQ anyway—no switch available (bench all fainted). Best: deal damage? EQ does maybe ~60%. Scale Shot less. Just EQ? Actually Protect gains info but I die anyway. EQ.",
       "note": "",
       "tokens": 1631,
       "latency_ms": 2674,
       "cost_usd": 0.00010035,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1452,
+      "completion_tokens": 179,
+      "reasoning_tokens": 112,
+      "finish_reason": "stop",
+      "upstream": "InferenceNet"
     }
   ]
 }

@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c5",
   "date": "20261013",
+  "status": "rated",
+  "rules_hash": "2242ef916d73a99e8ae697fe891ddf632ce90d73a0c13af96ba21618d0dc3a4d",
+  "tags": [],
   "players": [
     {
       "config_id": "pokechamp",
@@ -38,6 +41,26 @@
   "turns": 5,
   "duration_seconds": 23.19,
   "void_reason": null,
+  "seed": "sodium,991f253b6c71b95ce3f15255d643baac",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,991f253b6c71b95ce3f15255d643baac\"}",
+    ">player p1 {\"name\":\"PokeChamp\",\"team\":\"Incineroar||SitrusBerry|Intimidate|FakeOut,FlareBlitz,DarkestLariat,PartingShot|Careful|32,2,,,32,||||50|]Kingambit||BlackGlasses|SupremeOverlord|KowtowCleave,SuckerPunch,IronHead,SwordsDance|Adamant|32,32,,,2,||||50|]Garchomp||Garchompite|RoughSkin|Earthquake,DragonClaw,StoneEdge,SwordsDance|Jolly|2,32,,,,32||||50|]Gholdengo||ChoiceScarf|GoodasGold|MakeItRain,ShadowBall,Thunderbolt,Trick|Timid|,,,32,2,32|N|||50|]Dragapult||LifeOrb|Infiltrator|DracoMeteor,ShadowBall,Flamethrower,Uturn|Timid|2,,,32,,32||||50|]Corviknight||Leftovers|Pressure|BraveBird,BodyPress,BulkUp,Roost|Impish|32,,32,,2,||||50|\"}",
+    ">player p2 {\"name\":\"Sonnet 5.5\",\"team\":\"Incineroar||SitrusBerry|Intimidate|FakeOut,FlareBlitz,DarkestLariat,PartingShot|Careful|32,2,,,32,||||50|]Kingambit||BlackGlasses|SupremeOverlord|KowtowCleave,SuckerPunch,IronHead,SwordsDance|Adamant|32,32,,,2,||||50|]Garchomp||Garchompite|RoughSkin|Earthquake,DragonClaw,StoneEdge,SwordsDance|Jolly|2,32,,,,32||||50|]Gholdengo||ChoiceScarf|GoodasGold|MakeItRain,ShadowBall,Thunderbolt,Trick|Timid|,,,32,2,32|N|||50|]Dragapult||LifeOrb|Infiltrator|DracoMeteor,ShadowBall,Flamethrower,Uturn|Timid|2,,,32,,32||||50|]Corviknight||Leftovers|Pressure|BraveBird,BodyPress,BulkUp,Roost|Impish|32,,32,,2,||||50|\"}",
+    ">p1 team 3, 1, 2",
+    ">p2 team 5, 3, 2",
+    ">p1 move dragonclaw mega",
+    ">p2 move dracometeor",
+    ">p1 switch 3",
+    ">p1 move suckerpunch",
+    ">p2 switch 2",
+    ">p1 move kowtowcleave",
+    ">p2 move earthquake mega",
+    ">p1 switch 2",
+    ">p1 move darkestlariat",
+    ">p2 move earthquake",
+    ">p1 move flareblitz",
+    ">p2 move earthquake"
+  ],
   "log": [
     "|init|battle",
     "|gametype|singles",
@@ -126,6 +149,7 @@
     "|",
     "|win|Claude Sonnet 5.5"
   ],
+  "reasoning_traces": 2,
   "decisions": [
     {
       "turn": 0,
@@ -138,7 +162,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -156,12 +179,17 @@
       },
       "source": "model",
       "thought": "Plan: lead Dragapult (fast, Life Orb), with Garchomp (Mega) and Kingambit in back. Opponent has a mirror of my team and is a scripted bot.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2846,
       "latency_ms": 1925,
       "cost_usd": 0.0068065,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2743,
+      "completion_tokens": 103,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 1,
@@ -174,7 +202,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -192,12 +219,17 @@
       },
       "source": "model",
       "thought": "Lead Dragapult (Life Orb). Opponent Garchomp is possibly Mega. Dracometeor is super effective but drops my SpA by 2. Keep Garchomp (Mega) and Kingambit in back.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 3061,
       "latency_ms": 1643,
       "cost_usd": 0.0064861,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2953,
+      "completion_tokens": 108,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 1,
@@ -210,7 +242,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -228,7 +259,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -246,12 +276,17 @@
       },
       "source": "model",
       "thought": "Dragapult has -2 SpA after Draco Meteor, and their Kingambit has Supreme Overlord at +10%. Switching to Garchomp so it can Mega Evolve next turn and Earthquake Kingambit (super effective). Keep my own Kingambit as the last back-up. Their last Pokémon is still unknown, one of incineroar, gholdengo, dragapult or corviknight.",
-      "hidden_reasoning": "Kingambit's Supreme Overlord boost has worn down one faint, giving it a small power buff. My Dragapult is at -2 SpA, so Flamethrower's super-effective hit against Steel-type Kingambit won't do as much damage as I'd like given the dropped stat and Kingambit's solid bulk.\n\nMeanwhile Sucker Punch is a real threat since Dark hits Ghost-types for 2x, and with STAB plus likely a damage-boosting item, it could outright KO Dragapult. I'm weighing whether to just attack and risk losing Dragapult anyway, or switch into something like Mega Garchomp, whose Ground typing is neutral to Dark and whose Earthquake would hit Kingambit's Steel typing hard.\n\nDragapult is already weak, so sticking with it to attack risks losing it to sucker punch anyway. Switching to Garchomp seems safer since Rough Skin chips them back and a Kowtow hit would be mostly neutral damage I can absorb.\n\n",
       "note": "",
       "tokens": 4587,
       "latency_ms": 11079,
       "cost_usd": 0.0157649,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3347,
+      "completion_tokens": 1240,
+      "reasoning_tokens": 1073,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 3,
@@ -264,7 +299,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -282,12 +316,17 @@
       },
       "source": "model",
       "thought": "Turn 3: Garchomp Mega Evolves and uses Earthquake on their Kingambit (SE). Their Kingambit has Supreme Overlord +10% and Sucker Punch. Keep Dragapult (-2 SpA) and my Kingambit in back. Their last Pokémon is unknown: incineroar, gholdengo, dragapult or corviknight.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 3869,
       "latency_ms": 1942,
       "cost_usd": 0.0054029,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3706,
+      "completion_tokens": 163,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 3,
@@ -300,7 +339,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -318,7 +356,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -336,12 +373,17 @@
       },
       "source": "model",
       "thought": "Incineroar is their last Pokémon. My Mega Garchomp is at -1 Atk but outspeeds it, and Earthquake is super effective. Keep attacking with Earthquake. Fake Out priority is possible. Dragapult (-2 SpA) and Kingambit are my backups.",
-      "hidden_reasoning": "With Incineroar as the opponent's last Pokémon, my Mega Garchomp at -1 Attack is still faster and can hit it hard with Earthquake for solid super-effective damage, likely in the 50-60% range. I need to watch out for Incineroar's Knock Off and Flare Blitz in return.\n\n",
       "note": "",
       "tokens": 4151,
       "latency_ms": 4899,
       "cost_usd": 0.0113551,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3726,
+      "completion_tokens": 425,
+      "reasoning_tokens": 295,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 5,
@@ -354,7 +396,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -372,12 +413,17 @@
       },
       "source": "model",
       "thought": "Incineroar is their last Pokémon at 49%. Mega Garchomp (-1 Atk) outspeeds it, and Earthquake is super effective and should KO. Dragapult (-2 SpA) and Kingambit are backups.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 4011,
       "latency_ms": 1649,
       "cost_usd": 0.004997,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3900,
+      "completion_tokens": 111,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     }
   ]
 }

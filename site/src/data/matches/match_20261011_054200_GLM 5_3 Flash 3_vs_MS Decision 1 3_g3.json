@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c4",
   "date": "20261011",
+  "status": "rated",
+  "rules_hash": "f1ab5184c951f5d1e6d57678759a2bcbf5042de84ec6f4d987884946310d407d",
+  "tags": [],
   "players": [
     {
       "config_id": "glm_5_3_flash",
@@ -116,6 +119,7 @@
     "|win|GLM 5.3 Flash",
     "|deinit"
   ],
+  "reasoning_traces": 4,
   "decisions": [
     {
       "turn": 0,
@@ -128,12 +132,17 @@
       },
       "source": "model",
       "thought": "Garchomp leads with Focus Sash to set Stealth Rock safely. Kingambit pressures their Gholdengo and Scizor, while Sylveon handles Dragapult and Greninja. This core covers their team well.",
-      "hidden_reasoning": "Pick core: Garchomp lead (rocks, sash), Gholdengo, Kingambit? Sylveon covers Dragapult/Greninja. Bring garchomp, sylveon, gholdengo? Kingambit weak to their fighting? Opponent has no fighting. Kingambit strong vs Gholdengo. I'll take garchomp, kingambit, sylveon.",
       "note": "",
       "tokens": 1837,
       "latency_ms": 1932,
       "cost_usd": 0.00013955,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1677,
+      "completion_tokens": 160,
+      "reasoning_tokens": 85,
+      "finish_reason": "stop",
+      "upstream": "Together"
     },
     {
       "turn": 0,
@@ -146,12 +155,16 @@
       },
       "source": "model",
       "thought": "Lead: 68% BRING: dragapult, 17% BRING: garchomp, 6% BRING: gholdengo\nPick 2: 70% BRING: garchomp, 23% BRING: gholdengo, 3% BRING: scizor\nPick 3: 84% BRING: gholdengo, 9% BRING: scizor, 6% BRING: greninja",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 5457,
       "latency_ms": 2330,
       "cost_usd": 0.000229194,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 5457,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -164,7 +177,6 @@
       },
       "source": "model",
       "thought": "45% MOVE: suckerpunch, 21% MOVE: shadowball, 11% MOVE: uturn",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1309,
       "latency_ms": 982,
@@ -176,7 +188,12 @@
         "MOVE: uturn": 0.11422689321332156,
         "SWITCH: garchomp": 0.11422689321332156,
         "SWITCH: gholdengo": 0.06928211289760047
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1309,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -189,12 +206,17 @@
       },
       "source": "model",
       "thought": "Dragapult is 4x weak to Dragon and may outspeed my Garchomp, so attacking now is best. Scaleshot's multi-hits should KO it before it can move, and the Speed boost helps going forward.",
-      "hidden_reasoning": "Dragapult may outspeed; scaleshot hits it super effectively and likely KOs (25 BP multihit, 4x weak). Best turn 1: scaleshot.",
       "note": "",
       "tokens": 1378,
       "latency_ms": 1792,
       "cost_usd": 9.442e-05,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1276,
+      "completion_tokens": 102,
+      "reasoning_tokens": 37,
+      "finish_reason": "stop",
+      "upstream": "InferenceNet"
     },
     {
       "turn": 1,
@@ -207,7 +229,6 @@
       },
       "source": "model",
       "thought": "62% SWITCH: gholdengo, 38% SWITCH: garchomp",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1109,
       "latency_ms": 530,
@@ -215,7 +236,12 @@
       "probabilities": {
         "SWITCH: garchomp": 0.37754066879814546,
         "SWITCH: gholdengo": 0.6224593312018546
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1109,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -228,7 +254,6 @@
       },
       "source": "model",
       "thought": "52% SWITCH: garchomp, 31% MOVE: shadowball, 6% MOVE: flashcannon",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1400,
       "latency_ms": 542,
@@ -239,7 +264,12 @@
         "MOVE: recover": 0.047984913988844136,
         "MOVE: shadowball": 0.3129009446258507,
         "SWITCH: garchomp": 0.5158864430268031
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1400,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -252,12 +282,17 @@
       },
       "source": "model",
       "thought": "Gholdengo is Steel/Ghost and weak to Ground, and my Garchomp outspeeds it. Earthquake hits it for super effective damage and is far better than resisted Scale Shot. Gholdengo is also immune to status, so Stealth Rock is wasted here.",
-      "hidden_reasoning": "Gholdengo is Steel/Ghost, immune to Earthquake? No—Ghost isn't immune to Ground (Levitate would be, but Gholdengo isn't). Earthquake is super effective (Steel weak to Ground). Garchomp outspeeds. EQ likely KOs or heavily damages. Gholdengo 100% HP, EQ from 182 Atk vs Def ~103-161 — likely big chunk, maybe KO. Scale Shot is resisted. EQ is best.",
       "note": "",
       "tokens": 1634,
       "latency_ms": 1436,
       "cost_usd": 0.0003046,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1464,
+      "completion_tokens": 170,
+      "reasoning_tokens": 98,
+      "finish_reason": "stop",
+      "upstream": "Venice"
     },
     {
       "turn": 3,
@@ -270,7 +305,6 @@
       },
       "source": "model",
       "thought": "56% MOVE: earthquake, 21% MOVE: dracometeor, 10% SWITCH: gholdengo",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1451,
       "latency_ms": 964,
@@ -281,7 +315,12 @@
         "MOVE: stealthrock": 0.059133716900474954,
         "MOVE: swordsdance": 0.07592919548342729,
         "SWITCH: gholdengo": 0.0974950168693727
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1451,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -294,12 +333,17 @@
       },
       "source": "model",
       "thought": "My Garchomp outspeeds and last turn's Earthquake did ~58%, so a second Earthquake KOs the opposing Garchomp before it moves. If they switch to Gholdengo, I lose that turn, but removing their Garchomp now is worth it.",
-      "hidden_reasoning": "Opposing Garchomp at 42%. My Garchomp outspeeds. Earthquake last turn dealt 58%? Actually it went from 100% to 42%, so EQ did ~58%. Another EQ KOs. But wait — did it? Turn 2: EQ brought it to 42%. So EQ again kills. But opponent might switch to Gholdengo (immune to EQ). Scale Shot also KOs (super effective, 2-5 hits). Risk: opponent switches to Gholdengo, EQ does nothing. Scale Shot hits Gholdengo neutrally... actually Dragon vs Steel/Ghost: Steel resists Dragon? No — Steel resists Dragon? Dragon is not resisted by Steel... Actually Steel does resist Dragon? No, Fairy is immune, Steel doesn't resist Dragon. Ghost neutral. So Scale Shot hits Gholdengo neutrally, weak per hit though. Best: EQ to KO Garchomp; if they stay, KO. If they switch, we got chip? No, EQ immune. Scale Shot guarantees damage on either. But EQ on Garchomp = KO (58%+ damage already shown). If they switch, we lose a turn but they lose momentum. EQ is fine — likely KO.",
       "note": "",
       "tokens": 1919,
       "latency_ms": 2624,
       "cost_usd": 0.0004023,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1592,
+      "completion_tokens": 327,
+      "reasoning_tokens": 253,
+      "finish_reason": "stop",
+      "upstream": "Venice"
     },
     {
       "turn": 3,
@@ -312,14 +356,18 @@
       },
       "source": "model",
       "thought": "100% SWITCH: gholdengo",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
       "cost_usd": 0.0,
       "probabilities": {
         "SWITCH: gholdengo": 1.0
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -332,7 +380,6 @@
       },
       "source": "model",
       "thought": "72% MOVE: shadowball, 14% MOVE: recover, 9% MOVE: ironhead",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1424,
       "latency_ms": 439,
@@ -342,7 +389,12 @@
         "MOVE: ironhead": 0.08540506419640133,
         "MOVE: recover": 0.14080914596611682,
         "MOVE: shadowball": 0.7150878048608406
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1424,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -355,12 +407,17 @@
       },
       "source": "model",
       "thought": "Gholdengo is Steel/Ghost, so Earthquake is super effective and we outspeed. It likely takes a big chunk or KO, and Gholdengo is immune to status so Stealth Rock is blocked by Good as Gold anyway.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1640,
       "latency_ms": 6734,
       "cost_usd": 9.55e-05,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1575,
+      "completion_tokens": 65,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop",
+      "upstream": "Relace"
     }
   ]
 }

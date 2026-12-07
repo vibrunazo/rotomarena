@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c5",
   "date": "20261014",
+  "status": "rated",
+  "rules_hash": "2242ef916d73a99e8ae697fe891ddf632ce90d73a0c13af96ba21618d0dc3a4d",
+  "tags": [],
   "players": [
     {
       "config_id": "glm_5_3_flash",
@@ -38,6 +41,30 @@
   "turns": 6,
   "duration_seconds": 18.38,
   "void_reason": null,
+  "seed": "sodium,63754273ac56fcb32cf969d518dc4bf2",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,63754273ac56fcb32cf969d518dc4bf2\"}",
+    ">player p1 {\"name\":\"GLM 5.3 Flash\",\"team\":\"Gholdengo||LifeOrb|GoodasGold|MakeItRain,ShadowBall,NastyPlot,Recover|Timid|2,,,32,,32|N|||50|]Dragapult||ChoiceScarf|ClearBody|DracoMeteor,Thunderbolt,Uturn,ShadowBall|Timid|2,,,32,,32||||50|]Garchomp||Leftovers|RoughSkin|StealthRock,ScaleShot,Earthquake,SwordsDance|Jolly|,32,,,2,32||||50|]Kingambit||BlackGlasses|SupremeOverlord|SuckerPunch,KowtowCleave,IronHead,SwordsDance|Adamant|,32,,,2,32||||50|]Primarina||MysticWater|Torrent|Moonblast,SparklingAria,CalmMind,DrainingKiss|Modest|32,,,32,2,||||50|]Glimmora||FocusSash|ToxicDebris|StealthRock,PowerGem,EarthPower,MortalSpin|Timid|,,,32,,32||||50|\"}",
+    ">player p2 {\"name\":\"MS Decision 1\",\"team\":\"Dragapult||ChoiceScarf|Infiltrator|Hex,ShadowBall,Uturn,SuckerPunch|Jolly|,32,,,2,32||||50|]Garchomp||LifeOrb|RoughSkin|Earthquake,SwordsDance,DracoMeteor,StealthRock|Adamant|,32,,,2,32||||50|]Gholdengo||Leftovers|GoodasGold|ShadowBall,FlashCannon,Recover,ShadowPunch|Modest|,,,32,2,32|N|||50|]Greninja||Greninjite|Protean|HydroPump,Uturn,FlipTurn,NightSlash|Jolly|,,,32,2,32||||50|]Corviknight||FocusSash|MirrorArmor|DualWingbeat,Taunt,Thief,Uturn|Adamant|,32,,,2,32||||50|]Palafin||TwistedSpoon|ZerotoHero|Boomburst,AquaJet,FlipTurn,AquaTail|Adamant|,32,,,2,32||||50|\"}",
+    ">p1 team 1, 2, 5",
+    ">p2 team 2, 1, 3",
+    ">p1 move makeitrain",
+    ">p2 move earthquake",
+    ">p1 switch 3",
+    ">p1 move moonblast",
+    ">p2 move dracometeor",
+    ">p2 switch 3",
+    ">p1 switch 2",
+    ">p2 move shadowball",
+    ">p1 switch 2",
+    ">p1 move sparklingaria",
+    ">p2 move shadowball",
+    ">p1 move sparklingaria",
+    ">p2 move shadowball",
+    ">p2 switch 2",
+    ">p1 move moonblast",
+    ">p2 move shadowball"
+  ],
   "log": [
     "|init|battle",
     "|gametype|singles",
@@ -133,6 +160,7 @@
     "|",
     "|win|GLM 5.3 Flash"
   ],
+  "reasoning_traces": 7,
   "decisions": [
     {
       "turn": 0,
@@ -145,12 +173,17 @@
       },
       "source": "model",
       "thought": "Opponent: Dragapult, Garchomp, Gholdengo, Greninja, Corviknight, Palafin. Bring Gholdengo (blocks status, beats Corviknight/Gholdengo), scarf Dragapult (revenge/recon), Primarina (handles Greninja/Dragapult/Garchomp). Watch for Greninja Protean speed; Kingambit/Garchomp benched. Plan: scout with U-turn, Nasty Plot Gholdengo late.",
-      "hidden_reasoning": "Pick team: Gholdengo, Dragapult, Primarina? Garchomp for rocks? Opponent has Corviknight, Gholdengo. Bring Gholdengo, Dragapult, Kingambit? Greninja threat. I'll bring Gholdengo, Dragapult, Primarina.",
       "note": "",
       "tokens": 1993,
       "latency_ms": 2675,
       "cost_usd": 0.0003637,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1808,
+      "completion_tokens": 185,
+      "reasoning_tokens": 61,
+      "finish_reason": "stop",
+      "upstream": "Crusoe"
     },
     {
       "turn": 0,
@@ -163,12 +196,16 @@
       },
       "source": "model",
       "thought": "Lead: 49% BRING: garchomp, 38% BRING: dragapult, 6% BRING: corviknight\nPick 2: 86% BRING: dragapult, 7% BRING: gholdengo, 3% BRING: corviknight\nPick 3: 63% BRING: gholdengo, 26% BRING: greninja, 9% BRING: corviknight",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 5462,
       "latency_ms": 4191,
       "cost_usd": 0.000229404,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 5462,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -181,7 +218,6 @@
       },
       "source": "model",
       "thought": "76% MOVE: earthquake, 9% MOVE: stealthrock, 6% SWITCH: dragapult",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1839,
       "latency_ms": 925,
@@ -193,7 +229,12 @@
         "MOVE: swordsdance": 0.03802905523166084,
         "SWITCH: dragapult": 0.055331948868107925,
         "SWITCH: gholdengo": 0.008485431207218178
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1839,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -206,12 +247,17 @@
       },
       "source": "model",
       "thought": "Garchomp lead; my Gholdengo 149 Spe vs their 109-169, could be outsped. Make It Rain hits hard with Life Orb; Garchomp likely EQs back. Keep Dragapult (scarf) for revenge, Primarina for Greninja/Dragapult. Opponent has 2 unrevealed from Dragapult/Gholdengo/Greninja/Corviknight/Palafin.",
-      "hidden_reasoning": "Gholdengo vs Garchomp: Make It Rain is strong (Steel vs Dragon neutral, Ground... Steel hits Dragon neutral). Garchomp may EQ. Make It Rain does good damage; Garchomp likely outspeeds? 149 vs up to 169. Risky but Make It Rain hits hard. Garchomp could be scarf. I'll attack.",
       "note": "",
       "tokens": 2126,
       "latency_ms": 2107,
       "cost_usd": 0.00038295,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1943,
+      "completion_tokens": 183,
+      "reasoning_tokens": 75,
+      "finish_reason": "stop",
+      "upstream": "Together"
     },
     {
       "turn": 1,
@@ -224,12 +270,17 @@
       },
       "source": "model",
       "thought": "Gholdengo lost turn 1 to Life Orb EQ. Send Primarina: takes EQ neutrally, Moonblast hits Garchomp hard. Dragapult (scarf) stays for revenge/cleanup. Garchomp ~90%, Life Orb. Opponent's other 2 unrevealed from Dragapult/Gholdengo/Greninja/Corviknight/Palafin.",
-      "hidden_reasoning": "Gholdengo fainted. Send Primarina to tank Garchomp? Primarina resists nothing Ground... Garchomp EQ neutral on Primarina; Primarina can hit back with Moonblast hard. Dragapult scarf can revenge later. Send Primarina.",
       "note": "",
       "tokens": 2066,
       "latency_ms": 1764,
       "cost_usd": 0.0003261,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1910,
+      "completion_tokens": 156,
+      "reasoning_tokens": 57,
+      "finish_reason": "stop",
+      "upstream": "Together"
     },
     {
       "turn": 2,
@@ -242,7 +293,6 @@
       },
       "source": "model",
       "thought": "46% MOVE: dracometeor, 24% MOVE: earthquake, 13% MOVE: stealthrock",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2031,
       "latency_ms": 541,
@@ -254,7 +304,12 @@
         "MOVE: swordsdance": 0.07924635264299063,
         "SWITCH: dragapult": 0.0699346607485658,
         "SWITCH: gholdengo": 0.020036615771254155
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2031,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -267,12 +322,17 @@
       },
       "source": "model",
       "thought": "Gholdengo dead turn 1 to Life Orb EQ. Primarina in vs Garchomp 90%: Moonblast likely KOs (SE, 195 SpA, Garchomp SpD ~94-150). Garchomp outspeeds but EQ only neutral ~40-50%. Moonblast now; if it survives, Dragapult scarf revenge with Draco. Remaining unrevealed: Dragapult/Gholdengo/Greninja/Corviknight/Palafin.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2237,
       "latency_ms": 1263,
       "cost_usd": 0.00025397,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2119,
+      "completion_tokens": 118,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop",
+      "upstream": "Together"
     },
     {
       "turn": 2,
@@ -285,7 +345,6 @@
       },
       "source": "model",
       "thought": "56% SWITCH: gholdengo, 44% SWITCH: dragapult",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1768,
       "latency_ms": 446,
@@ -293,7 +352,12 @@
       "probabilities": {
         "SWITCH: dragapult": 0.4378234991142019,
         "SWITCH: gholdengo": 0.5621765008857982
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1768,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -306,7 +370,6 @@
       },
       "source": "model",
       "thought": "41% MOVE: shadowball, 32% SWITCH: dragapult, 13% MOVE: recover",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2055,
       "latency_ms": 480,
@@ -317,7 +380,12 @@
         "MOVE: shadowball": 0.4062246500540162,
         "MOVE: shadowpunch": 0.04281576311360801,
         "SWITCH: dragapult": 0.3163680755649752
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2055,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -330,12 +398,17 @@
       },
       "source": "model",
       "thought": "Gholdengo dead, Garchomp dead. Opposing Gholdengo outspeeds Primarina and resists Fairy; Sparkling Aria only neutral. Switch Dragapult (scarf) in: outspeeds, Shadow Ball/Draco hit it neutrally, U-turn scouts the third unrevealed mon. Keep Primarina healthy for Greninja/Palafin/Dragapult.",
-      "hidden_reasoning": "Gholdengo resists both Fairy moves; Primarina can't do much. Sparkling Aria is neutral, decent damage with Mystic Water. But Gholdengo outspeeds and Make It Rain hits Primarina hard? Steel vs Water/Fairy is neutral. Primarina SpD 138, could tank. Better: switch Dragapult in—scarf, outspeeds, Shadow Ball/Draco? Draco vs Gholdengo neutral 130 SpA 152 vs SpD ~99-157, decent. Shadow Ball also neutral. But Gholdengo immune to status. Switching Dragapult risks Make It Rain on Dragapult (neutral, SpD 95). Alternatively stay with Primarina, Sparkling Aria, then pivot. Gholdengo likely faster and Make It Rain ~40-50% on Primarina. Primarina Aria does similar. I'll switch Dragapult to scout with U-turn later—actually just switch in; next turn U-turn.",
       "note": "",
       "tokens": 2617,
       "latency_ms": 3219,
       "cost_usd": 0.00036909,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2311,
+      "completion_tokens": 306,
+      "reasoning_tokens": 204,
+      "finish_reason": "stop",
+      "upstream": "Together"
     },
     {
       "turn": 3,
@@ -348,7 +421,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -366,7 +438,6 @@
       },
       "source": "model",
       "thought": "51% MOVE: shadowball, 27% SWITCH: dragapult, 11% MOVE: flashcannon",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2190,
       "latency_ms": 476,
@@ -377,7 +448,12 @@
         "MOVE: shadowball": 0.508603877205719,
         "MOVE: shadowpunch": 0.036843143487482966,
         "SWITCH: dragapult": 0.2722360540899631
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2190,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -390,12 +466,17 @@
       },
       "source": "model",
       "thought": "Only Primarina left vs their Gholdengo (100%, Good as Gold blocks Calm Mind). Sparkling Aria is neutral and boosted by Mystic Water/195 SpA—likely big chunk. Moonblast/Draining Kiss resisted. Their third mon unrevealed: Dragapult/Greninja/Corviknight/Palafin. Gholdengo likely outspeeds and Shadow Balls me; hope Aria KOs or leaves it weak.",
-      "hidden_reasoning": "Sparkling Aria neutral vs Gholdengo, 195 SpA + Mystic Water, likely big damage. Moonblast resisted. Sparkling Aria is best.",
       "note": "",
       "tokens": 2482,
       "latency_ms": 1564,
       "cost_usd": 0.00029214,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2338,
+      "completion_tokens": 144,
+      "reasoning_tokens": 33,
+      "finish_reason": "stop",
+      "upstream": "Together"
     },
     {
       "turn": 5,
@@ -408,7 +489,6 @@
       },
       "source": "model",
       "thought": "36% MOVE: shadowball, 28% MOVE: recover, 17% SWITCH: dragapult",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2274,
       "latency_ms": 521,
@@ -419,7 +499,12 @@
         "MOVE: shadowball": 0.3572768406385254,
         "MOVE: shadowpunch": 0.11599080784329319,
         "SWITCH: dragapult": 0.1687656295866211
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2274,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -432,12 +517,17 @@
       },
       "source": "model",
       "thought": "Primarina last mon vs their Gholdengo 30%. Last Aria took it 100→24 (~66% dmg), so Aria KOs even through leftovers. Their third mon unrevealed: Dragapult/Greninja/Corviknight/Palafin. Gholdengo outspeeds and Shadow Balls me—must KO now, no setup.",
-      "hidden_reasoning": "Aria did ~66% last turn (100→24, minus leftovers). At 30%, Aria KOs. Do it.",
       "note": "",
       "tokens": 2562,
       "latency_ms": 1598,
       "cost_usd": 0.00028876,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2440,
+      "completion_tokens": 122,
+      "reasoning_tokens": 28,
+      "finish_reason": "stop",
+      "upstream": "Together"
     },
     {
       "turn": 5,
@@ -450,7 +540,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -468,7 +557,6 @@
       },
       "source": "model",
       "thought": "70% MOVE: shadowball, 18% MOVE: suckerpunch, 7% MOVE: hex",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2323,
       "latency_ms": 537,
@@ -478,7 +566,12 @@
         "MOVE: shadowball": 0.7003099987390724,
         "MOVE: suckerpunch": 0.1770660864652481,
         "MOVE: uturn": 0.05748494185642969
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2323,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 6,
@@ -491,12 +584,17 @@
       },
       "source": "model",
       "thought": "Last mon: Primarina 21.9% vs their Dragapult 100%, which outspeeds and will likely KO me. Moonblast is 2x and my strongest hit—go all-in on the KO. If I survive, keep Moonblasting; Aria is resisted.",
-      "hidden_reasoning": "Primarina 21.9% HP, Torrent active. Dragapult outspeeds and likely KOs with anything. Moonblast super effective, boosted by Torrent? No—Torrent boosts Water only. Moonblast 95 BP vs Dragapult 2x weak. Dragapult likely faster and KOs. Best chance: Moonblast, hope to KO first? Dragapult moves first. Moonblast is the best damage; Draining Kiss weaker. Go Moonblast.",
       "note": "",
       "tokens": 2748,
       "latency_ms": 2193,
       "cost_usd": 0.00032683,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2575,
+      "completion_tokens": 173,
+      "reasoning_tokens": 94,
+      "finish_reason": "stop",
+      "upstream": "Together"
     }
   ]
 }

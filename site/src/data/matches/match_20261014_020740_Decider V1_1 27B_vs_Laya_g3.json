@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c5",
   "date": "20261014",
+  "status": "rated",
+  "rules_hash": "2242ef916d73a99e8ae697fe891ddf632ce90d73a0c13af96ba21618d0dc3a4d",
+  "tags": [],
   "players": [
     {
       "config_id": "pplx_decider_v1_1_27b",
@@ -38,6 +41,32 @@
   "turns": 8,
   "duration_seconds": 5.44,
   "void_reason": null,
+  "seed": "sodium,891be9f28eb4c1add958b3f1fd80744d",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,891be9f28eb4c1add958b3f1fd80744d\"}",
+    ">player p1 {\"name\":\"Decider V1.1 27B\",\"team\":\"Gholdengo||Leftovers|GoodasGold|FlashCannon,NastyPlot,ShadowBall,Recover|Modest|,,,32,2,32|N|||50|]Palafin||LifeOrb|ZerotoHero|Waterfall,FlipTurn,CloseCombat,AquaJet|Jolly|,32,,,2,32||||50|]Dragapult||ChoiceScarf|Infiltrator|DragonPulse,ShadowBall,Flamethrower,PhantomForce|Jolly|,,,32,2,32||||50|]Toxapex||LightClay|Regenerator|LightScreen,Recover,ToxicSpikes,Toxic|Calm|32,,17,,17,||||50|]Chandelure||Chandelurite|Infiltrator|Hex,FireBlast,WillOWisp,CalmMind|Modest|,,,32,2,32||||50|]Whimsicott||FocusSash|Prankster|Taunt,LeechSeed,GrassyTerrain,DazzlingGleam|Timid|32,,2,,,32||||50|\"}",
+    ">player p2 {\"name\":\"Laya\",\"team\":\"Rotom||Leftovers|Levitate|DoubleTeam,Discharge,RisingVoltage,Charge|Quirky|32,,,32,2,|N|||50|]Torkoal||Delphoxite|WhiteSmoke|Flamethrower,FlameCharge,Fissure,FireSpin|Quirky|32,32,,,2,||||50|]Torterra||Victreebelite|Overgrow|Trailblaze,Bulldoze,EnergyBall,Growth|Quirky|32,32,,,2,||||50|]Scrafty||Scraftinite|Intimidate|Trailblaze,Fling,ZenHeadbutt,Encore|Quirky|32,32,,,2,||||50|]Sinistcha|SinistchaMasterpiece|Tyranitarite|Heatproof|EnergyBall,RagePowder,Poltergeist,LifeDew|Quirky|32,32,,,2,|N|||50|]Simisear||BrightPowder|Blaze|BlazeKick,FlameCharge,Flamethrower,Fling|Quirky|32,32,,,2,||||50|\"}",
+    ">p1 team 3, 2, 1",
+    ">p2 team 3, 2, 1",
+    ">p1 move flamethrower",
+    ">p2 move trailblaze",
+    ">p1 move flamethrower",
+    ">p2 move trailblaze",
+    ">p1 move flamethrower",
+    ">p2 move trailblaze",
+    ">p2 switch 3",
+    ">p1 switch 3",
+    ">p2 move risingvoltage",
+    ">p1 move shadowball",
+    ">p2 move risingvoltage",
+    ">p2 switch 2",
+    ">p1 move nastyplot",
+    ">p2 move fissure",
+    ">p1 move nastyplot",
+    ">p2 move fissure",
+    ">p1 move shadowball",
+    ">p2 move flamethrower"
+  ],
   "log": [
     "|init|battle",
     "|gametype|singles",
@@ -144,6 +173,7 @@
     "|",
     "|win|Perplexity Decider V1.1 27B"
   ],
+  "reasoning_traces": 0,
   "decisions": [
     {
       "turn": 0,
@@ -156,12 +186,16 @@
       },
       "source": "model",
       "thought": "Lead: 51% BRING: torterra, 21% BRING: torkoal, 9% BRING: rotom\nPick 2: 48% BRING: torkoal, 16% BRING: scrafty, 14% BRING: sinistchamasterpiece\nPick 3: 46% BRING: rotom, 22% BRING: scrafty, 21% BRING: sinistchamasterpiece",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 5313,
       "latency_ms": 354,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 5313,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 0,
@@ -174,12 +208,16 @@
       },
       "source": "model",
       "thought": "Lead: 44% BRING: dragapult, 16% BRING: whimsicott, 13% BRING: palafin\nPick 2: 38% BRING: palafin, 23% BRING: gholdengo, 19% BRING: chandelure\nPick 3: 36% BRING: gholdengo, 32% BRING: chandelure, 19% BRING: whimsicott",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 5607,
       "latency_ms": 1417,
       "cost_usd": 0.00011214,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 5607,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -192,7 +230,6 @@
       },
       "source": "model",
       "thought": "51% MOVE: trailblaze, 12% MOVE: bulldoze, 10% MOVE: growth",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1889,
       "latency_ms": 42,
@@ -204,7 +241,12 @@
         "MOVE: growth": 0.1035,
         "SWITCH: torkoal": 0.0746,
         "SWITCH: rotom": 0.0972
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1889,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -217,7 +259,6 @@
       },
       "source": "model",
       "thought": "95% MOVE: flamethrower, 2% MOVE: dragonpulse, 1% MOVE: phantomforce",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1943,
       "latency_ms": 475,
@@ -229,7 +270,12 @@
         "MOVE: phantomforce": 0.014195649763625345,
         "SWITCH: palafin": 0.0074912690327296645,
         "SWITCH: gholdengo": 0.011274301596442713
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1943,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -242,7 +288,6 @@
       },
       "source": "model",
       "thought": "41% MOVE: trailblaze, 20% MOVE: bulldoze, 13% MOVE: growth",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1977,
       "latency_ms": 46,
@@ -254,7 +299,12 @@
         "MOVE: growth": 0.1323,
         "SWITCH: torkoal": 0.0766,
         "SWITCH: rotom": 0.0655
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1977,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -267,7 +317,6 @@
       },
       "source": "model",
       "thought": "98% MOVE: flamethrower, 1% SWITCH: palafin, 1% SWITCH: gholdengo",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1854,
       "latency_ms": 453,
@@ -276,7 +325,12 @@
         "MOVE: flamethrower": 0.9821490654394633,
         "SWITCH: palafin": 0.00894075054141397,
         "SWITCH: gholdengo": 0.008910184019122672
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1854,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -289,7 +343,6 @@
       },
       "source": "model",
       "thought": "39% MOVE: trailblaze, 17% MOVE: growth, 15% MOVE: energyball",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2052,
       "latency_ms": 45,
@@ -301,7 +354,12 @@
         "MOVE: growth": 0.1688,
         "SWITCH: torkoal": 0.0548,
         "SWITCH: rotom": 0.0876
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2052,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -314,7 +372,6 @@
       },
       "source": "model",
       "thought": "95% MOVE: flamethrower, 4% SWITCH: gholdengo, 2% SWITCH: palafin",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1934,
       "latency_ms": 489,
@@ -323,7 +380,12 @@
         "MOVE: flamethrower": 0.9479599013649381,
         "SWITCH: palafin": 0.01641427080342933,
         "SWITCH: gholdengo": 0.03562582783163269
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1934,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -336,7 +398,6 @@
       },
       "source": "model",
       "thought": "60% SWITCH: rotom, 40% SWITCH: torkoal",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1707,
       "latency_ms": 38,
@@ -344,7 +405,12 @@
       "probabilities": {
         "SWITCH: torkoal": 0.3961,
         "SWITCH: rotom": 0.6039
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1707,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -357,7 +423,6 @@
       },
       "source": "model",
       "thought": "32% MOVE: risingvoltage, 29% MOVE: discharge, 17% MOVE: charge",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1998,
       "latency_ms": 46,
@@ -368,7 +433,12 @@
         "MOVE: risingvoltage": 0.3238,
         "MOVE: charge": 0.1733,
         "SWITCH: torkoal": 0.0819
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1998,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -381,7 +451,6 @@
       },
       "source": "model",
       "thought": "48% SWITCH: gholdengo, 39% MOVE: flamethrower, 12% SWITCH: palafin",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2036,
       "latency_ms": 503,
@@ -390,7 +459,12 @@
         "MOVE: flamethrower": 0.39350692954421845,
         "SWITCH: palafin": 0.12343736460193931,
         "SWITCH: gholdengo": 0.48305570585384217
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2036,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -403,7 +477,6 @@
       },
       "source": "model",
       "thought": "47% MOVE: risingvoltage, 21% MOVE: discharge, 13% MOVE: doubleteam",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2116,
       "latency_ms": 48,
@@ -414,7 +487,12 @@
         "MOVE: risingvoltage": 0.4713,
         "MOVE: charge": 0.1269,
         "SWITCH: torkoal": 0.0618
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2116,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -427,7 +505,6 @@
       },
       "source": "model",
       "thought": "85% MOVE: shadowball, 13% MOVE: nastyplot, 1% MOVE: recover",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2286,
       "latency_ms": 504,
@@ -439,7 +516,12 @@
         "MOVE: recover": 0.010616146659439708,
         "SWITCH: palafin": 0.007563488266065414,
         "SWITCH: dragapult": 0.0031961536512038454
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2286,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -452,7 +534,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -470,7 +551,6 @@
       },
       "source": "model",
       "thought": "32% MOVE: fissure, 27% MOVE: flamecharge, 25% MOVE: firespin",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2171,
       "latency_ms": 48,
@@ -480,7 +560,12 @@
         "MOVE: flamecharge": 0.2699,
         "MOVE: fissure": 0.3205,
         "MOVE: firespin": 0.2535
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2171,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 6,
@@ -493,7 +578,6 @@
       },
       "source": "model",
       "thought": "59% MOVE: nastyplot, 19% MOVE: shadowball, 13% SWITCH: palafin",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2440,
       "latency_ms": 520,
@@ -505,7 +589,12 @@
         "MOVE: recover": 0.014912207574940191,
         "SWITCH: palafin": 0.1342083055992412,
         "SWITCH: dragapult": 0.02276675577202253
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2440,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 7,
@@ -518,7 +607,6 @@
       },
       "source": "model",
       "thought": "28% MOVE: fissure, 25% MOVE: firespin, 24% MOVE: flamethrower",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2256,
       "latency_ms": 50,
@@ -528,7 +616,12 @@
         "MOVE: flamecharge": 0.2324,
         "MOVE: fissure": 0.2803,
         "MOVE: firespin": 0.2513
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2256,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 7,
@@ -541,7 +634,6 @@
       },
       "source": "model",
       "thought": "65% MOVE: nastyplot, 15% MOVE: shadowball, 15% MOVE: flashcannon",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2526,
       "latency_ms": 517,
@@ -553,7 +645,12 @@
         "MOVE: recover": 0.010904233421795917,
         "SWITCH: palafin": 0.03368460717919452,
         "SWITCH: dragapult": 0.009035591621480456
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2526,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 8,
@@ -566,7 +663,6 @@
       },
       "source": "model",
       "thought": "39% MOVE: flamethrower, 22% MOVE: flamecharge, 21% MOVE: fissure",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2321,
       "latency_ms": 55,
@@ -576,7 +672,12 @@
         "MOVE: flamecharge": 0.2191,
         "MOVE: fissure": 0.2058,
         "MOVE: firespin": 0.1845
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2321,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 8,
@@ -589,7 +690,6 @@
       },
       "source": "model",
       "thought": "50% MOVE: shadowball, 21% MOVE: flashcannon, 21% MOVE: nastyplot",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2596,
       "latency_ms": 498,
@@ -601,7 +701,12 @@
         "MOVE: recover": 0.019497626141155504,
         "SWITCH: palafin": 0.04808330232676575,
         "SWITCH: dragapult": 0.01022328137755771
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2596,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     }
   ]
 }

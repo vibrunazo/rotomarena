@@ -1,10 +1,10 @@
 ---
-// Figure 2: tokens per decision against win rate, one point per model. Log x axis.
-import { allModels, isModel } from '../lib/data';
+// Figure 2: tokens per decision against win rate, one point per model, on the main leaderboard's rated games. Log x axis.
+import { boardModels, isModel, mainBoard } from '../lib/data';
 
 interface Props { caption?: string }
 const { caption } = Astro.props;
-const points = (await allModels()).filter((m) => isModel(m) && m.games > 0 && m.tokens_per_turn);
+const points = (await boardModels(mainBoard.id)).filter((m) => isModel(m) && m.games > 0 && m.tokens_per_turn);
 
 const W = 640, H = 340, L = 54, R = 20, T = 16, B = 46;
 const toks = points.map((m) => m.tokens_per_turn!);

@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c1",
   "date": "20261009",
+  "status": "rated",
+  "rules_hash": "688142898e811e676b47221044f1c52dc55e0bb37b755f6c1119f9fc20b79a89",
+  "tags": [],
   "players": [
     {
       "config_id": "gemma_4_31b",
@@ -205,6 +208,7 @@
     "|win|Gemma 4 31B",
     "|deinit"
   ],
+  "reasoning_traces": 13,
   "decisions": [
     {
       "turn": 0,
@@ -217,12 +221,16 @@
       },
       "source": "model",
       "thought": "Lead: 38% BRING: dragapult, 25% BRING: gholdengo, 22% BRING: aegislash\nPick 2: 55% BRING: gholdengo, 22% BRING: aegislash, 9% BRING: corviknight\nPick 3: 38% BRING: aegislash, 28% BRING: kingambit, 22% BRING: corviknight",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 5824,
       "latency_ms": 1308,
       "cost_usd": 0.000244608,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 5824,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 0,
@@ -235,12 +243,16 @@
       },
       "source": "model",
       "thought": "The opponent's team is heavily composed of Steel and Ghost types. Incineroar provides essential Fire coverage and Intimidate, while Palafin and Annihilape offer strong Fighting and Water pressure to break through the Steel core.",
-      "hidden_reasoning": "The opponent's team is extremely Steel-heavy (Aegislash, Corviknight, Gholdengo, Kingambit, Archaludon) and Ghost-heavy (Aegislash, Gholdengo, Dragapult).\nI need strong Fire and Fighting coverage. Incineroar is essential for Intimidate and Fire moves. Palafin provides strong Water/Fighting pressure. Annihilape is a great counter to the Steel/Ghost core with Rage Fist and Drain Punch.\nIncineroar leads to Fake Out and Intimidate the Steel types.\n\nDeciding factor: Matchup (Opponent is heavily Steel/Ghost).",
       "note": "",
       "tokens": 1958,
       "latency_ms": 6753,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1744,
+      "completion_tokens": 214,
+      "reasoning_tokens": 136,
+      "finish_reason": "stop"
     },
     {
       "turn": 1,
@@ -253,7 +265,6 @@
       },
       "source": "model",
       "thought": "44% MOVE: shadowball, 21% SWITCH: aegislash, 15% SWITCH: gholdengo",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1965,
       "latency_ms": 398,
@@ -265,7 +276,12 @@
         "MOVE: thunderbolt": 0.11,
         "SWITCH: gholdengo": 0.15,
         "SWITCH: aegislash": 0.21
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1965,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -278,12 +294,16 @@
       },
       "source": "model",
       "thought": "Dragapult is significantly faster than Incineroar. Fake Out is the standard lead play to break momentum, flinch the opponent, and provide a safe window to pivot or scout.",
-      "hidden_reasoning": "Dragapult is significantly faster than Incineroar. Fake Out is the standard lead play to break momentum, flinch the opponent, and provide a safe window to pivot or scout.\n\nDeciding factor: speed (Dragapult outspeeds everything, Fake Out is necessary).",
       "note": "",
       "tokens": 1799,
       "latency_ms": 4004,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1683,
+      "completion_tokens": 116,
+      "reasoning_tokens": 57,
+      "finish_reason": "stop"
     },
     {
       "turn": 2,
@@ -296,7 +316,6 @@
       },
       "source": "model",
       "thought": "44% MOVE: shadowball, 29% SWITCH: gholdengo, 27% SWITCH: aegislash",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1861,
       "latency_ms": 420,
@@ -305,7 +324,12 @@
         "MOVE: shadowball": 0.44,
         "SWITCH: gholdengo": 0.29,
         "SWITCH: aegislash": 0.27
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1861,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -318,12 +342,16 @@
       },
       "source": "model",
       "thought": "Dragapult is significantly faster and Incineroar cannot deal meaningful damage. Parting Shot allows a safe pivot to a better matchup while further reducing Dragapult's attack.",
-      "hidden_reasoning": "Dragapult is much faster than Incineroar and can hit hard with special moves. Parting Shot allows me to pivot to a better matchup while lowering Dragapult's attack (though it's already -1, it's still useful for the switch).\n\nDeciding factor: bad matchup to switch out of.",
       "note": "",
       "tokens": 1853,
       "latency_ms": 4365,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1726,
+      "completion_tokens": 127,
+      "reasoning_tokens": 68,
+      "finish_reason": "stop"
     },
     {
       "turn": 2,
@@ -336,12 +364,16 @@
       },
       "source": "model",
       "thought": "Incineroar is a poor matchup for Dragapult and cannot deal significant damage. Annihilape resists Dragapult's Ghost-type attacks and can threaten it with powerful moves.",
-      "hidden_reasoning": "Dragapult is currently at -2 Atk and -1 SpA due to Intimidate and Parting Shot. Annihilape is a strong counter to Dragapult, resisting its Ghost-type moves and threatening it with powerful Fighting or Ghost attacks.\n\nDeciding factor: bad matchup to switch out of (Incineroar cannot damage Dragapult effectively).",
       "note": "",
       "tokens": 1869,
       "latency_ms": 4540,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1731,
+      "completion_tokens": 138,
+      "reasoning_tokens": 77,
+      "finish_reason": "stop"
     },
     {
       "turn": 3,
@@ -354,7 +386,6 @@
       },
       "source": "model",
       "thought": "39% SWITCH: gholdengo, 34% SWITCH: aegislash, 27% MOVE: shadowball",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2031,
       "latency_ms": 471,
@@ -363,7 +394,12 @@
         "MOVE: shadowball": 0.27,
         "SWITCH: gholdengo": 0.39,
         "SWITCH: aegislash": 0.34
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2031,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -376,12 +412,16 @@
       },
       "source": "model",
       "thought": "Dragapult is faster, but Rage Fist is super effective and should deal massive damage to the frail Dragapult.",
-      "hidden_reasoning": "Opposing Dragapult is significantly faster than Annihilape and has a strong Ghost-type move (Shadow Ball). However, it has been hit by Parting Shot, reducing its Special Attack. Rage Fist is a strong Ghost-type move that hits Dragapult for super effective damage.\n\nDeciding factor: likely knockout. Rage Fist is super effective against Dragapult and should deal massive damage, potentially knocking it out or leaving it very low.",
       "note": "",
       "tokens": 1974,
       "latency_ms": 4595,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1835,
+      "completion_tokens": 139,
+      "reasoning_tokens": 93,
+      "finish_reason": "stop"
     },
     {
       "turn": 4,
@@ -394,7 +434,6 @@
       },
       "source": "model",
       "thought": "35% MOVE: steelbeam, 25% SWITCH: aegislash, 19% MOVE: poltergeist",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2204,
       "latency_ms": 436,
@@ -406,7 +445,12 @@
         "MOVE: steelbeam": 0.35,
         "SWITCH: dragapult": 0.08,
         "SWITCH: aegislash": 0.25
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2204,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -419,12 +463,16 @@
       },
       "source": "model",
       "thought": "Opposing Gholdengo is at 54% HP and is weak to Ghost-type moves. Rage Fist is super effective and should secure a likely knockout this turn.",
-      "hidden_reasoning": "Opposing Gholdengo is at 54% HP. Annihilape's Rage Fist is super effective against Steel/Ghost and has already dealt significant damage. A likely knockout is imminent with Rage Fist.\n\n<decision>\nMOVE: ragefist\n</decision>",
       "note": "",
       "tokens": 2004,
       "latency_ms": 3990,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1889,
+      "completion_tokens": 115,
+      "reasoning_tokens": 58,
+      "finish_reason": "stop"
     },
     {
       "turn": 4,
@@ -437,7 +485,6 @@
       },
       "source": "model",
       "thought": "69% SWITCH: aegislash, 31% SWITCH: dragapult",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2083,
       "latency_ms": 1144,
@@ -445,7 +492,12 @@
       "probabilities": {
         "SWITCH: dragapult": 0.31,
         "SWITCH: aegislash": 0.69
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2083,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -458,7 +510,6 @@
       },
       "source": "model",
       "thought": "38% MOVE: shadowball, 31% MOVE: sacredsword, 19% SWITCH: dragapult",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2217,
       "latency_ms": 438,
@@ -469,7 +520,12 @@
         "MOVE: swordsdance": 0.03,
         "MOVE: sacredsword": 0.31,
         "SWITCH: dragapult": 0.19
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2217,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -482,12 +538,16 @@
       },
       "source": "model",
       "thought": "Annihilape is in a bad matchup against Aegislash, as it cannot use Fighting moves and Rage Fist is resisted. Switching to Incineroar provides a safer pivot and Intimidate support.",
-      "hidden_reasoning": "Annihilape is at low HP (33.6%) and facing Aegislash. Aegislash is a Steel/Ghost type, making it immune to Fighting moves (Drain Punch, Bulk Up) and resistant to Ghost moves (Rage Fist). Annihilape is in a bad matchup and likely to be knocked out by a strong attack. Switching to Incineroar provides a safer pivot and Intimidate support.\n\nDeciding factor: bad matchup.",
       "note": "",
       "tokens": 2208,
       "latency_ms": 5404,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2046,
+      "completion_tokens": 162,
+      "reasoning_tokens": 97,
+      "finish_reason": "stop"
     },
     {
       "turn": 6,
@@ -500,7 +560,6 @@
       },
       "source": "model",
       "thought": "31% SWITCH: dragapult, 28% MOVE: sacredsword, 18% MOVE: kingsshield",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2223,
       "latency_ms": 472,
@@ -511,7 +570,12 @@
         "MOVE: swordsdance": 0.06,
         "MOVE: sacredsword": 0.28,
         "SWITCH: dragapult": 0.31
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2223,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 6,
@@ -524,12 +588,16 @@
       },
       "source": "model",
       "thought": "Aegislash is a bad matchup for Incineroar due to Shadow Ball. Parting Shot allows me to pivot to a safer teammate while lowering Aegislash's attack further.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2122,
       "latency_ms": 2617,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2061,
+      "completion_tokens": 61,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop"
     },
     {
       "turn": 6,
@@ -542,12 +610,16 @@
       },
       "source": "model",
       "thought": "Dragapult is a dangerous offensive threat and Incineroar is a poor matchup. Annihilape is at low HP and would likely be knocked out, making Palafin the safer switch-in to absorb a hit.",
-      "hidden_reasoning": "The opponent has Dragapult active, which is very fast and hits hard. Incineroar just used Parting Shot, but the prompt says \"Turn 6: Opposing Dragapult came in, Your Incineroar used Parting Shot\". Wait, the \"RECENT TURNS\" section says Turn 6 already happened. Let me re-read.\n\nTurn 6:\n- Opposing Dragapult came in\n- Your Incineroar used Parting Shot\n- Opposing Dragapult: atk -1, spa -1\n\nWait, the \"YOUR ACTIVE POKÉMON\" section says Incineroar is active. If Parting Shot was used, Incineroar should have switched out. However, the \"LEGAL ACTIONS\" only list switching to Palafin or Annihilape. This suggests Incineroar is still the active Pokémon (perhaps the turn sequence in \"RECENT TURNS\" is describing the *previous* turn's resolution, and now we are at the start of the *next* turn, but the turn number says Turn 6).\n\nActually, looking at the \"RECENT TURNS\" again:\nTurn 6:\n- Opposing Dragapult came in\n- Your Incineroar used Parting Shot\n- Opposing Dragapult: atk -1, spa -1\n\nIf Parting Shot was used, Incineroar must have switched. But the \"YOUR ACTIVE POKÉMON\" says Incineroar. This is a contradiction in the provided state. Let's look at the \"LEGAL ACTIONS\".\n1. SWITCH: palafin\n2. SWITCH: annihilape\n\nWait, if Incineroar is active, why are there only two switch options? Where are Gholdengo, Kingambit, and Garchomp? They are on the bench but not listed in legal actions. This is very strange.\n\nLet's re-examine the bench:\n- gholdengo\n- kingambit\n- palafin\n- garchomp\n- annihilape\n\nLegal actions:\n1. SWITCH: palafin\n2. SWITCH: annihilape\n\nThis implies the other three are unavailable for some reason, or the legal actions list is incomplete. But I must choose from the legal actions.\n\nDragapult is active. Incineroar is active. Dragapult is much faster. Incineroar is a bad matchup for Dragapult (Ghost moves hit Incineroar for neutral, but Dragapult is generally too fast and strong).\n\nBetween Palafin and Annihilape:\nAnnihilape is at 33.6% HP. Dragapult can likely OHKO it with Shadow Ball or Dragon-type moves.\nPalafin is at 100% HP. Palafin is a better switch-in to tank a hit, although Dragapult is still dangerous.\n\nWait, if Incineroar is active and I have to switch, Palafin is the safer choice. Annihilape is too low on health.\n\nDeciding factor: bad matchup/low HP. Annihilape is too frail right now. Palafin is the only viable switch.",
       "note": "",
       "tokens": 2752,
       "latency_ms": 20974,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2015,
+      "completion_tokens": 737,
+      "reasoning_tokens": 670,
+      "finish_reason": "stop"
     },
     {
       "turn": 7,
@@ -560,7 +632,6 @@
       },
       "source": "model",
       "thought": "35% SWITCH: aegislash, 26% MOVE: thunderbolt, 18% MOVE: shadowball",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2319,
       "latency_ms": 426,
@@ -571,7 +642,12 @@
         "MOVE: uturn": 0.18,
         "MOVE: thunderbolt": 0.26,
         "SWITCH: aegislash": 0.35
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2319,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 7,
@@ -584,12 +660,16 @@
       },
       "source": "model",
       "thought": "Dragapult has -1 Attack and -1 Special Attack from Parting Shot, significantly reducing its threat. Wave Crash deals massive damage and is the best way to pressure the opponent's fastest Pokémon.",
-      "hidden_reasoning": "The opponent's Dragapult has -1 Attack and -1 Special Attack from Incineroar's Parting Shot. Palafin is faster than most things but slower than Dragapult (122 vs 142). However, Dragapult's damage is currently neutered. Wave Crash deals massive damage, but Jet Punch provides priority. Flipturn allows for a pivot. Given the -1 stats, Palafin can afford to take a hit or pressure hard. Wave Crash is the strongest move and likely to put Dragapult in range of a KO or deal significant damage.\n\nDeciding factor: likely knockout/heavy damage.",
       "note": "",
       "tokens": 2276,
       "latency_ms": 6293,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2079,
+      "completion_tokens": 197,
+      "reasoning_tokens": 135,
+      "finish_reason": "stop"
     },
     {
       "turn": 8,
@@ -602,7 +682,6 @@
       },
       "source": "model",
       "thought": "36% SWITCH: dragapult, 29% MOVE: kingsshield, 21% MOVE: sacredsword",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2237,
       "latency_ms": 417,
@@ -613,7 +692,12 @@
         "MOVE: swordsdance": 0.03,
         "MOVE: sacredsword": 0.21,
         "SWITCH: dragapult": 0.36
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2237,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 8,
@@ -626,12 +710,16 @@
       },
       "source": "model",
       "thought": "Aegislash is likely in Blade Forme and at 56% HP, making it extremely frail. Wave Crash will guarantee a knockout regardless of its current form.",
-      "hidden_reasoning": "The opponent's Aegislash is at 56% HP and is Steel/Ghost. Palafin's Jet Punch is a priority move that deals decent damage, while Wave Crash deals massive damage but has recoil. Aegislash is likely in Blade Forme after taking the Wave Crash last turn, making it very frail. Jet Punch should be enough to secure a knockout or put it in range for others, but Wave Crash is a guaranteed KO. However, Aegislash might switch or use a move. Given the speed difference and Aegislash's current state, a strong attack is best.\n\nDeciding factor: likely knockout.",
       "note": "",
       "tokens": 2183,
       "latency_ms": 5976,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1996,
+      "completion_tokens": 187,
+      "reasoning_tokens": 131,
+      "finish_reason": "stop"
     },
     {
       "turn": 9,
@@ -644,7 +732,6 @@
       },
       "source": "model",
       "thought": "32% MOVE: shadowball, 31% MOVE: thunderbolt, 18% SWITCH: aegislash",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2233,
       "latency_ms": 406,
@@ -655,7 +742,12 @@
         "MOVE: uturn": 0.16,
         "MOVE: thunderbolt": 0.31,
         "SWITCH: aegislash": 0.18
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2233,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 9,
@@ -668,12 +760,16 @@
       },
       "source": "model",
       "thought": "Dragapult is faster than Palafin, but its Special Attack is currently lowered. Flipturn allows Palafin to deal damage while pivoting to a more favorable matchup, maintaining momentum.",
-      "hidden_reasoning": "Opposing Dragapult is at 63% HP and has -1 Atk and -1 SpA from a previous Parting Shot. Palafin is faster than most things but slower than Dragapult (122 vs 142). However, Dragapult's special attack is lowered. Jet Punch provides priority and chip, but Wave Crash is the heavy hitter. Flipturn allows a safe pivot to a better matchup like Incineroar or Gholdengo (though Gholdengo isn't in legal actions, Incineroar is).\n\nDeciding factor: Dragapult's lowered stats and Palafin's need to maintain momentum or secure a KO. Flipturn allows us to pivot to Incineroar to further weaken Dragapult or handle other threats. However, Dragapult is already weakened. Jet Punch is safe, but Flipturn is strategically superior for positioning.\n\nWait, looking at the legal actions, I can switch to Incineroar. Dragapult is fast and hits hard, but with -1 SpA, its Shadow Ball is significantly weakened. Flipturn is the best play to deal damage and pivot.\n\nActually, let's check if Wave Crash KOs. Dragapult has 75 Def. Palafin has 134 Atk. Wave Crash (120 BP) + Mystic Water (1.2x) vs 63% HP. It's likely a KO or very close. But Flipturn is safer.\n\nWait, the most consistent play to maintain tempo and potentially KO or pivot is Flipturn.\n\nActually, Jet Punch is priority. But Dragapult is at 63%. Wave Crash is the most likely to KO.\n\nLet's reconsider: Dragapult is faster. If I use Wave Crash and don't KO, I take a hit. If I use Flipturn, I deal damage and switch.\n\nDeciding factor: Momentum/Pivot.",
       "note": "",
       "tokens": 2462,
       "latency_ms": 14065,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1988,
+      "completion_tokens": 474,
+      "reasoning_tokens": 415,
+      "finish_reason": "stop"
     },
     {
       "turn": 9,
@@ -686,12 +782,16 @@
       },
       "source": "model",
       "thought": "Dragapult is faster than Palafin and can easily knock it out with Shadow Ball. Incineroar is the best switch-in to resist Ghost-type attacks and provide Intimidate support.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2010,
       "latency_ms": 2570,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1946,
+      "completion_tokens": 64,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop"
     },
     {
       "turn": 10,
@@ -704,7 +804,6 @@
       },
       "source": "model",
       "thought": "56% MOVE: shadowball, 44% SWITCH: aegislash",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2133,
       "latency_ms": 527,
@@ -712,7 +811,12 @@
       "probabilities": {
         "MOVE: shadowball": 0.56,
         "SWITCH: aegislash": 0.44
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2133,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 10,
@@ -725,12 +829,16 @@
       },
       "source": "model",
       "thought": "Dragapult is at 42% HP and Incineroar can likely survive a Shadow Ball. Flare Blitz is a likely knockout.",
-      "hidden_reasoning": "The opponent's Dragapult is at 42% HP and has -1 Attack. Incineroar is active. Dragapult is much faster than Incineroar. Dragapult's Shadow Ball is a threat, but Incineroar has decent bulk. Flare Blitz will likely knock out Dragapult, but Dragapult moves first. Parting Shot allows a safe switch to a counter. However, Dragapult is low enough that a strong hit or a strategic pivot is key.\n\nDeciding factor: Dragapult's low HP and speed. Flare Blitz is a likely knockout if Incineroar survives the hit.\n\nWait, Dragapult is Ghost/Dragon. Shadow Ball hits Incineroar for neutral damage. Flare Blitz is neutral.\nIf I use Flare Blitz, I might KO it. If I use Parting Shot, I bring in a better matchup (like Gholdengo or Kingambit).\nActually, Dragapult's Shadow Ball at 42% HP might not be enough to OHKO Incineroar.\nLet's check: Dragapult SPA 100, Incineroar SPD 156. Shadow Ball is likely not an OHKO.\nFlare Blitz is a likely knockout.\n\nWait, I have Gholdengo and Kingambit on the bench.\nIf I Parting Shot, I can bring in Gholdengo to resist Ghost moves or Kingambit to hit hard.\nBut Dragapult is at 42%. Flare Blitz is the most direct way to remove it.\n\nActually, looking at the legal actions, I can't switch to Gholdengo or Kingambit directly?\nWait, the legal actions are:\n1. fakeout\n2. partingshot\n3. flareblitz\n4. willowisp\n5. SWITCH: palafinhero\n6. SWITCH: annihilape\n\nWait, why can't I switch to Gholdengo or Kingambit?\nAh, the prompt says \"YOUR BENCH\" includes Gholdengo and Kingambit, but the \"LEGAL ACTIONS\" only list Palafin and Annihilape. This is strange. I must stick to the LEGAL ACTIONS provided.\n\nBetween the legal actions:\nFlare Blitz is the best bet for a knockout.\nParting Shot is safe but doesn't kill.\nFake Out is for flinching, but Dragapult is too fast (unless it's a switch-in, but it's already active). Fake Out only works on the turn a Pokemon enters. Dragapult is already active.\n\nTherefore, Flare Blitz is the best offensive move.\n\nWait, is Dragapult faster? Yes, 142 vs 82.\nWill Flare Blitz KO? Yes, 120 BP Fire move vs 75 Def Dragapult.\nWill Incineroar survive Shadow Ball? Yes, usually.\n\nDecision: Flare Blitz.",
       "note": "",
       "tokens": 2713,
       "latency_ms": 20073,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2039,
+      "completion_tokens": 674,
+      "reasoning_tokens": 623,
+      "finish_reason": "stop"
     },
     {
       "turn": 11,
@@ -743,7 +851,6 @@
       },
       "source": "model",
       "thought": "80% SWITCH: aegislash, 20% MOVE: shadowball",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2230,
       "latency_ms": 433,
@@ -751,7 +858,12 @@
       "probabilities": {
         "MOVE: shadowball": 0.2,
         "SWITCH: aegislash": 0.8
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2230,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 11,
@@ -764,12 +876,16 @@
       },
       "source": "model",
       "thought": "Dragapult is at 7% HP, and Flare Blitz will easily secure the knockout.",
-      "hidden_reasoning": "The opponent's Dragapult is at 7% HP. Incineroar is active. Any attacking move will likely knock out Dragapult. Flare Blitz is a guaranteed KO. Parting Shot is unnecessary since Dragapult is nearly fainted.\n\nDeciding factor: a likely knockout.",
       "note": "",
       "tokens": 2190,
       "latency_ms": 3616,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2087,
+      "completion_tokens": 103,
+      "reasoning_tokens": 62,
+      "finish_reason": "stop"
     },
     {
       "turn": 11,
@@ -782,14 +898,18 @@
       },
       "source": "model",
       "thought": "100% SWITCH: dragapult",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
       "cost_usd": 0.0,
       "probabilities": {
         "SWITCH: dragapult": 1.0
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 12,
@@ -802,7 +922,6 @@
       },
       "source": "model",
       "thought": "66% MOVE: uturn, 23% MOVE: shadowball, 8% MOVE: thunderbolt",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2370,
       "latency_ms": 428,
@@ -812,7 +931,12 @@
         "MOVE: dragondarts": 0.03,
         "MOVE: uturn": 0.66,
         "MOVE: thunderbolt": 0.08
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2370,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 12,
@@ -825,12 +949,16 @@
       },
       "source": "model",
       "thought": "Dragapult is at 7% HP and is extremely frail. Any attacking move from Incineroar, including Flare Blitz, will easily secure the knockout.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2151,
       "latency_ms": 2453,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2096,
+      "completion_tokens": 55,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop"
     }
   ]
 }

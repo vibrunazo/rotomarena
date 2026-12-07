@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c5",
   "date": "20261014",
+  "status": "rated",
+  "rules_hash": "2242ef916d73a99e8ae697fe891ddf632ce90d73a0c13af96ba21618d0dc3a4d",
+  "tags": [],
   "players": [
     {
       "config_id": "pplx_decider_v1_1_27b",
@@ -38,6 +41,26 @@
   "turns": 4,
   "duration_seconds": 27.95,
   "void_reason": null,
+  "seed": "sodium,f2bc873dee3214f4aaf4da8a66e79c91",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,f2bc873dee3214f4aaf4da8a66e79c91\"}",
+    ">player p1 {\"name\":\"Decider V1.1 27B\",\"team\":\"Gholdengo||Leftovers|GoodasGold|FlashCannon,NastyPlot,ShadowBall,Recover|Modest|,,,32,2,32|N|||50|]Palafin||LifeOrb|ZerotoHero|Waterfall,FlipTurn,CloseCombat,AquaJet|Jolly|,32,,,2,32||||50|]Dragapult||ChoiceScarf|Infiltrator|DragonPulse,ShadowBall,Flamethrower,PhantomForce|Jolly|,,,32,2,32||||50|]Toxapex||LightClay|Regenerator|LightScreen,Recover,ToxicSpikes,Toxic|Calm|32,,17,,17,||||50|]Chandelure||Chandelurite|Infiltrator|Hex,FireBlast,WillOWisp,CalmMind|Modest|,,,32,2,32||||50|]Whimsicott||FocusSash|Prankster|Taunt,LeechSeed,GrassyTerrain,DazzlingGleam|Timid|32,,2,,,32||||50|\"}",
+    ">player p2 {\"name\":\"GLM 5.3 Flash\",\"team\":\"Garchomp||LifeOrb|RoughSkin|SwordsDance,Earthquake,ScaleShot,FireFang|Jolly|,32,,,2,32||||50|]Dragapult||FocusSash|Infiltrator|DragonDarts,Uturn,WillOWisp,Thunderbolt|Jolly|,32,,2,,32||||50|]Kingambit||BlackGlasses|SupremeOverlord|SwordsDance,SuckerPunch,KowtowCleave,IronHead|Adamant|32,32,,,2,||||50|]Gholdengo||Leftovers|GoodasGold|NastyPlot,MakeItRain,ShadowBall,Recover|Timid|2,,,32,,32|N|||50|]Primarina||MysticWater|Torrent|CalmMind,Moonblast,SparklingAria,Protect|Modest|32,,,32,2,||||50|]Arcanine||LumBerry|Intimidate|FlareBlitz,ExtremeSpeed,WillOWisp,MorningSun|Jolly|32,32,,,,2||||50|\"}",
+    ">p1 team 3, 5, 2",
+    ">p2 team 1, 4, 5",
+    ">p1 move dragonpulse",
+    ">p2 move scaleshot",
+    ">p1 switch 3",
+    ">p1 move waterfall",
+    ">p2 move earthquake",
+    ">p1 switch 2",
+    ">p2 switch 2",
+    ">p1 move fireblast mega",
+    ">p2 move shadowball",
+    ">p2 switch 3",
+    ">p1 move willowisp",
+    ">p2 move sparklingaria"
+  ],
   "log": [
     "|init|battle",
     "|gametype|singles",
@@ -127,6 +150,7 @@
     "|",
     "|win|GLM 5.3 Flash"
   ],
+  "reasoning_traces": 6,
   "decisions": [
     {
       "turn": 0,
@@ -139,12 +163,16 @@
       },
       "source": "model",
       "thought": "Lead: 35% BRING: dragapult, 31% BRING: whimsicott, 12% BRING: palafin\nPick 2: 29% BRING: chandelure, 24% BRING: palafin, 19% BRING: gholdengo\nPick 3: 39% BRING: palafin, 26% BRING: whimsicott, 19% BRING: toxapex",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 5613,
       "latency_ms": 1511,
       "cost_usd": 0.00011226,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 5613,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 0,
@@ -157,12 +185,17 @@
       },
       "source": "model",
       "thought": "Opponent has Gholdengo, Palafin, Dragapult, Toxapex, Chandelure, Whimsicott. Plan: lead Garchomp—EQ hits their Gholdengo/Chandelure hard. Gholdengo (Good as Gold) blocks status and handles Toxapex/Whimsicott with Make It Rain/Shadow Ball. Primarina resists Chandelure's fire and checks Palafin with Moonblast. Watch their Dragapult speed—likely outspeeds most of mine.",
-      "hidden_reasoning": "Choose 3. Opponent: Gholdengo, Palafin, Dragapult, Toxapex, Chandelure, Whimsicott. My team: Garchomp, Dragapult, Kingambit, Gholdengo, Primarina, Arcanine.\n\nGood core: Gholdengo (blocks status, handles Toxapex? Toxapex resists... Gholdengo Make It Rain hits Toxapex neutrally? Steel vs Poison/Water: steel resisted by water? No, steel is neutral vs water, resisted vs poison — so resisted overall? Steel vs Poison = 0.5, vs Water = 0.5 → 0.25 total. Bad. Shadowball neutral. Hmm.\n\nKingambit strong vs Gholdengo, Chandelure (Sucker Punch), Whimsicott. Weak to Chandelure fire? Kingambit resists fire? Steel weak to fire, dark neutral → 0.5x? Fire vs Steel 2x, vs Dark 1x → 2x total. Actually Dark/Steel: fire 2x. Chandelure threatens Kingambit.\n\nPrimarina handles Chandelure? Water/Fairy resists fire. Good vs Chandelure, Palafin? Palafin water vs water fine.\n\nGarchomp: earthquake hits Gholdengo? Gholdengo levitates? No, Good as Gold only blocks status; Gholdengo is grounded, Earthquake hits. Garchomp EQ hits Chandelure, Gholdengo hard. Fire Fang for Whimsicott? Whimsicott resists? Grass resists ground? No, ground neutral vs grass? Ground vs Grass = 0.5. EQ weak vs Whimsicott (also fairy... grass/fairy: ground 0.5). Fire Fang hits Whimsicott 2x? Fire vs Grass 2x, vs Fairy 0.5 → neutral.\n\nBring: Garchomp lead, Gholdengo, Primarina? Or Kingambit for Gholdengo. Opponent Gholdengo blocks status; my Kingambit Kowtow hits it. Chandelure threatens Kingambit though.\n\nI'll bring Garchomp, Gholdengo, Primarina. Gholdengo handles Toxapex? Not great. Primarina handles Chandelure and Palafin (Moonblast vs Palafin). Garchomp EQ for Gholdengo/Chandelure.\n\nAlternatively Kingambit over Primarina for Gholdengo counter. But Chandelure counters Kingambit. Primarina seems solid. Lead Garchomp.",
       "note": "",
       "tokens": 2495,
       "latency_ms": 5852,
       "cost_usd": 0.00061435,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1809,
+      "completion_tokens": 686,
+      "reasoning_tokens": 548,
+      "finish_reason": "stop",
+      "upstream": "Venice"
     },
     {
       "turn": 1,
@@ -175,7 +208,6 @@
       },
       "source": "model",
       "thought": "88% MOVE: dragonpulse, 5% MOVE: shadowball, 4% MOVE: phantomforce",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1962,
       "latency_ms": 473,
@@ -187,7 +219,12 @@
         "MOVE: phantomforce": 0.03690633590876985,
         "SWITCH: chandelure": 0.011539779211388553,
         "SWITCH: palafin": 0.011321383283581931
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1962,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -200,12 +237,17 @@
       },
       "source": "model",
       "thought": "Lead Garchomp vs Dragapult. Scaleshot is SE and multi-hit—likely KO or big damage. Dragapult may outspeed and hit first; Garchomp is frail-ish but Life Orb scaleshot should threaten it. Keep Gholdengo for their Gholdengo/Toxapex/Whimsicott; Primarina for Chandelure/Palafin. Watch for Dragapult's speed tier and moves.",
-      "hidden_reasoning": "Scaleshot hits Dragapult hard (SE, 2-5 hits). EQ can't touch Dragapult. Use scaleshot.",
       "note": "",
       "tokens": 2121,
       "latency_ms": 2997,
       "cost_usd": 0.0003654,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1986,
+      "completion_tokens": 135,
+      "reasoning_tokens": 22,
+      "finish_reason": "stop",
+      "upstream": "Friendli"
     },
     {
       "turn": 1,
@@ -218,7 +260,6 @@
       },
       "source": "model",
       "thought": "81% SWITCH: palafin, 19% SWITCH: chandelure",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1780,
       "latency_ms": 525,
@@ -226,7 +267,12 @@
       "probabilities": {
         "SWITCH: chandelure": 0.19300919452951312,
         "SWITCH: palafin": 0.806990805470487
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1780,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -239,7 +285,6 @@
       },
       "source": "model",
       "thought": "45% MOVE: waterfall, 31% MOVE: closecombat, 17% MOVE: aquajet",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2098,
       "latency_ms": 481,
@@ -250,7 +295,12 @@
         "MOVE: closecombat": 0.3128562790565136,
         "MOVE: aquajet": 0.1654544855324152,
         "SWITCH: chandelure": 0.024570275828258912
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2098,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -263,12 +313,17 @@
       },
       "source": "model",
       "thought": "Garchomp nearly dead (27 HP) but +1 Spe, outspeeds Palafin. Palafin Zero form is weak; opponent will likely switch to trigger Hero Form. EQ hits whatever comes in (SE on Gholdengo/Toxapex). Risk: Jet Punch priority could KO Garchomp if Palafin stays. After this, Garchomp is sac material; keep Gholdengo for their Gholdengo/Toxapex, Primarina for Chandelure/Palafin-Hero.",
-      "hidden_reasoning": "Palafin Zero form just came in. It will likely switch out to transform to Hero form. Garchomp at 27 HP is very frail. Palafin Zero is weak; EQ could KO? Zero form Palafin is weak physically. EQ from 182 Atk Life Orb vs ~190 HP Palafin Zero (low Def) — likely big damage, maybe KO. But Palafin will likely switch to activate Hero form. If it stays, EQ KOs probably. If it switches, we get free hit on incoming mon.\n\nGarchomp at 27 HP is nearly dead. Better to switch out to preserve? But Garchomp at 27 can still EQ. Palafin Zero form: Atk 81-134 base... actually Palafin Zero has terrible stats. Palafin likely switches. If we EQ and it switches, we hit the switch-in (Ground hits Gholdengo SE, Toxapex, Chandelure immune? Chandelure is Ghost/Fire — Ground neutral. Whimsicott takes neutral... actually Grass resists Ground? No, Grass is not resistant to Ground. Ground hits Whimsicott neutral, Toxapex SE, Gholdengo SE).\n\nRisk: Palafin stays and attacks? Zero form Palafin is weak. Wave Hit? It might use Jet Punch priority. Garchomp at 27 HP could die to Jet Punch priority. Jet Punch BP 40 priority +1, from Zero form Atk ~100ish, not boosted — maybe ~40-60 damage? Garchomp has 27 HP, could die. Hmm.\n\nAlternatively switch to Primarina to scout. But Garchomp with +1 Spe and SD could be useful... at 27 HP it's nearly dead anyway. Actually keeping Garchomp in risks death to Jet Punch. But EQ likely forces or KOs.\n\nPalafin Zero form stats: it's weak; opponent will almost certainly switch to transform. EQ hits switch-in. If switch-in is Gholdengo, EQ does big damage. If Toxapex, EQ 2HKO maybe.\n\nI'll EQ. If Palafin stays, EQ likely KOs Zero form (Def 82-136, HP 175-207; EQ from 182 Atk LO: ~2x level... roughly 150-200 damage, likely KO).\n\nNotes: record Palafin will transform on switch; Garchomp nearly dead.",
       "note": "",
       "tokens": 2895,
       "latency_ms": 7215,
       "cost_usd": 0.00065615,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2261,
+      "completion_tokens": 634,
+      "reasoning_tokens": 506,
+      "finish_reason": "stop",
+      "upstream": "Venice"
     },
     {
       "turn": 2,
@@ -281,7 +336,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -299,12 +353,17 @@
       },
       "source": "model",
       "thought": "Trade: my Garchomp took out Dragapult and Palafin (both fainted). I have Gholdengo + Primarina left; opponent has 1 unrevealed from Gholdengo/Toxapex/Chandelure/Whimsicott. Gholdengo is the safer pivot: Good as Gold blocks status, Make It Rain hits Toxapex/Gholdengo, Shadow Ball hits Chandelure/Whimsicott. Primarina saved for Chandelure/Palafin-like threats. Watch their Gholdengo speed (up to 149, ties mine).",
-      "hidden_reasoning": "Garchomp fainted, Palafin fainted. Opponent has 1 more to bring from gholdengo, toxapex, chandelure, whimsicott. I have Gholdengo and Primarina left. Opponent will send in their last Pokémon. Which to switch in? Gholdengo is immune to toxic/status, good vs Toxapex/Whimsicott. Primarina good vs Chandelure. Unknown which comes in. Gholdengo is safer generally—Make It Rain hits Toxapex, Gholdengo; Shadow Ball hits Chandelure/Whimsicott. Gholdengo blocks status. Switch Gholdengo.",
       "note": "",
       "tokens": 2497,
       "latency_ms": 3564,
       "cost_usd": 0.0004743,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2212,
+      "completion_tokens": 285,
+      "reasoning_tokens": 140,
+      "finish_reason": "stop",
+      "upstream": "Venice"
     },
     {
       "turn": 3,
@@ -317,7 +376,6 @@
       },
       "source": "model",
       "thought": "82% MOVE: fireblast [MEGA], 13% MOVE: hex [MEGA], 3% MOVE: calmmind [MEGA]",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2438,
       "latency_ms": 860,
@@ -331,7 +389,12 @@
         "MOVE: willowisp [MEGA]": 0.0018155138199702342,
         "MOVE: calmmind": 0.0020890099709208083,
         "MOVE: calmmind [MEGA]": 0.029069199737172948
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2438,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -344,12 +407,17 @@
       },
       "source": "model",
       "thought": "Opponent's last Pokémon is Chandelure (all 3 of their picks seen). I have Gholdengo + Primarina vs their Chandelure. Gholdengo outspeeds (149 vs max 145). Shadow Ball is SE; Make It Rain resisted. Try to KO now; if it survives, Primarina can clean it up (resists Fire, Moonblast SE). Good as Gold blocks any status attempts.",
-      "hidden_reasoning": "Chandelure is Ghost/Fire. Shadow Ball is SE (Ghost hits Ghost). Gholdengo outspeeds (149 vs max 145). Shadow Ball likely does big damage. Make It Rain is resisted. Shadow Ball is the play. Chandelure could Shadow Ball back but Gholdengo has Good as Gold... no, that's status only. Chandelure's SpA is high; Shadow Ball could hurt Gholdengo. But Gholdengo SpD 111, HP 164. Shadow Ball from Chandelure (SE, 2x? Ghost vs Steel/Ghost: Ghost is neutral vs Steel, SE vs Ghost → 2x). Could do significant damage. But my Shadow Ball first, outspeeding, likely KOs or heavily damages. Chandelure max SpA 216, Shadow Ball 80 BP, 2x vs 164 HP/111 SpD — roughly 60-70%? My Shadow Ball: 185 SpA, 80 BP, 2x vs ~150 HP/~127 SpD — similar. Risky but I outspeed. Alternatively switch Primarina who resists fire and is immune... Primarina resists Fire but Chandelure's Shadow Ball hits neutrally; Primarina SpD 138. Shadow Ball 2x on Gholdengo is scary. But trading damage favors me since I'm at full and they have only Chandelure + one more (they brought 3: Dragapult, Palafin, Chandelure — all seen! So Chandelure is their last Pokémon). Wait: \"The opponent brought 3 of the 6 it showed at team preview: all have been seen.\" So opponent has only Chandelure left! I have Gholdengo + Primarina. Shadow Ball to try to KO; if not, they hit me, then finish. Actually just Shadow Ball now.",
       "note": "",
       "tokens": 3064,
       "latency_ms": 5921,
       "cost_usd": 0.00063355,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2567,
+      "completion_tokens": 497,
+      "reasoning_tokens": 389,
+      "finish_reason": "stop",
+      "upstream": "Venice"
     },
     {
       "turn": 3,
@@ -362,7 +430,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -380,7 +447,6 @@
       },
       "source": "model",
       "thought": "58% MOVE: willowisp, 23% MOVE: hex, 11% MOVE: fireblast",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2380,
       "latency_ms": 499,
@@ -390,7 +456,12 @@
         "MOVE: fireblast": 0.10942213512766774,
         "MOVE: willowisp": 0.5775599667141433,
         "MOVE: calmmind": 0.082213598069098
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2380,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -403,12 +474,17 @@
       },
       "source": "model",
       "thought": "Chandelure at 1% — any attack KOs it. Sparkling Aria is SE and guaranteed KO; Moonblast is resisted. I win the match this turn. Primarina is full HP with Mystic Water. Nothing else to plan — just finish it.",
-      "hidden_reasoning": "Chandelure at 1% HP. Sparkling Aria is SE and will KO. Moonblast is resisted but still likely KOs at 1%. Sparkling Aria is safest.",
       "note": "",
       "tokens": 2696,
       "latency_ms": 1815,
       "cost_usd": 0.00044395,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2583,
+      "completion_tokens": 113,
+      "reasoning_tokens": 39,
+      "finish_reason": "stop",
+      "upstream": "Venice"
     }
   ]
 }

@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c4",
   "date": "20261011",
+  "status": "rated",
+  "rules_hash": "f1ab5184c951f5d1e6d57678759a2bcbf5042de84ec6f4d987884946310d407d",
+  "tags": [],
   "players": [
     {
       "config_id": "jev_1_13",
@@ -152,6 +155,7 @@
     "|win|Muse Spark 1.3",
     "|deinit"
   ],
+  "reasoning_traces": 9,
   "decisions": [
     {
       "turn": 0,
@@ -164,12 +168,16 @@
       },
       "source": "model",
       "thought": "Lead: 30% BRING: dragapult, 27% BRING: aegislash, 26% BRING: gholdengo\nPick 2: 58% BRING: gholdengo, 16% BRING: aegislash, 12% BRING: kingambit\nPick 3: 39% BRING: aegislash, 25% BRING: corviknight, 24% BRING: kingambit",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 6532,
       "latency_ms": 1270,
       "cost_usd": 0.000274344,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 6532,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 0,
@@ -182,12 +190,17 @@
       },
       "source": "model",
       "thought": "Opponent is Steel/Ghost heavy with fast Dragapult as the speed threat. Incineroar is mandatory for Intimidate plus Flare Blitz into steels, Garchomp gives fast Earthquake, Kingambit gives Dark resist plus Sucker Punch priority for ghosts.",
-      "hidden_reasoning": "Evaluating team matchup and coverage to select three Pokemon against a steel-heavy opponent in singles.Locking Incineroar as core utility and weighing Primarina versus Dragonite for speed and type coverage.Shifting from Primarina to Kingambit for Ghost resistance and priority against Dragapult.",
       "note": "",
       "tokens": 3813,
       "latency_ms": 18288,
       "cost_usd": 0.0005914,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1712,
+      "completion_tokens": 2101,
+      "reasoning_tokens": 1938,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 1,
@@ -200,7 +213,6 @@
       },
       "source": "model",
       "thought": "24% SWITCH: aegislash, 22% SWITCH: gholdengo, 21% MOVE: thunderbolt",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1664,
       "latency_ms": 466,
@@ -212,7 +224,12 @@
         "MOVE: thunderbolt": 0.21,
         "SWITCH: gholdengo": 0.22,
         "SWITCH: aegislash": 0.24
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1664,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -225,12 +242,17 @@
       },
       "source": "model",
       "thought": "Fake Out is useless into Ghost immunity and Dragapult is much faster, so we can't trade favorably.\nParting Shot lowers its offenses and pivots out to preserve Incineroar.",
-      "hidden_reasoning": "Analyzing Pokémon type matchups and move effectiveness to determine the optimal first turn action.Evaluating Parting Shot pivot timing and switch-in options against Dragapult's possible moves.",
       "note": "",
       "tokens": 2349,
       "latency_ms": 8459,
       "cost_usd": 0.0003328,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1370,
+      "completion_tokens": 979,
+      "reasoning_tokens": 870,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 1,
@@ -243,12 +265,17 @@
       },
       "source": "model",
       "thought": "We must switch after Parting Shot. Kingambit is 4x weak to Aegislash's likely Sacred Sword and is our best answer to Dragapult. Garchomp avoids that bad matchup and threatens super-effective Earthquake.",
-      "hidden_reasoning": "Evaluating legal switch options after Parting Shot forced a switch, with opponent's Aegislash at -1 attack.Comparing Garchomp and Kingambit switch matchups against a debuffed Aegislash with an unknown bench slot.Evaluating type matchups and contact risks for Garchomp versus Kingambit against a debuffed Aegislash.",
       "note": "",
       "tokens": 3277,
       "latency_ms": 14418,
       "cost_usd": 0.000526,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1294,
+      "completion_tokens": 1983,
+      "reasoning_tokens": 1818,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 2,
@@ -261,7 +288,6 @@
       },
       "source": "model",
       "thought": "32% SWITCH: dragapult, 25% SWITCH: gholdengo, 21% MOVE: kingsshield",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1855,
       "latency_ms": 455,
@@ -273,7 +299,12 @@
         "MOVE: sacredsword": 0.09,
         "SWITCH: gholdengo": 0.25,
         "SWITCH: dragapult": 0.32
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1855,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -286,12 +317,17 @@
       },
       "source": "model",
       "thought": "We move first with Garchomp, but Earthquake won't knock out Shield-form Aegislash and risks a King's Shield Attack drop. Swords Dance beats King's Shield and Aegislash at -1 can't knock us out.",
-      "hidden_reasoning": "Following the Pokémon battle response format rules and selecting the single best action based on speed, knockout, or matchup.Evaluating the mega evolution and move choice against the opponent's active Aegislash and hidden team.Assessing Swords Dance versus Protect [MEGA] to scout King's Shield while preserving the speed advantage.Evaluating Mega evolution timing against Dragapult speed and Aegislash coverage while weighing Incineroar and Kingambit switches.",
       "note": "",
       "tokens": 4296,
       "latency_ms": 21954,
       "cost_usd": 0.0007061,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1531,
+      "completion_tokens": 2765,
+      "reasoning_tokens": 2583,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 3,
@@ -304,7 +340,6 @@
       },
       "source": "model",
       "thought": "38% MOVE: dragondarts, 20% SWITCH: gholdengo, 19% MOVE: shadowball",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1912,
       "latency_ms": 412,
@@ -316,7 +351,12 @@
         "MOVE: thunderbolt": 0.01,
         "SWITCH: gholdengo": 0.2,
         "SWITCH: aegislash": 0.16
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1912,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -329,12 +369,17 @@
       },
       "source": "model",
       "thought": "Garchomp is at +2 and Dragon Claw is super effective and should knock out frail Dragapult. Staying non-Mega preserves speed to try to move first, since Mega Garchomp is slower. This speed and likely knockout is the deciding factor.",
-      "hidden_reasoning": "Reviewing Pokémon battle rules and deciding on a single best turn action within format constraints.Evaluating mega evolution and move choice against speed uncertainty and opponent switch risk.Assessing Mega Evolution speed penalty versus guaranteed KO and preserving it for the Aegislash matchup.Evaluating Earthquake over Dragon Claw to cover a potential Aegislash switch while weighing Mega speed loss against KO certainty.Comparing Dragon Claw's guaranteed KO on Dragapult against Earthquake's coverage for a potential Aegislash switch.",
       "note": "",
       "tokens": 5223,
       "latency_ms": 31981,
       "cost_usd": 0.0008846,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1600,
+      "completion_tokens": 3623,
+      "reasoning_tokens": 3420,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 3,
@@ -347,7 +392,6 @@
       },
       "source": "model",
       "thought": "54% SWITCH: aegislash, 46% SWITCH: gholdengo",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1616,
       "latency_ms": 412,
@@ -355,7 +399,12 @@
       "probabilities": {
         "SWITCH: gholdengo": 0.46,
         "SWITCH: aegislash": 0.54
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1616,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -368,7 +417,6 @@
       },
       "source": "model",
       "thought": "41% MOVE: sacredsword, 28% SWITCH: gholdengo, 21% MOVE: shadowball",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1907,
       "latency_ms": 476,
@@ -379,7 +427,12 @@
         "MOVE: swordsdance": 0.01,
         "MOVE: sacredsword": 0.41000000000000003,
         "SWITCH: gholdengo": 0.28
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1907,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -392,12 +445,17 @@
       },
       "source": "model",
       "thought": "Garchomp is faster than Aegislash and already at +2 Attack. It is low HP and will likely faint to retaliation, so Mega Earthquake now for maximum damage is best.",
-      "hidden_reasoning": "Evaluating speed and knockout potential to pick one legal action within the required format.Assessing remaining opponent options and current HP to choose the next legal move.Evaluating damage versus Aegislash's shield defense and comparing mega evolution with switching options.Assessing move order and damage tradeoffs for Mega Garchomp versus Aegislash while weighing switch options.",
       "note": "",
       "tokens": 4447,
       "latency_ms": 19098,
       "cost_usd": 0.0007281,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1613,
+      "completion_tokens": 2834,
+      "reasoning_tokens": 2676,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 4,
@@ -410,12 +468,17 @@
       },
       "source": "model",
       "thought": "Aegislash is at 1% in Blade form and knows Sacred Sword. Kingambit is 4x weak to Fighting and would risk an OHKO, while Incineroar resists better with Intimidate and has Fake Out to pick it off.",
-      "hidden_reasoning": "Evaluating the switch between Incineroar and Kingambit against a 1% HP Aegislash with consumed Focus Sash.Comparing Incineroar's priority Fake Out and Intimidate pivot against Kingambit's conditional Sucker Punch for the Aegislash matchup.",
       "note": "",
       "tokens": 2743,
       "latency_ms": 11222,
       "cost_usd": 0.000374138,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1383,
+      "completion_tokens": 1360,
+      "reasoning_tokens": 1208,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 5,
@@ -428,7 +491,6 @@
       },
       "source": "model",
       "thought": "75% SWITCH: gholdengo, 16% MOVE: sacredsword, 8% MOVE: kingsshield",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1939,
       "latency_ms": 397,
@@ -439,7 +501,12 @@
         "MOVE: swordsdance": 0.01,
         "MOVE: sacredsword": 0.16,
         "SWITCH: gholdengo": 0.75
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1939,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -452,12 +519,17 @@
       },
       "source": "model",
       "thought": "Aegislash is at 1% in Blade form after Sacred Sword, so a likely knockout decides this. Fake Out is immune on Ghost and status moves can't KO. Flare Blitz is super effective and finishes it unless it protects.",
-      "hidden_reasoning": "Evaluating turn decision constraints for Pokémon Champions singles format and action formatting.Selecting flareblitz to KO Aegislash while accounting for speed tie and recoil risk.Evaluating King's Shield interaction with contact and status moves against the 1% Focus Sash Aegislash.",
       "note": "",
       "tokens": 3418,
       "latency_ms": 12993,
       "cost_usd": 0.000514082,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1459,
+      "completion_tokens": 1959,
+      "reasoning_tokens": 1815,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 5,
@@ -470,14 +542,18 @@
       },
       "source": "model",
       "thought": "100% SWITCH: aegislash",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
       "cost_usd": 0.0,
       "probabilities": {
         "SWITCH: aegislash": 1.0
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 6,
@@ -490,7 +566,6 @@
       },
       "source": "model",
       "thought": "58% MOVE: sacredsword, 36% MOVE: kingsshield, 4% MOVE: swordsdance",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1930,
       "latency_ms": 506,
@@ -500,7 +575,12 @@
         "MOVE: shadowball": 0.02,
         "MOVE: swordsdance": 0.04,
         "MOVE: sacredsword": 0.58
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1930,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 6,
@@ -513,12 +593,17 @@
       },
       "source": "model",
       "thought": "Aegislash is at 1% with its Focus Sash already consumed, so any hit should knock it out. Flare Blitz is super effective and guarantees the KO unless King's Shield.",
-      "hidden_reasoning": "Analyzing Pokemon battle state and move legality to choose optimal action against Aegislash at 1 HP in Shield forme.Evaluating King's Shield and Parting Shot tradeoffs against Aegislash's forme and priority moves.Comparing Taunt, Flare Blitz, and Parting Shot against King's Shield and priority moves.",
       "note": "",
       "tokens": 3203,
       "latency_ms": 16760,
       "cost_usd": 0.0004915,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1491,
+      "completion_tokens": 1712,
+      "reasoning_tokens": 1566,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     }
   ]
 }

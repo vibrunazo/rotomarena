@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c4",
   "date": "20261010",
+  "status": "rated",
+  "rules_hash": "3f7806e0dfa6053e55520c665eea4439ac66176636cb0a5347eb3b22c864934b",
+  "tags": [],
   "players": [
     {
       "config_id": "claude_haiku_5_5",
@@ -170,6 +173,7 @@
     "|win|Claude Haiku 5.5",
     "|deinit"
   ],
+  "reasoning_traces": 12,
   "decisions": [
     {
       "turn": 0,
@@ -182,12 +186,16 @@
       },
       "source": "model",
       "thought": "Lead: 30% BRING: dragapult, 28% BRING: aegislash, 24% BRING: gholdengo\nPick 2: 50% BRING: gholdengo, 26% BRING: aegislash, 10% BRING: corviknight\nPick 3: 43% BRING: aegislash, 23% BRING: kingambit, 21% BRING: corviknight",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 6532,
       "latency_ms": 1206,
       "cost_usd": 0.000274344,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 6532,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 0,
@@ -200,12 +208,17 @@
       },
       "source": "model",
       "thought": "The opponent's team is heavy on Steel types, so Incineroar leads: Intimidate weakens their physical attackers, Fake Out gives free chip, and Flare Blitz hits Steel hard. Garchomp adds fast Earthquake pressure against Aegislash and Gholdengo, and Gholdengo covers Corviknight with Thunderbolt.",
-      "hidden_reasoning": "I need to pick 3 to bring against this steel-heavy opponent team with Aegislash, Corviknight, Gholdengo, Kingambit, Dragapult, and Archaludon. Looking at our roster of Incineroar, Garchomp, Gholdengo, Kingambit, Sinistcha, and Archaludon, I'm weighing which threats matter most, starting with Dragapult's speed and dragon typing.\n\nGarchomp's Earthquake hits most of their steel types super effectively, though Corviknight's Flying typing makes it immune, while Incineroar's Fire moves also punish the steel lineup. Gholdengo brings coverage with Thunderbolt against Corviknight and Shadow Ball against Aegislash, and Kingambit's Dark typing could be useful against Dragapult's Ghost side, so I'm leaning toward building my team of three around this core.\n\n",
       "note": "",
       "tokens": 3479,
       "latency_ms": 7162,
       "cost_usd": 0.0007507,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2472,
+      "completion_tokens": 1007,
+      "reasoning_tokens": 844,
+      "finish_reason": "stop",
+      "upstream": "Claude Platform on AWS"
     },
     {
       "turn": 1,
@@ -218,7 +231,6 @@
       },
       "source": "model",
       "thought": "29% SWITCH: aegislash, 22% MOVE: thunderbolt, 19% SWITCH: gholdengo",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1666,
       "latency_ms": 476,
@@ -230,7 +242,12 @@
         "MOVE: thunderbolt": 0.22,
         "SWITCH: gholdengo": 0.19,
         "SWITCH: aegislash": 0.29
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1666,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -243,12 +260,17 @@
       },
       "source": "model",
       "thought": "Dragapult outspeeds Incineroar, and Fake Out does nothing to a Ghost type. Protect only delays the problem. Parting Shot lowers its Attack and Special Attack, then brings in Gholdengo, which resists Dragon and gets a clean switch-in.",
-      "hidden_reasoning": "Fake Out won't work since Dragapult's Ghost typing blocks Normal moves, and it's faster so Flare Blitz would land after it already acts anyway—I'm weighing Protect to stall or Parting Shot to debuff and switch out instead.\n\nSteel actually resists Dragon, so pivoting to Gholdengo (Steel/Ghost) could blunt Dragon Darts, though its Ghost typing leaves it vulnerable to Dragapult's own Ghost-type Phantom Force. I'm also considering Garchomp, since Ground is neutral against both Dragon and Ghost, meaning Earthquake wouldn't get walled outright.\n\nParting Shot from Incineroar looks like the best play here — it lowers Dragapult's Attack and Special Attack before swapping into Gholdengo, softening whichever of Dragon Darts or Phantom Force comes next, as long as Dragapult doesn't have Clear Body. Protect doesn't help much since Dragapult outspeeds anyway, so Parting Shot is the call.\n\n",
       "note": "",
       "tokens": 3075,
       "latency_ms": 8120,
       "cost_usd": 0.0007087,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2072,
+      "completion_tokens": 1003,
+      "reasoning_tokens": 878,
+      "finish_reason": "stop",
+      "upstream": "Claude Platform on AWS"
     },
     {
       "turn": 1,
@@ -261,12 +283,17 @@
       },
       "source": "model",
       "thought": "Only switches are legal, so I need the best lead. Gholdengo outspeeds Aegislash (136 vs 72-123) and has a 203 SpA with Life Orb. Its Electric and Ghost attacks both hit Aegislash for super-effective damage, which makes it the strongest switch-in.",
-      "hidden_reasoning": "Since only switches are legal with Incineroar active against Aegislash, I'm weighing Garchomp versus Gholdengo as the replacement, considering that Ground-type moves like Earthquake hit Steel hard but are neutral against Aegislash's Ghost typing.\n\nGholdengo looks like the stronger option—it outspeeds Aegislash, and its Thunderbolt hits for double damage against the Steel side while Shadow Ball exploits the Ghost side, with Aegislash currently weakened by stat drops to its attack and special attack.\n\n",
       "note": "",
       "tokens": 2957,
       "latency_ms": 6664,
       "cost_usd": 0.0007157,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1907,
+      "completion_tokens": 1050,
+      "reasoning_tokens": 916,
+      "finish_reason": "stop",
+      "upstream": "Claude Platform on AWS"
     },
     {
       "turn": 2,
@@ -279,7 +306,6 @@
       },
       "source": "model",
       "thought": "46% MOVE: shadowball, 24% SWITCH: gholdengo, 16% SWITCH: dragapult",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1829,
       "latency_ms": 433,
@@ -291,7 +317,12 @@
         "MOVE: sacredsword": 0.01,
         "SWITCH: gholdengo": 0.24,
         "SWITCH: dragapult": 0.16
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1829,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -304,12 +335,17 @@
       },
       "source": "model",
       "thought": "Gholdengo is faster than Aegislash (136 vs 72-123), so it moves first. Shadow Ball is super effective on Aegislash's Ghost typing and avoids the Steel resistance that makes Make It Rain weak. Nasty Plot is too slow with a Dragapult on the bench.",
-      "hidden_reasoning": "Aegislash's Steel/Ghost typing takes double damage from Shadow Ball since Ghost hits Ghost super effectively, and even with its typically high special bulk, Gholdengo's 203 SpA with Life Orb and STAB could hit hard depending on whether Aegislash is in Blade or Shield form.\n\n",
       "note": "",
       "tokens": 2638,
       "latency_ms": 4394,
       "cost_usd": 0.0004682,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2127,
+      "completion_tokens": 511,
+      "reasoning_tokens": 378,
+      "finish_reason": "stop",
+      "upstream": "Claude Platform on AWS"
     },
     {
       "turn": 3,
@@ -322,7 +358,6 @@
       },
       "source": "model",
       "thought": "52% MOVE: shadowball, 20% SWITCH: dragapult, 15% SWITCH: gholdengo",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1953,
       "latency_ms": 399,
@@ -334,7 +369,12 @@
         "MOVE: sacredsword": 0.01,
         "SWITCH: gholdengo": 0.15,
         "SWITCH: dragapult": 0.2
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1953,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -347,12 +387,17 @@
       },
       "source": "model",
       "thought": "Gholdengo outspeeds Aegislash (136 vs 72-123), so it moves first. Aegislash is at 1% HP, and Shadow Ball is super effective on it, so it should finish the Pokémon before it can act. Make It Rain would cost Gholdengo two Sp. Atk stages for no gain.",
-      "hidden_reasoning": "Aegislash is at 1% HP while Gholdengo outspeeds it, and since Aegislash is Steel/Ghost, Shadow Ball hits it for double damage since Ghost is super effective against Ghost-type regardless of the Steel typing.\n\nSince Gholdengo moves first and will finish it off anyway, Shadow Ball is the better pick over Make It Rain, which would lower its own Special Attack unnecessarily.\n\n",
       "note": "",
       "tokens": 2669,
       "latency_ms": 4223,
       "cost_usd": 0.0004121,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2306,
+      "completion_tokens": 363,
+      "reasoning_tokens": 225,
+      "finish_reason": "stop",
+      "upstream": "Claude Platform on AWS"
     },
     {
       "turn": 3,
@@ -365,7 +410,6 @@
       },
       "source": "model",
       "thought": "63% SWITCH: dragapult, 37% SWITCH: gholdengo",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1647,
       "latency_ms": 406,
@@ -373,7 +417,12 @@
       "probabilities": {
         "SWITCH: gholdengo": 0.37,
         "SWITCH: dragapult": 0.63
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1647,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -386,7 +435,6 @@
       },
       "source": "model",
       "thought": "71% MOVE: shadowball, 21% SWITCH: gholdengo, 4% MOVE: thunderbolt",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1942,
       "latency_ms": 397,
@@ -397,7 +445,12 @@
         "MOVE: uturn": 0.01,
         "MOVE: thunderbolt": 0.04,
         "SWITCH: gholdengo": 0.21
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1942,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -410,12 +463,17 @@
       },
       "source": "model",
       "thought": "Dragapult is faster than Gholdengo, and Gholdengo is at 40 HP, so it may not survive the opponent's move. Shadow Ball is super effective on Dragapult's Ghost typing and is the strongest damaging option. Switching would give Dragapult a free hit for no gain.",
-      "hidden_reasoning": "I'm weighing the speed matchup—Dragapult outpaces Gholdengo—and factoring in Life Orb recoil chipping Gholdengo down further, while considering what Ghost/Dragon coverage moves Dragapult might use against Gholdengo's Steel/Ghost typing.\n\nShadow Ball won't OHKO Dragapult, and Gholdengo risks dying first, so I'm weighing whether Dragapult trades or switches. Switching to Garchomp seems viable since it isn't weak to Dragon, though a switch costs tempo.\n\n",
       "note": "",
       "tokens": 3643,
       "latency_ms": 8009,
       "cost_usd": 0.0008615,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2400,
+      "completion_tokens": 1243,
+      "reasoning_tokens": 1113,
+      "finish_reason": "stop",
+      "upstream": "Claude Platform on AWS"
     },
     {
       "turn": 4,
@@ -428,12 +486,17 @@
       },
       "source": "model",
       "thought": "Gholdengo fainted, so I must switch. Garchomp only has neutral hits on Dragapult and would take Shadow Ball and Dragon attacks poorly. Incineroar resists Ghost, is immune to Psychic, and Parting Shot can pull Dragapult out for a free switch.",
-      "hidden_reasoning": "With Gholdengo down, I need to pick between Garchomp and Incineroar against their Dragapult, which can hit speeds between 145-213. Garchomp's Ground and Rock moves are both neutral against Dragon/Ghost, so I'm weighing whether that matchup is worth it.\n\nIncineroar seems stronger here - Dark resists Ghost, so Shadow Ball isn't threatening, and Intimidate could cut into Dragapult's attack unless it's running Clear Body. Parting Shot also gives me a way to debuff and pivot out safely, though Fake Out won't work this turn since it's not a clean switch-in scenario.\n\nWeighing speed and bulk matchups against Garchomp too, but overall Incineroar's utility through Parting Shot tips the decision in its favor.\n\n",
       "note": "",
       "tokens": 3149,
       "latency_ms": 7642,
       "cost_usd": 0.0007233,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2128,
+      "completion_tokens": 1021,
+      "reasoning_tokens": 889,
+      "finish_reason": "stop",
+      "upstream": "Claude Platform on AWS"
     },
     {
       "turn": 5,
@@ -446,7 +509,6 @@
       },
       "source": "model",
       "thought": "68% SWITCH: gholdengo, 32% MOVE: shadowball",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1721,
       "latency_ms": 1932,
@@ -454,7 +516,12 @@
       "probabilities": {
         "MOVE: shadowball": 0.32,
         "SWITCH: gholdengo": 0.68
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1721,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -467,12 +534,17 @@
       },
       "source": "model",
       "thought": "Fake Out is illegal because Incineroar has already been on the field, and Flare Blitz is resisted by Dragon/Ghost Dragapult. Dragapult outspeeds Incineroar, so staying in is bad. Parting Shot cuts its Attack and Special Attack, weakening its Shadow Ball, and brings in Garchomp, which hits Dragapult hard with super-effective Dragon moves.",
-      "hidden_reasoning": "Dragapult outspeeds my Incineroar, and Fake Out won't work since it's not the first turn. Flare Blitz is only half effective against its Dragon/Ghost typing, so that's a weak choice too. I'm weighing Parting Shot instead to cut Dragapult's offenses while switching out safely.\n\nProtect just delays the inevitable, but Parting Shot actually weakens Dragapult's Shadow Ball before I bring in Garchomp, who can threaten back with a super-effective Dragon move. Since Incineroar isn't doing much useful here against this matchup, Parting Shot into Garchomp seems like the better line.\n\n",
       "note": "",
       "tokens": 3224,
       "latency_ms": 6095,
       "cost_usd": 0.0006272,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2462,
+      "completion_tokens": 762,
+      "reasoning_tokens": 592,
+      "finish_reason": "stop",
+      "upstream": "Claude Platform on AWS"
     },
     {
       "turn": 6,
@@ -485,7 +557,6 @@
       },
       "source": "model",
       "thought": "33% SWITCH: dragapult, 32% MOVE: nastyplot, 17% MOVE: shadowball",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1840,
       "latency_ms": 495,
@@ -496,7 +567,12 @@
         "MOVE: shadowball": 0.17,
         "MOVE: steelbeam": 0.13,
         "SWITCH: dragapult": 0.33
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1840,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 6,
@@ -509,12 +585,17 @@
       },
       "source": "model",
       "thought": "Gholdengo is faster than Incineroar (93+ vs 80), so it will hit first either way. Flare Blitz is super effective on Steel and hits hard with 183 Attack, so it's the strongest attack here. Parting Shot would just switch me out, and Protect only delays.",
-      "hidden_reasoning": "Against Gholdengo, Incineroar's Flare Blitz is super effective since Gholdengo is pure Steel, but Gholdengo outspeeds and likely carries Make It Rain, Shadow Ball, or Nasty Plot—I'm checking whether Steel-type Make It Rain is resisted by Incineroar's Fire/Dark typing.\n\nI'm also weighing a Garchomp switch, since Earthquake hits Steel for 2x, though switching costs a free hit and Gholdengo's coverage against Dragon/Ground isn't clearly resisted. Ultimately Flare Blitz seems like the most decisive play even though Gholdengo moves first.\n\n",
       "note": "",
       "tokens": 3041,
       "latency_ms": 6955,
       "cost_usd": 0.0006217,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2247,
+      "completion_tokens": 794,
+      "reasoning_tokens": 668,
+      "finish_reason": "stop",
+      "upstream": "Claude Platform on AWS"
     },
     {
       "turn": 7,
@@ -527,7 +608,6 @@
       },
       "source": "model",
       "thought": "50% SWITCH: gholdengo, 24% MOVE: thunderbolt, 13% MOVE: uturn",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1859,
       "latency_ms": 426,
@@ -538,7 +618,12 @@
         "MOVE: uturn": 0.13,
         "MOVE: thunderbolt": 0.24,
         "SWITCH: gholdengo": 0.5
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1859,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 7,
@@ -551,12 +636,17 @@
       },
       "source": "model",
       "thought": "Dragapult outspeeds Incineroar, and Flare Blitz is resisted, so it likely won't KO the 53% target. Garchomp is a clean answer: Outrage is super effective against Dragon/Ghost and should knock it out. Garchomp's 185 HP can absorb Dragapult's single hit.",
-      "hidden_reasoning": "Incineroar's at 177/202 HP, Dragapult around 53%, roughly 95 HP. I'm checking Flare Blitz's effectiveness here—Fire is resisted by Dragapult's Dragon typing but neutral against Ghost, so I'm estimating the damage using Incineroar's 183 Attack against Dragapult's roughly 112 Defense.\n\nWorking through the numbers, Flare Blitz with STAB and the resistance roughly cancel out to around 66 damage, not enough to KO Dragapult's ~95 HP even on a strong roll. Dragapult outspeeds and threatens Shadow Ball, which is super effective against Incineroar's Dark typing, with Gholdengo also a concern.\n\nI'm weighing Protect to scout versus switching to Garchomp, since Garchomp's Outrage would be super effective against Dragapult's Dragon/Ghost typing while Earthquake stays neutral—running similar damage math with Garchomp's 182 Attack suggests Outrage could also land around 132 with STAB.\n\nWith the 2x super-effective multiplier, Outrage would comfortably one-shot Dragapult if it lands. The main risk is speed—Garchomp's 169 may or may not outpace Dragapult—plus Shadow Ball hitting neutrally on the switch for moderate but survivable damage, making Garchomp's switch-in the strongest play given the current board state.\n\n",
       "note": "",
       "tokens": 3716,
       "latency_ms": 10260,
       "cost_usd": 0.0009184,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2349,
+      "completion_tokens": 1367,
+      "reasoning_tokens": 1229,
+      "finish_reason": "stop",
+      "upstream": "Claude Platform on AWS"
     },
     {
       "turn": 8,
@@ -569,7 +659,6 @@
       },
       "source": "model",
       "thought": "29% MOVE: shadowball, 24% MOVE: steelbeam, 23% MOVE: nastyplot",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1920,
       "latency_ms": 487,
@@ -580,7 +669,12 @@
         "MOVE: shadowball": 0.29,
         "MOVE: steelbeam": 0.24,
         "SWITCH: dragapult": 0.13
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1920,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 8,
@@ -593,12 +687,17 @@
       },
       "source": "model",
       "thought": "Garchomp at 169 Speed outruns Gholdengo (max 149), so it moves first. Earthquake is super effective against Steel and gets STAB, which should knock out Gholdengo. Mega Evolving first adds a large Attack boost and makes the KO more certain.",
-      "hidden_reasoning": "Garchomp outspeeds Gholdengo 169 to 149, so it strikes first with Earthquake, which is super effective against the Steel-type. I'm checking the damage math against Gholdengo's HP range using Garchomp's Attack stat, noting the difference between regular and Mega Garchomp's base Attack and Defense.\n\nWorking through the numbers, Earthquake with STAB and the type advantage should land close to or well past Gholdengo's HP total, especially once Mega Garchomp's boosted Attack is factored in — this looks like a clean KO regardless of Nasty Plot, so Earthquake is the right call.\n\n",
       "note": "",
       "tokens": 3294,
       "latency_ms": 7528,
       "cost_usd": 0.0006754,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2429,
+      "completion_tokens": 865,
+      "reasoning_tokens": 736,
+      "finish_reason": "stop",
+      "upstream": "Claude Platform on AWS"
     },
     {
       "turn": 8,
@@ -611,14 +710,18 @@
       },
       "source": "model",
       "thought": "100% SWITCH: dragapult",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
       "cost_usd": 0.0,
       "probabilities": {
         "SWITCH: dragapult": 1.0
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 9,
@@ -631,7 +734,6 @@
       },
       "source": "model",
       "thought": "60% MOVE: dragondarts, 28% MOVE: shadowball, 11% MOVE: uturn",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1903,
       "latency_ms": 454,
@@ -641,7 +743,12 @@
         "MOVE: dragondarts": 0.6,
         "MOVE: uturn": 0.11,
         "MOVE: thunderbolt": 0.01
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1903,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 9,
@@ -654,12 +761,17 @@
       },
       "source": "model",
       "thought": "Mega Garchomp's Outrage is super effective on Dragapult (Dragon/Ghost) and gets STAB, so it should knock out the 53% target. Dragapult's Shadow Ball can't KO Garchomp first, so the confusion drawback doesn't matter.",
-      "hidden_reasoning": "With Garchomp Mega against a weakened Dragapult, Outrage looks like the clear choice since it's doubly super effective as a Dragon move and Garchomp's attack stat is massive enough to likely secure the knockout.\n\n",
       "note": "",
       "tokens": 2879,
       "latency_ms": 4171,
       "cost_usd": 0.0004891,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2376,
+      "completion_tokens": 503,
+      "reasoning_tokens": 380,
+      "finish_reason": "stop",
+      "upstream": "Claude Platform on AWS"
     }
   ]
 }

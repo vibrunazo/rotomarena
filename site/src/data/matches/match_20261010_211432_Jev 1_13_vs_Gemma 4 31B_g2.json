@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c4",
   "date": "20261010",
+  "status": "rated",
+  "rules_hash": "3f7806e0dfa6053e55520c665eea4439ac66176636cb0a5347eb3b22c864934b",
+  "tags": [],
   "players": [
     {
       "config_id": "jev_1_13",
@@ -148,6 +151,7 @@
     "|win|Gemma 4 31B",
     "|deinit"
   ],
+  "reasoning_traces": 9,
   "decisions": [
     {
       "turn": 0,
@@ -160,12 +164,16 @@
       },
       "source": "model",
       "thought": "Lead: 31% BRING: dragapult, 27% BRING: gholdengo, 26% BRING: aegislash\nPick 2: 54% BRING: gholdengo, 22% BRING: aegislash, 11% BRING: kingambit\nPick 3: 40% BRING: aegislash, 25% BRING: corviknight, 25% BRING: kingambit",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 6523,
       "latency_ms": 1770,
       "cost_usd": 0.000273966,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 6523,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 0,
@@ -178,12 +186,17 @@
       },
       "source": "model",
       "thought": "The opponent's team is heavily skewed towards Steel and Ghost types. Incineroar, Palafin, and Annihilape provide the best coverage (Fire, Water, Fighting) to dismantle this specific composition.",
-      "hidden_reasoning": "The opponent's team is extremely Steel-heavy (Aegislash, Corviknight, Gholdengo, Kingambit, Archaludon) and Ghost-heavy (Aegislash, Gholdengo, Dragapult).\nI need strong Fire and Fighting coverage. Incineroar is essential for Intimidate and Fire damage. Palafin provides strong Water/Fighting pressure. Annihilape provides Fighting/Ghost coverage and can handle the Steel types.\nGarchomp is also an option, but the opponent has Corviknight and Archaludon.\nIncineroar leads to disrupt with Fake Out and Intimidate. Palafin and Annihilape provide the best offensive pressure against this specific team composition.\n\nDeciding factor: Matchup (Opponent is heavily Steel/Ghost).",
       "note": "",
       "tokens": 2244,
       "latency_ms": 7698,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2001,
+      "completion_tokens": 243,
+      "reasoning_tokens": 169,
+      "finish_reason": "stop",
+      "upstream": "Google AI Studio"
     },
     {
       "turn": 1,
@@ -196,7 +209,6 @@
       },
       "source": "model",
       "thought": "30% SWITCH: aegislash, 20% MOVE: thunderbolt, 19% SWITCH: gholdengo",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1665,
       "latency_ms": 452,
@@ -208,7 +220,12 @@
         "MOVE: thunderbolt": 0.2,
         "SWITCH: gholdengo": 0.19,
         "SWITCH: aegislash": 0.3
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1665,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -221,12 +238,17 @@
       },
       "source": "model",
       "thought": "Dragapult is a Ghost-type, making Fake Out useless. Parting Shot allows me to lower its stats and pivot to a more favorable matchup while maintaining momentum.",
-      "hidden_reasoning": "Dragapult is significantly faster than Incineroar. Fake Out does not affect Ghost-types. Parting Shot allows me to lower Dragapult's stats and pivot to a better matchup (like Palafin or Annihilape) while maintaining momentum.\n\nDeciding factor: Speed/Matchup.",
       "note": "",
       "tokens": 1623,
       "latency_ms": 4094,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1503,
+      "completion_tokens": 120,
+      "reasoning_tokens": 64,
+      "finish_reason": "stop",
+      "upstream": "Google AI Studio"
     },
     {
       "turn": 1,
@@ -239,12 +261,17 @@
       },
       "source": "model",
       "thought": "The current state indicates Incineroar used Parting Shot and must be replaced. Aegislash is a Steel/Ghost type; Annihilape is immune to its Fighting moves but vulnerable to Ghost moves and cannot use Fighting moves against it. Palafin is a safer, neutral matchup that can pressure with priority Jet Punch.",
-      "hidden_reasoning": "The opponent has Aegislash active, which is currently at -1 Atk and -1 SpA due to Incineroar's Intimidate and Parting Shot. Incineroar has already used Parting Shot, and since it's a switching move, Incineroar is no longer active (Wait, the turn log says \"Your Incineroar used Parting Shot\", but the \"YOUR ACTIVE POKÉMON\" section still lists Incineroar. This is a contradiction in the provided state. Looking closer at the turn log: \"Turn 1: Opposing Aegislash came in, Your Incineroar used Parting Shot\". Usually, Parting Shot switches the user out. However, the \"YOUR ACTIVE POKÉMON\" section says Incineroar is active. If Incineroar is still active, it means the turn just ended or the state is showing the result of the move before the switch. But the legal actions only show SWITCH: palafin and SWITCH: annihilape. This implies Incineroar is the current active Pokemon and the Parting Shot happened *last* turn? No, the log says \"Turn 1: ... Your Incineroar used Parting Shot\". If it's now Turn 2, and Incineroar is still active, that's impossible unless the move failed or the state is bugged. Wait, the log says \"Turn 1: ... Your Incineroar used Parting Shot\". If the current turn is Turn 2, and Incineroar is active, it means the Parting Shot switch happened and Incineroar came back in? No, that's not how it works.\n\nLet's re-read: \"Turn 1: Opposing Aegislash came in, Your Incineroar used Parting Shot\". If the current state is Turn 2, and Incineroar is active, it means the Parting Shot switch *already* happened and the user chose Incineroar to come back in? No, that's not possible.\n\nActually, looking at the legal actions: \"1. SWITCH: palafin, 2. SWITCH: annihilape\". There are no MOVE options. This means the current active Pokemon (Incineroar) cannot use any moves, or the game is forcing a switch. But wait, if Incineroar is active, why are there no MOVE options?\n\nWait, I see. The turn log says \"Turn 1: ... Your Incineroar used Parting Shot\". Parting Shot *forces* a switch. The legal actions provided are the choices for the Pokemon coming in *after* Parting Shot. The \"YOUR ACTIVE POKÉMON\" section is likely showing the Pokemon that *just* used the move before it leaves the field.\n\nDeciding factor: Matchup. Aegislash is Steel/Ghost. Palafin is Water, Annihilape is Fighting/Ghost. Annihilape's Rage Fist and Drain Punch are strong, but Aegislash resists Fighting and is immune to it (wait, Ghost is immune to Fighting). Annihilape is Ghost/Fighting, so it can hit Aegislash with Ghost moves (Rage Fist). Palafin is Water, which is neutral. However, Aegislash is a huge threat to Annihilape if it has Shadow Ball or Iron Head. Palafin is bulkier and can pressure with Jet Punch. But Annihilape's Rage Fist is devastating.\n\nActually, Aegislash is Steel/Ghost. Annihilape is Fighting/Ghost. Aegislash is immune to Fighting. Annihilape's only way to hit is Rage Fist. Palafin's Water moves are neutral.\n\nWait, if I'm switching into Aegislash, Palafin is safer. Annihilape is 4x weak to... no, it's not. It's weak to Flying, Psychic, Fairy. Aegislash doesn't have those usually.\n\nBut wait, if I use Palafin, I can use Jet Punch. If I use Annihilape, I can use Rage Fist.\n\nLet's look at the opponent's team: Dragapult, Aegislash, and one more (Corviknight, Gholdengo, Kingambit, Archaludon). All of these are Steel or Ghost or Dragon.\n\nAnnihilape is a great check to Kingambit and Archaludon. Palafin is great for Archaludon and Kingambit (if it doesn't have Sucker Punch/Iron Head).\n\nAgainst Aegislash, Palafin is generally safer. However, Annihilape's Rage Fist is the most powerful move here. But Aegislash is a wall.\n\nWait, the legal actions are ONLY switches. This confirms Incineroar is leaving.\n\nBetween Palafin and Annihilape: Palafin is a safer pivot/attacker here. Annihilape is risky against Aegislash's potential Shadow Ball.\n\nActually, Palafin's Jet Punch is priority and Aegislash is slow.\n\nDecision: Palafin.\n",
       "note": "",
       "tokens": 2605,
       "latency_ms": 33643,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1433,
+      "completion_tokens": 1172,
+      "reasoning_tokens": 1085,
+      "finish_reason": "stop",
+      "upstream": "Google AI Studio"
     },
     {
       "turn": 2,
@@ -257,7 +284,6 @@
       },
       "source": "model",
       "thought": "31% SWITCH: dragapult, 25% SWITCH: gholdengo, 22% MOVE: kingsshield",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1822,
       "latency_ms": 470,
@@ -269,7 +295,12 @@
         "MOVE: sacredsword": 0.08,
         "SWITCH: gholdengo": 0.25,
         "SWITCH: dragapult": 0.31
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1822,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -282,12 +313,17 @@
       },
       "source": "model",
       "thought": "Aegislash is neutral to Water and has been weakened by Incineroar's Intimidate and Parting Shot. Wave Crash deals the most damage and is the best way to pressure the opponent.",
-      "hidden_reasoning": "Palafin (Hero Form) is facing Aegislash. Aegislash has -1 Atk and -1 SpA from Incineroar's Intimidate and Parting Shot. Palafin is likely faster than Aegislash (122 vs 72-123). Wave Crash is the strongest move, but Jet Punch provides priority and safe damage. However, Aegislash is a Steel/Ghost type, making it neutral to Water.\n\nDeciding factor: Likely knockout/damage. Wave Crash deals massive damage to Aegislash, and since Aegislash is weakened, Palafin can pressure it heavily.\n\nWait, Aegislash is Steel/Ghost. Close Combat is ineffective. Wave Crash is the best bet for raw damage. Jet Punch is safer but weaker. Flipturn allows pivoting.\n\nGiven Aegislash's stats and the -1 SpA, it's not an immediate threat to Palafin. Wave Crash is the most impactful move.",
       "note": "",
       "tokens": 1850,
       "latency_ms": 8423,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1582,
+      "completion_tokens": 268,
+      "reasoning_tokens": 204,
+      "finish_reason": "stop",
+      "upstream": "Google AI Studio"
     },
     {
       "turn": 3,
@@ -300,7 +336,6 @@
       },
       "source": "model",
       "thought": "63% MOVE: thunderbolt, 15% SWITCH: gholdengo, 14% SWITCH: aegislash",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1890,
       "latency_ms": 460,
@@ -312,7 +347,12 @@
         "MOVE: thunderbolt": 0.63,
         "SWITCH: gholdengo": 0.15,
         "SWITCH: aegislash": 0.14
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1890,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -325,12 +365,17 @@
       },
       "source": "model",
       "thought": "Palafin is outsped and cannot hit Dragapult for neutral damage. Annihilape is the best switch-in to handle Dragapult's Ghost/Dragon typing.",
-      "hidden_reasoning": "Dragapult is significantly faster than Palafin and resists all of Palafin's attacking moves (except Close Combat, which has no effect on Ghost-types). Palafin is a bad matchup here. Annihilape is a Fighting/Ghost type and can potentially trade or outlast Dragapult, but Incineroar provides better defensive utility and Intimidate (though Dragapult is often Special). However, Annihilape's Rage Fist and Ghost-type moves are the best way to deal with Dragapult.\n\nDeciding factor: bad matchup.",
       "note": "",
       "tokens": 1867,
       "latency_ms": 5757,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1691,
+      "completion_tokens": 176,
+      "reasoning_tokens": 118,
+      "finish_reason": "stop",
+      "upstream": "Google AI Studio"
     },
     {
       "turn": 4,
@@ -343,7 +388,6 @@
       },
       "source": "model",
       "thought": "36% MOVE: thunderbolt, 34% SWITCH: gholdengo, 30% SWITCH: aegislash",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1850,
       "latency_ms": 524,
@@ -352,7 +396,12 @@
         "MOVE: thunderbolt": 0.36,
         "SWITCH: gholdengo": 0.34,
         "SWITCH: aegislash": 0.3
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1850,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -365,12 +414,17 @@
       },
       "source": "model",
       "thought": "Dragapult is faster, but Rage Fist is super effective and its power has increased because Annihilape was hit once. This should likely knock out or severely weaken Dragapult.",
-      "hidden_reasoning": "Opposing Dragapult is faster than Annihilape and has Thunderbolt. Rage Fist is super effective against Dragapult. However, Dragapult is likely to hit hard or switch. Rage Fist's power increases as Annihilape takes hits.\n\nDeciding factor: likely knockout. Rage Fist is the only attacking move that hits Dragapult and is super effective.\n\nWait, Dragapult is Ghost/Dragon, so Rage Fist (Ghost) is super effective. Drain Punch (Fighting) has no effect. Bulk Up is an option, but Rage Fist is the primary threat.\n\nLet's check the damage. Dragapult is at 63%. Rage Fist (BP 50 + hits taken) should do significant damage.\n\nIs switching to Incineroar better? Incineroar has Intimidate and can use Fake Out or Parting Shot. But Annihilape can potentially OHKO or 2HKO with Rage Fist.\n\nActually, Dragapult is very fast. If I use Rage Fist, I take a hit first. If I use Protect, I scout. But Rage Fist is the most proactive play to remove a threat.\n\nWait, Rage Fist power: 50 + (number of times hit * 50). Annihilape was hit once by Thunderbolt on Turn 3. So Rage Fist BP is 100.\n100 BP Ghost move vs Dragapult (Ghost/Dragon).\nDragapult's Def is 85-139. Annihilape's Atk is 135.\nThis should do massive damage, likely a KO or close to it.\n\nDeciding factor: likely knockout.",
       "note": "",
       "tokens": 1966,
       "latency_ms": 12417,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1548,
+      "completion_tokens": 418,
+      "reasoning_tokens": 358,
+      "finish_reason": "stop",
+      "upstream": "Google AI Studio"
     },
     {
       "turn": 4,
@@ -383,7 +437,6 @@
       },
       "source": "model",
       "thought": "50% SWITCH: gholdengo, 50% SWITCH: aegislash",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1776,
       "latency_ms": 537,
@@ -391,7 +444,12 @@
       "probabilities": {
         "SWITCH: gholdengo": 0.5,
         "SWITCH: aegislash": 0.5
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1776,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -404,7 +462,6 @@
       },
       "source": "model",
       "thought": "45% MOVE: shadowball, 42% SWITCH: gholdengo, 10% MOVE: kingsshield",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2073,
       "latency_ms": 563,
@@ -415,7 +472,12 @@
         "MOVE: swordsdance": 0.02,
         "MOVE: sacredsword": 0.01,
         "SWITCH: gholdengo": 0.42
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2073,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -428,12 +490,17 @@
       },
       "source": "model",
       "thought": "Rage Fist is super effective against Aegislash and has increased power from previous hits. It is the strongest available move for this matchup.",
-      "hidden_reasoning": "Annihilape is facing Aegislash. Rage Fist is super effective and has increased power from previous hits taken. Aegislash is a Steel/Ghost type, making it weak to Ghost moves. Rage Fist is the strongest and most effective option here.\n\nDeciding factor: likely knockout/high damage.",
       "note": "",
       "tokens": 1660,
       "latency_ms": 4265,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1547,
+      "completion_tokens": 113,
+      "reasoning_tokens": 63,
+      "finish_reason": "stop",
+      "upstream": "Google AI Studio"
     },
     {
       "turn": 6,
@@ -446,7 +513,6 @@
       },
       "source": "model",
       "thought": "59% SWITCH: gholdengo, 27% MOVE: shadowball, 12% MOVE: kingsshield",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2079,
       "latency_ms": 604,
@@ -457,7 +523,12 @@
         "MOVE: swordsdance": 0.01,
         "MOVE: sacredsword": 0.01,
         "SWITCH: gholdengo": 0.59
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2079,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 6,
@@ -470,12 +541,17 @@
       },
       "source": "model",
       "thought": "Aegislash is at 1% HP, and Rage Fist is super effective, ensuring a knockout this turn.",
-      "hidden_reasoning": "Aegislash is at 1% HP. Annihilape is at 45.2% HP. Rage Fist is super effective and will definitely knock out Aegislash.\n\nDeciding factor: likely knockout.",
       "note": "",
       "tokens": 1685,
       "latency_ms": 3300,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1592,
+      "completion_tokens": 93,
+      "reasoning_tokens": 47,
+      "finish_reason": "stop",
+      "upstream": "Google AI Studio"
     },
     {
       "turn": 6,
@@ -488,14 +564,18 @@
       },
       "source": "model",
       "thought": "100% SWITCH: aegislash",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
       "cost_usd": 0.0,
       "probabilities": {
         "SWITCH: aegislash": 1.0
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 7,
@@ -508,7 +588,6 @@
       },
       "source": "model",
       "thought": "64% MOVE: shadowball, 32% MOVE: kingsshield, 3% MOVE: swordsdance",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2042,
       "latency_ms": 581,
@@ -518,7 +597,12 @@
         "MOVE: shadowball": 0.64,
         "MOVE: swordsdance": 0.03,
         "MOVE: sacredsword": 0.01
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2042,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 7,
@@ -531,12 +615,17 @@
       },
       "source": "model",
       "thought": "Aegislash is at 1% HP, and Rage Fist is super effective, ensuring a knockout regardless of speed or form.",
-      "hidden_reasoning": "Aegislash is at 1% HP. Annihilape is at 51.2% HP. Rage Fist is super effective and will easily knock out Aegislash regardless of its form or speed.\n\nDeciding factor: likely knockout.",
       "note": "",
       "tokens": 1795,
       "latency_ms": 3586,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1693,
+      "completion_tokens": 102,
+      "reasoning_tokens": 53,
+      "finish_reason": "stop",
+      "upstream": "Google AI Studio"
     }
   ]
 }

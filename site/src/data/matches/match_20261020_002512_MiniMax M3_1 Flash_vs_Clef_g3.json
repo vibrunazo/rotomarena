@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c5",
   "date": "20261020",
+  "status": "rated",
+  "rules_hash": "2242ef916d73a99e8ae697fe891ddf632ce90d73a0c13af96ba21618d0dc3a4d",
+  "tags": [],
   "players": [
     {
       "config_id": "minimax_m3_1_flash",
@@ -38,6 +41,28 @@
   "turns": 6,
   "duration_seconds": 30.56,
   "void_reason": null,
+  "seed": "sodium,7d82163ed76fa0959c16872a9066453d",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,7d82163ed76fa0959c16872a9066453d\"}",
+    ">player p1 {\"name\":\"MiniMax M3.1 Flash\",\"team\":\"Gholdengo||LifeOrb|GoodasGold|NastyPlot,ShadowBall,FocusBlast,MakeItRain|Timid|,,2,32,,32|N|||50|]Kingambit||Leftovers|Defiant|SwordsDance,IronHead,KowtowCleave,SuckerPunch|Jolly|,32,2,,,32||||50|]Corviknight||SharpBeak|Pressure|BraveBird,IronHead,Roost,Uturn|Bold|32,,4,,30,||||50|]Toxapex||BigRoot|Regenerator|ToxicSpikes,Toxic,Recover,Haze|Bold|32,,,,32,2||||50|]Scovillain||Scovillainite|Chlorophyll|FireBlast,EnergyBall,SpicyExtract,WillOWisp|Jolly|,32,2,,,32||||50|]Rotom|RotomWash|ChoiceScarf|Levitate|Thunderbolt,HydroPump,WillOWisp,VoltSwitch|Timid|,,2,32,,32|N|||50|\"}",
+    ">player p2 {\"name\":\"Clef\",\"team\":\"Toxapex||Leftovers|Regenerator|ToxicSpikes,Toxic,Recover,SludgeBomb|Bold|32,,32,,2,||||50|]Incineroar||Pyroarite|Intimidate|PartingShot,WillOWisp,Taunt,Roar|Impish|32,,32,,2,||||50|]Scizor||Scizorite|Technician|SwordsDance,XScissor,BulletPunch,Acrobatics|Adamant|32,32,,,2,||||50|]Rotom|RotomWash|Abomasite|Levitate|NastyPlot,VoltSwitch,Thunderbolt,HydroPump|Calm|,,,32,2,32|N|||50|]Garchomp||Garchompite|RoughSkin|Earthquake,SwordsDance,DragonClaw,StealthRock|Adamant|,32,,,2,32||||50|]Dragapult||Dragoninite|Infiltrator|PhantomForce,ShadowBall,DracoMeteor,Uturn|Jolly|,,,32,2,32||||50|\"}",
+    ">p1 team 1, 2, 3",
+    ">p2 team 1, 2, 5",
+    ">p1 move nastyplot",
+    ">p2 move toxicspikes",
+    ">p1 move shadowball",
+    ">p2 switch 3",
+    ">p2 switch 2",
+    ">p1 move focusblast",
+    ">p2 switch 3",
+    ">p1 move shadowball",
+    ">p2 switch 3",
+    ">p1 move focusblast",
+    ">p2 move partingshot",
+    ">p2 switch 3",
+    ">p1 move shadowball",
+    ">p2 move toxic"
+  ],
   "log": [
     "|init|battle",
     "|gametype|singles",
@@ -130,6 +155,7 @@
     "|",
     "|win|MiniMax M3.1 Flash"
   ],
+  "reasoning_traces": 7,
   "decisions": [
     {
       "turn": 0,
@@ -142,12 +168,16 @@
       },
       "source": "model",
       "thought": "Lead: 40% BRING: toxapex, 23% BRING: dragapult, 13% BRING: incineroar\nPick 2: 45% BRING: incineroar, 24% BRING: garchomp, 15% BRING: scizor\nPick 3: 40% BRING: garchomp, 33% BRING: scizor, 20% BRING: dragapult",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 5838,
       "latency_ms": 2032,
       "cost_usd": 0.000635454,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 5838,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 0,
@@ -160,12 +190,17 @@
       },
       "source": "model",
       "thought": "Bring Gholdengo as the lead for special pressure and Good as Gold, with Kingambit and Corviknight as durable physical backup. Their Rotom-Wash may outspeed Gholdengo, while Dragapult and Garchomp are major threats; Kingambit can handle Dragon/Ground after setup, and Corviknight can pivot.",
-      "hidden_reasoning": "We need choose. Need infer format leftovers etc. Best Gholdengo lead, Kingambit, Corviknight perhaps. Opponent threats Dragapult, Garchomp, Rotom. Gholdengo lacks immunity, good gold. Lead Gholdengo, then Kingambit, Corviknight. Need exact lowercase species likely.",
       "note": "",
       "tokens": 2146,
       "latency_ms": 2298,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1981,
+      "completion_tokens": 165,
+      "reasoning_tokens": 69,
+      "finish_reason": "stop",
+      "upstream": "Minimax"
     },
     {
       "turn": 1,
@@ -178,7 +213,6 @@
       },
       "source": "model",
       "thought": "46% MOVE: toxicspikes, 19% SWITCH: garchomp, 13% MOVE: toxic",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1975,
       "latency_ms": 519,
@@ -190,7 +224,12 @@
         "MOVE: sludgebomb": 0.0905,
         "SWITCH: incineroar": 0.1171,
         "SWITCH: garchomp": 0.1893
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1975,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -203,12 +242,17 @@
       },
       "source": "model",
       "thought": "Lead with Nasty Plot, then use boosted Shadow Ball to knock out Toxapex. Watch for Regenerator and its unrevealed move; save Kingambit for Garchomp and Corviknight as a pivoting, bulky backup.",
-      "hidden_reasoning": "We need choose. Nasty plot likely. Need learn moves? Nasty plot tox can outspeed and perhaps attacking move. Shadow ball 80 super effective, can OHKO likely. Tox max HP157, Ghold SpA after plot 371, shadow ~? 130+. OHKO. So setup guarantees, but life orb drop only attacks no. Nasty plot safe-ish. Do it.",
       "note": "",
       "tokens": 2275,
       "latency_ms": 4813,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2125,
+      "completion_tokens": 150,
+      "reasoning_tokens": 83,
+      "finish_reason": "stop",
+      "upstream": "Minimax"
     },
     {
       "turn": 2,
@@ -221,7 +265,6 @@
       },
       "source": "model",
       "thought": "33% SWITCH: garchomp, 24% SWITCH: incineroar, 21% MOVE: toxicspikes",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2044,
       "latency_ms": 609,
@@ -233,7 +276,12 @@
         "MOVE: sludgebomb": 0.0871,
         "SWITCH: incineroar": 0.2414,
         "SWITCH: garchomp": 0.3339
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2044,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -246,12 +294,17 @@
       },
       "source": "model",
       "thought": "Gholdengo is +2 SpA and faster than Toxapex. Use boosted Shadow Ball to attack; it is neutral and should deal major damage, with Life Orb amplifying it. If Toxapex survives, remain prepared for its revealed status or attacking move. Toxic Spikes remain a hazard for grounded allies. Kingambit and Corviknight are both healthy reserves.",
-      "hidden_reasoning": "We need decide. Shadow ball likely strong but Toxapex Ghost/Poison, neutral? Ghost vs Poison yes neutral, special. At +2 and life orb likely 130-150, Tox HP 125-157, could KO depending. Need maximize. Shadow ball. Notes update.",
       "note": "",
       "tokens": 2397,
       "latency_ms": 3267,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2243,
+      "completion_tokens": 154,
+      "reasoning_tokens": 61,
+      "finish_reason": "stop",
+      "upstream": "Minimax"
     },
     {
       "turn": 2,
@@ -264,7 +317,6 @@
       },
       "source": "model",
       "thought": "50% SWITCH: incineroar, 50% SWITCH: toxapex",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1772,
       "latency_ms": 701,
@@ -272,7 +324,12 @@
       "probabilities": {
         "SWITCH: incineroar": 0.5011,
         "SWITCH: toxapex": 0.4989
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1772,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -285,7 +342,6 @@
       },
       "source": "model",
       "thought": "35% SWITCH: toxapex, 21% MOVE: partingshot, 19% MOVE: taunt",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2103,
       "latency_ms": 686,
@@ -296,7 +352,12 @@
         "MOVE: taunt": 0.1866,
         "MOVE: roar": 0.1692,
         "SWITCH: toxapex": 0.3486
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2103,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -309,12 +370,17 @@
       },
       "source": "model",
       "thought": "Gholdengo is at +2 SpA and outspeeds Incineroar. Use Focus Blast for strong super-effective damage, avoiding Toxic Spikes that would punish switching in Kingambit or Corviknight. If it misses, reassess and do not over-invest in Nasty Plot. Kingambit remains the backup for Dark/Steel threats; Corviknight can pivot later.",
-      "hidden_reasoning": "We need act. Need consider hazard, incineroar. Gholdengo +2, focus blast super effective, likely best. But toxic spikes means switch bad; Gholdengo grounded? Ghost/Steel, Toxic Spikes affects grounded, yes. Focus blast 70%. Shadow ball weak. Nasty plot to +4 maybe then attack, but incineroar likely fast and intimidate, perhaps Gholdengo can KO. Focus blast likely. Need notes <=60.",
       "note": "",
       "tokens": 2726,
       "latency_ms": 4363,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2531,
+      "completion_tokens": 195,
+      "reasoning_tokens": 98,
+      "finish_reason": "stop",
+      "upstream": "Minimax"
     },
     {
       "turn": 4,
@@ -327,7 +393,6 @@
       },
       "source": "model",
       "thought": "38% SWITCH: incineroar, 22% MOVE: toxic, 22% MOVE: toxicspikes",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2230,
       "latency_ms": 584,
@@ -338,7 +403,12 @@
         "MOVE: recover": 0.1171,
         "MOVE: sludgebomb": 0.0598,
         "SWITCH: incineroar": 0.3839
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2230,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -351,12 +421,17 @@
       },
       "source": "model",
       "thought": "Toxapex is at 60% and weak to Shadow Ball. Gholdengo has +2 SpA and outspeeds it, so Shadow Ball should cleanly remove the current threat without setting up more boosts. Preserve Kingambit and Corviknight for Incineroar and the unrevealed Rotom-Wash/Dragapult, while remembering both reserves must avoid Toxic Spikes.",
-      "hidden_reasoning": "We need choose. Shadowball neutral, boosted, likely KO at 60%? Calculate 80 SpA 185 with 2x and 1.3 vs tox HP maybe 140. Damage ~ ((42*185*80/100)/50+2)*1.5*1.3=267? Def perhaps 190 reduces. ~240, definitely KO. Note initial Shadow killed garchomp. Use.",
       "note": "",
       "tokens": 2859,
       "latency_ms": 4830,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2672,
+      "completion_tokens": 187,
+      "reasoning_tokens": 89,
+      "finish_reason": "stop",
+      "upstream": "Minimax"
     },
     {
       "turn": 5,
@@ -369,7 +444,6 @@
       },
       "source": "model",
       "thought": "36% MOVE: partingshot, 31% SWITCH: toxapex, 14% MOVE: taunt",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2322,
       "latency_ms": 635,
@@ -380,7 +454,12 @@
         "MOVE: taunt": 0.1427,
         "MOVE: roar": 0.1183,
         "SWITCH: toxapex": 0.3104
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2322,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -393,12 +472,17 @@
       },
       "source": "model",
       "thought": "Gholdengo is +2 SpA and faster than Incineroar. Focus Blast is super-effective and should KO its weakened 46% HP; Shadow Ball would not. Keep Kingambit and Corviknight healthy for the unseen Rotom-Wash and Dragapult, while both grounded reserves must avoid Toxic Spikes.",
-      "hidden_reasoning": "We need choose focus blast likely 70% but super effective. Could shadowball guaranteed, calculate boosted: 185*2*.8*1.3=385, incin HP around maybe 186, 46% = ~85. deals ~40%? Focus blast 185*2*1.2*.7*.5*1.3=202, not quite KO perhaps. Shadow ball ~385? Wait actual formula level50 92 *185*80/100*2*1.3 /229 =154. Incin HP ~186, remaining85, won't KO, leaves31. Focus blast 92*185*120/100*2*.7*1.3/229=135, leaves? current 85, likely KO. Yes focus blast. Need notes max60.",
       "note": "",
       "tokens": 3008,
       "latency_ms": 6084,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2757,
+      "completion_tokens": 251,
+      "reasoning_tokens": 167,
+      "finish_reason": "stop",
+      "upstream": "Minimax"
     },
     {
       "turn": 5,
@@ -411,7 +495,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -429,7 +512,6 @@
       },
       "source": "model",
       "thought": "49% MOVE: toxic, 31% MOVE: toxicspikes, 11% MOVE: recover",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2355,
       "latency_ms": 529,
@@ -439,7 +521,12 @@
         "MOVE: toxic": 0.4858,
         "MOVE: recover": 0.1118,
         "MOVE: sludgebomb": 0.0972
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2355,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 6,
@@ -452,12 +539,17 @@
       },
       "source": "model",
       "thought": "Gholdengo is at +2 SpA and can hit before the slow Toxapex. Shadow Ball is super-effective, though one hit may not KO it at 93%; avoid resisted Focus Blast and Make It Rain, which would erase the boost. Continue pressuring Toxapex while preserving the reserves for unseen Rotom-Wash and Dragapult.",
-      "hidden_reasoning": "We need choose shadowball likely kills? Toxapex at 93, Gholdengo spa +2 Life Orb. Shadow ball BP80 super effective, damage perhaps 70-85%? Calculate 185*2*80/154*1.3 ~50% actually 60ish. Not enough at 93! Focus blast resisted. Make rain resisted. Nasty plot. Could use make it rain to lower boosts then setup, but risks Toxapex attacking, unknown moves only spikes revealed perhaps sludge bomb likely. Shadow ball twice. At 93, 60% damage leaves 37 then next. Do shadowball. Could maybe no need concern accuracy.",
       "note": "",
       "tokens": 3050,
       "latency_ms": 4170,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2824,
+      "completion_tokens": 226,
+      "reasoning_tokens": 137,
+      "finish_reason": "stop",
+      "upstream": "Minimax"
     }
   ]
 }

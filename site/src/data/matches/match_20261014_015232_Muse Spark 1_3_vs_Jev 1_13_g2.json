@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c5",
   "date": "20261014",
+  "status": "rated",
+  "rules_hash": "2242ef916d73a99e8ae697fe891ddf632ce90d73a0c13af96ba21618d0dc3a4d",
+  "tags": [],
   "players": [
     {
       "config_id": "muse_spark_1_3",
@@ -38,6 +41,27 @@
   "turns": 5,
   "duration_seconds": 109.68,
   "void_reason": null,
+  "seed": "sodium,78690e8eb86b634e8b69fa1557acf85b",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,78690e8eb86b634e8b69fa1557acf85b\"}",
+    ">player p1 {\"name\":\"Muse Spark 1.3\",\"team\":\"Gholdengo||WiseGlasses|GoodasGold|NastyPlot,MakeItRain,ShadowBall,Recover|Timid|2,,,32,,32|N|||50|]Kingambit||LumBerry|SupremeOverlord|SwordsDance,KowtowCleave,SuckerPunch,IronHead|Adamant|32,32,,,2,||||50|]Dragonite||Leftovers|Multiscale|DragonDance,ExtremeSpeed,Earthquake,FirePunch|Jolly|2,32,,,,32||||50|]Rotom|RotomWash|SitrusBerry|Levitate|VoltSwitch,HydroPump,WillOWisp,Protect|Bold|32,,32,2,,|N|||50|]Garchomp||ChoiceScarf|RoughSkin|Earthquake,DragonClaw,StoneEdge,PoisonJab|Jolly|2,32,,,,32||||50|]Mimikyu||LifeOrb|Disguise|SwordsDance,PlayRough,ShadowClaw,ShadowSneak|Jolly|2,32,,,,32||||50|\"}",
+    ">player p2 {\"name\":\"Jev 1.13\",\"team\":\"Rotom|RotomWash|Leftovers|Levitate|VoltSwitch,Thunderbolt,WillOWisp,Protect|Timid|,,,32,2,32|N|||50|]Aegislash||FocusSash|StanceChange|KingsShield,ShadowBall,SwordsDance,Protect|Adamant|32,,2,,,32||||50|]Toxapex||BigRoot|Regenerator|Recover,Protect,Toxic,ToxicSpikes|Bold|32,,2,,,32||||50|]Corviknight||ChoiceScarf|MirrorArmor|Uturn,IronHead,Protect,Roost|Bold|32,,2,,,32||||50|]Dragapult||LifeOrb|Infiltrator|ShadowBall,DragonDarts,Protect,Uturn|Timid|,,,32,2,32||||50|]Gholdengo||ExpertBelt|GoodasGold|Poltergeist,ShadowBall,Protect,NastyPlot|Timid|,,,32,2,32|N|||50|\"}",
+    ">p1 team 1, 3, 2",
+    ">p2 team 5, 6, 1",
+    ">p1 switch 3",
+    ">p2 move shadowball",
+    ">p1 move kowtowcleave",
+    ">p2 switch 3",
+    ">p1 move kowtowcleave",
+    ">p2 switch 2",
+    ">p2 switch 3",
+    ">p1 move kowtowcleave",
+    ">p2 move uturn",
+    ">p2 switch 2",
+    ">p2 switch 2",
+    ">p1 move suckerpunch",
+    ">p2 move uturn"
+  ],
   "log": [
     "|init|battle",
     "|gametype|singles",
@@ -119,6 +143,7 @@
     "|",
     "|win|Muse Spark 1.3"
   ],
+  "reasoning_traces": 6,
   "decisions": [
     {
       "turn": 0,
@@ -131,12 +156,16 @@
       },
       "source": "model",
       "thought": "Lead: 43% BRING: dragapult, 18% BRING: gholdengo, 15% BRING: aegislash\nPick 2: 40% BRING: gholdengo, 20% BRING: rotomwash, 17% BRING: aegislash\nPick 3: 38% BRING: rotomwash, 26% BRING: aegislash, 19% BRING: corviknight",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 6373,
       "latency_ms": 1241,
       "cost_usd": 0.000267666,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 6373,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 0,
@@ -149,12 +178,17 @@
       },
       "source": "model",
       "thought": "Plan: Lead Gholdengo blocks status, Nasty Plot vs walls, Shadow Ball hits ghosts. Dragonite sets up on Corviknight/Aegislash with Fire Punch/EQ. Kingambit walls Dragapult, Sucker Punch revenge, cleans late. Expect Corviknight/Toxapex + Dragapult.",
-      "hidden_reasoning": "Evaluating team matchup and selecting three Pokemon to counter a stall-heavy opponent lineup.Finalizing the three-Pokemon selection after checking type coverage and speed tiers.Resolving type-chart interactions to confirm coverage against stall and Dragapult.Selecting Gholdengo, Dragonite, and Kingambit to cover stall cores and revenge Dragapult.Reevaluating type matchups and lead options against Corviknight, Dragapult, and Rotom Wash.",
       "note": "",
       "tokens": 5623,
       "latency_ms": 29895,
       "cost_usd": 0.0009425,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1821,
+      "completion_tokens": 3802,
+      "reasoning_tokens": 3589,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 1,
@@ -167,7 +201,6 @@
       },
       "source": "model",
       "thought": "86% MOVE: shadowball, 6% SWITCH: gholdengo, 4% SWITCH: rotomwash",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2197,
       "latency_ms": 730,
@@ -179,7 +212,12 @@
         "MOVE: uturn": 0.01,
         "SWITCH: gholdengo": 0.06,
         "SWITCH: rotomwash": 0.04
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2197,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -192,12 +230,17 @@
       },
       "source": "model",
       "thought": "Plan: Gholdengo risks OHKO from faster Dragapult Shadow Ball. Kingambit resists Ghost/Dragon, walls it, threatens Sucker Punch. Save Dragonite for Corviknight/Aegislash, Gholdengo for Toxapex/Rotom later.",
-      "hidden_reasoning": "Evaluating Gholdengo vs Dragapult speed and type matchups to choose the turn-one lead.Switching to a damage and resistance comparison to justify the Kingambit pivot.",
       "note": "",
       "tokens": 3620,
       "latency_ms": 12754,
       "cost_usd": 0.0005306,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1934,
+      "completion_tokens": 1686,
+      "reasoning_tokens": 1559,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 2,
@@ -210,7 +253,6 @@
       },
       "source": "model",
       "thought": "27% SWITCH: rotomwash, 23% MOVE: uturn, 18% MOVE: shadowball",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2425,
       "latency_ms": 431,
@@ -222,7 +264,12 @@
         "MOVE: uturn": 0.23,
         "SWITCH: gholdengo": 0.18,
         "SWITCH: rotomwash": 0.27
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2425,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -235,12 +282,17 @@
       },
       "source": "model",
       "thought": "Plan: Kowtow KOs Pult if stays, punishes switch unlike Sucker. Expect hard switch to Corviknight/Toxapex/Rotom. Keep Kingambit healthy, save Dragonite for Corv/Aegi, Gholdengo for Rotom/Toxapex. Learned: LO Dragapult Shadow Ball ~22% to Kingambit.",
-      "hidden_reasoning": "Evaluating type matchups and damage to choose between Sucker Punch and switching for Kingambit versus Dragapult.Assessing Sucker Punch priority and Kowtow Cleave reliability against a potential switch.Evaluating Sucker Punch versus Kowtow Cleave given opponent speed and likely switch to a Dark-resistant target.",
       "note": "",
       "tokens": 4388,
       "latency_ms": 18308,
       "cost_usd": 0.000631038,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2104,
+      "completion_tokens": 2284,
+      "reasoning_tokens": 2107,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 3,
@@ -253,7 +305,6 @@
       },
       "source": "model",
       "thought": "26% SWITCH: gholdengo, 23% MOVE: voltswitch, 19% MOVE: thunderbolt",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2450,
       "latency_ms": 396,
@@ -265,7 +316,12 @@
         "MOVE: protect": 0.13,
         "SWITCH: gholdengo": 0.26,
         "SWITCH: dragapult": 0.11
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2450,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -278,12 +334,17 @@
       },
       "source": "model",
       "thought": "Plan: Kowtow KOs Rotom if stays, chips switch-in; Sucker fails vs Wisp/switch. Lum cures burn. Expect Corviknight/Aegislash/Toxapex to absorb Dark. Keep Kingambit healthy, save Dragonite for Corv/Aegi, Gholdengo for Rotom/Toxapex.",
-      "hidden_reasoning": "Calculating damage and speed to confirm a KO while accounting for Rotom's move priority and Lum Berry curing burn.Resolving the move choice by weighing Sucker Punch priority against Kowtow Cleave's reliability if a status move is used.Evaluating Sucker Punch versus Kowtow Cleave against likely switch behavior and status risk.",
       "note": "",
       "tokens": 4068,
       "latency_ms": 16795,
       "cost_usd": 0.000475674,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2265,
+      "completion_tokens": 1803,
+      "reasoning_tokens": 1624,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 3,
@@ -296,7 +357,6 @@
       },
       "source": "model",
       "thought": "75% SWITCH: dragapult, 25% SWITCH: rotomwash",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2151,
       "latency_ms": 436,
@@ -304,7 +364,12 @@
       "probabilities": {
         "SWITCH: rotomwash": 0.25,
         "SWITCH: dragapult": 0.75
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2151,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -317,7 +382,6 @@
       },
       "source": "model",
       "thought": "43% MOVE: uturn, 21% MOVE: shadowball, 14% MOVE: protect",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2498,
       "latency_ms": 690,
@@ -328,7 +392,12 @@
         "MOVE: protect": 0.14,
         "MOVE: uturn": 0.43,
         "SWITCH: rotomwash": 0.11
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2498,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -341,12 +410,17 @@
       },
       "source": "model",
       "thought": "Plan: Kowtow KOs Rotom if it switches in, KOs or mauls Pult if stays. Sucker fails on switch. Kingambit resists Ghost/Dragon, lives one Flamethrower. Save Dragonite healthy for coverage, Gholdengo for Rotom/Toxapex later.",
-      "hidden_reasoning": "Evaluating Kingambit vs Dragapult HP and move priority to decide the next action.Balancing Sucker Punch priority against Kowtow Cleave damage versus Dragapult coverage risk.Evaluating Kowtow Cleave versus Sucker Punch given Dragapult's speed and switch risk.",
       "note": "",
       "tokens": 4454,
       "latency_ms": 18666,
       "cost_usd": 0.00052293,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2439,
+      "completion_tokens": 2015,
+      "reasoning_tokens": 1854,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 4,
@@ -359,7 +433,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -377,7 +450,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -395,7 +467,6 @@
       },
       "source": "model",
       "thought": "37% MOVE: uturn, 28% MOVE: shadowball, 22% MOVE: protect",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2547,
       "latency_ms": 407,
@@ -405,7 +476,12 @@
         "MOVE: dragondarts": 0.13,
         "MOVE: protect": 0.22,
         "MOVE: uturn": 0.37
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2547,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -418,12 +494,17 @@
       },
       "source": "model",
       "thought": "Only Dragapult left at 80% LO. Sucker priority KOs before it moves, avoids risking Flamethrower KO on second-moving Kowtow. No switches left so Sucker won't fail unless status.",
-      "hidden_reasoning": "Analyzing the battle state to confirm only Dragapult remains and evaluating if Kowtow Cleave will KO it for the win.Comparing Kowtow Cleave and Sucker Punch damage and priority against Dragapult's speed and possible coverage.",
       "note": "",
       "tokens": 3949,
       "latency_ms": 12792,
       "cost_usd": 0.000423474,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2549,
+      "completion_tokens": 1400,
+      "reasoning_tokens": 1272,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     }
   ]
 }

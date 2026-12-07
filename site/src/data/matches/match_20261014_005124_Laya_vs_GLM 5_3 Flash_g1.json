@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c5",
   "date": "20261014",
+  "status": "rated",
+  "rules_hash": "2242ef916d73a99e8ae697fe891ddf632ce90d73a0c13af96ba21618d0dc3a4d",
+  "tags": [],
   "players": [
     {
       "config_id": "laya",
@@ -38,6 +41,32 @@
   "turns": 7,
   "duration_seconds": 28.51,
   "void_reason": null,
+  "seed": "sodium,6b2753f6a43b0ed973c17fc1eaa70041",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,6b2753f6a43b0ed973c17fc1eaa70041\"}",
+    ">player p1 {\"name\":\"Laya\",\"team\":\"Rotom||Leftovers|Levitate|DoubleTeam,Discharge,RisingVoltage,Charge|Quirky|32,,,32,2,|N|||50|]Torkoal||Delphoxite|WhiteSmoke|Flamethrower,FlameCharge,Fissure,FireSpin|Quirky|32,32,,,2,||||50|]Torterra||Victreebelite|Overgrow|Trailblaze,Bulldoze,EnergyBall,Growth|Quirky|32,32,,,2,||||50|]Scrafty||Scraftinite|Intimidate|Trailblaze,Fling,ZenHeadbutt,Encore|Quirky|32,32,,,2,||||50|]Sinistcha|SinistchaMasterpiece|Tyranitarite|Heatproof|EnergyBall,RagePowder,Poltergeist,LifeDew|Quirky|32,32,,,2,|N|||50|]Simisear||BrightPowder|Blaze|BlazeKick,FlameCharge,Flamethrower,Fling|Quirky|32,32,,,2,||||50|\"}",
+    ">player p2 {\"name\":\"GLM 5.3 Flash\",\"team\":\"Garchomp||LifeOrb|RoughSkin|SwordsDance,Earthquake,ScaleShot,FireFang|Jolly|,32,,,2,32||||50|]Dragapult||FocusSash|Infiltrator|DragonDarts,Uturn,WillOWisp,Thunderbolt|Jolly|,32,,2,,32||||50|]Kingambit||BlackGlasses|SupremeOverlord|SwordsDance,SuckerPunch,KowtowCleave,IronHead|Adamant|32,32,,,2,||||50|]Gholdengo||Leftovers|GoodasGold|NastyPlot,MakeItRain,ShadowBall,Recover|Timid|2,,,32,,32|N|||50|]Primarina||MysticWater|Torrent|CalmMind,Moonblast,SparklingAria,Protect|Modest|32,,,32,2,||||50|]Arcanine||LumBerry|Intimidate|FlareBlitz,ExtremeSpeed,WillOWisp,MorningSun|Jolly|32,32,,,,2||||50|\"}",
+    ">p1 team 3, 2, 1",
+    ">p2 team 5, 1, 3",
+    ">p1 move trailblaze",
+    ">p2 move sparklingaria",
+    ">p1 move trailblaze",
+    ">p2 move sparklingaria",
+    ">p2 switch 3",
+    ">p1 move trailblaze",
+    ">p2 move kowtowcleave",
+    ">p1 switch 3",
+    ">p1 move risingvoltage",
+    ">p2 move suckerpunch",
+    ">p1 switch 2",
+    ">p1 move flamethrower",
+    ">p2 move kowtowcleave",
+    ">p1 move fissure",
+    ">p2 move kowtowcleave",
+    ">p2 switch 2",
+    ">p1 move flamethrower",
+    ">p2 move earthquake"
+  ],
   "log": [
     "|init|battle",
     "|gametype|singles",
@@ -146,6 +175,7 @@
     "|",
     "|win|GLM 5.3 Flash"
   ],
+  "reasoning_traces": 8,
   "decisions": [
     {
       "turn": 0,
@@ -158,12 +188,16 @@
       },
       "source": "model",
       "thought": "Lead: 35% BRING: torterra, 20% BRING: rotom, 18% BRING: torkoal\nPick 2: 42% BRING: torkoal, 20% BRING: rotom, 17% BRING: scrafty\nPick 3: 49% BRING: rotom, 22% BRING: scrafty, 18% BRING: sinistchamasterpiece",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 5319,
       "latency_ms": 285,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 5319,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 0,
@@ -176,12 +210,17 @@
       },
       "source": "model",
       "thought": "Opponent is Fire-heavy (Torkoal, Simisear, likely Sinistcha) plus Rotom-Wash-like Levitate and Torterra. Bring Primarina (walls fires, hits them hard), Garchomp (EQ hits fires/Torterra), Kingambit (Dark hits Rotom/Sinistcha, Steel resists Fire). Lead Primarina to pressure their Fire leads; watch for Scrafty Intimidate/Moxie.",
-      "hidden_reasoning": "Opponent has Fire-heavy: Torkoal, Simisear, Sinistcha (Grass/Ghost), Rotom, Torterra, Scrafty. Bring Primarina (Water/Fairy, resists Fire, hits Fire/Grass/Ground), Garchomp (Ground EQ hits Rotom? No—Levitate. Hits Torterra, Torkoal, Simisear). Kingambit for Sinistcha? Sinistcha is Grass/Ghost—Dark hits neutrally? Ghost weak to Ghost/Dark; Grass resists Ground... Dark hits Ghost super effectively, Grass neutral → 2x? Ghost weak to Dark, Grass neutral to Dark → 2x. Kingambit good vs Sinistcha and Rotom (Dark vs Ghost 2x, Steel vs... Rotom Electric/Ghost: Dark 2x). Bring Primarina, Garchomp, Kingambit. Gholdengo also good vs Rotom/Torkoal but Primarina covers fires. Kingambit resists Fire? No, Steel resists Fire. Yes Steel resists Fire. Good.\n\nLead: Primarina likely leads vs fire-heavy. Or Garchomp lead. Lead Primarina to scare fires.",
       "note": "",
       "tokens": 2180,
       "latency_ms": 5009,
       "cost_usd": 0.00045965,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1801,
+      "completion_tokens": 379,
+      "reasoning_tokens": 256,
+      "finish_reason": "stop",
+      "upstream": "Venice"
     },
     {
       "turn": 1,
@@ -194,7 +233,6 @@
       },
       "source": "model",
       "thought": "53% MOVE: trailblaze, 18% MOVE: bulldoze, 10% MOVE: energyball",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1874,
       "latency_ms": 47,
@@ -206,7 +244,12 @@
         "MOVE: growth": 0.0932,
         "SWITCH: torkoal": 0.0414,
         "SWITCH: rotom": 0.0515
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1874,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -219,12 +262,17 @@
       },
       "source": "model",
       "thought": "Lead Primarina vs Torterra. Sparkling Aria is 2x on it. Keep Primarina healthy to wall their Fire mons (Torkoal/Simisear/Sinistcha). Garchomp handles Torterra/Equake; Kingambit for Rotom/Sinistcha. Watch Scrafty Intimidate. If Torterra stays, keep spamming Aria; if they switch to Fire, also good.",
-      "hidden_reasoning": "Sparkling Aria hits Torterra hard (4x? Water vs Grass/Ground = 2x). Use it.",
       "note": "",
       "tokens": 2081,
       "latency_ms": 2408,
       "cost_usd": 0.000223262,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1944,
+      "completion_tokens": 137,
+      "reasoning_tokens": 25,
+      "finish_reason": "stop",
+      "upstream": "Decart"
     },
     {
       "turn": 2,
@@ -237,7 +285,6 @@
       },
       "source": "model",
       "thought": "64% MOVE: trailblaze, 17% MOVE: bulldoze, 8% MOVE: energyball",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1953,
       "latency_ms": 49,
@@ -249,7 +296,12 @@
         "MOVE: growth": 0.0689,
         "SWITCH: torkoal": 0.0224,
         "SWITCH: rotom": 0.0185
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1953,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -262,12 +314,17 @@
       },
       "source": "model",
       "thought": "Torterra at 34%, faster than Primarina but another Aria should KO (first hit did ~66%). Keep Primarina healthy for their Fire mons; avoid Calm Mind until safe. Garchomp for Torterra-type threats, Kingambit for Rotom/Sinistcha. Watch Scrafty Intimidate.",
-      "hidden_reasoning": "Torterra at 34%, faster. Aria likely KOs (first Aria did 66%). Finish it.",
       "note": "",
       "tokens": 2235,
       "latency_ms": 2432,
       "cost_usd": 0.00023281,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2120,
+      "completion_tokens": 115,
+      "reasoning_tokens": 25,
+      "finish_reason": "stop",
+      "upstream": "Decart"
     },
     {
       "turn": 2,
@@ -280,12 +337,17 @@
       },
       "source": "model",
       "thought": "Primarina fainted to +2 Spe Torterra Trailblaze. Torterra at 34%, likely Overgrow range soon. Switch Kingambit: resists Grass, tanks Trailblaze, Kowtow Cleave OHKOs it. Garchomp weak to Grass EQ-wise. Remaining opp: 2 of rotom/torkoal/scrafty/sinistcha/simisear. Kingambit handles Rotom/Sinistcha; Garchomp for fires/Torterra backup.",
-      "hidden_reasoning": "Switch Garchomp to threaten EQ; Torterra +2 speed though. Garchomp 169 speed vs Torterra +2 up to 118*1.5... base speed range 68-118, +2 = 1.5x, could outspeed. Garchomp resists nothing grass... Garchomp takes Trailblaze neutrally? Grass vs Dragon/Ground: 2x? Grass is neutral vs Dragon, 2x vs Ground. So super effective. Kingambit resists grass? Steel resists grass, dark neutral — 0.5x. Kingambit better switch-in.",
       "note": "",
       "tokens": 2282,
       "latency_ms": 3958,
       "cost_usd": 0.0001863968,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2028,
+      "completion_tokens": 254,
+      "reasoning_tokens": 128,
+      "finish_reason": "stop",
+      "upstream": "Decart"
     },
     {
       "turn": 3,
@@ -298,7 +360,6 @@
       },
       "source": "model",
       "thought": "52% MOVE: trailblaze, 15% MOVE: bulldoze, 13% MOVE: growth",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2151,
       "latency_ms": 55,
@@ -310,7 +371,12 @@
         "MOVE: growth": 0.128,
         "SWITCH: torkoal": 0.0372,
         "SWITCH: rotom": 0.0429
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2151,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -323,12 +389,17 @@
       },
       "source": "model",
       "thought": "Primarina fainted to +2 Spe Torterra Trailblaze. Kingambit in with Supreme Overlord (1 ally down = +10% power). Torterra at 34%: Kowtow Cleave (Dark, STAB+glasses+SO) should KO. Trailblaze only resists. Then Garchomp handles Fire mons; Kingambit for Rotom/Sinistcha. Watch Scrafty Intimidate. Opponent has 2 unrevealed from rotom/torkoal/scrafty/sinistcha/simisear.",
-      "hidden_reasoning": "Kowtow Cleave kills Torterra (34%, Dark 85 BP, Supreme Overlord boost). Torterra faster, may hit with Trailblaze — resisted. Just Kowtow.",
       "note": "",
       "tokens": 2451,
       "latency_ms": 3180,
       "cost_usd": 0.0001864898,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2269,
+      "completion_tokens": 182,
+      "reasoning_tokens": 39,
+      "finish_reason": "stop",
+      "upstream": "Decart"
     },
     {
       "turn": 3,
@@ -341,7 +412,6 @@
       },
       "source": "model",
       "thought": "56% SWITCH: rotom, 44% SWITCH: torkoal",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1847,
       "latency_ms": 64,
@@ -349,7 +419,12 @@
       "probabilities": {
         "SWITCH: torkoal": 0.4417,
         "SWITCH: rotom": 0.5583
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1847,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -362,7 +437,6 @@
       },
       "source": "model",
       "thought": "47% MOVE: risingvoltage, 21% MOVE: charge, 16% MOVE: discharge",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2130,
       "latency_ms": 55,
@@ -373,7 +447,12 @@
         "MOVE: risingvoltage": 0.4678,
         "MOVE: charge": 0.2142,
         "SWITCH: torkoal": 0.0685
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2130,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -386,12 +465,17 @@
       },
       "source": "model",
       "thought": "Primarina gone; Kingambit has +10% SO. Rotom faster (99-157 vs 70), Levitate so EQ useless. Sucker Punch likely works since Rotom will attack; if it fails, Kowtow Cleave next. Garchomp saved for Fire mons (Torkoal/Simisear). Watch Scrafty Intimidate. One more opp unrevealed.",
-      "hidden_reasoning": "Rotom faster, likely attacks; Sucker Punch hits SE with priority. Use suckerpunch.",
       "note": "",
       "tokens": 2565,
       "latency_ms": 3607,
       "cost_usd": 0.000265887,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2439,
+      "completion_tokens": 126,
+      "reasoning_tokens": 20,
+      "finish_reason": "stop",
+      "upstream": "Decart"
     },
     {
       "turn": 4,
@@ -404,7 +488,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -422,7 +505,6 @@
       },
       "source": "model",
       "thought": "40% MOVE: flamethrower, 24% MOVE: fissure, 21% MOVE: flamecharge",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2168,
       "latency_ms": 55,
@@ -432,7 +514,12 @@
         "MOVE: flamecharge": 0.2118,
         "MOVE: fissure": 0.2362,
         "MOVE: firespin": 0.1502
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2168,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -445,12 +532,17 @@
       },
       "source": "model",
       "thought": "Primarina gone; Kingambit +10% SO, 188/207. Torkoal fresh, slow, bulky Fire—Kowtow Cleave (neutral, boosted) is best damage; Iron Head resisted, Sucker Punch risky if it sets up/status. Garchomp saved for cleanup; watch Scrafty Intimidate. Opponent's 3rd mon unrevealed among scrafty/sinistcha/simisear.",
-      "hidden_reasoning": "Torkoal: Kowtow Cleave neutral, Iron Head resisted. Kowtow Cleave is best. Sucker Punch risky if Torkoal sets up/status. Kowtow Cleave.",
       "note": "",
       "tokens": 2709,
       "latency_ms": 3246,
       "cost_usd": 0.0001961866,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2549,
+      "completion_tokens": 160,
+      "reasoning_tokens": 43,
+      "finish_reason": "stop",
+      "upstream": "Decart"
     },
     {
       "turn": 6,
@@ -463,7 +555,6 @@
       },
       "source": "model",
       "thought": "28% MOVE: fissure, 26% MOVE: flamethrower, 24% MOVE: flamecharge",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2229,
       "latency_ms": 58,
@@ -473,7 +564,12 @@
         "MOVE: flamecharge": 0.2357,
         "MOVE: fissure": 0.2799,
         "MOVE: firespin": 0.2214
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2229,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 6,
@@ -486,12 +582,17 @@
       },
       "source": "model",
       "thought": "Kingambit 74/207, +10% SO. Kowtow Cleave took Torkoal to 47% last turn—another Cleave KOs. Torkoal Flamethrower would KO me, so finish now. Then Garchomp vs last mon (scrafty/sinistcha/simisear—wait, all 3 seen: Torkoal is last). Garchomp cleans Torkoal if needed.",
-      "hidden_reasoning": "Torkoal at 47%, Kowtow Cleave did 53% last turn. Finish it with Kowtow Cleave.",
       "note": "",
       "tokens": 2757,
       "latency_ms": 2510,
       "cost_usd": 0.000288517,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2609,
+      "completion_tokens": 148,
+      "reasoning_tokens": 29,
+      "finish_reason": "stop",
+      "upstream": "Decart"
     },
     {
       "turn": 6,
@@ -504,7 +605,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -522,7 +622,6 @@
       },
       "source": "model",
       "thought": "32% MOVE: flamethrower, 25% MOVE: flamecharge, 22% MOVE: fissure",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2353,
       "latency_ms": 62,
@@ -532,7 +631,12 @@
         "MOVE: flamecharge": 0.2515,
         "MOVE: fissure": 0.222,
         "MOVE: firespin": 0.2085
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2353,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 7,
@@ -545,12 +649,17 @@
       },
       "source": "model",
       "thought": "Torkoal at 1%, Fissure OHKOs me—must KO now. Earthquake is SE and certain KO. I win the battle after this (all 3 opp mons fainted). No future planning needed.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2718,
       "latency_ms": 2036,
       "cost_usd": 0.000267313,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2651,
+      "completion_tokens": 67,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop",
+      "upstream": "Decart"
     }
   ]
 }

@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c5",
   "date": "20261020",
+  "status": "rated",
+  "rules_hash": "2242ef916d73a99e8ae697fe891ddf632ce90d73a0c13af96ba21618d0dc3a4d",
+  "tags": [],
   "players": [
     {
       "config_id": "pokechamp",
@@ -38,6 +41,24 @@
   "turns": 4,
   "duration_seconds": 5.25,
   "void_reason": null,
+  "seed": "sodium,fc2e7219a671cb4a6bad6c139c554eba",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,fc2e7219a671cb4a6bad6c139c554eba\"}",
+    ">player p1 {\"name\":\"PokeChamp\",\"team\":\"Toxapex||Leftovers|Regenerator|ToxicSpikes,Toxic,Recover,SludgeBomb|Bold|32,,32,,2,||||50|]Incineroar||Pyroarite|Intimidate|PartingShot,WillOWisp,Taunt,Roar|Impish|32,,32,,2,||||50|]Scizor||Scizorite|Technician|SwordsDance,XScissor,BulletPunch,Acrobatics|Adamant|32,32,,,2,||||50|]Rotom|RotomWash|LightBall|Levitate|ElectroBall,VoltSwitch,ShadowBall,ThunderWave|Calm|,,,32,2,32|N|||50|]Garchomp||Garchompite|RoughSkin|Earthquake,DragonClaw,SwordsDance,StealthRock|Adamant|,32,,,2,32||||50|]Dragapult||Dragoninite|Infiltrator|PhantomForce,ShadowBall,DracoMeteor,Uturn|Jolly|,,,32,2,32||||50|\"}",
+    ">player p2 {\"name\":\"Clef\",\"team\":\"Toxapex||Leftovers|Regenerator|ToxicSpikes,Toxic,Recover,SludgeBomb|Bold|32,,32,,2,||||50|]Incineroar||Pyroarite|Intimidate|PartingShot,WillOWisp,Taunt,Roar|Impish|32,,32,,2,||||50|]Scizor||Scizorite|Technician|SwordsDance,XScissor,BulletPunch,Acrobatics|Adamant|32,32,,,2,||||50|]Rotom|RotomWash|LightBall|Levitate|ElectroBall,VoltSwitch,ShadowBall,ThunderWave|Calm|,,,32,2,32|N|||50|]Garchomp||Garchompite|RoughSkin|Earthquake,DragonClaw,SwordsDance,StealthRock|Adamant|,32,,,2,32||||50|]Dragapult||Dragoninite|Infiltrator|PhantomForce,ShadowBall,DracoMeteor,Uturn|Jolly|,,,32,2,32||||50|\"}",
+    ">p1 team 5, 2, 6",
+    ">p2 team 6, 2, 1",
+    ">p1 move dragonclaw mega",
+    ">p2 move dracometeor",
+    ">p2 switch 3",
+    ">p1 move earthquake",
+    ">p2 move toxic",
+    ">p2 switch 2",
+    ">p1 move earthquake",
+    ">p2 move partingshot",
+    ">p1 move earthquake",
+    ">p2 move roar"
+  ],
   "log": [
     "|init|battle",
     "|gametype|singles",
@@ -116,6 +137,7 @@
     "|",
     "|win|PokéChamp"
   ],
+  "reasoning_traces": 0,
   "decisions": [
     {
       "turn": 0,
@@ -128,7 +150,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -146,12 +167,16 @@
       },
       "source": "model",
       "thought": "Lead: 27% BRING: dragapult, 25% BRING: toxapex, 22% BRING: incineroar\nPick 2: 33% BRING: incineroar, 29% BRING: toxapex, 22% BRING: garchomp\nPick 3: 48% BRING: toxapex, 29% BRING: garchomp, 14% BRING: scizor",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 5966,
       "latency_ms": 2284,
       "cost_usd": 0.000250572,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 5966,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -164,7 +189,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -182,7 +206,6 @@
       },
       "source": "model",
       "thought": "54% MOVE: dracometeor, 15% MOVE: uturn, 10% SWITCH: incineroar",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2087,
       "latency_ms": 590,
@@ -194,7 +217,12 @@
         "MOVE: uturn": 0.1539,
         "SWITCH: incineroar": 0.0978,
         "SWITCH: toxapex": 0.0589
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2087,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -207,7 +235,6 @@
       },
       "source": "model",
       "thought": "56% SWITCH: toxapex, 44% SWITCH: incineroar",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1765,
       "latency_ms": 485,
@@ -215,7 +242,12 @@
       "probabilities": {
         "SWITCH: incineroar": 0.4407,
         "SWITCH: toxapex": 0.5593
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1765,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -228,7 +260,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -246,7 +277,6 @@
       },
       "source": "model",
       "thought": "34% MOVE: toxic, 27% MOVE: toxicspikes, 20% SWITCH: incineroar",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2082,
       "latency_ms": 725,
@@ -257,7 +287,12 @@
         "MOVE: recover": 0.0225,
         "MOVE: sludgebomb": 0.1653,
         "SWITCH: incineroar": 0.2002
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2082,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -270,7 +305,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -288,7 +322,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -306,7 +339,6 @@
       },
       "source": "model",
       "thought": "37% MOVE: partingshot, 29% MOVE: roar, 20% MOVE: taunt",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2100,
       "latency_ms": 565,
@@ -316,7 +348,12 @@
         "MOVE: willowisp": 0.1355,
         "MOVE: taunt": 0.205,
         "MOVE: roar": 0.2913
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2100,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -329,7 +366,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -347,7 +383,6 @@
       },
       "source": "model",
       "thought": "49% MOVE: roar, 24% MOVE: partingshot, 15% MOVE: taunt",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2175,
       "latency_ms": 570,
@@ -357,7 +392,12 @@
         "MOVE: willowisp": 0.1187,
         "MOVE: taunt": 0.1477,
         "MOVE: roar": 0.492
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2175,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     }
   ]
 }

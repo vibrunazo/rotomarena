@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c5",
   "date": "20261014",
+  "status": "rated",
+  "rules_hash": "2242ef916d73a99e8ae697fe891ddf632ce90d73a0c13af96ba21618d0dc3a4d",
+  "tags": [],
   "players": [
     {
       "config_id": "glm_5_3_flash",
@@ -38,6 +41,30 @@
   "turns": 6,
   "duration_seconds": 22.47,
   "void_reason": null,
+  "seed": "sodium,d65b16fe4be65b0b07d9cc60171f2c58",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,d65b16fe4be65b0b07d9cc60171f2c58\"}",
+    ">player p1 {\"name\":\"GLM 5.3 Flash\",\"team\":\"Garchomp||LifeOrb|RoughSkin|SwordsDance,Earthquake,ScaleShot,FireFang|Jolly|,32,,,2,32||||50|]Dragapult||FocusSash|Infiltrator|DragonDarts,Uturn,WillOWisp,Thunderbolt|Jolly|,32,,2,,32||||50|]Kingambit||BlackGlasses|SupremeOverlord|SwordsDance,SuckerPunch,KowtowCleave,IronHead|Adamant|32,32,,,2,||||50|]Gholdengo||Leftovers|GoodasGold|NastyPlot,MakeItRain,ShadowBall,Recover|Timid|2,,,32,,32|N|||50|]Primarina||MysticWater|Torrent|CalmMind,Moonblast,SparklingAria,Protect|Modest|32,,,32,2,||||50|]Arcanine||LumBerry|Intimidate|FlareBlitz,ExtremeSpeed,WillOWisp,MorningSun|Jolly|32,32,,,,2||||50|\"}",
+    ">player p2 {\"name\":\"Luna Decisions\",\"team\":\"Garchomp||FocusSash|RoughSkin|Earthquake,SwordsDance,DragonClaw,StoneEdge|Jolly|,32,,,2,32||||50|]Rotom|RotomWash|Leftovers|Levitate|HydroPump,VoltSwitch,WillOWisp,PainSplit|Bold|32,,,32,2,|N|||50|]Scizor||Scizorite|Technician|BulletPunch,SwordsDance,Uturn,Roost|Adamant|32,32,,,2,||||50|]Clefable||Clefablite|MagicGuard|Moonblast,CalmMind,Wish,StealthRock|Bold|32,,,32,2,||||50|]Kingambit||LifeOrb|SupremeOverlord|KowtowCleave,SuckerPunch,SwordsDance,IronHead|Adamant|32,32,,,2,||||50|]Greninja||Greninjite|Protean|IceBeam,HydroPump,FlipTurn,DarkPulse|Jolly|,,,32,2,32||||50|\"}",
+    ">p1 team 4, 3, 5",
+    ">p2 team 1, 2, 6",
+    ">p1 move makeitrain",
+    ">p2 move earthquake",
+    ">p1 switch 3",
+    ">p1 move sparklingaria",
+    ">p2 switch 2",
+    ">p1 move moonblast",
+    ">p2 move voltswitch",
+    ">p2 switch 3",
+    ">p2 switch 2",
+    ">p1 move moonblast",
+    ">p2 move earthquake",
+    ">p1 switch 2",
+    ">p1 move suckerpunch",
+    ">p2 move earthquake",
+    ">p1 move suckerpunch",
+    ">p2 move earthquake"
+  ],
   "log": [
     "|init|battle",
     "|gametype|singles",
@@ -133,6 +160,7 @@
     "|",
     "|win|GPT-6 Luna Decisions"
   ],
+  "reasoning_traces": 7,
   "decisions": [
     {
       "turn": 0,
@@ -145,12 +173,16 @@
       },
       "source": "model",
       "thought": "Lead: 35% BRING: garchomp, 28% BRING: rotomwash, 24% BRING: greninja\nPick 2: 73% BRING: rotomwash, 14% BRING: greninja, 6% BRING: clefable\nPick 3: 45% BRING: greninja, 30% BRING: clefable, 15% BRING: kingambit",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 4766,
       "latency_ms": 1491,
       "cost_usd": 0.0004766,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 4766,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 0,
@@ -163,12 +195,17 @@
       },
       "source": "model",
       "thought": "Opponent pool: Garchomp, Rotom-W, Scizor, Clefable, Kingambit, Greninja. Bring Gholdengo (status-block, beats Clefable), Kingambit (beats Clefable/Greninja/Kingambit), Primarina (walls Garchomp, handles Rotom). Lead Gholdengo, scout with Make It Rain. Watch for Scizor Bullet Punch vs Gholdengo; Kingambit resists it.",
-      "hidden_reasoning": "Choose 3. Opponent: Garchomp, Rotom-Wash, Scizor, Clefable, Kingambit, Greninja. They bring 3.\n\nMy picks: Gholdengo (Good as Gold blocks status, beats Clefable/Fairy?), Primarina (fairy, handles Garchomp/dragons), Kingambit (dark/steel, beats Rotom? No, Rotom resists... Kingambit beats Clefable, Greninja with sucker punch). Dragapult for speed.\n\nGarchomp is weak to their Scizor? Scizor bullet punch. Gholdengo resists. I'll bring Gholdengo, Kingambit, Primarina. But Gholdengo weak to Garchomp EQ? No, Gholdengo is Steel/Ghost — EQ hits steel neutrally? Ground vs Steel super effective, Ghost neutral → 2x. Hmm.\n\nPrimarina handles Garchomp (outrage? fairy immune... dragon moves). Kingambit handles Clefable, Greninja (sucker). Gholdengo blocks status, handles Rotom? Rotom-Wash volt switch blocked by Good as Gold? Volt Switch is special, not status — hits. Gholdengo resists? Electric neutral on Steel/Ghost, Water neutral. Fine.\n\nLead Gholdengo.",
       "note": "",
       "tokens": 2207,
       "latency_ms": 7413,
       "cost_usd": 0.0004728,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1802,
+      "completion_tokens": 405,
+      "reasoning_tokens": 276,
+      "finish_reason": "stop",
+      "upstream": "Venice"
     },
     {
       "turn": 1,
@@ -181,7 +218,6 @@
       },
       "source": "model",
       "thought": "100% MOVE: earthquake, 0% MOVE: swordsdance, 0% MOVE: dragonclaw",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1623,
       "latency_ms": 419,
@@ -193,7 +229,12 @@
         "MOVE: stoneedge": 0.0,
         "SWITCH: rotomwash": 0.0,
         "SWITCH: greninja": 0.0
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1623,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -206,12 +247,17 @@
       },
       "source": "model",
       "thought": "Lead Gholdengo vs Garchomp. Make It Rain likely OHKOs or heavily damages Garchomp; scout its item/ability. Keep Nasty Plot for later vs Clefable/Kingambit. Primarina walls Garchomp if needed. Watch for Scizor Bullet Punch later—Kingambit resists.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2030,
       "latency_ms": 1536,
       "cost_usd": 0.00033565,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1941,
+      "completion_tokens": 89,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop",
+      "upstream": "Together"
     },
     {
       "turn": 1,
@@ -224,12 +270,17 @@
       },
       "source": "model",
       "thought": "Gholdengo got OHKO'd turn 1 by Garchomp EQ—huge loss, my status-blocker is gone. Send Primarina to wall Garchomp (resists EQ, immune to nothing but tanks hits; Sparkling Aria hits it hard). Keep Kingambit for Clefable/Greninja/Scizor. Watch for Garchomp Swords Dance or Stone Edge vs Primarina.",
-      "hidden_reasoning": "Gholdengo died turn 1 to EQ—bad. Bring Primarina to wall Garchomp.",
       "note": "",
       "tokens": 1978,
       "latency_ms": 1669,
       "cost_usd": 0.00034185,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1849,
+      "completion_tokens": 129,
+      "reasoning_tokens": 22,
+      "finish_reason": "stop",
+      "upstream": "Together"
     },
     {
       "turn": 2,
@@ -242,7 +293,6 @@
       },
       "source": "model",
       "thought": "80% SWITCH: rotomwash, 15% SWITCH: greninja, 3% MOVE: earthquake",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1759,
       "latency_ms": 562,
@@ -254,7 +304,12 @@
         "MOVE: stoneedge": 0.01,
         "SWITCH: rotomwash": 0.8,
         "SWITCH: greninja": 0.15
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1759,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -267,12 +322,17 @@
       },
       "source": "model",
       "thought": "Gholdengo dead turn 1 to Garchomp EQ. Primarina walls Garchomp (resists EQ, outsped though). Sparkling Aria w/ Mystic Water should 2HKO. Keep Kingambit healthy for Clefable/Greninja/Scizor/Kingambit. Watch for Garchomp SD/Stone Edge. Opponent has 2 unrevealed from Rotom-W/Scizor/Clefable/Kingambit/Greninja.",
-      "hidden_reasoning": "Primarina tanks EQ, hits back hard. Sparkling Aria with Mystic Water likely 2HKO. Garchomp may SD. Attack now.",
       "note": "",
       "tokens": 2228,
       "latency_ms": 2103,
       "cost_usd": 0.00026487,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2075,
+      "completion_tokens": 153,
+      "reasoning_tokens": 32,
+      "finish_reason": "stop",
+      "upstream": "Together"
     },
     {
       "turn": 3,
@@ -285,7 +345,6 @@
       },
       "source": "model",
       "thought": "91% MOVE: voltswitch, 5% SWITCH: greninja, 2% SWITCH: garchomp",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1835,
       "latency_ms": 415,
@@ -297,7 +356,12 @@
         "MOVE: painsplit": 0.01,
         "SWITCH: garchomp": 0.02,
         "SWITCH: greninja": 0.05
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1835,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -310,12 +374,17 @@
       },
       "source": "model",
       "thought": "Gholdengo dead turn 1. Primarina vs Rotom-W: Moonblast hits neutral (Aria resisted). Rotom outspeeds; expect Volt Switch/Thunderbolt. Keep Kingambit healthy for Garchomp EQ switch-ins, Clefable, Greninja, Scizor. Third opponent slot unknown. Chip Rotom down, stay in with Primarina.",
-      "hidden_reasoning": "Rotom resists Aria; Moonblast hits Rotom neutrally (Electric/Water takes neutral from Fairy). Moonblast is better. Rotom likely Volt Switch/Thunderbolt. Moonblast.",
       "note": "",
       "tokens": 2457,
       "latency_ms": 1774,
       "cost_usd": 0.00028629,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2319,
+      "completion_tokens": 138,
+      "reasoning_tokens": 40,
+      "finish_reason": "stop",
+      "upstream": "Together"
     },
     {
       "turn": 3,
@@ -328,7 +397,6 @@
       },
       "source": "model",
       "thought": "57% SWITCH: greninja, 43% SWITCH: garchomp",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1659,
       "latency_ms": 373,
@@ -336,7 +404,12 @@
       "probabilities": {
         "SWITCH: garchomp": 0.43,
         "SWITCH: greninja": 0.57
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1659,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -349,7 +422,6 @@
       },
       "source": "model",
       "thought": "93% SWITCH: garchomp, 7% SWITCH: rotomwash",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1622,
       "latency_ms": 516,
@@ -357,7 +429,12 @@
       "probabilities": {
         "SWITCH: garchomp": 0.93,
         "SWITCH: rotomwash": 0.07
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1622,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -370,7 +447,6 @@
       },
       "source": "model",
       "thought": "51% MOVE: earthquake, 31% SWITCH: rotomwash, 9% MOVE: dragonclaw",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1879,
       "latency_ms": 451,
@@ -381,7 +457,12 @@
         "MOVE: dragonclaw": 0.09,
         "MOVE: stoneedge": 0.07,
         "SWITCH: rotomwash": 0.31
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1879,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -394,12 +475,17 @@
       },
       "source": "model",
       "thought": "Gholdengo dead. Primarina 48% vs Garchomp (EQ resisted, Moonblast 2x—likely big chunk). Stay in and Moonblast; Garchomp may switch to Rotom. Kingambit full, saved for Clefable/Scizor/Kingambit. Protect later if needed to stall Leftovers/avoid KO.",
-      "hidden_reasoning": "Primarina at 48%, Garchomp likely outspeeds and EQs (resisted). Moonblast hits Garchomp hard—likely big damage. Stay in, Moonblast.",
       "note": "",
       "tokens": 2582,
       "latency_ms": 1853,
       "cost_usd": 0.00030329,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2449,
+      "completion_tokens": 133,
+      "reasoning_tokens": 39,
+      "finish_reason": "stop",
+      "upstream": "Together"
     },
     {
       "turn": 4,
@@ -412,7 +498,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -430,7 +515,6 @@
       },
       "source": "model",
       "thought": "100% MOVE: earthquake, 0% MOVE: swordsdance, 0% MOVE: dragonclaw",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2036,
       "latency_ms": 750,
@@ -441,7 +525,12 @@
         "MOVE: dragonclaw": 0.0,
         "MOVE: stoneedge": 0.0,
         "SWITCH: rotomwash": 0.0
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2036,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -454,12 +543,17 @@
       },
       "source": "model",
       "thought": "Kingambit full with +20% Supreme Overlord. Garchomp outspeeds and EQs me. Sucker Punch (STAB, Blackglasses, priority) likely chunks ~60%+ since Garchomp will attack; then finish next turn. Rotom-W at 76% with Leftovers remains; Clefable/Scizor/Kingambit unseen but all 3 slots seen. Avoid Swords Dance risk—take chip first.",
-      "hidden_reasoning": "Garchomp faster, EQ hits Kingambit neutrally. Sucker Punch: Garchomp likely attacks (EQ), so Sucker Punch works and is priority. With Supreme Overlord 2 allies fainted (+20%) and Blackglasses: 70*1.2*1.2 = ~100 BP. Garchomp ~200 HP, Kingambit Atk 205. Damage roughly (100/2 * 205/... ) ~ 2HKO? Estimate: 70 BP STAB-less... Sucker Punch isn't STAB for Kingambit? Dark/Steel — yes Dark STAB. 70*1.5*1.2*1.2=151 effective. Damage ≈ (2*50/5+2)*151*205/... vs ~200 HP, likely ~60-70%. Then Garchomp EQs, Kingambit takes ~35-45%. Then finish. Safer than Swords Dance (Garchomp could EQ first anyway; SD then eat EQ then Sucker). Sucker Punch now is good.",
       "note": "",
       "tokens": 2791,
       "latency_ms": 3245,
       "cost_usd": 0.00039836,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2454,
+      "completion_tokens": 337,
+      "reasoning_tokens": 223,
+      "finish_reason": "stop",
+      "upstream": "Together"
     },
     {
       "turn": 6,
@@ -472,7 +566,6 @@
       },
       "source": "model",
       "thought": "99% MOVE: earthquake, 1% MOVE: dragonclaw, 0% MOVE: swordsdance",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2118,
       "latency_ms": 399,
@@ -483,7 +576,12 @@
         "MOVE: dragonclaw": 0.01,
         "MOVE: stoneedge": 0.0,
         "SWITCH: rotomwash": 0.0
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2118,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 6,
@@ -496,12 +594,17 @@
       },
       "source": "model",
       "thought": "Kingambit 8 HP, Garchomp 36%. Sucker Punch has priority and Garchomp will attack (EQ), so it KOs first. Then Rotom-W 76% remains: Kingambit likely dies to Volt Switch/Thunderbolt chip but Kowtow Cleave hits hard. Opponent's third slot was Greninja (dead). Play out with priority.",
-      "hidden_reasoning": "Kingambit at 8 HP, Garchomp at 36%. Sucker Punch: Garchomp will attack (EQ), Sucker Punch kills it? Earlier Sucker Punch did 64% at full boost. 36% remaining — Sucker Punch kills. Garchomp EQ would kill me first though? No—Sucker Punch is priority, goes first. Kill it.",
       "note": "",
       "tokens": 2667,
       "latency_ms": 1929,
       "cost_usd": 0.00031643,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2489,
+      "completion_tokens": 178,
+      "reasoning_tokens": 79,
+      "finish_reason": "stop",
+      "upstream": "Together"
     }
   ]
 }

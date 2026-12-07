@@ -1,0 +1,16 @@
+---
+// The benchmark card of every leaderboard other than the main one (that one is /methods/).
+import Base from '../../layouts/Base.astro';
+import MethodsCard from '../../components/MethodsCard.astro';
+import { boards, mainBoard, type Board } from '../../lib/data';
+
+export function getStaticPaths() {
+  return boards.filter((b) => b.id !== mainBoard.id).map((board) => ({ params: { board: board.id }, props: { board } }));
+}
+const { board } = Astro.props as { board: Board };
+---
+<Base title={`Methods: ${board.title}`} description={`The exact rules, settings and scoring of ${board.title}, generated from its stored rules and data.`}>
+  <p class="eyebrow">Benchmark card</p>
+  <h1>Methods</h1>
+  <MethodsCard board={board} />
+</Base>

@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c5",
   "date": "20261013",
+  "status": "rated",
+  "rules_hash": "2242ef916d73a99e8ae697fe891ddf632ce90d73a0c13af96ba21618d0dc3a4d",
+  "tags": [],
   "players": [
     {
       "config_id": "claude_sonnet_5_5",
@@ -38,6 +41,22 @@
   "turns": 3,
   "duration_seconds": 8.13,
   "void_reason": null,
+  "seed": "sodium,ceb32cb808e41fcbb3b82474dbea3c75",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,ceb32cb808e41fcbb3b82474dbea3c75\"}",
+    ">player p1 {\"name\":\"Sonnet 5.5\",\"team\":\"Kingambit||BlackGlasses|SupremeOverlord|SwordsDance,KowtowCleave,IronHead,SuckerPunch|Adamant|32,32,,,2,||||50|]Gholdengo||Leftovers|GoodasGold|MakeItRain,ShadowBall,NastyPlot,Recover|Modest|32,,,32,,2|N|||50|]Garchomp||Garchompite|RoughSkin|SwordsDance,Earthquake,DragonClaw,StoneEdge|Jolly|2,32,,,,32||||50|]Incineroar||SitrusBerry|Intimidate|FlareBlitz,DarkestLariat,PartingShot,FakeOut|Careful|32,16,,,18,||||50|]Corviknight||ShellBell|MirrorArmor|BraveBird,Roost,IronDefense,Uturn|Impish|32,2,32,,,||||50|]Dragapult||ChoiceScarf|Infiltrator|DracoMeteor,ShadowBall,Flamethrower,Uturn|Timid|,,,32,2,32||||50|\"}",
+    ">player p2 {\"name\":\"Zoo Chimps\",\"team\":\"Kingambit||BlackGlasses|SupremeOverlord|SwordsDance,KowtowCleave,IronHead,SuckerPunch|Adamant|32,32,,,2,||||50|]Gholdengo||Leftovers|GoodasGold|MakeItRain,ShadowBall,NastyPlot,Recover|Modest|32,,,32,,2|N|||50|]Garchomp||Garchompite|RoughSkin|SwordsDance,Earthquake,DragonClaw,StoneEdge|Jolly|2,32,,,,32||||50|]Incineroar||SitrusBerry|Intimidate|FlareBlitz,DarkestLariat,PartingShot,FakeOut|Careful|32,16,,,18,||||50|]Corviknight||ShellBell|MirrorArmor|BraveBird,Roost,IronDefense,Uturn|Impish|32,2,32,,,||||50|]Dragapult||ChoiceScarf|Infiltrator|DracoMeteor,ShadowBall,Flamethrower,Uturn|Timid|,,,32,2,32||||50|\"}",
+    ">p1 team 3, 2, 1",
+    ">p2 team 3, 2, 1",
+    ">p1 move dragonclaw mega",
+    ">p2 move stoneedge",
+    ">p2 switch 2",
+    ">p1 move earthquake",
+    ">p2 move makeitrain",
+    ">p2 switch 3",
+    ">p1 move earthquake",
+    ">p2 move suckerpunch"
+  ],
   "log": [
     "|init|battle",
     "|gametype|singles",
@@ -107,6 +126,7 @@
     "|",
     "|win|Claude Sonnet 5.5"
   ],
+  "reasoning_traces": 0,
   "decisions": [
     {
       "turn": 0,
@@ -119,7 +139,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -137,12 +156,17 @@
       },
       "source": "model",
       "thought": "Plan: lead Garchomp (mega is fast, 169 base speed outspeeds most). Back: Gholdengo (immune to status, Steel/Ghost), Kingambit. Opponent has the same six as mine, scripted bot.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2867,
       "latency_ms": 2209,
       "cost_usd": 0.0069925,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2746,
+      "completion_tokens": 121,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 1,
@@ -155,7 +179,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -173,12 +196,17 @@
       },
       "source": "model",
       "thought": "Lead Garchomp vs their Garchomp. Mega Garchomp (Spe 169 base-mega ~ outspeeds). Plan: Mega + Dragon Claw (super effective) to win the mirror. Back: Gholdengo, Kingambit. Opponent has the same six as mine.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 3280,
       "latency_ms": 2072,
       "cost_usd": 0.0071806,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3140,
+      "completion_tokens": 140,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 1,
@@ -191,7 +219,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -209,7 +236,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -227,12 +253,17 @@
       },
       "source": "model",
       "thought": "Opponent has Gholdengo in; my mega Garchomp outspeeds it. Earthquake is super effective. The opponent's remaining brought Pokémon is one of kingambit, incineroar, corviknight, dragapult. My back: Gholdengo, Kingambit.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 3417,
       "latency_ms": 1922,
       "cost_usd": 0.0073986,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3293,
+      "completion_tokens": 124,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 2,
@@ -245,7 +276,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -263,7 +293,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -281,12 +310,17 @@
       },
       "source": "model",
       "thought": "Opponent's last Pokémon is Kingambit (2 allies fainted, Supreme Overlord +20%). Mega Garchomp outspeeds it. Earthquake is super effective, so keep using it. Sucker Punch is its likely priority move. Gholdengo and Kingambit stay in reserve.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 3795,
       "latency_ms": 1903,
       "cost_usd": 0.0050349,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3660,
+      "completion_tokens": 135,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     }
   ]
 }

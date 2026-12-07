@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c5",
   "date": "20261014",
+  "status": "rated",
+  "rules_hash": "2242ef916d73a99e8ae697fe891ddf632ce90d73a0c13af96ba21618d0dc3a4d",
+  "tags": [],
   "players": [
     {
       "config_id": "microsoft_decision_1",
@@ -38,6 +41,34 @@
   "turns": 8,
   "duration_seconds": 20.98,
   "void_reason": null,
+  "seed": "sodium,5751b39f60e66d6c716ce154c1b8345e",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,5751b39f60e66d6c716ce154c1b8345e\"}",
+    ">player p1 {\"name\":\"MS Decision 1\",\"team\":\"Dragapult||LifeOrb|Infiltrator|DragonDance,Hex,ShadowBall,Uturn|Jolly|,32,,,2,32||||50|]Garchomp||Garchompite|RoughSkin|Earthquake,SwordsDance,StompingTantrum,Spikes|Adamant|,32,,,2,32||||50|]Gholdengo||Gengarite|GoodasGold|ShadowBall,FlashCannon,NastyPlot,IronHead|Modest|,,,32,2,32|N|||50|]Scizor||Leftovers|Technician|BulletPunch,Uturn,XScissor,KnockOff|Adamant|,32,,,2,32||||50|]Greninja||MysticWater|Protean|HydroPump,Uturn,FlipTurn,NightSlash|Jolly|,,,32,2,32||||50|]Palafin||FocusSash|ZerotoHero|FlipTurn,AquaJet,AquaTail,Boomburst|Adamant|,32,,,2,32||||50|\"}",
+    ">player p2 {\"name\":\"GLM 5.3 Flash\",\"team\":\"Garchomp||LifeOrb|RoughSkin|SwordsDance,Earthquake,ScaleShot,FireFang|Jolly|,32,,,2,32||||50|]Dragapult||FocusSash|Infiltrator|DragonDarts,Uturn,WillOWisp,Thunderbolt|Jolly|,32,,2,,32||||50|]Kingambit||BlackGlasses|SupremeOverlord|SwordsDance,SuckerPunch,KowtowCleave,IronHead|Adamant|32,32,,,2,||||50|]Gholdengo||Leftovers|GoodasGold|NastyPlot,MakeItRain,ShadowBall,Recover|Timid|2,,,32,,32|N|||50|]Primarina||MysticWater|Torrent|CalmMind,Moonblast,SparklingAria,Protect|Modest|32,,,32,2,||||50|]Arcanine||LumBerry|Intimidate|FlareBlitz,ExtremeSpeed,WillOWisp,MorningSun|Jolly|32,32,,,,2||||50|\"}",
+    ">p1 team 1, 2, 3",
+    ">p2 team 1, 4, 5",
+    ">p1 move dragondance",
+    ">p2 move scaleshot",
+    ">p1 move dragondance",
+    ">p2 switch 2",
+    ">p1 move shadowball",
+    ">p2 move shadowball",
+    ">p1 switch 2",
+    ">p1 move earthquake mega",
+    ">p2 switch 2",
+    ">p1 move earthquake",
+    ">p2 move earthquake",
+    ">p2 switch 3",
+    ">p1 move earthquake",
+    ">p2 move moonblast",
+    ">p1 switch 3",
+    ">p1 move shadowball",
+    ">p2 switch 2",
+    ">p2 switch 2",
+    ">p1 move shadowball",
+    ">p2 move sparklingaria"
+  ],
   "log": [
     "|init|battle",
     "|gametype|singles",
@@ -151,6 +182,7 @@
     "|",
     "|win|Microsoft-Decision-1"
   ],
+  "reasoning_traces": 10,
   "decisions": [
     {
       "turn": 0,
@@ -163,12 +195,16 @@
       },
       "source": "model",
       "thought": "Lead: 52% BRING: dragapult, 25% BRING: garchomp, 8% BRING: gholdengo\nPick 2: 77% BRING: garchomp, 15% BRING: gholdengo, 3% BRING: greninja\nPick 3: 74% BRING: gholdengo, 16% BRING: scizor, 8% BRING: greninja",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 5481,
       "latency_ms": 3108,
       "cost_usd": 0.000230202,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 5481,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 0,
@@ -181,12 +217,17 @@
       },
       "source": "model",
       "thought": "Opponent has Dragapult, Garchomp, Gholdengo, Scizor, Greninja, Palafin. Lead Garchomp with SD/LO to break early; expect their lead Dragapult or Gholdengo. Gholdengo walls Dragapult (Steel resists Dragon, Good as Gold blocks status) and Scizor. Primarina answers Greninja/Palafin. Watch for Greninja Protean Ice Beam on Garchomp.",
-      "hidden_reasoning": "Choose 3. Opponent: Dragapult, Garchomp, Gholdengo, Scizor, Greninja, Palafin. My team: Garchomp, Dragapult, Kingambit, Gholdengo, Primarina, Arcanine.\n\nGood core: Gholdengo (blocks status, strong), Kingambit (late cleaner), Garchomp (lead with SD). But Greninja/Scizor threats. Primarina handles Greninja/Dragapult? Dragapult leads often. Garchomp lead with SD can break. Bring: Garchomp, Gholdengo, Kingambit? Weak to Greninja water/dark — Kingambit resists dark, weak to water? Kingambit Dark/Steel: water neutral, dark resist, fighting 4x — no fighting on their team. Greninja ice beam hits Garchomp/Gholdengo? Gholdengo resists. Primarina would be good vs Greninja/Palafin. Maybe Garchomp, Primarina, Kingambit. But Gholdengo good vs Dragapult (immune to status, shadow ball). Dragapult is common lead.\n\nI'll bring Garchomp lead, Gholdengo, Primarina. Kingambit left out — but Sucker Punch cleaner is strong. Hmm. Greninja threatens Garchomp with ice. Primarina walls Greninja. Palafin hits hard. Gholdengo handles Dragapult (immune to status, resists dragon? No—Steel resists Dragon? No, Steel doesn't resist Dragon... actually Steel does resist Dragon? No. Dragon resisted by Steel? Yes! Steel resists Dragon. Yes, Steel resists Dragon.) So Gholdengo walls Dragapult.\n\nBring: garchomp, gholdengo, primarina.",
       "note": "",
       "tokens": 2293,
       "latency_ms": 4453,
       "cost_usd": 0.00051685,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1799,
+      "completion_tokens": 494,
+      "reasoning_tokens": 371,
+      "finish_reason": "stop",
+      "upstream": "Venice"
     },
     {
       "turn": 1,
@@ -199,7 +240,6 @@
       },
       "source": "model",
       "thought": "51% MOVE: dragondance, 31% MOVE: shadowball, 8% MOVE: uturn",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1879,
       "latency_ms": 732,
@@ -211,7 +251,12 @@
         "MOVE: uturn": 0.07787666565466113,
         "SWITCH: garchomp": 0.047234585395741796,
         "SWITCH: gholdengo": 0.017376632879350262
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1879,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -224,12 +269,17 @@
       },
       "source": "model",
       "thought": "Lead Dragapult vs my Garchomp. Scaleshot hits it super effectively; EQ useless vs Ghost. Garchomp likely outspeeds or ties. If Dragapult lives, Gholdengo walls it (Good as Gold, Steel resists Dragon). Keep Primarina for Greninja/Palafin. Watch for their Garchomp/Gholdengo later.",
-      "hidden_reasoning": "Scaleshot hits Dragapult super effectively, likely big damage. EQ can't hit Dragapult. Scaleshot.",
       "note": "",
       "tokens": 2078,
       "latency_ms": 1094,
       "cost_usd": 0.000353,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1960,
+      "completion_tokens": 118,
+      "reasoning_tokens": 25,
+      "finish_reason": "stop",
+      "upstream": "Friendli"
     },
     {
       "turn": 2,
@@ -242,7 +292,6 @@
       },
       "source": "model",
       "thought": "59% MOVE: dragondance, 22% MOVE: shadowball, 7% MOVE: uturn",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1951,
       "latency_ms": 1008,
@@ -254,7 +303,12 @@
         "MOVE: uturn": 0.07096310659531208,
         "SWITCH: garchomp": 0.05526612298560863,
         "SWITCH: gholdengo": 0.02303834764758165
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1951,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -267,12 +321,17 @@
       },
       "source": "model",
       "thought": "Dragapult DD'd (+1 atk/spe) and outspeeds everything I have. Gholdengo walls it: Steel resists Dragon, Ghost immune to nothing here but Good as Gold blocks status, and Dragapult can't touch Steel well. Switch Gholdengo in, then Make It Rain/Nasty Plot. Keep Garchomp for their Garchomp/Scizor, Primarina for Greninja/Palafin.",
-      "hidden_reasoning": "Dragapult DD'd, outspeeds. Scale Shot missed last turn. Switch to Gholdengo to wall it.",
       "note": "",
       "tokens": 2243,
       "latency_ms": 1309,
       "cost_usd": 0.0003837,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2108,
+      "completion_tokens": 135,
+      "reasoning_tokens": 22,
+      "finish_reason": "stop",
+      "upstream": "Friendli"
     },
     {
       "turn": 3,
@@ -285,7 +344,6 @@
       },
       "source": "model",
       "thought": "55% MOVE: shadowball, 20% MOVE: dragondance, 10% MOVE: uturn",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2084,
       "latency_ms": 441,
@@ -297,7 +355,12 @@
         "MOVE: uturn": 0.09638723032316508,
         "SWITCH: garchomp": 0.08506143220890118,
         "SWITCH: gholdengo": 0.024370508355648062
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2084,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -310,12 +373,17 @@
       },
       "source": "model",
       "thought": "Dragapult at +2/+2 outspeeds everything. Gholdengo resists Dragon and blocks status; it can tank hits and Shadowball hits Dragapult super effectively. Chip it, then Recover as needed. Keep Garchomp for their Garchomp/Scizor, Primarina for Greninja/Palafin.",
-      "hidden_reasoning": "+2 Dragapult physical. Gholdengo resists Dragon (Dragon Darts? Phantom Force neutral). Shadowball hits Dragapult hard. Dragapult at +2 may use Phantom Force/Dragon Darts. Gholdengo resists Dragon, Ghost neutral to Ghost. Shadowball is safe damage; but Dragapult outspeeds. Still, Gholdengo tanks. Use Shadowball.",
       "note": "",
       "tokens": 2389,
       "latency_ms": 1440,
       "cost_usd": 0.0004161,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2224,
+      "completion_tokens": 165,
+      "reasoning_tokens": 78,
+      "finish_reason": "stop",
+      "upstream": "Friendli"
     },
     {
       "turn": 3,
@@ -328,7 +396,6 @@
       },
       "source": "model",
       "thought": "80% SWITCH: garchomp, 20% SWITCH: gholdengo",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1862,
       "latency_ms": 476,
@@ -336,7 +403,12 @@
       "probabilities": {
         "SWITCH: garchomp": 0.7981867777396212,
         "SWITCH: gholdengo": 0.20181322226037884
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1862,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -349,7 +421,6 @@
       },
       "source": "model",
       "thought": "69% MOVE: earthquake [MEGA], 12% MOVE: spikes, 9% MOVE: earthquake",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2389,
       "latency_ms": 728,
@@ -364,7 +435,12 @@
         "MOVE: swordsdance": 0.01437241179196097,
         "MOVE: swordsdance [MEGA]": 0.01437241179196097,
         "SWITCH: gholdengo": 0.011193245558203897
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2389,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -377,12 +453,17 @@
       },
       "source": "model",
       "thought": "Gholdengo at 39 HP can't tank their Garchomp's EQ. Switch to my Garchomp (Life Orb, 169 Spe likely ties/outspeeds theirs). Their Garchomp may be scarfed or DD—watch speed. Then use Garchomp EQ/Scale Shot; keep Primarina for Greninja/Palafin. One more unrevealed mon from gholdengo/scizor/greninja/palafin.",
-      "hidden_reasoning": "Gholdengo at 39 HP, facing Garchomp. Garchomp likely EQ/Scale Shot. Make It Rain hits Garchomp super effectively (Steel vs Dragon/Ground? Steel is not SE vs Dragon... Steel vs Dragon neutral, vs Ground neutral). Actually Make It Rain is neutral on Garchomp. Gholdengo is frail at 39 HP; Garchomp EQ would KO. Better switch to Garchomp (my Garchomp resists nothing... EQ vs my Garchomp neutral, roughskin mirror). Switching to Garchomp is safest: it can threaten with EQ.",
       "note": "",
       "tokens": 2602,
       "latency_ms": 1800,
       "cost_usd": 0.00047395,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2363,
+      "completion_tokens": 239,
+      "reasoning_tokens": 118,
+      "finish_reason": "stop",
+      "upstream": "Friendli"
     },
     {
       "turn": 5,
@@ -395,7 +476,6 @@
       },
       "source": "model",
       "thought": "70% MOVE: earthquake, 14% MOVE: swordsdance, 8% SWITCH: gholdengo",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2210,
       "latency_ms": 464,
@@ -406,7 +486,12 @@
         "MOVE: stompingtantrum": 0.027161202639771873,
         "MOVE: swordsdance": 0.13793596855852333,
         "SWITCH: gholdengo": 0.08366239400790222
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2210,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -419,12 +504,17 @@
       },
       "source": "model",
       "thought": "Their Mega Garchomp (Sand Force) is slower than mine (169 vs ≤158). I'm at 42 HP and will likely die to its EQ, so deal max damage first: Life Orb EQ. Rough Skin chips it too. Then Gholdengo/Primarina clean up; last unrevealed mon from gholdengo/scizor/greninja/palafin. Primarina saved for Greninja/Palafin.",
-      "hidden_reasoning": "My Garchomp 42 HP, Life Orb EQ. Their Garchomp 100% with Sand Force, likely faster? Mine 169 vs theirs up to 158, I move first. EQ from mine: ~does decent damage but I'm at 42 HP, will likely die to their EQ. Better: Scale Shot? EQ does ~40-50%? Their Garchomp EQ vs mine at 42 HP — I take big damage. I should deal max damage before dying: EQ (Life Orb 1.3x). Rough skin both. EQ is best.",
       "note": "",
       "tokens": 2663,
       "latency_ms": 1667,
       "cost_usd": 0.000326,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2434,
+      "completion_tokens": 229,
+      "reasoning_tokens": 98,
+      "finish_reason": "stop",
+      "upstream": "Friendli"
     },
     {
       "turn": 5,
@@ -437,12 +527,17 @@
       },
       "source": "model",
       "thought": "Their Mega Garchomp at 39% is slower than my team. Primarina tanks EQ and Moonblast hits it super effective (Dragon). Gholdengo at 39 HP is too fragile despite EQ immunity. Save Gholdengo for their last mon (likely Gholdengo/Scizor). After KOing Garchomp, watch for Greninja/Palafin.",
-      "hidden_reasoning": "Primarina resists EQ? No—Water/Fairy is neutral to Ground. Gholdengo immune to EQ but at 39 HP, dies to any hit? Garchomp EQ can't hit Gholdengo. Gholdengo immune to EQ, safe switch. But 39 HP fragile to other moves. Primarina can tank EQ and threaten with Moonblast? Garchomp is Dragon/Ground—Moonblast neutral... actually Fairy vs Dragon super effective? Moonblast vs Dragon = super effective. Primarina tanks EQ fine. Switch Primarina.",
       "note": "",
       "tokens": 2490,
       "latency_ms": 1855,
       "cost_usd": 0.0002948,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2276,
+      "completion_tokens": 214,
+      "reasoning_tokens": 111,
+      "finish_reason": "stop",
+      "upstream": "Friendli"
     },
     {
       "turn": 6,
@@ -455,7 +550,6 @@
       },
       "source": "model",
       "thought": "62% MOVE: earthquake, 16% SWITCH: gholdengo, 12% MOVE: swordsdance",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2376,
       "latency_ms": 442,
@@ -466,7 +560,12 @@
         "MOVE: stompingtantrum": 0.034704805328172474,
         "MOVE: swordsdance": 0.12113167286727099,
         "SWITCH: gholdengo": 0.1555361281861284
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2376,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 6,
@@ -479,12 +578,17 @@
       },
       "source": "model",
       "thought": "Their Mega Garchomp at 39% is slower than Primarina? No—Primarina (80) is slower, but it can tank EQ fine at full HP. Moonblast is 2x SE and should KO from 39%. Gholdengo at 39 HP saved for last mon (likely Scizor/Gholdengo—keep away from Scizor's Bullet Punch). Primarina handles Greninja/Palafin.",
-      "hidden_reasoning": "Moonblast kills at 39%? Primarina SpA 195, SE 2x: ~2x 95 BP → likely KO. Yes, moonblast.",
       "note": "",
       "tokens": 2618,
       "latency_ms": 1250,
       "cost_usd": 0.00029055,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2471,
+      "completion_tokens": 147,
+      "reasoning_tokens": 23,
+      "finish_reason": "stop",
+      "upstream": "Friendli"
     },
     {
       "turn": 6,
@@ -497,7 +601,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -515,7 +618,6 @@
       },
       "source": "model",
       "thought": "64% MOVE: shadowball, 21% MOVE: nastyplot, 9% MOVE: flashcannon",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2412,
       "latency_ms": 450,
@@ -525,7 +627,12 @@
         "MOVE: ironhead": 0.06733109167398846,
         "MOVE: nastyplot": 0.20739438775359997,
         "MOVE: shadowball": 0.638819687529678
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2412,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 7,
@@ -538,12 +645,17 @@
       },
       "source": "model",
       "thought": "Their Gholdengo is last mon, full HP. My Primarina at 12% dies to any hit; Moonblast is resisted. Switch to my Gholdengo: resists Make It Rain (Steel vs Steel), can Recover, then Nasty Plot/Make It Rain to win. Watch for Shadow Ball (SE on me) — their Gholdengo likely outspeeds (93-149 vs my 149).",
-      "hidden_reasoning": "Primarina at 12.8% will likely die to Gholdengo's Make It Rain. Switch to Gholdengo? Gholdengo at 39 HP is fragile too. Gholdengo resists nothing from Make It Rain... it's Steel, immune to Shadow Ball? No, Ghost hits Steel neutrally... Shadow Ball vs Steel/Ghost: Ghost is neutral vs Steel, Ghost vs Ghost is neutral? Ghost vs Ghost is super effective. Gholdengo's Make It Rain vs my Gholdengo: Steel vs Steel resisted, Steel vs Ghost neutral → 0.5x. My Gholdengo can tank Make It Rain. Primarina's Moonblast is NVE vs Steel. Switch to Gholdengo.",
       "note": "",
       "tokens": 2869,
       "latency_ms": 1771,
       "cost_usd": 0.0003667,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2612,
+      "completion_tokens": 257,
+      "reasoning_tokens": 138,
+      "finish_reason": "stop",
+      "upstream": "Friendli"
     },
     {
       "turn": 7,
@@ -556,7 +668,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -574,7 +685,6 @@
       },
       "source": "model",
       "thought": "63% MOVE: shadowball, 21% MOVE: nastyplot, 10% MOVE: flashcannon",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2460,
       "latency_ms": 458,
@@ -584,7 +694,12 @@
         "MOVE: ironhead": 0.06656484612518195,
         "MOVE: nastyplot": 0.20503416058042157,
         "MOVE: shadowball": 0.6315497136668751
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2460,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 8,
@@ -597,12 +712,17 @@
       },
       "source": "model",
       "thought": "Last mon vs last mon. Their Gholdengo likely outspeeds and Shadow Ball KOs my 12% Primarina. Only chance: Sparkling Aria with Torrent+Mystic Water (~162 BP neutral) should deal ~120-140, likely KOing their ~162-194 HP Gholdengo. All-in this turn.",
-      "hidden_reasoning": "Primarina at 12% vs full Gholdengo. Sparkling Aria boosted by Mystic Water + Torrent: 90*1.2*1.5=162 BP, neutral vs Steel/Ghost? Water vs Steel is SE... wait Steel resists Water? No, Water is neutral vs Steel, Ghost neutral. So neutral 162 BP from 195 SpA vs their SpD ~99-157. Could do big damage but they likely outspeed and Shadow Ball KOs me (SE, I'm at 12%). Protect won't help—they just attack again. Best shot: Sparkling Aria and hope it KOs. Their Gholdengo SpD min 99; my SpA 195, 162 BP neutral: roughly (162/2.2... ) estimate: damage ≈ ((2*50/5+2)*162*195/99)/50+2 ≈ (22*162*1.97)/50+2 ≈ 140+2... that's way over 194? Let's compute: 22*162=3564; *195/99≈1.97 → 7021; /50=140; +2=142; *random 0.85-1 → 120-142. Their HP 162-194. Likely KO or near. Go for it.",
       "note": "",
       "tokens": 3018,
       "latency_ms": 3814,
       "cost_usd": 0.00042965,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2645,
+      "completion_tokens": 373,
+      "reasoning_tokens": 198,
+      "finish_reason": "stop",
+      "upstream": "Friendli"
     }
   ]
 }

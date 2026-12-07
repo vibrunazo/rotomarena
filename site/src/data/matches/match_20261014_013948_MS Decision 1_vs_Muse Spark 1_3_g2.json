@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c5",
   "date": "20261014",
+  "status": "rated",
+  "rules_hash": "2242ef916d73a99e8ae697fe891ddf632ce90d73a0c13af96ba21618d0dc3a4d",
+  "tags": [],
   "players": [
     {
       "config_id": "microsoft_decision_1",
@@ -38,6 +41,44 @@
   "turns": 13,
   "duration_seconds": 279.05,
   "void_reason": null,
+  "seed": "sodium,0cc4e6fc9cd3c906e71d0713ddf9c3a6",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,0cc4e6fc9cd3c906e71d0713ddf9c3a6\"}",
+    ">player p1 {\"name\":\"MS Decision 1\",\"team\":\"Dragapult||ChoiceScarf|Infiltrator|Hex,ShadowBall,Uturn,SuckerPunch|Jolly|,32,,,2,32||||50|]Garchomp||LifeOrb|RoughSkin|Earthquake,SwordsDance,DracoMeteor,StealthRock|Adamant|,32,,,2,32||||50|]Gholdengo||Leftovers|GoodasGold|ShadowBall,FlashCannon,Recover,ShadowPunch|Modest|,,,32,2,32|N|||50|]Greninja||Greninjite|Protean|HydroPump,Uturn,FlipTurn,NightSlash|Jolly|,,,32,2,32||||50|]Corviknight||FocusSash|MirrorArmor|DualWingbeat,Taunt,Thief,Uturn|Adamant|,32,,,2,32||||50|]Palafin||TwistedSpoon|ZerotoHero|Boomburst,AquaJet,FlipTurn,AquaTail|Adamant|,32,,,2,32||||50|\"}",
+    ">player p2 {\"name\":\"Muse Spark 1.3\",\"team\":\"Gholdengo||WiseGlasses|GoodasGold|NastyPlot,MakeItRain,ShadowBall,Recover|Timid|2,,,32,,32|N|||50|]Kingambit||LumBerry|SupremeOverlord|SwordsDance,KowtowCleave,SuckerPunch,IronHead|Adamant|32,32,,,2,||||50|]Dragonite||Leftovers|Multiscale|DragonDance,ExtremeSpeed,Earthquake,FirePunch|Jolly|2,32,,,,32||||50|]Rotom|RotomWash|SitrusBerry|Levitate|VoltSwitch,HydroPump,WillOWisp,Protect|Bold|32,,32,2,,|N|||50|]Garchomp||ChoiceScarf|RoughSkin|Earthquake,DragonClaw,StoneEdge,PoisonJab|Jolly|2,32,,,,32||||50|]Mimikyu||LifeOrb|Disguise|SwordsDance,PlayRough,ShadowClaw,ShadowSneak|Jolly|2,32,,,,32||||50|\"}",
+    ">p1 team 2, 1, 3",
+    ">p2 team 4, 1, 5",
+    ">p1 move stealthrock",
+    ">p2 move protect",
+    ">p1 move dracometeor",
+    ">p2 move willowisp",
+    ">p1 move swordsdance",
+    ">p2 move hydropump",
+    ">p1 move dracometeor",
+    ">p2 switch 2",
+    ">p1 move earthquake",
+    ">p2 switch 2",
+    ">p1 switch 2",
+    ">p2 move hydropump",
+    ">p1 move shadowball",
+    ">p2 move protect",
+    ">p1 switch 2",
+    ">p2 switch 3",
+    ">p1 move dracometeor",
+    ">p2 move dragonclaw",
+    ">p1 switch 3",
+    ">p1 move shadowball",
+    ">p2 switch 2",
+    ">p2 switch 3",
+    ">p1 move flashcannon",
+    ">p2 move voltswitch",
+    ">p2 switch 2",
+    ">p1 move shadowball",
+    ">p2 move earthquake",
+    ">p1 switch 2",
+    ">p1 move suckerpunch",
+    ">p2 move earthquake"
+  ],
   "log": [
     "|init|battle",
     "|gametype|singles",
@@ -195,6 +236,7 @@
     "|",
     "|win|Muse Spark 1.3"
   ],
+  "reasoning_traces": 15,
   "decisions": [
     {
       "turn": 0,
@@ -207,12 +249,16 @@
       },
       "source": "model",
       "thought": "Lead: 51% BRING: garchomp, 40% BRING: dragapult, 4% BRING: corviknight\nPick 2: 84% BRING: dragapult, 8% BRING: gholdengo, 3% BRING: corviknight\nPick 3: 61% BRING: gholdengo, 29% BRING: greninja, 8% BRING: corviknight",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 5444,
       "latency_ms": 2429,
       "cost_usd": 0.000228648,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 5444,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 0,
@@ -225,12 +271,17 @@
       },
       "source": "model",
       "thought": "Plan: Bring Rotom-Wash to pivot/burn Palafin, Corv, Chomp; Gholdengo to Nasty Plot sweep; Scarf Chomp for speed vs Pult, Greninja. Lead Rotom to scout with Protect then Volt Switch. Keep Gholdengo away from Ghost/Dark hits.",
-      "hidden_reasoning": "Analyzing team matchups and Mega Evolution options to select three Pokémon that cover opponent threats.Evaluating speed tiers and defensive pivots to finalize the three-Pokémon selection.Shifting to matchup analysis against Corviknight, Gholdengo, and Dragapult to pick the lead and final three.",
       "note": "",
       "tokens": 3896,
       "latency_ms": 20563,
       "cost_usd": 0.0005974,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1818,
+      "completion_tokens": 2078,
+      "reasoning_tokens": 1904,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 1,
@@ -243,7 +294,6 @@
       },
       "source": "model",
       "thought": "41% MOVE: stealthrock, 22% MOVE: dracometeor, 17% SWITCH: dragapult",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1841,
       "latency_ms": 461,
@@ -255,7 +305,12 @@
         "MOVE: swordsdance": 0.1043763671982587,
         "SWITCH: dragapult": 0.17208755727261046,
         "SWITCH: gholdengo": 0.03388604514481581
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1841,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -268,12 +323,17 @@
       },
       "source": "model",
       "thought": "Plan: Rotom walls Chomp (Levitate), burn it. Volt Switch fails vs Ground, so Hydro/Wisp. Gholdengo sweeps after burn. Scarf Chomp checks Pult/Greninja. Scout Turn1 with Protect, then Wisp. Opp faster.",
-      "hidden_reasoning": "Parsing Pokémon Showdown battle state and formatting the required notes and decision output.Evaluating type immunities and move effects to select a valid lead action.Comparing Protect scouting against immediate Will-O-Wisp given speed disadvantage and setup risk.",
       "note": "",
       "tokens": 4095,
       "latency_ms": 15913,
       "cost_usd": 0.0006293,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1897,
+      "completion_tokens": 2198,
+      "reasoning_tokens": 2055,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 2,
@@ -286,7 +346,6 @@
       },
       "source": "model",
       "thought": "44% MOVE: dracometeor, 21% MOVE: swordsdance, 13% SWITCH: dragapult",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1881,
       "latency_ms": 1165,
@@ -298,7 +357,12 @@
         "MOVE: swordsdance": 0.2084142404495514,
         "SWITCH: dragapult": 0.1264096267533738,
         "SWITCH: gholdengo": 0.052695372315217814
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1881,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -311,12 +375,17 @@
       },
       "source": "model",
       "thought": "Plan: Burn opposing Chomp with Rotom (Levitate walls EQ). Gholdengo to Nasty Plot sweep later. Scarf Chomp checks Pult/Greninja. Opp has Rocks, faster. Beware Goodasgold blocks Wisp if Gholdengo switches in.",
-      "hidden_reasoning": "Evaluating Rotom-Wash versus Garchomp matchup and move options given Stealth Rock and speed disadvantage.Comparing Will-O-Wisp utility against Hydro Pump damage given type interactions and speed.",
       "note": "",
       "tokens": 3272,
       "latency_ms": 10595,
       "cost_usd": 0.0004545,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1999,
+      "completion_tokens": 1273,
+      "reasoning_tokens": 1142,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 3,
@@ -329,7 +398,6 @@
       },
       "source": "model",
       "thought": "34% MOVE: swordsdance, 26% MOVE: dracometeor, 16% SWITCH: dragapult",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1976,
       "latency_ms": 448,
@@ -341,7 +409,12 @@
         "MOVE: swordsdance": 0.33639181819836916,
         "SWITCH: dragapult": 0.1589002435326458,
         "SWITCH: gholdengo": 0.0750591602672236
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1976,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -354,12 +427,17 @@
       },
       "source": "model",
       "thought": "Plan: Rotom walls Chomp via Levitate, fish burn/chip. Gholdengo Nasty Plot sweep later, Scarf Chomp checks Pult/Greninja. Opp Chomp -2 Life Orb after Rocks+Draco, likely to switch. Wisp blocked by Goldengo, Volt useless vs Ground, so Hydro for safe chip.",
-      "hidden_reasoning": "Evaluating Rotom's matchup against Garchomp by factoring Sitrus Berry activation, type immunity, and opponent's reduced special attack.Assessing type interactions and switching options after Volt Switch fails against Garchomp.Evaluating burn accuracy versus Hydro Pump damage and likely opponent switch targets.Comparing Will-O-Wisp cripple and chip against Hydro Pump damage while weighing opponent switch and coverage risks.",
       "note": "",
       "tokens": 5200,
       "latency_ms": 27728,
       "cost_usd": 0.0008216,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2184,
+      "completion_tokens": 3016,
+      "reasoning_tokens": 2822,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 4,
@@ -372,7 +450,6 @@
       },
       "source": "model",
       "thought": "46% MOVE: dracometeor, 22% MOVE: swordsdance, 17% SWITCH: dragapult",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2044,
       "latency_ms": 664,
@@ -384,7 +461,12 @@
         "MOVE: swordsdance": 0.21837828963756478,
         "SWITCH: dragapult": 0.1700731829755295,
         "SWITCH: gholdengo": 0.06256643496978607
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2044,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -397,12 +479,17 @@
       },
       "source": "model",
       "thought": "Plan: Opp Chomp +2 will KO Rotom with Dragon move (outspeeds). Gholdengo resists Dragon/Rock, walls it; EQ unlikely vs Levitate. Switch Goldengo now, then revenge. Keep Scarf Chomp for Pult/Greninja. Rotom still has Wisp/Hydro if survives later.",
-      "hidden_reasoning": "Evaluating damage and survivability to decide whether Rotom can safely stay in against Garchomp.Comparing Protect scouting against Hydro Pump KO odds and a potential Garchomp switch.Evaluating Gholdengo and Garchomp switch-ins against +2 Dragon Claw damage and Protect for LO chip.",
       "note": "",
       "tokens": 4469,
       "latency_ms": 20529,
       "cost_usd": 0.0006684,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2254,
+      "completion_tokens": 2215,
+      "reasoning_tokens": 2043,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 5,
@@ -415,7 +502,6 @@
       },
       "source": "model",
       "thought": "69% MOVE: earthquake, 14% SWITCH: dragapult, 6% MOVE: dracometeor",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2239,
       "latency_ms": 570,
@@ -427,7 +513,12 @@
         "MOVE: swordsdance": 0.0496994573070558,
         "SWITCH: dragapult": 0.1350971316820459,
         "SWITCH: gholdengo": 0.03870597626895891
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2239,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -440,12 +531,17 @@
       },
       "source": "model",
       "thought": "Opp Chomp +2/-4 LO likely has EQ unseen. Goldengo resists Dragon but dies to +2 EQ. Rotom Levitate blocks EQ. Opp Draco last turn expecting Rotom. Switch Rotom to block, then Hydro KO. Save Scarf Chomp for Pult/Greninja, keep Goldengo healthy.",
-      "hidden_reasoning": "Analyzing Pokemon battle state and move probabilities to choose Gholdengo's action against Garchomp.Estimating Shadow Ball damage to confirm a likely KO on Garchomp at 38% HP.Comparing Shadow Ball and Make It Rain against likely switch-ins and weighing the SpA drop against coverage.Calculating damage rolls for +2 Earthquake against each team member and ruling out safe switches.Evaluating a 50/50 prediction between Earthquake and Dragon move and the risk of the opponent predicting the Rotom switch.Comparing speed tiers and damage outcomes to weigh Gholdengo attacking versus switching to Rotom.Evaluating speed tiers and switching to Rotom to preserve Gholdengo against a likely Earthquake.Assessing speed uncertainty and opponent move likelihood to justify switching to Rotom over attacking.Revising the move inference after noting the opponent used Draco instead of Earthquake against Gholdengo.",
       "note": "",
       "tokens": 9259,
       "latency_ms": 58783,
       "cost_usd": 0.0016157,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2361,
+      "completion_tokens": 6898,
+      "reasoning_tokens": 6582,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 6,
@@ -458,7 +554,6 @@
       },
       "source": "model",
       "thought": "47% SWITCH: dragapult, 17% SWITCH: gholdengo, 14% MOVE: dracometeor",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2326,
       "latency_ms": 479,
@@ -470,7 +565,12 @@
         "MOVE: swordsdance": 0.1353999806017403,
         "SWITCH: dragapult": 0.4725923405650547,
         "SWITCH: gholdengo": 0.17385701651166172
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2326,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 6,
@@ -483,12 +583,17 @@
       },
       "source": "model",
       "thought": "Plan: Rotom walls Chomp (Levitate blocks +2 EQ, -4 Draco weak). Hydro KOs 38% LO Chomp. Keep Gholdengo healthy, save Scarf Chomp for Pult/Greninja. Expect switch to Goldengo/Corviknight/Palafin; Hydro chips them.",
-      "hidden_reasoning": "Analyzing Rotom versus Garchomp matchup and damage calculations to confirm a safe wall and KO potential.Evaluating Hydro Pump KO chance versus Will-O-Wisp reliability and Volt Switch interaction on a potential switch.",
       "note": "",
       "tokens": 3532,
       "latency_ms": 9197,
       "cost_usd": 0.0004635,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2429,
+      "completion_tokens": 1103,
+      "reasoning_tokens": 959,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 7,
@@ -501,7 +606,6 @@
       },
       "source": "model",
       "thought": "36% MOVE: shadowball, 24% MOVE: suckerpunch, 19% SWITCH: garchomp",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2370,
       "latency_ms": 478,
@@ -513,7 +617,12 @@
         "MOVE: uturn": 0.06170146687488701,
         "SWITCH: garchomp": 0.19005389787098473,
         "SWITCH: gholdengo": 0.06991692174123224
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2370,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 7,
@@ -526,12 +635,17 @@
       },
       "source": "model",
       "thought": "Plan: Scout Pult set with Protect, it outspeeds and moves unknown. Rotom still walls +2 LO Chomp, keep alive. Scarf Chomp outspeeds Pult to revenge, Gholdengo resists Dragon. Pivot after seeing move.",
-      "hidden_reasoning": "Analyzing turn 7 matchup between Rotom and Dragapult, weighing speed, type effectiveness, and move options against unknown opponent moves.Evaluating damage calculations and speed tiers to assess switching versus revenge-kill options.Assessing Protect versus Volt Switch for scouting while weighing Garchomp and Gholdengo switch-in risks.",
       "note": "",
       "tokens": 4796,
       "latency_ms": 21351,
       "cost_usd": 0.0007069,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2523,
+      "completion_tokens": 2273,
+      "reasoning_tokens": 2115,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 8,
@@ -544,7 +658,6 @@
       },
       "source": "model",
       "thought": "39% SWITCH: garchomp, 34% MOVE: shadowball, 27% SWITCH: gholdengo",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2221,
       "latency_ms": 493,
@@ -553,7 +666,12 @@
         "MOVE: shadowball": 0.34341257999613345,
         "SWITCH: garchomp": 0.38913743378630633,
         "SWITCH: gholdengo": 0.2674499862175602
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2221,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 8,
@@ -566,12 +684,17 @@
       },
       "source": "model",
       "thought": "Plan: Preserve Rotom for +2 LO Chomp. Rotom attacks NVE vs Pult, so hard switch to Scarf Chomp which outspeeds max Pult and threatens Dragon Claw KO. Keep Gholdengo healthy. Expect Shadow Ball/Draco into Chomp.",
-      "hidden_reasoning": "Evaluating damage calculations and set probabilities for Rotom versus Dragapult while tracking Garchomp stat changes for the long-term plan.Assessing type matchups and move effectiveness for Rotom and Gholdengo against Dragapult.Evaluating switching to scarfed Garchomp to outspeed and threaten Dragapult while preserving Rotom.",
       "note": "",
       "tokens": 4077,
       "latency_ms": 13766,
       "cost_usd": 0.000524938,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2543,
+      "completion_tokens": 1534,
+      "reasoning_tokens": 1367,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 9,
@@ -584,7 +707,6 @@
       },
       "source": "model",
       "thought": "36% MOVE: dracometeor, 32% MOVE: earthquake, 17% MOVE: swordsdance",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2546,
       "latency_ms": 489,
@@ -596,7 +718,12 @@
         "MOVE: swordsdance": 0.17183508515695123,
         "SWITCH: dragapult": 0.04923157029748491,
         "SWITCH: gholdengo": 0.05578667772464574
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2546,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 9,
@@ -609,12 +736,17 @@
       },
       "source": "model",
       "thought": "Plan: Scarf Chomp outspeeds LO Chomp and KOs 38% with Dragon Claw. Keep Rotom to wall EQ, Gholdengo healthy. Pult at 71% threatened by Chomp. Unknown third still Gholdengo/Greninja/Corv/Palafin.",
-      "hidden_reasoning": "Evaluating Garchomp stat stages after switches and Draco Meteor uses to decide the next move within 60 words.Comparing Dragon Claw and Earthquake damage while factoring contact ability risk and speed advantage.",
       "note": "",
       "tokens": 3771,
       "latency_ms": 9282,
       "cost_usd": 0.0004919,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2623,
+      "completion_tokens": 1148,
+      "reasoning_tokens": 1011,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 9,
@@ -627,7 +759,6 @@
       },
       "source": "model",
       "thought": "71% SWITCH: gholdengo, 29% SWITCH: dragapult",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2279,
       "latency_ms": 1141,
@@ -635,7 +766,12 @@
       "probabilities": {
         "SWITCH: dragapult": 0.2942149721629888,
         "SWITCH: gholdengo": 0.7057850278370112
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2279,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 10,
@@ -648,7 +784,6 @@
       },
       "source": "model",
       "thought": "42% MOVE: shadowball, 20% MOVE: recover, 20% SWITCH: dragapult",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2575,
       "latency_ms": 474,
@@ -659,7 +794,12 @@
         "MOVE: shadowball": 0.4157983677915779,
         "MOVE: shadowpunch": 0.07225492205140104,
         "SWITCH: dragapult": 0.19640924162904821
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2575,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 10,
@@ -672,12 +812,17 @@
       },
       "source": "model",
       "thought": "Plan: Scarf Chomp locked into Dragon Claw NVE vs Gholdengo, must switch. Keep Chomp healthy to revenge 71% Pult. Own Gholdengo resists Steel, takes neutral Ghost, can Recover/NP mirror. Expect Shadow Ball/Make It Rain.",
-      "hidden_reasoning": "Evaluating battle state to confirm move lock and comparing switch options against Gholdengo threat.Comparing damage and resistances to choose between keeping Gholdengo or switching to Rotomwash.Evaluating Stealth Rock switch costs and mirror matchup to favor Gholdengo over Rotomwash.",
       "note": "",
       "tokens": 4180,
       "latency_ms": 14384,
       "cost_usd": 0.0005781,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2579,
+      "completion_tokens": 1601,
+      "reasoning_tokens": 1445,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 10,
@@ -690,12 +835,17 @@
       },
       "source": "model",
       "thought": "Plan: Save Scarf Chomp to sweep both with EQ vs Gholdengo and Dragon Claw vs 71% Pult. Send Rotom first to sponge Shadow Ball, chip then Volt Switch to Chomp healthy. Keep Chomp HP high, outspeeds both.",
-      "hidden_reasoning": "Evaluating Garchomp versus Rotomwash matchup after Gholdengo fainted and choice lock reset.Assessing Earthquake damage versus Gholdengo and Rotomwash defensive matchups.Evaluating Garchomp versus Rotom switch-in risks against Gholdengo and Dragapult.Comparing Rotom pivot safety versus Garchomp revenge-killer damage against Gholdengo and Dragapult.",
       "note": "",
       "tokens": 5229,
       "latency_ms": 24017,
       "cost_usd": 0.000655386,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2539,
+      "completion_tokens": 2690,
+      "reasoning_tokens": 2511,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 11,
@@ -708,7 +858,6 @@
       },
       "source": "model",
       "thought": "35% MOVE: flashcannon, 27% MOVE: shadowball, 19% MOVE: recover",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2644,
       "latency_ms": 538,
@@ -719,7 +868,12 @@
         "MOVE: shadowball": 0.27171328315878707,
         "MOVE: shadowpunch": 0.04721668870236985,
         "SWITCH: dragapult": 0.14543764009115726
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2644,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 11,
@@ -732,12 +886,17 @@
       },
       "source": "model",
       "thought": "Plan: Volt Switch to Scarf Chomp to KO Gholdengo with EQ and 71% Pult with Dragon Claw. Rotom survives one hit, chips. GoodAsGold blocks Wisp, so attack. Keep Chomp healthy to sweep.",
-      "hidden_reasoning": "Evaluating Rotom's move options against Gholdengo and planning a Volt Switch to Garchomp.Confirming type matchups and damage to justify the Volt Switch into Garchomp.",
       "note": "",
       "tokens": 3787,
       "latency_ms": 8551,
       "cost_usd": 0.0004858,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2716,
+      "completion_tokens": 1071,
+      "reasoning_tokens": 945,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 11,
@@ -750,7 +909,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -768,7 +926,6 @@
       },
       "source": "model",
       "thought": "32% MOVE: shadowball, 25% MOVE: recover, 22% SWITCH: dragapult",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2783,
       "latency_ms": 533,
@@ -779,7 +936,12 @@
         "MOVE: shadowball": 0.3246896949797479,
         "MOVE: shadowpunch": 0.06393518413833262,
         "SWITCH: dragapult": 0.2231557462934917
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2783,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 12,
@@ -792,12 +954,17 @@
       },
       "source": "model",
       "thought": "Plan: Scarf Chomp EQ KOs 75% Gholdengo, then outspeeds 71% Pult (253 > 213 max) for sweep. Rotom 64HP backup. Lock into EQ now.",
-      "hidden_reasoning": "Evaluating choice scarf move lock state and legal actions for Garchomp given recent switch and prior move history.Calculating damage ranges to confirm the KO and next-turn matchup under the lock constraint.",
       "note": "",
       "tokens": 3955,
       "latency_ms": 11071,
       "cost_usd": 0.0005019,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2891,
+      "completion_tokens": 1064,
+      "reasoning_tokens": 944,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 12,
@@ -810,7 +977,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -828,7 +994,6 @@
       },
       "source": "model",
       "thought": "46% MOVE: suckerpunch, 40% MOVE: shadowball, 9% MOVE: uturn",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2811,
       "latency_ms": 454,
@@ -838,7 +1003,12 @@
         "MOVE: shadowball": 0.40392426938275466,
         "MOVE: suckerpunch": 0.45770616100721656,
         "MOVE: uturn": 0.09012769228724049
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2811,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 13,
@@ -851,12 +1021,17 @@
       },
       "source": "model",
       "thought": "Plan: Scarf Chomp 253 Spe outspeeds max Pult 213, EQ first for KO vs 71% Pult. Locked into EQ, stay in. Rotom 64HP backup. Opp only Shadow Ball seen, Garchomp/Gholdengo dead. Rocks on us.",
-      "hidden_reasoning": "Analyzing a locked Choice Scarf move and type matchup to decide between using Earthquake or switching.Comparing damage ranges against Dragapult's remaining HP and weighing the lock versus switching.",
       "note": "",
       "tokens": 4186,
       "latency_ms": 12110,
       "cost_usd": 0.0005528,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2844,
+      "completion_tokens": 1342,
+      "reasoning_tokens": 1211,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     }
   ]
 }

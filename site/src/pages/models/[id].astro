@@ -4,7 +4,7 @@ import MatchList from '../../components/MatchList.astro';
 import { getCollection, render } from 'astro:content';
 import Rating from '../../components/Rating.astro';
 import DraftedTeam from '../../components/DraftedTeam.astro';
-import { allModels, benches, boardHref, boardModels, boards, fmtCost, fmtLongDate, fmtPct, isModel, mainBoard, matchEntries, meta, provisionalTitle, quantTitle, roleLabel, type Model } from '../../lib/data';
+import { allModels, benches, boardById, boardHref, boardModels, boards, fmtCost, fmtLongDate, fmtPct, isModel, mainBoard, matchEntries, meta, provisionalTitle, quantTitle, roleLabel, servedTitle, type Model } from '../../lib/data';
 
 export async function getStaticPaths() {
   return (await allModels()).map((model) => ({ params: { id: model.config_id }, props: { model } }));
@@ -44,14 +44,17 @@ const facts: [string, string][] = [
   ...((m.gimmicks ?? []).includes('mega')
     ? ([['Median Mega Evolution turn', m.median_mega_turn == null ? 'never' : `turn ${m.median_mega_turn}`]] as [string, string][])
     : []),
+  // rates of its rated games: a model whose games were all voided has none, and its void games are counted instead
   ...(llm
     ? ([
-        ['Autopilot rate', fmtPct(m.autopilot_rate, 1)],
-        ['Hallucinated moves', fmtPct(m.hallucinated_move_rate, 1)],
+        ['Fallback rate', m.games ? fmtPct(m.autopilot_rate, 1) : '—'],
+        ['Hallucinated moves', m.games ? fmtPct(m.hallucinated_move_rate, 1) : '—'],
         ['Tokens per turn', m.tokens_per_turn?.toLocaleString('en-US') ?? '—'],
         ['Cost per game', fmtCost(m.cost_per_game_usd)],
       ] as [string, string][])
     : []),
+  ...(m.void_games ? ([['Void games', String(m.void_games)]] as [string, string][]) : []),
+  ...(m.excluded_count ? ([['Excluded games', String(m.excluded_count)]] as [string, string][]) : []),
 ];
 ---
 <Base title={m.display_name} description={`${m.display_name} on RotomArena: rating, record and every decision it made.`}>
@@ -65,7 +68,8 @@ const facts: [string, string][] = [
   <p class="muted small id-line">
     {m.model && <code>{m.model}</code>}
     {m.provider && <span> via {m.provider === 'local' ? 'llama.cpp, on one consumer GPU' : m.provider}</span>}
-    {m.quantization && <span> · <span class="quant" title={quantTitle(m.quantization)}>{m.quantization}</span></span>}
+    {m.quantization && m.quantization !== 'provider-served' && <span> · <span class="quant" title={quantTitle(m.quantization)}>{m.quantization}</span></span>}
+    {m.quantization === 'provider-served' && <span> · <span class="quant" title={servedTitle(m.upstreams)}>provider-served</span></span>}
     {m.provisional && <span class="pill warn" title={provisionalTitle(meta.ladder.provisional_games)}>provisional</span>}
   </p>
 
@@ -73,10 +77,13 @@ const facts: [string, string][] = [
     <p class="prose note">Retired: it no longer plays on the ladder, so it is left off the leaderboards. Its games still count in everyone's ratings.</p>
   )}
 
-  {m.config_id === meta.ladder.anchor && (
-    <p class="prose note">This model is the anchor. Its rating is {meta.ladder.anchor_rating} by definition and has never been in doubt.</p>
+  {m.home_board && m.config_id === boardById(m.home_board)?.anchor && (
+    <p class="prose note">This model is the anchor of {boardById(m.home_board)!.title}. Its rating there is {meta.ladder.anchor_rating} by definition and has never been in doubt.</p>
   )}
 
+  {m.home_board && m.home_board !== mainBoard.id && boardById(m.home_board) && (
+    <p class="small muted">Figures below are from {boardById(m.home_board)!.title}, the board it played on.</p>
+  )}
   <dl class="facts">
     <div><dt class="small muted">Rating (95% CI)</dt><dd><Rating model={m} /></dd></div>
     {facts.map(([k, v]) => (<div><dt class="small muted">{k}</dt><dd class="num">{v}</dd></div>))}
@@ -100,7 +107,7 @@ const facts: [string, string][] = [
               const s = m.boards[b.id];
               return (
                 <tr>
-                  <td><a href={boardHref(b)}>{b.kind === 'overall' ? 'All benchmarks' : benches.find((x) => x.main === b.id)?.title ?? b.title}</a></td>
+                  <td><a href={boardHref(b)}>{benches.find((x) => x.main === b.id)?.title ?? b.title}</a></td>
                   <td class="r"><Rating model={s} /></td>
                   <td class="r num">{s.games}</td>
                   <td class="r num">{s.wins}–{s.losses}{s.draws ? `–${s.draws}` : ''}</td>

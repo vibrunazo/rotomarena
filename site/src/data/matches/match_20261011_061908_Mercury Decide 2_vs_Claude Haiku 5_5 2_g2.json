@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c4",
   "date": "20261011",
+  "status": "rated",
+  "rules_hash": "f1ab5184c951f5d1e6d57678759a2bcbf5042de84ec6f4d987884946310d407d",
+  "tags": [],
   "players": [
     {
       "config_id": "mercury_decide",
@@ -130,6 +133,7 @@
     "|win|Mercury Decide",
     "|deinit"
   ],
+  "reasoning_traces": 8,
   "decisions": [
     {
       "turn": 0,
@@ -142,12 +146,16 @@
       },
       "source": "model",
       "thought": "Lead: 51% BRING: dragapult, 17% BRING: metagross, 15% BRING: rotomwash\nPick 2: 38% BRING: garchomp, 26% BRING: metagross, 20% BRING: rotomwash\nPick 3: 51% BRING: metagross, 24% BRING: rotomwash, 17% BRING: scizor",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 5508,
       "latency_ms": 2571,
       "cost_usd": 0.00011016000000000002,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 5508,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 0,
@@ -160,12 +168,17 @@
       },
       "source": "model",
       "thought": "Incineroar leads well: Intimidate weakens their physical attackers, and Fake Out and Parting Shot provide tempo and support. Kingambit handles Metagross, Scizor, and Toxapex's Steel and Dark matchups, while Gholdengo's Shadow Ball punishes Dragapult and its Steel attacks hit Toxapex.",
-      "hidden_reasoning": "Looking at team preview against their Garchomp, Scizor, Metagross, Rotom-Wash, Dragapult, Toxapex, I'm weighing Incineroar for its Intimidate and Fake Out support, Kingambit as a solid Dark/Steel pick with Sucker Punch against Dragapult, and considering Gholdengo as a third option.\n\nShadow Ball is indeed super effective on Dragapult since Ghost is weak to itself, so Gholdengo looks strong there. Checking Garchomp's Earthquake against Rotom-Wash, it's Electric/Water so Ground hits it super effectively too, while Scizor's Steel typing resists Dragon moves, making Garchomp a solid pick alongside Incineroar.\n\nI'll go with Incineroar, Kingambit, and Gholdengo, leading with Incineroar.\n\n",
       "note": "",
       "tokens": 3553,
       "latency_ms": 7724,
       "cost_usd": 0.0007929,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2459,
+      "completion_tokens": 1094,
+      "reasoning_tokens": 933,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 1,
@@ -178,7 +191,6 @@
       },
       "source": "model",
       "thought": "95% MOVE: dracometeor, 2% SWITCH: garchomp, 2% SWITCH: metagross",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1378,
       "latency_ms": 510,
@@ -190,7 +202,12 @@
         "MOVE: uturn": 0.007289376280131435,
         "SWITCH: garchomp": 0.019814583807246024,
         "SWITCH: metagross": 0.015431609706134284
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1378,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -203,12 +220,17 @@
       },
       "source": "model",
       "thought": "Fake Out does nothing to Dragapult's Ghost typing, and Flare Blitz is resisted by Dragon. Parting Shot drops Dragapult's Attack again and switches Incineroar out for Kingambit, which resists Dragon-type attacks' Ghost side and threatens it with Dark-type Kowtow Cleave.",
-      "hidden_reasoning": "Right, Dragapult's Ghost typing makes it immune to Fake Out, and Flare Blitz isn't very effective against it either. I'm weighing options like Parting Shot to drop its Atk and SpA before switching out.\n\nSwitching Kingambit in looks promising since its Dark-type Kowtow Cleave hits Dragapult's Ghost weakness hard, though Dragapult still outspeeds it. Parting Shot might cost too much momentum, so I'm also considering just Protecting to scout its move instead.\n\n",
       "note": "",
       "tokens": 3090,
       "latency_ms": 5761,
       "cost_usd": 0.0007142,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2077,
+      "completion_tokens": 1013,
+      "reasoning_tokens": 867,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 1,
@@ -221,12 +243,17 @@
       },
       "source": "model",
       "thought": "Dragapult is faster than both options, so I can't outspeed it. Kingambit resists its Dragon-type attacks and Dark is super effective against Ghost, so Sucker Punch and Kowtow Cleave hit hard. Its Dark/Steel typing is also a better answer to Dragapult's Draco Meteor than Gholdengo's Steel/Ghost typing. Switching in Kingambit.",
-      "hidden_reasoning": "Since Dragapult's at -3 SpA its Draco Meteor isn't too threatening anymore, so I'm weighing whether Kingambit's bulk handles it better than bringing in Gholdengo, since I only have a switch available this turn.\n\nGholdengo resists Dragapult's Draco Meteor, taking only half damage, while Kingambit also resists it and threatens back hard with Sucker Punch since Dragapult's Dragon Darts don't touch it effectively.\n\n",
       "note": "",
       "tokens": 3224,
       "latency_ms": 6775,
       "cost_usd": 0.0007992,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2032,
+      "completion_tokens": 1192,
+      "reasoning_tokens": 1023,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 2,
@@ -239,7 +266,6 @@
       },
       "source": "model",
       "thought": "52% SWITCH: garchomp, 25% SWITCH: metagross, 22% MOVE: uturn",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1720,
       "latency_ms": 568,
@@ -251,7 +277,12 @@
         "MOVE: uturn": 0.21770292939486466,
         "SWITCH: garchomp": 0.5222421787496043,
         "SWITCH: metagross": 0.2466897376719074
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1720,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -264,12 +295,17 @@
       },
       "source": "model",
       "thought": "Dragapult is at 90% and has -3 SpA, which blunts its Draco Meteor. Kowtow Cleave is a no-miss, super-effective Dark hit with Black Glasses and STAB, which should knock out Dragapult. Sucker Punch could fail if Dragapult uses a status move.",
-      "hidden_reasoning": "I'm checking Kingambit's Kowtow Cleave damage on Dragapult, noting Dark is super effective against Ghost-types, while also weighing that Dragapult's lowered special attack makes its Draco Meteor less threatening even if it outspeeds.\n\nEven though Draco Meteor hurts, Kingambit's 177 HP should survive it, confirming Kowtow Cleave is the right call.\n\n",
       "note": "",
       "tokens": 3107,
       "latency_ms": 5420,
       "cost_usd": 0.0006399,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2284,
+      "completion_tokens": 823,
+      "reasoning_tokens": 686,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 3,
@@ -282,7 +318,6 @@
       },
       "source": "model",
       "thought": "86% MOVE: earthquake [MEGA], 9% MOVE: earthquake, 4% SWITCH: metagross",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1947,
       "latency_ms": 646,
@@ -298,7 +333,12 @@
         "MOVE: stoneedge [MEGA]": 8.254977340750042e-05,
         "SWITCH: dragapult": 0.0027336730554770165,
         "SWITCH: metagross": 0.04276184129855088
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1947,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -311,12 +351,17 @@
       },
       "source": "model",
       "thought": "Garchomp is at 37%, roughly 70-80 HP, and Kingambit's boosted Kowtow Cleave should KO it. Kowtow Cleave never misses, unlike Sucker Punch, which fails if Garchomp switches or doesn't attack.",
-      "hidden_reasoning": "Garchomp's down to roughly 70-80 HP, and Kingambit's Kowtow Cleave with Black Glasses hits for about 102 power, neutral damage against Garchomp's Dragon/Ground typing, and it never misses regardless of accuracy stats.\n\nRunning the numbers, Kowtow Cleave should deal somewhere around 100-110 damage with STAB against Garchomp's likely defense, which is enough to KO. Sucker Punch could also work if Garchomp attacks since it's priority, but it fails if Garchomp switches or protects, so Kowtow Cleave is the safer, more reliable choice here—going with that.\n\n",
       "note": "",
       "tokens": 3030,
       "latency_ms": 5466,
       "cost_usd": 0.0005974,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2294,
+      "completion_tokens": 736,
+      "reasoning_tokens": 612,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 3,
@@ -329,12 +374,17 @@
       },
       "source": "model",
       "thought": "Kingambit fainted, so I must switch. Mega Garchomp is at 37% and Gholdengo outspeeds it with a strong special attack. Shadow Ball should knock it out, and Gholdengo at full HP can take the Earthquake hit. Incineroar would be slower and far weaker here.",
-      "hidden_reasoning": "With Kingambit down, I need to pick between Incineroar or Gholdengo against Mega Garchomp, but Garchomp's Earthquake would hit Gholdengo's Steel typing hard, so that's risky with Dragapult also waiting on their bench.\n\n",
       "note": "",
       "tokens": 2864,
       "latency_ms": 4395,
       "cost_usd": 0.0005924,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2099,
+      "completion_tokens": 765,
+      "reasoning_tokens": 631,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 4,
@@ -347,7 +397,6 @@
       },
       "source": "model",
       "thought": "97% MOVE: earthquake, 2% SWITCH: metagross, 1% SWITCH: dragapult",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1737,
       "latency_ms": 557,
@@ -359,7 +408,12 @@
         "MOVE: stoneedge": 0.00023769993849712955,
         "SWITCH: dragapult": 0.00949489073575933,
         "SWITCH: metagross": 0.017738791233343033
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1737,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -372,12 +426,17 @@
       },
       "source": "model",
       "thought": "Mega Garchomp is at 37% (roughly 70 HP), and Gholdengo's 203 SpA with Life Orb makes Shadow Ball a likely knockout. Shadow Ball is neutral here, but it has no self-drop like Make It Rain, and Thunderbolt does nothing to a Ground type. Gholdengo is probably faster, so the KO should land first.",
-      "hidden_reasoning": "Garchomp-Mega is at 37% HP and is Dragon/Ground, so Gholdengo's Shadow Ball is only neutral damage, Thunderbolt is useless since Ground is immune to Electric, and I'm checking whether Make It Rain's Steel typing is neutral against Dragon/Ground.\n\nWith Gholdengo's 203 SpA and Life Orb, both Make It Rain and Shadow Ball look likely to knock out Garchomp at this HP, though Shadow Ball has the advantage of not dropping SpA and being guaranteed accuracy. I'm also weighing speed - Mega Garchomp's base 102 speed could outpace or trail Gholdengo's 136 depending on investment.\n\nAlso worth noting Gholdengo is Steel/Ghost, so it takes double damage from Garchomp's EQ since Steel is weak to Ground. Still, going with Shadow Ball for the kill.\n\n",
       "note": "",
       "tokens": 3625,
       "latency_ms": 7949,
       "cost_usd": 0.0008677,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2362,
+      "completion_tokens": 1263,
+      "reasoning_tokens": 1104,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 4,
@@ -390,12 +449,17 @@
       },
       "source": "model",
       "thought": "Gholdengo has fainted, so the only legal action is switching in Incineroar. Garchomp is at 37% and Incineroar can handle it with Flare Blitz later, but this turn the switch is forced.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2177,
       "latency_ms": 1394,
       "cost_usd": 0.0002581,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2076,
+      "completion_tokens": 101,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 5,
@@ -408,7 +472,6 @@
       },
       "source": "model",
       "thought": "94% MOVE: earthquake, 3% SWITCH: metagross, 2% SWITCH: dragapult",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1662,
       "latency_ms": 593,
@@ -420,7 +483,12 @@
         "MOVE: stoneedge": 0.004106882502954469,
         "SWITCH: dragapult": 0.017290621169944426,
         "SWITCH: metagross": 0.02850741490650531
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1662,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -433,12 +501,17 @@
       },
       "source": "model",
       "thought": "Garchomp is faster and its Earthquake is 2x against my Fire/Dark Incineroar, so Incineroar will likely faint next turn. Fake Out is illegal now, and Parting Shot has no bench to switch into. Flare Blitz is the strongest damage option and may bring the 37% Garchomp close to a knockout.",
-      "hidden_reasoning": "Incineroar's at 134/202 HP, and Garchomp's mega is down to around 37%, maybe 70-80 HP remaining. Fake Out isn't usable since Incineroar's already been on the field. I'm checking Flare Blitz's effectiveness against Garchomp's Dragon/Ground typing—fire is neutral against both, so no resistance issue there.\n\nRunning the damage math for Flare Blitz with Incineroar's attack stat against Garchomp's defense, I land somewhere around 50-99 damage depending on resist assumptions, which likely isn't enough for the KO given Garchomp's remaining HP. But the bigger concern is Garchomp's Earthquake—Incineroar is Fire/Dark and weak to Ground, so Earthquake will hit hard even with the -1 Intimidate debuff on Garchomp's attack, and my calculation suggests it could take out a large chunk or all of Incineroar's remaining 134 HP.\n\nChecking the switch options, the bench appears to be entirely fainted, which means Parting Shot wouldn't have anywhere to send Incineroar even though it's listed as a legal move. That leaves Flare Blitz or Protect as the real choices, and I'm weighing whether Protect buys a useful turn or just delays the inevitable Earthquake.\n\nRecalculating, recoil would leave Incineroar around 118 HP, still enough to survive but Garchomp's EQ finishes it either way. Flare Blitz still seems like the best option to maximize damage output.\n\n",
       "note": "",
       "tokens": 3973,
       "latency_ms": 10369,
       "cost_usd": 0.0010869,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2249,
+      "completion_tokens": 1724,
+      "reasoning_tokens": 1580,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     }
   ]
 }

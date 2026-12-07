@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c5",
   "date": "20261014",
+  "status": "rated",
+  "rules_hash": "2242ef916d73a99e8ae697fe891ddf632ce90d73a0c13af96ba21618d0dc3a4d",
+  "tags": [],
   "players": [
     {
       "config_id": "gpt_6_luna_decisions",
@@ -38,6 +41,43 @@
   "turns": 13,
   "duration_seconds": 313.36,
   "void_reason": null,
+  "seed": "sodium,cd6275f0da82cd232f89beb5525c06d8",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,cd6275f0da82cd232f89beb5525c06d8\"}",
+    ">player p1 {\"name\":\"Luna Decisions\",\"team\":\"Garchomp||FocusSash|RoughSkin|Earthquake,SwordsDance,DragonClaw,StoneEdge|Jolly|,32,,,2,32||||50|]Rotom|RotomWash|Leftovers|Levitate|HydroPump,VoltSwitch,WillOWisp,PainSplit|Bold|32,,,32,2,|N|||50|]Scizor||Scizorite|Technician|BulletPunch,SwordsDance,Uturn,Roost|Adamant|32,32,,,2,||||50|]Clefable||Clefablite|MagicGuard|Moonblast,CalmMind,Wish,StealthRock|Bold|32,,,32,2,||||50|]Kingambit||LifeOrb|SupremeOverlord|KowtowCleave,SuckerPunch,SwordsDance,IronHead|Adamant|32,32,,,2,||||50|]Greninja||Greninjite|Protean|IceBeam,HydroPump,FlipTurn,DarkPulse|Jolly|,,,32,2,32||||50|\"}",
+    ">player p2 {\"name\":\"Muse Spark 1.3\",\"team\":\"Dragapult||LifeOrb|Infiltrator|DracoMeteor,ShadowBall,Flamethrower,Uturn|Timid|2,,,32,,32||||50|]Gholdengo||ChoiceScarf|GoodasGold|MakeItRain,ShadowBall,FocusBlast,Trick|Timid|2,,,32,,32|N|||50|]Incineroar||LumBerry|Intimidate|FakeOut,FlareBlitz,DarkestLariat,PartingShot|Careful|32,2,,,32,||||50|]Garganacl||Leftovers|PurifyingSalt|SaltCure,Recover,IronDefense,BodyPress|Impish|32,,32,,2,||||50|]Dragonite||Dragoninite|Multiscale|DragonDance,DragonClaw,Earthquake,ExtremeSpeed|Jolly|2,32,,,,32||||50|]Azumarill||SitrusBerry|HugePower|BellyDrum,AquaJet,PlayRough,Liquidation|Adamant|32,32,,,2,||||50|\"}",
+    ">p1 team 1, 2, 4",
+    ">p2 team 3, 2, 5",
+    ">p1 move earthquake",
+    ">p2 move fakeout",
+    ">p1 move earthquake",
+    ">p2 move partingshot",
+    ">p2 switch 3",
+    ">p1 switch 3",
+    ">p2 move dragondance",
+    ">p1 move moonblast mega",
+    ">p2 move earthquake",
+    ">p1 move moonblast",
+    ">p2 switch 2",
+    ">p1 switch 2",
+    ">p2 move makeitrain",
+    ">p1 move hydropump",
+    ">p2 switch 2",
+    ">p1 move hydropump",
+    ">p2 switch 2",
+    ">p1 move hydropump",
+    ">p2 move trick",
+    ">p2 switch 2",
+    ">p1 switch 2",
+    ">p2 move extremespeed mega",
+    ">p1 move moonblast",
+    ">p2 move extremespeed",
+    ">p2 switch 3",
+    ">p1 move moonblast",
+    ">p2 move fakeout",
+    ">p1 move moonblast",
+    ">p2 move flareblitz"
+  ],
   "log": [
     "|init|battle",
     "|gametype|singles",
@@ -189,6 +229,7 @@
     "|",
     "|win|GPT-6 Luna Decisions"
   ],
+  "reasoning_traces": 16,
   "decisions": [
     {
       "turn": 0,
@@ -201,12 +242,16 @@
       },
       "source": "model",
       "thought": "Lead: 42% BRING: garchomp, 26% BRING: rotomwash, 20% BRING: greninja\nPick 2: 52% BRING: rotomwash, 15% BRING: clefable, 15% BRING: greninja\nPick 3: 41% BRING: clefable, 24% BRING: scizor, 20% BRING: greninja",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 4784,
       "latency_ms": 1274,
       "cost_usd": 0.0004784,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 4784,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 0,
@@ -219,12 +264,17 @@
       },
       "source": "model",
       "thought": "Plan: Lead Incineroar for Fake Out + Intimidate pivot. Gholdengo scarf revenges Greninja, Clefable, Garchomp. Mega Dragonite DD + ESpeed wincon. Keep Incineroar for Kingambit/Scizor Flare Blitz. Expect Garchomp/Greninja lead.",
-      "hidden_reasoning": "Evaluating team matchup and selecting three Pokémon to counter opponent threats under Mega Evolution rules.Locking the three-Pokémon core to Dragonite, Gholdengo, and Incineroar for coverage and pivot support.",
       "note": "",
       "tokens": 3115,
       "latency_ms": 17213,
       "cost_usd": 0.0004408,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1822,
+      "completion_tokens": 1293,
+      "reasoning_tokens": 1134,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 1,
@@ -237,7 +287,6 @@
       },
       "source": "model",
       "thought": "100% MOVE: earthquake, 0% MOVE: swordsdance, 0% MOVE: dragonclaw",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1665,
       "latency_ms": 477,
@@ -249,7 +298,12 @@
         "MOVE: stoneedge": 0.0,
         "SWITCH: rotomwash": 0.0,
         "SWITCH: clefable": 0.0
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1665,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -262,12 +316,17 @@
       },
       "source": "model",
       "thought": "Plan: Fake Out then Parting Shot pivot. Gholdengo scarf revenges Greninja/Clefable/Garchomp. Mega Dragonite DD wincon. Keep Incineroar for Kingambit/Scizor. Got expected Garchomp lead, Intimidate on.",
-      "hidden_reasoning": "Evaluating the Incineroar lead matchup against Garchomp and weighing Fake Out chip damage versus Parting Shot pivot options.",
       "note": "",
       "tokens": 2415,
       "latency_ms": 5769,
       "cost_usd": 0.000247438,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1994,
+      "completion_tokens": 421,
+      "reasoning_tokens": 306,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 2,
@@ -280,7 +339,6 @@
       },
       "source": "model",
       "thought": "92% MOVE: earthquake, 7% SWITCH: rotomwash, 1% SWITCH: clefable",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1733,
       "latency_ms": 473,
@@ -292,7 +350,12 @@
         "MOVE: stoneedge": 0.0,
         "SWITCH: rotomwash": 0.07,
         "SWITCH: clefable": 0.01
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1733,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -305,12 +368,17 @@
       },
       "source": "model",
       "thought": "Plan: Parting Shot to drop Garchomp to -2 Atk then pivot, preserve Incineroar for Kingambit/Scizor. Gholdengo scarf revenges, Mega Dragonite DD wincon. Garchomp Rough Skin, moves first. Dragonite immune to EQ if we go there next.",
-      "hidden_reasoning": "Evaluating Parting Shot mechanics and switch target selection for Incineroar versus Garchomp.Assessing Parting Shot pivot timing and Gholdengo immunity against Garchomp's Ground coverage.Evaluating Dragonite as a Ground-immune switch versus using Parting Shot to debuff Garchomp before pivoting.",
       "note": "",
       "tokens": 4242,
       "latency_ms": 35308,
       "cost_usd": 0.000645,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2034,
+      "completion_tokens": 2208,
+      "reasoning_tokens": 2036,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 2,
@@ -323,12 +391,17 @@
       },
       "source": "model",
       "thought": "Plan: Switch Dragonite free on EQ immunity, preserve low Incineroar for Kingambit/Scizor later. Setup DD vs weakened -2 Garchomp. Gholdengo scarf revenges Greninja/Clefable. Garchomp Rough Skin, only EQ seen.",
-      "hidden_reasoning": "Analyzing Pokemon battle state and move effects to choose between switching to Gholdengo or Dragonite.Comparing Dragonite's Earthquake immunity and setup potential against Gholdengo's speed and typing matchup.",
       "note": "",
       "tokens": 2961,
       "latency_ms": 12029,
       "cost_usd": 0.000273574,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2072,
+      "completion_tokens": 889,
+      "reasoning_tokens": 754,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 3,
@@ -341,7 +414,6 @@
       },
       "source": "model",
       "thought": "48% SWITCH: clefable, 25% SWITCH: rotomwash, 20% MOVE: dragonclaw",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1925,
       "latency_ms": 420,
@@ -353,7 +425,12 @@
         "MOVE: stoneedge": 0.06,
         "SWITCH: rotomwash": 0.25,
         "SWITCH: clefable": 0.48
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1925,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -366,12 +443,17 @@
       },
       "source": "model",
       "thought": "Plan: DD free vs EQ-immune Garchomp at -2. Don't Mega yet to keep Multiscale. Sweep with +1 Dragonite. Keep low Incineroar for Kingambit/Scizor. Gholdengo scarf revenges Greninja/Clefable. Garchomp Rough Skin, EQ only seen.",
-      "hidden_reasoning": "Evaluating Mega Dragonite stats and damage calcs for a weakened Garchomp matchup.Assessing Mega evolution timing against Multiscale preservation and potential Rotom-Wash switch-in.",
       "note": "",
       "tokens": 3134,
       "latency_ms": 12101,
       "cost_usd": 0.0003968,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2300,
+      "completion_tokens": 834,
+      "reasoning_tokens": 694,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 4,
@@ -384,7 +466,6 @@
       },
       "source": "model",
       "thought": "97% MOVE: moonblast [MEGA], 3% MOVE: moonblast, 0% MOVE: calmmind",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2216,
       "latency_ms": 418,
@@ -400,7 +481,12 @@
         "MOVE: stealthrock [MEGA]": 0.0,
         "SWITCH: rotomwash": 0.0,
         "SWITCH: garchomp": 0.0
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2216,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -413,12 +499,17 @@
       },
       "source": "model",
       "thought": "Plan: Stay +1 Dragonite, keep Multiscale vs Moonblast, don't Mega yet. EQ Clefable for 2HKO. Already outspeed all incl Greninja. Save Incineroar for Steel, Gholdengo scarf revenge.",
-      "hidden_reasoning": "Evaluating Dragonite's move options against Clefable while accounting for ability uncertainty and Mega evolution mechanics.Assessing the risk of a second Dragon Dance versus Mega evolving given ability and Unaware interactions.",
       "note": "",
       "tokens": 3655,
       "latency_ms": 18508,
       "cost_usd": 0.0004868,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2442,
+      "completion_tokens": 1213,
+      "reasoning_tokens": 1087,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 5,
@@ -431,7 +522,6 @@
       },
       "source": "model",
       "thought": "83% MOVE: moonblast, 6% MOVE: stealthrock, 4% MOVE: wish",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2052,
       "latency_ms": 697,
@@ -443,7 +533,12 @@
         "MOVE: stealthrock": 0.06,
         "SWITCH: rotomwash": 0.03,
         "SWITCH: garchomp": 0.01
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2052,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -456,12 +551,17 @@
       },
       "source": "model",
       "thought": "Mega Clefable Fairy/Flying immune EQ, Dragon immune, Moonblast 2HKOs Dragonite. Can't stay. Switch Gholdengo resists Moonblast, threatens Make It Rain 2x. Sacrifice DD boosts to preserve Dragonite for late ESpeed. Keep Incineroar for Kingambit/Scizor. Garchomp Rough Skin EQ only.",
-      "hidden_reasoning": "Analyzing Pokémon battle matchup to determine that only ExtremeSpeed damages Mega Clefable due to type immunities.Evaluating switch options and type resistances to avoid a likely KO from Moonblast.Comparing switch versus stay outcomes to preserve Dragonite’s remaining HP against a likely KO.",
       "note": "",
       "tokens": 4805,
       "latency_ms": 33389,
       "cost_usd": 0.0007134,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2476,
+      "completion_tokens": 2329,
+      "reasoning_tokens": 2155,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 6,
@@ -474,7 +574,6 @@
       },
       "source": "model",
       "thought": "69% SWITCH: rotomwash, 16% MOVE: moonblast, 5% MOVE: stealthrock",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2114,
       "latency_ms": 412,
@@ -486,7 +585,12 @@
         "MOVE: stealthrock": 0.05,
         "SWITCH: rotomwash": 0.69,
         "SWITCH: garchomp": 0.05
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2114,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 6,
@@ -499,12 +603,17 @@
       },
       "source": "model",
       "thought": "Plan: KO Mega Clefable with scarf Gholdengo Make It Rain. Don't Trick into Magic Bounce. Keep Dragonite +1 for late sweep, Incineroar for Steel types. Gholdengo tanks Moonblast, outspeeds Clefable.",
-      "hidden_reasoning": "Analyzing Pokemon battle mechanics and Magic Bounce interaction to determine valid move choice.Calculating damage ranges and survivability to confirm Make It Rain as the optimal move.",
       "note": "",
       "tokens": 3311,
       "latency_ms": 12773,
       "cost_usd": 0.000418,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2442,
+      "completion_tokens": 869,
+      "reasoning_tokens": 745,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 7,
@@ -517,7 +626,6 @@
       },
       "source": "model",
       "thought": "63% MOVE: hydropump, 28% MOVE: voltswitch, 8% SWITCH: garchomp",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2131,
       "latency_ms": 418,
@@ -529,7 +637,12 @@
         "MOVE: painsplit": 0.0,
         "SWITCH: clefablemega": 0.01,
         "SWITCH: garchomp": 0.08
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2131,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 7,
@@ -542,12 +655,17 @@
       },
       "source": "model",
       "thought": "Plan: Scarf Gholdengo locked into 1/4x Make It Rain vs Rotom, must switch. Dragonite resists Water/Electric, preserves Gholdengo. Foes: Garchomp Rough Skin EQ, Mega Clefable Magic Bounce Moonblast immune EQ, Rotom Levitate unknown.",
-      "hidden_reasoning": "Evaluating Pokemon move legality and type matchup to determine locked actions and damage outcome.Assessing type resistances and lock constraints to compare switching options versus staying in.",
       "note": "",
       "tokens": 3810,
       "latency_ms": 21393,
       "cost_usd": 0.0005188,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2432,
+      "completion_tokens": 1378,
+      "reasoning_tokens": 1245,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 8,
@@ -560,7 +678,6 @@
       },
       "source": "model",
       "thought": "64% MOVE: hydropump, 20% MOVE: voltswitch, 11% MOVE: willowisp",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2209,
       "latency_ms": 413,
@@ -572,7 +689,12 @@
         "MOVE: painsplit": 0.01,
         "SWITCH: clefablemega": 0.03,
         "SWITCH: garchomp": 0.01
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2209,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 8,
@@ -585,12 +707,17 @@
       },
       "source": "model",
       "thought": "Dragonite 20% can't take hit, EQ immune via Levitate. Switch to Gholdengo resists status, threatens Rotom/Clefable. Preserve Dragonite ESpeed for late. Foes: Garchomp Rough Skin EQ, Mega Clefable Magic Bounce Moonblast EQ-immune, Rotom Levitate Hydro Pump.",
-      "hidden_reasoning": "Analyzing Dragonite's HP, boost reset after switch, and Multiscale status to decide the move against Rotom-Wash.Ruling out Earthquake due to Levitate and choosing Gholdengo as the safer switch over Incineroar.",
       "note": "",
       "tokens": 3611,
       "latency_ms": 11877,
       "cost_usd": 0.0004549,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2673,
+      "completion_tokens": 938,
+      "reasoning_tokens": 782,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 9,
@@ -603,7 +730,6 @@
       },
       "source": "model",
       "thought": "70% MOVE: hydropump, 27% MOVE: voltswitch, 1% MOVE: willowisp",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2204,
       "latency_ms": 377,
@@ -615,7 +741,12 @@
         "MOVE: painsplit": 0.0,
         "SWITCH: clefablemega": 0.01,
         "SWITCH: garchomp": 0.01
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2204,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 9,
@@ -628,12 +759,17 @@
       },
       "source": "model",
       "thought": "Plan: Gholdengo at 16 HP dies to any hit, use it to Trick scarf onto Rotom and lock it into Hydro. Then Dragonite resists Water and can DD/sweep, Incineroar pivots. Foes: Garchomp Rough Skin EQ, Mega Clefable Magic Bounce Moonblast EQ-immune, Rotom Levitate Hydro Pump.",
-      "hidden_reasoning": "Analyzing Pokemon choice item lock reset mechanics after switching and determining current move legality.Resolving self stat-drop on miss and type matchup to evaluate switching versus sacrificing Gholdengo.Evaluating Trick to cripple Rotom against switching or attacking with Gholdengo.",
       "note": "",
       "tokens": 4413,
       "latency_ms": 29272,
       "cost_usd": 0.0006209,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2617,
+      "completion_tokens": 1796,
+      "reasoning_tokens": 1626,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 9,
@@ -646,12 +782,17 @@
       },
       "source": "model",
       "thought": "Plan: Rotom Scarf-locked into Hydro Pump. Dragonite resists Water, Incineroar weak and dies. Send Dragonite to tank and threaten with Claw/ESpeed. Foes: Garchomp Rough Skin EQ, Mega Clefable Magic Bounce Moonblast EQ-immune, Rotom Levitate Hydro.",
-      "hidden_reasoning": "Evaluating the switch between Dragonite and Incineroar against a Choice Scarf Rotom-Wash locked into Hydro Pump.Ruling out Incineroar due to a guaranteed KO and confirming Dragonite as the only viable switch.",
       "note": "",
       "tokens": 3463,
       "latency_ms": 12415,
       "cost_usd": 0.0004407,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2519,
+      "completion_tokens": 944,
+      "reasoning_tokens": 791,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 10,
@@ -664,7 +805,6 @@
       },
       "source": "model",
       "thought": "72% SWITCH: clefablemega, 26% MOVE: hydropump, 2% SWITCH: garchomp",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2203,
       "latency_ms": 609,
@@ -673,7 +813,12 @@
         "MOVE: hydropump": 0.26,
         "SWITCH: clefablemega": 0.72,
         "SWITCH: garchomp": 0.02
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2203,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 10,
@@ -686,12 +831,17 @@
       },
       "source": "model",
       "thought": "Plan: Rotom Scarf-locked into Hydro Pump, Dragonite likely faints but must chip with priority. Mega ESpeed guarantees damage before dying. Incineroar last vs Garchomp/Clefable. Foes: Garchomp RoughSkin EQ, Mega Clefable MagicBounce Moonblast EQ-immune, Rotom Levitate Scarf Hydro.",
-      "hidden_reasoning": "Analyzing battle state and move history to evaluate Dragonite's matchup against locked Choice Scarf Rotom-Wash.Evaluating Dragonite's move options given low HP and priority to avoid a KO.Assessing Mega Evolution and ExtremeSpeed priority against a faster Choice Scarf Rotom with low HP.",
       "note": "",
       "tokens": 4603,
       "latency_ms": 25426,
       "cost_usd": 0.0006398,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2808,
+      "completion_tokens": 1795,
+      "reasoning_tokens": 1618,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 11,
@@ -704,7 +854,6 @@
       },
       "source": "model",
       "thought": "100% MOVE: moonblast, 0% MOVE: calmmind, 0% MOVE: wish",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2388,
       "latency_ms": 365,
@@ -716,7 +865,12 @@
         "MOVE: stealthrock": 0.0,
         "SWITCH: rotomwash": 0.0,
         "SWITCH: garchomp": 0.0
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2388,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 11,
@@ -729,12 +883,17 @@
       },
       "source": "model",
       "thought": "Plan: Dragonite must chip Clefable with ESpeed before fainting; preserve Incineroar for last. No other Dragonite move hits Clefable. Foes: Garchomp RoughSkin EQ, Mega Clefable MagicBounce Moonblast EQ-immune, Rotom Levitate Scarf Hydro.",
-      "hidden_reasoning": "Evaluating Dragonite's limited damage options against Mega Clefable and Incineroar's matchup while noting type immunities and move effectiveness.Reassessing Rotom's Choice lock reset after the switch and Dragonite's priority move advantage.Evaluating damage math and type matchups to compare staying with ExtremeSpeed versus switching to Incineroar.",
       "note": "",
       "tokens": 4871,
       "latency_ms": 27609,
       "cost_usd": 0.0007018,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2724,
+      "completion_tokens": 2147,
+      "reasoning_tokens": 1973,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 11,
@@ -747,7 +906,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -765,7 +923,6 @@
       },
       "source": "model",
       "thought": "45% MOVE: moonblast, 21% MOVE: wish, 13% SWITCH: rotomwash",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2483,
       "latency_ms": 370,
@@ -777,7 +934,12 @@
         "MOVE: stealthrock": 0.08,
         "SWITCH: rotomwash": 0.13,
         "SWITCH: garchomp": 0.07
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2483,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 12,
@@ -790,12 +952,17 @@
       },
       "source": "model",
       "thought": "Plan: Fake Out to flinch Mega Clefable, then Flare Blitz to KO. Incineroar last mon low HP. Foes: Garchomp RoughSkin EQ, Mega Clefable MagicBounce Moonblast, Rotom Scarf Hydro.",
-      "hidden_reasoning": "Evaluating damage calculations and turn order to decide if Incineroar can survive Clefable-Mega's Moonblast under current HP and stat modifiers.Recalculating type effectiveness and damage to assess if Incineroar survives Moonblast at remaining HP.",
       "note": "",
       "tokens": 4364,
       "latency_ms": 22223,
       "cost_usd": 0.0005887,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2841,
+      "completion_tokens": 1523,
+      "reasoning_tokens": 1382,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 13,
@@ -808,7 +975,6 @@
       },
       "source": "model",
       "thought": "53% MOVE: moonblast, 16% SWITCH: rotomwash, 12% MOVE: wish",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2523,
       "latency_ms": 390,
@@ -820,7 +986,12 @@
         "MOVE: stealthrock": 0.07,
         "SWITCH: rotomwash": 0.16,
         "SWITCH: garchomp": 0.08
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2523,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 13,
@@ -833,12 +1004,17 @@
       },
       "source": "model",
       "thought": "Plan: Flare Blitz to KO Clefable, hope survive Moonblast. Incineroar last mon low HP. Foes: Garchomp RoughSkin EQ, Mega Clefable MagicBounce Moonblast, Rotom Scarf Hydro.",
-      "hidden_reasoning": "Evaluating damage and turn order to decide if Moonblast KOs Incineroar before it acts.Assessing whether Incineroar survives Moonblast and if Parting Shot is legal with no bench.",
       "note": "",
       "tokens": 3995,
       "latency_ms": 15960,
       "cost_usd": 0.0005181,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2809,
+      "completion_tokens": 1186,
+      "reasoning_tokens": 1057,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     }
   ]
 }

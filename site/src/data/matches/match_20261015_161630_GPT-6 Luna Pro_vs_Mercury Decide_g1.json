@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c5",
   "date": "20261015",
+  "status": "rated",
+  "rules_hash": "2242ef916d73a99e8ae697fe891ddf632ce90d73a0c13af96ba21618d0dc3a4d",
+  "tags": [],
   "players": [
     {
       "config_id": "gpt_6_luna_pro",
@@ -38,6 +41,31 @@
   "turns": 7,
   "duration_seconds": 181.46,
   "void_reason": null,
+  "seed": "sodium,ba28861a5b4e78c1d66a8f196716c7d2",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,ba28861a5b4e78c1d66a8f196716c7d2\"}",
+    ">player p1 {\"name\":\"GPT-6 Luna Pro\",\"team\":\"Incineroar||SitrusBerry|Intimidate|FakeOut,PartingShot,FlareBlitz,WillOWisp|Careful|32,,20,,14,||||50|]Gliscor||Leftovers|HyperCutter|Earthquake,StealthRock,Toxic,Uturn|Impish|32,,18,,16,||||50|]Dragonite||Dragoninite|Multiscale|DragonDance,ExtremeSpeed,DragonClaw,Earthquake|Jolly|2,32,,,,32||||50|]Gholdengo||ChoiceScarf|GoodasGold|MakeItRain,ShadowBall,FocusBlast,Trick|Timid|2,,,32,,32|N|||50|]Kingambit||LumBerry|SupremeOverlord|SwordsDance,KowtowCleave,SuckerPunch,IronHead|Adamant|32,32,,,2,||||50|]Primarina||FairyFeather|Torrent|CalmMind,Moonblast,Surf,Encore|Modest|32,,,32,2,||||50|\"}",
+    ">player p2 {\"name\":\"Mercury Decide\",\"team\":\"Garchomp||Garchompite|RoughSkin|Earthquake,SwordsDance,DragonClaw,StoneEdge|Adamant|,32,,,2,32||||50|]Scizor||Scizorite|Technician|XScissor,KnockOff,Uturn,Defog|Adamant|32,32,,,2,||||50|]Metagross||Metagrossite|ClearBody|MeteorMash,ZenHeadbutt,BulletPunch,StealthRock|Jolly|,32,,,2,32|N|||50|]Rotom|RotomWash|Leftovers|Levitate|Thunderbolt,HydroPump,VoltSwitch,WillOWisp|Timid|,,,32,2,32|N|||50|]Dragapult||LifeOrb|Infiltrator|DracoMeteor,ShadowBall,PhantomForce,Uturn|Jolly|,,,32,2,32||||50|]Toxapex||ShedShell|Regenerator|ToxicSpikes,Toxic,SludgeBomb,Protect|Bold|32,,17,,17,||||50|\"}",
+    ">p1 team 6, 1, 4",
+    ">p2 team 5, 3, 1",
+    ">p1 move moonblast",
+    ">p2 move dracometeor",
+    ">p2 switch 2",
+    ">p1 switch 2",
+    ">p2 move meteormash mega",
+    ">p1 switch 3",
+    ">p2 move meteormash",
+    ">p1 move shadowball",
+    ">p2 move meteormash",
+    ">p1 switch 3",
+    ">p1 move flareblitz",
+    ">p2 switch 3",
+    ">p1 switch 2",
+    ">p2 move earthquake",
+    ">p1 switch 2",
+    ">p1 move willowisp",
+    ">p2 move earthquake"
+  ],
   "log": [
     "|init|battle",
     "|gametype|singles",
@@ -147,6 +175,7 @@
     "|",
     "|win|Mercury Decide"
   ],
+  "reasoning_traces": 9,
   "decisions": [
     {
       "turn": 0,
@@ -159,12 +188,16 @@
       },
       "source": "model",
       "thought": "Lead: 42% BRING: dragapult, 23% BRING: metagross, 12% BRING: scizor\nPick 2: 35% BRING: metagross, 30% BRING: garchomp, 18% BRING: scizor\nPick 3: 70% BRING: garchomp, 20% BRING: scizor, 7% BRING: rotomwash",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 5595,
       "latency_ms": 7555,
       "cost_usd": 0.00011190000000000001,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 5595,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 0,
@@ -177,12 +210,17 @@
       },
       "source": "model",
       "thought": "Plan: Primarina leads to threaten Garchomp and Dragapult with Moonblast and Surf. Keep Incineroar for Scizor/Metagross and pivoting; preserve Scarf Gholdengo to pressure Toxapex and clean late. Rotom-Wash is the main obstacle to this trio.",
-      "hidden_reasoning": "**Strategizing Pokemon team composition**\n\nI’m thinking Primarina can lead with moves like Moonblast to handle Dragons and Surf for Water coverage. Rotom can apply pressure too. I suspect they’ll likely lead with Garchomp or Scizor. Incineroar struggles against Garchomp, but it can use Will-O-Wisp. So, maybe I should lead with Primarina as the strongest choice. My best lineup might be Primarina, Incineroar, and Gholdengo, with Gholdengo targeting Toxapex and Dragons. I'm weighing the merits of Dragonite too, but perhaps Incineroar is better for controlling Steel types.",
       "note": "",
       "tokens": 10086,
       "latency_ms": 20894,
       "cost_usd": 0.0016174,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 8159,
+      "completion_tokens": 1927,
+      "reasoning_tokens": 1735,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 1,
@@ -195,7 +233,6 @@
       },
       "source": "model",
       "thought": "72% MOVE: dracometeor, 16% MOVE: shadowball, 6% MOVE: phantomforce",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1988,
       "latency_ms": 669,
@@ -207,7 +244,12 @@
         "MOVE: uturn": 0.002147625072858185,
         "SWITCH: metagross": 0.0245782674214644,
         "SWITCH: garchomp": 0.03576116808442094
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1988,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -220,12 +262,17 @@
       },
       "source": "model",
       "thought": "Plan: Use Primarina to pressure Dragapult with Moonblast; preserve Incineroar for Scizor/Metagross and pivoting, and Scarf Gholdengo for Toxapex and late-game pressure. Rotom-Wash remains the main obstacle. Dragapult is faster than Primarina.",
-      "hidden_reasoning": "**Choosing Moonblast Strategy**\n\nI definitely need to choose Moonblast here. I should keep my notes under 60 words for clarity. Dragapult can threaten Primarina, but Moonblast likely gets an OHKO. Primarina's fairy-type moves are super effective. While Dragapult is speedy, I think Moonblast can survive one hit given its damage capabilities. With stats in mind, it seems like using Moonblast is the best choice to secure a win. I'll make sure to maintain these notes.",
       "note": "",
       "tokens": 8424,
       "latency_ms": 10527,
       "cost_usd": 0.0009935,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 7612,
+      "completion_tokens": 812,
+      "reasoning_tokens": 624,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 1,
@@ -238,7 +285,6 @@
       },
       "source": "model",
       "thought": "90% SWITCH: metagross, 10% SWITCH: garchomp",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1648,
       "latency_ms": 614,
@@ -246,7 +292,12 @@
       "probabilities": {
         "SWITCH: metagross": 0.9046505376715775,
         "SWITCH: garchomp": 0.09534946232842245
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1648,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -259,7 +310,6 @@
       },
       "source": "model",
       "thought": "79% MOVE: meteormash [MEGA], 7% MOVE: meteormash, 4% SWITCH: garchomp",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2201,
       "latency_ms": 3448,
@@ -274,7 +324,12 @@
         "MOVE: stealthrock": 0.00829247695090418,
         "MOVE: stealthrock [MEGA]": 0.009396607429009385,
         "SWITCH: garchomp": 0.044828696171503035
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2201,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -287,12 +342,17 @@
       },
       "source": "model",
       "thought": "Plan: Incineroar checks Metagross with Intimidate and a Psychic immunity; keep it for Scizor too. Primarina removed Dragapult with Moonblast after Draco Meteor failed against its immunity. Opponent’s third is still unrevealed among Garchomp, Scizor, Rotom-Wash, and Toxapex; preserve Gholdengo for a potential late-game cleanup.",
-      "hidden_reasoning": "**Evaluating battleship choices**\n\nI need to make an important choice here. Metagross has Steel/Psychic typing while Surf hits neutrally. Steel resists Fairy, and Water is neutral, so Primarina could chip away at Metagross but would need to be careful due to its offensive threat. Incineroar has a great matchup, with its Dark typing resisting Psychic, but I’m pondering its low physical defense against a potential Earthquake. I think switching to Incineroar is a solid option, considering the opponent's remaining Pokémon. I'll choose Incineroar!",
       "note": "",
       "tokens": 10011,
       "latency_ms": 17042,
       "cost_usd": 0.001443865,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 8563,
+      "completion_tokens": 1448,
+      "reasoning_tokens": 1232,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 3,
@@ -305,12 +365,17 @@
       },
       "source": "model",
       "thought": "Plan: Preserve Incineroar for Scizor and pivoting; Primarina remains healthy for the unrevealed threat. Dragapult is down. Mega Metagross has Tough Claws and Meteor Mash, with a displayed +1 Attack; Gholdengo resists Steel and can threaten it with Focus Blast.",
-      "hidden_reasoning": "**Analyzing Pokémon moves**\n\nI'm trying to decide between a Metagross boosted by Meteor Mash versus Incineroar's Intimidate. It seems like after Intimidate, Metagross would have a neutral attack stat, and it might have used Meteor Mash for a +1 boost. I'm a bit confused about how these interactions play out. Then, thinking about switching to Primarina for resistance against steel also raises questions about type effectiveness. Can Incineroar survive a hit while threatening with Flare Blitz? That Mega Metagross could be tough!**Calculating battle dynamics**\n\nI’m considering the damage estimates in this battle scenario. If a Pokémon gets hit first, it likely loses considerable HP. Using Sitrus Berry for healing when at or below 101 HP could be crucial. I see that Will-o-wisp risks missing, but it halves the attack, which can be a smart move if the Pokémon survives. Flare Blitz might deal substantial damage, but I can't ignore the recoil. Then there's Metagross's boosted attack: how much damage can it actually take? Switching to Primarina seems like a solid choice against Meteor Mash!",
       "note": "",
       "tokens": 11816,
       "latency_ms": 27080,
       "cost_usd": 0.00193666,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 9552,
+      "completion_tokens": 2264,
+      "reasoning_tokens": 2054,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 3,
@@ -323,7 +388,6 @@
       },
       "source": "model",
       "thought": "86% MOVE: meteormash, 7% SWITCH: garchomp, 6% MOVE: stealthrock",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2092,
       "latency_ms": 643,
@@ -334,7 +398,12 @@
         "MOVE: bulletpunch": 0.010118659760797087,
         "MOVE: stealthrock": 0.06198432055599516,
         "SWITCH: garchomp": 0.07023743695242421
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2092,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -347,7 +416,6 @@
       },
       "source": "model",
       "thought": "88% MOVE: meteormash, 5% MOVE: zenheadbutt, 4% SWITCH: garchomp",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2249,
       "latency_ms": 8899,
@@ -358,7 +426,12 @@
         "MOVE: bulletpunch": 0.004920215611232981,
         "MOVE: stealthrock": 0.02071488145742533,
         "SWITCH: garchomp": 0.043853404389499
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2249,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -371,12 +444,17 @@
       },
       "source": "model",
       "thought": "Dragapult is down. Mega Metagross is at full HP with +1 Attack and Meteor Mash; Gholdengo is scarfed and at 47%, so use its reliable super-effective Shadow Ball while it outspeeds. Keep Primarina healthy for the final unrevealed opponent; Incineroar remains useful against Scizor and for pivoting.",
-      "hidden_reasoning": "**Analyzing battle strategy**\n\nI'm considering whether a KO is possible. Gholdengo is likely not at full health, but could withstand a Meteor Mash. My opponent is +1, meaning they could take me out first if they strike before me. Fortunately, I think we outspeed with scarf. I need to keep track of key details: Metagross at +1 and Mega, Dragapult KO, and how Gholdengo is scarf locked from its first move while preserving Primarina for the long term.",
       "note": "",
       "tokens": 11919,
       "latency_ms": 20940,
       "cost_usd": 0.00178485,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 9909,
+      "completion_tokens": 2010,
+      "reasoning_tokens": 1798,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 4,
@@ -389,12 +467,17 @@
       },
       "source": "model",
       "thought": "Dragapult is down; Mega Metagross is at 10% and +1 Attack. Switch Incineroar back in to Intimidate it and finish with Flare Blitz; preserve full-health Primarina for the remaining unrevealed Pokémon. Metagross has only revealed Meteor Mash.",
-      "hidden_reasoning": "**Evaluating Pokémon matchups**\n\nI'm analyzing the matchup here. Primarina could take severe damage since it's doubly weak, plus it might outspeed my options? Its speed is 80, which is similar to Incineroar's. However, Metagross likely has the upper hand speedwise. Incineroar seems to be the safer choice because it resists Metagross's Steel moves and has Intimidate, lowering its attack. I need to check if Metagross has Clear Body, but I think it has Tough Claws now. Going with Incineroar feels right!",
       "note": "",
       "tokens": 9973,
       "latency_ms": 19332,
       "cost_usd": 0.00128496,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 8762,
+      "completion_tokens": 1211,
+      "reasoning_tokens": 1018,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 5,
@@ -407,12 +490,17 @@
       },
       "source": "model",
       "thought": "Dragapult and Gholdengo are down; Mega Metagross is at 10% after Meteor Mash. Incineroar’s re-entry Intimidate reduced its Attack; finish it with Flare Blitz. Primarina is healthy for the last opponent, still unknown among Garchomp, Scizor, Rotom-Wash, and Toxapex.",
-      "hidden_reasoning": "**Analyzing battle strategy**\n\nI need to determine if Flare Blitz can likely kill with a 10% chance unless Metagross outspeeds while Incineroar survives. With an attack stat of 147, I’m considering how Intimidate affects it on re-entry—it drops the attack to neutral. Meteor Mash being resisted was 147 after subtracting previous damage. So, Flare Blitz seems like a solid choice to secure a kill. I should also think about if Parting Shot to Primarina is viable, but it could leave Metagross vulnerable. Let's plan accordingly!",
       "note": "",
       "tokens": 9865,
       "latency_ms": 10275,
       "cost_usd": 0.001123535,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 9129,
+      "completion_tokens": 736,
+      "reasoning_tokens": 529,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 5,
@@ -425,7 +513,6 @@
       },
       "source": "model",
       "thought": "99% SWITCH: garchomp, 1% MOVE: stealthrock, 0% MOVE: meteormash",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2399,
       "latency_ms": 663,
@@ -436,7 +523,12 @@
         "MOVE: bulletpunch": 0.0013965382505079767,
         "MOVE: stealthrock": 0.00587964564885875,
         "SWITCH: garchomp": 0.9888045305795701
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2399,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 6,
@@ -449,7 +541,6 @@
       },
       "source": "model",
       "thought": "99% MOVE: earthquake, 1% MOVE: stoneedge, 1% MOVE: swordsdance",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2389,
       "latency_ms": 3489,
@@ -460,7 +551,12 @@
         "MOVE: dragonclaw": 0.0013914015460361462,
         "MOVE: stoneedge": 0.0075218456922338615,
         "SWITCH: metagrossmega": 6.113394652262699e-05
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2389,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 6,
@@ -473,12 +569,17 @@
       },
       "source": "model",
       "thought": "Dragapult is down; Gholdengo is down. Mega Metagross is at 10%, and Garchomp is active at 74% with Rough Skin. Switch to healthy Primarina and threaten Garchomp with super-effective Moonblast; preserve Incineroar for Metagross cleanup if needed.",
-      "hidden_reasoning": "**Assessing switch options**\n\nI need to consider switching to Primarina since Garchomp might use Earthquake. Primarina resists it as a Water/Fairy type and can use Moonblast effectively, though it has a lower speed than Garchomp. If Primarina is healthy, it could survive an Earthquake. Garchomp is likely at 74%, and Moonblast could potentially knock it out. The opponent has shown Dragapult, Metagross, and Garchomp, leaving Garchomp as the last active Pokémon after a fainting.**Deciding on the switch**\n\nI need to preserve Primarina for the potential Garchomp threat. Incineroar seems capable of finishing off Metagross, which might be hanging on with about 10% health. So, switching is definitely a choice I should consider. By switching to Primarina, I can keep it in play for later against Garchomp, while allowing Incineroar to potentially secure the elimination of Metagross. It's all about prioritizing my strategy in this battle!",
       "note": "",
       "tokens": 10456,
       "latency_ms": 11796,
       "cost_usd": 0.00124523,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 9551,
+      "completion_tokens": 905,
+      "reasoning_tokens": 703,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 6,
@@ -491,7 +592,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -509,7 +609,6 @@
       },
       "source": "model",
       "thought": "98% MOVE: earthquake, 2% MOVE: swordsdance, 1% MOVE: stoneedge",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2441,
       "latency_ms": 629,
@@ -520,7 +619,12 @@
         "MOVE: dragonclaw": 0.0016611326337612274,
         "MOVE: stoneedge": 0.0074446799691095765,
         "SWITCH: metagrossmega": 7.2985074269243e-05
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2441,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 7,
@@ -533,12 +637,17 @@
       },
       "source": "model",
       "thought": "Dragapult and Gholdengo are down; Primarina is also down. Incineroar is alone at 106 HP with Sitrus Berry, facing Garchomp at 74% and -1 Attack after Intimidate. Garchomp has revealed Earthquake and Rough Skin. Try to burn it; if Incineroar falls, the battle is lost.",
-      "hidden_reasoning": "**Evaluating attack effectiveness**\n\nI'm calculating the damage from Flare Blitz on Garchomp. It looks like Garchomp takes about 20% from that, plus 16% recoil and 12% from Rough Skin, leaving it with around 78 HP. But I’m thinking that using Will-O-Wisp might be a better strategic option, even though it has only an 85% hit rate. It seems like that could give me a survivability edge. Let’s weigh the pros and cons of these moves!",
       "note": "",
       "tokens": 11917,
       "latency_ms": 17231,
       "cost_usd": 0.00155963,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 10407,
+      "completion_tokens": 1510,
+      "reasoning_tokens": 1299,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     }
   ]
 }

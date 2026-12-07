@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c5",
   "date": "20261014",
+  "status": "rated",
+  "rules_hash": "2242ef916d73a99e8ae697fe891ddf632ce90d73a0c13af96ba21618d0dc3a4d",
+  "tags": [],
   "players": [
     {
       "config_id": "drex_v2_0",
@@ -38,6 +41,29 @@
   "turns": 6,
   "duration_seconds": 38.18,
   "void_reason": null,
+  "seed": "sodium,b7a41a2d3bf86d2679e0da4953701bce",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,b7a41a2d3bf86d2679e0da4953701bce\"}",
+    ">player p1 {\"name\":\"Drex v2.0\",\"team\":\"Aegislash||FocusSash|StanceChange|KingsShield,ShadowBall,Protect,Poltergeist|Bashful|32,,,32,2,||||50|]Gholdengo||Leftovers|GoodasGold|ShadowBall,Recover,Protect,Trick|Timid|32,,,32,2,|N|||50|]Corviknight||IronBall|Pressure|Defog,Roost,Protect,Tailwind|Bold|32,,32,,2,||||50|]Toxapex||BigRoot|Regenerator|Protect,Recover,Toxic,ToxicSpikes|Bold|32,,32,,2,||||50|]Dragapult||ChoiceScarf|Infiltrator|ShadowBall,Uturn,Protect,DragonClaw|Timid|,,,32,2,32||||50|]Incineroar||LifeOrb|Intimidate|FakeOut,Protect,Crunch,WillOWisp|Bashful|32,32,,,2,||||50|\"}",
+    ">player p2 {\"name\":\"Claude Haiku 5.5\",\"team\":\"Incineroar||SitrusBerry|Intimidate|FakeOut,FlareBlitz,PartingShot,Protect|Adamant|32,32,,,2,||||50|]Garchomp||Garchompite|RoughSkin|SwordsDance,Earthquake,StoneEdge,DragonClaw|Jolly|2,32,,,,32||||50|]Gholdengo||LifeOrb|GoodasGold|MakeItRain,ShadowBall,Thunderbolt,NastyPlot|Timid|2,,,32,,32|N|||50|]Sinistcha||Leftovers|Hospitality|MatchaGotcha,ShadowBall,Rest,SleepTalk|Calm|32,,2,,32,|N|||50|]Corviknight||ShellBell|MirrorArmor|BraveBird,Roost,Uturn,Defog|Impish|32,,32,,2,||||50|]Dragapult||ChoiceScarf|Infiltrator|DragonDarts,Thunderbolt,ShadowBall,Uturn|Jolly|2,32,,,,32||||50|\"}",
+    ">p1 team 6, 2, 5",
+    ">p2 team 1, 2, 3",
+    ">p1 move fakeout",
+    ">p2 move fakeout",
+    ">p1 move willowisp",
+    ">p2 move partingshot",
+    ">p2 switch 2",
+    ">p1 switch 2",
+    ">p2 move earthquake",
+    ">p1 move recover",
+    ">p2 move earthquake",
+    ">p1 switch 3",
+    ">p1 move shadowball",
+    ">p2 move dragonclaw mega",
+    ">p1 switch 2",
+    ">p1 move crunch",
+    ">p2 move earthquake"
+  ],
   "log": [
     "|init|battle",
     "|gametype|singles",
@@ -137,6 +163,7 @@
     "|",
     "|win|Claude Haiku 5.5"
   ],
+  "reasoning_traces": 7,
   "decisions": [
     {
       "turn": 0,
@@ -149,12 +176,16 @@
       },
       "source": "model",
       "thought": "Lead: 26% BRING: incineroar, 20% BRING: dragapult, 16% BRING: toxapex\nPick 2: 26% BRING: gholdengo, 23% BRING: dragapult, 19% BRING: toxapex\nPick 3: 29% BRING: dragapult, 27% BRING: corviknight, 24% BRING: toxapex",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 5330,
       "latency_ms": 2074,
       "cost_usd": 0.0003198,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 5330,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 0,
@@ -167,12 +198,17 @@
       },
       "source": "model",
       "thought": "Team preview: I'm bringing Incineroar (Intimidate, Fake Out, Parting Shot for support), Garchomp (Mega threat with Swords Dance), and Gholdengo (strong special attacker). Opponent has Aegislash, Gholdengo, Corviknight, Toxapex, Dragapult, and Incineroar, so expect Dragapult to outspeed and Toxapex to wall. Lead Incineroar to Fake Out or Intimidate. Save Garchomp Mega for a clean sweep setup.",
-      "hidden_reasoning": "I need to pick 3 from our team against their aegislash, gholdengo, corviknight, toxapex, dragapult, incineroar lineup. Incineroar and Garchomp seem like strong picks, and I'm weighing Corviknight for its defensive utility against their Dragapult.\n\nI'll settle on incineroar, garchomp, and gholdengo for a mix of physical pressure, intimidate, and strong special attacking power.\n\n",
       "note": "",
       "tokens": 3214,
       "latency_ms": 7029,
       "cost_usd": 0.000560725,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2652,
+      "completion_tokens": 562,
+      "reasoning_tokens": 341,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 1,
@@ -185,7 +221,6 @@
       },
       "source": "model",
       "thought": "59% MOVE: fakeout, 12% MOVE: willowisp, 10% MOVE: crunch",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1908,
       "latency_ms": 493,
@@ -197,7 +232,12 @@
         "MOVE: willowisp": 0.1221,
         "SWITCH: gholdengo": 0.0678,
         "SWITCH: dragapult": 0.0309
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1908,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -210,12 +250,17 @@
       },
       "source": "model",
       "thought": "Opponent team: Aegislash, Gholdengo, Corviknight, Toxapex, Dragapult, Incineroar. Their Incineroar also Intimidated us. Turn 1: Fake Out their Incineroar for free damage and a flinch. Dragapult is the main speed threat; Garchomp Mega with Swords Dance is my sweeper. Keep Incineroar for Parting Shot and Intimidate support later.",
-      "hidden_reasoning": "Fake Out is a safe lead move here since Incineroar is full health and it's turn one, so I'll go with that for the guaranteed flinch.\n\n",
       "note": "",
       "tokens": 3309,
       "latency_ms": 2579,
       "cost_usd": 0.000415385,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3041,
+      "completion_tokens": 268,
+      "reasoning_tokens": 92,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 2,
@@ -228,7 +273,6 @@
       },
       "source": "model",
       "thought": "27% MOVE: willowisp, 24% MOVE: crunch, 20% SWITCH: gholdengo",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1891,
       "latency_ms": 772,
@@ -239,7 +283,12 @@
         "MOVE: willowisp": 0.2672,
         "SWITCH: gholdengo": 0.1965,
         "SWITCH: dragapult": 0.1188
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1891,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -252,12 +301,17 @@
       },
       "source": "model",
       "thought": "Opponent has Incineroar (Life Orb, Atk -1, now 90%) and has used its Fake Out. Their remaining possible threats are Aegislash, Gholdengo, Corviknight, Toxapex, and Dragapult. Dragapult is the main speed threat. Plan: Parting Shot now to bring in Garchomp, then Mega Garchomp and Swords Dance to sweep. Flare Blitz is resisted by their Fire-type Incineroar, so avoid it.",
-      "hidden_reasoning": "My Incineroar is at 179/202 while the opponent's is at 90% with Life Orb and an Atk drop, and since it already used Fake Out this turn it can't repeat that trick unless it switches out. I'm considering bringing in Garchomp as a strong threat here.\n\nGarchomp takes Fire moves at neutral and has Rough Skin to punish contact, so switching it in looks safe, especially since Flare Blitz would be resisted if I stayed in with Incineroar instead. Using Parting Shot is the better play though -- it drops the opponent's Incineroar further while safely bringing in Garchomp, setting up for a Mega Evolution next turn.\n\n",
       "note": "",
       "tokens": 3995,
       "latency_ms": 6048,
       "cost_usd": 0.000537715,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3258,
+      "completion_tokens": 737,
+      "reasoning_tokens": 540,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 2,
@@ -270,12 +324,17 @@
       },
       "source": "model",
       "thought": "Opp Incineroar (Life Orb, Intimidate, Will-O-Wisp, Fake Out) burned/weakened: my Incineroar Atk -1 from Intimidate-swap. Parting Shot used; switching to Garchomp now. Plan: Mega Garchomp, Swords Dance sweep. Watch Dragapult (fast, possible Ghost/Dragon), Toxapex walls physical, Aegislash, Gholdengo, Corviknight still unseen. Garchomp is burned-risk; avoid Flare Blitz.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 3593,
       "latency_ms": 1881,
       "cost_usd": 0.00028291,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3373,
+      "completion_tokens": 220,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 3,
@@ -288,7 +347,6 @@
       },
       "source": "model",
       "thought": "33% SWITCH: gholdengo, 24% SWITCH: dragapult, 21% MOVE: protect",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2089,
       "latency_ms": 905,
@@ -299,7 +357,12 @@
         "MOVE: willowisp": 0.1197,
         "SWITCH: gholdengo": 0.332,
         "SWITCH: dragapult": 0.2361
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2089,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -312,12 +375,17 @@
       },
       "source": "model",
       "thought": "Opponent Incineroar (Life Orb, 90% HP, Atk -2, SpA -1 from my Intimidate and Parting Shot) is slower than Garchomp. Earthquake is super effective and should KO it without Mega. I'm saving Mega Garchomp for a later threat, since Dragapult, Corviknight, Toxapex, Aegislash and Gholdengo remain. Their Incineroar may have Fake Out and Will-O-Wisp, so burn risk applies to Garchomp.",
-      "hidden_reasoning": "Incineroar is weakened at 90% with stat drops from Parting Shot and intimidate, and since Garchomp outspeeds it, Earthquake should land as a super-effective hit that likely finishes it off.\n\n",
       "note": "",
       "tokens": 4586,
       "latency_ms": 4914,
       "cost_usd": 0.000618085,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3777,
+      "completion_tokens": 809,
+      "reasoning_tokens": 607,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 4,
@@ -330,7 +398,6 @@
       },
       "source": "model",
       "thought": "25% MOVE: recover, 18% SWITCH: dragapult, 16% MOVE: shadowball",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2203,
       "latency_ms": 742,
@@ -342,7 +409,12 @@
         "MOVE: trick": 0.1204,
         "SWITCH: incineroar": 0.1525,
         "SWITCH: dragapult": 0.1825
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2203,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -355,12 +427,17 @@
       },
       "source": "model",
       "thought": "Garchomp (faster than every opposing Pokémon except possibly Dragapult) is about to KO the 12% Gholdengo with a non-Mega Earthquake. I'm holding Mega Garchomp for a later threat such as Dragapult or Corviknight. Opponent known so far: Incineroar (Life Orb, Intimidate, Will-O-Wisp, Fake Out, now at 90%, Atk -2, SpA -1). Gholdengo has Good as Gold, so status moves like Will-O-Wisp can't hit it. Remaining unseen: Aegislash, Corviknight, Toxapex, Dragapult (one of them comes in). Watch Garchomp's burn risk from Incineroar.",
-      "hidden_reasoning": "Gholdengo is at 12% and Garchomp outspeeds it, so earthquake should finish it off since steel types are weak to ground. Garchomp has plenty of HP and isn't affected by Gholdengo's status immunity here since earthquake is physical — I'll just go with earthquake.\n\n",
       "note": "",
       "tokens": 4429,
       "latency_ms": 3489,
       "cost_usd": 0.000466,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3938,
+      "completion_tokens": 491,
+      "reasoning_tokens": 218,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 4,
@@ -373,7 +450,6 @@
       },
       "source": "model",
       "thought": "59% SWITCH: dragapult, 41% SWITCH: incineroar",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1932,
       "latency_ms": 451,
@@ -381,7 +457,12 @@
       "probabilities": {
         "SWITCH: incineroar": 0.4095,
         "SWITCH: dragapult": 0.5905
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1932,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -394,7 +475,6 @@
       },
       "source": "model",
       "thought": "30% MOVE: shadowball, 26% MOVE: dragonclaw, 19% MOVE: uturn",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2233,
       "latency_ms": 742,
@@ -405,7 +485,12 @@
         "MOVE: protect": 0.1317,
         "MOVE: dragonclaw": 0.2574,
         "SWITCH: incineroar": 0.1246
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2233,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -418,12 +503,17 @@
       },
       "source": "model",
       "thought": "Opponent's Gholdengo is down. Their remaining known threats are Dragapult (fast, Dragon/Ghost, unknown item) and Incineroar (Life Orb, Will-O-Wisp, Fake Out, Intimidate, about 90% HP). Dragapult is faster than or close to my Garchomp, so I'm attacking now with Mega Garchomp's super-effective Dragon Claw. Mega Garchomp may also set sand via Sand Force. Earthquake is neutral against Dragapult, so Dragon Claw is the better hit. Keep Incineroar in reserve; avoid Flare Blitz burn risk.",
-      "hidden_reasoning": "Dragapult is Dragon/Ghost, so Earthquake hits neutrally, while Dragon Claw gets a same-type boost against its Dragon typing but is only neutral against the Ghost part.\n\nDragapult is quite fast and could outspeed Garchomp, threatening heavy damage with its own Dragon moves, though Garchomp's bulk gives it some room. Mega Garchomp's Sand Force ability would boost both Earthquake and a potential Dragon Claw under self-made sand, and the super-effective Dragon Claw likely deals solid damage, maybe 60-70%, making it a strong attacking option here.\n\n",
       "note": "",
       "tokens": 5316,
       "latency_ms": 7215,
       "cost_usd": 0.000775205,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 4252,
+      "completion_tokens": 1064,
+      "reasoning_tokens": 808,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 5,
@@ -436,7 +526,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -454,7 +543,6 @@
       },
       "source": "model",
       "thought": "32% MOVE: crunch, 25% MOVE: protect, 23% MOVE: willowisp",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2295,
       "latency_ms": 717,
@@ -464,7 +552,12 @@
         "MOVE: protect": 0.2528,
         "MOVE: crunch": 0.3161,
         "MOVE: willowisp": 0.228
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2295,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 6,
@@ -477,12 +570,17 @@
       },
       "source": "model",
       "thought": "Opponent Incineroar (Life Orb, 90% HP, Fake Out, Will-O-Wisp, Intimidate) is slower than my Mega Garchomp (158 Speed). Earthquake is super effective and should KO it before it acts. After that, the opponent's remaining known threat is Aegislash, Corviknight, or Toxapex, which I haven't seen yet. Gholdengo (Life Orb, Nasty Plot, Make It Rain) is my backup. Watch for Corviknight and Toxapex: Dragon Claw or Stone Edge may be needed for those.",
-      "hidden_reasoning": "Incineroar is at 90% HP, roughly 182 max HP, facing Garchomp Mega with its Attack dropped by one stage. Earthquake is doubly effective against the Fire/Dark typing since Ground hits Fire hard, and with STAB plus that 2x effectiveness against a lowered Attack stat of about 148, I'm checking if the 100 base power hit is enough to take it down.\n\nGarchomp outspeeds, so going in with Earthquake should either secure the KO or leave it very low, and the Life Orb recoil doesn't matter here since it's a clearly winning move.\n\n",
       "note": "",
       "tokens": 4667,
       "latency_ms": 4523,
       "cost_usd": 0.00062831,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 4236,
+      "completion_tokens": 431,
+      "reasoning_tokens": 202,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     }
   ]
 }

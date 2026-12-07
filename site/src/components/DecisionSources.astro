@@ -1,18 +1,19 @@
 ---
-// Figure 3: who actually made each decision, per model, counted from every rated match's breadcrumbs.
-import { allModels, isModel, matchEntries } from '../lib/data';
+// Figure 3: who actually made each decision, per model, counted from the main leaderboard's rated games.
+import { boardModels, isModel, mainBoard, matchEntries } from '../lib/data';
 
 interface Props { caption?: string }
 const { caption } = Astro.props;
 
-const order = ['model', 'invalid', 'parse_error', 'timeout', 'api_error', 'error'] as const;
+const order = ['model', 'invalid', 'parse_error', 'length', 'timeout', 'api_error', 'error'] as const;
 const label: Record<string, string> = {
-  model: 'The model', invalid: 'Hallucinated move', parse_error: 'Unreadable answer',
+  model: 'The model', invalid: 'Hallucinated move', parse_error: 'Unreadable answer', length: 'Cut off at the cap',
   timeout: 'Timeout', api_error: 'Provider error', error: 'Other error',
 };
-const llms = (await allModels()).filter((m) => isModel(m));
+const llms = (await boardModels(mainBoard.id)).filter((m) => isModel(m));
 const counts = new Map(llms.map((m) => [m.config_id, Object.fromEntries(order.map((s) => [s, 0])) as Record<string, number>]));
 for (const { data } of await matchEntries()) {
+  if (data.status !== 'rated' || !data.version || !mainBoard.versions.includes(data.version)) continue;
   for (const d of data.decisions) {
     const id = data.players.find((p) => p.role === d.role)?.config_id;
     const c = id && counts.get(id);

@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c5",
   "date": "20261014",
+  "status": "rated",
+  "rules_hash": "2242ef916d73a99e8ae697fe891ddf632ce90d73a0c13af96ba21618d0dc3a4d",
+  "tags": [],
   "players": [
     {
       "config_id": "gpt_6_luna",
@@ -38,6 +41,33 @@
   "turns": 8,
   "duration_seconds": 60.67,
   "void_reason": null,
+  "seed": "sodium,62ae7424517b978f8c9db230af37b51e",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,62ae7424517b978f8c9db230af37b51e\"}",
+    ">player p1 {\"name\":\"GPT-6 Luna\",\"team\":\"Rotom|RotomWash|Leftovers|Levitate|VoltSwitch,HydroPump,WillOWisp,PainSplit|Timid|32,,,18,,16|N|||50|]Gliscor||YacheBerry|HyperCutter|Earthquake,StealthRock,Toxic,Uturn|Impish|32,,22,,12,||||50|]Gholdengo||LifeOrb|GoodasGold|MakeItRain,ShadowBall,NastyPlot,Recover|Timid|2,,,32,,32|N|||50|]Primarina||ChoiceScarf|LiquidVoice|HyperVoice,Moonblast,PsychicNoise,IceBeam|Timid|2,,,32,,32||||50|]Dragonite||Dragoninite|Multiscale|DragonDance,ExtremeSpeed,Earthquake,Roost|Jolly|2,32,,,,32||||50|]Kingambit||BlackGlasses|SupremeOverlord|SwordsDance,KowtowCleave,SuckerPunch,IronHead|Adamant|32,32,,,2,||||50|\"}",
+    ">player p2 {\"name\":\"Decider V1.1 27B\",\"team\":\"Gholdengo||Leftovers|GoodasGold|FlashCannon,NastyPlot,ShadowBall,Recover|Modest|,,,32,2,32|N|||50|]Palafin||LifeOrb|ZerotoHero|Waterfall,FlipTurn,CloseCombat,AquaJet|Jolly|,32,,,2,32||||50|]Dragapult||ChoiceScarf|Infiltrator|DragonPulse,ShadowBall,Flamethrower,PhantomForce|Jolly|,,,32,2,32||||50|]Toxapex||LightClay|Regenerator|LightScreen,Recover,ToxicSpikes,Toxic|Calm|32,,17,,17,||||50|]Chandelure||Chandelurite|Infiltrator|Hex,FireBlast,WillOWisp,CalmMind|Modest|,,,32,2,32||||50|]Whimsicott||FocusSash|Prankster|Taunt,LeechSeed,GrassyTerrain,DazzlingGleam|Timid|32,,2,,,32||||50|\"}",
+    ">p1 team 1, 3, 6",
+    ">p2 team 3, 5, 6",
+    ">p1 move willowisp",
+    ">p2 move dragonpulse",
+    ">p1 switch 3",
+    ">p2 move dragonpulse",
+    ">p1 move kowtowcleave",
+    ">p2 switch 2",
+    ">p2 switch 3",
+    ">p1 move ironhead",
+    ">p2 move dazzlinggleam",
+    ">p1 move ironhead",
+    ">p2 switch 2",
+    ">p1 move kowtowcleave",
+    ">p2 move flamethrower",
+    ">p2 switch 2",
+    ">p1 move ironhead",
+    ">p2 move dazzlinggleam",
+    ">p1 switch 2",
+    ">p1 move makeitrain",
+    ">p2 move dazzlinggleam"
+  ],
   "log": [
     "|init|battle",
     "|gametype|singles",
@@ -152,6 +182,7 @@
     "|",
     "|win|GPT-6 Luna"
   ],
+  "reasoning_traces": 5,
   "decisions": [
     {
       "turn": 0,
@@ -164,12 +195,16 @@
       },
       "source": "model",
       "thought": "Lead: 43% BRING: dragapult, 23% BRING: whimsicott, 10% BRING: palafin\nPick 2: 31% BRING: chandelure, 22% BRING: gholdengo, 17% BRING: palafin\nPick 3: 25% BRING: whimsicott, 25% BRING: palafin, 25% BRING: toxapex",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 5616,
       "latency_ms": 1575,
       "cost_usd": 0.00011232000000000001,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 5616,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 0,
@@ -182,12 +217,17 @@
       },
       "source": "model",
       "thought": "Lead Rotom-W to pressure Palafin and Chandelure while scouting with Volt Switch. Keep Gholdengo for Toxapex and Whimsicott; preserve Kingambit for its Ghost matchup and late-game priority.",
-      "hidden_reasoning": "**Evaluating Pokémon strategies**\n\nI’m considering whether a scarf Primarina can outspeed Dragapult. It seems Dragapult is still the fastest, peaking at 213 while Primarina maxes at 184. Maybe bringing Mega Dragonite could be beneficial—it would get boosted stats after evolving. For my team, I’m thinking about Rotom, Gholdengo, and Kingambit to handle various threats. Toxapex can wall some opponents, while Palafin could be a challenge for Rotom. Chandelure might need to be countered carefully with Rotom’s hydro move.",
       "note": "",
       "tokens": 2302,
       "latency_ms": 12738,
       "cost_usd": 0.00047555,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1801,
+      "completion_tokens": 501,
+      "reasoning_tokens": 422,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 1,
@@ -200,7 +240,6 @@
       },
       "source": "model",
       "thought": "60% MOVE: dragonpulse, 18% MOVE: shadowball, 17% MOVE: phantomforce",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1941,
       "latency_ms": 498,
@@ -212,7 +251,12 @@
         "MOVE: phantomforce": 0.17134192157805578,
         "SWITCH: chandelure": 0.019959559729185006,
         "SWITCH: whimsicott": 0.013436160055808182
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1941,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -225,12 +269,17 @@
       },
       "source": "model",
       "thought": "Plan: Rotom-W pressures Palafin and Chandelure; preserve Gholdengo for Toxapex/Whimsicott and Kingambit for Ghosts and late-game priority. Dragapult is faster; burn it if physical, then use Volt Switch to bring in a counter. Its moves and item are unknown.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2220,
       "latency_ms": 5971,
       "cost_usd": 0.000401175,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1890,
+      "completion_tokens": 330,
+      "reasoning_tokens": 241,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 2,
@@ -243,7 +292,6 @@
       },
       "source": "model",
       "thought": "91% MOVE: dragonpulse, 6% SWITCH: chandelure, 3% SWITCH: whimsicott",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1855,
       "latency_ms": 491,
@@ -252,7 +300,12 @@
         "MOVE: dragonpulse": 0.905799548202577,
         "SWITCH: chandelure": 0.06156206547316424,
         "SWITCH: whimsicott": 0.032638386324258584
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1855,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -265,12 +318,17 @@
       },
       "source": "model",
       "thought": "Dragapult is burned and revealed Dragon Pulse, which dealt 57 to Rotom; it is faster. Switch Kingambit into its resisted Dragon attack and threaten it with priority. Preserve Gholdengo for Toxapex/Whimsicott.",
-      "hidden_reasoning": "**Analyzing Pokémon strategy**\n\nI'm thinking about Rotom's healing potential with Pain Split while it's burned, since the target is taking chip damage. With a Dragon Pulse damage of about 9%, I note Rotom's health dropping significantly to 100; that's around 36% damage loss. It seems Specs may be in play. Switching to Kingambit makes sense because it resists Dragon Pulse and can take around 18% damage. Kingambit also threatens with moves like Sucker Punch. It's a solid switch!",
       "note": "",
       "tokens": 2494,
       "latency_ms": 7214,
       "cost_usd": 0.000475925,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2056,
+      "completion_tokens": 438,
+      "reasoning_tokens": 362,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 3,
@@ -283,7 +341,6 @@
       },
       "source": "model",
       "thought": "58% SWITCH: chandelure, 21% SWITCH: whimsicott, 21% MOVE: dragonpulse",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2061,
       "latency_ms": 574,
@@ -292,7 +349,12 @@
         "MOVE: dragonpulse": 0.2050449816218434,
         "SWITCH: chandelure": 0.5814632211554908,
         "SWITCH: whimsicott": 0.21349179722266576
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2061,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -305,12 +367,17 @@
       },
       "source": "model",
       "thought": "Dragapult is burned and revealed Dragon Pulse; it is faster, but Kingambit resists it. Use Kowtow Cleave for reliable super-effective pressure even if it switches. Preserve Gholdengo for Toxapex/Whimsicott.",
-      "hidden_reasoning": "**Evaluating attack options**\n\nI'm weighing whether to choose Sucker Punch or Kowtow for the battle scenario. Dragapult is faster and burned, but it might be KO'd by Kowtow since Kingambit’s attack is substantial. After calculating various damage modifiers, it seems Kowtow is likely to be a guaranteed hit, even if there's a switch. It looks like Sucker Punch could fail if there's a switch. I think I'll lean towards using Kowtow for the assured outcome!",
       "note": "",
       "tokens": 2524,
       "latency_ms": 6371,
       "cost_usd": 0.00043955,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2193,
+      "completion_tokens": 331,
+      "reasoning_tokens": 255,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 3,
@@ -323,7 +390,6 @@
       },
       "source": "model",
       "thought": "52% SWITCH: whimsicott, 48% SWITCH: dragapult",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1956,
       "latency_ms": 476,
@@ -331,7 +397,12 @@
       "probabilities": {
         "SWITCH: dragapult": 0.4795234352591134,
         "SWITCH: whimsicott": 0.5204765647408867
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1956,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -344,7 +415,6 @@
       },
       "source": "model",
       "thought": "37% MOVE: dazzlinggleam, 27% SWITCH: dragapult, 23% MOVE: leechseed",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2259,
       "latency_ms": 517,
@@ -355,7 +425,12 @@
         "MOVE: grassyterrain": 0.11079275310137467,
         "MOVE: dazzlinggleam": 0.3724226993033135,
         "SWITCH: dragapult": 0.27442480435258104
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2259,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -368,12 +443,17 @@
       },
       "source": "model",
       "thought": "Dragapult is burned and revealed Dragon Pulse; Kingambit resisted it. Kowtow Cleave KO’d Chandelure. Whimsicott is now active; use super-effective Iron Head, while keeping Gholdengo healthy for the remaining threats.",
-      "hidden_reasoning": "**Analyzing Pokémon moves**\n\nI think we should go with Iron Head. Whimsicott’s prankster abilities can be tricky, but Kingambit is immune to them, which gives us an edge. Iron Head will likely deal significant damage, and while Gholdengo could resist Fairy and Grass moves, switching poses a risk. Kingambit is slower, but with its 205 attack and Iron Head's effectiveness, it might score a knock-out. Whimsicott could threaten back with a Moonblast, but Steel resists Fairy. Keeping notes on this plan sounds wise!",
       "note": "",
       "tokens": 2677,
       "latency_ms": 6191,
       "cost_usd": 0.0004358,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2407,
+      "completion_tokens": 270,
+      "reasoning_tokens": 197,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 5,
@@ -386,7 +466,6 @@
       },
       "source": "model",
       "thought": "66% SWITCH: dragapult, 26% MOVE: dazzlinggleam, 4% MOVE: grassyterrain",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2313,
       "latency_ms": 523,
@@ -397,7 +476,12 @@
         "MOVE: grassyterrain": 0.04183086548057226,
         "MOVE: dazzlinggleam": 0.26004539888797956,
         "SWITCH: dragapult": 0.6577150613006719
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2313,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -410,12 +494,17 @@
       },
       "source": "model",
       "thought": "Kingambit is at 129 HP; Whimsicott is at 1% after Focus Sash and revealed Dazzling Gleam. Finish it with Iron Head. Dragapult is burned and revealed Dragon Pulse; Chandelure is fainted. Preserve healthy Gholdengo for the remaining threats.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2676,
       "latency_ms": 3447,
       "cost_usd": 0.000410925,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2472,
+      "completion_tokens": 204,
+      "reasoning_tokens": 119,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 6,
@@ -428,7 +517,6 @@
       },
       "source": "model",
       "thought": "99% MOVE: flamethrower, 0% SWITCH: whimsicott, 0% MOVE: phantomforce",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2448,
       "latency_ms": 515,
@@ -439,7 +527,12 @@
         "MOVE: flamethrower": 0.9919316810939047,
         "MOVE: phantomforce": 0.0022232672816191257,
         "SWITCH: whimsicott": 0.003637119656638533
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2448,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 6,
@@ -452,12 +545,17 @@
       },
       "source": "model",
       "thought": "Kingambit is at 129 HP; Dragapult is burned at 19% and has revealed Dragon Pulse. Chandelure is fainted; Whimsicott is at 1% with Focus Sash spent. Use Kowtow Cleave to finish Dragapult or the switching Whimsicott. Keep Gholdengo healthy for unseen remaining threats.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 3023,
       "latency_ms": 7025,
       "cost_usd": 0.000563425,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2528,
+      "completion_tokens": 495,
+      "reasoning_tokens": 398,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 6,
@@ -470,7 +568,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -488,7 +585,6 @@
       },
       "source": "model",
       "thought": "95% MOVE: dazzlinggleam, 2% MOVE: leechseed, 2% MOVE: grassyterrain",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2410,
       "latency_ms": 482,
@@ -498,7 +594,12 @@
         "MOVE: leechseed": 0.022705886739878764,
         "MOVE: grassyterrain": 0.0213894230501598,
         "MOVE: dazzlinggleam": 0.9459438038448036
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2410,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 7,
@@ -511,12 +612,17 @@
       },
       "source": "model",
       "thought": "Kingambit is critically low but can finish 1% Whimsicott with Iron Head. Opponent’s Chandelure and Dragapult are fainted; all three brought Pokémon have been revealed. Keep healthy Gholdengo and Rotom-Wash for the remaining matchup.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2852,
       "latency_ms": 3756,
       "cost_usd": 0.000435925,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2640,
+      "completion_tokens": 212,
+      "reasoning_tokens": 133,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 7,
@@ -529,12 +635,17 @@
       },
       "source": "model",
       "thought": "Kingambit fainted; Chandelure and Dragapult are also down. Whimsicott is at 1% with Focus Sash spent and has revealed Dazzling Gleam. Switch in healthy Gholdengo, which resists Fairy, then finish Whimsicott; preserve Rotom-Wash at 69% for anything unexpected.",
-      "hidden_reasoning": "**Evaluating switch options**\n\nI need to consider switching to Gholdengo since Whimsicott's Dazzling Gleam is resisted by its Steel typing. Gholdengo could take out any potential threats with Make It Rain while preserving Rotom for the unknown risks. Since we've seen three Pokémon already, Gholdengo seems like the safest switch. But then again, could Whimsicott use a move that might jeopardize that plan? I want to make sure Gholdengo can survive any potential Gleam attack.",
       "note": "",
       "tokens": 2642,
       "latency_ms": 3656,
       "cost_usd": 0.00040105,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2453,
+      "completion_tokens": 189,
+      "reasoning_tokens": 93,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 8,
@@ -547,7 +658,6 @@
       },
       "source": "model",
       "thought": "84% MOVE: dazzlinggleam, 11% MOVE: grassyterrain, 5% MOVE: taunt",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2487,
       "latency_ms": 495,
@@ -557,7 +667,12 @@
         "MOVE: leechseed": 0.005602113809190339,
         "MOVE: grassyterrain": 0.10917546795370703,
         "MOVE: dazzlinggleam": 0.8357170580282974
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2487,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 8,
@@ -570,12 +685,17 @@
       },
       "source": "model",
       "thought": "Kingambit, Dragapult, and Chandelure are down. Whimsicott is at 1% with Focus Sash spent; Gholdengo resists its revealed Dazzling Gleam. Finish it with Make It Rain, then use healthy Gholdengo and 69%-HP Rotom-Wash against whatever remains.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2903,
       "latency_ms": 3791,
       "cost_usd": 0.00044755,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2677,
+      "completion_tokens": 226,
+      "reasoning_tokens": 134,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     }
   ]
 }

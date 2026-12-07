@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c5",
   "date": "20261019",
+  "status": "rated",
+  "rules_hash": "2242ef916d73a99e8ae697fe891ddf632ce90d73a0c13af96ba21618d0dc3a4d",
+  "tags": [],
   "players": [
     {
       "config_id": "muse_spark_1_3",
@@ -38,6 +41,28 @@
   "turns": 6,
   "duration_seconds": 357.28,
   "void_reason": null,
+  "seed": "sodium,c484980687e01b32e63138b590bcc41f",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,c484980687e01b32e63138b590bcc41f\"}",
+    ">player p1 {\"name\":\"Muse Spark 1.3\",\"team\":\"Dragonite||Dragoninite|Multiscale|DragonDance,ExtremeSpeed,Earthquake,Roost|Adamant|2,32,,,,32||||50|]Gholdengo||ChoiceScarf|GoodasGold|MakeItRain,ShadowBall,FocusBlast,Trick|Timid|2,,,32,,32|N|||50|]Annihilape||Leftovers|VitalSpirit|BulkUp,RageFist,DrainPunch,Taunt|Adamant|32,32,,,2,||||50|]Volcarona||LifeOrb|FlameBody|QuiverDance,FieryDance,BugBuzz,MorningSun|Timid|2,,,32,,32||||50|]Kingambit||BlackGlasses|SupremeOverlord|SwordsDance,KowtowCleave,SuckerPunch,IronHead|Adamant|32,32,,,2,||||50|]Rotom|RotomWash|SitrusBerry|Levitate|VoltSwitch,HydroPump,WillOWisp,ThunderWave|Bold|32,,32,,2,|N|||50|\"}",
+    ">player p2 {\"name\":\"MiniMax M3.1 Flash\",\"team\":\"Gholdengo||LifeOrb|GoodasGold|NastyPlot,ShadowBall,FocusBlast,MakeItRain|Timid|,,2,32,,32|N|||50|]Kingambit||Leftovers|Defiant|SwordsDance,IronHead,KowtowCleave,SuckerPunch|Jolly|,32,2,,,32||||50|]Corviknight||SharpBeak|Pressure|BraveBird,IronHead,Roost,Uturn|Bold|32,,4,,30,||||50|]Toxapex||BigRoot|Regenerator|ToxicSpikes,Toxic,Recover,Haze|Bold|32,,,,32,2||||50|]Scovillain||Scovillainite|Chlorophyll|FireBlast,EnergyBall,SpicyExtract,WillOWisp|Jolly|,32,2,,,32||||50|]Rotom|RotomWash|ChoiceScarf|Levitate|Thunderbolt,HydroPump,WillOWisp,VoltSwitch|Timid|,,2,32,,32|N|||50|\"}",
+    ">p1 team 1, 2, 3",
+    ">p2 team 1, 6, 5",
+    ">p1 move dragondance",
+    ">p2 move nastyplot",
+    ">p1 move dragondance",
+    ">p2 move shadowball",
+    ">p1 move earthquake mega",
+    ">p2 move shadowball",
+    ">p2 switch 3",
+    ">p1 move earthquake",
+    ">p2 move willowisp",
+    ">p2 switch 2",
+    ">p1 move extremespeed",
+    ">p2 move thunderbolt",
+    ">p1 move extremespeed",
+    ">p2 move thunderbolt"
+  ],
   "log": [
     "|init|battle",
     "|gametype|singles",
@@ -123,6 +148,7 @@
     "|",
     "|win|Muse Spark 1.3"
   ],
+  "reasoning_traces": 14,
   "decisions": [
     {
       "turn": 0,
@@ -135,12 +161,17 @@
       },
       "source": "model",
       "thought": "Lead Gholdengo to scout opposing items and threaten Dragonite, Annihilape, and Kingambit. Keep Scovillain for Mega Fire Blast coverage and Rotom-Wash for its speed plus pivoting; preserve Kingambit, Corviknight, and Toxapex as reserves.",
-      "hidden_reasoning": "We need choose. Best Gholdengo lead, then Rotom, Scov? Need scout opponent. Gholdengo strong vs most except Dragonite and perhaps Rotom. Could lead Scovillain maybe dragon weakness. But speed Scov 139. Opponent maybe Gholdengo. Best bring Gholdengo, Rotom, Scovillain. Lead Gholdengo, scout item. Notes &lt;=60.",
       "note": "",
       "tokens": 2157,
       "latency_ms": 2062,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1980,
+      "completion_tokens": 177,
+      "reasoning_tokens": 89,
+      "finish_reason": "stop",
+      "upstream": "Minimax"
     },
     {
       "turn": 0,
@@ -153,12 +184,17 @@
       },
       "source": "model",
       "thought": "Plan: Bring Dragonite lead with Multiscale to setup, Scarf Gholdengo to Trick cripple Toxapex/Corviknight and revenge, Annihilape Taunt+BulkUp as stallbreaker vs Toxapex/Corv/Kingambit. Expect defensive core.",
-      "hidden_reasoning": "Evaluating team matchup and stall-break options with Mega Dragonite, Annihilape, and Volcarona.Selecting a three-Pokemon core and lead order while weighing type coverage and stall matchups.",
       "note": "",
       "tokens": 3262,
       "latency_ms": 21760,
       "cost_usd": 0.0004695,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1829,
+      "completion_tokens": 1433,
+      "reasoning_tokens": 1299,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 1,
@@ -171,12 +207,17 @@
       },
       "source": "model",
       "thought": "Lead Gholdengo and use Nasty Plot to set up against Dragonite. If it switches, reassess: avoid Focus Blast’s accuracy risk and preserve HP. Keep Scovillain as the cleaner special attacker and Rotom-Wash for fast pivoting, Thunderbolt, and Hydro Pump. Watch Dragonite’s Multiscale and uncertain held item.",
-      "hidden_reasoning": "We need act. Nasty plot likely. Dragonite uncertain speed, gholdengo outspeeds guaranteed stated 149 vs max145. Set up. But life orb perhaps odd. Mega no. Nasty Plot. Notes correct prior erroneous reserves mention only actual 3. Keep Scovillain and Rotom. Opponent team preview likely knows brought are three? It says 2 more from 5, uncertainty. Plan target kingambit with Scovillain? Fire blast not great against steel. Focus blast Kingambit steel resistant? fighting super effective steel actually yes. Gholdengo risk. Nasty plot.",
       "note": "",
       "tokens": 2298,
       "latency_ms": 4690,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2081,
+      "completion_tokens": 217,
+      "reasoning_tokens": 129,
+      "finish_reason": "stop",
+      "upstream": "Minimax"
     },
     {
       "turn": 1,
@@ -189,12 +230,17 @@
       },
       "source": "model",
       "thought": "Plan: Lead Dragonite vs Gholdengo. Keep Multiscale, setup DD turn1, don't Mega yet to preserve damage halve. EQ threatens KO next. Expect switch to Corv/Rotom to block EQ. Save Scarf Gholdengo Trick for walls, Ape Taunt+BulkUp vs stall.",
-      "hidden_reasoning": "Evaluating Turn 1 move versus switch options for Dragonite against opposing Gholdengo given team preview context.Assessing Mega Evolution availability and speed matchup against Gholdengo before choosing between Dragon Dance and Earthquake.Evaluating Multiscale loss on Mega Evolution versus Earthquake damage and likely opponent switch-ins.Assessing Trick Scarf risk and comparing immediate Earthquake damage to Dragon Dance setup safety.",
       "note": "",
       "tokens": 4625,
       "latency_ms": 40685,
       "cost_usd": 0.000726,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1990,
+      "completion_tokens": 2635,
+      "reasoning_tokens": 2464,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 2,
@@ -207,12 +253,17 @@
       },
       "source": "model",
       "thought": "Gholdengo has +2 SpA and is faster than Dragonite, so use the reliable Shadow Ball now. Dragonite’s Multiscale likely halves damage while at full HP, but repeated boosted hits should still work. Preserve Scovillain as a cleaner switch-in if Dragonite is problematic, and watch for its attacking move or Multiscale confirmation.",
-      "hidden_reasoning": "We need decide. Gholdengo +2, Dragonite likely multiscale but damaged? full HP, shadowball 80 super? Ghost neutral, dragon neutral. Scovillain fire blast good, but switch gives turn. Could attack shadowball, then perhaps it attacks. Gholdengo outspeeds? unknown. Shadowball safe 100. Nasty plot perhaps setup but Dragonite likely. We should use shadowball, perhaps Dragonite attacking. Focus blast risk. Makeitrain drops. Shadowball. Notes exact &lt;=60 words.",
       "note": "",
       "tokens": 2450,
       "latency_ms": 2914,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2247,
+      "completion_tokens": 203,
+      "reasoning_tokens": 114,
+      "finish_reason": "stop",
+      "upstream": "Minimax"
     },
     {
       "turn": 2,
@@ -225,12 +276,17 @@
       },
       "source": "model",
       "thought": "Plan: Keep DD Dragonite with Multiscale intact, expect EQ-immune switch to Corv/Rotom. Second DD to +2/+2 punishes switch and still lives +2 hit via Multiscale. Don't Mega yet to keep halve. Save Scarf Gholdengo Trick for walls, Ape Taunt+BulkUp vs stall.",
-      "hidden_reasoning": "Evaluating a +1 Dragonite Earthquake KO chance versus a +2 Gholdengo and the damage risk from Make It Rain.Assessing Air Balloon immunity and multiscale break risk before committing to Earthquake.Evaluating Mega evolution timing against predicted switch to a Ground-immune target and multiscale preservation.Comparing Earthquake risk versus Dragon Dance safety against possible Air Balloon and switch scenarios.Evaluating Dragon Dance versus Earthquake given Multiscale preservation and likely opponent switch.",
       "note": "",
       "tokens": 5250,
       "latency_ms": 48619,
       "cost_usd": 0.0008368,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2132,
+      "completion_tokens": 3118,
+      "reasoning_tokens": 2928,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 3,
@@ -243,12 +299,17 @@
       },
       "source": "model",
       "thought": "Gholdengo is at +2 SpA and can reliably threaten the weakened Dragonite with Shadow Ball. Avoid Nasty Plot, as Dragonite may attack before another setup. Preserve Scovillain and Rotom-Wash for the two remaining opponents, especially Kingambit or Annihilape.",
-      "hidden_reasoning": "We need choose. Dragonite 37%, likely attack and outspeeds (range weird says 180-290 despite level stats inconsistency). Shadowball to finish, even Multiscale perhaps. Nasty plot maybe +4 risk, but dragonite threatens. Shadowball.",
       "note": "",
       "tokens": 2523,
       "latency_ms": 3527,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2389,
+      "completion_tokens": 134,
+      "reasoning_tokens": 56,
+      "finish_reason": "stop",
+      "upstream": "Minimax"
     },
     {
       "turn": 3,
@@ -261,12 +322,17 @@
       },
       "source": "model",
       "thought": "+2/+2 Dnite faster, EQ KOs +2 Gholdengo. Foe may switch to Corv/Rotom immune, but EQ still best vs stay/non-immune. Mega now as Multiscale broken for extra power/bulk. Keep Scarf Gholdengo Trick, Ape breaker.",
-      "hidden_reasoning": "Evaluating a +2 Earthquake KO on Gholdengo and weighing whether to Mega Evolve Dragonite given speed and ability tradeoffs.Assessing if a +2 Earthquake secures the KO given broken Multiscale and low HP.Evaluating Mega evolution and move choice against likely switches and immunities.Assessing Mega timing and Earthquake coverage against likely switches and immunity.Comparing Earthquake versus ExtremeSpeed expected value given possible immunity switches and follow-up risk.Evaluating Mega versus base Earthquake against likely immunity switches and Gholdengo, then fixing the move choice.",
       "note": "",
       "tokens": 17255,
       "latency_ms": 180966,
       "cost_usd": 0.002868974,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 2,
+      "prompt_tokens": 4706,
+      "completion_tokens": 12549,
+      "reasoning_tokens": 12142,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 3,
@@ -279,12 +345,17 @@
       },
       "source": "model",
       "thought": "Gholdengo fainted after setting up, so bring in Scovillain against the weakened Mega Dragonite. Scovillain’s Fire Blast is super effective and can pressure Dragonite’s boosted speed, while Will-O-Wisp can blunt its physical attacks. Keep Rotom-Wash for later pivoting and matchups against the remaining opponents.",
-      "hidden_reasoning": "We need choose switch. Scovillain better vs Dragonite? Rotom fast but Dragonite EQ threatens both, Scovillain can burn, fireblast. Need preserve Gholdengo? dead. Bring Rotom perhaps Choice Scarf and pivot, but Dragonite +2 atk and +2 speed, Rotom speed 151 vs max 167, EQ. Scovillain 139. Both. Scovillain fireblast hits neutral? Dragonite Fire neutral, super? Fire vs flying/ dragon super effective, 4x? Fire super effective both, 4x. Great. Switch Scovillain, perhaps Fire Blast. But current legal only switch.",
       "note": "",
       "tokens": 2433,
       "latency_ms": 2943,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2201,
+      "completion_tokens": 232,
+      "reasoning_tokens": 142,
+      "finish_reason": "stop",
+      "upstream": "Minimax"
     },
     {
       "turn": 4,
@@ -297,12 +368,17 @@
       },
       "source": "model",
       "thought": "Scovillain must survive Dragonite’s boosted physical attacks. Use Will-O-Wisp to halve its already strong Attack and create an opening for Rotom-Wash; preserve Scovillain’s Mega Evolution until a better target. Fire Blast and Energy Ball are resisted.",
-      "hidden_reasoning": "We need choose. Dragonite fast and lethal physical. Burn safest; mega perhaps boost stats. Will-O-Wisp 85%. Need likely act. Scovillain has fireblast resisted. Energyball resisted. Spicy extract is setup but could endure EQ? Burn reduces attack. Use willowisp maybe mega? Mega Scovillain likely stats boost, but burn priority and no need. If burn, physical attack halved and perhaps cripple. Yet Dragonite already +2 attack and 37%, likely kill. Will-O-Wisp good. Could switch Rotom and thunderbolt, but Dragonite faster still? Rotom 151 vs 216 min, no. Scovillain speed 139. Burn.",
       "note": "",
       "tokens": 2746,
       "latency_ms": 2797,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2525,
+      "completion_tokens": 221,
+      "reasoning_tokens": 147,
+      "finish_reason": "stop",
+      "upstream": "Minimax"
     },
     {
       "turn": 4,
@@ -315,12 +391,17 @@
       },
       "source": "model",
       "thought": "Plan: +2/+2 Mega Dnite EQ Scovillain for KO, Espeed backup. Scovillain STABs resisted. Save Scarf Gholdengo Trick for walls, Ape Taunt+BulkUp vs stall. Foe: LO NP Gholdengo dead, Scovillain active, one of Kingambit/Corv/Pex/Rotom left.",
-      "hidden_reasoning": "Evaluating type matchups and damage calculations for Dragonite versus Scovillain under low HP.Confirming Scovillain resists Dragonite's STAB and assessing KO odds for Earthquake versus ExtremeSpeed at +2.",
       "note": "",
       "tokens": 3402,
       "latency_ms": 18136,
       "cost_usd": 0.0004465,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2339,
+      "completion_tokens": 1063,
+      "reasoning_tokens": 909,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 4,
@@ -333,7 +414,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -351,12 +431,17 @@
       },
       "source": "model",
       "thought": "Mega Dragonite is weakened to 37%, so Thunderbolt is a strong neutral KO and prevents a possible Water/Flying pivot. Rotom-Wash can safely use Electric moves against Dragonite. If it survives, Will-O-Wisp can blunt Dragonite’s boosted Attack, but risking a 10% paralysis is less important than securing the KO now.",
-      "hidden_reasoning": "We need act. Rotom scarf, Dragonite 37, faster, likely EQ. Thunderbolt does neutral? Electric vs Dragon neutral, good, but choice locks. Could use willowisp, Dragonite attack +2, burn. Rotom special can kill with hydro? resisted. Thunderbolt likely 70%? Dragonite HP 37, Rotom spa 157, after multiscale only full HP no, enough likely ~80% and kill? Level stats actual 216-? SpA 216-? Rotom 157, 90 BP neutral, likely ~50%, not kill. Hydro resisted. Willowisp safest, burn quarters attack and chip. But dragonite likely kill Rotom with EQ (Rotom ground neutral, physical defense 129, atk boosted). Rotom can willowisp then maybe survive? 85%. Thunderbolt perhaps KO? calculate Dragonite at 37% ~70 HP, 90 BP neutral Rotom spa 157, defense ~? 150. damage ~ (42*90*157/150)/50+2=~81, KO perhaps. Use thunderbolt. Choice lock irrelevant if KO, and scarf.",
       "note": "",
       "tokens": 2718,
       "latency_ms": 4373,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2394,
+      "completion_tokens": 324,
+      "reasoning_tokens": 236,
+      "finish_reason": "stop",
+      "upstream": "Minimax"
     },
     {
       "turn": 5,
@@ -369,12 +454,17 @@
       },
       "source": "model",
       "thought": "Plan: Rotom is last foe, Levitate blocks EQ so +2 ESpeed 2HKOs for win. Even if burned/paralyzed, priority finishes. Keep boosts, don't Roost/DD. Save Scarf Gholdengo Trick and Ape if Dnite falls.",
-      "hidden_reasoning": "Evaluating damage and move options for low-HP Dragonite against immune-to-Earthquake Rotom-Wash to choose the best action.Assessing Rotom-Wash's likely moves and damage to confirm Dragonite can survive and act first.Evaluating damage calculations and switch options to secure a KO against the last opposing Pokemon.Comparing ExtremeSpeed damage versus burn and status risks to confirm the KO sequence.",
       "note": "",
       "tokens": 5270,
       "latency_ms": 37979,
       "cost_usd": 0.0008114,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2426,
+      "completion_tokens": 2844,
+      "reasoning_tokens": 2675,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 6,
@@ -387,7 +477,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -405,12 +494,17 @@
       },
       "source": "model",
       "thought": "Plan: +2 ESpeed KOs 17% Rotom for win. Levitate blocks EQ, low HP dies to any hit so priority mandatory. Foe LO NP Gholdengo and Scovillain dead, Rotom last with Thunderbolt.",
-      "hidden_reasoning": "Analyzing damage and priority to confirm ExtremeSpeed will KO Rotom before Thunderbolt kills Dragonite.",
       "note": "",
       "tokens": 3107,
       "latency_ms": 6150,
       "cost_usd": 0.0003749,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2465,
+      "completion_tokens": 642,
+      "reasoning_tokens": 543,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     }
   ]
 }

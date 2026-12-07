@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c4",
   "date": "20261010",
+  "status": "rated",
+  "rules_hash": "3f7806e0dfa6053e55520c665eea4439ac66176636cb0a5347eb3b22c864934b",
+  "tags": [],
   "players": [
     {
       "config_id": "drex_v1_5",
@@ -151,6 +154,7 @@
     "|win|Gemma 4 31B",
     "|deinit"
   ],
+  "reasoning_traces": 9,
   "decisions": [
     {
       "turn": 0,
@@ -163,12 +167,16 @@
       },
       "source": "model",
       "thought": "Lead: 40% BRING: garchomp, 33% BRING: dragapult, 11% BRING: hydreigon\nPick 2: 39% BRING: dragapult, 24% BRING: kommoo, 20% BRING: hydreigon\nPick 3: 40% BRING: kommoo, 28% BRING: hydreigon, 20% BRING: gliscor",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 5387,
       "latency_ms": 1920,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 5387,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 0,
@@ -181,12 +189,17 @@
       },
       "source": "model",
       "thought": "The opponent's team is heavily Dragon-focused. Incineroar provides essential utility with Intimidate and Fake Out, Gholdengo provides strong Steel-type special attacks against Dragons, and Mega Garchomp offers immense physical pressure.",
-      "hidden_reasoning": "The opponent's team is heavily Dragon-focused (Garchomp, Dragapult, Kommo-o, Hydreigon, Gliscor) with Milotic as the only non-Dragon.\nI need strong Ice or Fairy coverage, but I don't have any. However, Gholdengo's Steel moves and Kingambit's Steel/Dark moves are useful.\nIncineroar provides Intimidate and Fake Out, which are essential for managing physical threats like Garchomp and Dragapult.\nPalafin is a strong Water-type attacker, but the opponent has Gliscor (immune to Ground, resists Water) and Milotic.\nGarchomp (Mega) is a powerhouse that can hit most of their team hard.\nAnnihilape is a great tank and attacker, but the opponent has several Ghost/Psychic/Flying options.\n\nBest core: Incineroar (utility/lead), Gholdengo (special attacker/Steel), and Garchomp (Mega/physical attacker).\nWait, Gholdengo's Steel moves are great against the Dragons. Kingambit is also great but slower.\nActually, Incineroar, Gholdengo, and Garchomp provide a balanced offensive and defensive core.\nWait, the opponent has 5 Dragons/Grounds. Garchomp (Mega) is excellent here.\nIncineroar leads to disrupt. Gholdengo handles the Dragons with Steel moves. Garchomp handles the rest.\n\nDeciding factor: Matchup. The opponent is very Dragon-heavy; Gholdengo and Mega Garchomp provide the best offensive pressure.",
       "note": "",
       "tokens": 2432,
       "latency_ms": 12899,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2007,
+      "completion_tokens": 425,
+      "reasoning_tokens": 344,
+      "finish_reason": "stop",
+      "upstream": "Google AI Studio"
     },
     {
       "turn": 1,
@@ -199,7 +212,6 @@
       },
       "source": "model",
       "thought": "50% MOVE: earthquake, 17% MOVE: stoneedge, 14% MOVE: stealthrock",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1295,
       "latency_ms": 551,
@@ -211,7 +223,12 @@
         "MOVE: stoneedge": 0.1683,
         "SWITCH: dragapult": 0.0782,
         "SWITCH: kommoo": 0.0559
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1295,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -224,12 +241,17 @@
       },
       "source": "model",
       "thought": "Fake Out has priority and guarantees a flinch on the first turn, allowing me to disrupt the opposing Garchomp and gain momentum.",
-      "hidden_reasoning": "Opposing Garchomp is much faster than Incineroar. Fake Out has priority and guarantees a flinch on Turn 1, allowing me to disrupt the opponent's lead and potentially scout or pivot safely next turn.\n\nDeciding factor: priority.",
       "note": "",
       "tokens": 1582,
       "latency_ms": 3881,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1481,
+      "completion_tokens": 101,
+      "reasoning_tokens": 53,
+      "finish_reason": "stop",
+      "upstream": "Google AI Studio"
     },
     {
       "turn": 2,
@@ -242,7 +264,6 @@
       },
       "source": "model",
       "thought": "56% MOVE: earthquake, 12% MOVE: stoneedge, 12% MOVE: stealthrock",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1371,
       "latency_ms": 543,
@@ -254,7 +275,12 @@
         "MOVE: stoneedge": 0.125,
         "SWITCH: dragapult": 0.0844,
         "SWITCH: kommoo": 0.0592
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1371,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -267,12 +293,17 @@
       },
       "source": "model",
       "thought": "Garchomp outspeeds Incineroar and is a dangerous physical attacker. Parting Shot further lowers its Attack and Special Attack while allowing a safe pivot to a teammate.",
-      "hidden_reasoning": "Opposing Garchomp is faster and has -1 Attack. Incineroar is a great pivot. Parting Shot further neuters Garchomp's offense and allows a safe switch to a counter like Gholdengo or my own Garchomp.\n\nDeciding factor: bad matchup to switch out of (Garchomp outspeeds and hits hard).",
       "note": "",
       "tokens": 1587,
       "latency_ms": 4344,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1456,
+      "completion_tokens": 131,
+      "reasoning_tokens": 74,
+      "finish_reason": "stop",
+      "upstream": "Google AI Studio"
     },
     {
       "turn": 2,
@@ -285,12 +316,17 @@
       },
       "source": "model",
       "thought": "Opposing Garchomp is active. My Garchomp is the best matchup to handle it and can trade effectively.",
-      "hidden_reasoning": "The opponent's Garchomp is active and has -1 Attack. Gholdengo is a poor matchup for Garchomp (though it resists nothing Garchomp typically carries besides maybe some coverage). My Garchomp is a much better matchup, as it can trade effectively or outspeed/outdamage depending on the build.\n\nDeciding factor: Matchup. Garchomp is the best answer to an opposing Garchomp.",
       "note": "",
       "tokens": 1478,
       "latency_ms": 4449,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1343,
+      "completion_tokens": 135,
+      "reasoning_tokens": 89,
+      "finish_reason": "stop",
+      "upstream": "Google AI Studio"
     },
     {
       "turn": 3,
@@ -303,7 +339,6 @@
       },
       "source": "model",
       "thought": "38% MOVE: dragontail, 18% MOVE: earthquake, 15% MOVE: stealthrock",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1571,
       "latency_ms": 578,
@@ -315,7 +350,12 @@
         "MOVE: stoneedge": 0.0343,
         "SWITCH: dragapult": 0.1441,
         "SWITCH: kommoo": 0.1152
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1571,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -328,12 +368,17 @@
       },
       "source": "model",
       "thought": "Opposing Garchomp is at 80% HP and has -1 Attack. Dragon Claw is super effective and should secure a knockout or leave it severely weakened, while Mega Evolving increases my stats.",
-      "hidden_reasoning": "The opponent's Garchomp has -1 Attack from Incineroar's Intimidate. My Garchomp is at full HP and can Mega Evolve. Dragon Claw is super effective and likely to secure a knockout or leave it in range for a follow-up, especially since the opponent is at 80% HP and has -1 Attack.\n\nDeciding factor: likely knockout.",
       "note": "",
       "tokens": 1830,
       "latency_ms": 4788,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1681,
+      "completion_tokens": 149,
+      "reasoning_tokens": 83,
+      "finish_reason": "stop",
+      "upstream": "Google AI Studio"
     },
     {
       "turn": 3,
@@ -346,7 +391,6 @@
       },
       "source": "model",
       "thought": "58% SWITCH: dragapult, 42% SWITCH: kommoo",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1278,
       "latency_ms": 488,
@@ -354,7 +398,12 @@
       "probabilities": {
         "SWITCH: dragapult": 0.5814,
         "SWITCH: kommoo": 0.4186
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1278,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -367,7 +416,6 @@
       },
       "source": "model",
       "thought": "42% MOVE: shadowball, 22% SWITCH: kommoo, 20% MOVE: uturn",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1526,
       "latency_ms": 523,
@@ -378,7 +426,12 @@
         "MOVE: shadowball": 0.4218,
         "MOVE: willowisp": 0.0438,
         "SWITCH: kommoo": 0.2193
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1526,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -391,12 +444,17 @@
       },
       "source": "model",
       "thought": "Dragapult is likely faster than Mega Garchomp and can deal significant damage with Dragon or Ghost moves. Gholdengo resists Dragon-type attacks and provides a safer switch-in to scout the opponent's set.",
-      "hidden_reasoning": "The opponent's Dragapult is likely faster than Mega Garchomp (base 142 vs base 132, though Mega Garchomp has 158 in this specific state, Dragapult can reach 213). Dragapult is 4x weak to nothing but 2x weak to Dragon, Ice, and Fairy. Dragon Claw is super effective. However, Dragapult often carries Phantom Force or Dragon Dart. Switching to Gholdengo provides a Ghost-type immunity to Fighting (not relevant here) and a general resist to Dragon moves, but Gholdengo is weak to Ghost.\n\nDeciding factor: Speed/Matchup. Dragapult is almost certainly faster and can potentially OHKO or heavily damage Mega Garchomp with a Dragon or Ghost move. Gholdengo is a safer switch to absorb a Dragon-type attack.\n\nWait, Mega Garchomp is Dragon/Ground. Dragapult is Dragon/Ghost. Dragon Claw is super effective. If Dragapult is faster, it hits first. If I switch to Gholdengo, I take a hit. Gholdengo resists Dragon.\n\nActually, looking at the speed: Mega Garchomp 158 vs Dragapult 145-213. Dragapult is very likely faster. Dragon Claw is the strongest attack, but switching to Gholdengo is safer to scout the set and tank a hit.\n\nWait, Gholdengo is Steel/Ghost. It resists Dragon. Dragapult's common moves are Dragon Dart, Phantom Force, U-turn. Gholdengo resists Dragon and is immune to Fighting (not applicable). Gholdengo is a better switch-in for a Dragon-type attack.\n\nHowever, if I stay in and use Dragon Claw, I might KO it if it's not bulky, but I'll likely take a hit first.\n\nLet's check Gholdengo's matchup. Gholdengo is Steel/Ghost. Dragapult is Dragon/Ghost. Gholdengo resists Dragon. Dragapult's Ghost moves hit Gholdengo for neutral damage.\n\nActually, the best play here is to switch to Gholdengo to avoid a potential OHKO from Dragapult and force the opponent to react.\n\nWait, looking at the stats again: Mega Garchomp has 158 speed. Dragapult's range is 145-213. Most Dragapult are faster.\n\nDecision: Switch to Gholdengo.",
       "note": "",
       "tokens": 2301,
       "latency_ms": 17338,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1708,
+      "completion_tokens": 593,
+      "reasoning_tokens": 526,
+      "finish_reason": "stop",
+      "upstream": "Google AI Studio"
     },
     {
       "turn": 5,
@@ -409,7 +467,6 @@
       },
       "source": "model",
       "thought": "82% MOVE: shadowball, 18% SWITCH: kommoo",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1432,
       "latency_ms": 749,
@@ -417,7 +474,12 @@
       "probabilities": {
         "MOVE: shadowball": 0.8227,
         "SWITCH: kommoo": 0.1773
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1432,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -430,12 +492,17 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1624,
       "latency_ms": 2861,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1548,
+      "completion_tokens": 76,
+      "reasoning_tokens": 76,
+      "finish_reason": "stop",
+      "upstream": "Google AI Studio"
     },
     {
       "turn": 6,
@@ -448,7 +515,6 @@
       },
       "source": "model",
       "thought": "66% MOVE: shadowball, 34% SWITCH: kommoo",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1407,
       "latency_ms": 521,
@@ -456,7 +522,12 @@
       "probabilities": {
         "MOVE: shadowball": 0.6635,
         "SWITCH: kommoo": 0.3365
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1407,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 6,
@@ -469,12 +540,17 @@
       },
       "source": "model",
       "thought": "The deciding factor is the likely knockout. Dragon Claw is super effective against Dragapult and provides the best chance to secure a KO or deal massive damage before Dragapult can attack again.",
-      "hidden_reasoning": "The deciding factor is speed and the likely knockout. Dragapult is likely faster than Mega Garchomp (base 142 vs 132, though Mega Garchomp is 158 here and Dragapult is 145-213). Dragon Claw is super effective and has the best chance of securing a KO or heavy damage before Dragapult can attack again.\n\n<decision>\nMOVE: dragonclaw\n</decision>",
       "note": "",
       "tokens": 1843,
       "latency_ms": 5089,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1688,
+      "completion_tokens": 155,
+      "reasoning_tokens": 96,
+      "finish_reason": "stop",
+      "upstream": "Google AI Studio"
     },
     {
       "turn": 6,
@@ -487,14 +563,18 @@
       },
       "source": "model",
       "thought": "100% SWITCH: kommoo",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
       "cost_usd": 0.0,
       "probabilities": {
         "SWITCH: kommoo": 1.0
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 7,
@@ -507,7 +587,6 @@
       },
       "source": "model",
       "thought": "40% MOVE: earthquake, 29% MOVE: dragontail, 21% MOVE: focusblast",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1551,
       "latency_ms": 630,
@@ -517,7 +596,12 @@
         "MOVE: dragontail": 0.2925,
         "MOVE: stealthrock": 0.0988,
         "MOVE: focusblast": 0.2094
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1551,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 7,
@@ -530,12 +614,17 @@
       },
       "source": "model",
       "thought": "Mega Garchomp is faster than Kommo-o (158 vs max 150). Dragon Claw is super effective and provides the best chance for a knockout.",
-      "hidden_reasoning": "Mega Garchomp is faster than Kommo-o (158 vs max 150). Dragon Claw is super effective and provides a likely knockout or heavy damage, while Earthquake is neutral. Gholdengo is a backup, but Garchomp has the speed and power advantage here.\n\nDeciding factor: speed and super effective damage.",
       "note": "",
       "tokens": 1889,
       "latency_ms": 4441,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1761,
+      "completion_tokens": 128,
+      "reasoning_tokens": 71,
+      "finish_reason": "stop",
+      "upstream": "Google AI Studio"
     },
     {
       "turn": 8,
@@ -548,7 +637,6 @@
       },
       "source": "model",
       "thought": "52% MOVE: earthquake, 27% MOVE: dragontail, 14% MOVE: focusblast",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1549,
       "latency_ms": 609,
@@ -558,7 +646,12 @@
         "MOVE: dragontail": 0.2678,
         "MOVE: stealthrock": 0.0714,
         "MOVE: focusblast": 0.1397
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1549,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 8,
@@ -571,12 +664,17 @@
       },
       "source": "model",
       "thought": "Mega Garchomp is faster than Kommo-o and can secure a knockout with Dragon Claw or Earthquake before taking any damage.",
-      "hidden_reasoning": "Mega Garchomp is faster than Kommo-o and has a significant power advantage. Kommo-o is at 24% HP, and Dragon Claw or Earthquake should easily secure the knockout.\n\nDeciding factor: likely knockout.",
       "note": "",
       "tokens": 1869,
       "latency_ms": 3349,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1773,
+      "completion_tokens": 96,
+      "reasoning_tokens": 49,
+      "finish_reason": "stop",
+      "upstream": "Google AI Studio"
     }
   ]
 }

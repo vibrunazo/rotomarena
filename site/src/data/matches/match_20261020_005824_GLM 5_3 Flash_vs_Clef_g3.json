@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c5",
   "date": "20261020",
+  "status": "rated",
+  "rules_hash": "2242ef916d73a99e8ae697fe891ddf632ce90d73a0c13af96ba21618d0dc3a4d",
+  "tags": [],
   "players": [
     {
       "config_id": "glm_5_3_flash",
@@ -38,6 +41,33 @@
   "turns": 8,
   "duration_seconds": 15.26,
   "void_reason": null,
+  "seed": "sodium,5337f7607e7d37411411607bf9e3813f",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,5337f7607e7d37411411607bf9e3813f\"}",
+    ">player p1 {\"name\":\"GLM 5.3 Flash\",\"team\":\"Garchomp||Leftovers|RoughSkin|StealthRock,Earthquake,DragonClaw,Protect|Jolly|,28,4,,,30||||50|]Dragapult||FocusSash|Infiltrator|DragonDance,DragonDarts,PhantomForce,Protect|Jolly|,30,,4,,32||||50|]Kingambit||BlackGlasses|SupremeOverlord|SwordsDance,KowtowCleave,IronHead,SuckerPunch|Adamant|30,32,,,4,||||50|]Gholdengo||ShucaBerry|GoodasGold|MakeItRain,ShadowBall,NastyPlot,Recover|Timid|,,,30,4,32|N|||50|]Primarina||MysticWater|Torrent|Moonblast,SparklingAria,CalmMind,Protect|Modest|32,,,30,4,||||50|]Rotom|RotomWash|SitrusBerry|Levitate|VoltSwitch,HydroPump,WillOWisp,Protect|Modest|32,,,30,4,|N|||50|\"}",
+    ">player p2 {\"name\":\"Clef\",\"team\":\"Toxapex||Leftovers|Regenerator|ToxicSpikes,Toxic,Recover,SludgeBomb|Bold|32,,32,,2,||||50|]Incineroar||Pyroarite|Intimidate|PartingShot,WillOWisp,Taunt,Roar|Impish|32,,32,,2,||||50|]Scizor||Scizorite|Technician|SwordsDance,XScissor,BulletPunch,Acrobatics|Adamant|32,32,,,2,||||50|]Rotom|RotomWash|Abomasite|Levitate|NastyPlot,VoltSwitch,Thunderbolt,HydroPump|Calm|,,,32,2,32|N|||50|]Garchomp||Garchompite|RoughSkin|Earthquake,SwordsDance,DragonClaw,StealthRock|Adamant|,32,,,2,32||||50|]Dragapult||Dragoninite|Infiltrator|PhantomForce,ShadowBall,DracoMeteor,Uturn|Jolly|,,,32,2,32||||50|\"}",
+    ">p1 team 1, 3, 4",
+    ">p2 team 6, 1, 2",
+    ">p1 move stealthrock",
+    ">p2 move dracometeor",
+    ">p1 switch 3",
+    ">p1 move shadowball",
+    ">p2 move shadowball",
+    ">p2 switch 2",
+    ">p1 move shadowball",
+    ">p2 switch 3",
+    ">p1 move nastyplot",
+    ">p2 switch 3",
+    ">p1 move shadowball",
+    ">p2 switch 3",
+    ">p1 move shadowball",
+    ">p2 switch 3",
+    ">p1 move shadowball",
+    ">p2 move recover",
+    ">p2 switch 3",
+    ">p1 move shadowball",
+    ">p2 move partingshot"
+  ],
   "log": [
     "|init|battle",
     "|gametype|singles",
@@ -146,6 +176,7 @@
     "|",
     "|win|GLM 5.3 Flash"
   ],
+  "reasoning_traces": 9,
   "decisions": [
     {
       "turn": 0,
@@ -158,12 +189,16 @@
       },
       "source": "model",
       "thought": "Lead: 39% BRING: dragapult, 22% BRING: toxapex, 17% BRING: garchomp\nPick 2: 45% BRING: toxapex, 27% BRING: garchomp, 14% BRING: incineroar\nPick 3: 49% BRING: incineroar, 30% BRING: garchomp, 16% BRING: scizor",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 5820,
       "latency_ms": 1616,
       "cost_usd": 0.00024444,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 5820,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 0,
@@ -176,12 +211,17 @@
       },
       "source": "model",
       "thought": "Opponent has bulky Toxapex, Incineroar, Scizor, Rotom-W, Garchomp, Dragapult. Bring Garchomp (rocks, EQ), Kingambit (beats Toxapex/Incineroar), Gholdengo (blocks status, beats Toxapex/Scizor). Watch their Dragapult speed; my Pult sash stays home.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1916,
       "latency_ms": 1655,
       "cost_usd": 0.000156274,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1801,
+      "completion_tokens": 115,
+      "reasoning_tokens": 1,
+      "finish_reason": "stop",
+      "upstream": "Wafer"
     },
     {
       "turn": 1,
@@ -194,7 +234,6 @@
       },
       "source": "model",
       "thought": "51% MOVE: dracometeor, 14% MOVE: uturn, 11% SWITCH: incineroar",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2033,
       "latency_ms": 552,
@@ -206,7 +245,12 @@
         "MOVE: uturn": 0.1423,
         "SWITCH: toxapex": 0.0786,
         "SWITCH: incineroar": 0.1144
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2033,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -219,12 +263,17 @@
       },
       "source": "model",
       "thought": "Their Dragapult may outspeed and hit me hard; rocks first turn while they likely U-turn or attack. Rocks chip Pult/Scizor/Incineroar. Then bring in Kingambit or Gholdengo to handle Pult. Keep Garchomp healthy for their Garchomp EQ later.",
-      "hidden_reasoning": "Pult likely faster; dragonclaw risky if it outspeeds. Stealth Rock is good—Pult may U-turn out. Rocks chip Pult/Scizor/Incineroar. Go rocks.",
       "note": "",
       "tokens": 2061,
       "latency_ms": 1358,
       "cost_usd": 0.000281356,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1934,
+      "completion_tokens": 127,
+      "reasoning_tokens": 45,
+      "finish_reason": "stop",
+      "upstream": "InferenceNet"
     },
     {
       "turn": 1,
@@ -237,12 +286,17 @@
       },
       "source": "model",
       "thought": "Garchomp died turn 1 to Draco. Their Pult is fast and special, now -2 SpA. Send Gholdengo: takes Draco neutrally, threatens Shadowball, blocks status. Kingambit saved for Toxapex/Incineroar. Expect Pult to U-turn out or Draco again; watch for Scizor/Rotom-W later.",
-      "hidden_reasoning": "Pult has -2 SpA. Bring Gholdengo? Pult may Draco again or U-turn. Gholdengo resists Draco? No, Dragon neutral vs Steel/Ghost... Dragon hits Ghost neutral, Steel neutral — neutral. Kingambit resists Draco? Dark resists? No, Dragon not resisted by Dark. Kingambit takes neutral. Gholdengo immune to nothing relevant. Gholdengo better vs Pult (shadowball). Send Gholdengo.",
       "note": "",
       "tokens": 2064,
       "latency_ms": 1482,
       "cost_usd": 0.000300208,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1868,
+      "completion_tokens": 196,
+      "reasoning_tokens": 98,
+      "finish_reason": "stop",
+      "upstream": "InferenceNet"
     },
     {
       "turn": 2,
@@ -255,7 +309,6 @@
       },
       "source": "model",
       "thought": "50% MOVE: shadowball, 26% MOVE: phantomforce, 10% SWITCH: incineroar",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2182,
       "latency_ms": 768,
@@ -267,7 +320,12 @@
         "MOVE: uturn": 0.0637,
         "SWITCH: toxapex": 0.0562,
         "SWITCH: incineroar": 0.0987
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2182,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -280,12 +338,17 @@
       },
       "source": "model",
       "thought": "Garchomp dead turn 1 to Draco. Gholdengo in vs -2 SpA Dragapult. Shadowball is SE and safe; Make It Rain drops my SpA. Pult may U-turn out—keep Gholdengo healthy vs Toxapex/Scizor. Kingambit saved for Incineroar/Toxapex. Watch their remaining two picks.",
-      "hidden_reasoning": "Shadowball hits Pult SE; Pult -2 SpA. Make It Rain also strong but drops SpA. Shadowball is safe.",
       "note": "",
       "tokens": 2213,
       "latency_ms": 1335,
       "cost_usd": 0.000209752,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2085,
+      "completion_tokens": 128,
+      "reasoning_tokens": 30,
+      "finish_reason": "stop",
+      "upstream": "InferenceNet"
     },
     {
       "turn": 2,
@@ -298,7 +361,6 @@
       },
       "source": "model",
       "thought": "59% SWITCH: toxapex, 41% SWITCH: incineroar",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1826,
       "latency_ms": 492,
@@ -306,7 +368,12 @@
       "probabilities": {
         "SWITCH: toxapex": 0.5908,
         "SWITCH: incineroar": 0.4092
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1826,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -319,7 +386,6 @@
       },
       "source": "model",
       "thought": "60% SWITCH: incineroar, 21% MOVE: toxicspikes, 12% MOVE: toxic",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2141,
       "latency_ms": 541,
@@ -330,7 +396,12 @@
         "MOVE: recover": 0.0207,
         "MOVE: sludgebomb": 0.0603,
         "SWITCH: incineroar": 0.5972
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2141,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -343,12 +414,17 @@
       },
       "source": "model",
       "thought": "Garchomp dead. Gholdengo 65% vs Toxapex: Good as Gold blocks Toxic/Haze? No—Haze is status, blocked too. Shadow Ball neutral chip; Make It Rain resisted and drops SpA. Toxapex likely Regenerator stall—chip it, keep Recover for later. Kingambit saved for Incineroar/Scizor. One more opp pick unknown (likely Rotom-W or Garchomp).",
-      "hidden_reasoning": "Toxapex resists Make It Rain; Shadow Ball neutral. Toxapex likely Regenerator, toxic-free (Good as Gold blocks status). Shadow Ball is fine; maybe Nasty Plot? Toxapex may Haze/Toxic—Toxic blocked. Shadow Ball chip is safe.",
       "note": "",
       "tokens": 2489,
       "latency_ms": 1555,
       "cost_usd": 0.000255736,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2313,
+      "completion_tokens": 176,
+      "reasoning_tokens": 63,
+      "finish_reason": "stop",
+      "upstream": "InferenceNet"
     },
     {
       "turn": 4,
@@ -361,7 +437,6 @@
       },
       "source": "model",
       "thought": "36% SWITCH: toxapex, 29% MOVE: partingshot, 16% MOVE: roar",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2202,
       "latency_ms": 531,
@@ -372,7 +447,12 @@
         "MOVE: taunt": 0.1297,
         "MOVE: roar": 0.1552,
         "SWITCH: toxapex": 0.3595
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2202,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -385,12 +465,17 @@
       },
       "source": "model",
       "thought": "Garchomp dead. Gholdengo 65% vs Incineroar (resists both STABs). Good as Gold blocks Parting Shot/Intimidate-style status. Plan: Nasty Plot now, then Shadow Ball/Make It Rain to break Incineroar/Toxapex; Recover if low. Kingambit saved for Incineroar/Scizor revenge. Watch for Knock Off or Flare Blitz.",
-      "hidden_reasoning": "Incineroar resists both STABs. Nasty Plot while it likely does something weak? Incineroar may Knock Off/Ptect. Nasty Plot is good—Gholdengo can then threaten Toxapex. But Incineroar could Parting Shot (blocked? Parting Shot is status—Good as Gold blocks it). Nasty Plot is safe-ish.",
       "note": "",
       "tokens": 2619,
       "latency_ms": 2078,
       "cost_usd": 0.000275356,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2428,
+      "completion_tokens": 191,
+      "reasoning_tokens": 81,
+      "finish_reason": "stop",
+      "upstream": "InferenceNet"
     },
     {
       "turn": 5,
@@ -403,7 +488,6 @@
       },
       "source": "model",
       "thought": "46% SWITCH: incineroar, 25% MOVE: toxicspikes, 18% MOVE: toxic",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2274,
       "latency_ms": 1259,
@@ -414,7 +498,12 @@
         "MOVE: recover": 0.0349,
         "MOVE: sludgebomb": 0.083,
         "SWITCH: incineroar": 0.4551
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2274,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -427,12 +516,17 @@
       },
       "source": "model",
       "thought": "Garchomp dead. Gholdengo +2 SpA, 65%. Toxapex likely Regenerator stall—Shadow Ball (neutral, no SpA drop) is best; Make It Rain resisted and drops SpA. Good as Gold blocks Toxic/Haze. Keep Kingambit fresh for Incineroar/Scizor. Recover if Gholdengo gets low. Watch for Toxapex Haze (blocked) or Baneful Bunker.",
-      "hidden_reasoning": "Toxapex in, likely Regenerator stall. +2 Shadow Ball is best damage without SpA drop. Shadow Ball.",
       "note": "",
       "tokens": 2654,
       "latency_ms": 1502,
       "cost_usd": 0.000265888,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2514,
+      "completion_tokens": 140,
+      "reasoning_tokens": 27,
+      "finish_reason": "stop",
+      "upstream": "InferenceNet"
     },
     {
       "turn": 6,
@@ -445,7 +539,6 @@
       },
       "source": "model",
       "thought": "44% SWITCH: toxapex, 26% MOVE: partingshot, 15% MOVE: taunt",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2325,
       "latency_ms": 570,
@@ -456,7 +549,12 @@
         "MOVE: taunt": 0.1469,
         "MOVE: roar": 0.1092,
         "SWITCH: toxapex": 0.4402
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2325,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 6,
@@ -469,12 +567,17 @@
       },
       "source": "model",
       "thought": "Garchomp dead. Gholdengo +2, 65%. Incineroar at 39%, resists both STABs but +2 Shadow Ball likely KOs. Toxapex full, likely Regenerator stall—Shadow Ball chip, avoid Make It Rain (resisted, SpA drop). Kingambit fresh for Scizor/Incineroar. Watch Knock Off/Flare Blitz, Baneful Bunker.",
-      "hidden_reasoning": "Incineroar at 39%, +2 Shadow Ball likely KO? Shadow Ball resisted but +2, 183 SpA... probably KO. Use Shadow Ball.",
       "note": "",
       "tokens": 2707,
       "latency_ms": 1127,
       "cost_usd": 0.000250792,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2563,
+      "completion_tokens": 144,
+      "reasoning_tokens": 35,
+      "finish_reason": "stop",
+      "upstream": "InferenceNet"
     },
     {
       "turn": 7,
@@ -487,7 +590,6 @@
       },
       "source": "model",
       "thought": "36% MOVE: recover, 33% SWITCH: incineroar, 13% MOVE: toxic",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2409,
       "latency_ms": 600,
@@ -498,7 +600,12 @@
         "MOVE: recover": 0.3616,
         "MOVE: sludgebomb": 0.0633,
         "SWITCH: incineroar": 0.3254
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2409,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 7,
@@ -511,12 +618,17 @@
       },
       "source": "model",
       "thought": "Gholdengo +2, 65%. Last turn +2 Shadow Ball took Toxapex from full to 23% (healed to 29% via Leftovers) — another Shadow Ball KOs. Incineroar at 39% resists STABs but +2 Shadow Ball likely KOs. Kingambit fresh for cleanup. Avoid Make It Rain (resisted, SpA drop). Watch Baneful Bunker.",
-      "hidden_reasoning": "+2 Shadow Ball did 23%→29%... wait turn 6: Toxapex went to 23% then healed to 29%. So Shadow Ball did ~77%? No—Toxapex came in full? Turn 6 Toxapex came in, Shadow Ball left it 23%, healed to 29%. So +2 Shadow Ball does ~71-77%. Another Shadow Ball KOs. Do that.",
       "note": "",
       "tokens": 2869,
       "latency_ms": 1506,
       "cost_usd": 0.000398416,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2667,
+      "completion_tokens": 202,
+      "reasoning_tokens": 93,
+      "finish_reason": "stop",
+      "upstream": "InferenceNet"
     },
     {
       "turn": 7,
@@ -529,7 +641,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -547,7 +658,6 @@
       },
       "source": "model",
       "thought": "58% MOVE: partingshot, 20% MOVE: taunt, 16% MOVE: roar",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2398,
       "latency_ms": 726,
@@ -557,7 +667,12 @@
         "MOVE: willowisp": 0.0568,
         "MOVE: taunt": 0.2012,
         "MOVE: roar": 0.1642
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2398,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 8,
@@ -570,12 +685,17 @@
       },
       "source": "model",
       "thought": "Gholdengo +2 SpA, 65%. +2 Shadow Ball took full Toxapex to 23% last time; Incineroar at 39% resists STABs but should still KO. Avoid Make It Rain (resisted, SpA drop). Kingambit fresh for cleanup vs remaining Incineroar/Scizor. Watch Incineroar Knock Off/Flare Blitz; Recover if Gholdengo gets low.",
-      "hidden_reasoning": "Incineroar at 39%, +2 Shadow Ball likely KOs (earlier +2 Shadow Ball took Toxapex from full to 23%). Shadow Ball.",
       "note": "",
       "tokens": 2823,
       "latency_ms": 1135,
       "cost_usd": 0.00037896,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2673,
+      "completion_tokens": 150,
+      "reasoning_tokens": 37,
+      "finish_reason": "stop",
+      "upstream": "InferenceNet"
     }
   ]
 }

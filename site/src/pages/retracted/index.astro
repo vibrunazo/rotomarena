@@ -42,7 +42,7 @@ const voided = matches.filter((e) => e.data.void_reason).length;
       <li>A match is now void if either side spends more than {meta.ladder.max_autopilot * 100}% of its turns on autopilot. Autopilot rates are published for every model.</li>
       <li>Every decision records why it was made: by the model, or by a timeout, provider error, unreadable answer or illegal move.</li>
       <li>Every game records the exact rules it was played under, and a benchmark only rates games played under its stored rules, anchored to a model that runs on our own hardware.</li>
-      <li>A random-move bot plays every new model first, as a control, unless the model costs more than ${meta.ladder.control_max_cost_per_game_usd} a game, on budgetary grounds. A model that cannot beat it is reported as such.</li>
+      <li>A random-move bot plays every model, as a control. A model that cannot beat it is reported as such.</li>
     </ul>
     <p>
       {voided} of the pilot matches would also have been voided under the current rules. The rest were played under a

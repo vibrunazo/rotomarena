@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c5",
   "date": "20261014",
+  "status": "rated",
+  "rules_hash": "2242ef916d73a99e8ae697fe891ddf632ce90d73a0c13af96ba21618d0dc3a4d",
+  "tags": [],
   "players": [
     {
       "config_id": "drex_v1_5",
@@ -38,6 +41,31 @@
   "turns": 7,
   "duration_seconds": 137.79,
   "void_reason": null,
+  "seed": "sodium,37c00250078e62cb009680326955fce2",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,37c00250078e62cb009680326955fce2\"}",
+    ">player p1 {\"name\":\"Drex v1.5\",\"team\":\"Garchomp||LifeOrb|RoughSkin|Earthquake,DragonTail,StealthRock,StoneEdge|Jolly|32,32,,,2,||||50|]Dragapult||ChoiceScarf|Infiltrator|Uturn,DragonTail,ShadowBall,WillOWisp|Jolly|,32,,,2,32||||50|]Hydreigon||FocusSash|Levitate|Uturn,DragonTail,Earthquake,StealthRock|Jolly|,,,32,2,32||||50|]Kommo-o||Leftovers|Overcoat|Earthquake,DragonTail,StealthRock,FocusBlast|Jolly|32,32,,,2,||||50|]Gyarados||SitrusBerry|Intimidate|Earthquake,DragonTail,StoneEdge,Crunch|Jolly|,32,,,2,32||||50|]Sylveon||SilkScarf|CuteCharm|Moonblast,Protect,ShadowBall,LightScreen|Jolly|32,,,32,2,||||50|\"}",
+    ">player p2 {\"name\":\"Muse Spark 1.3\",\"team\":\"Dragapult||LifeOrb|Infiltrator|DracoMeteor,ShadowBall,Flamethrower,Uturn|Timid|2,,,32,,32||||50|]Gholdengo||ChoiceScarf|GoodasGold|MakeItRain,ShadowBall,FocusBlast,Trick|Timid|2,,,32,,32|N|||50|]Incineroar||LumBerry|Intimidate|FakeOut,FlareBlitz,DarkestLariat,PartingShot|Careful|32,2,,,32,||||50|]Garganacl||Leftovers|PurifyingSalt|SaltCure,Recover,IronDefense,BodyPress|Impish|32,,32,,2,||||50|]Dragonite||Dragoninite|Multiscale|DragonDance,DragonClaw,Earthquake,ExtremeSpeed|Jolly|2,32,,,,32||||50|]Azumarill||SitrusBerry|HugePower|BellyDrum,AquaJet,PlayRough,Liquidation|Adamant|32,32,,,2,||||50|\"}",
+    ">p1 team 1, 3, 2",
+    ">p2 team 3, 5, 2",
+    ">p1 move earthquake",
+    ">p2 move fakeout",
+    ">p1 move earthquake",
+    ">p2 move partingshot",
+    ">p2 switch 2",
+    ">p1 move stoneedge",
+    ">p2 move dragondance",
+    ">p1 move stoneedge",
+    ">p2 move dragonclaw mega",
+    ">p1 switch 2",
+    ">p1 move dragontail",
+    ">p2 move dragonclaw",
+    ">p1 move dragontail",
+    ">p2 move dragonclaw",
+    ">p1 switch 3",
+    ">p1 move dragontail",
+    ">p2 move dragonclaw"
+  ],
   "log": [
     "|init|battle",
     "|gametype|singles",
@@ -144,6 +172,7 @@
     "|",
     "|win|Muse Spark 1.3"
   ],
+  "reasoning_traces": 9,
   "decisions": [
     {
       "turn": 0,
@@ -156,12 +185,16 @@
       },
       "source": "model",
       "thought": "Lead: 44% BRING: garchomp, 22% BRING: dragapult, 20% BRING: hydreigon\nPick 2: 39% BRING: hydreigon, 34% BRING: dragapult, 9% BRING: gyarados\nPick 3: 66% BRING: dragapult, 12% BRING: kommoo, 11% BRING: gyarados",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 5416,
       "latency_ms": 4442,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 5416,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 0,
@@ -174,12 +207,17 @@
       },
       "source": "model",
       "thought": "Plan: Lead Incineroar to Intimidate physical dragons, Fake Out + Parting Shot into setup or revenge. Gholdengo scarf kills Sylveon and opposing Dragapult. Mega Dragonite DD sweeps. Expect Garchomp/Dragapult leads.",
-      "hidden_reasoning": "Analyzing the Pokémon Champions team composition and format rules for singles battle strategy.Evaluating type matchups and role coverage to narrow the three-Pokémon selection against the dragon-heavy lineup.Selecting a Dragonite, Gholdengo, and Incineroar core to cover Sylveon and physical dragons with Intimidate support.",
       "note": "",
       "tokens": 4379,
       "latency_ms": 23192,
       "cost_usd": 0.0006934,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1824,
+      "completion_tokens": 2555,
+      "reasoning_tokens": 2383,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 1,
@@ -192,7 +230,6 @@
       },
       "source": "model",
       "thought": "55% MOVE: earthquake, 19% MOVE: stealthrock, 18% MOVE: stoneedge",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1876,
       "latency_ms": 661,
@@ -204,7 +241,12 @@
         "MOVE: stoneedge": 0.1796,
         "SWITCH: hydreigon": 0.031,
         "SWITCH: dragapult": 0.0244
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1876,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -217,12 +259,17 @@
       },
       "source": "model",
       "thought": "Lead Incineroar vs -1 Garchomp. Fake Out for free chip/flinch, then Parting Shot to Dragonite/Gholdengo. Preserve Multiscale, scarf Gholdengo for Sylveon/Pult. Expect EQ; Dragonite immune.",
-      "hidden_reasoning": "Evaluating lead options against opposing Garchomp while balancing Intimidate, Fake Out, and Parting Shot for momentum and team matchups.Assessing Fake Out versus Parting Shot against Garchomp given speed and Earthquake damage risk.",
       "note": "",
       "tokens": 3168,
       "latency_ms": 9782,
       "cost_usd": 0.0004356,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1980,
+      "completion_tokens": 1188,
+      "reasoning_tokens": 1051,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 2,
@@ -235,7 +282,6 @@
       },
       "source": "model",
       "thought": "53% MOVE: earthquake, 19% MOVE: stoneedge, 15% MOVE: stealthrock",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1952,
       "latency_ms": 674,
@@ -247,7 +293,12 @@
         "MOVE: stoneedge": 0.1919,
         "SWITCH: hydreigon": 0.0501,
         "SWITCH: dragapult": 0.0312
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1952,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -260,12 +311,17 @@
       },
       "source": "model",
       "thought": "Plan: Parting Shot -2 Chomp then Dragonite immune to EQ to DD sweep. Gholdengo scarf for Sylveon/Pult. Chomp is Rough Skin, avoid contact. Preserve Multiscale, Lum Berry intact.",
-      "hidden_reasoning": "Evaluating legal moves and switch options for Incineroar versus Garchomp while weighing type matchups and team positioning.Selecting Parting Shot to debuff and enable a safe switch to Dragonite.",
       "note": "",
       "tokens": 2856,
       "latency_ms": 11841,
       "cost_usd": 0.0003697,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2015,
+      "completion_tokens": 841,
+      "reasoning_tokens": 716,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 2,
@@ -278,12 +334,17 @@
       },
       "source": "model",
       "thought": "Plan: Parting Shot pivot free into Dragonite immune to EQ to DD sweep. Gholdengo scarf for Sylveon/Pult. Chomp Rough Skin Life Orb -2 Atk, avoid contact. Preserve Multiscale.",
-      "hidden_reasoning": "Evaluating type matchups and abilities to choose the only legal safe switch to Earthquake.Reconciling the missing Parting Shot switch in the log with the forced-switch constraint.",
       "note": "",
       "tokens": 2983,
       "latency_ms": 9469,
       "cost_usd": 0.0003884,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2082,
+      "completion_tokens": 901,
+      "reasoning_tokens": 783,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 3,
@@ -296,7 +357,6 @@
       },
       "source": "model",
       "thought": "30% MOVE: stoneedge, 29% MOVE: dragontail, 15% MOVE: stealthrock",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2202,
       "latency_ms": 763,
@@ -308,7 +368,12 @@
         "MOVE: stoneedge": 0.2981,
         "SWITCH: hydreigon": 0.1408,
         "SWITCH: dragapult": 0.0604
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2202,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -321,12 +386,17 @@
       },
       "source": "model",
       "thought": "Plan: DD free vs EQ-immune Chomp at -2, preserve Multiscale. Avoid Rough Skin contact for now, Mega later to sweep. Keep scarf Gholdengo for Sylveon/Pult. Expect Chomp switch or weak Dragon move.",
-      "hidden_reasoning": "Evaluating Dragonite's move and mega options against a weakened Garchomp while accounting for speed uncertainty and long-term sweep plan.Assessing the safety of Dragon Dancing against a potential Garchomp switch and evaluating Mega Evolution timing.Comparing Dragon Claw and Earthquake for KO potential versus preserving Multiscale against contact damage.",
       "note": "",
       "tokens": 4340,
       "latency_ms": 20929,
       "cost_usd": 0.000600138,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2317,
+      "completion_tokens": 2023,
+      "reasoning_tokens": 1867,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 4,
@@ -339,7 +409,6 @@
       },
       "source": "model",
       "thought": "41% MOVE: stoneedge, 22% MOVE: dragontail, 16% SWITCH: hydreigon",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2307,
       "latency_ms": 805,
@@ -351,7 +420,12 @@
         "MOVE: stoneedge": 0.4051,
         "SWITCH: hydreigon": 0.1566,
         "SWITCH: dragapult": 0.0579
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2307,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -364,12 +438,17 @@
       },
       "source": "model",
       "thought": "Plan: +1 Dragonite outspeeds Chomp, KO with super-effective Claw. Mega for power since Multiscale broken. Avoid contact later but must take Rough Skin now to secure KO. Keep scarf Gholdengo for Sylveon/Pult, Incineroar sac.",
-      "hidden_reasoning": "Evaluating a Pokemon battle turn by calculating damage and move outcomes under uncertain opponent action.Comparing Dragon Claw and Earthquake damage while factoring Rough Skin recoil and Mega evolution timing.",
       "note": "",
       "tokens": 3885,
       "latency_ms": 17480,
       "cost_usd": 0.0005361,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2409,
+      "completion_tokens": 1476,
+      "reasoning_tokens": 1345,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 4,
@@ -382,7 +461,6 @@
       },
       "source": "model",
       "thought": "79% SWITCH: hydreigon, 21% SWITCH: dragapult",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2019,
       "latency_ms": 710,
@@ -390,7 +468,12 @@
       "probabilities": {
         "SWITCH: hydreigon": 0.7912,
         "SWITCH: dragapult": 0.2088
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2019,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -403,7 +486,6 @@
       },
       "source": "model",
       "thought": "71% MOVE: dragontail, 12% SWITCH: dragapult, 11% MOVE: stealthrock",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2327,
       "latency_ms": 809,
@@ -414,7 +496,12 @@
         "MOVE: earthquake": 0.0051,
         "MOVE: stealthrock": 0.1053,
         "SWITCH: dragapult": 0.1191
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2327,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -427,12 +514,17 @@
       },
       "source": "model",
       "thought": "Plan: +1 Mega Dragonite outspeeds Hydreigon, KO with Dragon Claw. Keep scarf Gholdengo healthy for last mon likely Dragapult/Sylveon. Incineroar is sac. Chomp Life Orb Rough Skin gone.",
-      "hidden_reasoning": "Evaluating damage and KO chances for Mega Dragonite versus Hydreigon while weighing Gholdengo and Incineroar options.",
       "note": "",
       "tokens": 3085,
       "latency_ms": 7350,
       "cost_usd": 0.000326694,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2416,
+      "completion_tokens": 669,
+      "reasoning_tokens": 560,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 6,
@@ -445,7 +537,6 @@
       },
       "source": "model",
       "thought": "62% MOVE: dragontail, 30% SWITCH: dragapult, 6% MOVE: stealthrock",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2356,
       "latency_ms": 822,
@@ -456,7 +547,12 @@
         "MOVE: earthquake": 0.0046,
         "MOVE: stealthrock": 0.056,
         "SWITCH: dragapult": 0.2961
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2356,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 6,
@@ -469,12 +565,17 @@
       },
       "source": "model",
       "thought": "Plan: KO 1% Hydreigon with Dragonite, keep +1 boosts. Opp likely sacks to get free switch. Keep scarf Gholdengo healthy for last mon Dragapult/Sylveon. Incineroar is sac fodder.",
-      "hidden_reasoning": "Evaluating a KO move versus a forced-switch move given priority and likely opponent switch.Ruling out Earthquake due to Levitate immunity and preferring ExtremeSpeed over Dragon Claw for switch coverage.Evaluating move tradeoffs against potential Ghost and Fairy switch-ins while avoiding priority phazing.",
       "note": "",
       "tokens": 4527,
       "latency_ms": 22391,
       "cost_usd": 0.0006563,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2491,
+      "completion_tokens": 2036,
+      "reasoning_tokens": 1887,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 6,
@@ -487,7 +588,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -505,7 +605,6 @@
       },
       "source": "model",
       "thought": "68% MOVE: dragontail, 24% MOVE: shadowball, 6% MOVE: uturn",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2386,
       "latency_ms": 832,
@@ -515,7 +614,12 @@
         "MOVE: dragontail": 0.6813,
         "MOVE: shadowball": 0.2413,
         "MOVE: willowisp": 0.0197
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2386,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 7,
@@ -528,12 +632,17 @@
       },
       "source": "model",
       "thought": "Plan: +1 Mega Dnite 250 Spe outspeeds Pult max 213, Claw OHKOs for win as all 3 opp seen. Beware Scarf or priority or Sash. Keep scarf Gholdengo healthy, Incin 5HP is sac.",
-      "hidden_reasoning": "Evaluating Dragonite damage and speed against Dragapult to determine if a KO is possible.Calculating damage and speed tiers to confirm an OHKO and assess scarfed opponent risk.",
       "note": "",
       "tokens": 3997,
       "latency_ms": 14593,
       "cost_usd": 0.0005347,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2647,
+      "completion_tokens": 1350,
+      "reasoning_tokens": 1220,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     }
   ]
 }

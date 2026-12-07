@@ -8,10 +8,11 @@ import { fmtCost, type Model } from '../lib/data';
 interface Props { models: Model[]; caption?: string }
 const { models, caption } = Astro.props;
 
-const cost = (m: Model) => m.tier_cost_usd ?? m.cost_per_game_usd;
+const cost = (m: Model) => (m.tier_cost_usd ?? m.cost_per_game_usd)!;
 const lab = (m: Model) => (m.model_key ?? '').split('/')[0] || 'other';
 const rated = models.filter((m) => m.games > 0 && m.rating !== null);
-const points = rated.filter((m) => m.type === 'direct_llm' || m.type === 'decision');
+// a model never priced (only ever relayed by hand) has no cost to plot
+const points = rated.filter((m) => (m.type === 'direct_llm' || m.type === 'decision') && (m.tier_cost_usd ?? m.cost_per_game_usd) !== null);
 const controls = rated.filter((m) => m.role === 'control');
 
 // Labs by colour; labs beyond the named ones take the spare colours in turn

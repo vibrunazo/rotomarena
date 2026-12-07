@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c5",
   "date": "20261014",
+  "status": "rated",
+  "rules_hash": "2242ef916d73a99e8ae697fe891ddf632ce90d73a0c13af96ba21618d0dc3a4d",
+  "tags": [],
   "players": [
     {
       "config_id": "muse_spark_1_3",
@@ -38,6 +41,32 @@
   "turns": 8,
   "duration_seconds": 238.51,
   "void_reason": null,
+  "seed": "sodium,6a6f13b0ea1e585aa7a85a7cf0854d02",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,6a6f13b0ea1e585aa7a85a7cf0854d02\"}",
+    ">player p1 {\"name\":\"Muse Spark 1.3\",\"team\":\"Dragapult||LifeOrb|Infiltrator|DracoMeteor,ShadowBall,Flamethrower,Uturn|Timid|2,,,32,,32||||50|]Gholdengo||ChoiceScarf|GoodasGold|MakeItRain,ShadowBall,FocusBlast,Trick|Timid|2,,,32,,32|N|||50|]Incineroar||LumBerry|Intimidate|FakeOut,FlareBlitz,DarkestLariat,PartingShot|Careful|32,2,,,32,||||50|]Garganacl||Leftovers|PurifyingSalt|SaltCure,Recover,IronDefense,BodyPress|Impish|32,,32,,2,||||50|]Dragonite||Dragoninite|Multiscale|DragonDance,DragonClaw,Earthquake,ExtremeSpeed|Jolly|2,32,,,,32||||50|]Azumarill||SitrusBerry|HugePower|BellyDrum,AquaJet,PlayRough,Liquidation|Adamant|32,32,,,2,||||50|\"}",
+    ">player p2 {\"name\":\"Solar Decide\",\"team\":\"Rotom||Abomasite|Levitate|VoltSwitch,RisingVoltage,Discharge,ElectricTerrain|Adamant|,,,32,2,32|N|||50|]Tauros|TaurosPaldeaBlaze|FocusSash|AngerPoint|GigaImpact,RagingBull,HighHorsepower,Trailblaze|Adamant|,,,32,2,32|M|||50|]Delphox||Delphoxite|Blaze|RolePlay,MysticalFire,Overheat,SunnyDay|Adamant|,,,32,2,32||||50|]Glimmora||Glimmoranite|ToxicDebris|StealthRock,Spikes,SludgeBomb,ToxicSpikes|Careful|,,,32,2,32||||50|]Garchomp||Absolite|SandVeil|GigaImpact,StealthRock,Sandstorm,StoneEdge|Careful|,,,32,2,32||||50|]Roserade||Leftovers|PoisonPoint|RainDance,GigaDrain,SeedBomb,PowerWhip|Careful|,,,32,2,32||||50|\"}",
+    ">p1 team 1, 3, 5",
+    ">p2 team 5, 1, 2",
+    ">p1 move dracometeor",
+    ">p2 switch 2",
+    ">p2 switch 2",
+    ">p1 switch 2",
+    ">p2 switch 3",
+    ">p1 move fakeout",
+    ">p2 switch 3",
+    ">p1 switch 3",
+    ">p2 switch 3",
+    ">p1 move dragondance",
+    ">p2 switch 3",
+    ">p1 move dragonclaw",
+    ">p2 switch 3",
+    ">p1 move dragonclaw",
+    ">p2 switch 3",
+    ">p2 switch 3",
+    ">p1 move earthquake mega",
+    ">p2 move ragingbull"
+  ],
   "log": [
     "|init|battle",
     "|gametype|singles",
@@ -137,6 +166,7 @@
     "|",
     "|win|Muse Spark 1.3"
   ],
+  "reasoning_traces": 9,
   "decisions": [
     {
       "turn": 0,
@@ -149,12 +179,16 @@
       },
       "source": "model",
       "thought": "Lead: 51% BRING: garchomp, 31% BRING: rotom, 7% BRING: roserade\nPick 2: 52% BRING: rotom, 19% BRING: glimmora, 13% BRING: roserade\nPick 3: 55% BRING: taurospaldeablaze, 20% BRING: delphox, 16% BRING: glimmora",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 6458,
       "latency_ms": 3193,
       "cost_usd": 0.0003229,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 6458,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 0,
@@ -167,12 +201,17 @@
       },
       "source": "model",
       "thought": "Plan: Lead Dragapult fast U-turn scout, Incineroar Intimidate pivot vs Garchomp/Tauros, Mega Dragonite sweep late. Opponent fast specials Delphox/Roserade/Glimmora all outsped by Pult. Keep Incineroar for physical threats.",
-      "hidden_reasoning": "Analyzing a 3v3 team matchup to select three Pokémon that cover opponent threats like Garchomp and Rotom.Evaluating type coverage and speed tiers to finalize the three-Pokémon core against the opponent team.Selecting Dragapult, Incineroar, and Dragonite as the core for pivot, support, and mega sweep.",
       "note": "",
       "tokens": 3634,
       "latency_ms": 26714,
       "cost_usd": 0.0005441,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1827,
+      "completion_tokens": 1807,
+      "reasoning_tokens": 1627,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 1,
@@ -185,7 +224,6 @@
       },
       "source": "model",
       "thought": "43% SWITCH: rotom, 20% MOVE: stealthrock, 20% SWITCH: taurospaldeablaze",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2247,
       "latency_ms": 654,
@@ -197,7 +235,12 @@
         "MOVE: stoneedge": 0.012939,
         "SWITCH: rotom": 0.428472,
         "SWITCH: taurospaldeablaze": 0.202396
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2247,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -210,12 +253,17 @@
       },
       "source": "model",
       "thought": "Plan: Draco OHKOs Garchomp lead, keep momentum. Then U-turn scout, Incineroar Intimidate pivot vs physical threats, Mega Dragonite sweep late. Their specials outsped by Pult. Watch for Scarf Garchomp.",
-      "hidden_reasoning": "Evaluating Dragapult vs Garchomp matchup, comparing Draco Meteor OHKO odds against U-turn scouting risk.Calculating Draco Meteor damage to confirm OHKO and ruling out resisted switch options.",
       "note": "",
       "tokens": 3167,
       "latency_ms": 19747,
       "cost_usd": 0.0004387,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1947,
+      "completion_tokens": 1220,
+      "reasoning_tokens": 1089,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 1,
@@ -228,7 +276,6 @@
       },
       "source": "model",
       "thought": "68% SWITCH: garchomp, 32% SWITCH: taurospaldeablaze",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2010,
       "latency_ms": 1554,
@@ -236,7 +283,12 @@
       "probabilities": {
         "SWITCH: garchomp": 0.679179,
         "SWITCH: taurospaldeablaze": 0.320821
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2010,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -249,7 +301,6 @@
       },
       "source": "model",
       "thought": "81% SWITCH: taurospaldeablaze, 11% MOVE: gigaimpact, 5% MOVE: stealthrock",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2327,
       "latency_ms": 714,
@@ -260,7 +311,12 @@
         "MOVE: stealthrock": 0.051864,
         "MOVE: stoneedge": 0.010213,
         "SWITCH: taurospaldeablaze": 0.81129
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2327,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -273,12 +329,17 @@
       },
       "source": "model",
       "thought": "Plan: Preserve Pult to reset -2, Intimidate pivot Garchomp with Incineroar, Mega Dragonite sweep late. Watch Scarf Garchomp so hard switch not U-turn. Rotom gone, Garchomp set unknown.",
-      "hidden_reasoning": "Evaluating damage calculations and move options for Dragapult versus Garchomp after a SpA drop.Comparing Draco Meteor and Shadow Ball damage against Garchomp at -2 SpA with type matchups.Evaluating U-turn chip damage, Rough Skin recoil, and Scarf speed risk versus hard switching to Incineroar.Comparing U-turn chip gain against Scarf KO risk and Rough Skin recoil to justify a hard switch to Incineroar.",
       "note": "",
       "tokens": 5049,
       "latency_ms": 41187,
       "cost_usd": 0.000681974,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2164,
+      "completion_tokens": 2885,
+      "reasoning_tokens": 2694,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 3,
@@ -291,7 +352,6 @@
       },
       "source": "model",
       "thought": "75% SWITCH: garchomp, 17% MOVE: highhorsepower, 6% MOVE: gigaimpact",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2412,
       "latency_ms": 888,
@@ -302,7 +362,12 @@
         "MOVE: ragingbull": 0.01757,
         "MOVE: trailblaze": 0.007324,
         "SWITCH: garchomp": 0.747085
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2412,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -315,12 +380,17 @@
       },
       "source": "model",
       "thought": "Opponent left with only Tauros-Blaze+Garchomp. Dragonite resists Tauros STABs and immune to Garchomp EQ, can DD sweep. Plan: Fake Out now for free chip/flinch, then Parting Shot into Dragonite. Preserve Pult to revenge. Tauros didn't show Intimidate on entry.",
-      "hidden_reasoning": "Evaluating battle state and stat resets to choose the next move under a 60-word note limit.Assessing move effectiveness and priority to pick Parting Shot for a safe pivot.Evaluating Fakeout chip versus immediate Parting Shot for the debuff and safe switch.",
       "note": "",
       "tokens": 4569,
       "latency_ms": 29446,
       "cost_usd": 0.0006763,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2375,
+      "completion_tokens": 2194,
+      "reasoning_tokens": 2033,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 4,
@@ -333,7 +403,6 @@
       },
       "source": "model",
       "thought": "75% SWITCH: taurospaldeablaze, 17% MOVE: stoneedge, 6% MOVE: gigaimpact",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2441,
       "latency_ms": 834,
@@ -344,7 +413,12 @@
         "MOVE: stealthrock": 0.012177,
         "MOVE: stoneedge": 0.168105,
         "SWITCH: taurospaldeablaze": 0.753395
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2441,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -357,12 +431,17 @@
       },
       "source": "model",
       "thought": "Only Tauros-Blaze+Garchomp left. Dragonite resists Tauros STABs and immune to Garchomp EQ for DD sweep. Expect EQ on Incineroar, so hard switch to Dragonite to immune it. Preserve Pult to revenge. Tauros didn't show Intimidate.",
-      "hidden_reasoning": "Tracking battle state and remaining opponent Pokemon to assess current matchup.Evaluating type matchups and Multiscale interaction for the Dragonite switch-in.Comparing Parting Shot debuff versus direct switch for Dragonite or Dragapult against Garchomp.Evaluating Parting Shot versus direct switch tradeoffs given speed, immunities, and damage risks.",
       "note": "",
       "tokens": 4867,
       "latency_ms": 32307,
       "cost_usd": 0.000741,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2324,
+      "completion_tokens": 2543,
+      "reasoning_tokens": 2368,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 5,
@@ -375,7 +454,6 @@
       },
       "source": "model",
       "thought": "54% SWITCH: garchomp, 20% MOVE: gigaimpact, 15% MOVE: ragingbull",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2590,
       "latency_ms": 832,
@@ -386,7 +464,12 @@
         "MOVE: ragingbull": 0.154563,
         "MOVE: trailblaze": 0.034488,
         "SWITCH: garchomp": 0.539477
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2590,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -399,12 +482,17 @@
       },
       "source": "model",
       "thought": "Plan: DD on Tauros resist with Multiscale intact; delay Mega to keep Multiscale this turn, Mega sweep next. Dragonite resists Tauros STABs, immune to Garchomp EQ. Preserve Pult to revenge. Tauros ability not Intimidate.",
-      "hidden_reasoning": "Evaluating type matchups and move coverage for Dragonite versus Tauros-Paldea-Blaze with Garchomp in reserve.Balancing Mega Evolution timing against Multiscale retention for the setup turn.",
       "note": "",
       "tokens": 3306,
       "latency_ms": 12855,
       "cost_usd": 0.0004109,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2503,
+      "completion_tokens": 803,
+      "reasoning_tokens": 671,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 6,
@@ -417,7 +505,6 @@
       },
       "source": "model",
       "thought": "73% SWITCH: taurospaldeablaze, 13% MOVE: stoneedge, 10% MOVE: gigaimpact",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2646,
       "latency_ms": 845,
@@ -428,7 +515,12 @@
         "MOVE: stealthrock": 0.036151,
         "MOVE: stoneedge": 0.126178,
         "SWITCH: taurospaldeablaze": 0.726105
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2646,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 6,
@@ -441,12 +533,17 @@
       },
       "source": "model",
       "thought": "Plan: +1 Dragon Claw KOs Garchomp; delay Mega to keep Multiscale protection. Then Mega vs Tauros to sweep. Preserve Pult to revenge, Incin healthy. Tauros not Intimidate, only Tauros+Garchomp left.",
-      "hidden_reasoning": "Evaluating Mega Dragonite’s stats and ability for a Pokémon Champions battle decision.Confirming Dragon Claw KO on Garchomp while accounting for possible scarf and Rough Skin.",
       "note": "",
       "tokens": 4103,
       "latency_ms": 22809,
       "cost_usd": 0.0005683,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2523,
+      "completion_tokens": 1580,
+      "reasoning_tokens": 1455,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 7,
@@ -459,7 +556,6 @@
       },
       "source": "model",
       "thought": "80% SWITCH: garchomp, 11% MOVE: gigaimpact, 5% MOVE: ragingbull",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2716,
       "latency_ms": 909,
@@ -470,7 +566,12 @@
         "MOVE: ragingbull": 0.0514,
         "MOVE: trailblaze": 0.011469,
         "SWITCH: garchomp": 0.804036
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2716,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 7,
@@ -483,12 +584,17 @@
       },
       "source": "model",
       "thought": "Plan: +1 Dragon Claw KOs 29% Tauros and punishes Garchomp switch-in with SE STAB. Stay non-Mega at full HP to keep Multiscale for Garchomp revenge. Mega next turn to sweep Garchomp. Preserve Pult/Incineroar. Tauros not Intimidate.",
-      "hidden_reasoning": "Evaluating Dragonite's +1 EQ damage vs Tauros and considering Mega Dragonite stats for the Garchomp matchup.Assessing whether to delay Mega evolution to retain Multiscale against potential priority moves.Evaluating damage ranges and priority to confirm Earthquake KO while preserving Multiscale for the next turn.",
       "note": "",
       "tokens": 4822,
       "latency_ms": 31397,
       "cost_usd": 0.0007071,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2573,
+      "completion_tokens": 2249,
+      "reasoning_tokens": 2082,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 7,
@@ -501,7 +607,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -519,7 +624,6 @@
       },
       "source": "model",
       "thought": "48% MOVE: ragingbull, 29% MOVE: gigaimpact, 14% MOVE: trailblaze",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2727,
       "latency_ms": 675,
@@ -529,7 +633,12 @@
         "MOVE: highhorsepower": 0.084078,
         "MOVE: ragingbull": 0.483838,
         "MOVE: trailblaze": 0.138622
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2727,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 8,
@@ -542,12 +651,17 @@
       },
       "source": "model",
       "thought": "Plan: KO 29% Tauros now to win game. +1 Mega Earthquake is super-effective and guarantees KO. We outspeed, take no damage. Preserve Pult/Incin. Tauros not Intimidate, no moves revealed.",
-      "hidden_reasoning": "Calculating damage and priority risk to confirm Dragon Claw will KO Tauros.Confirming Earthquake guarantees the KO and ends the match without needing Mega evolution.",
       "note": "",
       "tokens": 3851,
       "latency_ms": 20444,
       "cost_usd": 0.000507,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2632,
+      "completion_tokens": 1219,
+      "reasoning_tokens": 1102,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     }
   ]
 }

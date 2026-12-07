@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c5",
   "date": "20261014",
+  "status": "rated",
+  "rules_hash": "2242ef916d73a99e8ae697fe891ddf632ce90d73a0c13af96ba21618d0dc3a4d",
+  "tags": [],
   "players": [
     {
       "config_id": "glm_5_3_flash",
@@ -38,6 +41,33 @@
   "turns": 8,
   "duration_seconds": 35.53,
   "void_reason": null,
+  "seed": "sodium,7986e7e62efb2b08f168daf18a962a28",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,7986e7e62efb2b08f168daf18a962a28\"}",
+    ">player p1 {\"name\":\"GLM 5.3 Flash\",\"team\":\"Garchomp||LifeOrb|RoughSkin|SwordsDance,Earthquake,ScaleShot,FireFang|Jolly|,32,,,2,32||||50|]Dragapult||FocusSash|Infiltrator|DragonDarts,Uturn,WillOWisp,Thunderbolt|Jolly|,32,,2,,32||||50|]Kingambit||BlackGlasses|SupremeOverlord|SwordsDance,SuckerPunch,KowtowCleave,IronHead|Adamant|32,32,,,2,||||50|]Gholdengo||Leftovers|GoodasGold|NastyPlot,MakeItRain,ShadowBall,Recover|Timid|2,,,32,,32|N|||50|]Primarina||MysticWater|Torrent|CalmMind,Moonblast,SparklingAria,Protect|Modest|32,,,32,2,||||50|]Arcanine||LumBerry|Intimidate|FlareBlitz,ExtremeSpeed,WillOWisp,MorningSun|Jolly|32,32,,,,2||||50|\"}",
+    ">player p2 {\"name\":\"Jev 1.13\",\"team\":\"Rotom|RotomWash|Leftovers|Levitate|VoltSwitch,Thunderbolt,HydroPump,WillOWisp|Timid|,,,32,2,32|N|||50|]Aegislash||FocusSash|StanceChange|KingsShield,ShadowBall,SwordsDance,SacredSword|Adamant|32,,2,,,32||||50|]Dragapult||ChoiceScarf|Infiltrator|ShadowBall,DragonDarts,Uturn,Thunderbolt|Timid|,,,32,2,32||||50|]Corviknight||IronBall|MirrorArmor|Defog,Roost,Protect,Uturn|Bold|32,,2,,,32||||50|]Gholdengo||LifeOrb|GoodasGold|Poltergeist,NastyPlot,Thunderbolt,ShadowBall|Timid|,,,32,2,32|N|||50|]Ditto||LeppaBerry|Imposter|Transform|Timid|32,,2,,,32|N|||50|\"}",
+    ">p1 team 1, 3, 4",
+    ">p2 team 3, 1, 5",
+    ">p1 move scaleshot",
+    ">p2 move dragondarts",
+    ">p1 switch 3",
+    ">p2 move dragondarts",
+    ">p1 move shadowball",
+    ">p2 switch 3",
+    ">p2 switch 2",
+    ">p1 move shadowball",
+    ">p2 move thunderbolt",
+    ">p1 move recover",
+    ">p2 move thunderbolt",
+    ">p1 move shadowball",
+    ">p2 move thunderbolt",
+    ">p2 switch 3",
+    ">p1 move shadowball",
+    ">p2 move shadowball",
+    ">p1 switch 2",
+    ">p1 move suckerpunch",
+    ">p2 move shadowball"
+  ],
   "log": [
     "|init|battle",
     "|gametype|singles",
@@ -157,6 +187,7 @@
     "|",
     "|win|GLM 5.3 Flash"
   ],
+  "reasoning_traces": 10,
   "decisions": [
     {
       "turn": 0,
@@ -169,12 +200,16 @@
       },
       "source": "model",
       "thought": "Lead: 45% BRING: dragapult, 22% BRING: rotomwash, 12% BRING: aegislash\nPick 2: 30% BRING: rotomwash, 28% BRING: gholdengo, 25% BRING: aegislash\nPick 3: 42% BRING: gholdengo, 36% BRING: aegislash, 17% BRING: corviknight",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 6268,
       "latency_ms": 1234,
       "cost_usd": 0.000263256,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 6268,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 0,
@@ -187,12 +222,17 @@
       },
       "source": "model",
       "thought": "Opponent: Rotom-Wash (Levitate, EQ immune), Aegislash, Dragapult, Corviknight, Gholdengo, Ditto (Imposter risk—avoid boosting freely). Plan: Garchomp leads, EQ breaks Aegislash/Corviknight, Fire Fang for Corv. Kingambit handles Gholdengo/Aegislash late. Gholdengo blocks status, checks Dragapult/Rotom. Watch Ditto copying Swords Dance boosts.",
-      "hidden_reasoning": "Pick a team of 3. Opponent: Rotom-Wash, Aegislash, Dragapult, Corviknight, Gholdengo, Ditto. Bring Garchomp (lead), Gholdengo, Kingambit? Gholdengo blocks status, good vs Aegislash/Gholdengo. Kingambit strong late. Dragapult for speed. But only 3 slots. Garchomp handles Rotom-Wash (Levitate though—Earthquake immune!). Rotom-Wash levitate, so Garchomp EQ useless vs it; use Dragapult thunderbolt? Dragapult has thunderbolt for Rotom. Bring Garchomp, Dragapult, Gholdengo? Kingambit good vs Gholdengo/Aegislash (Sucker Punch, Iron Head). Ditto copies. I'll bring Garchomp lead, Kingambit, Gholdengo. Dragapult threat—Gholdengo resists dragon? No, Steel/Ghost: Dragon neutral. Kingambit resists Dragapult's dragon moves? Dark/Steel: Dragon neutral on both... actually Dragon is neutral vs Steel, neutral vs Dark. Hmm.\n\nGarchomp EQ hits Aegislash? No—Ghost... Ground hits Steel/Ghost fine (Aegislash not immune to ground). Aegislash weak to Ground/Dark/Fire/Ghost. Garchomp EQ good. Corviknight weak to fire—Garchomp fire fang. Rotom-Wash levitate blocks EQ; Dragapult thunderbolt handles it. So maybe bring Dragapult instead of Kingambit? Kingambit handles Gholdengo (Good as Gold blocks status; Kingambit's attacks fine) and Aegislash. I'll go Garchomp, Kingambit, Gholdengo.",
       "note": "",
       "tokens": 2292,
       "latency_ms": 4705,
       "cost_usd": 0.0005181,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1794,
+      "completion_tokens": 498,
+      "reasoning_tokens": 369,
+      "finish_reason": "stop",
+      "upstream": "Venice"
     },
     {
       "turn": 1,
@@ -205,7 +245,6 @@
       },
       "source": "model",
       "thought": "39% MOVE: dragondarts, 22% MOVE: shadowball, 21% SWITCH: rotomwash",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2266,
       "latency_ms": 406,
@@ -217,7 +256,12 @@
         "MOVE: thunderbolt": 0.01,
         "SWITCH: rotomwash": 0.21,
         "SWITCH: gholdengo": 0.1
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2266,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -230,12 +274,17 @@
       },
       "source": "model",
       "thought": "Pult likely outspeeds; Scaleshot is SE and multi-hit, best damage. Avoid SD (Ditto Imposter risk). Keep Garchomp healthy vs Rotom/Aegislash; Kingambit for Gholdengo late. Watch for Pult's move revealed this turn.",
-      "hidden_reasoning": "Dragapult likely faster; Scaleshot hits SE, 2-5 hits. Use Scaleshot.",
       "note": "",
       "tokens": 2072,
       "latency_ms": 2103,
       "cost_usd": 0.00034615,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1971,
+      "completion_tokens": 101,
+      "reasoning_tokens": 22,
+      "finish_reason": "stop",
+      "upstream": "Crusoe"
     },
     {
       "turn": 2,
@@ -248,7 +297,6 @@
       },
       "source": "model",
       "thought": "85% MOVE: dragondarts, 8% SWITCH: gholdengo, 7% SWITCH: rotomwash",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2134,
       "latency_ms": 414,
@@ -257,7 +305,12 @@
         "MOVE: dragondarts": 0.85,
         "SWITCH: rotomwash": 0.07,
         "SWITCH: gholdengo": 0.08
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2134,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -270,12 +323,17 @@
       },
       "source": "model",
       "thought": "Garchomp nearly dead; Pult likely outspeeds and Dragon Darts hits hard. Switch to Gholdengo (takes Dragon neutrally, Good as Gold blocks status). Keep Garchomp for later EQ vs Aegislash/Rotom. Avoid SD while Ditto may be in back. Pult revealed only Dragon Darts so far.",
-      "hidden_reasoning": "Garchomp at 24%, Pult likely outspeeds. Switch to Gholdengo (immune to Dragon Darts? No—Ghost takes Dragon normally; Gholdengo resists? Dragon is neutral on Steel/Ghost). Gholdengo is safe switch, blocks status. Switch.",
       "note": "",
       "tokens": 2264,
       "latency_ms": 2690,
       "cost_usd": 0.0003928,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2112,
+      "completion_tokens": 152,
+      "reasoning_tokens": 59,
+      "finish_reason": "stop",
+      "upstream": "Crusoe"
     },
     {
       "turn": 3,
@@ -288,7 +346,6 @@
       },
       "source": "model",
       "thought": "50% SWITCH: gholdengo, 27% SWITCH: rotomwash, 23% MOVE: dragondarts",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2306,
       "latency_ms": 425,
@@ -297,7 +354,12 @@
         "MOVE: dragondarts": 0.23,
         "SWITCH: rotomwash": 0.27,
         "SWITCH: gholdengo": 0.5
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2306,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -310,12 +372,17 @@
       },
       "source": "model",
       "thought": "Pult only revealed Dragon Darts; may outspeed Gholdengo. Shadowball is SE and safe. Avoid Nasty Plot (Ditto Imposter risk). Keep Garchomp for EQ vs Rotom/Aegislash; Kingambit for Gholdengo late. Watch for Pult switching to Aegislash—then Make It Rain.",
-      "hidden_reasoning": "Shadowball hits Pult SE; Pult may outspeed. Make It Rain also strong but drops SpA. Shadowball is safe.",
       "note": "",
       "tokens": 2369,
       "latency_ms": 3161,
       "cost_usd": 0.000397,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2250,
+      "completion_tokens": 119,
+      "reasoning_tokens": 28,
+      "finish_reason": "stop",
+      "upstream": "Crusoe"
     },
     {
       "turn": 3,
@@ -328,7 +395,6 @@
       },
       "source": "model",
       "thought": "66% SWITCH: rotomwash, 34% SWITCH: dragapult",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2204,
       "latency_ms": 398,
@@ -336,7 +402,12 @@
       "probabilities": {
         "SWITCH: rotomwash": 0.66,
         "SWITCH: dragapult": 0.34
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2204,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -349,7 +420,6 @@
       },
       "source": "model",
       "thought": "35% MOVE: thunderbolt, 33% SWITCH: dragapult, 18% MOVE: voltswitch",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2507,
       "latency_ms": 404,
@@ -360,7 +430,12 @@
         "MOVE: hydropump": 0.13,
         "MOVE: willowisp": 0.01,
         "SWITCH: dragapult": 0.33
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2507,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -373,12 +448,17 @@
       },
       "source": "model",
       "thought": "Rotom-Wash resists Make It Rain (1/4x); Shadow Ball is neutral and safe. Avoid Nasty Plot (Ditto Imposter risk). Rotom may outspeed. Keep Garchomp for EQ vs Aegislash (Levitate blocks EQ vs Rotom). Kingambit saved for late. Pult only revealed Dragon Darts.",
-      "hidden_reasoning": "Rotom-Wash resists Make It Rain (1/4x). Shadow Ball neutral. Rotom may be faster. Shadow Ball is best.",
       "note": "",
       "tokens": 2533,
       "latency_ms": 3554,
       "cost_usd": 0.00042335,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2409,
+      "completion_tokens": 124,
+      "reasoning_tokens": 30,
+      "finish_reason": "stop",
+      "upstream": "Crusoe"
     },
     {
       "turn": 5,
@@ -391,7 +471,6 @@
       },
       "source": "model",
       "thought": "48% MOVE: thunderbolt, 33% SWITCH: dragapult, 15% MOVE: voltswitch",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2602,
       "latency_ms": 469,
@@ -402,7 +481,12 @@
         "MOVE: hydropump": 0.04,
         "MOVE: willowisp": 0.0,
         "SWITCH: dragapult": 0.33
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2602,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -415,12 +499,17 @@
       },
       "source": "model",
       "thought": "Rotom at 45%, my Shadow Ball did ~60% last turn. Speed tie uncertain; TBolt did ~75, I'm at 76 — too risky to attack. Recover to stay healthy; Rotom heals but Kingambit/Garchomp can finish it. Avoid Nasty Plot (Ditto Imposter risk). Keep Garchomp EQ for Aegislash; Kingambit for Rotom/Pult late. Pult only revealed Dragon Darts.",
-      "hidden_reasoning": "Gholdengo low HP, Rotom at 45%. Shadow Ball did ~55% last turn? It went from 100 to 40% — actually Shadow Ball did 60%. Another Shadow Ball likely KOs. But Rotom may outspeed and Thunderbolt could KO Gholdengo (76/164, took ~85 from one TBolt). Risky but Shadow Ball likely kills first if we're faster... uncertain. Recover is safer but Rotom heals too. Shadow Ball: if we outspeed, KO. If not, we die. 50/50. Recover keeps us alive; Rotom at 45% can be finished later by Kingambit Sucker or Garchomp... Garchomp EQ doesn't hit Levitate. Kingambit can handle Rotom. I'll Recover to preserve Gholdengo? But Rotom keeps TBolting; Gholdengo takes ~50% per TBolt, recover heals 50%+leftovers — sustainable-ish. But Pult in back threatens. Actually Shadow Ball gamble: even if slower, we're at 76, TBolt did ~85 max? It went 141→66 = 75 damage. 76 HP survives barely? 76>75, risky. Choose Recover.",
       "note": "",
       "tokens": 2906,
       "latency_ms": 7094,
       "cost_usd": 0.00056575,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2535,
+      "completion_tokens": 371,
+      "reasoning_tokens": 257,
+      "finish_reason": "stop",
+      "upstream": "Crusoe"
     },
     {
       "turn": 6,
@@ -433,7 +522,6 @@
       },
       "source": "model",
       "thought": "53% MOVE: thunderbolt, 31% SWITCH: dragapult, 13% MOVE: voltswitch",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2710,
       "latency_ms": 405,
@@ -444,7 +532,12 @@
         "MOVE: hydropump": 0.03,
         "MOVE: willowisp": 0.0,
         "SWITCH: dragapult": 0.31
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2710,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 6,
@@ -457,12 +550,17 @@
       },
       "source": "model",
       "thought": "Shadow Ball did ~60% to Rotom last time; Rotom is at 51%, so Shadow Ball KOs now. TBolt risk exists but I'm at 93+leftovers; attacking is right. Avoid Nasty Plot (Ditto Imposter). After Rotom falls, expect Dragapult—Gholdengo resists Darts, Shadow Ball hits. Keep Garchomp EQ for Aegislash, Kingambit late.",
-      "hidden_reasoning": "Shadow Ball again: Rotom at 51%, previous Shadow Ball did ~60%? Actually turn 4 Shadow Ball left Rotom at 40% from full? It did ~60%. So Shadow Ball KOs now. Attack.",
       "note": "",
       "tokens": 2802,
       "latency_ms": 3093,
       "cost_usd": 0.0004756,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2644,
+      "completion_tokens": 158,
+      "reasoning_tokens": 48,
+      "finish_reason": "stop",
+      "upstream": "Crusoe"
     },
     {
       "turn": 6,
@@ -475,7 +573,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -493,7 +590,6 @@
       },
       "source": "model",
       "thought": "85% MOVE: shadowball, 12% MOVE: thunderbolt, 2% MOVE: dragondarts",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2800,
       "latency_ms": 445,
@@ -503,7 +599,12 @@
         "MOVE: dragondarts": 0.02,
         "MOVE: uturn": 0.01,
         "MOVE: thunderbolt": 0.12
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2800,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 7,
@@ -516,12 +617,17 @@
       },
       "source": "model",
       "thought": "Pult only has Dragon Darts (resisted by Gholdengo, ~20% total earlier), so I survive even if it outspeeds. Shadow Ball hits SE; earlier it did ~60%+ to Gholdengo, Pult is frailer. If not KO, finish next turn. Keep Garchomp EQ for Aegislash, Kingambit for late. Avoid Nasty Plot (Ditto Imposter risk).",
-      "hidden_reasoning": "Pult likely outspeeds; Dragon Darts resisted. Shadow Ball may KO? Pult full HP, SpA 185 Shadow Ball ~ maybe 60-70%. Pult could KO me with Darts? Darts resisted, did ~20 total earlier. I'm at 27, leftovers. Shadow Ball is fine; risk Pult outspeeds and Darts does ~15-20% resisted — I survive. Shadow Ball.",
       "note": "",
       "tokens": 2952,
       "latency_ms": 3048,
       "cost_usd": 0.00051245,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2753,
+      "completion_tokens": 199,
+      "reasoning_tokens": 90,
+      "finish_reason": "stop",
+      "upstream": "Crusoe"
     },
     {
       "turn": 7,
@@ -534,12 +640,17 @@
       },
       "source": "model",
       "thought": "Pult has Dragon Darts + Shadow Ball; Kingambit resists both (Steel/Dark). Bring in Kingambit, then Sucker Punch (Pult likely faster, attacks first). Garchomp at 24% is fragile—save for Aegislash EQ or late cleanup. Pult took nothing yet; expect it to stay. Avoid Nasty Plot concerns—Ditto not brought.",
-      "hidden_reasoning": "Pult has Dragon Darts and Shadow Ball. Kingambit resists both? Dragon resisted by Steel, Dark neutral to Dragon... Kingambit Dark/Steel: Dragon resisted (Steel), Ghost resisted (Steel), Dark resisted (Dark). Great switch. Sucker Punch works vs Pult.",
       "note": "",
       "tokens": 2765,
       "latency_ms": 1896,
       "cost_usd": 0.00047215,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2601,
+      "completion_tokens": 164,
+      "reasoning_tokens": 60,
+      "finish_reason": "stop",
+      "upstream": "Crusoe"
     },
     {
       "turn": 8,
@@ -552,7 +663,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -570,12 +680,17 @@
       },
       "source": "model",
       "thought": "Pult outspeeds Kingambit but Kingambit resists Darts and is immune to Shadow Ball. Sucker Punch: STAB+BlackGlasses+Overlord(1 ally down) ~138 BP SE vs Pult's weak Def—likely KO or near. If Pult sets up instead, Sucker fails; then Kowtow next. Garchomp saved for Aegislash EQ. Opponent has only Pult left healthy.",
-      "hidden_reasoning": "Pult likely attacks; Sucker Punch with Supreme Overlord boost + black glasses, STAB, super effective: 70*1.5*1.2*1.1 ≈ 138 BP vs Pult's low Def... likely big chunk, maybe KO. If Pult sets up (Dragon Dance?), Sucker fails. Risk. Kowtow is safe 85 BP SE. Sucker Punch if attacking does more and priority. Pult likely attacks (Dragon Darts resisted, Shadow Ball immune). Go Sucker Punch.",
       "note": "",
       "tokens": 3035,
       "latency_ms": 3739,
       "cost_usd": 0.00053365,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2811,
+      "completion_tokens": 224,
+      "reasoning_tokens": 110,
+      "finish_reason": "stop",
+      "upstream": "Crusoe"
     }
   ]
 }

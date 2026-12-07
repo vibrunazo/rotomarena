@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c5",
   "date": "20261014",
+  "status": "rated",
+  "rules_hash": "2242ef916d73a99e8ae697fe891ddf632ce90d73a0c13af96ba21618d0dc3a4d",
+  "tags": [],
   "players": [
     {
       "config_id": "microsoft_decision_1",
@@ -38,6 +41,26 @@
   "turns": 5,
   "duration_seconds": 5.9,
   "void_reason": null,
+  "seed": "sodium,0f3d654fc175894f43a757b1f0da695c",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,0f3d654fc175894f43a757b1f0da695c\"}",
+    ">player p1 {\"name\":\"MS Decision 1\",\"team\":\"Garchomp||LifeOrb|RoughSkin|Earthquake,SwordsDance,StealthRock,DracoMeteor|Adamant|,32,,,2,32||||50|]Dragapult||ChoiceScarf|Infiltrator|Hex,ShadowBall,Uturn,SuckerPunch|Jolly|,32,,,2,32||||50|]Gholdengo||Gengarite|GoodasGold|ShadowBall,FlashCannon,FocusBlast,Hex|Modest|32,,32,,2,|N|||50|]Tyranitar||SmoothRock|SandStream|Earthquake,StoneEdge,Sandstorm,KnockOff|Adamant|,32,,,2,32||||50|]Greninja||Greninjite|Protean|HydroPump,FlipTurn,Uturn,NightSlash|Jolly|,,,32,2,32||||50|]Lucario||Lucarionite|InnerFocus|SwordsDance,CloseCombat,Earthquake,FocusBlast|Adamant|,32,,,2,32||||50|\"}",
+    ">player p2 {\"name\":\"Luna Decisions\",\"team\":\"Garchomp||FocusSash|RoughSkin|Earthquake,SwordsDance,DragonClaw,StoneEdge|Jolly|,32,,,2,32||||50|]Rotom|RotomWash|Leftovers|Levitate|HydroPump,VoltSwitch,WillOWisp,PainSplit|Bold|32,,,32,2,|N|||50|]Scizor||Scizorite|Technician|BulletPunch,SwordsDance,Uturn,Roost|Adamant|32,32,,,2,||||50|]Clefable||Clefablite|MagicGuard|Moonblast,CalmMind,Wish,StealthRock|Bold|32,,,32,2,||||50|]Kingambit||LifeOrb|SupremeOverlord|KowtowCleave,SuckerPunch,SwordsDance,IronHead|Adamant|32,32,,,2,||||50|]Greninja||Greninjite|Protean|IceBeam,HydroPump,FlipTurn,DarkPulse|Jolly|,,,32,2,32||||50|\"}",
+    ">p1 team 4, 1, 2",
+    ">p2 team 1, 2, 4",
+    ">p1 move earthquake",
+    ">p2 move earthquake",
+    ">p1 switch 2",
+    ">p2 move earthquake",
+    ">p1 move dracometeor",
+    ">p2 move dragonclaw",
+    ">p1 switch 3",
+    ">p1 move suckerpunch",
+    ">p2 move dragonclaw",
+    ">p1 switch 2",
+    ">p1 move earthquake",
+    ">p2 move earthquake"
+  ],
   "log": [
     "|init|battle",
     "|gametype|singles",
@@ -121,6 +144,7 @@
     "|",
     "|win|GPT-6 Luna Decisions"
   ],
+  "reasoning_traces": 0,
   "decisions": [
     {
       "turn": 0,
@@ -133,12 +157,16 @@
       },
       "source": "model",
       "thought": "Lead: 44% BRING: garchomp, 22% BRING: rotomwash, 21% BRING: greninja\nPick 2: 86% BRING: rotomwash, 7% BRING: greninja, 3% BRING: scizor\nPick 3: 38% BRING: clefable, 35% BRING: scizor, 15% BRING: greninja",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 4772,
       "latency_ms": 1338,
       "cost_usd": 0.0004772,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 4772,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 0,
@@ -151,12 +179,16 @@
       },
       "source": "model",
       "thought": "Lead: 36% BRING: tyranitar, 32% BRING: garchomp, 19% BRING: dragapult\nPick 2: 61% BRING: garchomp, 20% BRING: dragapult, 8% BRING: gholdengo\nPick 3: 74% BRING: dragapult, 16% BRING: gholdengo, 7% BRING: lucario",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 5464,
       "latency_ms": 2509,
       "cost_usd": 0.000229488,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 5464,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -169,7 +201,6 @@
       },
       "source": "model",
       "thought": "100% MOVE: earthquake, 0% MOVE: swordsdance, 0% MOVE: dragonclaw",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1640,
       "latency_ms": 476,
@@ -181,7 +212,12 @@
         "MOVE: stoneedge": 0.0,
         "SWITCH: rotomwash": 0.0,
         "SWITCH: clefable": 0.0
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1640,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -194,7 +230,6 @@
       },
       "source": "model",
       "thought": "64% MOVE: earthquake, 21% SWITCH: garchomp, 7% MOVE: knockoff",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1878,
       "latency_ms": 530,
@@ -206,7 +241,12 @@
         "MOVE: stoneedge": 0.016939068825617444,
         "SWITCH: dragapult": 0.05912314548539725,
         "SWITCH: garchomp": 0.20636005446794817
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1878,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -219,7 +259,6 @@
       },
       "source": "model",
       "thought": "100% MOVE: earthquake, 0% MOVE: swordsdance, 0% MOVE: dragonclaw",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1706,
       "latency_ms": 391,
@@ -231,7 +270,12 @@
         "MOVE: stoneedge": 0.0,
         "SWITCH: rotomwash": 0.0,
         "SWITCH: clefable": 0.0
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1706,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -244,7 +288,6 @@
       },
       "source": "model",
       "thought": "76% SWITCH: garchomp, 19% SWITCH: dragapult, 3% MOVE: earthquake",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1947,
       "latency_ms": 445,
@@ -256,7 +299,12 @@
         "MOVE: stoneedge": 0.00655634280369508,
         "SWITCH: dragapult": 0.1916044226622425,
         "SWITCH: garchomp": 0.75781023724908
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1947,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -269,7 +317,6 @@
       },
       "source": "model",
       "thought": "76% MOVE: dragonclaw, 22% MOVE: earthquake, 2% SWITCH: rotomwash",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1852,
       "latency_ms": 647,
@@ -281,7 +328,12 @@
         "MOVE: stoneedge": 0.0,
         "SWITCH: rotomwash": 0.02,
         "SWITCH: clefable": 0.0
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1852,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -294,7 +346,6 @@
       },
       "source": "model",
       "thought": "58% MOVE: dracometeor, 19% MOVE: earthquake, 15% SWITCH: dragapult",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1992,
       "latency_ms": 898,
@@ -306,7 +357,12 @@
         "MOVE: swordsdance": 0.041680838698662376,
         "SWITCH: dragapult": 0.1454804218129792,
         "SWITCH: tyranitar": 0.003421372402941298
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1992,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -319,7 +375,6 @@
       },
       "source": "model",
       "thought": "97% SWITCH: dragapult, 3% SWITCH: tyranitar",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1733,
       "latency_ms": 428,
@@ -327,7 +382,12 @@
       "probabilities": {
         "SWITCH: dragapult": 0.9669140182743434,
         "SWITCH: tyranitar": 0.03308598172565655
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1733,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -340,7 +400,6 @@
       },
       "source": "model",
       "thought": "50% MOVE: suckerpunch, 24% MOVE: shadowball, 13% SWITCH: tyranitar",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2041,
       "latency_ms": 467,
@@ -351,7 +410,12 @@
         "MOVE: suckerpunch": 0.5040423189419877,
         "MOVE: uturn": 0.07729739771707317,
         "SWITCH: tyranitar": 0.12744186378590605
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2041,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -364,7 +428,6 @@
       },
       "source": "model",
       "thought": "55% MOVE: dragonclaw, 30% SWITCH: rotomwash, 13% SWITCH: clefable",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1994,
       "latency_ms": 624,
@@ -376,7 +439,12 @@
         "MOVE: stoneedge": 0.01,
         "SWITCH: rotomwash": 0.3,
         "SWITCH: clefable": 0.13
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1994,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -389,7 +457,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -407,7 +474,6 @@
       },
       "source": "model",
       "thought": "99% MOVE: earthquake, 1% MOVE: dragonclaw, 0% MOVE: swordsdance",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2054,
       "latency_ms": 381,
@@ -419,7 +485,12 @@
         "MOVE: stoneedge": 0.0,
         "SWITCH: rotomwash": 0.0,
         "SWITCH: clefable": 0.0
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2054,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -432,7 +503,6 @@
       },
       "source": "model",
       "thought": "87% MOVE: earthquake, 7% MOVE: knockoff, 4% MOVE: stoneedge",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2050,
       "latency_ms": 442,
@@ -442,7 +512,12 @@
         "MOVE: knockoff": 0.07104528324017637,
         "MOVE: sandstorm": 0.0203548144426014,
         "MOVE: stoneedge": 0.043091142513135075
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2050,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     }
   ]
 }

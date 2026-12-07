@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c5",
   "date": "20261014",
+  "status": "rated",
+  "rules_hash": "2242ef916d73a99e8ae697fe891ddf632ce90d73a0c13af96ba21618d0dc3a4d",
+  "tags": [],
   "players": [
     {
       "config_id": "glm_5_3_flash",
@@ -38,6 +41,29 @@
   "turns": 6,
   "duration_seconds": 31.42,
   "void_reason": null,
+  "seed": "sodium,a4c9a0b52a4f1bc1228286efa6c95e8e",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,a4c9a0b52a4f1bc1228286efa6c95e8e\"}",
+    ">player p1 {\"name\":\"GLM 5.3 Flash\",\"team\":\"Garchomp||Leftovers|RoughSkin|StealthRock,Earthquake,DragonClaw,Protect|Jolly|,28,4,,,30||||50|]Dragapult||FocusSash|Infiltrator|DragonDance,DragonDarts,PhantomForce,Protect|Jolly|,30,,4,,32||||50|]Kingambit||BlackGlasses|SupremeOverlord|SwordsDance,KowtowCleave,IronHead,SuckerPunch|Adamant|30,32,,,4,||||50|]Gholdengo||ShucaBerry|GoodasGold|MakeItRain,ShadowBall,NastyPlot,Recover|Timid|,,,30,4,32|N|||50|]Primarina||MysticWater|Torrent|Moonblast,SparklingAria,CalmMind,Protect|Modest|32,,,30,4,||||50|]Rotom|RotomWash|SitrusBerry|Levitate|VoltSwitch,HydroPump,WillOWisp,Protect|Modest|32,,,30,4,|N|||50|\"}",
+    ">player p2 {\"name\":\"Mercury Decide\",\"team\":\"Garchomp||Garchompite|RoughSkin|Earthquake,SwordsDance,DragonClaw,StoneEdge|Adamant|,32,,,2,32||||50|]Dragapult||LifeOrb|Infiltrator|ShadowBall,DracoMeteor,PhantomForce,Uturn|Jolly|,,,32,2,32||||50|]Kingambit||Leftovers|SupremeOverlord|SwordsDance,NightSlash,IronHead,StealthRock|Adamant|32,32,,,2,||||50|]Scizor||Scizorite|Technician|XScissor,SwordsDance,BulletPunch,Defog|Adamant|32,32,,,2,||||50|]Chandelure||Chandelurite|FlashFire|ShadowBall,Flamethrower,WillOWisp,CalmMind|Modest|32,,,32,2,||||50|]Metagross||Metagrossite|ClearBody|MeteorMash,Earthquake,IcePunch,ThunderPunch|Adamant|,32,,,2,32|N|||50|\"}",
+    ">p1 team 4, 3, 5",
+    ">p2 team 2, 6, 1",
+    ">p1 move shadowball",
+    ">p2 move shadowball",
+    ">p2 switch 2",
+    ">p1 switch 2",
+    ">p2 move earthquake mega",
+    ">p1 switch 3",
+    ">p2 move earthquake",
+    ">p1 move sparklingaria",
+    ">p2 move thunderpunch",
+    ">p1 switch 2",
+    ">p1 move shadowball",
+    ">p2 move earthquake",
+    ">p1 switch 3",
+    ">p1 move suckerpunch",
+    ">p2 move earthquake"
+  ],
   "log": [
     "|init|battle",
     "|gametype|singles",
@@ -136,6 +162,7 @@
     "|",
     "|win|Mercury Decide"
   ],
+  "reasoning_traces": 8,
   "decisions": [
     {
       "turn": 0,
@@ -148,12 +175,16 @@
       },
       "source": "model",
       "thought": "Lead: 33% BRING: dragapult, 20% BRING: kingambit, 20% BRING: metagross\nPick 2: 28% BRING: metagross, 24% BRING: garchomp, 17% BRING: kingambit\nPick 3: 49% BRING: garchomp, 23% BRING: chandelure, 14% BRING: kingambit",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 5533,
       "latency_ms": 2834,
       "cost_usd": 0.00011066,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 5533,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 0,
@@ -166,12 +197,17 @@
       },
       "source": "model",
       "thought": "Opponent: Garchomp, Dragapult, Kingambit, Scizor, Chandelure, Metagross — heavy Steel presence, Chandelure threatens my steels. Bring Gholdengo (Good as Gold blocks status, resists their steels), Kingambit (beats Chandelure, Sucker Punch), Primarina (fairy coverage vs Garchomp/Dragapult). Lead Gholdengo, scout with Make It Rain.",
-      "hidden_reasoning": "Pick team: Gholdengo, Primarina, Kingambit? Opponent has Scizor/Chandelure/Metagross — fire spam. Bring Gholdengo, Primarina, Rotom-Wash? Kingambit good vs Chandelure. Bring Gholdengo, Kingambit, Primarina.",
       "note": "",
       "tokens": 1999,
       "latency_ms": 8707,
       "cost_usd": 0.000267665,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1807,
+      "completion_tokens": 192,
+      "reasoning_tokens": 69,
+      "finish_reason": "stop",
+      "upstream": "Wafer"
     },
     {
       "turn": 1,
@@ -184,7 +220,6 @@
       },
       "source": "model",
       "thought": "59% MOVE: shadowball, 40% MOVE: phantomforce, 1% SWITCH: metagross",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1918,
       "latency_ms": 1080,
@@ -196,7 +231,12 @@
         "MOVE: uturn": 0.0003669570322943097,
         "SWITCH: metagross": 0.005740173773494037,
         "SWITCH: garchomp": 0.004758771201642024
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1918,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -209,12 +249,17 @@
       },
       "source": "model",
       "thought": "Lead Gholdengo vs Dragapult. Shadowball is SE and likely big damage; Dragapult may outspeed. Good as Gold blocks status. Keep Kingambit for Chandelure/Kingambit, Primarina for Garchomp/Dragapult. Watch for Cursed Body disabling Shadowball.",
-      "hidden_reasoning": "Shadowball hits Dragapult super effectively; Dragapult likely faster and could hit hard. Shadowball is best.",
       "note": "",
       "tokens": 2072,
       "latency_ms": 2936,
       "cost_usd": 0.00034685,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1969,
+      "completion_tokens": 103,
+      "reasoning_tokens": 22,
+      "finish_reason": "stop",
+      "upstream": "Together"
     },
     {
       "turn": 1,
@@ -227,7 +272,6 @@
       },
       "source": "model",
       "thought": "75% SWITCH: metagross, 25% SWITCH: garchomp",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1588,
       "latency_ms": 1183,
@@ -235,7 +279,12 @@
       "probabilities": {
         "SWITCH: metagross": 0.7549149813536518,
         "SWITCH: garchomp": 0.24508501864634827
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1588,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -248,7 +297,6 @@
       },
       "source": "model",
       "thought": "53% MOVE: earthquake [MEGA], 47% MOVE: earthquake, 0% SWITCH: garchomp",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2280,
       "latency_ms": 681,
@@ -263,7 +311,12 @@
         "MOVE: thunderpunch": 0.00022773232545951125,
         "MOVE: thunderpunch [MEGA]": 0.00017735811339853938,
         "SWITCH: garchomp": 0.0021606641453594676
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2280,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -276,12 +329,17 @@
       },
       "source": "model",
       "thought": "Gholdengo at 19 HP is nearly dead; save nothing there. Metagross in. Switch Kingambit: resists Steel, threatens Metagross with Kowtow Cleave/Sucker Punch. Their last slot is from Garchomp/Kingambit/Scizor/Chandelure. Keep Primarina healthy for Garchomp/Chandelure. Gholdengo's Shadow Ball still useful later if it survives a turn.",
-      "hidden_reasoning": "Gholdengo at 19 HP, Metagross likely faster? No, we outspeed. Shadowball SE on Metagross won't KO from full. Gholdengo dies to anything. Best: switch to Primarina (resists nothing from Metagross? Metagross hits with Iron Head/Earthquake—Primarina neutral to both, bulky). Actually Kingambit resists Steel? Kingambit takes neutral Steel? Steel vs Dark/Steel: Steel is resisted by Steel, Dark neutral → resisted. Kingambit good vs Metagross. Switch Kingambit.",
       "note": "",
       "tokens": 2413,
       "latency_ms": 2340,
       "cost_usd": 0.00040615,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2177,
+      "completion_tokens": 236,
+      "reasoning_tokens": 122,
+      "finish_reason": "stop",
+      "upstream": "Together"
     },
     {
       "turn": 3,
@@ -294,7 +352,6 @@
       },
       "source": "model",
       "thought": "100% MOVE: earthquake, 0% MOVE: thunderpunch, 0% SWITCH: garchomp",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2137,
       "latency_ms": 1341,
@@ -305,7 +362,12 @@
         "MOVE: icepunch": 0.00010202699886536224,
         "MOVE: thunderpunch": 0.0016989012476594009,
         "SWITCH: garchomp": 0.0007082074053336357
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2137,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -318,12 +380,17 @@
       },
       "source": "model",
       "thought": "Metagross outspeeds and its EQ likely KOs my 67HP Kingambit; don't sacrifice it. Switch Primarina (tanky, neutral to EQ). Metagross likely stays; hit it with Sparkling Aria/Moonblast (resisted). Kingambit saved for Chandelure/their Kingambit. Gholdengo nearly dead, only as sac. Last opp slot: Garchomp/Kingambit/Scizor/Chandelure.",
-      "hidden_reasoning": "Kingambit at 67 HP, Metagross faster and will EQ (SE on Kingambit? Kingambit is Steel/Dark — Ground is SE vs Steel, neutral vs Dark, so SE). Kingambit likely dies. Kowtow Cleave does big damage but Metagross may KO first. Sucker Punch: Metagross attacking, priority +1, SE, but Metagross faster... Sucker Punch goes first regardless. 70 BP SE with Supreme Overlord (1 ally fainted = 10% boost) × blackglasses 1.2. Rough: 70×1.5×1.1×1.2 ≈ 138 before stats; Kingambit Atk 205 vs Metagross Def ~180: ~ (138/50+2)×205/180/2 ≈ 2.96×1.14 ≈ 84? Hmm ~30-40%. Not KO. Kowtow: 85×1.5×1.1×1.2 ≈ 168 → ~100+ damage, maybe ~50-60%. Metagross EQ will KO Kingambit (67 HP, SE, Metagross Atk ~200). So Kingambit likely dies either way. Better: switch Primarina in? Primarina resists nothing vs EQ (neutral). Metagross EQ vs Primarina: fine, Primarina healthy, can Moonblast (SE? Fairy vs Steel/Psychic: SE vs both? Fairy SE vs Steel? No—Fairy is not very effective vs Steel. vs Psychic neutral. So Moonblast resisted? Steel resists Fairy, so 0.5×1 = 0.5). Sparkling Aria neutral. Hmm.\n\nActually staying and Kowtow Cleave: Metagross moves first, EQ KOs Kingambit (67/205, SE, Mega Metagross Atk ~200: EQ ~ (100/50+2)×200/140/2 ≈ 4×1.43 ≈ 5.7... wait formula: ((2×50/5+2)×100×Atk/Def)/50+2 = (22×100×200/140)/50+2 = (22×142.8)/50+2 ≈ 62.8+2=64.8, ×1.5 SE ≈ 97, plus rolls — likely KO). So Kingambit dies. Better to switch Primarina, preserve Kingambit? But Kingambit is my best vs Chandelure/Kingambit. Losing it for ~50% on Metagross is bad. Switch Primarina; Metagross EQ hits Primarina for ~ (22×100×200/94)/50+2 ≈ 93.6+2... wait Def 94: (22×212.8)/50+2 = 93.6+2=95.6, neutral ≈ 96 → Primarina at ~91/187. Then Primarina can hit back. Alternatively switch Gholdengo — dies to anything.\n\nSwitch Primarina.",
       "note": "",
       "tokens": 3113,
       "latency_ms": 3394,
       "cost_usd": 0.00073995,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2333,
+      "completion_tokens": 780,
+      "reasoning_tokens": 658,
+      "finish_reason": "stop",
+      "upstream": "Together"
     },
     {
       "turn": 4,
@@ -336,7 +403,6 @@
       },
       "source": "model",
       "thought": "87% MOVE: thunderpunch, 9% MOVE: earthquake, 3% MOVE: meteormash",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2215,
       "latency_ms": 1228,
@@ -347,7 +413,12 @@
         "MOVE: icepunch": 0.0009523437206196683,
         "MOVE: thunderpunch": 0.8658147190924481,
         "SWITCH: garchomp": 0.012350181282572384
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2215,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -360,12 +431,17 @@
       },
       "source": "model",
       "thought": "Metagross outspeeds and EQ does ~47% to Primarina; another EQ likely KOs. No safe switch (Kingambit 67HP dies to EQ, Gholdengo nearly dead). Chip with Sparkling Aria, then when Primarina falls, Kingambit Sucker Punch revenge. Their last slot: Garchomp/Kingambit/Scizor/Chandelure. Keep Primarina's Calm Mind for Chandelure if possible.",
-      "hidden_reasoning": "Metagross EQ hits Primarina ~half. Primarina can't do much to Metagross (resisted). Better to stall with Protect? Or switch Kingambit to threaten? Kingambit at 67 HP dies to EQ. Primarina takes EQ fine-ish. Stay and spam Sparkling Aria? Metagross at 100%, tough. Maybe Calm Mind to boost SpD vs future Chandelure. EQ damage ~50%? Primarina took 88 damage (187→99). Another EQ KOs. So Protect to scout? Metagross likely has Iron Head/Ice Punch. Protect then switch? Actually Primarina dies to second EQ. Switch to Gholdengo (immune to EQ? No, Gholdengo is Steel/Ghost—Ground hits Steel... Ghost doesn't matter; EQ hits it). Gholdengo 19HP dies. Kingambit resists EQ? Dark/Steel: EQ neutral on Steel? Ground vs Steel is super effective... Kingambit took super effective EQ. So all die to EQ except... Primarina neutral. Best: attack with Sparkling Aria (resisted ~low) or Calm Mind. Calm Mind boosts SpD, EQ is physical—doesn't help. Just attack; Metagross will EQ again, Primarina dies. Hmm, maybe switch Kingambit to take EQ (SE, dies at 67HP). No good option. Sparkling Aria does maybe 25-30% to Metagross. Then Primarina dies next turn, Kingambit comes in, Sucker Punch? Metagross EQ again kills. Tough. Perhaps Calm Mind then... no.\n\nActually Primarina took 88/187 = 47%. Another EQ likely KOs. Protect wastes a turn. Best play: Sparkling Aria chip, then Kingambit revenge with Sucker Punch (Metagross faster, EQ priority? no). Sucker Punch works if Metagross attacks. Kingambit Sucker Punch vs Metagross: neutral, ~40%? With 67HP Kingambit dies to EQ first since Metagross faster. Hmm.\n\nAlternative: switch Gholdengo in—EQ kills it (19HP). Sac Gholdengo, then Primarina back? Switching costs tempo. Just attack.",
       "note": "",
       "tokens": 2969,
       "latency_ms": 4875,
       "cost_usd": 0.00053282,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2368,
+      "completion_tokens": 601,
+      "reasoning_tokens": 482,
+      "finish_reason": "stop",
+      "upstream": "Together"
     },
     {
       "turn": 4,
@@ -378,12 +454,17 @@
       },
       "source": "model",
       "thought": "Primarina dead. Metagross EQ KOs both remaining mons (SE on 67HP Kingambit, likely KOs 19HP Gholdengo). Sac Gholdengo to EQ, then Kingambit comes in and chips with Sucker Punch (Metagross attacks, so it activates). Last opp slot: Garchomp/Kingambit/Scizor/Chandelure. Kingambit beats Chandelure/their Kingambit.",
-      "hidden_reasoning": "Primarina fainted; must switch. Kingambit 67HP dies to EQ. Gholdengo 19HP also dies to EQ. Kingambit resists nothing... EQ hits Kingambit super effective. Gholdengo immune to EQ (Levitate? No—Gholdengo is Steel/Ghost, EQ neutral... actually Ground hits Steel neutral, Ghost neutral). Gholdengo takes EQ ~neutral, likely KOs at 19HP. Kingambit takes SE. Either dies. Kingambit more valuable—sacrifice Gholdengo? But Gholdengo dies to EQ anyway. Send Gholdengo to sac, keep Kingambit for later? But then Kingambit must face Metagross eventually. Sucker Punch vs Metagross? Metagross faster. Send Gholdengo, it dies to EQ, then Kingambit comes in vs Metagross, sucker punch chip. Actually Kingambit could come in and Sucker Punch (Metagross attacking). Better: sac Gholdengo now.",
       "note": "",
       "tokens": 2565,
       "latency_ms": 2729,
       "cost_usd": 0.00036271,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2233,
+      "completion_tokens": 332,
+      "reasoning_tokens": 214,
+      "finish_reason": "stop",
+      "upstream": "Together"
     },
     {
       "turn": 5,
@@ -396,7 +477,6 @@
       },
       "source": "model",
       "thought": "100% MOVE: earthquake, 0% MOVE: thunderpunch, 0% SWITCH: garchomp",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2233,
       "latency_ms": 943,
@@ -407,7 +487,12 @@
         "MOVE: icepunch": 7.018264839577125e-05,
         "MOVE: thunderpunch": 0.0008549996902276585,
         "SWITCH: garchomp": 0.0008031978777013378
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2233,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -420,12 +505,17 @@
       },
       "source": "model",
       "thought": "Gholdengo is a sac at 19HP; Shuca halves one EQ but Metagross likely still KOs. Best play: Shadow Ball (SE, ~big chip) before dying, then Kingambit comes in and Sucker Punches weakened Metagross. Kingambit saved beats Chandelure/their Kingambit. Last opp slot: Garchomp/Kingambit/Scizor/Chandelure.",
-      "hidden_reasoning": "Gholdengo 19HP, Shuca halves EQ. Metagross EQ would be halved—maybe survives? EQ vs 19HP likely still KOs. Shadow Ball does decent damage; Metagross 100%. Shadow Ball ~ (80*1.5? no STAB yes Gholdengo is Ghost) 120 BP SE vs SpD ~117-178: roughly 60-90%? Metagross HP 155-187. Likely big chunk but not KO. Either way Gholdengo dies next turn probably. Best: Shadow Ball to chip, then Kingambit Sucker Punch. But Metagross may outspeed and KO Gholdengo first—then we lose damage. Still Shadow Ball is best option.",
       "note": "",
       "tokens": 2706,
       "latency_ms": 1815,
       "cost_usd": 0.00035203,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2443,
+      "completion_tokens": 263,
+      "reasoning_tokens": 153,
+      "finish_reason": "stop",
+      "upstream": "Together"
     },
     {
       "turn": 5,
@@ -438,7 +528,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -456,7 +545,6 @@
       },
       "source": "model",
       "thought": "100% MOVE: earthquake, 0% MOVE: thunderpunch, 0% SWITCH: garchomp",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2344,
       "latency_ms": 759,
@@ -467,7 +555,12 @@
         "MOVE: icepunch": 8.999351762610005e-05,
         "MOVE: thunderpunch": 0.0018075681211265728,
         "SWITCH: garchomp": 0.0011670536938234051
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2344,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 6,
@@ -480,12 +573,17 @@
       },
       "source": "model",
       "thought": "Metagross outspeeds and EQ KOs my 67HP Kingambit, so I must use priority Sucker Punch (SE, works since it attacks). Boosted by Supreme Overlord (2 allies) + Blackglasses. After Metagross falls, their last mon comes in; Kingambit likely dies to EQ first though. Hope Sucker Punch + chip leaves Metagross weak.",
-      "hidden_reasoning": "Kingambit 67HP, Supreme Overlord 2 allies = +20%. Kowtow Cleave: 85*1.2*1.2 = ~122 BP, SE 2x vs Metagross... wait Metagross is Steel/Psychic, Dark is neutral actually. Log says super effective? Legal action says super effective on metagross — hmm, Dark vs Steel resisted, Psychic neutral → 0.5x. But the action list says super effective; trust the list? Actually Dark vs Steel = 0.5. The list may be wrong but I should trust game data: Dark is resisted by Steel. Hmm, but the legal action explicitly says super effective. Showdown wouldn't say that. Maybe it's a custom meta. Trust the legal action text.\n\nSucker Punch: priority, SE, 70*1.2*1.2=100 BP, Metagross attacks so it works. Kowtow 122 BP but slower — Metagross EQ KOs me first (67HP, EQ SE). So Sucker Punch is the play. Damage: 100 BP SE vs 153-222 Def... likely big chip but not KO on full HP Metagross. Still best option.",
       "note": "",
       "tokens": 2864,
       "latency_ms": 3417,
       "cost_usd": 0.0005172,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2504,
+      "completion_tokens": 360,
+      "reasoning_tokens": 257,
+      "finish_reason": "stop",
+      "upstream": "Together"
     }
   ]
 }

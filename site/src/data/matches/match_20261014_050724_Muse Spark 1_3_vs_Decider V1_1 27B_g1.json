@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c5",
   "date": "20261014",
+  "status": "rated",
+  "rules_hash": "2242ef916d73a99e8ae697fe891ddf632ce90d73a0c13af96ba21618d0dc3a4d",
+  "tags": [],
   "players": [
     {
       "config_id": "muse_spark_1_3",
@@ -38,6 +41,29 @@
   "turns": 6,
   "duration_seconds": 127.78,
   "void_reason": null,
+  "seed": "sodium,fb702f053831b7fce4306a3e44ddad79",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,fb702f053831b7fce4306a3e44ddad79\"}",
+    ">player p1 {\"name\":\"Muse Spark 1.3\",\"team\":\"Dragapult||LifeOrb|Infiltrator|DracoMeteor,ShadowBall,Flamethrower,Uturn|Timid|2,,,32,,32||||50|]Gholdengo||ChoiceScarf|GoodasGold|MakeItRain,ShadowBall,FocusBlast,Trick|Timid|2,,,32,,32|N|||50|]Incineroar||LumBerry|Intimidate|FakeOut,FlareBlitz,DarkestLariat,PartingShot|Careful|32,2,,,32,||||50|]Garganacl||Leftovers|PurifyingSalt|SaltCure,Recover,IronDefense,BodyPress|Impish|32,,32,,2,||||50|]Dragonite||Dragoninite|Multiscale|DragonDance,DragonClaw,Earthquake,ExtremeSpeed|Jolly|2,32,,,,32||||50|]Azumarill||SitrusBerry|HugePower|BellyDrum,AquaJet,PlayRough,Liquidation|Adamant|32,32,,,2,||||50|\"}",
+    ">player p2 {\"name\":\"Decider V1.1 27B\",\"team\":\"Gholdengo||Leftovers|GoodasGold|FlashCannon,NastyPlot,ShadowBall,Recover|Modest|,,,32,2,32|N|||50|]Palafin||LifeOrb|ZerotoHero|Waterfall,FlipTurn,CloseCombat,AquaJet|Jolly|,32,,,2,32||||50|]Dragapult||ChoiceScarf|Infiltrator|DragonPulse,ShadowBall,Flamethrower,PhantomForce|Jolly|,,,32,2,32||||50|]Toxapex||LightClay|Regenerator|LightScreen,Recover,ToxicSpikes,Toxic|Calm|32,,17,,17,||||50|]Chandelure||Chandelurite|Infiltrator|Hex,FireBlast,WillOWisp,CalmMind|Modest|,,,32,2,32||||50|]Whimsicott||FocusSash|Prankster|Taunt,LeechSeed,GrassyTerrain,DazzlingGleam|Timid|32,,2,,,32||||50|\"}",
+    ">p1 team 1, 3, 2",
+    ">p2 team 3, 5, 6",
+    ">p1 switch 2",
+    ">p2 move dragonpulse",
+    ">p1 move partingshot",
+    ">p2 move dragonpulse",
+    ">p1 switch 3",
+    ">p1 move shadowball",
+    ">p2 switch 2",
+    ">p2 switch 2",
+    ">p1 move shadowball",
+    ">p2 move flamethrower",
+    ">p2 switch 3",
+    ">p1 move shadowball",
+    ">p2 move dazzlinggleam",
+    ">p1 move shadowball",
+    ">p2 move dazzlinggleam"
+  ],
   "log": [
     "|init|battle",
     "|gametype|singles",
@@ -128,6 +154,7 @@
     "|",
     "|win|Muse Spark 1.3"
   ],
+  "reasoning_traces": 8,
   "decisions": [
     {
       "turn": 0,
@@ -140,12 +167,16 @@
       },
       "source": "model",
       "thought": "Lead: 33% BRING: dragapult, 32% BRING: whimsicott, 12% BRING: palafin\nPick 2: 31% BRING: chandelure, 20% BRING: palafin, 20% BRING: whimsicott\nPick 3: 29% BRING: whimsicott, 29% BRING: palafin, 22% BRING: toxapex",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 5619,
       "latency_ms": 1635,
       "cost_usd": 0.00011238,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 5619,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 0,
@@ -158,12 +189,17 @@
       },
       "source": "model",
       "thought": "Plan: Bring fast offense + pivot. Dragapult leads to scout with U-turn, beats Whimsicott/Pult. Incineroar walls Chandelure/Gholdengo, immune to Prankster, Fake Out + Parting Shot. Scarf Gholdengo outspeeds opposing Pult and revenges.",
-      "hidden_reasoning": "Evaluating team preview and move options for a Pokémon Showdown battle turn under format constraints.Assessing matchup coverage and threat priority to narrow the three-Pokémon selection.Evaluating Incineroar and Gholdengo as core picks against the ghost-heavy opponent lineup.",
       "note": "",
       "tokens": 4199,
       "latency_ms": 21072,
       "cost_usd": 0.0006573,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1825,
+      "completion_tokens": 2374,
+      "reasoning_tokens": 2205,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 1,
@@ -176,7 +212,6 @@
       },
       "source": "model",
       "thought": "48% MOVE: dragonpulse, 29% MOVE: phantomforce, 21% MOVE: shadowball",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2004,
       "latency_ms": 494,
@@ -188,7 +223,12 @@
         "MOVE: phantomforce": 0.28643054948507946,
         "SWITCH: chandelure": 0.006977992750702776,
         "SWITCH: whimsicott": 0.00853071198013252
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2004,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -201,12 +241,17 @@
       },
       "source": "model",
       "thought": "Mirror Pult speed tie is coin flip OHKO both sides. Preserve our Pult. Switch to Incineroar tanks Draco/Shadowball, scouts set. Plan: Fake Out pressure, pivot, keep Gholdengo revenge, Pult late clean.",
-      "hidden_reasoning": "Analyzing a Pokémon team preview and turn-one Dragapult speed tie to decide the optimal move.Comparing Draco Meteor and Shadow Ball damage versus U-turn type effectiveness.Comparing damage calculations and switch options to resolve the Dragapult mirror speed tie risk.Ruling out the speed-tie gamble and choosing a direct switch to Incineroar after damage comparison.",
       "note": "",
       "tokens": 4717,
       "latency_ms": 28655,
       "cost_usd": 0.0007448,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1986,
+      "completion_tokens": 2731,
+      "reasoning_tokens": 2557,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 2,
@@ -219,7 +264,6 @@
       },
       "source": "model",
       "thought": "89% MOVE: dragonpulse, 6% SWITCH: chandelure, 4% SWITCH: whimsicott",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1899,
       "latency_ms": 488,
@@ -228,7 +272,12 @@
         "MOVE: dragonpulse": 0.8920105325243304,
         "SWITCH: chandelure": 0.06360068004021932,
         "SWITCH: whimsicott": 0.04438878743545025
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1899,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -241,12 +290,17 @@
       },
       "source": "model",
       "thought": "Plan: Incineroar tanks Dragapult. Use Parting Shot to drop its offenses and pivot to Scarf Gholdengo, which outspeeds and KOs with Shadow Ball. Save our Pult for late clean. Watch for Palafin, Whimsicott switch.",
-      "hidden_reasoning": "Analyzing Incineroar's legal moves against Dragapult, weighing Darkest Lariat damage versus type immunity and switching options.Evaluating damage ranges and Parting Shot pivot against Dragapult's speed and type matchups.Balancing Parting Shot pivot debuffs against a direct Gholdengo switch for the revenge KO.",
       "note": "",
       "tokens": 4149,
       "latency_ms": 18834,
       "cost_usd": 0.0006173,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2125,
+      "completion_tokens": 2024,
+      "reasoning_tokens": 1860,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 2,
@@ -259,12 +313,17 @@
       },
       "source": "model",
       "thought": "Plan: Parting Shot forces pivot to Scarf Gholdengo, resists Dragon Pulse and outspeeds to KO with Shadow Ball. Opp Pult at -2 Atk -1 SpA. Save our Pult for late clean. Watch Palafin, Whimsicott.",
-      "hidden_reasoning": "Evaluating legal switch actions after Parting Shot forced switch and selecting between two Pokémon.Resolving speed and typing interactions to confirm Gholdengo survives and outspeeds Dragapult.",
       "note": "",
       "tokens": 3079,
       "latency_ms": 8612,
       "cost_usd": 0.0004084,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2074,
+      "completion_tokens": 1005,
+      "reasoning_tokens": 873,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 3,
@@ -277,7 +336,6 @@
       },
       "source": "model",
       "thought": "68% SWITCH: chandelure, 19% SWITCH: whimsicott, 13% MOVE: dragonpulse",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2073,
       "latency_ms": 481,
@@ -286,7 +344,12 @@
         "MOVE: dragonpulse": 0.12724072961849317,
         "SWITCH: chandelure": 0.6814750553452293,
         "SWITCH: whimsicott": 0.1912842150362775
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2073,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -299,12 +362,17 @@
       },
       "source": "model",
       "thought": "Plan: Scarf Gholdengo outspeeds all Pult, KO with Shadow Ball. Opp Pult -2Atk -1SpA only showed Dragon Pulse. Save our Pult for late clean, Incineroar pivots vs Ghosts. Watch Palafin/Whimsicott switch-in.",
-      "hidden_reasoning": "Analyzing Gholdengo's Choice Scarf speed advantage and Steel type matchup against Dragapult's Dragon moves.Selecting Shadow Ball for super-effective damage while accounting for the opponent's lowered special attack.",
       "note": "",
       "tokens": 3257,
       "latency_ms": 8193,
       "cost_usd": 0.0004282,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2232,
+      "completion_tokens": 1025,
+      "reasoning_tokens": 886,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 3,
@@ -317,7 +385,6 @@
       },
       "source": "model",
       "thought": "73% SWITCH: dragapult, 27% SWITCH: whimsicott",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1951,
       "latency_ms": 529,
@@ -325,7 +392,12 @@
       "probabilities": {
         "SWITCH: dragapult": 0.7295147088503646,
         "SWITCH: whimsicott": 0.2704852911496353
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1951,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -338,7 +410,6 @@
       },
       "source": "model",
       "thought": "72% MOVE: flamethrower, 14% MOVE: phantomforce, 9% MOVE: shadowball",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2295,
       "latency_ms": 486,
@@ -349,7 +420,12 @@
         "MOVE: flamethrower": 0.7180498984689506,
         "MOVE: phantomforce": 0.13751746957372085,
         "SWITCH: whimsicott": 0.05359751022973673
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2295,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -362,12 +438,17 @@
       },
       "source": "model",
       "thought": "Plan: Scarf Gholdengo outspeeds non-scarf Pult and KOs with Shadow Ball. Stay in and attack. Save our Pult for late clean, Incineroar pivots vs Ghosts. Watch Palafin/Whimsicott/Toxapex switch-in, none resist Ghost but Toxapex bulky.",
-      "hidden_reasoning": "Analyzing Pokemon battle state to confirm Gholdengo is locked to Shadow Ball and Dragapult's stat resets after switching.Evaluating speed tiers and type matchups to confirm the Shadow Ball KO and lock-in choice.Assessing Ghost-type damage against Steel/Ghost and evaluating Incineroar as a safer switch versus staying in.",
       "note": "",
       "tokens": 4318,
       "latency_ms": 21469,
       "cost_usd": 0.0006396,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2240,
+      "completion_tokens": 2078,
+      "reasoning_tokens": 1903,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 4,
@@ -380,7 +461,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -398,7 +478,6 @@
       },
       "source": "model",
       "thought": "76% MOVE: dazzlinggleam, 15% MOVE: grassyterrain, 9% MOVE: taunt",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2289,
       "latency_ms": 486,
@@ -408,7 +487,12 @@
         "MOVE: leechseed": 0.005918697910301802,
         "MOVE: grassyterrain": 0.14658138287475014,
         "MOVE: dazzlinggleam": 0.7583926428004495
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2289,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -421,12 +505,17 @@
       },
       "source": "model",
       "thought": "Plan: Whimsicott is last foe. Scarf Gholdengo outspeeds, immune to Prankster status via Good as Gold, resists Fairy/Grass. Keep Shadow Ball pressure to KO. Save Pult and Incineroar as backup.",
-      "hidden_reasoning": "Analyzing Pokémon battle state and move legality for a locked Choice Scarf Gholdengo against Whimsicott.Resolving Ghost vs Fairy type matchup and assessing Prankster Encore risk for the locked Choice Scarf Gholdengo.",
       "note": "",
       "tokens": 3501,
       "latency_ms": 9707,
       "cost_usd": 0.0004606,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2396,
+      "completion_tokens": 1105,
+      "reasoning_tokens": 967,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 6,
@@ -439,7 +528,6 @@
       },
       "source": "model",
       "thought": "95% MOVE: dazzlinggleam, 4% MOVE: grassyterrain, 1% MOVE: taunt",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2352,
       "latency_ms": 510,
@@ -449,7 +537,12 @@
         "MOVE: leechseed": 0.001988224957781378,
         "MOVE: grassyterrain": 0.04255636567407901,
         "MOVE: dazzlinggleam": 0.9458859828009073
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2352,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 6,
@@ -462,12 +555,17 @@
       },
       "source": "model",
       "thought": "Plan: Whimsicott is last foe at 38%. Gholdengo locked into Shadow Ball but that KOs, we outsped last turn and survive a hit anyway. Stay in and finish. Pult and Incineroar backup if needed.",
-      "hidden_reasoning": "Evaluating Choice Scarf move lock and speed to confirm Shadow Ball will KO Whimsicott.Resolving the speed tie by reconciling the Choice Scarf multiplier with observed turn order.",
       "note": "",
       "tokens": 3445,
       "latency_ms": 10660,
       "cost_usd": 0.00031883,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2462,
+      "completion_tokens": 983,
+      "reasoning_tokens": 858,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     }
   ]
 }

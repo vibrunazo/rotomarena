@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c5",
   "date": "20261014",
+  "status": "rated",
+  "rules_hash": "2242ef916d73a99e8ae697fe891ddf632ce90d73a0c13af96ba21618d0dc3a4d",
+  "tags": [],
   "players": [
     {
       "config_id": "gpt_6_luna_decisions",
@@ -38,6 +41,44 @@
   "turns": 12,
   "duration_seconds": 105.98,
   "void_reason": null,
+  "seed": "sodium,07bea4e4d15c0dfefeb64d36094f64a8",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,07bea4e4d15c0dfefeb64d36094f64a8\"}",
+    ">player p1 {\"name\":\"Luna Decisions\",\"team\":\"Garchomp||FocusSash|RoughSkin|Earthquake,SwordsDance,DragonClaw,StoneEdge|Jolly|,32,,,2,32||||50|]Rotom|RotomWash|Leftovers|Levitate|HydroPump,VoltSwitch,WillOWisp,PainSplit|Bold|32,,,32,2,|N|||50|]Scizor||Scizorite|Technician|BulletPunch,SwordsDance,Uturn,Roost|Adamant|32,32,,,2,||||50|]Clefable||Clefablite|MagicGuard|Moonblast,CalmMind,Wish,StealthRock|Bold|32,,,32,2,||||50|]Kingambit||LifeOrb|SupremeOverlord|KowtowCleave,SuckerPunch,SwordsDance,IronHead|Adamant|32,32,,,2,||||50|]Greninja||Greninjite|Protean|IceBeam,HydroPump,FlipTurn,DarkPulse|Jolly|,,,32,2,32||||50|\"}",
+    ">player p2 {\"name\":\"GPT-6 Luna\",\"team\":\"Incineroar||SitrusBerry|Intimidate|FakeOut,PartingShot,FlareBlitz,WillOWisp|Impish|32,,20,,14,||||50|]Gliscor||YacheBerry|HyperCutter|Earthquake,StealthRock,Toxic,Uturn|Impish|32,,20,,,14||||50|]Dragonite||LumBerry|Multiscale|DragonDance,DragonClaw,Earthquake,ExtremeSpeed|Jolly|2,32,,,,32||||50|]Primarina||ChoiceScarf|LiquidVoice|HyperVoice,Moonblast,EnergyBall,FlipTurn|Timid|2,,,32,,32||||50|]Gholdengo||Leftovers|GoodasGold|NastyPlot,MakeItRain,ShadowBall,Recover|Modest|32,,,32,,2|N|||50|]Kingambit||BlackGlasses|SupremeOverlord|SwordsDance,KowtowCleave,SuckerPunch,IronHead|Adamant|32,32,,,2,||||50|\"}",
+    ">p1 team 1, 2, 4",
+    ">p2 team 4, 2, 1",
+    ">p1 switch 2",
+    ">p2 move moonblast",
+    ">p1 move voltswitch",
+    ">p2 move moonblast",
+    ">p1 switch 3",
+    ">p1 move moonblast mega",
+    ">p2 switch 3",
+    ">p1 move moonblast",
+    ">p2 move flareblitz",
+    ">p1 move moonblast",
+    ">p2 switch 3",
+    ">p2 switch 2",
+    ">p1 switch 2",
+    ">p2 move uturn",
+    ">p2 switch 3",
+    ">p1 move earthquake",
+    ">p2 switch 3",
+    ">p1 move dragonclaw",
+    ">p2 move earthquake",
+    ">p1 move dragonclaw",
+    ">p2 move earthquake",
+    ">p1 move dragonclaw",
+    ">p2 move earthquake",
+    ">p1 switch 2",
+    ">p1 move moonblast",
+    ">p2 move uturn",
+    ">p2 switch 3",
+    ">p2 switch 3",
+    ">p1 move moonblast",
+    ">p2 move uturn"
+  ],
   "log": [
     "|init|battle",
     "|gametype|singles",
@@ -196,6 +237,7 @@
     "|",
     "|win|GPT-6 Luna Decisions"
   ],
+  "reasoning_traces": 10,
   "decisions": [
     {
       "turn": 0,
@@ -208,12 +250,16 @@
       },
       "source": "model",
       "thought": "Lead: 42% BRING: garchomp, 21% BRING: rotomwash, 21% BRING: greninja\nPick 2: 55% BRING: rotomwash, 24% BRING: greninja, 10% BRING: clefable\nPick 3: 47% BRING: clefable, 32% BRING: greninja, 21% BRING: scizor",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 4772,
       "latency_ms": 1186,
       "cost_usd": 0.0004772,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 4772,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 0,
@@ -226,12 +272,17 @@
       },
       "source": "model",
       "thought": "Bring Primarina for coverage against Garchomp, Greninja, and Rotom-Wash; Gliscor checks Kingambit and sets Stealth Rock; Incineroar pivots and handles Scizor. Avoid Intimidating a possible Defiant Kingambit.",
-      "hidden_reasoning": "**Analyzing opponent threats**\n\nI need to choose three Pokémon for my team. Primarina with a scarf could handle threats like Garchomp and Greninja, with Moonblast being effective against dragons and dark types. Gholdengo pressures Clefable and Scizor, but Kingambit is a concern. I might consider Incineroar for utility and burning, avoiding lead against Kingambit. Gliscor can use Earthquake effectively here. Ultimately, I’m thinking of bringing Primarina, Gliscor, and Incineroar, though Gholdengo’s value against Clefable is noticeable too. Timing and speed are crucial.**Evaluating team speed and strategy**\n\nI’m checking the speed stats for my Pokémon. Primarina's speed of 123 likely reflects a scarf adjustment since its base speed seems to be around 82. Greninja's max is 191, which is concerning. Gliscor can counter Kingambit with Earthquake but faces risks from Garchomp. I’m thinking about using Incineroar against Scizor and maybe bringing Gholdengo, though it struggles with Kingambit. Leading with Primarina seems safe, considering threats like Rotom. Overall, I’m leaning towards a team with Gliscor, Primarina, and Incineroar.",
       "note": "",
       "tokens": 2340,
       "latency_ms": 8568,
       "cost_usd": 0.0004938,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1803,
+      "completion_tokens": 537,
+      "reasoning_tokens": 448,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 1,
@@ -244,7 +295,6 @@
       },
       "source": "model",
       "thought": "79% SWITCH: rotomwash, 18% SWITCH: clefable, 1% MOVE: earthquake",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1641,
       "latency_ms": 364,
@@ -256,7 +306,12 @@
         "MOVE: stoneedge": 0.01,
         "SWITCH: rotomwash": 0.79,
         "SWITCH: clefable": 0.18
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1641,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -269,12 +324,17 @@
       },
       "source": "model",
       "thought": "Plan: Primarina pressures Garchomp and Greninja; keep it healthy for Rotom-Wash coverage. Gliscor checks Kingambit and can set Stealth Rock; Incineroar pivots and handles Scizor. Avoid Intimidating possible Defiant Kingambit. Primarina’s Choice Scarf should let it outspeed Garchomp.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2113,
       "latency_ms": 3403,
       "cost_usd": 0.00034355,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1901,
+      "completion_tokens": 212,
+      "reasoning_tokens": 115,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 2,
@@ -287,7 +347,6 @@
       },
       "source": "model",
       "thought": "95% MOVE: voltswitch, 4% SWITCH: clefable, 1% SWITCH: garchomp",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1709,
       "latency_ms": 366,
@@ -299,7 +358,12 @@
         "MOVE: painsplit": 0.0,
         "SWITCH: garchomp": 0.01,
         "SWITCH: clefable": 0.04
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1709,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -312,12 +376,17 @@
       },
       "source": "model",
       "thought": "Primarina’s Choice Scarf is locked into Moonblast; it dealt about 48% to Rotom-Wash. Repeat to weaken it further, then pivot if needed. Preserve Primarina for Garchomp and Greninja; Gliscor checks Kingambit and sets Stealth Rock, while Incineroar handles Scizor.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2205,
       "latency_ms": 4161,
       "cost_usd": 0.0003498,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2007,
+      "completion_tokens": 198,
+      "reasoning_tokens": 106,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 2,
@@ -330,7 +399,6 @@
       },
       "source": "model",
       "thought": "64% SWITCH: clefable, 36% SWITCH: garchomp",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1554,
       "latency_ms": 410,
@@ -338,7 +406,12 @@
       "probabilities": {
         "SWITCH: garchomp": 0.36,
         "SWITCH: clefable": 0.64
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1554,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -351,7 +424,6 @@
       },
       "source": "model",
       "thought": "60% MOVE: moonblast [MEGA], 22% MOVE: moonblast, 9% MOVE: stealthrock [MEGA]",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2011,
       "latency_ms": 346,
@@ -367,7 +439,12 @@
         "MOVE: stealthrock [MEGA]": 0.09,
         "SWITCH: garchomp": 0.01,
         "SWITCH: rotomwash": 0.01
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2011,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -380,12 +457,17 @@
       },
       "source": "model",
       "thought": "Rotom-Wash is at 6% with Leftovers after two Moonblasts and revealed Volt Switch. Primarina is Choice Scarf-locked into Moonblast at 39% HP; switch it out to preserve it for Garchomp. Incineroar handles Clefable and Scizor, while Gliscor checks Kingambit and can set Stealth Rock. Avoid Intimidating Kingambit if it has Defiant.",
-      "hidden_reasoning": "**Considering battle strategies**\n\nI need to decide on my strategy. Primarina locked into Moonblast, while Clefable resists that. Should I switch to Gliscor, considering Clefable might use Ice Beam? Incineroar resists Fairy-type and can pivot or burn opponents. Clefable might go for Moonblast, Flamethrower, or Thunder Wave. Incineroar is a solid choice, but I'm worried about potential Stealth Rocks. Should I switch Incineroar in on Clefable? I want to keep Primarina healthy and note that Clefable could be unaware.",
       "note": "",
       "tokens": 2438,
       "latency_ms": 4838,
       "cost_usd": 0.0003868,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2219,
+      "completion_tokens": 219,
+      "reasoning_tokens": 102,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 4,
@@ -398,7 +480,6 @@
       },
       "source": "model",
       "thought": "80% MOVE: moonblast, 12% SWITCH: garchomp, 7% MOVE: stealthrock",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1915,
       "latency_ms": 652,
@@ -410,7 +491,12 @@
         "MOVE: stealthrock": 0.07,
         "SWITCH: garchomp": 0.12,
         "SWITCH: rotomwash": 0.0
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1915,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -423,12 +509,17 @@
       },
       "source": "model",
       "thought": "Rotom-Wash is at 6% with Leftovers and revealed Volt Switch. Primarina is Scarf-locked into Moonblast at 39% HP. Mega Clefable has Magic Bounce and Moonblast, which took 46% from Incineroar; Sitrus should activate if it takes another hit. Use Flare Blitz to pressure it rather than wasting status into Magic Bounce. Gliscor can still check Garchomp.",
-      "hidden_reasoning": "**Evaluating Magic Bounce interaction**\n\nI'm thinking about how Magic Bounce interacts with moves like Parting Shot. If it's targeting, will it reflect back and potentially lower Incineroar's stats? That's interesting but seems a bit risky. So, I want to make sure I weigh the effects of using it carefully. It's definitely something to consider for strategy! Let’s see how it all plays out in a battle scenario.",
       "note": "",
       "tokens": 3566,
       "latency_ms": 15261,
       "cost_usd": 0.000874675,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2422,
+      "completion_tokens": 1144,
+      "reasoning_tokens": 1029,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 5,
@@ -441,7 +532,6 @@
       },
       "source": "model",
       "thought": "65% MOVE: moonblast, 14% SWITCH: garchomp, 7% MOVE: wish",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2089,
       "latency_ms": 363,
@@ -453,7 +543,12 @@
         "MOVE: stealthrock": 0.07,
         "SWITCH: garchomp": 0.14,
         "SWITCH: rotomwash": 0.03
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2089,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -466,12 +561,17 @@
       },
       "source": "model",
       "thought": "Mega Clefable’s Moonblast will likely KO Incineroar, so switch to Primarina, which resists it and is Scarf-fast. Clefable is burned; preserve Gliscor for Garchomp. Rotom-Wash is at 6% with Leftovers and revealed Volt Switch.",
-      "hidden_reasoning": "**Considering Incineroar's moves**\n\nI’m analyzing Incineroar’s flare blitz damage, which does about 45% to its opponent. It looks like it would then likely fall to a moonblast. However, it might still finish off Clefable eventually if I can get a burn in play. That’s a tricky situation to navigate since the timing of moves and damage calculations really matter! I need to plan out options carefully to gain the upper hand in this matchup.",
       "note": "",
       "tokens": 3366,
       "latency_ms": 11101,
       "cost_usd": 0.000738675,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2518,
+      "completion_tokens": 848,
+      "reasoning_tokens": 761,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 5,
@@ -484,12 +584,17 @@
       },
       "source": "model",
       "thought": "Primarina is fainted; Incineroar is at 41 HP, and Gliscor is healthy. Mega Clefable is burned at 46% and has revealed Moonblast; Magic Bounce blocks status moves. Rotom-Wash is at 6% with Leftovers and revealed Volt Switch. Use Gliscor to pressure Clefable and preserve it for Garchomp.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2921,
       "latency_ms": 6961,
       "cost_usd": 0.0005563,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2411,
+      "completion_tokens": 510,
+      "reasoning_tokens": 406,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 6,
@@ -502,7 +607,6 @@
       },
       "source": "model",
       "thought": "53% SWITCH: garchomp, 37% MOVE: moonblast, 7% MOVE: stealthrock",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2253,
       "latency_ms": 354,
@@ -514,7 +618,12 @@
         "MOVE: stealthrock": 0.07,
         "SWITCH: garchomp": 0.53,
         "SWITCH: rotomwash": 0.01
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2253,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 6,
@@ -527,12 +636,17 @@
       },
       "source": "model",
       "thought": "Primarina is fainted; Gliscor is healthy and Incineroar has 41 HP. Mega Clefable is burned at 46%, is Fairy/Flying, and has Magic Bounce, so Earthquake misses and Toxic/Stealth Rock risk bouncing. Rotom-Wash is at 6% with Leftovers; Garchomp is untouched. Use U-turn for chip and preserve Gliscor.",
-      "hidden_reasoning": "**Assessing Clefable's situation**\n\nI see Clefable is at 46%, and burn is causing 6% damage each turn, so that’s about 30% left. With Incineroar, a Moonblast could take it out. I need to avoid stealth rocks that could hurt my side on switches. U-turn might do about 10%, but if Clefable attacks first, there's a chance of it using Moonblast on Gliscor, which is neutral. I think I'll go with U-turn as the best move.",
       "note": "",
       "tokens": 3128,
       "latency_ms": 9525,
       "cost_usd": 0.00057955,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2625,
+      "completion_tokens": 503,
+      "reasoning_tokens": 396,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 6,
@@ -545,7 +659,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -563,7 +676,6 @@
       },
       "source": "model",
       "thought": "99% MOVE: earthquake, 1% MOVE: dragonclaw, 0% MOVE: swordsdance",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2296,
       "latency_ms": 417,
@@ -575,7 +687,12 @@
         "MOVE: stoneedge": 0.0,
         "SWITCH: clefablemega": 0.0,
         "SWITCH: rotomwash": 0.0
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2296,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 7,
@@ -588,12 +705,17 @@
       },
       "source": "model",
       "thought": "Primarina is fainted; Incineroar has 41 HP, and Gliscor has 160 HP. Garchomp is at 84% with Rough Skin and Attack -1 after Intimidate; switch to Gliscor to preserve Incineroar and threaten it with Earthquake. Mega Clefable is burned at 46% with Magic Bounce; Rotom-Wash is at 6% with Leftovers.",
-      "hidden_reasoning": "**Evaluating switch strategy**\n\nI need to decide how to approach the switch. Garchomp has -1 attack due to Intimidate, and Incin has 41 HP. If I use Parting Shot to pivot to Gliscor, Garchomp might attack first. I should consider if Gliscor can handle the threat, especially from Dragon Claw. Gliscor can threaten with Earthquake, but Garchomp is likely faster. I might want to switch directly to Gliscor and keep track of Clefable and Rotom.",
       "note": "",
       "tokens": 3008,
       "latency_ms": 4775,
       "cost_usd": 0.000488425,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2708,
+      "completion_tokens": 300,
+      "reasoning_tokens": 186,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 8,
@@ -606,7 +728,6 @@
       },
       "source": "model",
       "thought": "55% MOVE: dragonclaw, 34% MOVE: stoneedge, 7% SWITCH: clefablemega",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2371,
       "latency_ms": 353,
@@ -618,7 +739,12 @@
         "MOVE: stoneedge": 0.34,
         "SWITCH: clefablemega": 0.07,
         "SWITCH: rotomwash": 0.01
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2371,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 8,
@@ -631,12 +757,17 @@
       },
       "source": "model",
       "thought": "Primarina is fainted; Incineroar has 41 HP and Gliscor has 160 HP. Garchomp is at 84%, Attack -1, and has revealed Earthquake; Gliscor is immune to it. Attack Garchomp with Earthquake. Mega Clefable is burned at 46% with Magic Bounce; Rotom-Wash is at 6% with Leftovers.",
-      "hidden_reasoning": "**Selecting the right move**\n\nI need to consider when to use Earthquake against Garchomp. Since it's a Dragon/Ground type, Earthquake does neutral damage, meaning no resistance or immunity. I shouldn't use U-turn due to Rough Skin, which would cause damage to my Pokémon and result in Incineroar’s fainting. While Stealth Rock is an option, it's not the best here. Overall, Earthquake seems like the most effective choice for good damage.",
       "note": "",
       "tokens": 2912,
       "latency_ms": 3810,
       "cost_usd": 0.000434425,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2724,
+      "completion_tokens": 188,
+      "reasoning_tokens": 82,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 9,
@@ -649,7 +780,6 @@
       },
       "source": "model",
       "thought": "77% MOVE: dragonclaw, 20% MOVE: stoneedge, 1% MOVE: earthquake",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2429,
       "latency_ms": 383,
@@ -661,7 +791,12 @@
         "MOVE: stoneedge": 0.2,
         "SWITCH: clefablemega": 0.01,
         "SWITCH: rotomwash": 0.0
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2429,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 9,
@@ -674,12 +809,17 @@
       },
       "source": "model",
       "thought": "Gliscor is at 127 HP; Garchomp is at 53%, Attack -1, and has revealed Earthquake and Dragon Claw. Earthquake dealt about 31% last turn, so keep attacking rather than sacrifice Incineroar to a switch. Primarina is fainted; Mega Clefable is burned at 46%, and Rotom-Wash is at 6%.",
-      "hidden_reasoning": "**Evaluating battle strategy**\n\nI need to figure out the best action for my Pokémon. Garchomp is at 53%, while Gliscor is at 127%. If I use Earthquake, it's likely to hit Garchomp for about 31%. However, Garchomp might use Dragon Claw first and deal 33 damage. Gliscor can survive a couple of hits, but I’m leaning toward using Earthquake again since it seems the most effective move. I’m checking all options carefully before deciding.",
       "note": "",
       "tokens": 3110,
       "latency_ms": 5517,
       "cost_usd": 0.00050905,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2789,
+      "completion_tokens": 321,
+      "reasoning_tokens": 218,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 10,
@@ -692,7 +832,6 @@
       },
       "source": "model",
       "thought": "60% MOVE: dragonclaw, 23% SWITCH: clefablemega, 13% MOVE: stoneedge",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2481,
       "latency_ms": 333,
@@ -704,7 +843,12 @@
         "MOVE: stoneedge": 0.13,
         "SWITCH: clefablemega": 0.23,
         "SWITCH: rotomwash": 0.02
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2481,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 10,
@@ -717,12 +861,17 @@
       },
       "source": "model",
       "thought": "Gliscor is at 91 HP; Garchomp is at 20% after revealing Earthquake and Dragon Claw. Earthquake should finish it if it stays, so take the KO. Save Gliscor if possible for the weakened Rotom-Wash; Mega Clefable is burned at 46%. Incineroar is at 41 HP, and Primarina is fainted.",
-      "hidden_reasoning": "**Deciding on moves**\n\nI'm considering the situation where U-turn lets me switch to Incineroar to deal with Clefable, but Incineroar's health is low, and Rotom could be my cleanup option. Earthquake seems like the best move to go for if I stay and want to secure a knockout. I’m wondering if the opponent will switch to Clefable since it’s immune, which adds some complexity since they've got threats in play too. But here, I think I'll choose Earthquake as my action.",
       "note": "",
       "tokens": 3256,
       "latency_ms": 7604,
       "cost_usd": 0.000563675,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2838,
+      "completion_tokens": 418,
+      "reasoning_tokens": 315,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 10,
@@ -735,7 +884,6 @@
       },
       "source": "model",
       "thought": "97% SWITCH: clefablemega, 3% SWITCH: rotomwash",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2243,
       "latency_ms": 429,
@@ -743,7 +891,12 @@
       "probabilities": {
         "SWITCH: clefablemega": 0.97,
         "SWITCH: rotomwash": 0.03
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2243,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 11,
@@ -756,7 +909,6 @@
       },
       "source": "model",
       "thought": "92% MOVE: moonblast, 4% MOVE: wish, 2% SWITCH: rotomwash",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2505,
       "latency_ms": 354,
@@ -767,7 +919,12 @@
         "MOVE: wish": 0.04,
         "MOVE: stealthrock": 0.01,
         "SWITCH: rotomwash": 0.02
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2505,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 11,
@@ -780,12 +937,17 @@
       },
       "source": "model",
       "thought": "Primarina and Garchomp are fainted. Gliscor is at 55 HP; Incineroar at 41 HP. Mega Clefable is burned at 46% and Magic Bounce blocks Toxic and Stealth Rock. Rotom-Wash is at 6% with Leftovers. U-turn is Gliscor’s only move that can damage Clefable; use it for chip and pivot.",
-      "hidden_reasoning": "**Analyzing battle strategy**\n\nI need to choose my next move carefully. Clefable can handle flying types, and earthquake has no effect on it. Toxic bounce is a concern, but stealth rocks could help. I'm considering Gliscor's resistance to Clefable's moonblast, but that might not be enough to prevent damage. U-turn seems weak, and bringing in Incineroar risks it getting knocked out. Since the opponent's Rotom is low on health, I might be able to use stealth rocks to my advantage.**Evaluating U-turn strategy**\n\nI’m considering using U-turn to switch to Incineroar, but if it gets knocked out, Gliscor would come back in with no real attack options against Clefable. Maybe staying in to U-turn first is a better plan. If I can get Incineroar in, its fakeout could finish Clefable at 46% health, but I'm not sure if the damage would be enough. Flare Blitz might hit Clefable, but I’m worried it could knock out Incineroar after Moonblast damage. It feels risky to sacrifice Incineroar without a strong attack first.**Assessing Gliscor's position**\n\nI’m wondering how much damage Moonblast would do to Gliscor. Since Gliscor might take a hit, I need to consider how to mitigate that risk. If Clefable uses Moonblast, it could be significant. I'm not sure if Gliscor can handle it well enough to stay in the fight. I need a clearer idea of how much damage Gliscor could sustain and whether it’s better to take that risk or switch to avoid potential knockouts.",
       "note": "",
       "tokens": 3729,
       "latency_ms": 12501,
       "cost_usd": 0.0007773,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2899,
+      "completion_tokens": 830,
+      "reasoning_tokens": 723,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 11,
@@ -798,7 +960,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -816,7 +977,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -834,7 +994,6 @@
       },
       "source": "model",
       "thought": "95% MOVE: moonblast, 2% MOVE: wish, 1% MOVE: calmmind",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2637,
       "latency_ms": 347,
@@ -845,7 +1004,12 @@
         "MOVE: wish": 0.02,
         "MOVE: stealthrock": 0.01,
         "SWITCH: rotomwash": 0.01
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2637,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 12,
@@ -858,12 +1022,17 @@
       },
       "source": "model",
       "thought": "Gliscor is the only survivor at 55 HP. Mega Clefable is burned at 37%; Rotom-Wash is at 6% with Leftovers. Earthquake cannot hit Clefable, and Toxic is blocked by Magic Bounce. Use U-turn for chip; hope burn finishes Clefable if Gliscor falls.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 3479,
       "latency_ms": 7050,
       "cost_usd": 0.00060955,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3013,
+      "completion_tokens": 466,
+      "reasoning_tokens": 374,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     }
   ]
 }

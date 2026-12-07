@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c5",
   "date": "20261021",
+  "status": "rated",
+  "rules_hash": "2242ef916d73a99e8ae697fe891ddf632ce90d73a0c13af96ba21618d0dc3a4d",
+  "tags": [],
   "players": [
     {
       "config_id": "mimo_v2_6_pro",
@@ -38,6 +41,29 @@
   "turns": 6,
   "duration_seconds": 111.84,
   "void_reason": null,
+  "seed": "sodium,7fbe653750c9ac1aafa4e3544f654c1b",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,7fbe653750c9ac1aafa4e3544f654c1b\"}",
+    ">player p1 {\"name\":\"MiMo V2.6 Pro\",\"team\":\"Garchomp||Garchompite|RoughSkin|Earthquake,ScaleShot,SwordsDance,StealthRock|Jolly|2,32,,,,32||||50|]Dragonite||LumBerry|Multiscale|DragonDance,Earthquake,ExtremeSpeed,FirePunch|Adamant|2,32,,,,32||||50|]Primarina||ExpertBelt|LiquidVoice|HyperVoice,Moonblast,IceBeam,PsychicNoise|Modest|2,,,32,,32||||50|]Rotom|RotomWash|Leftovers|Levitate|VoltSwitch,HydroPump,WillOWisp,PainSplit|Timid|2,,,32,,32|N|||50|]Gholdengo||LifeOrb|GoodasGold|ShadowBall,MakeItRain,NastyPlot,Recover|Timid|2,,,32,,32|N|||50|]Kingambit||FocusSash|SupremeOverlord|KowtowCleave,SuckerPunch,SwordsDance,IronHead|Adamant|2,32,,,,32||||50|\"}",
+    ">player p2 {\"name\":\"Mercury Decide\",\"team\":\"Garchomp||Garchompite|RoughSkin|Earthquake,SwordsDance,DragonClaw,StoneEdge|Adamant|,32,,,2,32||||50|]Dragapult||LifeOrb|Infiltrator|ShadowBall,DracoMeteor,PhantomForce,Uturn|Jolly|,,,32,2,32||||50|]Kingambit||Leftovers|SupremeOverlord|SwordsDance,NightSlash,IronHead,StealthRock|Adamant|32,32,,,2,||||50|]Scizor||Scizorite|Technician|XScissor,SwordsDance,BulletPunch,Defog|Adamant|32,32,,,2,||||50|]Chandelure||Chandelurite|FlashFire|ShadowBall,Flamethrower,WillOWisp,CalmMind|Modest|32,,,32,2,||||50|]Metagross||Metagrossite|ClearBody|MeteorMash,Earthquake,IcePunch,ThunderPunch|Adamant|,32,,,2,32|N|||50|\"}",
+    ">p1 team 1, 3, 6",
+    ">p2 team 2, 1, 6",
+    ">p1 move scaleshot mega",
+    ">p2 move dracometeor",
+    ">p1 switch 2",
+    ">p1 move moonblast",
+    ">p2 move phantomforce",
+    ">p1 move moonblast",
+    ">p2 move phantomforce",
+    ">p2 switch 3",
+    ">p1 switch 3",
+    ">p2 move thunderpunch mega",
+    ">p1 move kowtowcleave",
+    ">p2 move earthquake",
+    ">p1 switch 3",
+    ">p1 move moonblast",
+    ">p2 move thunderpunch"
+  ],
   "log": [
     "|init|battle",
     "|gametype|singles",
@@ -133,6 +159,7 @@
     "|",
     "|win|Mercury Decide"
   ],
+  "reasoning_traces": 8,
   "decisions": [
     {
       "turn": 0,
@@ -145,12 +172,16 @@
       },
       "source": "model",
       "thought": "Lead: 36% BRING: dragapult, 19% BRING: metagross, 17% BRING: kingambit\nPick 2: 29% BRING: garchomp, 26% BRING: metagross, 18% BRING: scizor\nPick 3: 64% BRING: metagross, 14% BRING: scizor, 11% BRING: kingambit",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 5575,
       "latency_ms": 1970,
       "cost_usd": 0.0001115,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 5575,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 0,
@@ -163,12 +194,17 @@
       },
       "source": "model",
       "thought": "Plan: Mega Garchomp sweeps with Earthquake (hits Chandelure, Metagross, Kingambit, Garchomp). Primarina's Moonblast crushes opposing Garchomp/Dragapult/Kingambit and checks Chandelure-ish. Kingambit cleans with Sucker Punch (super effective vs Dragapult/Chandelure ghosts). Watch Scizor Bullet Punch — Kingambit resists. Opponent's Dragapult fastest; remove it early.",
-      "hidden_reasoning": "Bring Garchomp (mega, strong), Primarina (fairy hurts dragons: garchomp, dragapult, kingambit... moonblast), and Kingambit (sucker punch priority, cleans up).\n\nActually Primarina with fairy moves hits their dragons hard. Garchomp mega EQ. Kingambit for endgame with sucker punch.\n\nScizor bullet punch? Kingambit resists. Chandelure fire — threat to Scizor/Kingambit... Primarina handles Chandelure? Water moves hit Chandelure neutral, but fire is neutral... Chandelure is ghost/fire, shadow ball strong vs Primarina? Psychic noise. Hmm.\n\nBring Garchomp, Primarina, Kingambit. Good coverage: Garchomp EQ covers Chandelure (fire super effective? Ground is neutral vs Fire... Ground is neutral on Fire, actually Ground hits Fire super effective? No — Fire takes 2x from Ground? Ground is super effective against Fire, yes (Fire is weak to Ground). Chandelure (Ghost/Fire) takes 2x ground.\n\nKingambit: sucker punch handles Dragapult (ghost... sucker punch is dark, super effective on ghost, yes).",
       "note": "",
       "tokens": 2485,
       "latency_ms": 14563,
       "cost_usd": 0.0005284254,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2105,
+      "completion_tokens": 380,
+      "reasoning_tokens": 253,
+      "finish_reason": "stop",
+      "upstream": "Xiaomi"
     },
     {
       "turn": 1,
@@ -181,7 +217,6 @@
       },
       "source": "model",
       "thought": "92% MOVE: dracometeor, 3% SWITCH: metagross, 2% MOVE: shadowball",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1953,
       "latency_ms": 565,
@@ -193,7 +228,12 @@
         "MOVE: uturn": 0.008980763089025803,
         "SWITCH: garchomp": 0.013066933191252583,
         "SWITCH: metagross": 0.03134593572696012
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1953,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -206,12 +246,17 @@
       },
       "source": "model",
       "thought": "Team preview plan: Mega Garchomp breaks with Earthquake/Scaleshot; Primarina Moonblast handles opposing Garchomp/Dragapult/Kingambit; Kingambit cleans with Sucker Punch. Dragapult is fastest threat — remove early. Scaleshot is super effective and boosts Speed after, enabling a sweep. Risk: Dragapult may outspeed and U-turn/Will-O-Wisp. Keep Primarina healthy for Chandelure/Metagross.",
-      "hidden_reasoning": "Dragapult is a Ghost type — Earthquake doesn't hit it (Ghost is immune? No, Ghost is not immune to Ground. Ground hits Ghost normally). Wait, Ground vs Ghost: neutral. But Dragapult is Dragon/Ghost — Ground is neutral on both.\n\nScaleshot is super effective on Dragapult (Dragon). But Dragapult is faster likely.\n\nMega Garchomp gets Sand Force and higher attack but lower speed (102 base vs 102... actually Mega Garchomp has 102 speed vs regular 102). Wait, regular Garchomp speed 102, Mega 102. Actually Mega Garchomp has same speed 102 but higher attack.\n\nHmm, but the stats shown say garchomp Spe 169. Mega would change.\n\nBest play: Scaleshot is super effective but risky. Earthquake is neutral and strong. Dragapult likely has Dragon Darts/Phantom Force/Will-O-Wisp/U-turn.\n\nActually, Stealth Rock is valuable against their team (Chandelure, Metagross weak to rock). But Dragapult threatens.\n\nLet me just go for damage. Scaleshot [MEGA] — super effective, 2-5 hits, boosts speed after. But accuracy 90%.\n\nActually, if Dragapult outspeeds and uses Will-O-Wisp or U-turn, we lose momentum. Let's just attack.\n\nI'll go with scaleshot [MEGA] for super effective damage and speed boost to potentially sweep.\n\nWait — but if Dragapult is faster and KOs us... Garchomp has good bulk. Dragapult's Dragon Darts would do a lot.\n\nActually, safer: Earthquake [MEGA] for consistent big damage. But Scaleshot is 25 BP × 2-5 = 50-125 BP with STAB and super effective = huge.\n\nHmm, but Scaleshot lowers defense. Let me go with Scaleshot [MEGA] to try to KO Dragapult and boost speed.\n\nActually, thinking more: Dragapult is likely to switch or use U-turn. Let me just do big damage.\n\nDecision: MOVE: scaleshot [MEGA]",
       "note": "",
       "tokens": 2929,
       "latency_ms": 4828,
       "cost_usd": 0.001359171,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2353,
+      "completion_tokens": 576,
+      "reasoning_tokens": 436,
+      "finish_reason": "stop",
+      "upstream": "GMICloud"
     },
     {
       "turn": 1,
@@ -224,12 +269,17 @@
       },
       "source": "model",
       "thought": "Garchomp fell turn 1; Mega gone. Dragapult at -2 SpA, 90%. Primarina resists Dragon and Bug (U-turn), immune to Dragon; Moonblast OHKOs Dragapult. Bring Primarina, revenge with Moonblast. Kingambit saved for Chandelure/late Sucker Punch cleanup. Watch Scizor Bullet Punch later.",
-      "hidden_reasoning": "Dragapult is at -2 SpA, 90% HP. Primarina resists nothing from Dragapult but has good SpD. Kingambit resists Dragon? No — Steel resists Dragon, Dark doesn't resist Ghost... Kingambit: Dark/Steel. Dragon resisted by Steel. Ghost hits Dark super effective, Steel resists Ghost? Steel resists Ghost? Yes Steel resists Ghost... actually Steel resists Ghost (Steel resists Ghost). So Ghost is neutral on Dark/Steel? Dark weak to Ghost, Steel resists Ghost → neutral. Dragon: Steel resists Dragon → not very effective. So Kingambit takes neutral from Ghost moves, resisted from Dragon.\n\nBut Dragapult often has U-turn (Bug, super effective vs Dark/Steel... Bug is neutral on Steel? Steel resists Bug? No, Bug is resisted by Steel? Bug is not very effective on Steel? Actually Bug is not very effective vs Steel (Steel resists Bug) and Fighting. So U-turn neutral on Kingambit (Bug neutral on Dark? Bug is resisted by Dark? Bug is not very effective vs Dark... Bug is neutral on Dark? Bug is resisted by Fighting, Flying, Poison, Ghost, Steel, Fire. Bug is super effective vs Dark, Psychic, Grass. So U-turn super effective vs Kingambit (Dark).\n\nPrimarina: Water/Fairy. Resists Bug? Bug is not very effective vs Fairy? Bug is resisted by Fire, Fighting, Poison, Flying, Ghost, Steel, Fairy. Yes Fairy resists Bug. So U-turn neutral (Water neutral). Dragapult's Dragon Darts: resisted by Fairy. Shadow Ball: neutral on Water/Fairy (Ghost vs Fairy neutral, vs Water neutral). Thunder Wave? Could.\n\nPrimarina is the safer switch: resists Dragon moves (Fairy immune to Dragon), resists U-turn. Moonblast will OHKO or heavily damage Dragapult next turn. Yes switch Primarina.\n\nAlso Kingambit has Sucker Punch but Dragapult at -2 SpA won't use attacking move necessarily... Actually Sucker Punch is super effective vs Dragapult. But if opponent switches, Sucker Punch fails. Kingambit slow, Dragapult faster with U-turn super effective. Primarina better.\n\nPlan: Primarina in, Moonblast kills Dragapult. Then whatever comes in, handle with Moonblast/Ice Beam/Hypervoice. Keep Kingambit for Chandelure (Sucker Punch) and cleaning.",
       "note": "",
       "tokens": 2847,
       "latency_ms": 21783,
       "cost_usd": 0.001506405,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2231,
+      "completion_tokens": 616,
+      "reasoning_tokens": 515,
+      "finish_reason": "stop",
+      "upstream": "Xiaomi"
     },
     {
       "turn": 2,
@@ -242,7 +292,6 @@
       },
       "source": "model",
       "thought": "58% MOVE: phantomforce, 19% SWITCH: metagross, 15% MOVE: shadowball",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2128,
       "latency_ms": 615,
@@ -254,7 +303,12 @@
         "MOVE: uturn": 0.002075556658338647,
         "SWITCH: garchomp": 0.08825491486499393,
         "SWITCH: metagross": 0.18683567850788949
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2128,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -267,12 +321,17 @@
       },
       "source": "model",
       "thought": "Garchomp lost turn 1 to Draco Meteor. Dragapult at -2 SpA, 90%, Life Orb. Primarina faster than nothing here — Dragapult moves first but -2 SpA means its next hit is weak. Moonblast is super effective + Expert Belt, should KO or nearly. Then Kingambit handles Chandelure/Scizor late with Sucker Punch priority.",
-      "hidden_reasoning": "Moonblast is super effective and gets Expert Belt boost. Dragapult is faster but at -2 SpA; Draco Meteor already weak. Just Moonblast to KO Dragapult.",
       "note": "",
       "tokens": 2578,
       "latency_ms": 5532,
       "cost_usd": 0.00118146,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2440,
+      "completion_tokens": 138,
+      "reasoning_tokens": 36,
+      "finish_reason": "stop",
+      "upstream": "Xiaomi"
     },
     {
       "turn": 3,
@@ -285,7 +344,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -303,12 +361,17 @@
       },
       "source": "model",
       "thought": "Dragapult at -2 SpA, 90%, Life Orb. Moonblast is super effective + Expert Belt — should KO. Last turn Primarina missed Phantom Force turn but Moonblast is 100% accuracy. After Dragapult falls, Primarina handles Garchomp/Metagross-ish with Ice Beam/Hypervoice; Kingambit saved for Chandelure/Scizor with Sucker Punch + Focus Sash. Garchomp (mine) is dead — plan shifts to Primarina + Kingambit duo.",
-      "hidden_reasoning": "Moonblast should KO Dragapult.",
       "note": "",
       "tokens": 2708,
       "latency_ms": 5471,
       "cost_usd": 0.000686688,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2568,
+      "completion_tokens": 140,
+      "reasoning_tokens": 8,
+      "finish_reason": "stop",
+      "upstream": "Xiaomi"
     },
     {
       "turn": 3,
@@ -321,7 +384,6 @@
       },
       "source": "model",
       "thought": "71% SWITCH: metagross, 29% SWITCH: garchomp",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1826,
       "latency_ms": 622,
@@ -329,7 +391,12 @@
       "probabilities": {
         "SWITCH: garchomp": 0.2942149845400438,
         "SWITCH: metagross": 0.7057850154599563
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1826,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -342,7 +409,6 @@
       },
       "source": "model",
       "thought": "44% MOVE: thunderpunch [MEGA], 39% MOVE: earthquake [MEGA], 7% MOVE: earthquake",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2427,
       "latency_ms": 724,
@@ -357,7 +423,12 @@
         "MOVE: thunderpunch": 0.04640414364501089,
         "MOVE: thunderpunch [MEGA]": 0.44027020413199713,
         "SWITCH: garchomp": 0.013295009748484925
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2427,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -370,12 +441,17 @@
       },
       "source": "model",
       "thought": "Garchomp dead turn 1; Primarina at 25% vs Metagross. All my moves resisted by Steel/Psychic (Psychic Noise 1/4). Primarina is dead weight here and likely dies to any hit. Switch to Kingambit: resists Steel/Dark/Ghost, immune to Psychic, Focus Sash guarantees safety, Kowtow Cleave hits Metagross neutrally. Save Primarina as death fodder later if needed. Last foe from Garchomp/Kingambit/Scizor/Chandelure — keep Sucker Punch for Chandelure/Scizor.",
-      "hidden_reasoning": "Primarina at 40/157 can't survive Metagross's hit likely. Metagross is Steel/Psychic — all Primarina's moves are resisted (1/4x psychicnoise, others 1/2). Best to switch to Kingambit. Kingambit resists Steel, Dark, Ghost, immune to Psychic, and can hit back with Kowtow Cleave. Focus Sash ensures it survives. Let's switch.\n\nActually, wait — Primarina is at 25%, likely going down to any hit. Better to preserve it? Hmm, it can't do anything meaningful to Metagross anyway. Switch to Kingambit, set up Swords Dance or attack.\n\nLast opponent is one of Garchomp, Kingambit, Scizor, Chandelure. Kingambit's Sucker Punch handles Chandelure? No — Chandelure is Ghost/Fire, Sucker Punch is Dark — neutral (Ghost resists? No, Dark is neutral on Ghost/Fire... Ghost is weak to Dark, Fire resists? Fire doesn't resist Dark. So Dark is 2x on Ghost/Fire? Ghost weak to Dark = 2x; Fire doesn't resist Dark. So 2x). But Chandelure likely has Focus Blast? Unknown. Keep Kingambit for it.\n\nSwitch to Kingambit now.",
       "note": "",
       "tokens": 3159,
       "latency_ms": 16262,
       "cost_usd": 0.0009598938,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2715,
+      "completion_tokens": 444,
+      "reasoning_tokens": 289,
+      "finish_reason": "stop",
+      "upstream": "Xiaomi"
     },
     {
       "turn": 5,
@@ -388,7 +464,6 @@
       },
       "source": "model",
       "thought": "100% MOVE: earthquake, 0% SWITCH: garchomp, 0% MOVE: thunderpunch",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2325,
       "latency_ms": 601,
@@ -399,7 +474,12 @@
         "MOVE: icepunch": 4.262281537844751e-05,
         "MOVE: thunderpunch": 0.00021645651703611974,
         "SWITCH: garchomp": 0.00023041676298160872
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2325,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -412,12 +492,17 @@
       },
       "source": "model",
       "thought": "Kingambit at 116 HP vs Mega Metagross 100%. Thunder Punch did 61 last turn — another won't KO. Kowtow Cleave is SE (super effective) + STAB + Supreme Overlord boost (1 fainted ally = +10%). Sucker Punch is safer for HP but risks failing on status move. Metagross will likely attack again (Thunder Punch/Meteor Mash). Zen Headbutt would be immune on us. I'll take the hit and fire Kowtow for more damage. If Kingambit falls, Primarina is death fodder; still need to handle Garchomp/Kingambit/Scizor/Chandelure as last unknown.",
-      "hidden_reasoning": "Kingambit at 116/177, Mega Metagross at 100%. Metagross is faster. Sucker Punch is priority and super effective — but fails if Metagross uses a status move. Metagross likely attacks (Thunder Punch did decent damage). Sucker Punch does good damage with Supreme Overlord boost (1 fainted ally = 10% boost). Kowtow Cleave doesn't need prediction but Metagross moves first.\n\nSucker Punch: 70 BP * 1.5 STAB * 2 SE * 1.1 SO≈ huge damage. But could fail if Metagross sets up or uses status. Metagross typically attacks. Risk vs reward: Sucker Punch guarantees we move first if attacking; if it fails, we take a hit but Focus Sash isn't active (we're at 65%).\n\nActually, safer: Kowtow Cleave is guaranteed hit but Metagross hits first — could do big damage with Tough Claws Thunder Punch or Meteor Mash. Might not KO though.\n\nSucker Punch does more damage reliably if Metagross attacks. Metagross has shown Thunder Punch — likely offensive set. Go Sucker Punch.\n\nActually, Kowtow Cleave 85 BP vs Sucker Punch 70 BP. Sucker Punch with STAB+SE+SO:\n70 * 1.5 * 2 * 1.1 = 231 effective\n85 * 1.5 * 2 * 1.1 = 280 effective\n\nKowtow does more but we take a hit first. If Metagross KOs us, we lose Kingambit to Metagross which is bad.\n\nKingambit at 116 HP with 140 def. Mega Metagross Tough Claws Thunder Punch — did61 damage before (116 from 177). So maybe ~50-70 damage. We survive another hit likely.\n\nI think Kowtow Cleave is fine — we can take the hit. But safer play is Sucker Punch to guarantee we hit first and don't take damage.\n\nActually, Sucker Punch risk: if Metagross uses a non-attacking move (unlikely for Mega Metagross), we waste a turn. Metagross typically doesn't run status moves. Go with Sucker Punch to preserve HP.\n\nWait — if Sucker Punch fails, we take the hit AND get no damage. That's worse. If Kowtow hits, we take a hit but deal more damage.\n\nKingambit should survive a Thunder Punch from Mega Metagross (last one did 61 damage, so next would be similar). So Kowtow is fine.\n\nHmm but what if Metagross uses a stronger move like Meteor Mash or Zen Headbutt (immune actually — Zen Headbutt is Psychic, Kingambit is immune).\n\nLet me go Kowtow Cleave for reliable damage.",
       "note": "",
       "tokens": 3632,
       "latency_ms": 27308,
       "cost_usd": 0.0013222488,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2828,
+      "completion_tokens": 804,
+      "reasoning_tokens": 630,
+      "finish_reason": "stop",
+      "upstream": "Xiaomi"
     },
     {
       "turn": 5,
@@ -430,7 +515,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -448,7 +532,6 @@
       },
       "source": "model",
       "thought": "88% MOVE: thunderpunch, 6% MOVE: earthquake, 4% MOVE: meteormash",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2315,
       "latency_ms": 807,
@@ -459,7 +542,12 @@
         "MOVE: icepunch": 0.001246070926079906,
         "MOVE: thunderpunch": 0.882267696366807,
         "SWITCH: garchomp": 0.008649446597787658
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2315,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 6,
@@ -472,12 +560,17 @@
       },
       "source": "model",
       "thought": "Primarina is dead weight vs Mega Metagross (resisted everything) and likely dies to any hit; Kingambit and Garchomp both fainted. Just pick the strongest move for chip damage before fainting — Moonblast 95 BP. Opponent's last Pokémon is one of Garchomp/Kingambit/Scizor/Chandelure. Nothing left to plan; battle is essentially lost.",
-      "hidden_reasoning": "Primarina at 40 HP vs Mega Metagross, all moves resisted. Best to just do damage; Hypervoice is Water type via Liquid Voice — resisted by Steel (1/2)? Water vs Steel/Psychic: Water is not very effective on Steel... actually Water vs Steel is 1/2 in Gen... no wait, Water vs Steel is 1/2? Water is not very effective against Steel? No — Water is neutral vs Steel. Steel resists: Normal, Flying, Rock, Bug, Steel, Grass, Psychic, Ice, Dragon, Fairy. Water is neutral against Steel. So Hypervoice (Water) is neutral on Metagross (Steel/Psychic): Water is resisted by... nothing here. Water is neutral vs Steel and Psychic. So Hypervoice does neutral damage! But the game says \"not very effective on metagross\" — maybe liquid voice makes it Water which hits Steel... Hmm the game says not very effective. Trust the game.\n\nBest option: Moonblast with 10% SpA drop chance? All deal similar damage. Hypervoice 90 BP neutral? Game says not very effective for all. Ice Beam 90 BP, 10% freeze chance — freeze is best chance. Pick icebeam for freeze chance? Freeze is rare (10%). Moonblast 95 BP with 10% SpA drop. Slightly more power. Just pick moonblast for highest BP.\n\nActually all resisted similarly. Moonblast 95 BP best.",
       "note": "",
       "tokens": 3352,
       "latency_ms": 15443,
       "cost_usd": 0.001091238,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2926,
+      "completion_tokens": 426,
+      "reasoning_tokens": 320,
+      "finish_reason": "stop",
+      "upstream": "Xiaomi"
     }
   ]
 }

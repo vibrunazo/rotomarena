@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c5",
   "date": "20261014",
+  "status": "rated",
+  "rules_hash": "2242ef916d73a99e8ae697fe891ddf632ce90d73a0c13af96ba21618d0dc3a4d",
+  "tags": [],
   "players": [
     {
       "config_id": "drex_v1_5",
@@ -38,6 +41,27 @@
   "turns": 5,
   "duration_seconds": 16.14,
   "void_reason": null,
+  "seed": "sodium,3599845e93f4209751b0b6e08cf72b37",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,3599845e93f4209751b0b6e08cf72b37\"}",
+    ">player p1 {\"name\":\"Drex v1.5\",\"team\":\"Garchomp||LifeOrb|RoughSkin|Earthquake,DragonTail,StealthRock,StoneEdge|Jolly|32,32,,,2,||||50|]Dragapult||ChoiceScarf|Infiltrator|Uturn,DragonTail,ShadowBall,WillOWisp|Jolly|,32,,,2,32||||50|]Hydreigon||FocusSash|Levitate|Uturn,DragonTail,Earthquake,StealthRock|Jolly|,,,32,2,32||||50|]Kommo-o||Leftovers|Overcoat|Earthquake,DragonTail,StealthRock,FocusBlast|Jolly|32,32,,,2,||||50|]Gyarados||SitrusBerry|Intimidate|Earthquake,DragonTail,StoneEdge,Crunch|Jolly|,32,,,2,32||||50|]Sylveon||SilkScarf|CuteCharm|Moonblast,Protect,ShadowBall,LightScreen|Jolly|32,,,32,2,||||50|\"}",
+    ">player p2 {\"name\":\"GLM 5.3 Flash\",\"team\":\"Gholdengo||LifeOrb|GoodasGold|MakeItRain,ShadowBall,NastyPlot,Recover|Timid|2,,,32,,32|N|||50|]Dragapult||ChoiceScarf|ClearBody|DracoMeteor,Thunderbolt,Uturn,ShadowBall|Timid|2,,,32,,32||||50|]Garchomp||Leftovers|RoughSkin|StealthRock,ScaleShot,Earthquake,SwordsDance|Jolly|,32,,,2,32||||50|]Kingambit||BlackGlasses|SupremeOverlord|SuckerPunch,KowtowCleave,IronHead,SwordsDance|Adamant|,32,,,2,32||||50|]Primarina||MysticWater|Torrent|Moonblast,SparklingAria,CalmMind,DrainingKiss|Modest|32,,,32,2,||||50|]Glimmora||FocusSash|ToxicDebris|StealthRock,PowerGem,EarthPower,MortalSpin|Timid|,,,32,,32||||50|\"}",
+    ">p1 team 1, 3, 2",
+    ">p2 team 1, 4, 5",
+    ">p1 move earthquake",
+    ">p2 move makeitrain",
+    ">p2 switch 3",
+    ">p1 switch 2",
+    ">p2 move moonblast",
+    ">p1 switch 3",
+    ">p2 move moonblast",
+    ">p1 switch 2",
+    ">p1 move earthquake",
+    ">p2 move moonblast",
+    ">p1 switch 3",
+    ">p1 move uturn",
+    ">p2 move moonblast"
+  ],
   "log": [
     "|init|battle",
     "|gametype|singles",
@@ -126,6 +150,7 @@
     "|",
     "|win|GLM 5.3 Flash"
   ],
+  "reasoning_traces": 3,
   "decisions": [
     {
       "turn": 0,
@@ -138,12 +163,17 @@
       },
       "source": "model",
       "thought": "Opponent: dragon-heavy team (Garchomp, Dragapult, Hydreigon, Kommo-o) plus Gyarados and Sylveon. Bring Gholdengo (Good as Gold blocks status, hits dragons), Kingambit (Sucker Punch vs Dragapult/Hydreigon, beats Sylveon), Primarina (resists Dark/Dragon, handles Garchomp/Gyarados). Lead Gholdengo, Nasty Plot early, watch for Dragapult speed.",
-      "hidden_reasoning": "Bring Gholdengo, Kingambit, Primarina? Opponent has dragons/fairy. Gholdengo blocks status, Kingambit strong vs Sylveon/Hydreigon. Primarina handles Garchomp/Gyarados. Lead Gholdengo.",
       "note": "",
       "tokens": 1994,
       "latency_ms": 1488,
       "cost_usd": 0.00036315,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1811,
+      "completion_tokens": 183,
+      "reasoning_tokens": 55,
+      "finish_reason": "stop",
+      "upstream": "Parasail"
     },
     {
       "turn": 0,
@@ -156,12 +186,16 @@
       },
       "source": "model",
       "thought": "Lead: 35% BRING: garchomp, 32% BRING: dragapult, 20% BRING: hydreigon\nPick 2: 38% BRING: hydreigon, 37% BRING: dragapult, 10% BRING: gyarados\nPick 3: 69% BRING: dragapult, 11% BRING: kommoo, 10% BRING: gyarados",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 5413,
       "latency_ms": 5073,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 5413,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -174,12 +208,17 @@
       },
       "source": "model",
       "thought": "Lead Gholdengo vs Garchomp. Make It Rain likely OHKOs Garchomp (weak to Steel); risk is Garchomp outspeeding with EQ. Worth the gamble—Life Orb boosted 120 BP Steel vs 4x weakness. After SpA drop, switch to Primarina or use Shadow Ball. Expect their other picks: Dragapult/Hydreigon likely; Kingambit handles those.",
-      "hidden_reasoning": "Gholdengo vs Garchomp: Make It Rain likely OHKOs or near. Garchomp may EQ. Gholdengo immune to EQ? No—Ground hits Steel/Ghost normally. Garchomp EQ strong. But Make It Rain likely KOs first if we outspeed... speed uncertain. Risky but worth it.",
       "note": "",
       "tokens": 2131,
       "latency_ms": 1935,
       "cost_usd": 0.00038055,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1957,
+      "completion_tokens": 174,
+      "reasoning_tokens": 68,
+      "finish_reason": "stop",
+      "upstream": "Parasail"
     },
     {
       "turn": 1,
@@ -192,7 +231,6 @@
       },
       "source": "model",
       "thought": "59% MOVE: earthquake, 29% MOVE: stealthrock, 4% MOVE: dragontail",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1849,
       "latency_ms": 1942,
@@ -204,7 +242,12 @@
         "MOVE: stoneedge": 0.0107,
         "SWITCH: hydreigon": 0.0377,
         "SWITCH: dragapult": 0.0299
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1849,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -217,12 +260,17 @@
       },
       "source": "model",
       "thought": "Gholdengo fainted to Garchomp EQ. Garchomp at 7% with Life Orb recoil risk. Bring Primarina: takes neutral EQ, outpaces? Garchomp faster, but 7% Garchomp likely dies to recoil or one Sparkling Aria. Kingambit saved for Dragapult/Hydreigon/Sylveon. Their other 2 picks unknown from dragapult/hydreigon/kommoo/gyarados/sylveon.",
-      "hidden_reasoning": "Garchomp at 7%, EQ next. Primarina resists? No—Ground neutral vs Water. Kingambit resists? No, Ground neutral vs Steel... Kingambit Dark/Steel: Ground hits Steel super effective? Ground is SE vs Steel, neutral vs Dark → 2x. Primarina takes neutral. Send Primarina; Garchomp likely dies to recoil? It's at 7%, may just EQ. Primarina can tank and KO with Sparkling Aria.",
       "note": "",
       "tokens": 2207,
       "latency_ms": 2412,
       "cost_usd": 0.00041015,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1981,
+      "completion_tokens": 226,
+      "reasoning_tokens": 105,
+      "finish_reason": "stop",
+      "upstream": "Parasail"
     },
     {
       "turn": 2,
@@ -235,7 +283,6 @@
       },
       "source": "model",
       "thought": "42% SWITCH: hydreigon, 29% SWITCH: dragapult, 10% MOVE: earthquake",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2092,
       "latency_ms": 723,
@@ -247,7 +294,12 @@
         "MOVE: stoneedge": 0.0608,
         "SWITCH: hydreigon": 0.4178,
         "SWITCH: dragapult": 0.2931
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2092,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -260,12 +312,17 @@
       },
       "source": "model",
       "thought": "Garchomp at 7% with Life Orb recoil—any attack kills it. Moonblast KOs it. Then 2 unseen picks from Dragapult/Hydreigon/Kommo-o/Gyarados/Sylveon. Kingambit saved for Dragapult/Hydreigon (Sucker Punch) and Sylveon. Primarina handles Gyarados/Kommo-o. Watch Dragapult speed (up to 213) vs Kingambit 102.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2322,
       "latency_ms": 1672,
       "cost_usd": 0.0003889,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2206,
+      "completion_tokens": 116,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop",
+      "upstream": "Parasail"
     },
     {
       "turn": 3,
@@ -278,7 +335,6 @@
       },
       "source": "model",
       "thought": "87% SWITCH: dragapult, 6% MOVE: stealthrock, 3% MOVE: uturn",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2134,
       "latency_ms": 754,
@@ -290,7 +346,12 @@
         "MOVE: stealthrock": 0.0552,
         "SWITCH: garchomp": 0.0146,
         "SWITCH: dragapult": 0.869
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2134,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -303,12 +364,17 @@
       },
       "source": "model",
       "thought": "Hydreigon at 1% with Focus Sash—Moonblast KOs it. Garchomp at 7% Life Orb: any recoil or hit kills it. Remaining unseen pick: one of Dragapult/Kommo-o/Gyarados/Sylveon. Keep Kingambit fresh for Dragapult (Sucker Punch) and Sylveon; Primarina handles Kommo-o/Gyarados. Primarina is slow (80), most opponents outspeed.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2517,
       "latency_ms": 1346,
       "cost_usd": 0.00041815,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2401,
+      "completion_tokens": 116,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop",
+      "upstream": "Parasail"
     },
     {
       "turn": 3,
@@ -321,7 +387,6 @@
       },
       "source": "model",
       "thought": "69% SWITCH: garchomp, 31% SWITCH: hydreigon",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1856,
       "latency_ms": 757,
@@ -329,7 +394,12 @@
       "probabilities": {
         "SWITCH: garchomp": 0.69,
         "SWITCH: hydreigon": 0.31
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1856,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -342,7 +412,6 @@
       },
       "source": "model",
       "thought": "49% MOVE: earthquake, 22% MOVE: stoneedge, 12% MOVE: stealthrock",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2154,
       "latency_ms": 1504,
@@ -353,7 +422,12 @@
         "MOVE: stealthrock": 0.1249,
         "MOVE: stoneedge": 0.2245,
         "SWITCH: hydreigon": 0.0404
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2154,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -366,12 +440,17 @@
       },
       "source": "model",
       "thought": "Garchomp at 7% with Life Orb—Moonblast KOs it. Hydreigon at 1% with Focus Sash: any hit breaks sash, then it likely dies to recoil/next hit; Primarina Moonblast KOs after sash. Last unseen pick was Dragapult (fainted), so their 3 are Garchomp/Hydreigon/Dragapult. After Garchomp, sweep with Primarina/Kingambit; watch Hydreigon's speed vs Primarina.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2677,
       "latency_ms": 1533,
       "cost_usd": 0.000446,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2550,
+      "completion_tokens": 127,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop",
+      "upstream": "Parasail"
     },
     {
       "turn": 4,
@@ -384,7 +463,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -402,12 +480,17 @@
       },
       "source": "model",
       "thought": "Hydreigon at 1% with Focus Sash—any hit breaks sash but KOs it (Moonblast 4x). Primarina at 18% HP; Hydreigon outspeeds and could KO. Moonblast kills it now, ending the battle since all 3 opponents fainted. Win condition: just attack.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2673,
       "latency_ms": 1139,
       "cost_usd": 0.0004321,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2584,
+      "completion_tokens": 89,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop",
+      "upstream": "Parasail"
     },
     {
       "turn": 5,
@@ -420,7 +503,6 @@
       },
       "source": "model",
       "thought": "62% MOVE: uturn, 19% MOVE: dragontail, 14% MOVE: stealthrock",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2167,
       "latency_ms": 1360,
@@ -430,7 +512,12 @@
         "MOVE: dragontail": 0.1852,
         "MOVE: earthquake": 0.0577,
         "MOVE: stealthrock": 0.1396
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2167,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     }
   ]
 }

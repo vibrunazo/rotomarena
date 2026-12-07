@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c5",
   "date": "20261013",
+  "status": "rated",
+  "rules_hash": "bc82c6b805670a4aba4429805646d85aba65a722535f2364b4556863a2eebe03",
+  "tags": [],
   "players": [
     {
       "config_id": "solar_decide_flash",
@@ -38,6 +41,38 @@
   "turns": 11,
   "duration_seconds": 15.86,
   "void_reason": null,
+  "seed": "sodium,bfd38335cce80da296d9fe6c1393aee6",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,bfd38335cce80da296d9fe6c1393aee6\"}",
+    ">player p1 {\"name\":\"Solar Decide\",\"team\":\"Rotom||Abomasite|Levitate|ElectricTerrain,RisingVoltage,WillOWisp,VoltSwitch|Adamant|,,,32,2,32|N|||50|]Tauros|TaurosPaldeaBlaze|ChoiceScarf|Intimidate|GigaImpact,RagingBull,Trailblaze,Overheat|Adamant|,,,32,2,32|M|||50|]Bastiodon||Absolite|Sturdy|GuardSplit,StealthRock,IronDefense,StoneEdge|Careful|,,,32,2,32||||50|]Blaziken||Blazikenite|Blaze|BlastBurn,Overheat,Substitute,GigaImpact|Careful|,,,32,2,32||||50|]Excadrill||Skarmorite|SandRush|HighHorsepower,StealthRock,Bulldoze,Earthquake|Careful|,,,32,2,32||||50|]Audino||Leftovers|Healer|AllySwitch,HealPulse,SkillSwap,HelpingHand|Careful|,,,32,2,32||||50|\"}",
+    ">player p2 {\"name\":\"PokeChamp\",\"team\":\"Rotom||Abomasite|Levitate|ElectricTerrain,RisingVoltage,WillOWisp,VoltSwitch|Adamant|,,,32,2,32|N|||50|]Tauros|TaurosPaldeaBlaze|ChoiceScarf|Intimidate|GigaImpact,RagingBull,Trailblaze,Overheat|Adamant|,,,32,2,32|M|||50|]Bastiodon||Absolite|Sturdy|GuardSplit,StealthRock,IronDefense,StoneEdge|Careful|,,,32,2,32||||50|]Blaziken||Blazikenite|Blaze|BlastBurn,Overheat,Substitute,GigaImpact|Careful|,,,32,2,32||||50|]Excadrill||Skarmorite|SandRush|HighHorsepower,StealthRock,Bulldoze,Earthquake|Careful|,,,32,2,32||||50|]Audino||Leftovers|Healer|AllySwitch,HealPulse,SkillSwap,HelpingHand|Careful|,,,32,2,32||||50|\"}",
+    ">p1 team 1, 4, 2",
+    ">p2 team 5, 4, 2",
+    ">p1 switch 2",
+    ">p2 switch 2",
+    ">p1 move blastburn mega",
+    ">p2 move gigaimpact mega",
+    ">p1 move recharge",
+    ">p2 move recharge",
+    ">p1 switch 2",
+    ">p2 move blastburn",
+    ">p1 switch 2",
+    ">p2 move blastburn",
+    ">p1 switch 2",
+    ">p1 switch 3",
+    ">p2 move recharge",
+    ">p1 switch 3",
+    ">p2 move blastburn",
+    ">p1 switch 3",
+    ">p1 move trailblaze",
+    ">p2 move recharge",
+    ">p1 move trailblaze",
+    ">p2 move blastburn",
+    ">p1 move trailblaze",
+    ">p2 move recharge",
+    ">p1 move trailblaze",
+    ">p2 move blastburn"
+  ],
   "log": [
     "|init|battle",
     "|gametype|singles",
@@ -190,6 +225,7 @@
     "|",
     "|win|PokéChamp"
   ],
+  "reasoning_traces": 0,
   "decisions": [
     {
       "turn": 0,
@@ -202,7 +238,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -220,12 +255,16 @@
       },
       "source": "model",
       "thought": "Lead: 43% BRING: rotom, 33% BRING: blaziken, 10% BRING: audino\nPick 2: 44% BRING: blaziken, 34% BRING: taurospaldeablaze, 10% BRING: audino\nPick 3: 55% BRING: taurospaldeablaze, 18% BRING: bastiodon, 16% BRING: excadrill",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 6555,
       "latency_ms": 4844,
       "cost_usd": 0.00032774999999999997,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 6555,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -238,7 +277,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -256,7 +294,6 @@
       },
       "source": "model",
       "thought": "45% SWITCH: blaziken, 27% MOVE: electricterrain, 11% MOVE: risingvoltage",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2286,
       "latency_ms": 1858,
@@ -268,7 +305,12 @@
         "MOVE: willowisp": 0.036834,
         "SWITCH: blaziken": 0.44873,
         "SWITCH: taurospaldeablaze": 0.100125
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2286,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -281,7 +323,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -299,7 +340,6 @@
       },
       "source": "model",
       "thought": "73% MOVE: blastburn [MEGA], 16% MOVE: blastburn, 2% MOVE: gigaimpact",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2674,
       "latency_ms": 1569,
@@ -315,7 +355,12 @@
         "MOVE: substitute [MEGA]": 0.00919,
         "SWITCH: rotom": 0.013372,
         "SWITCH: taurospaldeablaze": 0.019456
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2674,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -328,7 +373,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -346,7 +390,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -364,7 +407,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -382,7 +424,6 @@
       },
       "source": "model",
       "thought": "62% SWITCH: rotom, 18% SWITCH: taurospaldeablaze, 12% MOVE: blastburn",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2589,
       "latency_ms": 1687,
@@ -394,7 +435,12 @@
         "MOVE: substitute": 0.034955,
         "SWITCH: rotom": 0.619591,
         "SWITCH: taurospaldeablaze": 0.177516
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2589,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -407,7 +453,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -425,7 +470,6 @@
       },
       "source": "model",
       "thought": "60% SWITCH: blazikenmega, 22% SWITCH: taurospaldeablaze, 8% MOVE: electricterrain",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2617,
       "latency_ms": 1535,
@@ -437,7 +481,12 @@
         "MOVE: willowisp": 0.020496,
         "SWITCH: blazikenmega": 0.598988,
         "SWITCH: taurospaldeablaze": 0.220356
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2617,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -450,7 +499,6 @@
       },
       "source": "model",
       "thought": "71% SWITCH: rotom, 29% SWITCH: taurospaldeablaze",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2349,
       "latency_ms": 958,
@@ -458,7 +506,12 @@
       "probabilities": {
         "SWITCH: rotom": 0.705785,
         "SWITCH: taurospaldeablaze": 0.294215
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2349,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 6,
@@ -471,7 +524,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -489,7 +541,6 @@
       },
       "source": "model",
       "thought": "88% SWITCH: taurospaldeablaze, 7% MOVE: electricterrain, 3% MOVE: risingvoltage",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2643,
       "latency_ms": 902,
@@ -500,7 +551,12 @@
         "MOVE: voltswitch": 0.011067,
         "MOVE: willowisp": 0.011067,
         "SWITCH: taurospaldeablaze": 0.879153
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2643,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 7,
@@ -513,7 +569,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -531,7 +586,6 @@
       },
       "source": "model",
       "thought": "83% SWITCH: rotom, 9% MOVE: gigaimpact, 3% MOVE: ragingbull",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2759,
       "latency_ms": 1525,
@@ -542,7 +596,12 @@
         "MOVE: ragingbull": 0.032336,
         "MOVE: trailblaze": 0.032336,
         "SWITCH: rotom": 0.833951
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2759,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 7,
@@ -555,7 +614,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -573,7 +631,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -591,7 +648,6 @@
       },
       "source": "model",
       "thought": "39% MOVE: trailblaze, 24% MOVE: gigaimpact, 24% MOVE: ragingbull",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2804,
       "latency_ms": 926,
@@ -601,7 +657,12 @@
         "MOVE: overheat": 0.142537,
         "MOVE: ragingbull": 0.235004,
         "MOVE: trailblaze": 0.387456
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2804,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 9,
@@ -614,7 +675,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -632,7 +692,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -650,7 +709,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -668,7 +726,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -686,7 +743,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -704,7 +760,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,

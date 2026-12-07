@@ -1,0 +1,11 @@
+---
+// The main leaderboard's benchmark card; each other board has its own at /methods/<board>/.
+import Base from '../../layouts/Base.astro';
+import MethodsCard from '../../components/MethodsCard.astro';
+import { mainBoard } from '../../lib/data';
+---
+<Base title="Methods" description="The exact rules, settings and scoring of RotomArena's main benchmark, generated from its stored rules and data.">
+  <p class="eyebrow">Benchmark card</p>
+  <h1>Methods</h1>
+  <MethodsCard board={mainBoard} />
+</Base>

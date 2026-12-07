@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c5",
   "date": "20261014",
+  "status": "rated",
+  "rules_hash": "2242ef916d73a99e8ae697fe891ddf632ce90d73a0c13af96ba21618d0dc3a4d",
+  "tags": [],
   "players": [
     {
       "config_id": "muse_spark_1_3",
@@ -38,6 +41,29 @@
   "turns": 6,
   "duration_seconds": 117.16,
   "void_reason": null,
+  "seed": "sodium,5e6d5dbbfc1dbdc5afd83111098dfe70",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,5e6d5dbbfc1dbdc5afd83111098dfe70\"}",
+    ">player p1 {\"name\":\"Muse Spark 1.3\",\"team\":\"Dragapult||LifeOrb|Infiltrator|DracoMeteor,ShadowBall,Flamethrower,Uturn|Timid|2,,,32,,32||||50|]Gholdengo||ChoiceScarf|GoodasGold|MakeItRain,ShadowBall,FocusBlast,Trick|Timid|2,,,32,,32|N|||50|]Incineroar||LumBerry|Intimidate|FakeOut,FlareBlitz,DarkestLariat,PartingShot|Careful|32,2,,,32,||||50|]Garganacl||Leftovers|PurifyingSalt|SaltCure,Recover,IronDefense,BodyPress|Impish|32,,32,,2,||||50|]Dragonite||Dragoninite|Multiscale|DragonDance,DragonClaw,Earthquake,ExtremeSpeed|Jolly|2,32,,,,32||||50|]Azumarill||SitrusBerry|HugePower|BellyDrum,AquaJet,PlayRough,Liquidation|Adamant|32,32,,,2,||||50|\"}",
+    ">player p2 {\"name\":\"MS Decision 1\",\"team\":\"Dragapult||LifeOrb|Infiltrator|DragonDance,Hex,ShadowBall,Uturn|Jolly|,32,,,2,32||||50|]Garchomp||Garchompite|RoughSkin|Earthquake,SwordsDance,StompingTantrum,Spikes|Adamant|,32,,,2,32||||50|]Gholdengo||Gengarite|GoodasGold|ShadowBall,FlashCannon,NastyPlot,IronHead|Modest|,,,32,2,32|N|||50|]Scizor||Leftovers|Technician|BulletPunch,Uturn,XScissor,KnockOff|Adamant|,32,,,2,32||||50|]Greninja||MysticWater|Protean|HydroPump,Uturn,FlipTurn,NightSlash|Jolly|,,,32,2,32||||50|]Palafin||FocusSash|ZerotoHero|FlipTurn,AquaJet,AquaTail,Boomburst|Adamant|,32,,,2,32||||50|\"}",
+    ">p1 team 1, 3, 5",
+    ">p2 team 2, 3, 1",
+    ">p1 move uturn",
+    ">p2 move earthquake mega",
+    ">p1 switch 3",
+    ">p1 move dragondance",
+    ">p2 move earthquake",
+    ">p1 move dragondance",
+    ">p2 move earthquake",
+    ">p1 move dragonclaw",
+    ">p2 move swordsdance",
+    ">p2 switch 3",
+    ">p1 move dragonclaw",
+    ">p2 move dragondance",
+    ">p2 switch 2",
+    ">p1 move earthquake",
+    ">p2 move nastyplot"
+  ],
   "log": [
     "|init|battle",
     "|gametype|singles",
@@ -127,6 +153,7 @@
     "|",
     "|win|Muse Spark 1.3"
   ],
+  "reasoning_traces": 8,
   "decisions": [
     {
       "turn": 0,
@@ -139,12 +166,16 @@
       },
       "source": "model",
       "thought": "Lead: 57% BRING: garchomp, 21% BRING: dragapult, 7% BRING: greninja\nPick 2: 38% BRING: gholdengo, 29% BRING: dragapult, 20% BRING: scizor\nPick 3: 58% BRING: dragapult, 19% BRING: greninja, 19% BRING: scizor",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 5485,
       "latency_ms": 3073,
       "cost_usd": 0.00023037,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 5485,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 0,
@@ -157,12 +188,17 @@
       },
       "source": "model",
       "thought": "Plan: Lead fast Dragapult to pressure Greninja/Pult, U-turn to Incineroar. Incin pivots with Intimidate/Parting Shot for Mega Dragonite setup sweep. Expect opp Dragapult, Palafin, Scizor/Garchomp.",
-      "hidden_reasoning": "Analyzing Pokémon Showdown team preview and formatting battle decision output structure.Evaluating Mega evolution matchups and selecting three Pokémon for the team preview.",
       "note": "",
       "tokens": 3622,
       "latency_ms": 11550,
       "cost_usd": 0.0005428,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1816,
+      "completion_tokens": 1806,
+      "reasoning_tokens": 1678,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 1,
@@ -175,7 +211,6 @@
       },
       "source": "model",
       "thought": "78% MOVE: earthquake [MEGA], 9% MOVE: spikes, 6% MOVE: earthquake",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2131,
       "latency_ms": 460,
@@ -191,7 +226,12 @@
         "MOVE: swordsdance [MEGA]": 0.01108318238813923,
         "SWITCH: dragapult": 0.006722289925593527,
         "SWITCH: gholdengo": 0.003598182508492008
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2131,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -204,12 +244,17 @@
       },
       "source": "model",
       "thought": "Plan: U-turn Pult to scout Garchomp, avoid Draco into Steel switch. Pivot to Incin for Intimidate or Dnite immune to EQ. Save Mega Dnite sweep for late. Opp likely Scizor/Gholdengo/Pult left. Watch Scarf Chomp.",
-      "hidden_reasoning": "Evaluating speed advantage and move options to choose between attacking or switching against Garchomp.Assessing OHKO probability and scarf speed risk to weigh Draco Meteor against U-turn.Evaluating U-turn as a safer pivot versus Draco Meteor’s OHKO given likely opponent switch and SpA drop risk.Selecting U-turn over Draco Meteor to maintain momentum and avoid SpA drop on a likely Steel switch.",
       "note": "",
       "tokens": 4501,
       "latency_ms": 21904,
       "cost_usd": 0.0007077,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1925,
+      "completion_tokens": 2576,
+      "reasoning_tokens": 2389,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 1,
@@ -222,12 +267,17 @@
       },
       "source": "model",
       "thought": "Mega Garchomp revealed, slow but strong. Switch Dragonite immune to EQ, Multiscale tanks Dragon. Save Incineroar Intimidate for Palafin/Scizor later. Plan: threaten Chomp with Dragon Claw, then Mega evolve and Dragon Dance sweep.",
-      "hidden_reasoning": "Evaluating switch options after U-turn against Mega Garchomp by comparing type matchups and move threats.Comparing Incineroar and Dragonite switch options against Mega Garchomp by weighing Ground immunity and Intimidate versus Multiscale.Selecting Dragonite for Earthquake immunity and Multiscale over Incineroar's Intimidate to safely absorb Garchomp's likely attack.",
       "note": "",
       "tokens": 3903,
       "latency_ms": 16371,
       "cost_usd": 0.0005929,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1877,
+      "completion_tokens": 2026,
+      "reasoning_tokens": 1852,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 2,
@@ -240,7 +290,6 @@
       },
       "source": "model",
       "thought": "45% MOVE: earthquake, 27% MOVE: swordsdance, 10% MOVE: spikes",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2082,
       "latency_ms": 460,
@@ -252,7 +301,12 @@
         "MOVE: swordsdance": 0.2702100355958412,
         "SWITCH: dragapult": 0.09940471689391363,
         "SWITCH: gholdengo": 0.05320751076616201
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2082,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -265,12 +319,17 @@
       },
       "source": "model",
       "thought": "Plan: Mega Chomp EQ immune, Multiscale intact gives free setup. Delay Mega to keep Multiscale this turn, Mega next turn to sweep. DD now tanks Dragon/Rock halved. Keep Incineroar Intimidate for Palafin/Scizor later, Pult revenge.",
-      "hidden_reasoning": "Evaluating Mega Dragonite stats and speed matchup against Mega Garchomp under Champions singles rules.Comparing Dragon Dance versus immediate Dragon Claw damage and KO thresholds against Mega Garchomp.Evaluating Mega evolution timing and type matchups against potential Steel-type switches.",
       "note": "",
       "tokens": 4342,
       "latency_ms": 25515,
       "cost_usd": 0.000620138,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2121,
+      "completion_tokens": 2221,
+      "reasoning_tokens": 2069,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 3,
@@ -283,7 +342,6 @@
       },
       "source": "model",
       "thought": "32% MOVE: earthquake, 32% MOVE: swordsdance, 17% SWITCH: dragapult",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2160,
       "latency_ms": 454,
@@ -295,7 +353,12 @@
         "MOVE: swordsdance": 0.3237760411319732,
         "SWITCH: dragapult": 0.1733048262965233,
         "SWITCH: gholdengo": 0.056263839462276505
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2160,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -308,12 +371,17 @@
       },
       "source": "model",
       "thought": "Plan: Immune to EQ, Multiscale intact, get to +2 before Mega to keep damage halve. Mega next turn to sweep. Save Incineroar Intimidate for Palafin/Scizor, Pult to revenge. Expect Dragon/Rock from Mega Chomp now.",
-      "hidden_reasoning": "Evaluating Mega evolution timing and ability change for Dragonite versus Mega Garchomp under speed and Multiscale constraints.Balancing a second Dragon Dance against Mega evolution to preserve Multiscale before attacking.",
       "note": "",
       "tokens": 3607,
       "latency_ms": 12908,
       "cost_usd": 0.000461538,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2237,
+      "completion_tokens": 1370,
+      "reasoning_tokens": 1236,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 4,
@@ -326,7 +394,6 @@
       },
       "source": "model",
       "thought": "33% MOVE: swordsdance, 25% MOVE: earthquake, 20% SWITCH: dragapult",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2206,
       "latency_ms": 439,
@@ -338,7 +405,12 @@
         "MOVE: swordsdance": 0.32698836459352026,
         "SWITCH: dragapult": 0.19832846849526295,
         "SWITCH: gholdengo": 0.06438781896876324
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2206,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -351,12 +423,17 @@
       },
       "source": "model",
       "thought": "Plan: Stay non-Mega to keep Multiscale halving damage. At +2 Atk/Spe Dragon Claw KOs 80% Mega Chomp. Keep Mega for later sweep. Save Incineroar Intimidate for Palafin/Scizor, Pult to revenge fast threats.",
-      "hidden_reasoning": "Evaluating Pokemon battle matchup and move effectiveness with uncertain Mega Dragonite stats and ability.Comparing Dragon Claw versus Earthquake against the Dragon/Ground type while weighing Mega evolution against preserving Multiscale.",
       "note": "",
       "tokens": 3464,
       "latency_ms": 11558,
       "cost_usd": 0.000427838,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2288,
+      "completion_tokens": 1176,
+      "reasoning_tokens": 1041,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 4,
@@ -369,7 +446,6 @@
       },
       "source": "model",
       "thought": "56% SWITCH: dragapult, 44% SWITCH: gholdengo",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1919,
       "latency_ms": 432,
@@ -377,7 +453,12 @@
       "probabilities": {
         "SWITCH: dragapult": 0.5621765155565327,
         "SWITCH: gholdengo": 0.4378234844434674
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1919,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -390,7 +471,6 @@
       },
       "source": "model",
       "thought": "69% MOVE: dragondance, 15% MOVE: shadowball, 6% SWITCH: gholdengo",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2230,
       "latency_ms": 477,
@@ -401,7 +481,12 @@
         "MOVE: shadowball": 0.1533913980468728,
         "MOVE: uturn": 0.05642954179398983,
         "SWITCH: gholdengo": 0.06394304799112939
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2230,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -414,12 +499,17 @@
       },
       "source": "model",
       "thought": "Plan: At +2/+2 outspeed Pult and OHKO with Dragon Claw. Stay non-Mega to keep Multiscale intact for last foe. Save Mega, Incineroar Intimidate, and Pult revenge for Gholdengo/Scizor/Greninja/Palafin.",
-      "hidden_reasoning": "Evaluating a +2 Dragonite vs Dragapult damage calculation and Mega evolution viability for a KO.Confirming the OHKO and choosing to retain Multiscale by not Mega evolving.",
       "note": "",
       "tokens": 3418,
       "latency_ms": 8550,
       "cost_usd": 0.00031373,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2459,
+      "completion_tokens": 959,
+      "reasoning_tokens": 826,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 5,
@@ -432,7 +522,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -450,7 +539,6 @@
       },
       "source": "model",
       "thought": "48% MOVE: nastyplot, 42% MOVE: shadowball, 5% MOVE: flashcannon",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2210,
       "latency_ms": 538,
@@ -460,7 +548,12 @@
         "MOVE: ironhead": 0.04469893539853057,
         "MOVE: nastyplot": 0.4805588438731773,
         "MOVE: shadowball": 0.4240916912277132
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2210,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 6,
@@ -473,12 +566,17 @@
       },
       "source": "model",
       "thought": "Plan: At +2/+2 Earthquake 2x vs Gholdengo should OHKO. Stay non-Mega to keep Multiscale halving any survival hit. Save Mega, Incineroar, Pult for endgame.",
-      "hidden_reasoning": "Evaluating Pokemon type matchups and Mega evolution decision for Dragonite against Gholdengo.",
       "note": "",
       "tokens": 3194,
       "latency_ms": 8327,
       "cost_usd": 0.000350538,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2521,
+      "completion_tokens": 673,
+      "reasoning_tokens": 579,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     }
   ]
 }

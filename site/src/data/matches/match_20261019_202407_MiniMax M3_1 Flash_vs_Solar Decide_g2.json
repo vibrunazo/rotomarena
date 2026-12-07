@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c5",
   "date": "20261019",
+  "status": "rated",
+  "rules_hash": "2242ef916d73a99e8ae697fe891ddf632ce90d73a0c13af96ba21618d0dc3a4d",
+  "tags": [],
   "players": [
     {
       "config_id": "minimax_m3_1_flash",
@@ -38,6 +41,28 @@
   "turns": 6,
   "duration_seconds": 19.07,
   "void_reason": null,
+  "seed": "sodium,c11e8162424869412a435e89dd13cb4f",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,c11e8162424869412a435e89dd13cb4f\"}",
+    ">player p1 {\"name\":\"MiniMax M3.1 Flash\",\"team\":\"Rotom|RotomWash|Magnet|Levitate|Thunderbolt,HydroPump,WillOWisp,VoltSwitch|Timid|,,,32,2,32|N|||50|]Gholdengo||ChoiceScarf|GoodasGold|MakeItRain,ShadowBall,FocusBlast,Trick|Timid|,,,32,2,32|N|||50|]Kingambit||Leftovers|Defiant|SwordsDance,FoulPlay,IronHead,SuckerPunch|Adamant|,32,,,2,32||||50|]Arcanine|ArcanineHisui|MuscleBand|Intimidate|FlareBlitz,ExtremeSpeed,WillOWisp,MorningSun|Jolly|,32,,,2,32||||50|]Annihilape||BlackBelt|VitalSpirit|BulkUp,DrainPunch,RageFist,ShadowPunch|Jolly|,32,,2,,32||||50|]Hatterene||TwistedSpoon|MagicBounce|TrickRoom,DazzlingGleam,Psychic,HealingWish|Timid|32,,,2,32,|F|||50|\"}",
+    ">player p2 {\"name\":\"Solar Decide\",\"team\":\"Rotom||Abomasite|Levitate|VoltSwitch,RisingVoltage,Poltergeist,WillOWisp|Adamant|,,,32,2,32|N|||50|]Tauros|TaurosPaldeaBlaze|FocusSash|Intimidate|GigaImpact,RagingBull,Reversal,Overheat|Adamant|,,,32,2,32|M|||50|]Delphox||Delphoxite|Blaze|CalmMind,Hex,Overheat,MysticalFire|Careful|,,,32,2,32||||50|]Blaziken||Blazikenite|Blaze|BlastBurn,Overheat,Reversal,GigaImpact|Careful|,,,32,2,32||||50|]Sceptile||Sceptilite|Overgrow|FrenzyPlant,Trailblaze,WorrySeed,Endure|Careful|,,,32,2,32||||50|]Garchomp||Lopunnite|SandVeil|StoneEdge,Sandstorm,StealthRock,Spikes|Careful|,,,32,2,32||||50|\"}",
+    ">p1 team 2, 3, 4",
+    ">p2 team 1, 6, 2",
+    ">p1 move shadowball",
+    ">p2 move poltergeist",
+    ">p2 switch 2",
+    ">p1 move shadowball",
+    ">p2 switch 3",
+    ">p1 move shadowball",
+    ">p2 switch 3",
+    ">p1 move shadowball",
+    ">p2 switch 3",
+    ">p2 switch 3",
+    ">p1 move shadowball",
+    ">p2 move stoneedge",
+    ">p1 move shadowball",
+    ">p2 move stoneedge"
+  ],
   "log": [
     "|init|battle",
     "|gametype|singles",
@@ -122,6 +147,7 @@
     "|",
     "|win|MiniMax M3.1 Flash"
   ],
+  "reasoning_traces": 7,
   "decisions": [
     {
       "turn": 0,
@@ -134,12 +160,16 @@
       },
       "source": "model",
       "thought": "Lead: 39% BRING: garchomp, 39% BRING: rotom, 14% BRING: blaziken\nPick 2: 40% BRING: garchomp, 24% BRING: blaziken, 21% BRING: taurospaldeablaze\nPick 3: 38% BRING: taurospaldeablaze, 33% BRING: blaziken, 18% BRING: delphox",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 6450,
       "latency_ms": 4021,
       "cost_usd": 0.0003225,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 6450,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 0,
@@ -152,12 +182,17 @@
       },
       "source": "model",
       "thought": "I’ll lead Gholdengo to test speed and resist the opponent’s special attackers, with Kingambit and Arcanine-Hisu as physical backups and Intimidate. Garchomp is the likely immediate threat; avoid giving Rotom-Wash unnecessary Ground exposure. Watch for Speed Boost Blaziken and Trick on Gholdengo.",
-      "hidden_reasoning": "We need choose team. Opponent fire-heavy, Garchomp, Rotom. Rotomwash perhaps vulnerable physical Garchomp, but thunderbolt. Gholdengo scarf. Kingambit. Arcanine better than Rotom? Lead Gholdengo to scout. Team Gholdengo Kingambit Arcanine likely. But Garchomp ground threatens Rotom irrelevant. Gholdengo can make rain but fire disadvantage. Garchomp perhaps. Could use Hatterene trick room bad. Annihilape perhaps useful versus Garchomp, but fire weaknesses? Annihilape immune fighting, not fire. Gholdengo excellent special. Arcanine physical and intimidate. Team Gholdengo, Kingambit, Arcanine. Lead Gholdengo scarf to outspeed most and threaten. Blaziken could speed. Gholdengo.",
       "note": "",
       "tokens": 2258,
       "latency_ms": 4309,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1987,
+      "completion_tokens": 271,
+      "reasoning_tokens": 174,
+      "finish_reason": "stop",
+      "upstream": "Minimax"
     },
     {
       "turn": 1,
@@ -170,7 +205,6 @@
       },
       "source": "model",
       "thought": "44% MOVE: poltergeist, 18% SWITCH: garchomp, 16% MOVE: voltswitch",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2182,
       "latency_ms": 1532,
@@ -182,7 +216,12 @@
         "MOVE: willowisp": 0.0465,
         "SWITCH: garchomp": 0.183913,
         "SWITCH: taurospaldeablaze": 0.067658
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2182,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -195,12 +234,17 @@
       },
       "source": "model",
       "thought": "Use Shadow Ball now: Rotom is weak to Ghost and Gholdengo is faster than Rotom’s minimum Speed. It deals reliable super-effective damage and may lower Rotom’s Sp. Def, limiting its special attacks. Keep the Choice Scarf; preserve Kingambit and Arcanine for the likely physical threats.",
-      "hidden_reasoning": "We need choose. Shadowball obvious. Scarf locks move. Could trick scarf useful but Rotom unknown item. Shadow damage, likely survive. Make rain irrelevant. Use shadowball. Notes &lt;=60.",
       "note": "",
       "tokens": 2219,
       "latency_ms": 2443,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2091,
+      "completion_tokens": 128,
+      "reasoning_tokens": 45,
+      "finish_reason": "stop",
+      "upstream": "Minimax"
     },
     {
       "turn": 1,
@@ -213,7 +257,6 @@
       },
       "source": "model",
       "thought": "73% SWITCH: garchomp, 27% SWITCH: taurospaldeablaze",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1878,
       "latency_ms": 1549,
@@ -221,7 +264,12 @@
       "probabilities": {
         "SWITCH: garchomp": 0.731059,
         "SWITCH: taurospaldeablaze": 0.268941
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1878,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -234,7 +282,6 @@
       },
       "source": "model",
       "thought": "86% SWITCH: taurospaldeablaze, 8% MOVE: stoneedge, 3% MOVE: sandstorm",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2180,
       "latency_ms": 1320,
@@ -245,7 +292,12 @@
         "MOVE: stealthrock": 0.012273,
         "MOVE: stoneedge": 0.08003,
         "SWITCH: taurospaldeablaze": 0.860399
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2180,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -258,12 +310,17 @@
       },
       "source": "model",
       "thought": "Rotom is gone and Garchomp is now the immediate target. Continue Shadow Ball to test its Speed, ability, and damage; Gholdengo’s Scarf and Special bulk should pressure it. If Garchomp outspeeds or resists strongly, pivot into Kingambit and use Sucker Punch against physical threats.",
-      "hidden_reasoning": "We need decide. Gholdengo scarf locked shadowball. Garchomp threatens, special neutral but physical. Shadowball likely okay, need know speed/ability. Could switch but loses momentum. Use SB. Notes under 60.",
       "note": "",
       "tokens": 2318,
       "latency_ms": 2091,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2186,
+      "completion_tokens": 132,
+      "reasoning_tokens": 49,
+      "finish_reason": "stop",
+      "upstream": "Minimax"
     },
     {
       "turn": 3,
@@ -276,7 +333,6 @@
       },
       "source": "model",
       "thought": "81% SWITCH: garchomp, 7% MOVE: gigaimpact, 7% MOVE: reversal",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2296,
       "latency_ms": 882,
@@ -287,7 +343,12 @@
         "MOVE: ragingbull": 0.027761,
         "MOVE: reversal": 0.066595,
         "SWITCH: garchomp": 0.811289
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2296,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -300,12 +361,17 @@
       },
       "source": "model",
       "thought": "Tauros is weakened and nearly defeated, so finish it with Shadow Ball before it can retaliate. Preserve Kingambit and Arcanine-Hisu for Garchomp and the two unseen fire attackers. Gholdengo’s Scarf should let it outspeed Tauros unless Tauros is unusually fast.",
-      "hidden_reasoning": "We need choose. Tauros at 36, likely kill with shadowball. But Scarf locks. Garchomp bench. Shadowball neutral against fighting/fire and likely enough? Tauros spdef 81-134, 80 BP special, Gholdengo 185. Rough estimate damage: 42*80*185/ (2*maybe 105)+2 = 1480, 81% of min. Could OHKO depending def/spdef actual, but at 36 yes. Use.",
       "note": "",
       "tokens": 2567,
       "latency_ms": 2615,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2381,
+      "completion_tokens": 186,
+      "reasoning_tokens": 106,
+      "finish_reason": "stop",
+      "upstream": "Minimax"
     },
     {
       "turn": 4,
@@ -318,7 +384,6 @@
       },
       "source": "model",
       "thought": "41% SWITCH: taurospaldeablaze, 19% MOVE: stoneedge, 15% MOVE: sandstorm",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2300,
       "latency_ms": 888,
@@ -329,7 +394,12 @@
         "MOVE: stealthrock": 0.091776,
         "MOVE: stoneedge": 0.194289,
         "SWITCH: taurospaldeablaze": 0.41131
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2300,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -342,12 +412,17 @@
       },
       "source": "model",
       "thought": "Garchomp is the immediate threat at 55% HP; continue Shadow Ball while Gholdengo is healthy and likely fast enough. Tauros remains weakened at 36% for later cleanup. If Garchomp survives and reveals strong physical attacks, pivot to Kingambit; retain Arcanine-Hisu for Blaziken, Delphox, and Tauros.",
-      "hidden_reasoning": "We need act. Garchomp at 55, shadowball likely neutral? Ground/Dragon, super effective? Ghost neutral. Gholdengo 185 spa, likely do substantial, maybe 60% and then Garchomp attack. Choice scarf locked? Used shadowball already, can use. Tauros weakened, perhaps finish Tauros but active Garchomp. Need decide. Shadowball to Garchomp. Notes under 60 words.",
       "note": "",
       "tokens": 2610,
       "latency_ms": 2379,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2425,
+      "completion_tokens": 185,
+      "reasoning_tokens": 92,
+      "finish_reason": "stop",
+      "upstream": "Minimax"
     },
     {
       "turn": 4,
@@ -360,7 +435,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -378,7 +452,6 @@
       },
       "source": "model",
       "thought": "38% MOVE: stoneedge, 23% MOVE: stealthrock, 20% MOVE: sandstorm",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2322,
       "latency_ms": 1523,
@@ -388,7 +461,12 @@
         "MOVE: spikes": 0.180695,
         "MOVE: stealthrock": 0.232018,
         "MOVE: stoneedge": 0.382532
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2322,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -401,12 +479,17 @@
       },
       "source": "model",
       "thought": "Garchomp is the opponent’s final Pokémon and is already at 55%. Continue attacking with Gholdengo’s full-health Choice Scarf set; two Shadow Balls should secure the KO while preserving Kingambit and Arcanine-H for any remaining threats. Avoid switching, which would let Garchomp recover momentum or reveal strong physical attacks.",
-      "hidden_reasoning": "We need choose. Shadow ball likely 55 to 20ish? Do it. Concern scarf locks but okay. Need note unseen fire attackers, only 3 brought all seen? Opponent brought 3, but team preview 6, \"all have been seen\" means only these 3 in battle. Garchomp last, so kill. Shadowball perhaps two hit. Continue.",
       "note": "",
       "tokens": 2671,
       "latency_ms": 2142,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2504,
+      "completion_tokens": 167,
+      "reasoning_tokens": 80,
+      "finish_reason": "stop",
+      "upstream": "Minimax"
     },
     {
       "turn": 6,
@@ -419,7 +502,6 @@
       },
       "source": "model",
       "thought": "37% MOVE: stoneedge, 23% MOVE: sandstorm, 23% MOVE: spikes",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2367,
       "latency_ms": 1490,
@@ -429,7 +511,12 @@
         "MOVE: spikes": 0.22586,
         "MOVE: stealthrock": 0.1759,
         "MOVE: stoneedge": 0.37238
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2367,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 6,
@@ -442,12 +529,17 @@
       },
       "source": "model",
       "thought": "Gholdengo’s Choice Scarf raises its effective Speed to about 223, exceeding every possible Garchomp Speed, so Shadow Ball is safe. Garchomp is at 9% and is the opponent’s final Pokémon; finish it now while preserving Kingambit and Arcanine-H for the two unseen fire attackers.",
-      "hidden_reasoning": "We need choose shadowball likely Gholdengo scarf speed 149*1.5=223, Garchomp max169, outspeed. KO 9%. Do it. Notes max 60.",
       "note": "",
       "tokens": 2685,
       "latency_ms": 1514,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2558,
+      "completion_tokens": 127,
+      "reasoning_tokens": 43,
+      "finish_reason": "stop",
+      "upstream": "Minimax"
     }
   ]
 }

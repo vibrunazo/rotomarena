@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c5",
   "date": "20261014",
+  "status": "rated",
+  "rules_hash": "2242ef916d73a99e8ae697fe891ddf632ce90d73a0c13af96ba21618d0dc3a4d",
+  "tags": [],
   "players": [
     {
       "config_id": "gpt_6_luna",
@@ -38,6 +41,36 @@
   "turns": 9,
   "duration_seconds": 81.25,
   "void_reason": null,
+  "seed": "sodium,5b64500aa695175987231cfc1684c8ec",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,5b64500aa695175987231cfc1684c8ec\"}",
+    ">player p1 {\"name\":\"GPT-6 Luna\",\"team\":\"Dragonite||LumBerry|Multiscale|DragonDance,DragonClaw,ExtremeSpeed,Earthquake|Jolly|2,32,,,,32||||50|]Kingambit||BlackGlasses|SupremeOverlord|SwordsDance,KowtowCleave,SuckerPunch,IronHead|Adamant|32,32,,,2,||||50|]Palafin||MysticWater|ZerotoHero|FlipTurn,JetPunch,WaveCrash,CloseCombat|Jolly|2,32,,,,32||||50|]Gholdengo||Leftovers|GoodasGold|NastyPlot,MakeItRain,ShadowBall,Recover|Timid|2,,,32,,32|N|||50|]Incineroar||SitrusBerry|Intimidate|FakeOut,PartingShot,WillOWisp,FlareBlitz|Impish|32,,32,,2,||||50|]Glimmora||FocusSash|ToxicDebris|StealthRock,MortalSpin,PowerGem,EarthPower|Timid|2,,,32,,32||||50|\"}",
+    ">player p2 {\"name\":\"GLM 5.3 Flash\",\"team\":\"Gholdengo||LifeOrb|GoodasGold|MakeItRain,ShadowBall,NastyPlot,Recover|Timid|2,,,32,,32|N|||50|]Dragapult||ChoiceScarf|ClearBody|DracoMeteor,Thunderbolt,Uturn,ShadowBall|Timid|2,,,32,,32||||50|]Garchomp||Leftovers|RoughSkin|StealthRock,ScaleShot,Earthquake,SwordsDance|Jolly|,32,,,2,32||||50|]Kingambit||BlackGlasses|SupremeOverlord|SuckerPunch,KowtowCleave,IronHead,SwordsDance|Adamant|,32,,,2,32||||50|]Primarina||MysticWater|Torrent|Moonblast,SparklingAria,CalmMind,DrainingKiss|Modest|32,,,32,2,||||50|]Glimmora||FocusSash|ToxicDebris|StealthRock,PowerGem,EarthPower,MortalSpin|Timid|,,,32,,32||||50|\"}",
+    ">p1 team 1, 2, 4",
+    ">p2 team 1, 3, 5",
+    ">p1 move earthquake",
+    ">p2 move makeitrain",
+    ">p1 move earthquake",
+    ">p2 switch 2",
+    ">p1 move dragonclaw",
+    ">p2 move scaleshot",
+    ">p1 switch 2",
+    ">p1 move suckerpunch",
+    ">p2 move earthquake",
+    ">p2 switch 3",
+    ">p1 switch 3",
+    ">p2 move moonblast",
+    ">p1 move makeitrain",
+    ">p2 move sparklingaria",
+    ">p1 switch 3",
+    ">p2 move sparklingaria",
+    ">p1 switch 3",
+    ">p1 move makeitrain",
+    ">p2 move sparklingaria",
+    ">p2 switch 2",
+    ">p1 move shadowball",
+    ">p2 move shadowball"
+  ],
   "log": [
     "|init|battle",
     "|gametype|singles",
@@ -168,6 +201,7 @@
     "|",
     "|win|GPT-6 Luna"
   ],
+  "reasoning_traces": 16,
   "decisions": [
     {
       "turn": 0,
@@ -180,12 +214,17 @@
       },
       "source": "model",
       "thought": "Opponent has Dragonite (Multiscale likely), Kingambit, Palafin, Gholdengo, Incineroar, Glimmora. Bring Gholdengo (blocks status, beats Kingambit/Fairy), Garchomp (rocks, EQ for Gholdengo/Incineroar), Primarina (handles Dragonite/Garchomp-like dragons). Dragapult scarf stays home; Kingambit/Glimmora benched.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1926,
       "latency_ms": 1677,
       "cost_usd": 0.0003323,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1802,
+      "completion_tokens": 124,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop",
+      "upstream": "Parasail"
     },
     {
       "turn": 0,
@@ -198,12 +237,17 @@
       },
       "source": "model",
       "thought": "Bring Dragonite to exploit Multiscale and threaten setup; Kingambit checks Dragapult and opposing Gholdengo; Gholdengo covers Primarina and adds special pressure. Preserve Dragonite’s Multiscale where possible.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2555,
       "latency_ms": 8784,
       "cost_usd": 0.000600925,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1804,
+      "completion_tokens": 751,
+      "reasoning_tokens": 674,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 1,
@@ -216,12 +260,17 @@
       },
       "source": "model",
       "thought": "Dragonite likely Multiscale; break it with Make It Rain (accept SpA drop), then Shadowball/switch. Garchomp can set rocks later. Watch for Dragonite speed range—Gholdengo may be outsped at max. Keep Primarina for Dragonite/dragons.",
-      "hidden_reasoning": "Dragonite Multiscale halves first hit. Shadowball twice? Make It Rain breaks Multiscale but drops SpA. Shadowball is neutral on Dragonite. Better: Make It Rain to break sash/multiscale, then follow up. Actually Make It Rain into weakened Dragonite is fine.",
       "note": "",
       "tokens": 2058,
       "latency_ms": 2553,
       "cost_usd": 0.000222642,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1914,
+      "completion_tokens": 144,
+      "reasoning_tokens": 62,
+      "finish_reason": "stop",
+      "upstream": "Decart"
     },
     {
       "turn": 1,
@@ -234,12 +283,17 @@
       },
       "source": "model",
       "thought": "Dragonite leads into Gholdengo; preserve Multiscale if possible. Earthquake threatens a super-effective hit, though an unknown Air Balloon could block it. Keep Kingambit for opposing Dragapult/Gholdengo and save our Gholdengo for Primarina.",
-      "hidden_reasoning": "**Analyzing matchup choices**\n\nI need to consider Dragonite versus Gholdengo here. Earthquake (EQ) is super effective, but Gholdengo might have a Balloon. If they use Make It Rain, Dragonite’s Multiscale would halve the first hit, and I think EQ could get a knockout. Dragonite has higher attack, but Gholdengo’s defenses vary. If I use Dragon Dance, I could set up safely, but Gholdengo might use damage next turn. I think I’ll go for EQ since it deals solid damage, regardless.",
       "note": "",
       "tokens": 2154,
       "latency_ms": 5022,
       "cost_usd": 0.000382425,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1852,
+      "completion_tokens": 302,
+      "reasoning_tokens": 227,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 2,
@@ -252,12 +306,17 @@
       },
       "source": "model",
       "thought": "Earthquake left opposing Life Orb Gholdengo at 10%; finish it now. Dragonite is at 98 HP, so preserve it if possible for later, though Multiscale is already broken. Keep Kingambit for Dragapult and opposing Gholdengo; Gholdengo remains useful into Primarina.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2196,
       "latency_ms": 2742,
       "cost_usd": 0.0003333,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2039,
+      "completion_tokens": 157,
+      "reasoning_tokens": 72,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 2,
@@ -270,12 +329,17 @@
       },
       "source": "model",
       "thought": "Gholdengo nearly dead (18/164, SpA -2); Dragonite at 58% with Multiscale likely broken. Switch Garchomp in (EQ immune via Ground typing), set Stealth Rock, then threaten Dragonite with EQ/Scaleshot. Keep Primarina healthy for Dragonite/dragons. Watch for Kingambit/Palafin later; Gholdengo saved as Kingambit answer if it survives—unlikely.",
-      "hidden_reasoning": "Gholdengo at 18 HP, Dragonite at 58%. Switch to Primarina to tank EQ? Primarina resists nothing of EQ... Water/Fairy neutral to Ground. Dragonite EQ vs Primarina fine. Or switch Garchomp, immune to EQ, sets rocks. Garchomp immune, good.",
       "note": "",
       "tokens": 2258,
       "latency_ms": 3457,
       "cost_usd": 0.00040205,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2077,
+      "completion_tokens": 181,
+      "reasoning_tokens": 68,
+      "finish_reason": "stop",
+      "upstream": "Crusoe"
     },
     {
       "turn": 3,
@@ -288,12 +352,17 @@
       },
       "source": "model",
       "thought": "Dragonite at 58%, Multiscale broken, Garchomp outspeeds. Scaleshot (SE, 2-5 hits) likely KOs. Then set rocks next turn. Gholdengo nearly dead—sacrifice if needed. Primarina saved for remaining threats (Kingambit resists Fairy? No—Kingambit weak to Fairy; Primarina handles it). Watch for Palafin speed.",
-      "hidden_reasoning": "Dragonite at 58%, Multiscale broken. Scaleshot hits super effective, likely KO. Garchomp outspeeds. Do scaleshot.",
       "note": "",
       "tokens": 2360,
       "latency_ms": 3044,
       "cost_usd": 0.000403,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2220,
+      "completion_tokens": 140,
+      "reasoning_tokens": 32,
+      "finish_reason": "stop",
+      "upstream": "Parasail"
     },
     {
       "turn": 3,
@@ -306,12 +375,17 @@
       },
       "source": "model",
       "thought": "Gholdengo is at 10% from Life Orb; Garchomp is at 69% with Leftovers. Dragonite is at 58% and Multiscale is broken. Use Dragon Claw to pressure Garchomp; keep Kingambit for possible Dragapult/Gholdengo and Gholdengo for Primarina.",
-      "hidden_reasoning": "**Evaluating battle options**\n\nI need to choose between Dragonite and Garchomp. Dragonite has a strong attack, with Dragon Claw being super effective, and it could potentially hit first depending on speed. Garchomp's Earthquake did quite a bit of damage, but I'm considering if Dragonite can survive another hit. Gholdengo's immunity to Ground moves complicates things, and switching may be risky. Ultimately, I think I should rely on Dragon Claw for solid damage while being cautious of Garchomp’s threat.",
       "note": "",
       "tokens": 2537,
       "latency_ms": 5167,
       "cost_usd": 0.00042805,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2241,
+      "completion_tokens": 296,
+      "reasoning_tokens": 205,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 3,
@@ -324,12 +398,17 @@
       },
       "source": "model",
       "thought": "Garchomp is at 75% with +1 Speed, -1 Defense, Scale Shot, and Leftovers; Dragonite fainted. Switch Kingambit to threaten it, but beware Earthquake. Opposing Life Orb Gholdengo is at 10%; save our Gholdengo for Primarina if possible. Opponent’s third brought Pokémon is still unknown.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2503,
       "latency_ms": 4410,
       "cost_usd": 0.00043205,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2185,
+      "completion_tokens": 318,
+      "reasoning_tokens": 218,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 4,
@@ -342,12 +421,17 @@
       },
       "source": "model",
       "thought": "Kingambit in with Supreme Overlord (1 ally down, +10%). Garchomp outspeeds; EQ is SE and should chunk hard. Set rocks next turn or vs their next mon. Gholdengo nearly dead—sacrifice only if needed. Primarina full, saved for Kingambit (Fairy weak) and Palafin. Watch for Sucker Punch priority.",
-      "hidden_reasoning": "Kingambit Supreme Overlord with 1 fainted ally. Garchomp EQ is SE (4x? Dark/Steel weak to Ground 2x... actually Ground hits Steel 2x, Dark neutral → 2x). EQ likely big damage. Set rocks first? Kingambit may stay. EQ now is good; rocks later. EQ.",
       "note": "",
       "tokens": 2630,
       "latency_ms": 1472,
       "cost_usd": 0.000568375,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2458,
+      "completion_tokens": 172,
+      "reasoning_tokens": 73,
+      "finish_reason": "stop",
+      "upstream": "Parasail"
     },
     {
       "turn": 4,
@@ -360,12 +444,17 @@
       },
       "source": "model",
       "thought": "Dragonite fainted; Kingambit has Supreme Overlord and faces Garchomp at 75% (+1 Speed, -1 Defense), with Leftovers and Scale Shot revealed. Garchomp likely outspeeds and threatens Earthquake, so use priority to damage it. Opposing Life Orb Gholdengo is at 10%; one opponent team member remains unknown.",
-      "hidden_reasoning": "**Analyzing attack options**\n\nI'm considering the best damage strategy. The \"sucker\" attack does 70 damage, while the \"kowtow\" could deal around 1.2 times 85, which is 102, making it about 46% stronger. However, the issue is that the \"kowtow\" move acts second and could result in defeat before I can use it. So, maintaining \"sucker\" priority seems essential. At +1 speed, I wonder if I could consider a different setup, but ultimately, I'll stick with \"sucker.\"",
       "note": "",
       "tokens": 2847,
       "latency_ms": 7883,
       "cost_usd": 0.000524925,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2396,
+      "completion_tokens": 451,
+      "reasoning_tokens": 352,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 4,
@@ -378,12 +467,17 @@
       },
       "source": "model",
       "thought": "Garchomp dead. Kingambit 87%, Supreme Overlord, Sucker Punch revealed. Primarina resists Sucker? No—Dark is neutral; Fairy hits Kingambit SE. Bring Primarina; Sucker Punch fails vs status, so Calm Mind next turn, then Moonblast. Gholdengo nearly dead, keep as sacrifice. Remaining: Palafin/Gholdengo/Incineroar/Glimmora, one more to reveal.",
-      "hidden_reasoning": "Kingambit Sucker Punch only works vs attacking; Primarina can Calm Mind safely? Sucker Punch fails vs status. Bring Primarina in, Calm Mind next turn.",
       "note": "",
       "tokens": 2478,
       "latency_ms": 5213,
       "cost_usd": 0.0001237285,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2321,
+      "completion_tokens": 157,
+      "reasoning_tokens": 39,
+      "finish_reason": "stop",
+      "upstream": "StreamLake"
     },
     {
       "turn": 5,
@@ -396,12 +490,17 @@
       },
       "source": "model",
       "thought": "Garchomp is down; our Dragonite fainted, giving Kingambit Supreme Overlord. Primarina is full HP and threatens Kingambit with Water attacks; switch to healthy Gholdengo, which outspeeds and can hit it with Make It Rain. Keep Kingambit for the opposing Life Orb Gholdengo, still at 10%.",
-      "hidden_reasoning": "**Analyzing battle strategy**\n\nI need to choose whether to switch Gholdengo in against Primarina, since it's a Water/Fairy type. Gholdengo, being Steel/Ghost, resists Fairy and has a neutral relationship with Water. Kingambit is also Steel, making it resist Fairy but vulnerable to Water; Iron Head is super effective against Primarina. Gholdengo outspeeds Primarina, so I might consider that. Kingambit’s Iron Head, while boosted, could risk getting hit by a Water move. Primarina is bulky but weaker defensively against physical moves like Iron Head. Could it be close to a KO?**Deciding on switches**\n\nI’m estimating a 65-80% chance for Gholdengo to do well. It can use \"Make It Rain,\" likely dealing around 60-75% damage, and it outspeeds Primarina. Primarina might have Shadow Ball, but Gholdengo resists Moonblast and handles Water moves neutrally. If I switch to Gholdengo, it can maintain pressure on Primarina and finish it off later. I’d want to preserve Kingambit for taking on Gholdengo or Dragapult. I think Gholdengo is my best option against Primarina, especially with its potential to clean up low-health foes.",
       "note": "",
       "tokens": 3033,
       "latency_ms": 7256,
       "cost_usd": 0.0005748,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2511,
+      "completion_tokens": 522,
+      "reasoning_tokens": 425,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 5,
@@ -414,12 +513,17 @@
       },
       "source": "model",
       "thought": "Kingambit 87%, Supreme Overlord, only Sucker Punch revealed. Moonblast is neutral (Steel resists, Dark weak) but 2 hits KO; I can tank a Sucker Punch. If it Sucker Punches again later, Calm Mind makes it fail. Gholdengo is nearly dead sacrifice. Last unrevealed foe: Palafin/Gholdengo/Incineroar/Glimmora.",
-      "hidden_reasoning": "Kingambit at 87%, Sucker Punch risk. Moonblast does big damage; Primarina likely outsped? Kingambit Sucker Punch works vs attack move. Moonblast is attack → Sucker Punch hits. But Moonblast likely KOs or nearly: Fairy SE vs Dark/Steel? Steel resists Fairy? No—Fairy is neutral vs Steel, SE vs Dark → net neutral? Actually Steel resists Fairy, Dark weak → neutral overall. Hmm, Moonblast neutral, ~50%? Better: Calm Mind forces Sucker Punch to fail, boosting. But Kingambit could use Iron Head instead. Moonblast now is fine; Kingambit may Sucker Punch, dealing ~40%? Primarina survives. Moonblast twice KOs. Go Moonblast.",
       "note": "",
       "tokens": 2808,
       "latency_ms": 10698,
       "cost_usd": 0.0001496545,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2537,
+      "completion_tokens": 271,
+      "reasoning_tokens": 164,
+      "finish_reason": "stop",
+      "upstream": "StreamLake"
     },
     {
       "turn": 6,
@@ -432,12 +536,17 @@
       },
       "source": "model",
       "thought": "Opponent brought Dragonite(fainted), Kingambit(87%, Sucker Punch), Gholdengo(76%, leftovers). Primarina resists Make It Rain. Sparkling Aria hits Gholdengo neutrally and is boosted by Mystic Water; Moonblast is resisted. Gholdengo outspeeds. After Gholdengo falls, Kingambit: Moonblast is SE; Calm Mind can bait failed Sucker Punches.",
-      "hidden_reasoning": "Opponent Gholdengo likely Make It Rain — Primarina resists? Steel is resisted by Water... Water resists Steel, yes. Sparkling Aria hits Gholdengo neutrally (Water vs Steel neutral, Ghost neutral). Moonblast resisted. Sparkling Aria better. Gholdengo may Make It Rain (resisted). Use Sparkling Aria.",
       "note": "",
       "tokens": 2808,
       "latency_ms": 3878,
       "cost_usd": 0.000384592,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2624,
+      "completion_tokens": 184,
+      "reasoning_tokens": 75,
+      "finish_reason": "stop",
+      "upstream": "Inceptron"
     },
     {
       "turn": 6,
@@ -450,12 +559,17 @@
       },
       "source": "model",
       "thought": "Dragonite fainted; Kingambit is at 87.9% with Supreme Overlord and should be saved to finish the opposing Life Orb Gholdengo at 10%. Our Gholdengo is at 76.8%, faster than full-HP Primarina; Moonblast is revealed and resisted. Attack Primarina now, then reassess.",
-      "hidden_reasoning": "**Evaluating Pokémon matchup**\n\nI need to choose between Gholdengo with 77% health versus Primarina. Gholdengo's \"Make It Rain\" is super effective against Primarina's Fairy type. However, Gholdengo's expected damage will likely not achieve a one-hit knockout. Primarina can respond with a Moonblast, which is resisted but can still deal decent damage. I have some options like using Nasty Plot for a stronger attack, but I need to consider the risks involved with the counterattack. I'll go for the direct attack.",
       "note": "",
       "tokens": 2865,
       "latency_ms": 5588,
       "cost_usd": 0.000467925,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2572,
+      "completion_tokens": 293,
+      "reasoning_tokens": 198,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 7,
@@ -468,12 +582,17 @@
       },
       "source": "model",
       "thought": "Dragonite and Garchomp are down. Opposing Primarina is at 42%, revealed Moonblast and Sparkling Aria; switch Kingambit in to take a hit and threaten it with super-effective Iron Head. Save Gholdengo if possible; opposing Life Orb Gholdengo is at 10%.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 3076,
       "latency_ms": 5346,
       "cost_usd": 0.00053855,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2665,
+      "completion_tokens": 411,
+      "reasoning_tokens": 323,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 7,
@@ -486,12 +605,17 @@
       },
       "source": "model",
       "thought": "Gholdengo at 9%: Sparkling Aria (Mystic Water) did ~67% last turn, so it KOs even through Leftovers. Its Make It Rain is now -2 SpA, doing only ~54 to my 79 HP, so I survive if it attacks first. After Gholdengo falls, Kingambit (87%, Sucker Punch, Supreme Overlord) remains: Moonblast is SE, Calm Mind baits failed Sucker Punches. Keep Gholdengo (11%) as a sacrificial pivot vs Palafin/Glimmora later.",
-      "hidden_reasoning": "Gholdengo at 9%, leftovers heals 6% per turn. Sparkling Aria did ~67% last turn (76→3). Now at 9%, Sparkling Aria will KO (needs ~9%). Leftovers heals at end of turn, but damage first. Sparkling Aria at 90 BP with Mystic Water vs 9% — definitely KO. Gholdengo outspeeds and Make It Rain: Primarina at 79/187, took Make It Rain down to 79 from full? Turn 6: Primarina went from full to 79/187 after Make It Rain. Another Make It Rain would KO (79 HP, previous hit did ~108). So I might die before... no, Primarina is slower, Gholdengo moves first. Make It Rain does ~108 damage, Primarina has 79 HP — I faint before attacking? No—turn order: Gholdengo moves first, KOs Primarina? 79 HP, previous Make It Rain did 108 (from 187 to 79). So yes, I'd faint.\n\nWait, but Make It Rain at -2 SpA now. Turn 6's Make It Rain was at full SpA (first use), dropping to -2. So next Make It Rain is at -2, roughly half damage: ~54. Primarina survives. Then Sparkling Aria KOs Gholdengo (9% = ~15 HP; last hit did ~125 from 76%→3%).\n\nSo: Sparkling Aria KOs Gholdengo. Then Kingambit comes in; Primarina at ~79+ HP, Moonblast SE vs Kingambit. Kingambit Sucker Punch: Dark vs Water neutral. Kingambit at 87% with Supreme Overlord (few allies fainted... actually allies fainted: Dragonite, Gholdengo = 2 fallen, boost). Sucker Punch did? It KO'd Garchomp with Rough Skin recoil. Kingambit attack could hurt Primarina but Primarina is bulky.\n\nAlternative: Calm Mind now — Gholdengo's Make It Rain at -2 does ~54, I survive, then +1 Sparkling Aria definitely KOs. But Sparkling Aria already KOs at 9%. Calm Mind wastes a turn but Gholdengo can't KO me. Actually Calm Mind is blocked by Good as Gold? No, Calm Mind is self-targeting, works. But why risk? Just Sparkling Aria now to KO.\n\nRisk: Gholdengo could use Recover? It's at 9%, Recover heals 50%. If it recovers, it goes to ~59%, and I'm at 79 HP with another Make It Rain incoming at -2 (~54), survive, hit again ~125 → KO. Fine either way. Sparkling Aria is best.",
       "note": "",
       "tokens": 3463,
       "latency_ms": 7803,
       "cost_usd": 0.000918784,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2724,
+      "completion_tokens": 739,
+      "reasoning_tokens": 601,
+      "finish_reason": "stop",
+      "upstream": "Morph"
     },
     {
       "turn": 7,
@@ -504,7 +628,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -522,12 +645,17 @@
       },
       "source": "model",
       "thought": "Dragonite, Kingambit, and opposing Garchomp are down. Our Gholdengo is at 9%; Primarina is at 42% and revealed Moonblast and Sparkling Aria. Make It Rain previously dealt 58% to Primarina, so attack now to try to KO before it can move. Opposing Life Orb Gholdengo remains at 10%.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 3116,
       "latency_ms": 5721,
       "cost_usd": 0.000549925,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2688,
+      "completion_tokens": 428,
+      "reasoning_tokens": 327,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 8,
@@ -540,12 +668,17 @@
       },
       "source": "model",
       "thought": "Sparkling Aria KOs their 9% Gholdengo even through Leftovers. Their Make It Rain is -2 SpA, only ~54% vs my 79 HP, so I survive if they move first. After this, only their Gholdengo remains? No—brought 3: Dragonite, Kingambit fainted, Gholdengo last. Winning this turn likely ends the battle.",
-      "hidden_reasoning": "Sparkling Aria KOs Gholdengo (did 67% before, needs 9%). It outspeeds; Make It Rain at -2 does ~54% to 79 HP — 79/187=42%, so survives. Kill it.",
       "note": "",
       "tokens": 2959,
       "latency_ms": 8569,
       "cost_usd": 9.56536e-05,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2802,
+      "completion_tokens": 157,
+      "reasoning_tokens": 53,
+      "finish_reason": "stop",
+      "upstream": "StreamLake"
     },
     {
       "turn": 8,
@@ -558,7 +691,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -576,12 +708,17 @@
       },
       "source": "model",
       "thought": "Dragonite, Kingambit, Garchomp, and Primarina are down. Both Gholdengo are low; ours has 25 HP and -2 SpA, theirs is at 10% with Life Orb and Make It Rain. Shadow Ball is super effective and our best chance to finish it before it attacks; speed may be tied.",
-      "hidden_reasoning": "**Evaluating attack options**\n\nI need to decide if using Shadow Ball will likely score a knockout. With the opponent at 25 HP and agility tied, they'll use Make It Rain if they go first, potentially knocking me out. Shadow Ball, although it has a -2 special attack, could still deal 20-30 damage. It seems my best move is to use Shadow Ball before they can act again, as recovering would put me at risk of being knocked out.",
       "note": "",
       "tokens": 2994,
       "latency_ms": 4460,
       "cost_usd": 0.000453675,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2782,
+      "completion_tokens": 212,
+      "reasoning_tokens": 119,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 9,
@@ -594,12 +731,17 @@
       },
       "source": "model",
       "thought": "Their Gholdengo at 15% is their last Pokémon. Shadow Ball is SE with Life Orb and KOs. Risk: if their Gholdengo outspeeds (up to 149), its -2 Make It Rain still KOs my 18 HP. I must win the speed tie or they invested less. Shadow Ball is the only winning move.",
-      "hidden_reasoning": "Shadow Ball vs 15% Gholdengo: SE, 80 BP with Life Orb kills easily. Their Make It Rain at -2 vs my 18 HP could kill me if they're faster. Risky but shadow ball is the win. If they outspeed and KO me... their Make It Rain -2 did ~100 to Primarina (79/187 died). vs my 18 HP, definitely kills. So speed matters. My 149 vs theirs 93-149. Gamble: shadow ball.",
       "note": "",
       "tokens": 3056,
       "latency_ms": 8594,
       "cost_usd": 0.0001040346,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2858,
+      "completion_tokens": 198,
+      "reasoning_tokens": 106,
+      "finish_reason": "stop",
+      "upstream": "StreamLake"
     }
   ]
 }

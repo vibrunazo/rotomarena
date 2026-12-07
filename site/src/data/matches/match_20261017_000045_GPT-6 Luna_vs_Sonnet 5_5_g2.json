@@ -4,6 +4,11 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c5",
   "date": "20261017",
+  "status": "rated",
+  "rules_hash": "2242ef916d73a99e8ae697fe891ddf632ce90d73a0c13af96ba21618d0dc3a4d",
+  "tags": [
+    "batch:claude_sonnet_5_5"
+  ],
   "players": [
     {
       "config_id": "gpt_6_luna",
@@ -38,6 +43,38 @@
   "turns": 10,
   "duration_seconds": 7290.18,
   "void_reason": null,
+  "seed": "sodium,ff0735436ecba981a96d1caf9d7e565d",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,ff0735436ecba981a96d1caf9d7e565d\"}",
+    ">player p1 {\"name\":\"GPT-6 Luna\",\"team\":\"Dragonite||LumBerry|Multiscale|DragonDance,DragonClaw,ExtremeSpeed,Earthquake|Jolly|2,32,,,,32||||50|]Kingambit||BlackGlasses|SupremeOverlord|SwordsDance,KowtowCleave,SuckerPunch,IronHead|Adamant|32,32,,,2,||||50|]Palafin||MysticWater|ZerotoHero|FlipTurn,JetPunch,WaveCrash,CloseCombat|Jolly|2,32,,,,32||||50|]Gholdengo||Leftovers|GoodasGold|NastyPlot,MakeItRain,ShadowBall,Recover|Timid|2,,,32,,32|N|||50|]Incineroar||SitrusBerry|Intimidate|FakeOut,PartingShot,WillOWisp,FlareBlitz|Impish|32,,32,,2,||||50|]Glimmora||FocusSash|ToxicDebris|StealthRock,MortalSpin,PowerGem,EarthPower|Timid|2,,,32,,32||||50|\"}",
+    ">player p2 {\"name\":\"Sonnet 5.5\",\"team\":\"Kingambit||BlackGlasses|SupremeOverlord|SwordsDance,KowtowCleave,IronHead,SuckerPunch|Adamant|32,32,,,2,||||50|]Gholdengo||Leftovers|GoodasGold|MakeItRain,ShadowBall,NastyPlot,Recover|Modest|32,,,32,,2|N|||50|]Garchomp||Garchompite|RoughSkin|SwordsDance,Earthquake,DragonClaw,StoneEdge|Jolly|2,32,,,,32||||50|]Incineroar||SitrusBerry|Intimidate|FlareBlitz,DarkestLariat,PartingShot,FakeOut|Careful|32,16,,,18,||||50|]Corviknight||ShellBell|MirrorArmor|BraveBird,Roost,IronDefense,Uturn|Impish|32,2,32,,,||||50|]Dragapult||ChoiceScarf|Infiltrator|DracoMeteor,ShadowBall,Flamethrower,Uturn|Timid|,,,32,2,32||||50|\"}",
+    ">p1 team 3, 1, 4",
+    ">p2 team 3, 2, 4",
+    ">p1 move flipturn",
+    ">p2 move earthquake mega",
+    ">p1 switch 2",
+    ">p1 move dragonclaw",
+    ">p2 move dragonclaw",
+    ">p1 move extremespeed",
+    ">p2 move dragonclaw",
+    ">p2 switch 2",
+    ">p1 switch 2",
+    ">p2 move makeitrain",
+    ">p1 move wavecrash",
+    ">p2 move shadowball",
+    ">p1 move jetpunch",
+    ">p2 switch 3",
+    ">p1 move flipturn",
+    ">p2 move fakeout",
+    ">p1 switch 2",
+    ">p1 move earthquake",
+    ">p2 move darkestlariat",
+    ">p2 switch 3",
+    ">p1 switch 3",
+    ">p2 move makeitrain",
+    ">p1 move shadowball",
+    ">p2 move recover"
+  ],
   "log": [
     "|init|battle",
     "|gametype|singles",
@@ -168,6 +205,7 @@
     "|",
     "|win|GPT-6 Luna"
   ],
+  "reasoning_traces": 16,
   "decisions": [
     {
       "turn": 0,
@@ -180,12 +218,17 @@
       },
       "source": "model",
       "thought": "Plan: Use Palafin to activate Zero to Hero with Flip Turn, then preserve it for priority Jet Punch and strong Water attacks. Dragonite can set up or revenge with Extreme Speed; Gholdengo handles Corviknight and pressures the opposing team. Watch for Dragapult outspeeding most of the team.",
-      "hidden_reasoning": "**Evaluating Palafin lead strategy**\n\nI'm thinking about leading with Palafin to activate Hero via flip turn. But I have to consider that the opponent might lead with Garchomp, which poses a risk due to its rough skin. Alternatively, they could lead with Dragapult. The flip turn does damage and allows for a switch. I’m also pondering if leading with Dragonite would threaten a Dragon Dance, yet Garchomp could break multiscale. Ultimately, I’ll go with Palafin as the lead.",
       "note": "",
       "tokens": 2221,
       "latency_ms": 5606,
       "cost_usd": 0.000432425,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1808,
+      "completion_tokens": 413,
+      "reasoning_tokens": 320,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 0,
@@ -198,12 +241,17 @@
       },
       "source": "model",
       "thought": "Plan: lead Garchomp (Mega) or Dragapult for speed. Their Dragonite, Palafin, Gholdengo, Kingambit, Incineroar, Glimmora. Bring Garchomp, Gholdengo, Incineroar as a balanced team.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2780,
       "latency_ms": 578076,
       "cost_usd": 0.00277668,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2646,
+      "completion_tokens": 134,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 1,
@@ -216,12 +264,17 @@
       },
       "source": "model",
       "thought": "Plan: Use Palafin’s Flip Turn to activate Hero Form while bringing in Dragonite, which is immune to Garchomp’s likely Ground attack. Preserve Palafin for priority Jet Punch later; Gholdengo pressures Corviknight. Opponent’s three selected Pokémon are not yet known.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2135,
       "latency_ms": 3782,
       "cost_usd": 0.0003583,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1891,
+      "completion_tokens": 244,
+      "reasoning_tokens": 163,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 1,
@@ -234,12 +287,17 @@
       },
       "source": "model",
       "thought": "Plan: Garchomp leads vs Palafin (Zero Form, weak). Mega Evolve now and hit hard. Their Palafin turns into Hero Form after switching out, so don't let it get free switches. Keep Gholdengo for Kingambit and Dragonite, and Incineroar for Fake Out and Intimidate.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 3112,
       "latency_ms": 577857,
       "cost_usd": 0.00367499,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2963,
+      "completion_tokens": 149,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 1,
@@ -252,12 +310,17 @@
       },
       "source": "model",
       "thought": "Switch Dragonite into Mega Garchomp, preserving Palafin to gain Hero Form on a later switch and use Jet Punch. Dragonite is at full health with Multiscale and is immune to Ground; watch for Garchomp’s Dragon attacks.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2095,
       "latency_ms": 3448,
       "cost_usd": 0.00035705,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1841,
+      "completion_tokens": 254,
+      "reasoning_tokens": 180,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 2,
@@ -270,12 +333,17 @@
       },
       "source": "model",
       "thought": "Plan: Palafin can activate Hero Form on a later switch and provide priority Jet Punch. Dragonite is still full with Multiscale; Mega Garchomp has shown Earthquake, which Dragonite is immune to. Garchomp may carry a Dragon move, so pressure it with super-effective Dragon Claw rather than setting up.",
-      "hidden_reasoning": "**Analyzing battle strategies**\n\nI need to decide if Dragon Claw is effective against Mega Garchomp. Dragonite’s attack is strong, but Garchomp's HP is decent; Dragon Claw likely won’t finish it off. Garchomp might counterattack, especially if it's Dragon-type as well. Multiscale can help absorb damage. Calculating the potential damage shows I have a chance to take Garchomp down if it’s on low defense. So, I think Dragon Claw is the best option.",
       "note": "",
       "tokens": 2348,
       "latency_ms": 5167,
       "cost_usd": 0.00042805,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1989,
+      "completion_tokens": 359,
+      "reasoning_tokens": 268,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 2,
@@ -288,12 +356,17 @@
       },
       "source": "model",
       "thought": "Turn 2: Garchomp is Mega and outspeeds Dragonite. Dragonite is immune to Earthquake. Its ability is unknown, possibly Multiscale. Dragon Claw gets STAB and hits super effectively, so use it. Palafin is in Zero form and becomes Hero after switching out. Keep Gholdengo for Kingambit and Incineroar for Fake Out and Intimidate.",
-      "hidden_reasoning": "Checking type matchups: Garchomp's Dragon Claw hits Dragonite for 2x, and Stone Edge is 2x against its Flying typing too, both strong options given Garchomp's high Attack stat, though Multiscale could soften the first hit.\n\n",
       "note": "",
       "tokens": 3620,
       "latency_ms": 452924,
       "cost_usd": 0.00531523,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3193,
+      "completion_tokens": 427,
+      "reasoning_tokens": 253,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 3,
@@ -306,12 +379,17 @@
       },
       "source": "model",
       "thought": "Mega Garchomp is at 7% and has shown Earthquake and Dragon Claw; finish it safely with Dragonite’s priority Extreme Speed. Dragonite is at 69 HP, so preserve it if possible. Palafin is in Hero form; keep it healthy for Jet Punch and strong Water attacks.",
-      "hidden_reasoning": "**Analyzing battle strategy**\n\nI'm considering Garchomp's position at 7 and how Dragonite has a 41% chance with uncertain speed. Extreme Speed looks like a guaranteed option for a secure kill at 7, while Dragon Claw is a possibility if Garchomp can move first, but that might risk a KO on Garchomp if it's faster. I need to remember that Mega Garchomp's Earthquake and Dragon Claw could change things. Also, did Palafin flip-turn yet? I think it should stay in Hero form. Let's go with Extreme Speed.",
       "note": "",
       "tokens": 2323,
       "latency_ms": 3266,
       "cost_usd": 0.0003623,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2131,
+      "completion_tokens": 192,
+      "reasoning_tokens": 107,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 3,
@@ -324,12 +402,17 @@
       },
       "source": "model",
       "thought": "Turn 3: Garchomp (14 HP, Mega) outspeeds Dragonite (41%). Dragon Claw did about 59% earlier, so it should KO. The opponent's last Pokémon is unknown: Kingambit, Gholdengo, Incineroar or Glimmora. Palafin is at full HP and in Zero form. After the KO, switch to Gholdengo or Incineroar as needed.",
-      "hidden_reasoning": "Dragonite's at 41% and Garchomp has only 14 HP but outspeeds it. That Dragon Claw hit for 59%, suggesting Multiscale isn't active, so another Dragon Claw should finish it off since we move first — though there's a risk Dragonite carries Extreme Speed.\n\n",
       "note": "",
       "tokens": 3878,
       "latency_ms": 576695,
       "cost_usd": 0.00537912,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3449,
+      "completion_tokens": 429,
+      "reasoning_tokens": 257,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 3,
@@ -342,12 +425,17 @@
       },
       "source": "model",
       "thought": "Garchomp fainted. Dragonite is at 41% with Dragon Claw and Extreme Speed, and its ability is unknown. Palafin is now in Hero form after Flip Turn, so it is dangerous. The opponent's last Pokémon is unknown: Kingambit, Gholdengo, Incineroar or Glimmora. Gholdengo comes in to KO Dragonite with Make It Rain, since it resists Extreme Speed. Incineroar stays in reserve for Fake Out and Intimidate.",
-      "hidden_reasoning": "Garchomp is down, and now Palafin reverted to Hero form after switching out, making it a serious threat. I'm weighing whether to send in Gholdengo against Dragonite at 41%, since Make It Rain would hit neutrally against the Dragon/Flying type.\n\n",
       "note": "",
       "tokens": 3858,
       "latency_ms": 819419,
       "cost_usd": 0.00645179,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3214,
+      "completion_tokens": 644,
+      "reasoning_tokens": 436,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 4,
@@ -360,12 +448,17 @@
       },
       "source": "model",
       "thought": "Mega Garchomp is down; it showed Earthquake and Dragon Claw. Dragonite is at 69 HP, so preserve it. Palafin is healthy in Hero form and can outspeed and threaten Gholdengo with Wave Crash; keep Dragonite available for later.",
-      "hidden_reasoning": "**Evaluating Palafin's Options**\n\nI'm considering Palafin's ability to use Wave Crash, and it could indeed be faster than Gholdengo due to its impressive speed stat of 167 compared to Gholdengo's max of 149. This means Palafin can attack first, potentially causing massive damage, especially with Mystic Water boosting the move. There might be risks if I switch in directly, but switching allows me to set up for another Wave Crash. Even though Dragonite is low on health, using Extreme Speed won’t affect Palafin. I'll switch it in.",
       "note": "",
       "tokens": 2673,
       "latency_ms": 7324,
       "cost_usd": 0.00049305,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2249,
+      "completion_tokens": 424,
+      "reasoning_tokens": 344,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 4,
@@ -378,12 +471,17 @@
       },
       "source": "model",
       "thought": "Gholdengo uses Make It Rain to KO Dragonite, which is at 41% and so has no Multiscale. Palafin is in Hero Form and dangerous. The opponent's last Pokémon is unknown (Kingambit, Gholdengo, Incineroar or Glimmora). Incineroar stays in reserve for Fake Out and Intimidate. Gholdengo's Special Attack drops by 2 after Make It Rain, so consider switching it out afterwards.",
-      "hidden_reasoning": "Dragonite at 41% has lost Multiscale already, so Make It Rain should finish it off easily with Gholdengo's high SpA. Even if Dragonite outspeeds and hits back with Dragon Claw or Extreme Speed, Gholdengo takes neutral or resisted damage, so attacking is safe here.\n\n",
       "note": "",
       "tokens": 4242,
       "latency_ms": 1060380,
       "cost_usd": 0.00729222,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3548,
+      "completion_tokens": 694,
+      "reasoning_tokens": 502,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 5,
@@ -396,12 +494,17 @@
       },
       "source": "model",
       "thought": "Garchomp is down; it showed Earthquake and Dragon Claw. Dragonite is at 69 HP, so preserve it. Palafin is healthy in Hero form and faster than opposing Gholdengo; its Mystic Water-boosted Wave Crash is the strongest attack. Opposing Gholdengo has Leftovers and has shown Make It Rain.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2527,
       "latency_ms": 3770,
       "cost_usd": 0.000403925,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2292,
+      "completion_tokens": 235,
+      "reasoning_tokens": 141,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 5,
@@ -414,12 +517,17 @@
       },
       "source": "model",
       "thought": "Turn 5: Make It Rain missed, so Dragonite is still alive at 41% with Dragon Claw and Extreme Speed. Palafin-Hero is active, outspeeds Gholdengo, and Make It Rain is resisted by Water, so use Shadow Ball (about 48%). Incineroar stays in reserve for Intimidate and Fake Out. The opponent's last Pokémon is unknown (Kingambit, Gholdengo, Incineroar or Glimmora). Make It Rain still KOs Dragonite.",
-      "hidden_reasoning": "Gholdengo is at full HP while Palafin-Hero is also undamaged, and Dragonite is hanging on at 41% after Make It Rain missed. I'm weighing Gholdengo's options against the faster Palafin-Hero, since Make It Rain is resisted by Water but Shadow Ball hits neutrally, and I need to account for Palafin's strong Jet Punch priority against Gholdengo's solid defense.\n\nRunning the numbers, Shadow Ball looks like it could knock out Palafin-Hero in about two hits, roughly 48% per hit, while Palafin's own priority moves threaten around 40% back, so it's a close trade but Gholdengo should come out ahead. Switching to Incineroar isn't appealing since it's weak to Water and takes Jet Punch neutrally despite the Intimidate utility, so I'm settling on keeping Gholdengo in and firing Shadow Ball.\n\n",
       "note": "",
       "tokens": 4509,
       "latency_ms": 638392,
       "cost_usd": 0.00801634,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3648,
+      "completion_tokens": 861,
+      "reasoning_tokens": 649,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 6,
@@ -432,12 +540,17 @@
       },
       "source": "model",
       "thought": "Mega Garchomp is down. Opposing Gholdengo is at 16%, has Leftovers, and showed Make It Rain and Shadow Ball; Palafin is at 18 HP but can finish it with priority Jet Punch. Dragonite is at 69 HP, Gholdengo is healthy, and the opponent still has one unrevealed Pokémon among Kingambit, Incineroar, Corviknight, and Dragapult.",
-      "hidden_reasoning": "**Evaluating move effectiveness**\n\nI'm analyzing whether to choose Jet Punch to take down an opponent, considering it might have a 16% chance to kill. Palafin has an attack of 212, while Water-type moves are neutral against Steel and Ghost Pokémon. With 60 base power, STAB, and Mystic Water, it looks like I might achieve a 40-50% kill rate at level 50. Since the opponent can recover, I think using Jet Punch should secure the kill given its priority.",
       "note": "",
       "tokens": 2599,
       "latency_ms": 3107,
       "cost_usd": 0.0003968,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2407,
+      "completion_tokens": 192,
+      "reasoning_tokens": 80,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 6,
@@ -450,12 +563,17 @@
       },
       "source": "model",
       "thought": "Turn 6: Palafin-Hero is at 10% and outspeeds Gholdengo, which has 32 HP. Switch to Incineroar: Intimidate lowers Palafin's attack, and Wave Crash recoil may KO Palafin. Next turn, Fake Out should finish Palafin. Dragonite is at 41% with Dragon Claw and Extreme Speed. The opponent's last Pokémon is unknown. Gholdengo's Special Attack is at -2 and it has 32 HP, so only bring it back for a late Shadow Ball or Make It Rain on Dragonite.",
-      "hidden_reasoning": "With Gholdengo at 32 HP and Palafin-Hero outspeeding us at 10%, staying in means Palafin kills us first with Wave Crash or Flip Turn before we can act. Switching to Incineroar lets Intimidate cut Palafin's attack, though Wave Crash is still super effective against it, so I need to check if Incineroar's 202 HP survives that hit at -1 attack.\n\n",
       "note": "",
       "tokens": 4461,
       "latency_ms": 396650,
       "cost_usd": 0.00703622,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3834,
+      "completion_tokens": 627,
+      "reasoning_tokens": 393,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 7,
@@ -468,12 +586,17 @@
       },
       "source": "model",
       "thought": "Mega Garchomp is down. Palafin is at 18 HP; opposing Gholdengo is at 16% with Leftovers, so preserve Palafin if possible to finish it with Jet Punch. Incineroar is at 67% with Intimidate and Sitrus; pivot to Dragonite, which can threaten it with Earthquake and resists Fire.",
-      "hidden_reasoning": "**Evaluating battle strategy**\n\nI need to make some choices regarding my Pokémon moves. For Palafin, with 18 HP and an Atk of -1, I’m weighing my options against Incineroar. Jet Punch might do around 50% damage, but won’t secure a kill. Wave Crash has the potential to knock out Incineroar but it comes with recoil risks. I could use Flip Turn to switch to Gholdengo or Dragonite, but I need to preserve Palafin for Jet Punch against the opponent's Gholdengo.**Analyzing move options**\n\nI’m considering my strategy for battling Incineroar. Jet Punch might deal around 40% damage, but Palafin would likely go down with any incoming attack. Using Flip Turn could damage Incineroar and switch to Dragonite, which has decent health but may be vulnerable to attacks. There's a dilemma since Gholdengo could swap in to avoid Incineroar’s dark-type attacks. Still, opting for Wave Crash might be best to maximize damage; I estimate a hit won't secure the kill, though.**Considering pivot options**\n\nI'm looking at my options with Dragonite, who’s at 69 HP. Intimidate isn’t a factor here, and Flare Blitz should be resisted, while Knock Off might deal around 25-40 damage. Should I pivot to Gholdengo? That could be risky against dark and fire moves. I think using Flip Turn into Dragonite might be the best choice, followed by using Extreme Speed to take advantage of the situation. That could help maintain momentum in the battle.",
       "note": "",
       "tokens": 3343,
       "latency_ms": 8297,
       "cost_usd": 0.00069005,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2617,
+      "completion_tokens": 726,
+      "reasoning_tokens": 627,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 7,
@@ -486,12 +609,17 @@
       },
       "source": "model",
       "thought": "Turn 7: Palafin-Hero is at 10%. Fake Out has priority and should KO it (40 BP Normal, likely ~10% or more). Dragonite is at 41% with Dragon Claw and Extreme Speed. The opponent's last Pokémon is unknown. Gholdengo has 32 HP and -2 SpA; keep it in reserve.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 4209,
       "latency_ms": 577160,
       "cost_usd": 0.00441578,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 4055,
+      "completion_tokens": 154,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 7,
@@ -504,12 +632,17 @@
       },
       "source": "model",
       "thought": "Garchomp and Palafin are down. Incineroar is at 67% with Intimidate and has used Fake Out; Dragonite is at 69 HP and threatens it with Earthquake. Save our full-health Gholdengo for the opposing Gholdengo, at 16% with Leftovers.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2772,
       "latency_ms": 4003,
       "cost_usd": 0.00046905,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2445,
+      "completion_tokens": 327,
+      "reasoning_tokens": 239,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 8,
@@ -522,12 +655,17 @@
       },
       "source": "model",
       "thought": "Garchomp and Palafin are down. Incineroar is at 67% and has shown Intimidate and Fake Out; Dragonite is at 69 HP and currently slowed by Intimidate. Opposing Gholdengo is at 16% with Leftovers. Earthquake threatens both remaining opponents; keep our healthy Gholdengo for cleanup if needed.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2952,
       "latency_ms": 4191,
       "cost_usd": 0.0004968,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2611,
+      "completion_tokens": 341,
+      "reasoning_tokens": 244,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 8,
@@ -540,12 +678,17 @@
       },
       "source": "model",
       "thought": "Turn 8: Palafin is down. Dragonite is at 41% and has Dragon Claw and Extreme Speed. Incineroar is at 136 HP, and Darkestlariat should nearly or fully KO Dragonite. Gholdengo has 32 HP and -2 SpA, so keep it in reserve. The opponent's last Pokémon is unknown (Kingambit, Gholdengo, Incineroar, Glimmora or Palafin).",
-      "hidden_reasoning": "Fake Out isn't available since Dragonite already occupied the field last turn, so I'm focusing on its remaining options—Extreme Speed and Dragon Claw—given it's sitting at 41% HP with Multiscale no longer active. I'm calculating how much damage Incineroar's Darkest Lariat would deal based on its 151 Attack and 85 base power.\n\nDarkest Lariat should land somewhere in the mid-60s to mid-70s, putting it right around Dragonite's remaining HP—close to a KO but not certain. Since Intimidate already fired earlier and doesn't apply now that Dragonite switched in after this turn, Dragonite's Attack stays unaffected, so Dragon Claw should still chip Incineroar decently. I'll go with Darkest Lariat since Flare Blitz gets resisted and this line offers the best shot at finishing Dragonite off before it can retaliate.\n\n",
       "note": "",
       "tokens": 4744,
       "latency_ms": 511538,
       "cost_usd": 0.00785082,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 4010,
+      "completion_tokens": 734,
+      "reasoning_tokens": 548,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 8,
@@ -558,7 +701,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -576,12 +718,17 @@
       },
       "source": "model",
       "thought": "Garchomp, Incineroar, and Palafin are down. Opposing Gholdengo is at 16%, has Leftovers, and knows Make It Rain and Shadow Ball. Switch to our full-health Gholdengo to safely finish it with Shadow Ball; Dragonite is at 69 HP.",
-      "hidden_reasoning": "**Evaluating Gholdengo matchup**\n\nI’m deciding if choosing to switch to Gholdengo is safe. The opponent’s Gholdengo has a 16% left, and I’m considering Dragonite’s EQ, which is super effective but I’m unsure about speed. If Dragonite takes a hit, it could be knocked out. Gholdengo has a strong special attack of 203; its moves have neutral effects on Dragonite’s steel resistance. I’m also analyzing possible damage outcomes based on calculations and health points. Overall, it’s a critical decision!**Analyzing Gholdengo tactics**\n\nI’m calculating whether our Gholdengo can take out the opposing one with Shadow Ball. It’s a Steel-Ghost type, and with our 185 Special Attack against its 99-157 Special Defense, it should be effective. There’s a speed tie since our max speed is 149. If I switch to Gholdengo, it could take a hit, but with enough health, it could survive the next attack. The opponent has leftovers, but even with a heal, my team can still manage a cleanup with Dragonite left.",
       "note": "",
       "tokens": 3231,
       "latency_ms": 6957,
       "cost_usd": 0.00060705,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2689,
+      "completion_tokens": 542,
+      "reasoning_tokens": 455,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 9,
@@ -594,12 +741,17 @@
       },
       "source": "model",
       "thought": "Gholdengo has 32 HP and -2 SpA. Dragonite is at about 41% (~68-81 HP). Extreme Speed can't hit Gholdengo (Ghost), but Earthquake and Dragon Claw would KO it. Make It Rain is the only real chance to KO Dragonite, and we likely outspeed it. The opponent's last Pokémon is unknown.",
-      "hidden_reasoning": "Gholdengo's SpA is dropped two stages from using Make It Rain already, cutting its effective attack roughly in half. Dragonite sits at 41% health and still has access to Extreme Speed, which could pick us off given priority. I'm working out whether Make It Rain at -2 SpA still does enough damage to finish Dragonite off before it can act.\n\nBut Extreme Speed is a Normal-type move, and Gholdengo's Ghost typing makes it immune — that attack simply won't land. The real threat is Dragon Claw or Earthquake, both of which hit for lethal damage against our 32 HP, so Dragonite killing us is likely if it moves first regardless of speed. I'm weighing whether Make It Rain can knock it out first, or whether Recover to heal up and tank the hit is the safer option.\n\nChecking the speed matchup, Dragonite likely sits around base 100 speed uninvested while Gholdengo's 106 should let us move first, giving Make It Rain a real shot at the KO given the estimated damage range against its likely defense investment. I'll go with Make It Rain.\n\n",
       "note": "",
       "tokens": 5247,
       "latency_ms": 636750,
       "cost_usd": 0.01015728,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 4091,
+      "completion_tokens": 1156,
+      "reasoning_tokens": 994,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 10,
@@ -612,12 +764,17 @@
       },
       "source": "model",
       "thought": "Opposing Gholdengo is the last foe, at 22% with Leftovers and -2 Sp. Atk. Shadow Ball should finish it; our Gholdengo is healthy enough to survive a hit if it moves first.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2942,
       "latency_ms": 3621,
       "cost_usd": 0.00043255,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2769,
+      "completion_tokens": 173,
+      "reasoning_tokens": 103,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 10,
@@ -630,12 +787,17 @@
       },
       "source": "model",
       "thought": "Opp Gholdengo (64%, leftovers) is in front; Dragonite (41%) is in reserve with Earthquake, Dragon Claw and Extreme Speed. My Gholdengo is at 44 HP with -2 SpA and likely dies to a Shadow Ball, so Recover first. Then Nasty Plot to cancel the -2, or Shadow Ball to pressure. Shadow Ball is super effective on their Gholdengo.",
-      "hidden_reasoning": "Our Gholdengo at 44 HP is in trouble against their likely Shadow Ball, and even at -2 SpA our own Shadow Ball probably won't KO their Gholdengo at 64%. Recovering would heal us to around 141, but if they have Shadow Ball it could still threaten a knockout given their SpA investment, so this matchup feels risky either way.\n\nWeighing the options, Recover seems like the safer long-term play since it lets us tank a resisted Make It Rain hit or survive an uninvested Shadow Ball, buying time to eventually set up Nasty Plot when the opportunity arises.\n\n",
       "note": "",
       "tokens": 5590,
       "latency_ms": 456798,
       "cost_usd": 0.01120676,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 4258,
+      "completion_tokens": 1332,
+      "reasoning_tokens": 1151,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     }
   ]
 }

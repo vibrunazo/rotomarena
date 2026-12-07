@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c5",
   "date": "20261013",
+  "status": "rated",
+  "rules_hash": "2242ef916d73a99e8ae697fe891ddf632ce90d73a0c13af96ba21618d0dc3a4d",
+  "tags": [],
   "players": [
     {
       "config_id": "gpt_6_luna",
@@ -38,6 +41,36 @@
   "turns": 10,
   "duration_seconds": 67.9,
   "void_reason": null,
+  "seed": "sodium,33637a27abc61061136674ac9836a3f3",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,33637a27abc61061136674ac9836a3f3\"}",
+    ">player p1 {\"name\":\"GPT-6 Luna\",\"team\":\"Incineroar||SitrusBerry|Intimidate|FakeOut,PartingShot,FlareBlitz,WillOWisp|Impish|32,,20,,14,||||50|]Gliscor||YacheBerry|HyperCutter|Earthquake,StealthRock,Toxic,Uturn|Impish|32,,20,,,14||||50|]Dragonite||LumBerry|Multiscale|DragonDance,DragonClaw,Earthquake,ExtremeSpeed|Jolly|2,32,,,,32||||50|]Primarina||ChoiceScarf|LiquidVoice|HyperVoice,Moonblast,EnergyBall,FlipTurn|Timid|2,,,32,,32||||50|]Gholdengo||Leftovers|GoodasGold|NastyPlot,MakeItRain,ShadowBall,Recover|Modest|32,,,32,,2|N|||50|]Kingambit||BlackGlasses|SupremeOverlord|SwordsDance,KowtowCleave,SuckerPunch,IronHead|Adamant|32,32,,,2,||||50|\"}",
+    ">player p2 {\"name\":\"MS Decision 1\",\"team\":\"Dragapult||LifeOrb|Infiltrator|DragonDance,Hex,ShadowBall,Uturn|Jolly|,32,,,2,32||||50|]Garchomp||Garchompite|RoughSkin|Earthquake,SwordsDance,StompingTantrum,Spikes|Adamant|,32,,,2,32||||50|]Gholdengo||Gengarite|GoodasGold|ShadowBall,FlashCannon,NastyPlot,IronHead|Modest|,,,32,2,32|N|||50|]Scizor||Leftovers|Technician|BulletPunch,Uturn,XScissor,KnockOff|Adamant|,32,,,2,32||||50|]Greninja||MysticWater|Protean|HydroPump,Uturn,FlipTurn,NightSlash|Jolly|,,,32,2,32||||50|]Palafin||FocusSash|ZerotoHero|FlipTurn,AquaJet,AquaTail,Boomburst|Adamant|,32,,,2,32||||50|\"}",
+    ">p1 team 4, 2, 6",
+    ">p2 team 1, 2, 3",
+    ">p1 move moonblast",
+    ">p2 move shadowball",
+    ">p2 switch 2",
+    ">p1 switch 2",
+    ">p2 move earthquake mega",
+    ">p1 move stealthrock",
+    ">p2 move swordsdance",
+    ">p1 move toxic",
+    ">p2 move earthquake",
+    ">p1 move toxic",
+    ">p2 move earthquake",
+    ">p1 move earthquake",
+    ">p2 move earthquake",
+    ">p1 move earthquake",
+    ">p2 switch 3",
+    ">p1 move earthquake",
+    ">p2 move nastyplot",
+    ">p2 switch 3",
+    ">p1 move earthquake",
+    ">p2 move swordsdance",
+    ">p1 move earthquake",
+    ">p2 move swordsdance"
+  ],
   "log": [
     "|init|battle",
     "|gametype|singles",
@@ -165,6 +198,7 @@
     "|",
     "|win|GPT-6 Luna"
   ],
+  "reasoning_traces": 7,
   "decisions": [
     {
       "turn": 0,
@@ -177,12 +211,16 @@
       },
       "source": "model",
       "thought": "Lead: 61% BRING: dragapult, 23% BRING: garchomp, 5% BRING: greninja\nPick 2: 76% BRING: garchomp, 15% BRING: gholdengo, 4% BRING: greninja\nPick 3: 70% BRING: gholdengo, 20% BRING: scizor, 8% BRING: greninja",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 5484,
       "latency_ms": 2686,
       "cost_usd": 0.000230328,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 5484,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 0,
@@ -195,12 +233,17 @@
       },
       "source": "model",
       "thought": "Plan: Primarina pressures the dragons and water types; Gliscor checks Garchomp and can set Stealth Rock; Kingambit gives priority against Dragapult and threatens opposing Gholdengo. Lead Primarina for broad coverage.",
-      "hidden_reasoning": "**Evaluating team strategy**\n\nI need to choose my trio and lead wisely. My opponent has dragons, steels, and water types. Primarina with a scarf is excellent against dragons and waters, using Energy Ball effectively. Gholdengo can pressure Scizor, so leading with Primarina makes sense. Gliscor could lay down rocks, countering Gholdengo and Garchomp. For the endgame, Kingambit could be valuable, especially against the opponent’s Palafin and Greninja. I’m contemplating a trio of Primarina, Incineroar, and Gliscor, balancing offense and defense.**Formulating a team lead**\n\nPrimarina is my go-to for handling dragons and waters, while Gliscor is great against Gholdengo with Earthquake. Incineroar helps against Scizor and provides pivot support. I wonder about Dragapult's speed—Dragapult can reach a max speed of 213, outpacing Primarina’s scarf at 184. Kingambit’s sucker punch could be valuable here. So, should I swap Gliscor for Kingambit against Garchomp? Ultimately, I'm leaning towards a lead of Primarina, likely strong against the standard team setup while being prepared for potential threats.",
       "note": "",
       "tokens": 2320,
       "latency_ms": 8914,
       "cost_usd": 0.000486425,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1796,
+      "completion_tokens": 524,
+      "reasoning_tokens": 445,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 1,
@@ -213,7 +256,6 @@
       },
       "source": "model",
       "thought": "47% MOVE: shadowball, 33% MOVE: dragondance, 9% MOVE: uturn",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1879,
       "latency_ms": 621,
@@ -225,7 +267,12 @@
         "MOVE: uturn": 0.09349715343837428,
         "SWITCH: garchomp": 0.04416492806078258,
         "SWITCH: gholdengo": 0.02678738295286745
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1879,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -238,12 +285,17 @@
       },
       "source": "model",
       "thought": "Primarina's Choice Scarf lets it pressure the dragons, though Dragapult may still outspeed. Use Moonblast for super-effective damage; preserve Gliscor for Garchomp and Kingambit for priority and opposing Gholdengo.",
-      "hidden_reasoning": "**Considering Primarina vs. Dragapult**\n\nI'm thinking about whether to use a Scarf Primarina to outspeed Dragapult. Dragapult’s speed can range from 145-213, and while it could come in first, Primarina's Moonblast does strong damage. I wonder if Dragapult can threaten with Thunderbolt or Phantom Force. Maybe I should consider switching to Kingambit for resistance. However, if Primarina is scarfed, it might outspeed most Dragapult, though not the max one. Moonblast's damage seems decent, but not quite an OHKO. There’s a concern about being locked in with Choice.",
       "note": "",
       "tokens": 2147,
       "latency_ms": 5807,
       "cost_usd": 0.0003553,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1915,
+      "completion_tokens": 232,
+      "reasoning_tokens": 161,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 1,
@@ -256,7 +308,6 @@
       },
       "source": "model",
       "thought": "56% SWITCH: garchomp, 44% SWITCH: gholdengo",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1648,
       "latency_ms": 511,
@@ -264,7 +315,12 @@
       "probabilities": {
         "SWITCH: garchomp": 0.5621765008857981,
         "SWITCH: gholdengo": 0.4378234991142019
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1648,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -277,7 +333,6 @@
       },
       "source": "model",
       "thought": "77% MOVE: earthquake [MEGA], 9% MOVE: spikes, 6% MOVE: earthquake",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2172,
       "latency_ms": 583,
@@ -292,7 +347,12 @@
         "MOVE: swordsdance": 0.012415476656664187,
         "MOVE: swordsdance [MEGA]": 0.020469660449723155,
         "SWITCH: gholdengo": 0.006645525770990249
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2172,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -305,12 +365,17 @@
       },
       "source": "model",
       "thought": "Primarina’s Choice Scarf Moonblast KO’d Life Orb Dragapult, but it is now at 70% and SpD -1. Switch Gliscor into Garchomp to preserve Primarina for the opposing Water types; keep Kingambit for priority and Gholdengo.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2347,
       "latency_ms": 6057,
       "cost_usd": 0.0004133,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2027,
+      "completion_tokens": 320,
+      "reasoning_tokens": 237,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 3,
@@ -323,7 +388,6 @@
       },
       "source": "model",
       "thought": "56% MOVE: swordsdance, 16% MOVE: spikes, 14% MOVE: earthquake",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2127,
       "latency_ms": 494,
@@ -334,7 +398,12 @@
         "MOVE: stompingtantrum": 0.03147041670391933,
         "MOVE: swordsdance": 0.5578264501070527,
         "SWITCH: gholdengo": 0.10984254731091433
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2127,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -347,12 +416,17 @@
       },
       "source": "model",
       "thought": "Dragapult was Life Orb and died to Primarina’s Moonblast. Mega Garchomp revealed Earthquake, which Gliscor is immune to; Gliscor can set Stealth Rock or Toxic it. Preserve Primarina for the possible Water types and Kingambit for Gholdengo/priority.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2494,
       "latency_ms": 5451,
       "cost_usd": 0.0004328,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2171,
+      "completion_tokens": 323,
+      "reasoning_tokens": 239,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 4,
@@ -365,7 +439,6 @@
       },
       "source": "model",
       "thought": "35% MOVE: earthquake, 31% MOVE: spikes, 15% MOVE: swordsdance",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2188,
       "latency_ms": 466,
@@ -376,7 +449,12 @@
         "MOVE: stompingtantrum": 0.037354150573878975,
         "MOVE: swordsdance": 0.14773853143921906,
         "SWITCH: gholdengo": 0.14773853143921906
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2188,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -389,12 +467,17 @@
       },
       "source": "model",
       "thought": "Dragapult’s Life Orb Shadow Ball was KO’d by Scarf Primarina’s Moonblast. Mega Garchomp is at +2 and its Earthquake cannot hit Gliscor, so Toxic it while Gliscor can absorb the attack. Keep Primarina for a potential Water type and Kingambit for Gholdengo or priority.",
-      "hidden_reasoning": "**Evaluating Garchomp battle strategy**\n\nI’m facing a formidable +2 mega Garchomp. Gliscor is immune to Earthquake but could be vulnerable to Dragon Claw or Stone Edge. Toxic looks useful, but if it goes first with a Dragon move, I might lose Gliscor. I wonder if switching to Primarina for Moonblast would be worth the risk against the EQ. Primarina resists a bit, but with +2 EQ, it could still go down. Meanwhile, I think I can use Toxic safely.",
       "note": "",
       "tokens": 2536,
       "latency_ms": 5987,
       "cost_usd": 0.000421925,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2256,
+      "completion_tokens": 280,
+      "reasoning_tokens": 190,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 5,
@@ -407,7 +490,6 @@
       },
       "source": "model",
       "thought": "31% MOVE: earthquake, 24% MOVE: spikes, 19% SWITCH: gholdengo",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2238,
       "latency_ms": 497,
@@ -418,7 +500,12 @@
         "MOVE: stompingtantrum": 0.08933460296651279,
         "MOVE: swordsdance": 0.16689901085100015,
         "SWITCH: gholdengo": 0.18912135596419424
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2238,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -431,12 +518,17 @@
       },
       "source": "model",
       "thought": "Mega Garchomp is at +2 and has only revealed Earthquake and Swords Dance; Earthquake cannot hit Gliscor. Toxic missed last turn, so try again while Gliscor can safely pressure it. Stealth Rock is up; save Primarina for Water types and Kingambit for Gholdengo or priority.",
-      "hidden_reasoning": "**Deciding on moves**\n\nI need to decide on moves for my team. Mega Garchomp at +2 can threaten Gliscor, especially if it has a dragon move. Gliscor is immune to Earthquake, and I just missed a Toxic, which is frustrating. Toxic is likely high-value, but I realize it has a 90% accuracy. Since I've missed a poison before, I think I’ll go ahead and use Toxic again.",
       "note": "",
       "tokens": 2483,
       "latency_ms": 3987,
       "cost_usd": 0.00037405,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2313,
+      "completion_tokens": 170,
+      "reasoning_tokens": 81,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 6,
@@ -449,7 +541,6 @@
       },
       "source": "model",
       "thought": "27% MOVE: earthquake, 27% SWITCH: gholdengo, 21% MOVE: swordsdance",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2307,
       "latency_ms": 466,
@@ -460,7 +551,12 @@
         "MOVE: stompingtantrum": 0.06048165919106148,
         "MOVE: swordsdance": 0.2111017332131287,
         "SWITCH: gholdengo": 0.27105999095249206
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2307,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 6,
@@ -473,12 +569,17 @@
       },
       "source": "model",
       "thought": "Dragapult’s Life Orb Shadow Ball fell to Primarina’s Moonblast. Mega Garchomp is +2, poisoned, and its Earthquake cannot hit Gliscor; Stealth Rock is up. Toxic is already applied, so attack with Earthquake while it takes escalating poison damage. Keep Primarina for possible Water types and Kingambit for Gholdengo or priority.",
-      "hidden_reasoning": "**Analyzing battle strategy**\n\nI need to act given that Garchomp's toxic is escalating. Gliscor has immunity to earthquake and can handle the toxic, but the risk of a dragon move is unknown. I could switch Primarina to threaten with moonblast, but a +2 Garchomp might take down Primarina with a physical hit. Primarina's scarf could outspeed Garchomp. It looks like staying with toxic is better for stalling, as the damage increases over time, and using earthquake against Garchomp would be neutral.**Deciding on move strategy**\n\nSince status conditions can't provide additional boosts, I need to hit Garchomp with earthquake. It seems Garchomp only has Earthquake and Swords Dance revealed, so it might need a different move because of its immunity to certain attacks. With toxic damage building up, it’s pushing for a switch. The accumulated poison is also helpful, which reinforces the decision to go with earthquake for damage. It feels like the right choice to make!",
       "note": "",
       "tokens": 2761,
       "latency_ms": 7861,
       "cost_usd": 0.000485675,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2386,
+      "completion_tokens": 375,
+      "reasoning_tokens": 277,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 7,
@@ -491,7 +592,6 @@
       },
       "source": "model",
       "thought": "36% SWITCH: gholdengo, 28% MOVE: swordsdance, 15% MOVE: earthquake",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2395,
       "latency_ms": 473,
@@ -502,7 +602,12 @@
         "MOVE: stompingtantrum": 0.07008939237408189,
         "MOVE: swordsdance": 0.27720889125650133,
         "SWITCH: gholdengo": 0.35594326210517596
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2395,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 7,
@@ -515,12 +620,17 @@
       },
       "source": "model",
       "thought": "Mega Garchomp is at 50%, +2, and badly poisoned; its only revealed attack, Earthquake, cannot hit Gliscor. Stealth Rock is up. Keep Gliscor in and use Earthquake; it pressures Garchomp and punishes a switch to Gholdengo or Scizor. Primarina is weakened but useful against Water types; preserve Kingambit for Gholdengo or priority.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2826,
       "latency_ms": 7112,
       "cost_usd": 0.00048705,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2469,
+      "completion_tokens": 357,
+      "reasoning_tokens": 249,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 8,
@@ -533,7 +643,6 @@
       },
       "source": "model",
       "thought": "36% MOVE: nastyplot, 28% MOVE: shadowball, 19% SWITCH: garchompmega",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2447,
       "latency_ms": 486,
@@ -544,7 +653,12 @@
         "MOVE: nastyplot": 0.35746474346447754,
         "MOVE: shadowball": 0.27839382213055397,
         "SWITCH: garchompmega": 0.19133708923197063
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2447,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 8,
@@ -557,12 +671,17 @@
       },
       "source": "model",
       "thought": "Dragapult is gone; Mega Garchomp is at 50% and badly poisoned, with Earthquake unable to hit Gliscor. Stealth Rock is up. Gholdengo is at 22% after Gliscor’s super-effective Earthquake; finish it if possible, then use poison damage to wear down Garchomp.",
-      "hidden_reasoning": "**Evaluating battle strategy**\n\nI’m considering using Earthquake with Gliscor against Gholdengo, which is at 22%. The previous Earthquake dealt significant damage, and I'm wondering if Gliscor can move first or survive a hit. Should I switch to Garchomp, who has toxic? Earthquake is powerful and likely a KO if Gliscor acts first. I want to preserve Primarina for later, but Garchomp is toxic and Gholdengo is low. Kingambit might help too. I'll likely choose Earthquake.",
       "note": "",
       "tokens": 2859,
       "latency_ms": 4785,
       "cost_usd": 0.0004533,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2603,
+      "completion_tokens": 256,
+      "reasoning_tokens": 166,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 8,
@@ -575,7 +694,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -593,7 +711,6 @@
       },
       "source": "model",
       "thought": "78% MOVE: swordsdance, 9% MOVE: earthquake, 6% MOVE: spikes",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2499,
       "latency_ms": 505,
@@ -603,7 +720,12 @@
         "MOVE: spikes": 0.06443306251237282,
         "MOVE: stompingtantrum": 0.056861978091208625,
         "MOVE: swordsdance": 0.7849554066233582
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2499,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 9,
@@ -616,12 +738,17 @@
       },
       "source": "model",
       "thought": "Dragapult and Gholdengo are down. Mega Garchomp is at 44%, badly poisoned, and its revealed Earthquake cannot hit Gliscor; Stealth Rock remains up. Stay in and use Earthquake to pressure it while poison escalates.",
-      "hidden_reasoning": "**Analyzing battle strategy**\n\nI need to make a choice here regarding the moves. Garchomp is at 44%, and Gliscor might use Earthquake, which previously did about 12% damage. With the toxic damage increasing, I could probably finish it off with Earthquake. However, I have to consider the possibility that Garchomp might have a dragon move as well. The opponent has lost their other Pokémon, so it looks like my best move is to stick with Earthquake for now.",
       "note": "",
       "tokens": 2972,
       "latency_ms": 5625,
       "cost_usd": 0.0004753,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2695,
+      "completion_tokens": 277,
+      "reasoning_tokens": 203,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 10,
@@ -634,7 +761,6 @@
       },
       "source": "model",
       "thought": "37% MOVE: swordsdance, 33% MOVE: stompingtantrum, 20% MOVE: earthquake",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2586,
       "latency_ms": 487,
@@ -644,7 +770,12 @@
         "MOVE: spikes": 0.10594560636409635,
         "MOVE: stompingtantrum": 0.326335441791527,
         "MOVE: swordsdance": 0.3697865010469481
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2586,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 10,
@@ -657,12 +788,17 @@
       },
       "source": "model",
       "thought": "Dragapult and Gholdengo are fainted; Mega Garchomp is the opponent’s last Pokémon, at 10% and badly poisoned. Its revealed Earthquake cannot hit Gliscor. Use Earthquake to finish it or let poison do so; preserve Primarina and Kingambit.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 3011,
       "latency_ms": 4986,
       "cost_usd": 0.0004738,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2751,
+      "completion_tokens": 260,
+      "reasoning_tokens": 179,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     }
   ]
 }

@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c5",
   "date": "20261013",
+  "status": "rated",
+  "rules_hash": "2242ef916d73a99e8ae697fe891ddf632ce90d73a0c13af96ba21618d0dc3a4d",
+  "tags": [],
   "players": [
     {
       "config_id": "claude_haiku_5_5",
@@ -38,6 +41,44 @@
   "turns": 12,
   "duration_seconds": 82.99,
   "void_reason": null,
+  "seed": "sodium,80b2a4c2ff5396c2271eb743405a545c",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,80b2a4c2ff5396c2271eb743405a545c\"}",
+    ">player p1 {\"name\":\"Claude Haiku 5.5\",\"team\":\"Incineroar||SitrusBerry|Intimidate|FakeOut,FlareBlitz,PartingShot,Protect|Adamant|32,32,,,2,||||50|]Garchomp||Garchompite|RoughSkin|SwordsDance,Earthquake,StoneEdge,DragonClaw|Jolly|2,32,,,,32||||50|]Gholdengo||LifeOrb|GoodasGold|MakeItRain,ShadowBall,Thunderbolt,NastyPlot|Timid|2,,,32,,32|N|||50|]Sinistcha||Leftovers|Hospitality|MatchaGotcha,ShadowBall,Rest,SleepTalk|Calm|32,,2,,32,|N|||50|]Corviknight||ShellBell|MirrorArmor|BraveBird,Roost,Uturn,Defog|Impish|32,,32,,2,||||50|]Dragapult||ChoiceScarf|Infiltrator|DragonDarts,Thunderbolt,ShadowBall,Uturn|Jolly|2,32,,,,32||||50|\"}",
+    ">player p2 {\"name\":\"Drex v1.5\",\"team\":\"Garchomp||LifeOrb|RoughSkin|Earthquake,DragonTail,StealthRock,StoneEdge|Jolly|32,32,,,2,||||50|]Dragapult||ChoiceScarf|Infiltrator|Uturn,DragonTail,ShadowBall,WillOWisp|Jolly|,32,,,2,32||||50|]Hydreigon||FocusSash|Levitate|Uturn,DragonTail,Earthquake,StealthRock|Jolly|,,,32,2,32||||50|]Kommo-o||Leftovers|Overcoat|Earthquake,DragonTail,StealthRock,FocusBlast|Jolly|32,32,,,2,||||50|]Gyarados||SitrusBerry|Intimidate|Earthquake,DragonTail,StoneEdge,Crunch|Jolly|,32,,,2,32||||50|]Sylveon||SilkScarf|CuteCharm|Moonblast,Protect,ShadowBall,LightScreen|Jolly|32,,,32,2,||||50|\"}",
+    ">p1 team 1, 3, 5",
+    ">p2 team 1, 3, 2",
+    ">p1 move fakeout",
+    ">p2 move earthquake",
+    ">p1 move partingshot",
+    ">p2 move earthquake",
+    ">p1 switch 3",
+    ">p1 move bravebird",
+    ">p2 move stealthrock",
+    ">p1 move bravebird",
+    ">p2 switch 2",
+    ">p1 move bravebird",
+    ">p2 switch 3",
+    ">p1 move bravebird",
+    ">p2 move shadowball",
+    ">p2 switch 3",
+    ">p1 move bravebird",
+    ">p2 move uturn",
+    ">p2 switch 2",
+    ">p1 move roost",
+    ">p2 switch 2",
+    ">p1 move roost",
+    ">p2 move uturn",
+    ">p2 switch 2",
+    ">p1 move bravebird",
+    ">p2 switch 2",
+    ">p1 move bravebird",
+    ">p2 move uturn",
+    ">p2 switch 2",
+    ">p2 switch 2",
+    ">p1 move bravebird",
+    ">p2 move uturn"
+  ],
   "log": [
     "|init|battle",
     "|gametype|singles",
@@ -203,6 +244,7 @@
     "|",
     "|win|Claude Haiku 5.5"
   ],
+  "reasoning_traces": 14,
   "decisions": [
     {
       "turn": 0,
@@ -215,12 +257,17 @@
       },
       "source": "model",
       "thought": "Plan: Incineroar leads for Intimidate and Fake Out, with Gholdengo as the main special attacker and Corviknight as a bulky Steel check to Sylveon and Dragon attacks. Opponent has many Dragon types (Garchomp, Dragapult, Hydreigon, Kommoo) and Gyarados, so save Parting Shot and Protect for pivoting. Watch for Dragapult's speed and Gyarados's Intimidate or Moxie.",
-      "hidden_reasoning": "I'm weighing team picks against their dragon-heavy lineup—Sylveon's Fairy typing hits dragons hard, while Steel types like Corviknight resist Fairy and only fear Dragon/Ice/Fairy moves in return, so I'm considering how Garchomp fits into that defensive core.\n\nKeeping it simple, I'll settle on Incineroar for utility (Intimidate, Fake Out, Parting Shot), Gholdengo as a special attacker, and Corviknight for bulk and typing synergy, rather than overcomplicating with Dragapult or Garchomp.\n\n",
       "note": "",
       "tokens": 3282,
       "latency_ms": 4507,
       "cost_usd": 0.000594725,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2652,
+      "completion_tokens": 630,
+      "reasoning_tokens": 428,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 0,
@@ -233,12 +280,16 @@
       },
       "source": "model",
       "thought": "Lead: 38% BRING: garchomp, 28% BRING: dragapult, 21% BRING: hydreigon\nPick 2: 39% BRING: hydreigon, 31% BRING: dragapult, 11% BRING: gyarados\nPick 3: 63% BRING: dragapult, 13% BRING: kommoo, 12% BRING: gyarados",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 5410,
       "latency_ms": 4544,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 5410,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -251,7 +302,6 @@
       },
       "source": "model",
       "thought": "48% MOVE: earthquake, 27% MOVE: stealthrock, 16% MOVE: stoneedge",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1875,
       "latency_ms": 2000,
@@ -263,7 +313,12 @@
         "MOVE: stoneedge": 0.1554,
         "SWITCH: hydreigon": 0.0308,
         "SWITCH: dragapult": 0.0279
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1875,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -276,12 +331,17 @@
       },
       "source": "model",
       "thought": "Lead: Incineroar (Intimidate already hit Garchomp, Atk -1). Opponent Garchomp is faster than Incineroar. Fake Out goes first and flinches it. Possible opposing abilities: Sandveil or Roughskin. Opponent team also includes Dragapult, Hydreigon, Kommoo, Gyarados, Sylveon. Plan: use Fake Out for tempo, then pivot with Parting Shot to bring in Gholdengo or Corviknight. Corviknight handles Dragon and Fairy attacks. Gholdengo is the main special attacker.",
-      "hidden_reasoning": "On turn 1, Fake Out is legal since it's first turn on the field, and its +3 priority means it hits Garchomp before Garchomp can act, landing neutral damage and flinching it.\n\n",
       "note": "",
       "tokens": 3347,
       "latency_ms": 2494,
       "cost_usd": 0.00044851,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3003,
+      "completion_tokens": 344,
+      "reasoning_tokens": 111,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 2,
@@ -294,7 +354,6 @@
       },
       "source": "model",
       "thought": "52% MOVE: earthquake, 19% MOVE: stealthrock, 17% MOVE: stoneedge",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1951,
       "latency_ms": 1546,
@@ -306,7 +365,12 @@
         "MOVE: stoneedge": 0.1664,
         "SWITCH: hydreigon": 0.0538,
         "SWITCH: dragapult": 0.0368
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1951,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -319,12 +383,17 @@
       },
       "source": "model",
       "thought": "Opponent lead Garchomp (Rough Skin or Sand Veil, faster than Incineroar) is at 86% with Atk -1 from Intimidate. Parting Shot now drops its Atk and SpA further and switches Incineroar out to Corviknight. Corviknight is immune to Earthquake (Flying), resists Dragon, and has Roost and U-turn. Plan: Corviknight checks Garchomp, Dragapult and Sylveon, then Gholdengo sweeps. Save Incineroar for Fake Out and Intimidate on Gyarados or Dragapult later. Opponent still has Dragapult, Hydreigon, Kommoo, Gyarados and Sylveon to come.",
-      "hidden_reasoning": "Incineroar's at 177/202, Garchomp at 86% with its attack dropped and flinched this turn, but Garchomp is faster and hits hard physically with Earthquake or Dragon Claw. I'm weighing Parting Shot to pivot into Corviknight, since Garchomp's ground-type move would be resisted there.\n\nActually Corviknight is immune to Earthquake since it's part Flying, and its Steel typing also resists Dragon Claw, making it an ideal switch-in. Parting Shot would further lower Garchomp's offenses before Corviknight comes in to tank the hit, so that's the play.\n\n",
       "note": "",
       "tokens": 3861,
       "latency_ms": 4714,
       "cost_usd": 0.000509835,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3170,
+      "completion_tokens": 691,
+      "reasoning_tokens": 421,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 2,
@@ -337,12 +406,17 @@
       },
       "source": "model",
       "thought": "Incineroar fainted to Garchomp's Earthquake. Garchomp (Life Orb, 77%, Atk -1, Rough Skin or Sand Veil) is faster than my team. Corviknight is immune to Earthquake and resists Dragon, so it checks Garchomp, Dragapult and Sylveon. Gholdengo takes super-effective Earthquake, so keep it back until Garchomp is handled. Use Brave Bird or U-turn on Garchomp, and Roost to recover. Gholdengo sweeps later with Nasty Plot. Opponent still has Dragapult, Hydreigon, Kommoo, Gyarados and Sylveon to come.",
-      "hidden_reasoning": "With Incineroar down, Corviknight looks like the safer switch since it's immune to Earthquake and resists Dragon-type attacks, while Gholdengo would take heavy damage from Garchomp's ground moves.\n\n",
       "note": "",
       "tokens": 3696,
       "latency_ms": 4073,
       "cost_usd": 0.000384825,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3255,
+      "completion_tokens": 441,
+      "reasoning_tokens": 180,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 3,
@@ -355,7 +429,6 @@
       },
       "source": "model",
       "thought": "30% MOVE: stealthrock, 28% MOVE: earthquake, 18% MOVE: stoneedge",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2165,
       "latency_ms": 778,
@@ -367,7 +440,12 @@
         "MOVE: stoneedge": 0.1837,
         "SWITCH: hydreigon": 0.1154,
         "SWITCH: dragapult": 0.0714
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2165,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -380,12 +458,17 @@
       },
       "source": "model",
       "thought": "Incineroar is down. Garchomp (Life Orb, 77%, Atk -1, Rough Skin or Sand Veil) outspeeds Corviknight. Its Earthquake does nothing to Corviknight, and Steel resists its Dragon moves. Plan: Brave Bird Garchomp to pressure it, Roost to recover if needed, and keep Gholdengo out until Garchomp is handled. Still unseen: Dragapult, Hydreigon, Kommoo, Gyarados, Sylveon.",
-      "hidden_reasoning": "Corviknight's immune to Earthquake, so Garchomp's likely move does nothing there, but Garchomp outspeeds at -1 Atk. I'm checking whether Brave Bird from Corviknight is strong enough against Garchomp's typing.\n\nSteel resists Dragon too, so even Outrage or Dragon Claw would only do half damage to Corviknight. Rough Skin chip damage from contact is negligible, so Brave Bird looks like the safe, solid choice here.\n\n",
       "note": "",
       "tokens": 4346,
       "latency_ms": 5317,
       "cost_usd": 0.0005953,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3542,
+      "completion_tokens": 804,
+      "reasoning_tokens": 597,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 4,
@@ -398,7 +481,6 @@
       },
       "source": "model",
       "thought": "32% SWITCH: hydreigon, 22% MOVE: earthquake, 17% SWITCH: dragapult",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2283,
       "latency_ms": 797,
@@ -410,7 +492,12 @@
         "MOVE: stoneedge": 0.1668,
         "SWITCH: hydreigon": 0.3242,
         "SWITCH: dragapult": 0.1678
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2283,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -423,12 +510,17 @@
       },
       "source": "model",
       "thought": "Garchomp (44%, Life Orb, Rough Skin, Atk -1, Stealth Rock set) outspeeds Corviknight but its Earthquake can't hurt Corviknight, and Steel resists its Dragon moves. Brave Bird should leave it nearly dead, then finish it next turn. Keep Gholdengo back until Garchomp is gone, since Earthquake is super effective on it. Still unseen: Dragapult, Hydreigon, Kommoo, Gyarados, Sylveon. Roost if Corviknight gets low.",
-      "hidden_reasoning": "Garchomp's at 44% HP, holding Life Orb with Rough Skin. Corviknight's Brave Bird with 120 STAB power against Garchomp's solid defense could likely finish it off or get it close given the current health percentage.\n\n",
       "note": "",
       "tokens": 4592,
       "latency_ms": 4567,
       "cost_usd": 0.0006342,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3739,
+      "completion_tokens": 853,
+      "reasoning_tokens": 635,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 5,
@@ -441,7 +533,6 @@
       },
       "source": "model",
       "thought": "50% SWITCH: dragapult, 23% MOVE: uturn, 12% MOVE: stealthrock",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2365,
       "latency_ms": 1735,
@@ -453,7 +544,12 @@
         "MOVE: stealthrock": 0.1166,
         "SWITCH: garchomp": 0.0509,
         "SWITCH: dragapult": 0.5043
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2365,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -466,12 +562,17 @@
       },
       "source": "model",
       "thought": "Incineroar is down. Corviknight (150/205, Shell Bell, Rough Skin on Garchomp) is still in. Garchomp is at 44% with Life Orb and Stealth Rock is on my side. Hydreigon (56%, Levitate) is now active and outspeeds Corviknight. Its Dark and Dragon moves hit Gholdengo hard, so keep Gholdengo back. Brave Bird keeps Corviknight in to pressure Hydreigon. Roost if Corviknight gets low. Still unseen: Dragapult, Kommoo, Gyarados, Sylveon.",
-      "hidden_reasoning": "Checking matchup: Hydreigon at 56% is faster than Corviknight at 73%, and since Steel resists Dragon but neither Flying nor Steel resists Dark, Hydreigon's Dark-type moves should hit Corviknight neutrally.\n\nBrave Bird is neutral against Hydreigon, roughly 30-40% damage, while U-turn gets a Bug-type super-effective boost against Dark for maybe 35-45%. I'm weighing whether Corviknight should Roost to heal despite taking repeated hits from Hydreigon's strong special attacks, or whether switching to Gholdengo would handle the Dark Pulse/Draco Meteor pressure better.\n\nGholdengo resists Dragon but as a Ghost-type is actually weak to Dark, making it risky against Hydreigon's STAB. Weighing recoil costs against damage output, I'm leaning toward Brave Bird since Shell Bell recovery offsets the 33% recoil and Hydreigon at 56% HP would need about two more hits to go down, though U-turn's momentum into Gholdengo is tempting too.\n\nChecking further, Gholdengo doesn't really hit Hydreigon hard with either Shadow Ball or Make It Rain, so staying in with Corviknight and using Brave Bird makes more sense than pivoting.\n\n",
       "note": "",
       "tokens": 5788,
       "latency_ms": 10167,
       "cost_usd": 0.001146985,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3914,
+      "completion_tokens": 1874,
+      "reasoning_tokens": 1638,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 6,
@@ -484,7 +585,6 @@
       },
       "source": "model",
       "thought": "40% MOVE: shadowball, 28% MOVE: uturn, 16% SWITCH: hydreigon",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2432,
       "latency_ms": 870,
@@ -496,7 +596,12 @@
         "MOVE: willowisp": 0.0573,
         "SWITCH: garchomp": 0.0649,
         "SWITCH: hydreigon": 0.1623
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2432,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 6,
@@ -509,12 +614,17 @@
       },
       "source": "model",
       "thought": "Corviknight (131/205, Shell Bell, Mirror Armor) is my last active Pokémon besides Gholdengo, and Stealth Rock is on their side. Dragapult (44%) is likely killable by Brave Bird, though it outspeeds me. Its Dragon moves are resisted by Steel. Garchomp (44%, Life Orb, Rough Skin) and Hydreigon (56%, Levitate) remain. Keep Gholdengo back because Dark and Dragon moves hurt it. If Corviknight drops low, Roost.",
-      "hidden_reasoning": "Corviknight at 131/205 HP facing Dragapult at 44%, and since Dragapult outspeeds, I'm checking the type matchup — Flying's neutral against Dragon/Ghost, so Brave Bird should land solid damage without a resistance to worry about.\n\nBrave Bird at 120 BP against Dragapult's defense should likely secure the KO even from 44% HP. Dragapult's return hit, whether Shadow Ball or Dragon Darts, gets resisted by Corviknight's Steel typing and probably won't be enough to knock it out first, so going with Brave Bird is the right call.\n\n",
       "note": "",
       "tokens": 4888,
       "latency_ms": 4838,
       "cost_usd": 0.000584725,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 4170,
+      "completion_tokens": 718,
+      "reasoning_tokens": 501,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 6,
@@ -527,7 +637,6 @@
       },
       "source": "model",
       "thought": "84% SWITCH: hydreigon, 16% SWITCH: garchomp",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2170,
       "latency_ms": 864,
@@ -535,7 +644,12 @@
       "probabilities": {
         "SWITCH: garchomp": 0.1634,
         "SWITCH: hydreigon": 0.8366
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2170,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 7,
@@ -548,7 +662,6 @@
       },
       "source": "model",
       "thought": "54% MOVE: uturn, 19% SWITCH: garchomp, 14% MOVE: dragontail",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2493,
       "latency_ms": 895,
@@ -559,7 +672,12 @@
         "MOVE: earthquake": 0.0156,
         "MOVE: stealthrock": 0.1175,
         "SWITCH: garchomp": 0.1876
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2493,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 7,
@@ -572,12 +690,17 @@
       },
       "source": "model",
       "thought": "Hydreigon (56%, Levitate) outspeeds Corviknight (65/205, Shell Bell). Corviknight will likely die before acting unless Hydreigon targets something else. Brave Bird gives the most damage if it gets to act. If Corviknight faints, send in Gholdengo, which Dark moves hit hard. Garchomp (44%, Life Orb, Rough Skin, Stealth Rock) is still alive; Gholdengo's Thunderbolt or Shadow Ball can threaten it later. Kommoo, Gyarados, and Sylveon are unseen.",
-      "hidden_reasoning": "Corviknight's at 65/205 HP with Shell Bell, and Hydreigon outspeeds it with strong special attack options like Dark Pulse or Draco Meteor against its solid special defense, so I'm weighing whether Hydreigon can finish it off this turn.\n\nMeanwhile Brave Bird from Corviknight only hits Hydreigon neutrally and won't knock it out, but U-turn gets a bug-type super effective boost against Dark types that could chip Hydreigon significantly before switching to Gholdengo. Since Hydreigon moves first though, it likely attacks Corviknight before any U-turn can happen.\n\nRoost seems like the safer play: it heals Corviknight to around 167/205, which should let it survive even a heavy Dark Pulse hit estimated at roughly 75-87 damage, since Hydreigon's attack will land before Corviknight's Roost resolves due to the speed difference.\n\nActually, switching in Gholdengo could be the better answer — it's typed Ghost/Steel, so it'd eat a super-effective Dark Pulse, but with 164 HP and solid SpD it should survive comfortably and threaten back on the next turn.\n\nThinking through the alternative where Hydreigon just kills the lower-HP Corviknight instead: that lets me bring Gholdengo in cleanly on the next turn without it tanking a hit immediately, trading Corviknight's remaining 65 HP for safer tempo.\n\n",
       "note": "",
       "tokens": 6413,
       "latency_ms": 11800,
       "cost_usd": 0.001300495,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 4265,
+      "completion_tokens": 2148,
+      "reasoning_tokens": 1919,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 7,
@@ -590,7 +713,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -608,7 +730,6 @@
       },
       "source": "model",
       "thought": "54% SWITCH: hydreigon, 19% MOVE: earthquake, 14% MOVE: stoneedge",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2599,
       "latency_ms": 1745,
@@ -619,7 +740,12 @@
         "MOVE: stealthrock": 0.0207,
         "MOVE: stoneedge": 0.141,
         "SWITCH: hydreigon": 0.5435
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2599,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 8,
@@ -632,12 +758,17 @@
       },
       "source": "model",
       "thought": "Corviknight (20/205) is low, and Garchomp (11%, Life Orb) outspeeds it. Earthquake can't hit Corviknight because it's Flying. Roosting now heals about 100 HP and survives Garchomp's hit. Next turn, Brave Bird or Garchomp's Life Orb recoil should finish it. Hydreigon (56%, Levitate, U-turn) is still unseen in the back. Keep Gholdengo for it, since Dark and Dragon hit Gholdengo hard. Dragapult is down. Kommoo, Gyarados, and Sylveon are unseen.",
-      "hidden_reasoning": "Corviknight is at 20/205 HP while Garchomp sits at 11% with Life Orb, and since Garchomp outspeeds, it'll likely go for Earthquake — but Corviknight is Flying-type, so it's immune to Ground entirely. That's great news for me.\n\nBut Dragon Claw or Outrage would still connect, though Corviknight resists Dragon as a Steel-type. The tricky part is Rough Skin: if Garchomp hits with a contact move and survives, Corviknight's return Brave Bird would KO Garchomp but also trigger Rough Skin damage (1/8 max HP = 25), which could faint Corviknight too since it's only at 20 HP — so this exchange might end with both Pokémon fainting depending on move order and damage rolls.\n\nAlternatively, Roosting now heals Corviknight to full (~122 HP), making it safe from the Rough Skin/Brave Bird trade-off entirely. Garchomp's Earthquake is useless against flying-type Corviknight, and its Dragon-type attacks do minimal damage, so Roost seems like the safer, more controlled option even though Hydreigon lurking at 56% complicates the longer-term matchup.\n\n",
       "note": "",
       "tokens": 5875,
       "latency_ms": 8265,
       "cost_usd": 0.00093075,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 4487,
+      "completion_tokens": 1388,
+      "reasoning_tokens": 1153,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 9,
@@ -650,7 +781,6 @@
       },
       "source": "model",
       "thought": "71% MOVE: uturn, 17% MOVE: dragontail, 10% MOVE: stealthrock",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2663,
       "latency_ms": 971,
@@ -661,7 +791,12 @@
         "MOVE: earthquake": 0.0088,
         "MOVE: stealthrock": 0.0964,
         "SWITCH: garchomp": 0.0195
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2663,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 9,
@@ -674,12 +809,17 @@
       },
       "source": "model",
       "thought": "Corviknight (123/205, Shell Bell) is my last active Pokémon besides Gholdengo. Opponent: Hydreigon 56% (Levitate, U-turn), Garchomp 11% (Life Orb, Rough Skin) in back, Dragapult fainted. Stealth Rock is on their side. Hydreigon outspeeds Corviknight. Roost now restores Corviknight to near full, so it can survive a hit and then Brave Bird or U-turn. Keep Gholdengo for Garchomp or Hydreigon later, since Dark and Dragon hit it hard. Kommoo, Gyarados, Sylveon remain unseen.",
-      "hidden_reasoning": "I'm checking matchup details: Corviknight at 123/205, Hydreigon at 56% with U-turn revealed, Garchomp at 11% holding Life Orb. Since Corviknight is Flying/Steel, it doesn't resist Dark, so Hydreigon's Dark-type moves hit it neutrally, though its Dragon moves would be resisted by Steel.\n\nWeighing options: Hydreigon's Dark Pulse likely threatens a big hit or even a KO on Corviknight given its strong special attack, and it outspeeds. Alternatively, Corviknight's U-turn (Bug-type) is super effective against Hydreigon, dealing solid unSTABed damage comparable to a neutral Brave Bird, so pivoting out could be worthwhile depending on what's behind.\n\nEarthquake isn't a worry since Hydreigon has Levitate, and Garchomp's still in the back. So the real choice is Roost to full now then Brave Bird next turn, versus attacking immediately — but if I attack now, Corviknight at 123 HP likely dies to a Draco Meteor or Dark Pulse back. Roost feels safer, especially with Shell Bell chipping in some extra recovery.\n\n",
       "note": "",
       "tokens": 6010,
       "latency_ms": 9186,
       "cost_usd": 0.000964075,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 4524,
+      "completion_tokens": 1486,
+      "reasoning_tokens": 1234,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 9,
@@ -692,7 +832,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -710,7 +849,6 @@
       },
       "source": "model",
       "thought": "73% SWITCH: hydreigon, 8% MOVE: dragontail, 8% MOVE: stoneedge",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2714,
       "latency_ms": 1008,
@@ -721,7 +859,12 @@
         "MOVE: stealthrock": 0.0433,
         "MOVE: stoneedge": 0.0813,
         "SWITCH: hydreigon": 0.7292
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2714,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 10,
@@ -734,12 +877,17 @@
       },
       "source": "model",
       "thought": "Corviknight is at full HP with Shell Bell. Garchomp (11%, Life Orb) is the bigger threat, and its Earthquake can't hit Flying types. Brave Bird should KO it this turn. Known opposing moves: Earthquake, Stealth Rock, U-turn, Shadow Ball. Hydreigon (56%, Levitate, U-turn) is in the back and outspeeds Corviknight. Gholdengo is my last Pokémon, so save it for Hydreigon, since Dark and Dragon hit it hard. Kommoo, Gyarados, and Sylveon are still unseen.",
-      "hidden_reasoning": "Garchomp outspeeds my Corviknight at full health, but my Garchomp is critically low at 11% with Life Orb recoil and Rough Skin chip damage working against it. I'm weighing Brave Bird options, but Earthquake won't touch Corviknight since it's Flying/Steel typed, immune to ground moves.\n\n",
       "note": "",
       "tokens": 5388,
       "latency_ms": 4438,
       "cost_usd": 0.000589755,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 4673,
+      "completion_tokens": 715,
+      "reasoning_tokens": 476,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 11,
@@ -752,7 +900,6 @@
       },
       "source": "model",
       "thought": "55% MOVE: uturn, 25% MOVE: dragontail, 12% MOVE: stealthrock",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2808,
       "latency_ms": 1018,
@@ -763,7 +910,12 @@
         "MOVE: earthquake": 0.0178,
         "MOVE: stealthrock": 0.1158,
         "SWITCH: garchomp": 0.061
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2808,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 11,
@@ -776,12 +928,17 @@
       },
       "source": "model",
       "thought": "Corviknight (189/205, Shell Bell, Mirror Armor) is my last active Pokémon besides Gholdengo. Opponent has Hydreigon (11%, Levitate, U-turn) active and Garchomp (11%, Life Orb, Rough Skin, Earthquake, Stealth Rock) in back. Hydreigon outspeeds Corviknight, but Corviknight should survive one hit. Brave Bird should KO whichever of the two is in. Save Gholdengo for later, since Dark and Dragon hit it hard. Kommoo, Gyarados, and Sylveon are still unseen.",
-      "hidden_reasoning": "Hydreigon at 11% outspeeds Corviknight and can hit it with Dark-type moves since Flying/Steel doesn't resist Dark, while Corviknight's Steel typing would resist Dragon moves instead.\n\nBrave Bird would KO Hydreigon, but Hydreigon acts first and could attack or U-turn out to Garchomp, which is also at 11% and equally vulnerable to a neutral Brave Bird. Either way, Brave Bird looks like the right call here.\n\n",
       "note": "",
       "tokens": 5531,
       "latency_ms": 4452,
       "cost_usd": 0.000612255,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 4775,
+      "completion_tokens": 756,
+      "reasoning_tokens": 517,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 11,
@@ -794,7 +951,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -812,7 +968,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -830,7 +985,6 @@
       },
       "source": "model",
       "thought": "67% MOVE: uturn, 22% MOVE: dragontail, 9% MOVE: stealthrock",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2900,
       "latency_ms": 1031,
@@ -840,7 +994,12 @@
         "MOVE: dragontail": 0.2244,
         "MOVE: earthquake": 0.0134,
         "MOVE: stealthrock": 0.0898
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2900,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 12,
@@ -853,12 +1012,17 @@
       },
       "source": "model",
       "thought": "Garchomp is down. Hydreigon (11%, Levitate, U-turn) is active and outspeeds Corviknight (154/205, Shell Bell, Mirror Armor). Corviknight should survive one hit, so Brave Bird should KO Hydreigon this turn. Gholdengo (full HP, Life Orb) is my last Pokémon; keep it for the opposing Kommoo, Gyarados, or Sylveon. Opponent Dragapult had Shadow Ball, Garchomp had Earthquake and Stealth Rock. Kommoo, Gyarados, Sylveon are still unseen.",
-      "hidden_reasoning": "Hydreigon is down to about 20 HP at 11%, and Corviknight's Brave Bird should finish it off easily since it's neutral damage with STAB. Hydreigon moves first due to higher speed, so it gets to act before Corviknight strikes back.\n\n",
       "note": "",
       "tokens": 5438,
       "latency_ms": 3195,
       "cost_usd": 0.00047802,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 4975,
+      "completion_tokens": 463,
+      "reasoning_tokens": 224,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     }
   ]
 }

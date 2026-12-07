@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c5",
   "date": "20261014",
+  "status": "rated",
+  "rules_hash": "2242ef916d73a99e8ae697fe891ddf632ce90d73a0c13af96ba21618d0dc3a4d",
+  "tags": [],
   "players": [
     {
       "config_id": "glm_5_3_flash",
@@ -38,6 +41,26 @@
   "turns": 5,
   "duration_seconds": 19.94,
   "void_reason": null,
+  "seed": "sodium,eeb924a3fe2642a7cf21881bee22444d",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,eeb924a3fe2642a7cf21881bee22444d\"}",
+    ">player p1 {\"name\":\"GLM 5.3 Flash\",\"team\":\"Garchomp||LifeOrb|RoughSkin|SwordsDance,Earthquake,ScaleShot,FireFang|Jolly|,32,,,2,32||||50|]Dragapult||FocusSash|Infiltrator|DragonDarts,Uturn,WillOWisp,Thunderbolt|Jolly|,32,,2,,32||||50|]Kingambit||BlackGlasses|SupremeOverlord|SwordsDance,SuckerPunch,KowtowCleave,IronHead|Adamant|32,32,,,2,||||50|]Gholdengo||Leftovers|GoodasGold|NastyPlot,MakeItRain,ShadowBall,Recover|Timid|2,,,32,,32|N|||50|]Primarina||MysticWater|Torrent|CalmMind,Moonblast,SparklingAria,Protect|Modest|32,,,32,2,||||50|]Arcanine||LumBerry|Intimidate|FlareBlitz,ExtremeSpeed,WillOWisp,MorningSun|Jolly|32,32,,,,2||||50|\"}",
+    ">player p2 {\"name\":\"Drex v1.5\",\"team\":\"Garchomp||LifeOrb|RoughSkin|Earthquake,DragonTail,StealthRock,StoneEdge|Jolly|32,32,,,2,||||50|]Dragapult||ChoiceScarf|Infiltrator|Uturn,DragonTail,ShadowBall,WillOWisp|Jolly|,32,,,2,32||||50|]Hydreigon||FocusSash|Levitate|Uturn,DragonTail,Earthquake,StealthRock|Jolly|,,,32,2,32||||50|]Kommo-o||Leftovers|Overcoat|Earthquake,DragonTail,StealthRock,FocusBlast|Jolly|32,32,,,2,||||50|]Gyarados||SitrusBerry|Intimidate|Earthquake,DragonTail,StoneEdge,Crunch|Jolly|,32,,,2,32||||50|]Sylveon||SilkScarf|CuteCharm|Moonblast,Protect,ShadowBall,LightScreen|Jolly|32,,,32,2,||||50|\"}",
+    ">p1 team 1, 3, 4",
+    ">p2 team 1, 3, 2",
+    ">p1 move earthquake",
+    ">p2 move stealthrock",
+    ">p1 move earthquake",
+    ">p2 switch 2",
+    ">p1 move scaleshot",
+    ">p2 move dragontail",
+    ">p2 switch 3",
+    ">p1 move scaleshot",
+    ">p2 move dragontail",
+    ">p2 switch 2",
+    ">p1 move earthquake",
+    ">p2 move earthquake"
+  ],
   "log": [
     "|init|battle",
     "|gametype|singles",
@@ -126,6 +149,7 @@
     "|",
     "|win|GLM 5.3 Flash"
   ],
+  "reasoning_traces": 5,
   "decisions": [
     {
       "turn": 0,
@@ -138,12 +162,17 @@
       },
       "source": "model",
       "thought": "Opponent has dragons (Garchomp/Dragapult/Hydreigon/Kommo-o), Gyarados, Sylveon. Bring Garchomp lead (EQ hits all but Gyarados), Kingambit (beats Sylveon/Hydreigon, Sucker Punch), Gholdengo (Good as Gold blocks status, handles Sylveon/fairies). Primarina stays home; watch for Gyarados Intimidate and Mega Gyarados.",
-      "hidden_reasoning": "Pick team: Garchomp, Gholdengo, Primarina? Sylveon threatens Garchomp/Dragapult; Kingambit good vs Sylveon/Hydreigon. Bring Garchomp, Kingambit, Gholdengo.",
       "note": "",
       "tokens": 1982,
       "latency_ms": 2681,
       "cost_usd": 0.00020715,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1803,
+      "completion_tokens": 179,
+      "reasoning_tokens": 53,
+      "finish_reason": "stop",
+      "upstream": "InferenceNet"
     },
     {
       "turn": 0,
@@ -156,12 +185,16 @@
       },
       "source": "model",
       "thought": "Lead: 40% BRING: garchomp, 30% BRING: dragapult, 18% BRING: hydreigon\nPick 2: 38% BRING: hydreigon, 36% BRING: dragapult, 9% BRING: gyarados\nPick 3: 70% BRING: dragapult, 11% BRING: kommoo, 10% BRING: gyarados",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 5410,
       "latency_ms": 4445,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 5410,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -174,7 +207,6 @@
       },
       "source": "model",
       "thought": "54% MOVE: stealthrock, 16% MOVE: dragontail, 15% MOVE: earthquake",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1878,
       "latency_ms": 1916,
@@ -186,7 +218,12 @@
         "MOVE: stoneedge": 0.0343,
         "SWITCH: hydreigon": 0.0724,
         "SWITCH: dragapult": 0.0466
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1878,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -199,12 +236,17 @@
       },
       "source": "model",
       "thought": "Mirror Garchomp lead. EQ is strongest safe option; avoid contact moves (their Rough Skin + my Life Orb recoil). If they SD, EQ still chunks. Keep Kingambit for Sylveon/Hydreigon, Gholdengo for fairies/status. Watch for their Mega and Gyarados Intimidate later.",
-      "hidden_reasoning": "Lead Garchomp mirror. EQ is best; scaleshot risky (contact, roughskin). EQ does big damage.",
       "note": "",
       "tokens": 2075,
       "latency_ms": 2156,
       "cost_usd": 0.0003494,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1966,
+      "completion_tokens": 109,
+      "reasoning_tokens": 23,
+      "finish_reason": "stop",
+      "upstream": "Modal"
     },
     {
       "turn": 2,
@@ -217,7 +259,6 @@
       },
       "source": "model",
       "thought": "40% SWITCH: hydreigon, 18% SWITCH: dragapult, 16% MOVE: earthquake",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1986,
       "latency_ms": 1780,
@@ -229,7 +270,12 @@
         "MOVE: stoneedge": 0.0264,
         "SWITCH: hydreigon": 0.4035,
         "SWITCH: dragapult": 0.1818
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1986,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -242,12 +288,17 @@
       },
       "source": "model",
       "thought": "Mirror Garchomp: mine faster or equal, theirs at 38%. EQ again likely KOs (38% + Life Orb EQ ~90+ dmg). If they switch, EQ hits switch-in. Avoid contact (Rough Skin risk). Keep SD for later; Kingambit for Sylveon/Hydreigon, Gholdengo for fairies. SR on my side hurts Gyarados/Dragapult switch-ins.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2213,
       "latency_ms": 4883,
       "cost_usd": 0.0003687,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2108,
+      "completion_tokens": 105,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop",
+      "upstream": "Modal"
     },
     {
       "turn": 3,
@@ -260,7 +311,6 @@
       },
       "source": "model",
       "thought": "38% MOVE: dragontail, 34% SWITCH: dragapult, 12% MOVE: stealthrock",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2014,
       "latency_ms": 1083,
@@ -272,7 +322,12 @@
         "MOVE: stealthrock": 0.1224,
         "SWITCH: garchomp": 0.0682,
         "SWITCH: dragapult": 0.3403
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2014,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -285,12 +340,17 @@
       },
       "source": "model",
       "thought": "Hydreigon Levitate blocks EQ. Scaleshot is SE per Showdown; Life Orb multi-hit chunks it hard. Their Garchomp still at 38% lurking. Keep Kingambit for Sylveon/Hydreigon, Gholdengo for fairies. Watch their Mega (likely Gyarados or Kommo-o). Avoid contact moves on their Rough Skin Garchomp.",
-      "hidden_reasoning": "Hydreigon Levitate, immune to EQ. Scaleshot 4x? Dragon vs Dark/Dragon: Dragon is SE vs Dragon, resisted? Dark neutral, Dragon resists Dragon... Dragon/Dragon = 2x? Dragon resists Dragon, so 2x/2x = neutral? No: Dragon hits Dragon super effectively (2x), Dragon resists Dragon (0.5x) → net 1x. Actually Showdown says \"super effective on hydreigon\" — trust that. Scaleshot multi-hit with Life Orb, likely good. Use scaleshot.",
       "note": "",
       "tokens": 2502,
       "latency_ms": 3217,
       "cost_usd": 0.0004523,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2282,
+      "completion_tokens": 220,
+      "reasoning_tokens": 108,
+      "finish_reason": "stop",
+      "upstream": "Modal"
     },
     {
       "turn": 3,
@@ -303,7 +363,6 @@
       },
       "source": "model",
       "thought": "93% SWITCH: dragapult, 7% SWITCH: garchomp",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1821,
       "latency_ms": 653,
@@ -311,7 +370,12 @@
       "probabilities": {
         "SWITCH: garchomp": 0.0656,
         "SWITCH: dragapult": 0.9344
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1821,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -324,12 +388,17 @@
       },
       "source": "model",
       "thought": "Dragapult faster than most, but my Garchomp (253) outspeeds. EQ immune; Scaleshot SE 2-5 hits, likely big chunk/KO. Their Garchomp at 38% lurking. Keep Kingambit for Sylveon, Gholdengo for fairies. SR on my side chips my switch-ins. Watch their Mega (not yet revealed).",
-      "hidden_reasoning": "Dragapult likely physical, immune to EQ. Scaleshot SE, 2-5 hits, could KO. Dragapult may outspeed? Mine 253 vs 145-213 — I'm faster. Scaleshot.",
       "note": "",
       "tokens": 2645,
       "latency_ms": 2149,
       "cost_usd": 0.0004482,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2498,
+      "completion_tokens": 147,
+      "reasoning_tokens": 37,
+      "finish_reason": "stop",
+      "upstream": "Modal"
     },
     {
       "turn": 4,
@@ -342,7 +411,6 @@
       },
       "source": "model",
       "thought": "41% MOVE: dragontail, 33% MOVE: shadowball, 15% MOVE: uturn",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2133,
       "latency_ms": 2187,
@@ -353,7 +421,12 @@
         "MOVE: shadowball": 0.326,
         "MOVE: willowisp": 0.0547,
         "SWITCH: garchomp": 0.0584
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2133,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -366,7 +439,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -384,7 +456,6 @@
       },
       "source": "model",
       "thought": "48% MOVE: earthquake, 42% MOVE: dragontail, 5% MOVE: stealthrock",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2196,
       "latency_ms": 1592,
@@ -394,7 +465,12 @@
         "MOVE: dragontail": 0.4202,
         "MOVE: stealthrock": 0.0537,
         "MOVE: stoneedge": 0.0413
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2196,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -407,12 +483,17 @@
       },
       "source": "model",
       "thought": "Their Garchomp at 38%: EQ likely KOs (Life Orb EQ ~90+). If they switch, EQ hits switch-in (SR chips Gyarados/Pult). I'm at 70%, Spe +2, outspeeds everything. Avoid contact (Rough Skin). Keep SD for later; Kingambit for Sylveon, Gholdengo for fairies. Their Mega unrevealed—likely Kommo-o/Gyarados.",
-      "hidden_reasoning": "Their Garchomp at 38%, EQ likely KOs. But they may switch. EQ is safe.",
       "note": "",
       "tokens": 2733,
       "latency_ms": 2358,
       "cost_usd": 0.00032629,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2599,
+      "completion_tokens": 134,
+      "reasoning_tokens": 18,
+      "finish_reason": "stop",
+      "upstream": "Modal"
     }
   ]
 }

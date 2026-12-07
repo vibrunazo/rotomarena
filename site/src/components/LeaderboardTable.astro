@@ -2,15 +2,29 @@
 // The main table. Click a column header to sort. Only rated models (language and decision) get a rank; bots are scenery.
 import { routes } from '../lib/routes';
 import Rating from './Rating.astro';
-import { fmtCost, fmtPct, isModel, meta, provisionalTitle, roleLabel, roleTitle, type Model } from '../lib/data';
+import { fmtCost, fmtPct, isModel, meta, provisionalTitle, quantTitle, roleLabel, roleTitle, type Model } from '../lib/data';
 
 interface Props { models: Model[]; compact?: boolean; anchor?: string }
 const { models, compact = false, anchor } = Astro.props;
 // The anchor pill marks this board's anchor; a model that anchors another board is just a model here
 const role = (m: Model) => (m.config_id === anchor ? 'anchor' : m.role === 'anchor' ? 'contestant' : m.role);
+// c6's boards have two ladders: Main (the mean of the two, the rank), Mirror (the only scale the bots are on) and
+// Own-Team; a bot has no Main and no Own-Team. Its columns are the plan's: no pooled wins, losses or win rate,
+// which would mix the two kinds of game. Other boards have one rating.
+const ladders = models.some((m) => m.mirror);
 let rank = 0;
 const rows = models.map((m) => ({ m, rank: m.rating !== null && isModel(m) ? ++rank : null }));
+const none = { rating: null, ci_low: null, ci_high: null };
 const tiers = ((meta as any).price_tiers ?? []) as { name: string; low: number; high: number | null }[];
+// Why its default moves were played: the model's own failures, then the infrastructure's; and the second tries
+const SOURCE_NAMES: [string, string][] = [['invalid', 'illegal move'], ['parse_error', 'unreadable answer'], ['length', 'cut off'],
+  ['api_error', 'API error'], ['timeout', 'timeout'], ['error', 'harness error']];
+const fallbackTitle = (m: Model) => {
+  const asked = Object.entries(m.decision_sources).reduce((n, [k, v]) => (k === 'forced' ? n : n + v), 0) || 1;
+  const parts = SOURCE_NAMES.filter(([k]) => m.decision_sources[k]).map(([k, label]) => `${label} ${fmtPct(m.decision_sources[k] / asked, 1)}`);
+  return `Model errors ${fmtPct(m.model_error_rate, 1)}, infrastructure ${fmtPct(m.infra_error_rate, 1)}` +
+    (parts.length ? ` (${parts.join(', ')})` : '') + `. ${fmtPct(m.second_try_rate, 1)} of its turns needed a second try.`;
+};
 const SMALL_B = 36;  // "small": published total parameters, 36B or less
 // A tag is an icon; its words show on hover, or on a tap (the button takes focus), so names keep the row's width
 const ICONS: Record<string, string> = { anchor: '⚓', 'control group': '⚙', 'sparring partner': '⚔' };
@@ -42,12 +56,14 @@ const tierTitle = (t: { name: string; low: number; high: number | null }) =>
       <tr>
         <th class="r" data-sort="num">#</th>
         <th data-sort="text">Model</th>
-        <th class="r" data-sort="num">Rating (95% CI){!compact && <sup class="fn-ref"><a href="#fn-ci">1</a></sup>}</th>
-        <th class="r" data-sort="num">Games</th>
-        {!compact && <th class="r" data-sort="num" title="Wins">W</th>}
-        {!compact && <th class="r" data-sort="num" title="Losses">L</th>}
-        <th class="r" data-sort="num">Win rate</th>
-        {!compact && <th class="r" data-sort="num" title="Hallucination rate: turns with no usable answer, played by default">Halluc.<sup class="fn-ref"><a href="#fn-hallucination">2</a></sup></th>}
+        <th class="r" data-sort="num" title={ladders ? 'Main: the mean of Mirror and Own-Team, so play counts in both halves (play plus half the draft effect)' : undefined}>{ladders ? 'Main' : 'Rating'} (95% CI){!compact && <sup class="fn-ref"><a href="#fn-ci">1</a></sup>}</th>
+        {ladders && <th class="r" data-sort="num" title="Bring and play when both sides hold the same six and are told so: the only scale the control bots are on. Sort by it to see them in line">Mirror Elo</th>}
+        {ladders && <th class="r" data-sort="num" title="Draft, bring and play, against others doing the same">Own-Team Elo</th>}
+        <th class="r" data-sort="num" title={ladders ? 'Rated games: own-team / mirror' : undefined}>{ladders ? 'Games (Own/Mirror)' : 'Games'}</th>
+        {!compact && !ladders && <th class="r" data-sort="num" title="Wins">W</th>}
+        {!compact && !ladders && <th class="r" data-sort="num" title="Losses">L</th>}
+        {!ladders && <th class="r" data-sort="num">Win rate</th>}
+        {!compact && <th class="r" data-sort="num" title="Fallback rate: turns with no usable answer, where the default move was played (hover a value for why)">Fallback<sup class="fn-ref"><a href="#fn-fallback">2</a></sup></th>}
         {!compact && <th class="r" data-sort="num">Tokens / turn</th>}
         {!compact && <th class="r" data-sort="num">Cost / game</th>}
       </tr>
@@ -59,19 +75,22 @@ const tierTitle = (t: { name: string; low: number; high: number | null }) =>
           <td class="r num rank" data-value={rank ?? 999}>{rank ?? '—'}</td>
           <td class="model" data-value={m.display_name}>
             <a href={routes.model(m.config_id)} title={m.display_name}>{m.display_name}</a>
+            {m.quantization && m.quantization !== 'provider-served' && <span class="quant-badge" title={quantTitle(m.quantization)}>{m.quantization}</span>}
             {roleLabel(role(m)) && <button type="button" class="tag" aria-label={roleLabel(role(m))!}
               data-tip={`${roleLabel(role(m))}: ${roleTitle(role(m), m.type)}`}>{ICONS[roleLabel(role(m))!] ?? '•'}</button>}
             {m.provisional && <button type="button" class="tag warn" aria-label="provisional"
               data-tip={`provisional: ${provisionalTitle(meta.ladder.provisional_games)}`}>?</button>}
           </td>
           <td class="r" data-value={m.rating ?? -1}><Rating model={m} /></td>
-          <td class="r num" data-value={m.games}>{m.games}</td>
-          {!compact && <td class="r num" data-value={m.wins}>{m.wins}</td>}
-          {!compact && <td class="r num" data-value={m.losses}>{m.losses}</td>}
-          <td class="r num" data-value={m.win_rate}>{fmtPct(m.win_rate)}</td>
-          {!compact && <td class="r num" data-value={m.autopilot_rate}>{isModel(m) ? fmtPct(m.autopilot_rate, 1) : '—'}</td>}
+          {ladders && <td class="r" data-value={m.mirror?.rating ?? -1}><Rating model={m.mirror ?? none} /></td>}
+          {ladders && <td class="r" data-value={m.own_team?.rating ?? -1}><Rating model={m.own_team ?? none} /></td>}
+          <td class="r num" data-value={m.games}>{ladders ? `${m.games_own ?? 0}/${m.games_mirror ?? 0}` : m.games}</td>
+          {!compact && !ladders && <td class="r num" data-value={m.wins}>{m.wins}</td>}
+          {!compact && !ladders && <td class="r num" data-value={m.losses}>{m.losses}</td>}
+          {!ladders && <td class="r num" data-value={m.win_rate}>{fmtPct(m.win_rate)}</td>}
+          {!compact && <td class="r num" data-value={m.autopilot_rate} title={isModel(m) ? fallbackTitle(m) : undefined}>{isModel(m) ? fmtPct(m.autopilot_rate, 1) : '—'}</td>}
           {!compact && <td class="r num" data-value={m.tokens_per_turn ?? -1}>{m.tokens_per_turn?.toLocaleString('en-US') ?? '—'}</td>}
-          {!compact && <td class="r num" data-value={m.cost_per_game_usd}>{isModel(m) ? fmtCost(m.cost_per_game_usd) : '—'}</td>}
+          {!compact && <td class="r num" data-value={m.cost_per_game_usd ?? -1} title={m.batched_games ? `${m.batched_games} of its ${m.games} games batched, at the batch discount` : undefined}>{isModel(m) ? fmtCost(m.cost_per_game_usd) : '—'}{m.batched_games > 0 && <span class="muted" aria-label="batched"> ᵇ</span>}</td>}
         </tr>
       ))}
     </tbody>
@@ -186,6 +205,9 @@ const tierTitle = (t: { name: string; low: number; high: number | null }) =>
     padding: 0; border-radius: 50%; border: 1px solid var(--line-strong); background: transparent; color: var(--text-dim);
     font: 600 0.75rem/1 var(--font-body); cursor: help; vertical-align: 0.1em; }
   .tag.warn { color: var(--amber); border-color: rgba(255, 181, 71, 0.45); }
+  /* a local model's weight format, beside its name */
+  .quant-badge { margin-left: 0.35rem; padding: 0.05em 0.35em; border: 1px solid var(--line-strong); border-radius: 4px;
+    color: var(--text-dim); font: 500 0.68rem/1.3 var(--font-mono); vertical-align: 0.1em; cursor: help; }
   /* the tag's words float above the page (the table's scroll box would clip them) */
   :global(.tag-tip) { position: fixed; z-index: 50; max-width: min(18rem, calc(100vw - 32px)); padding: 0.45rem 0.6rem;
     border-radius: 8px; background: var(--panel-solid); border: 1px solid var(--line-strong); color: var(--text);

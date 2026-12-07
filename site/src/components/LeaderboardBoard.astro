@@ -14,6 +14,7 @@ const { board } = Astro.props;
 // ratings, so they are listed under the table
 const everyone = await boardModels(board.id);
 const models = everyone.filter((m) => !m.retired);
+const ladders = models.some((m) => m.mirror);  // c6: two ladders and Main
 const retired = everyone.filter((m) => m.retired && m.games > 0);
 const headToHead = headToHeadFor(board.id);
 const byId = await modelsById();
@@ -22,7 +23,6 @@ const bench = benchOf(board);
 const current = bench ? benchBoards(bench)[0] : undefined;  // the bench's board now; older versions are archived
 const isBench = !!bench && current?.id === board.id;  // this page is the benchmark itself
 const archived = bench ? archivedBoards(bench) : [];
-const combined = boards.filter((b) => b.kind !== 'benchmark');  // Overall, and categories once there are several
 
 // The games behind each head-to-head record (this board's rated games), newest first: a record opens its list
 const pairKey = (a: string, b: string) => [a, b].sort().join('|');
@@ -40,17 +40,16 @@ const record = (a: string, b: string) => {
   return h.a === a ? { w: h.a_wins, l: h.b_wins, d: h.draws } : { w: h.b_wins, l: h.a_wins, d: h.draws };
 };
 ---
-<Base title={isBench ? bench!.title : `Leaderboard: ${board.title}`} description={isBench ? bench!.tagline : "RotomArena ratings with 95% bootstrap intervals, win rates, hallucination rates and cost per game."}>
+<Base title={isBench ? bench!.title : `Leaderboard: ${board.title}`} description={isBench ? bench!.tagline : "RotomArena ratings with 95% bootstrap intervals, win rates, fallback rates and cost per game."}>
   <p class="eyebrow">{isBench ? `Benchmark · ${board.title}` : board.title} · {fmtInt(board.rated_matches)} rated games · updated {fmtDate(meta.generated_at.slice(0, 10).replaceAll('-', ''))}</p>
-  <h1>{isBench ? bench!.title : board.kind === 'overall' ? 'All benchmarks' : board.title}</h1>
+  <h1>{isBench ? bench!.title : board.title}</h1>
   <nav class="tabs" aria-label="Benchmarks">
     {benches.map((b) => b.status === 'live' && b.main ? (
       <a href={routes.bench(b.id)} aria-current={isBench && bench?.id === b.id ? 'page' : undefined}>{b.title}</a>
+    ) : b.archived ? (
+      <a href={`${routes.archive}#${b.id}`} title="Every version archived">{b.title} <small>archived</small></a>
     ) : (
       <span class="tab-off" title={b.tagline}>{b.title} <small>soon</small></span>
-    ))}
-    {combined.map((b) => (
-      <a href={boardHref(b)} aria-current={b.id === board.id ? 'page' : undefined}>{b.kind === 'overall' ? 'All benchmarks' : b.title}</a>
     ))}
   </nav>
   {board.archived && <p class="prose archived-note"><strong>Archived.</strong> A superseded version, kept for the record; its games
@@ -59,12 +58,23 @@ const record = (a: string, b: string) => {
   {isBench && bench!.description && <p class="prose">{bench!.description}</p>}
   {isBench && <p class="cta"><a class="hud-btn" href={`${routes.teams}#${bench!.id}`}>The teams</a></p>}
   {!isBench && <p class="prose"><strong>{board.description}</strong></p>}
-  <p class="prose">
-    Ratings are on the Elo scale, fitted by Bradley-Terry over this board's rated games. Games are only played once;
-    each leaderboard is a different selection of them. {anchor?.display_name} is
-    fixed at {meta.ladder.anchor_rating} by definition; every other number is relative to it.<sup class="fn-ref"><a href="#fn-anchor">3</a></sup>
-    Models with fewer than {meta.ladder.provisional_games} games are marked provisional. Click a column to sort.
-  </p>
+  {ladders ? (
+    <p class="prose">
+      Two ladders, each a Bradley-Terry fit on the Elo scale with {anchor?.display_name} fixed at{' '}
+      {meta.ladder.anchor_rating}<sup class="fn-ref"><a href="#fn-anchor">3</a></sup>. <strong>Own-Team</strong>: draft,
+      bring three and play, against others doing the same. <strong>Mirror</strong>: bring three and play when both sides
+      hold the same six and are told so; the only scale the control bots are on (sort by it to see them in line).{' '}
+      <strong>Main</strong> is the mean of the two, so play counts in both halves. No column isolates drafting
+      (<a href={routes.methodsFor(board.id)}>methods</a>). A model is provisional while either ladder is short of games.
+    </p>
+  ) : (
+    <p class="prose">
+      Ratings are on the Elo scale, fitted by Bradley-Terry over this board's rated games. Games are only played once;
+      each leaderboard is a different selection of them. {anchor?.display_name} is
+      fixed at {meta.ladder.anchor_rating} by definition; every other number is relative to it.<sup class="fn-ref"><a href="#fn-anchor">3</a></sup>
+      Models with fewer than {meta.ladder.provisional_games} games are marked provisional. Click a column to sort.
+    </p>
+  )}
 
   <LeaderboardTable models={models} anchor={anchor?.config_id} />
   {retired.length > 0 && (
@@ -153,7 +163,7 @@ const record = (a: string, b: string) => {
   <section class="footnotes">
     <ol>
       <li id="fn-ci">95% intervals come from {meta.ladder.bootstrap_samples.toLocaleString('en-US')} parametric bootstrap refits. When an interval covers half the chart, the model has not played much yet, or plays very inconsistently, or both.</li>
-      <li id="fn-hallucination">Hallucination rate: the share of turns where the model gave no usable answer (named a move it does not have, answered in a format we could not read, rambled past its token budget, timed out or errored) and the default move was played on its behalf. Matches where either side does this on more than {meta.ladder.max_autopilot * 100}% of its turns are voided.</li>
+      <li id="fn-fallback">Fallback rate: the share of turns with a choice to make where the default move was played on the model's behalf, because its answer named a move it does not have, could not be read, or ran past its token cap (model errors), or because the request failed, timed out or the harness erred (infrastructure). Hover a value for the split. Matches where either side does this on more than {meta.ladder.max_autopilot * 100}% of its turns are voided.</li>
       <li id="fn-anchor">Ratings need a reference point. We chose a local open-weights model because it is always available, costs nothing to run, and cannot be deprecated by its vendor while we sleep.</li>
       {isBench && archived.length > 0 && <li id="fn-versions">Older versions of this benchmark, retired when their rules changed, are in the <a href={`${routes.archive}#${bench!.id}`}>archive</a>.</li>}
     </ol>

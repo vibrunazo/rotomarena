@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c4",
   "date": "20261010",
+  "status": "rated",
+  "rules_hash": "3f7806e0dfa6053e55520c665eea4439ac66176636cb0a5347eb3b22c864934b",
+  "tags": [],
   "players": [
     {
       "config_id": "pplx_decider_v1_1_27b",
@@ -156,6 +159,7 @@
     "|win|Perplexity Decider V1.1 27B",
     "|deinit"
   ],
+  "reasoning_traces": 9,
   "decisions": [
     {
       "turn": 0,
@@ -168,12 +172,16 @@
       },
       "source": "model",
       "thought": "Lead: 35% BRING: annihilape, 23% BRING: tinkaton, 21% BRING: palafin\nPick 2: 37% BRING: tinkaton, 29% BRING: chandelure, 16% BRING: palafin\nPick 3: 47% BRING: chandelure, 25% BRING: palafin, 17% BRING: incineroar",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 5626,
       "latency_ms": 1409,
       "cost_usd": 0.00011251999999999999,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 5626,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 0,
@@ -186,12 +194,17 @@
       },
       "source": "model",
       "thought": "Opponent has Annihilape and Incineroar, which threaten Kingambit, so leave it home. Garchomp leads with Stealth Rock and a Focus Sash, Sylveon handles Annihilape/Incineroar, and Gholdengo blocks status and pressures Toxapex.",
-      "hidden_reasoning": "Opponent has Annihilape, Chandelure, Incineroar — strong vs Kingambit. Bring Garchomp lead (SR, sash), Sylveon (fairy vs Annihilape/Incineroar), Gholdengo? Chandelure threatens Gholdengo... Sylveon covers Annihilape/Incineroar; Garchomp handles Chandelure? Chandelure resists ground? No, Chandelure is Ghost/Fire, ground neutral. Bring Garchomp, Sylveon, Gholdengo.",
       "note": "",
       "tokens": 1896,
       "latency_ms": 2640,
       "cost_usd": 0.00035685,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1689,
+      "completion_tokens": 207,
+      "reasoning_tokens": 115,
+      "finish_reason": "stop",
+      "upstream": "Together"
     },
     {
       "turn": 1,
@@ -204,12 +217,17 @@
       },
       "source": "model",
       "thought": "Garchomp outspeeds Annihilape, and Earthquake hits it neutrally for solid damage while Stealth Rock only helps later. Annihilape's Defiant punishes stat drops, so Scaleshot is risky. Taking early HP with Earthquake is the best play.",
-      "hidden_reasoning": "Annihilape immune to EQ (Ghost? no, Fighting/Ghost—Ground hits Ghost fine, but Levitate? unknown). EQ is fine; Annihilape weak to nothing here. EQ is safe damage; Stealth Rock good too. EQ likely better immediate pressure.",
       "note": "",
       "tokens": 1389,
       "latency_ms": 1665,
       "cost_usd": 0.00025315,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1261,
+      "completion_tokens": 128,
+      "reasoning_tokens": 57,
+      "finish_reason": "stop",
+      "upstream": "Friendli"
     },
     {
       "turn": 1,
@@ -222,7 +240,6 @@
       },
       "source": "model",
       "thought": "92% MOVE: icepunch, 4% MOVE: closecombat, 1% MOVE: phantomforce",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1385,
       "latency_ms": 3525,
@@ -234,7 +251,12 @@
         "MOVE: icepunch": 0.92299199032343,
         "SWITCH: tinkaton": 0.011015344917817133,
         "SWITCH: chandelure": 0.004435013791352291
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1385,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -247,7 +269,6 @@
       },
       "source": "model",
       "thought": "95% MOVE: icepunch, 4% SWITCH: tinkaton, 2% SWITCH: chandelure",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1252,
       "latency_ms": 1588,
@@ -256,7 +277,12 @@
         "MOVE: icepunch": 0.9454404731912808,
         "SWITCH: tinkaton": 0.037631399501399175,
         "SWITCH: chandelure": 0.01692812730732005
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1252,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -269,12 +295,17 @@
       },
       "source": "model",
       "thought": "Garchomp is faster and its first Earthquake took Annihilape from ~87% to 25%, so a second Earthquake knocks it out before it can attack. Finishing now also avoids risking the 1 HP Garchomp.",
-      "hidden_reasoning": "Garchomp at 1.6%, EQ likely KOs Annihilape at 25%? Turn 1 EQ took it from ~87% to 25%, so another EQ (~62%) KOs. Garchomp faster. Finish it.",
       "note": "",
       "tokens": 1461,
       "latency_ms": 1609,
       "cost_usd": 0.0002608,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1342,
+      "completion_tokens": 119,
+      "reasoning_tokens": 52,
+      "finish_reason": "stop",
+      "upstream": "Together"
     },
     {
       "turn": 2,
@@ -287,12 +318,17 @@
       },
       "source": "model",
       "thought": "Garchomp fainted, so I must switch. Gholdengo resists nothing here but its Good as Gold blocks status and it can tank a hit at 12% Annihilape. Sylveon is slower and frailer to Ice Punch, so Gholdengo is the safer switch.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2755,
       "latency_ms": 3036,
       "cost_usd": 0.00036739,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 2,
+      "prompt_tokens": 2513,
+      "completion_tokens": 242,
+      "reasoning_tokens": 80,
+      "finish_reason": "stop",
+      "upstream": "Together"
     },
     {
       "turn": 3,
@@ -305,7 +341,6 @@
       },
       "source": "model",
       "thought": "64% SWITCH: tinkaton, 33% SWITCH: chandelure, 3% MOVE: icepunch",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1399,
       "latency_ms": 424,
@@ -314,7 +349,12 @@
         "MOVE: icepunch": 0.02790905839117441,
         "SWITCH: tinkaton": 0.6416317497777775,
         "SWITCH: chandelure": 0.3304591918310481
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1399,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -327,12 +367,17 @@
       },
       "source": "model",
       "thought": "Annihilape is at 12% and Gholdengo outspeeds most spreads. Make It Rain with Life Orb easily KOs from neutral damage, ending the threat immediately.",
-      "hidden_reasoning": "Annihilape at 12%, Make It Rain likely KOs even resisted? Steel vs Fighting/Ghost: neutral on Fighting, resisted? Steel vs Ghost neutral, vs Fighting neutral → neutral 120 BP Life Orb easily KOs 12%. Shadow Ball also KOs (super effective). Make It Rain stronger and certain KO.",
       "note": "",
       "tokens": 1522,
       "latency_ms": 1185,
       "cost_usd": 0.000271,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1400,
+      "completion_tokens": 122,
+      "reasoning_tokens": 66,
+      "finish_reason": "stop",
+      "upstream": "BaseTen"
     },
     {
       "turn": 4,
@@ -345,7 +390,6 @@
       },
       "source": "model",
       "thought": "60% MOVE: knockoff, 31% SWITCH: chandelure, 5% MOVE: stealthrock",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1662,
       "latency_ms": 679,
@@ -357,7 +401,12 @@
         "MOVE: knockoff": 0.6020763374057999,
         "SWITCH: annihilape": 0.0015227897653632924,
         "SWITCH: chandelure": 0.311480934251916
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1662,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -370,12 +419,17 @@
       },
       "source": "model",
       "thought": "Tinkaton is at 15% HP; even resisted, Make It Rain with Life Orb will KO it. Shadow Ball is weaker and also resisted. Finish it off before it can act.",
-      "hidden_reasoning": "Tinkaton at 15%, Make It Rain likely KOs even at -2 (resisted? Tinkaton is Steel/Fairy — Steel resisted... Make It Rain is Steel, resisted 0.5x). Shadow Ball hits Fairy neutrally? Ghost vs Fairy neutral, vs Steel resisted 0.5 → 0.5x. Make It Rain resisted too. Hmm. -2 SpA 185, 120 BP resisted vs 15% HP — likely still KO. Tinkaton HP ~160-192, 15% ≈ 27 HP. Make It Rain resisted: 185*120*0.5... easily KO. Go Make It Rain.",
       "note": "",
       "tokens": 1718,
       "latency_ms": 2258,
       "cost_usd": 0.00030431,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1519,
+      "completion_tokens": 199,
+      "reasoning_tokens": 140,
+      "finish_reason": "stop",
+      "upstream": "Together"
     },
     {
       "turn": 4,
@@ -388,7 +442,6 @@
       },
       "source": "model",
       "thought": "87% SWITCH: chandelure, 13% SWITCH: annihilape",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1391,
       "latency_ms": 476,
@@ -396,7 +449,12 @@
       "probabilities": {
         "SWITCH: annihilape": 0.1276378577910748,
         "SWITCH: chandelure": 0.8723621422089252
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1391,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -409,7 +467,6 @@
       },
       "source": "model",
       "thought": "51% MOVE: fireblast [MEGA], 27% MOVE: shadowball [MEGA], 14% MOVE: fireblast",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1913,
       "latency_ms": 527,
@@ -424,7 +481,12 @@
         "MOVE: calmmind": 0.0013428214647880443,
         "MOVE: calmmind [MEGA]": 0.00525912879351782,
         "SWITCH: annihilape": 0.0011378437239769647
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1913,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -437,12 +499,17 @@
       },
       "source": "model",
       "thought": "Chandelure resists Make It Rain, but Shadow Ball is super effective and I'm faster, likely scoring a big chunk or KO despite the -4 Sp. Atk. Staying in also avoids giving Annihilape a free turn.",
-      "hidden_reasoning": "Chandelure resists Make It Rain (Steel vs Fire/Ghost? Steel vs Fire resisted, vs Ghost neutral → 0.5x). Shadow Ball super effective, Gholdengo faster, likely KO or big damage. SPA -4 though. Shadow Ball still best.",
       "note": "",
       "tokens": 1720,
       "latency_ms": 1580,
       "cost_usd": 0.00027836,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1596,
+      "completion_tokens": 124,
+      "reasoning_tokens": 56,
+      "finish_reason": "stop",
+      "upstream": "Together"
     },
     {
       "turn": 6,
@@ -455,7 +522,6 @@
       },
       "source": "model",
       "thought": "82% MOVE: shadowball, 18% MOVE: fireblast, 0% MOVE: calmmind",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1669,
       "latency_ms": 537,
@@ -466,7 +532,12 @@
         "MOVE: energyball": 0.0010422212918343476,
         "MOVE: calmmind": 0.0031196838474044798,
         "SWITCH: annihilape": 0.0010941662271067327
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1669,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 6,
@@ -479,12 +550,17 @@
       },
       "source": "model",
       "thought": "Shadow Ball already did ~36% to Chandelure at -4 SpA, so a second one likely finishes it. Staying in risks Fire Blast, but Chandelure is faster-uncertain and we're at 30% anyway—best to go for the KO.",
-      "hidden_reasoning": "Gholdengo at 30%, SpA -4, Shadow Ball did ~36% last turn. Another Shadow Ball likely KOs (64% left, -4 SpA... it did 36% at -2, so at -4 it does ~18%? Wait, -2 then -4 after Make It Rain twice. Turn 5 Shadow Ball was at -4 already? Turn 3 and 4 both Make It Rain → -4. So Shadow Ball at -4 did 36%. Another Shadow Ball likely KOs. Speed uncertain but Chandelure Fire Blast KOs us anyway. Shadow Ball to try KO.",
       "note": "",
       "tokens": 1774,
       "latency_ms": 2234,
       "cost_usd": 0.0003382,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1568,
+      "completion_tokens": 206,
+      "reasoning_tokens": 130,
+      "finish_reason": "stop",
+      "upstream": "Together"
     },
     {
       "turn": 6,
@@ -497,12 +573,17 @@
       },
       "source": "model",
       "thought": "Gholdengo fainted, so I must send in Sylveon, my only remaining Pokémon. Chandelure is Ghost/Fire, so Hyper Voice (Pixilate) hits it neutrally while it's at 28% with -1 SpD.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1534,
       "latency_ms": 1318,
       "cost_usd": 0.00018688,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1460,
+      "completion_tokens": 74,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop",
+      "upstream": "Together"
     },
     {
       "turn": 7,
@@ -515,7 +596,6 @@
       },
       "source": "model",
       "thought": "40% MOVE: fireblast, 30% MOVE: energyball, 15% MOVE: shadowball",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1775,
       "latency_ms": 444,
@@ -526,7 +606,12 @@
         "MOVE: energyball": 0.30073407836362986,
         "MOVE: calmmind": 0.10972205857437026,
         "SWITCH: annihilape": 0.04655553285129427
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1775,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 7,
@@ -539,12 +624,17 @@
       },
       "source": "model",
       "thought": "Hyper Voice and Yawn are both Normal moves, which Chandelure's Ghost typing makes immune to. Sylveon is bulky enough to survive a hit, so setting up Wish for recovery is the only useful option.",
-      "hidden_reasoning": "Chandelure at 28%, -1 SpD; Hyper Voice doesn't affect Ghost. Yawn works (Chandelure not Ghost-immune to Yawn? Yawn is Normal status—Ghost immune to Normal moves, so Yawn fails!). Wish is safe. Chandelure likely KOs Sylveon with Fire Blast? Sylveon bulky, survives. Wish best.",
       "note": "",
       "tokens": 1718,
       "latency_ms": 2652,
       "cost_usd": 0.0003067,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1578,
+      "completion_tokens": 140,
+      "reasoning_tokens": 78,
+      "finish_reason": "stop",
+      "upstream": "Crusoe"
     },
     {
       "turn": 8,
@@ -557,7 +647,6 @@
       },
       "source": "model",
       "thought": "66% MOVE: fireblast, 14% MOVE: shadowball, 14% MOVE: energyball",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1768,
       "latency_ms": 490,
@@ -568,7 +657,12 @@
         "MOVE: energyball": 0.13868497559287102,
         "MOVE: calmmind": 0.03612214930378394,
         "SWITCH: annihilape": 0.02350645344420813
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1768,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 8,
@@ -581,12 +675,17 @@
       },
       "source": "model",
       "thought": "Hyper Voice is immune (Ghost), and Chandelure outspeeds and threatens Sylveon. Yawn forces a switch or a sleep next turn, giving momentum. Wish is too passive since Sylveon may be KO'd before healing.",
-      "hidden_reasoning": "Chandelure at 28%, immune to Hyper Voice. Yawn is best—forces switch or sleep. Wish also fine. Yawn pressures.",
       "note": "",
       "tokens": 1642,
       "latency_ms": 1927,
       "cost_usd": 0.0002806,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1544,
+      "completion_tokens": 98,
+      "reasoning_tokens": 30,
+      "finish_reason": "stop",
+      "upstream": "Crusoe"
     }
   ]
 }

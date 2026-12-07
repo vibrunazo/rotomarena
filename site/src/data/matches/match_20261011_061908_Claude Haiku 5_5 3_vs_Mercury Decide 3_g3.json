@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c4",
   "date": "20261011",
+  "status": "rated",
+  "rules_hash": "f1ab5184c951f5d1e6d57678759a2bcbf5042de84ec6f4d987884946310d407d",
+  "tags": [],
   "players": [
     {
       "config_id": "claude_haiku_5_5",
@@ -177,6 +180,7 @@
     "|win|Mercury Decide",
     "|deinit"
   ],
+  "reasoning_traces": 12,
   "decisions": [
     {
       "turn": 0,
@@ -189,12 +193,16 @@
       },
       "source": "model",
       "thought": "Lead: 51% BRING: dragapult, 17% BRING: metagross, 15% BRING: rotomwash\nPick 2: 38% BRING: garchomp, 26% BRING: metagross, 20% BRING: rotomwash\nPick 3: 51% BRING: metagross, 24% BRING: rotomwash, 17% BRING: scizor",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 5627,
       "latency_ms": 1813,
       "cost_usd": 0.00011254,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 5627,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 0,
@@ -207,12 +215,17 @@
       },
       "source": "model",
       "thought": "Incineroar leads for Intimidate, Fake Out, and Parting Shot, and its Fire moves threaten Scizor and Metagross. Garchomp covers Rotom-Wash and Dragapult with Earthquake and Outrage. Gholdengo adds a strong special attacker that hits Toxapex with Thunderbolt and Dragapult with Shadow Ball.",
-      "hidden_reasoning": "Looking at team preview against their Garchomp, Scizor, Metagross, Rotom-Wash, Dragapult, and Toxapex, I'm weighing which three of our six to bring. Incineroar seems like a solid lead with intimidate, fake out, and parting shot, while I'm considering how well Kingambit matches up against their threats despite its fairy weakness.\n\nWeighing Kingambit's sucker punch against Dark being only neutral vs their Steel types, versus Gholdengo's electric coverage hitting Toxapex and other water-types hard while Rotom-Wash resists it. Leaning toward Incineroar, Garchomp, and Gholdengo for the balanced coverage.\n\n",
       "note": "",
       "tokens": 3636,
       "latency_ms": 6902,
       "cost_usd": 0.0008344,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2459,
+      "completion_tokens": 1177,
+      "reasoning_tokens": 1008,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 1,
@@ -225,7 +238,6 @@
       },
       "source": "model",
       "thought": "94% MOVE: dracometeor, 3% SWITCH: garchomp, 2% SWITCH: metagross",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1402,
       "latency_ms": 498,
@@ -237,7 +249,12 @@
         "MOVE: uturn": 0.008164276824219146,
         "SWITCH: garchomp": 0.028496126116182224,
         "SWITCH: metagross": 0.017283774172502406
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1402,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -250,12 +267,17 @@
       },
       "source": "model",
       "thought": "Fake Out can't hit Dragapult because it's Ghost-type, and Flare Blitz is resisted. Parting Shot cuts Dragapult's Attack and Special Attack and gets Incineroar out of range. Dragapult is faster, so no move here threatens a knockout.",
-      "hidden_reasoning": "Right, Fake Out whiffs because Dragapult's Ghost typing blocks Normal moves entirely, and Flare Blitz is resisted by its Dragon side too. Since Dragapult outspeeds, I'm weighing Parting Shot to pivot into Gholdengo or Garchomp, though it's already down an attack stage so the value is limited.\n\nChecking matchups: Gholdengo's Steel typing resists Dragapult's Dragon Darts but its Ghost typing leaves it weak to Shadow Ball, while Garchomp takes double damage from Dragon moves but is fast enough to potentially outpace Dragapult and threaten back.\n\nParting Shot seems like the right call here, setting up to bring in Gholdengo next turn since its Shadow Ball hits Dragapult super effectively and Life Orb gives it the power to back it up. Garchomp's weak to Dragon Darts, so Gholdengo's the better follow-up. I'll go with Parting Shot.\n\n",
       "note": "",
       "tokens": 3314,
       "latency_ms": 7438,
       "cost_usd": 0.000829,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2070,
+      "completion_tokens": 1244,
+      "reasoning_tokens": 1118,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 1,
@@ -268,12 +290,17 @@
       },
       "source": "model",
       "thought": "Dragapult outspeeds both of my options and has already dropped to -3 SpA, so the risk is its Draco Meteor. Gholdengo is the better switch-in: Dragon hits it neutrally, while Dragapult's Dragon typing makes Garchomp take 2x. Shadow Ball is super effective on Dragapult and can threaten a knockout.",
-      "hidden_reasoning": "Incineroar's stuck at 122/202 and Dragapult is at 90% with its attack and special attack both dropped. Since Dragapult outspeeds and only switching is available, I need to weigh Garchomp against Gholdengo given Dragapult's Dragon/Ghost typing and its weaknesses.\n\nGarchomp would take heavy damage from any Dragon-type move since it's doubly weak to Dragon itself, while Gholdengo's Steel typing takes Dragon attacks neutrally. But Gholdengo is itself part Ghost, so Dragapult's Ghost-type moves would hit it for double damage too, which complicates which switch is actually safer.\n\nWeighing speed and power, Gholdengo outpaces concerns since it's still faster in practice and its Life Orb-boosted Shadow Ball likely threatens Dragapult significantly, while its dual Steel/Ghost typing lets it shrug off Dragapult's weakened Draco Meteor. I'll go with Gholdengo.\n\n",
       "note": "",
       "tokens": 3046,
       "latency_ms": 7208,
       "cost_usd": 0.000713,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2025,
+      "completion_tokens": 1021,
+      "reasoning_tokens": 867,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 2,
@@ -286,7 +313,6 @@
       },
       "source": "model",
       "thought": "65% MOVE: phantomforce, 21% MOVE: shadowball, 10% SWITCH: garchomp",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1647,
       "latency_ms": 537,
@@ -298,7 +324,12 @@
         "MOVE: uturn": 0.0011726004989029138,
         "SWITCH: garchomp": 0.09915890780121243,
         "SWITCH: metagross": 0.04133558257512842
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1647,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -311,12 +342,17 @@
       },
       "source": "model",
       "thought": "Dragapult is faster and its Special Attack is at -3, so Draco Meteor hits much weaker than usual and Gholdengo should survive it. Shadow Ball is super effective on Dragon/Ghost and gets STAB and Life Orb, so it should knock Dragapult out. Nasty Plot would just give Dragapult another turn.",
-      "hidden_reasoning": "Dragapult is at 90% with lowered attack and special attack, but still faster than Gholdengo, so its offensive stats are weakened while Gholdengo stays unboosted. Shadow Ball from Gholdengo would hit Dragapult super effectively given its Ghost typing.\n\nRunning the numbers, Shadow Ball with STAB, the ghost-type weakness, and Life Orb could deal around 200+ damage, likely close to a KO even accounting for Dragapult's SpD range. Meanwhile Dragapult's Draco Meteor is neutral against Gholdengo's Steel/Ghost typing and further weakened by the SpA drop, so it shouldn't threaten much back.\n\n",
       "note": "",
       "tokens": 3228,
       "latency_ms": 6265,
       "cost_usd": 0.0006984,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2289,
+      "completion_tokens": 939,
+      "reasoning_tokens": 793,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 3,
@@ -329,14 +365,18 @@
       },
       "source": "model",
       "thought": "100% MOVE: phantomforce",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
       "cost_usd": 0.0,
       "probabilities": {
         "MOVE: phantomforce": 1.0
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -349,12 +389,17 @@
       },
       "source": "model",
       "thought": "Dragapult is faster, but its Sp. Atk is at -3, so its Draco Meteor is weak. Shadow Ball is super effective on Dragapult (Ghost vs. Ghost), and Gholdengo's boosted Sp. Atk with Life Orb should likely knock out the 90% HP target. Shadow Ball is the best option.",
-      "hidden_reasoning": "With Dragapult's stat drops, its Draco Meteor and Phantom Force are both weakened, giving Gholdengo an edge despite the speed deficit. I'm checking whether Shadow Ball would hit Dragapult super effectively given its typing.\n\nThat explains the miss—Phantom Force's evasive phase dodged it, and now Dragapult is back and vulnerable. With Gholdengo's solid Defense, Phantom Force at a lowered Attack stage isn't too threatening, so sticking with Shadow Ball again is the right call given its reliable accuracy.\n\n",
       "note": "",
       "tokens": 3283,
       "latency_ms": 7291,
       "cost_usd": 0.0006959,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2364,
+      "completion_tokens": 919,
+      "reasoning_tokens": 771,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 3,
@@ -367,12 +412,17 @@
       },
       "source": "model",
       "thought": "Gholdengo fainted, so I must switch. Garchomp is at full HP and outspeeds or matches Dragapult, and Outrage hits Dragapult for super-effective damage. Dragapult's -2 Atk and -3 SpA weaken its attacks, so Garchomp can take a hit and threaten a knockout.",
-      "hidden_reasoning": "With Gholdengo down, I need to pick a switch-in—Garchomp is at full health but Mega isn't available here, while Incineroar is at 60%. I'm also weighing Dragapult's stat drops and checking whether its Phantom Force would even be effective against Garchomp given the Ghost-vs-Dragon/Ground typing.\n\nGarchomp looks like the stronger pick here: it resists or takes neutral damage from Dragapult's weakened attacks, hits back hard with Outrage, and sits at full HP against a Dragapult that's already taken some damage. I'll switch to Garchomp.\n\n",
       "note": "",
       "tokens": 2788,
       "latency_ms": 11002,
       "cost_usd": 0.0005504,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2109,
+      "completion_tokens": 679,
+      "reasoning_tokens": 538,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 4,
@@ -385,7 +435,6 @@
       },
       "source": "model",
       "thought": "63% SWITCH: garchomp, 14% SWITCH: metagross, 10% MOVE: dracometeor",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1814,
       "latency_ms": 629,
@@ -397,7 +446,12 @@
         "MOVE: uturn": 0.040182638063920764,
         "SWITCH: garchomp": 0.6285621779042537,
         "SWITCH: metagross": 0.14025118777864395
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1814,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -410,12 +464,17 @@
       },
       "source": "model",
       "thought": "Dragapult is Dragon/Ghost, so Outrage is 2x super effective and STAB. Garchomp's 182 Attack should KO its roughly 130-156 remaining HP even against high defensive investment. Skipping Mega avoids losing Speed.",
-      "hidden_reasoning": "Dragapult's at roughly 130-156 HP remaining with 80% left. I'm checking the type matchup for Garchomp's Outrage against Dragapult's Dragon/Ghost typing, since Dragon moves hit Dragon types for double damage.\n\nI'm weighing whether to mega evolve Garchomp — Mega Garchomp trades some Speed for a big Attack boost, which raises damage output but risks letting Dragapult outspeed and strike first, so regular Outrage without mega might actually be the safer, still-strong option given the STAB and type advantage.\n\nRough Skin only triggers on contact hits against Garchomp, so Phantom Force going first isn't a big concern, and Garchomp should survive regardless. I'll skip the mega evolution since it costs speed, and just go with non-mega Outrage for the KO.\n\n",
       "note": "",
       "tokens": 3822,
       "latency_ms": 7886,
       "cost_usd": 0.000889,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2555,
+      "completion_tokens": 1267,
+      "reasoning_tokens": 1149,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 4,
@@ -428,7 +487,6 @@
       },
       "source": "model",
       "thought": "88% SWITCH: metagross, 12% SWITCH: dragapult",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1466,
       "latency_ms": 536,
@@ -436,7 +494,12 @@
       "probabilities": {
         "SWITCH: dragapult": 0.11920292202211755,
         "SWITCH: metagross": 0.8807970779778823
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1466,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -449,7 +512,6 @@
       },
       "source": "model",
       "thought": "57% MOVE: meteormash [MEGA], 10% MOVE: meteormash, 10% MOVE: bulletpunch [MEGA]",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1937,
       "latency_ms": 570,
@@ -464,7 +526,12 @@
         "MOVE: stealthrock": 0.028167856080019503,
         "MOVE: stealthrock [MEGA]": 0.0319183625432831,
         "SWITCH: dragapult": 0.08676310489557429
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1937,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -477,12 +544,17 @@
       },
       "source": "model",
       "thought": "Garchomp is the only legal option here, and Mega Evolution is unavailable. Outrage is the only move offered, and Garchomp outspeeds Metagross, so it moves first.",
-      "hidden_reasoning": "Outrage is the only legal move available here, since Mega isn't an option, so I'll just go with it.\n\n",
       "note": "",
       "tokens": 2280,
       "latency_ms": 1946,
       "cost_usd": 0.0002736,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2166,
+      "completion_tokens": 114,
+      "reasoning_tokens": 23,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 6,
@@ -495,7 +567,6 @@
       },
       "source": "model",
       "thought": "95% MOVE: meteormash, 2% MOVE: bulletpunch, 2% MOVE: zenheadbutt",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1724,
       "latency_ms": 519,
@@ -506,7 +577,12 @@
         "MOVE: bulletpunch": 0.017485668300844002,
         "MOVE: stealthrock": 0.0030385535345041066,
         "SWITCH: dragapult": 0.009359403793318987
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1724,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 6,
@@ -519,12 +595,17 @@
       },
       "source": "model",
       "thought": "Garchomp at 41 HP is outsped by Metagross only if Metagross has high Speed, so the key is landing a knockout first. Earthquake is super effective on Steel, and Mega Garchomp's Attack boost makes a KO on the 61% Metagross very likely. Confusion risk remains, but this is the strongest line.",
-      "hidden_reasoning": "My Garchomp got confused from Outrage and is at 41/185, so there's a 33% self-hit risk. Mega Metagross is Steel/Psychic and sitting at 61%, meaning Earthquake would hit it super effectively, but I need to check the speed matchup since Mega Garchomp's speed boost is uncertain against it.\n\nI'm weighing Earthquake's likely damage against Metagross's bulk versus the risk that Meteor Mash could knock out my low-HP Garchomp first, with rough skin chipping away at Metagross if it makes contact. Mega evolving shouldn't be blocked by confusion, so the real decision is whether the damage math favors trading hits now.\n\nEven with a 33% confusion self-hit risk, the damage from that is likely survivable since it's only moderate against Mega Garchomp's decent Def. Going with Earthquake while mega-evolved makes sense since Metagross is weak to it and should take heavy damage.\n\nLet me redo the damage math more carefully using the standard formula, factoring in Metagross's defense range, to see if non-mega earthquake reliably knocks it out or leaves it standing.\n\nBut mega-evolving drops speed, so Metagross might actually outspeed and hit first with Meteor Mash, which could be lethal given our Def 115. Confusion's 33% self-hit risk applies to both of us regardless of choice, so I'm weighing whether staying non-mega to keep speed priority is safer than mega's harder-hitting but slower Earthquake.\n\nI'll go with mega Earthquake for the more reliable knockout, accepting the risk that Metagross might outspeed and strike first since we're already low at 41 HP either way.\n\n",
       "note": "",
       "tokens": 5173,
       "latency_ms": 14968,
       "cost_usd": 0.0015429,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2609,
+      "completion_tokens": 2564,
+      "reasoning_tokens": 2417,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 6,
@@ -537,12 +618,17 @@
       },
       "source": "model",
       "thought": "Garchomp fainted, so the only legal action is switching to Incineroar. Incineroar is the sole remaining option, and it can use Intimidate on Metagross's entry.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2224,
       "latency_ms": 1347,
       "cost_usd": 0.0002584,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2134,
+      "completion_tokens": 90,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 7,
@@ -555,7 +641,6 @@
       },
       "source": "model",
       "thought": "51% MOVE: meteormash, 35% SWITCH: dragapult, 11% MOVE: stealthrock",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1764,
       "latency_ms": 541,
@@ -566,7 +651,12 @@
         "MOVE: bulletpunch": 0.012877135042014641,
         "MOVE: stealthrock": 0.11477265530527102,
         "SWITCH: dragapult": 0.3535246666663573
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1764,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 7,
@@ -579,12 +669,17 @@
       },
       "source": "model",
       "thought": "Metagross Mega is faster than Incineroar and has Tough Claws Meteor Mash, but Incineroar at 122 HP should survive one hit. Flare Blitz is super effective against Steel and should knock out the 61% Metagross. Fake Out is illegal since Incineroar is not on its first turn.",
-      "hidden_reasoning": "Incineroar's at 122/202 HP, while Mega Metagross sits at 61%. Since Metagross is Steel/Psychic, Flare Blitz should hit it hard with the Fire-type advantage, likely dealing massive damage given Incineroar's attack stat against Metagross's defense.\n\nMetagross outspeeds though, so I need to check whether its Meteor Mash (even lowered by -1 attack from the miss-boosting mechanic) could threaten to take down Incineroar first, since the damage against Incineroar's defense would be neutral but still substantial.\n\n",
       "note": "",
       "tokens": 3158,
       "latency_ms": 6232,
       "cost_usd": 0.0006946,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2211,
+      "completion_tokens": 947,
+      "reasoning_tokens": 811,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 7,
@@ -597,14 +692,18 @@
       },
       "source": "model",
       "thought": "100% SWITCH: dragapult",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
       "cost_usd": 0.0,
       "probabilities": {
         "SWITCH: dragapult": 1.0
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 8,
@@ -617,7 +716,6 @@
       },
       "source": "model",
       "thought": "97% MOVE: dracometeor, 2% MOVE: uturn, 1% MOVE: shadowball",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1542,
       "latency_ms": 537,
@@ -627,7 +725,12 @@
         "MOVE: shadowball": 0.005076468373491247,
         "MOVE: phantomforce": 0.004768900703017156,
         "MOVE: uturn": 0.022751147401095694
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1542,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 8,
@@ -640,12 +743,17 @@
       },
       "source": "model",
       "thought": "Dragapult outspeeds Incineroar (145+ vs 80) and its Life Orb Dracometeor or Phantom Force could likely finish off the 91 HP Incineroar before Parting Shot or Flare Blitz resolves. Flare Blitz is also not very effective against a Dragon type. Protect blocks this turn's hit and keeps Incineroar alive for a later Parting Shot.",
-      "hidden_reasoning": "I'm checking whether Dragapult's Draco Meteor with Life Orb could knock out Incineroar at 91/202 HP, noting Flare Blitz is resisted since Dragapult is Ghost/Dragon and it outspeeds Incineroar anyway.\n\nSince Dragapult likely moves first and could KO Incineroar before I act, Parting Shot risks being wasted, so Protect looks like the safer choice to survive the turn and avoid the Draco Meteor hit entirely.\n\n",
       "note": "",
       "tokens": 3078,
       "latency_ms": 5105,
       "cost_usd": 0.0006298,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2273,
+      "completion_tokens": 805,
+      "reasoning_tokens": 641,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 9,
@@ -658,7 +766,6 @@
       },
       "source": "model",
       "thought": "95% MOVE: dracometeor, 4% MOVE: phantomforce, 2% MOVE: uturn",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1452,
       "latency_ms": 541,
@@ -668,7 +775,12 @@
         "MOVE: shadowball": 0.002069282605939634,
         "MOVE: phantomforce": 0.03667892056237847,
         "MOVE: uturn": 0.015290045259829362
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1452,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 9,
@@ -681,12 +793,17 @@
       },
       "source": "model",
       "thought": "Dragapult is faster and will likely KO Incineroar with Draco Meteor next turn, and Incineroar is our last Pokémon, so there is no switch to preserve it. Protect only delays the inevitable and has a failure chance after last turn's use. Flare Blitz is resisted but deals roughly 35-40% and gives a burn chance, which is the most damage available.",
-      "hidden_reasoning": "With Incineroar at 91/202 HP against mega Dragapult, Flare Blitz isn't very effective since Fire is resisted by Dragon and neutral against Ghost, so it likely only does around 30% and won't KO, plus the recoil is risky given Dragapult outspeeds.\n\nDraco Meteor from mega Dragapult would likely knock out Incineroar given its special bulk isn't enough to tank 130 BP. Protect seems safest to block this turn's attack, though I used it last turn so there's a chance it fails if used consecutively; Parting Shot could lower Dragapult's stats, but I need to check if Incineroar is actually my last Pokémon left since no switches are showing as legal options, which would make Parting Shot risky or useless.\n\nFlare Blitz is the alternative — against a non-STAB target at 0.5x effectiveness, I'm estimating roughly 37-40% damage to Dragapult's current HP, which wouldn't KO it, plus I'd take recoil damage myself. Since Incineroar likely dies to Draco Meteor next turn regardless of what I do now, dealing chip damage with Flare Blitz might be more valuable than Protect, which just delays the inevitable without accomplishing anything offensively.\n\n",
       "note": "",
       "tokens": 3697,
       "latency_ms": 9289,
       "cost_usd": 0.0009729,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2189,
+      "completion_tokens": 1508,
+      "reasoning_tokens": 1353,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     }
   ]
 }

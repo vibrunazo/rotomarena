@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c4",
   "date": "20261011",
+  "status": "rated",
+  "rules_hash": "f1ab5184c951f5d1e6d57678759a2bcbf5042de84ec6f4d987884946310d407d",
+  "tags": [],
   "players": [
     {
       "config_id": "muse_spark_1_3",
@@ -133,6 +136,7 @@
     "|win|Muse Spark 1.3",
     "|deinit"
   ],
+  "reasoning_traces": 7,
   "decisions": [
     {
       "turn": 0,
@@ -145,12 +149,16 @@
       },
       "source": "model",
       "thought": "Lead: 56% BRING: dragapult, 30% BRING: garchomp, 5% BRING: gholdengo\nPick 2: 73% BRING: garchomp, 19% BRING: gholdengo, 4% BRING: greninja\nPick 3: 81% BRING: gholdengo, 11% BRING: scizor, 7% BRING: greninja",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 5454,
       "latency_ms": 1996,
       "cost_usd": 0.000229068,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 5454,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 0,
@@ -163,12 +171,17 @@
       },
       "source": "model",
       "thought": "Opponent is faster with Dragapult and Greninja and physical with Palafin and Garchomp, so Intimidate control is the deciding factor. Incineroar leads for Fake Out and Parting Shot, Primarina walls Palafin and knocks out dragons, and Multiscale Dragonite revenges with priority and Ice Punch.",
-      "hidden_reasoning": "Evaluating speed, knockout potential, and matchup to select the single best legal action under the Pokémon Champions format constraints.Parsing the team preview to choose the initial three Pokémon and lead order for the battle.Evaluating type matchups and mega constraints to select the three-Pokémon lineup and lead.",
       "note": "",
       "tokens": 4149,
       "latency_ms": 25242,
       "cost_usd": 0.0006595,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1703,
+      "completion_tokens": 2446,
+      "reasoning_tokens": 2273,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 1,
@@ -181,7 +194,6 @@
       },
       "source": "model",
       "thought": "34% MOVE: suckerpunch, 21% SWITCH: garchomp, 18% MOVE: shadowball",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1337,
       "latency_ms": 422,
@@ -193,7 +205,12 @@
         "MOVE: uturn": 0.14352241340242722,
         "SWITCH: garchomp": 0.20882387930581586,
         "SWITCH: gholdengo": 0.08705073370726674
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1337,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -206,12 +223,17 @@
       },
       "source": "model",
       "thought": "Incineroar is slower than Dragapult and in a bad matchup with no strong hit. Parting Shot lowers its offenses and pivots to a better answer.",
-      "hidden_reasoning": "Evaluating turn decision constraints for Pokémon Champions singles format and action selection.Assessing priority and type matchup constraints to choose between switching and attacking.Evaluating type immunities and pivot options to select the safest switch-in.",
       "note": "",
       "tokens": 3380,
       "latency_ms": 22439,
       "cost_usd": 0.0005399,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1361,
+      "completion_tokens": 2019,
+      "reasoning_tokens": 1903,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 1,
@@ -224,12 +246,17 @@
       },
       "source": "model",
       "thought": "We must switch after Parting Shot. Preserving Dragonite's Multiscale is the deciding factor, so avoid a bad matchup into a possibly Dragon move. Primarina's Fairy immunity walls Dragon STAB and tanks weakened Ghost hits.",
-      "hidden_reasoning": "Evaluating speed, knockout potential, and matchup to select the single best legal action.Assessing remaining opponent options and hazard state to confirm the switch choice.Evaluating Primarina versus Dragonite switch matchups against the revealed Dragapult and remaining team threats.",
       "note": "",
       "tokens": 3340,
       "latency_ms": 25459,
       "cost_usd": 0.0005416,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1264,
+      "completion_tokens": 2076,
+      "reasoning_tokens": 1939,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 2,
@@ -242,7 +269,6 @@
       },
       "source": "model",
       "thought": "46% SWITCH: garchomp, 41% MOVE: suckerpunch, 13% SWITCH: gholdengo",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1338,
       "latency_ms": 460,
@@ -251,7 +277,12 @@
         "MOVE: suckerpunch": 0.40686778470790014,
         "SWITCH: garchomp": 0.46104160084448353,
         "SWITCH: gholdengo": 0.13209061444761638
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1338,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -264,12 +295,17 @@
       },
       "source": "model",
       "thought": "Primarina is a good matchup here since it resists Dark and is immune to Dragon despite moving second. Dragapult is weakened to -2 Attack and -1 SpA, so it cannot threaten much. Moonblast is super effective and threatens a knockout.",
-      "hidden_reasoning": "Analyzing turn constraints and selecting the single best legal action based on speed, knockout potential, or matchup.Evaluating remaining opponent options and turn-two move choice against a weakened Dragapult.Selecting Moonblast as the highest-damage option against the debuffed Dragapult while accounting for speed and type matchup.",
       "note": "",
       "tokens": 3082,
       "latency_ms": 15248,
       "cost_usd": 0.0004744,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1420,
+      "completion_tokens": 1662,
+      "reasoning_tokens": 1510,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 2,
@@ -282,7 +318,6 @@
       },
       "source": "model",
       "thought": "62% SWITCH: dragapult, 38% SWITCH: gholdengo",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1202,
       "latency_ms": 491,
@@ -290,7 +325,12 @@
       "probabilities": {
         "SWITCH: dragapult": 0.6224593312018546,
         "SWITCH: gholdengo": 0.3775406687981454
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1202,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -303,7 +343,6 @@
       },
       "source": "model",
       "thought": "40% MOVE: shadowball, 24% SWITCH: gholdengo, 19% MOVE: suckerpunch",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1522,
       "latency_ms": 443,
@@ -314,7 +353,12 @@
         "MOVE: suckerpunch": 0.1892066577028906,
         "MOVE: uturn": 0.13003969181312985,
         "SWITCH: gholdengo": 0.24294615749704898
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1522,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -327,12 +371,17 @@
       },
       "source": "model",
       "thought": "Dragapult moves first on speed, but Primarina is immune to Dragon and bulky enough to survive one Ghost or Electric hit.\nMoonblast is super effective and should be a likely knockout on frail Dragapult.\nSwitching out wastes a free KO, so stay and attack.",
-      "hidden_reasoning": "Evaluating turn decision rules and action format constraints for Pokémon Champions singles.Assessing move and switch options against a faster Dragapult with unknown ability and item.Evaluating Primarina's Moonblast KO chance versus Dragapult's Thunderbolt risk and Incineroar's Ghost resistance.Assessing physical Dragapult's Phantom Force threat and switching to Incineroar for Ghost resistance and Intimidate.",
       "note": "",
       "tokens": 4744,
       "latency_ms": 37622,
       "cost_usd": 0.0007964,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1524,
+      "completion_tokens": 3220,
+      "reasoning_tokens": 3041,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 3,
@@ -345,14 +394,18 @@
       },
       "source": "model",
       "thought": "100% SWITCH: gholdengo",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
       "cost_usd": 0.0,
       "probabilities": {
         "SWITCH: gholdengo": 1.0
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -365,7 +418,6 @@
       },
       "source": "model",
       "thought": "82% MOVE: shadowball, 10% MOVE: recover, 4% MOVE: flashcannon",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1464,
       "latency_ms": 537,
@@ -375,7 +427,12 @@
         "MOVE: ironhead": 0.04084231437744854,
         "MOVE: recover": 0.09797561890849849,
         "MOVE: shadowball": 0.8203397523366045
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1464,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -388,12 +445,17 @@
       },
       "source": "model",
       "thought": "Primarina is in a bad matchup: Moonblast is resisted and Gholdengo is faster. Staying risks losing Primarina for little damage. Switching to Incineroar resists its Steel/Ghost STABs.",
-      "hidden_reasoning": "Evaluating speed, knockout potential, and matchup to select the single best legal action within format constraints.Comparing move type effectiveness and threat range to pick the optimal legal action.Evaluating Incineroar and Dragonite switch-ins against Gholdengo's coverage and Flip Turn pivot risk.Resolving turn order and Flip Turn mechanics to compare hard switching versus pivoting for the 3v1 endgame.",
       "note": "",
       "tokens": 4412,
       "latency_ms": 36173,
       "cost_usd": 0.000691238,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1550,
+      "completion_tokens": 2862,
+      "reasoning_tokens": 2688,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 5,
@@ -406,7 +468,6 @@
       },
       "source": "model",
       "thought": "69% MOVE: shadowball, 17% MOVE: recover, 8% MOVE: ironhead",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1484,
       "latency_ms": 1016,
@@ -416,7 +477,12 @@
         "MOVE: ironhead": 0.08212077537023561,
         "MOVE: recover": 0.1738496828230345,
         "MOVE: shadowball": 0.6875888133287652
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1484,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -429,12 +495,17 @@
       },
       "source": "model",
       "thought": "Gholdengo outspeeds but its Shadow Ball is resisted, so Incineroar wins the trade. Parting Shot and Taunt fail into Good as Gold, while Flare Blitz is super effective and threatens a knockout.",
-      "hidden_reasoning": "Analyzing Pokémon battle rules and formatting requirements for a single legal action output.Evaluating the remaining opponent Pokémon and selecting a single legal move within the output format.Ruling out status moves due to the ability and choosing the only damaging attack.",
       "note": "",
       "tokens": 3703,
       "latency_ms": 25307,
       "cost_usd": 0.00058,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1606,
+      "completion_tokens": 2097,
+      "reasoning_tokens": 1961,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     }
   ]
 }

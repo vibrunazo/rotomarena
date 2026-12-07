@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c5",
   "date": "20261019",
+  "status": "rated",
+  "rules_hash": "2242ef916d73a99e8ae697fe891ddf632ce90d73a0c13af96ba21618d0dc3a4d",
+  "tags": [],
   "players": [
     {
       "config_id": "claude_haiku_5_5",
@@ -38,6 +41,50 @@
   "turns": 15,
   "duration_seconds": 132.07,
   "void_reason": null,
+  "seed": "sodium,c71e1533f49e184c01c2104e80306d02",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,c71e1533f49e184c01c2104e80306d02\"}",
+    ">player p1 {\"name\":\"Claude Haiku 5.5\",\"team\":\"Incineroar||SitrusBerry|Intimidate|FakeOut,FlareBlitz,DarkestLariat,PartingShot|Adamant|32,32,,,2,||||50|]Gholdengo||LifeOrb|GoodasGold|MakeItRain,ShadowBall,Thunderbolt,NastyPlot|Timid|2,,,32,,32|N|||50|]Kingambit||BlackGlasses|SupremeOverlord|SwordsDance,KowtowCleave,SuckerPunch,IronHead|Adamant|32,32,,,2,||||50|]Garchomp||Garchompite|RoughSkin|Earthquake,DragonClaw,StoneEdge,SwordsDance|Jolly|2,32,,,,32||||50|]Azumarill||FocusSash|HugePower|AquaJet,PlayRough,IceSpinner,Protect|Adamant|32,32,,,2,||||50|]Corviknight||Leftovers|MirrorArmor|BraveBird,Uturn,Roost,IronDefense|Impish|32,,32,,2,||||50|\"}",
+    ">player p2 {\"name\":\"Clef\",\"team\":\"Toxapex||Leftovers|Regenerator|ToxicSpikes,Toxic,Recover,SludgeBomb|Bold|32,,32,,2,||||50|]Incineroar||Pyroarite|Intimidate|PartingShot,WillOWisp,Taunt,Roar|Impish|32,,32,,2,||||50|]Scizor||Scizorite|Technician|SwordsDance,XScissor,BulletPunch,Acrobatics|Adamant|32,32,,,2,||||50|]Rotom|RotomWash|Abomasite|Levitate|NastyPlot,VoltSwitch,Thunderbolt,HydroPump|Calm|,,,32,2,32|N|||50|]Garchomp||Garchompite|RoughSkin|Earthquake,SwordsDance,DragonClaw,StealthRock|Adamant|,32,,,2,32||||50|]Dragapult||Dragoninite|Infiltrator|PhantomForce,ShadowBall,DracoMeteor,Uturn|Jolly|,,,32,2,32||||50|\"}",
+    ">p1 team 1, 3, 5",
+    ">p2 team 2, 1, 5",
+    ">p1 move fakeout",
+    ">p2 move partingshot",
+    ">p1 move partingshot",
+    ">p2 move partingshot",
+    ">p1 switch 2",
+    ">p2 switch 3",
+    ">p1 switch 3",
+    ">p2 move earthquake mega",
+    ">p1 move icespinner",
+    ">p2 move earthquake",
+    ">p1 switch 2",
+    ">p1 move darkestlariat",
+    ">p2 move earthquake",
+    ">p1 move partingshot",
+    ">p2 move earthquake",
+    ">p1 switch 3",
+    ">p1 move kowtowcleave",
+    ">p2 move earthquake",
+    ">p2 switch 2",
+    ">p1 move swordsdance",
+    ">p2 move toxic",
+    ">p1 move kowtowcleave",
+    ">p2 switch 3",
+    ">p1 move kowtowcleave",
+    ">p2 move taunt",
+    ">p1 move suckerpunch",
+    ">p2 switch 3",
+    ">p1 move kowtowcleave",
+    ">p2 move toxicspikes",
+    ">p1 move kowtowcleave",
+    ">p2 move recover",
+    ">p2 switch 3",
+    ">p1 move kowtowcleave",
+    ">p2 move partingshot",
+    ">p1 move kowtowcleave",
+    ">p2 move partingshot"
+  ],
   "log": [
     "|init|battle",
     "|gametype|singles",
@@ -225,6 +272,7 @@
     "|",
     "|win|Claude Haiku 5.5"
   ],
+  "reasoning_traces": 17,
   "decisions": [
     {
       "turn": 0,
@@ -237,12 +285,16 @@
       },
       "source": "model",
       "thought": "Lead: 24% BRING: incineroar, 23% BRING: dragapult, 21% BRING: garchomp\nPick 2: 49% BRING: toxapex, 22% BRING: garchomp, 15% BRING: scizor\nPick 3: 42% BRING: garchomp, 31% BRING: scizor, 21% BRING: dragapult",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 5825,
       "latency_ms": 2068,
       "cost_usd": 0.00024465,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 5825,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 0,
@@ -255,12 +307,17 @@
       },
       "source": "model",
       "thought": "Plan: Lead Incineroar for Fake Out, Intimidate, and Parting Shot support. Kingambit is the main breaker with Supreme Overlord and Sword Dance. Azumarill handles Dragapult and Garchomp with Play Rough. Watch Dragapult's speed and Toxapex's regeneration/stall. Opponent has Incineroar, Scizor, Rotom-Wash, Garchomp, Dragapult, Toxapex.",
-      "hidden_reasoning": "I'm weighing my team options against their likely threats—incineroar, kingambit, gholdengo, garchomp, azumarill, corviknight—thinking about which three cover scizor, garchomp, and dragapult best while considering corviknight's matchups and toxapex's bulk.\n\nI'll go with Incineroar, Kingambit, and Azumarill: Azumarill's play rough is great against garchomp and dragapult, and incineroar can lead to pressure their team early.\n\n",
       "note": "",
       "tokens": 3374,
       "latency_ms": 4952,
       "cost_usd": 0.000641125,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2651,
+      "completion_tokens": 723,
+      "reasoning_tokens": 526,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 1,
@@ -273,7 +330,6 @@
       },
       "source": "model",
       "thought": "26% MOVE: partingshot, 24% MOVE: taunt, 17% SWITCH: garchomp",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2030,
       "latency_ms": 559,
@@ -285,7 +341,12 @@
         "MOVE: roar": 0.0864,
         "SWITCH: toxapex": 0.1144,
         "SWITCH: garchomp": 0.1652
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2030,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -298,12 +359,17 @@
       },
       "source": "model",
       "thought": "Opponent Incineroar (Intimidate, unknown item) is also on the field; both our Incineroar and theirs have lowered each other's Attack. Team so far: Incineroar, Kingambit, Azumarill. Opponent may still bring Toxapex, Scizor, Rotom-Wash, Garchomp, Dragapult. Plan: Fake Out now to chip and flinch, then use Parting Shot to pivot Kingambit in for Sword Dance setup. Watch Dragapult's speed and Toxapex's stall.",
-      "hidden_reasoning": "Turn 1 is a good spot to use Fake Out on the opposing Incineroar since it's legal first turn and hits neutrally despite their Fire/Dark typing.\n\n",
       "note": "",
       "tokens": 3303,
       "latency_ms": 2535,
       "cost_usd": 0.000420685,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3020,
+      "completion_tokens": 283,
+      "reasoning_tokens": 72,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 2,
@@ -316,7 +382,6 @@
       },
       "source": "model",
       "thought": "33% MOVE: partingshot, 19% MOVE: taunt, 17% SWITCH: garchomp",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2088,
       "latency_ms": 692,
@@ -328,7 +393,12 @@
         "MOVE: roar": 0.0685,
         "SWITCH: toxapex": 0.1379,
         "SWITCH: garchomp": 0.167
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2088,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -341,12 +411,17 @@
       },
       "source": "model",
       "thought": "Plan: Parting Shot now to pivot Kingambit in (Supreme Overlord, Sword Dance setup). Opposing Incineroar is at 93% and our Incineroar is at Atk -1, so our attacks do little to it. Opponent still has Scizor, Rotom-Wash, Garchomp, Dragapult and Toxapex to bring. Watch for Dragapult's speed and Toxapex's stall. Kingambit should handle Scizor and Garchomp, and Azumarill counters Dragapult.",
-      "hidden_reasoning": "With my Incineroar at full health and theirs at 93%, I'm thinking Parting Shot to drop their stats while bringing in Kingambit for the Sword Dance setup, though Kingambit would be taking a Fire-type hit that's super effective against its Steel typing.\n\n",
       "note": "",
       "tokens": 3784,
       "latency_ms": 3664,
       "cost_usd": 0.000459875,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3188,
+      "completion_tokens": 596,
+      "reasoning_tokens": 389,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 2,
@@ -359,12 +434,17 @@
       },
       "source": "model",
       "thought": "Turn 2: Parting Shot pivoted to Kingambit plan; Kingambit (Supreme Overlord, Sword Dance) should come in now. Opp Incineroar is at 93% with Atk -2 and SpA -1 from our Intimidate/Parting Shot. Opp has Scizor, Rotom-Wash, Garchomp, Dragapult, Toxapex left (2 more to come). Azumarill beats Dragapult/Garchomp; Kingambit handles Scizor/Garchomp. Watch Dragapult speed and Toxapex stall. Kingambit has Black Glasses.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 3491,
       "latency_ms": 1660,
       "cost_usd": 0.000282365,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3252,
+      "completion_tokens": 239,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 2,
@@ -377,7 +457,6 @@
       },
       "source": "model",
       "thought": "52% SWITCH: garchomp, 48% SWITCH: toxapex",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2094,
       "latency_ms": 619,
@@ -385,7 +464,12 @@
       "probabilities": {
         "SWITCH: toxapex": 0.4815,
         "SWITCH: garchomp": 0.5185
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2094,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -398,7 +482,6 @@
       },
       "source": "model",
       "thought": "38% MOVE: earthquake [MEGA], 29% MOVE: earthquake, 10% MOVE: stealthrock",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2659,
       "latency_ms": 717,
@@ -414,7 +497,12 @@
         "MOVE: stealthrock [MEGA]": 0.0731,
         "SWITCH: toxapex": 0.0319,
         "SWITCH: incineroar": 0.0133
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2659,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -427,12 +515,17 @@
       },
       "source": "model",
       "thought": "Garchomp outspeeds Kingambit, and Earthquake hits Kingambit (Steel) for 2x, while Kingambit's Atk is already -1. Azumarill resists Dragon (Fairy immunity) and has Focus Sash at full HP, so it survives one hit. Plan: switch to Azumarill, then Play Rough Garchomp (2x, Huge Power). Keep Kingambit for Scizor/Garchomp later. Opponent Incineroar has Parting Shot and is at 93%. Dragapult and Rotom-Wash are still unseen.",
-      "hidden_reasoning": "My Kingambit is down with stat drops while Garchomp is faster and at full health, so I'm checking the type matchup—Dragon moves against my Dark/Steel typing should be resisted, which gives me a bit of a cushion here.\n\nWeighing my attacking options: Kowtow Cleave hits Garchomp neutrally and gets boosted by Black Glasses despite my Attack drop, while Iron Head is also neutral. Sucker Punch could work if Garchomp attacks, but that's a gamble since I'm not certain of its move.\n\nI'm also considering switching to Azumarill instead, since its Fairy typing hits Garchomp's Dragon side hard, though I'd need to weigh how much damage Earthquake would do in return.\n\n",
       "note": "",
       "tokens": 4988,
       "latency_ms": 7092,
       "cost_usd": 0.000854615,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3697,
+      "completion_tokens": 1291,
+      "reasoning_tokens": 1065,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 4,
@@ -445,7 +538,6 @@
       },
       "source": "model",
       "thought": "81% MOVE: earthquake, 8% MOVE: stealthrock, 4% SWITCH: toxapex",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2465,
       "latency_ms": 787,
@@ -457,7 +549,12 @@
         "MOVE: stealthrock": 0.0827,
         "SWITCH: toxapex": 0.0443,
         "SWITCH: incineroar": 0.0273
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2465,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -470,12 +567,17 @@
       },
       "source": "model",
       "thought": "Azumarill (53/207, Focus Sash still listed) is likely to die to Mega Garchomp's Earthquake, which moves first. Ice Spinner is 4x on Garchomp and is my biggest damage option. Opponent: Garchomp (Mega, Earthquake seen), Incineroar (Parting Shot, Intimidate). Still unseen: Toxapex, Scizor, Rotom-Wash, Dragapult. Next: bring Incineroar or Kingambit in to handle the damaged Garchomp. Kingambit is weak to Earthquake (Steel), so Incineroar is the safer answer.",
-      "hidden_reasoning": "I'm checking whether Azumarill's Focus Sash already triggered, noting it's at 53/207 HP with the item still listed, so the sash hasn't been consumed yet. I'm working through the type matchup for Earthquake against Water/Fairy Azumarill.\n\nMega Garchomp moves first and will likely finish off Azumarill, so I'm weighing whether Play Rough or Ice Spinner (4x effective against Dragon/Ground) does anything useful before it dies, versus switching out. Checking alternatives like Kingambit (bad, weak to Ground) and considering Incineroar as another option.\n\n",
       "note": "",
       "tokens": 4882,
       "latency_ms": 7933,
       "cost_usd": 0.000759415,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3771,
+      "completion_tokens": 1111,
+      "reasoning_tokens": 870,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 4,
@@ -488,12 +590,17 @@
       },
       "source": "model",
       "thought": "Azumarill is down. Mega Garchomp (Earthquake, Sand Force) outspeeds us and is the main threat. Incineroar is the better switch-in: Earthquake is neutral on it, Intimidate cuts Garchomp's Attack on entry, and Sitrus Berry helps. Kingambit is 2x weak to Earthquake and slower than Garchomp. Plan: Incineroar absorbs a hit, then Flare Blitz or Darkest Lariat. Kingambit can come in later for Scizor or to clean up. Opponent still has Toxapex, Scizor, Rotom-Wash, or Dragapult to come.",
-      "hidden_reasoning": "With Azumarill down, I need to decide between Incineroar and Kingambit against Mega Garchomp's Earthquake. Since Incineroar is Fire/Dark, Ground-type moves hit it neutrally, so I'm weighing whether its bulk can handle the hit.\n\nKingambit, on the other hand, is weak to Ground and its attack is already lowered, while Garchomp outspeeds it—EQ would likely knock it out. Switching in Incineroar triggers Intimidate too, dropping Garchomp's physical attack and improving survival odds against that Earthquake.\n\n",
       "note": "",
       "tokens": 4577,
       "latency_ms": 7709,
       "cost_usd": 0.00069725,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3527,
+      "completion_tokens": 1050,
+      "reasoning_tokens": 800,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 5,
@@ -506,7 +613,6 @@
       },
       "source": "model",
       "thought": "55% MOVE: earthquake, 16% MOVE: stealthrock, 12% SWITCH: incineroar",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2497,
       "latency_ms": 1083,
@@ -518,7 +624,12 @@
         "MOVE: stealthrock": 0.164,
         "SWITCH: toxapex": 0.0622,
         "SWITCH: incineroar": 0.1154
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2497,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -531,12 +642,17 @@
       },
       "source": "model",
       "thought": "Turn 5: Mega Garchomp (Earthquake, Sand Force, Atk -1) is our main threat and outspeeds us. Incineroar has Sitrus Berry, so it can take a hit. Darkest Lariat is 2x super effective on Garchomp and ignores its stat drops. Plan: Lariat to pressure Garchomp, use Sitrus when low, then Kingambit for Scizor or cleanup. Opponent still has Toxapex, Scizor, Rotom-Wash, or Dragapult to come, and Dragapult outspeeds everything.",
-      "hidden_reasoning": "I'm weighing my Incineroar's options against the faster Mega Garchomp, checking whether Flare Blitz actually deals solid damage given Fire's neutral matchup against Ground and resisted matchup against Dragon.\n\nDarkest Lariat looks much better since Dark hits Dragon for super effective damage, ignoring Garchomp's stat drops, likely putting a big dent in its HP. Meanwhile Garchomp's Earthquake threatens heavy damage back, but with Sitrus Berry cushioning the hit, going with Darkest Lariat over switching to the EQ-weak Kingambit seems like the right call.\n\n",
       "note": "",
       "tokens": 4600,
       "latency_ms": 5518,
       "cost_usd": 0.000544275,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3941,
+      "completion_tokens": 659,
+      "reasoning_tokens": 432,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 6,
@@ -549,7 +665,6 @@
       },
       "source": "model",
       "thought": "63% MOVE: earthquake, 12% SWITCH: incineroar, 11% MOVE: stealthrock",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2607,
       "latency_ms": 940,
@@ -561,7 +676,12 @@
         "MOVE: stealthrock": 0.1097,
         "SWITCH: toxapex": 0.0606,
         "SWITCH: incineroar": 0.1195
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2607,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 6,
@@ -574,12 +694,17 @@
       },
       "source": "model",
       "thought": "Mega Garchomp (58%, Atk -1) outspeeds us and its Earthquake is 2x on Incineroar, which is at 82 HP with Sitrus used. Darkest Lariat is only neutral on Garchomp, so my earlier \"2x\" note was wrong. Parting Shot pivots Incineroar out, drops Garchomp's Atk to -2, and brings in Kingambit (207 HP, Supreme Overlord). Plan: Incineroar returns later for Intimidate and Lariat. Kingambit's Iron Head or Kowtow Cleave can clean up Garchomp or Scizor. Dragapult and Rotom-Wash are still unseen.",
-      "hidden_reasoning": "Our Incineroar is at 82/202 HP while Mega Garchomp sits at 58% with its attack dropped. Garchomp outspeeds us, and since Ground is super effective against Fire, its Earthquake hits hard — it already took a big chunk off Incineroar's health before.\n\nChecking type coverage: Darkest Lariat is actually neutral against Dragon/Ground, not super effective as I initially thought, while Flare Blitz is resisted by Dragon. For Kingambit, Kowtow Cleave is neutral too, and Iron Head is also neutral against Dragon — but Kingambit is slower and vulnerable to Earthquake.\n\nGarchomp likely EQs and KOs Incineroar at 82 HP regardless, since Darkest Lariat probably can't knock out Garchomp first given its remaining HP. I'm weighing Parting Shot into Kingambit to drop Garchomp's Attack further, but that exposes Kingambit to a 2x Earthquake hit despite its decent bulk.\n\nParting Shot preserves Incineroar for a later Intimidate pivot while bringing in Kingambit against a weakened Garchomp at -2 Attack, with Supreme Overlord giving Kingambit a boost from the earlier Azumarill faint. That seems like the better line, so I'll go with Parting Shot.\n\n",
       "note": "",
       "tokens": 5405,
       "latency_ms": 10333,
       "cost_usd": 0.000939235,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3945,
+      "completion_tokens": 1460,
+      "reasoning_tokens": 1200,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 6,
@@ -592,7 +717,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -610,7 +734,6 @@
       },
       "source": "model",
       "thought": "56% MOVE: earthquake, 17% MOVE: stealthrock, 9% SWITCH: incineroar",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2722,
       "latency_ms": 625,
@@ -622,7 +745,12 @@
         "MOVE: stealthrock": 0.169,
         "SWITCH: toxapex": 0.0774,
         "SWITCH: incineroar": 0.0912
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2722,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 7,
@@ -635,12 +763,17 @@
       },
       "source": "model",
       "thought": "Kingambit (207 HP, Supreme Overlord at +20%) is up against Mega Garchomp at about 58% HP with Atk -1. Garchomp is faster and its Earthquake is 2x on Kingambit, so it may hit first. Kowtow Cleave is the strongest option, with Dark STAB, Black Glasses, and Supreme Overlord, and it should roughly KO Garchomp. Unseen: Toxapex, Scizor, Rotom-Wash, Dragapult. Dragapult outspeeds us, so save Kingambit's HP if possible. Garchomp's items are unknown.",
-      "hidden_reasoning": "Kingambit's at 207 HP with Garchomp down to 58% and Atk lowered. I'm checking if Mega Garchomp's Earthquake, boosted against Steel-type Kingambit, can get through its solid Defense despite the attack drop.\n\nMeanwhile Kingambit has Supreme Overlord active from two fainted teammates, boosting Kowtow Cleave's power by 20%—I'm estimating that damage against Garchomp's remaining HP to see if it's lethal, and then comparing whether Iron Head would be a weaker option since Steel isn't super effective against Garchomp's Dragon/Ground typing.\n\nThinking about speed order too: Garchomp likely outpaces Kingambit and could hit with Earthquake, which is super effective against Steel, so I'm weighing whether Kingambit survives to land Kowtow Cleave versus using Sucker Punch for priority. Sucker Punch gets STAB and both boosts but its lower base power still falls short of Kowtow Cleave's expected damage, so Kowtow Cleave looks like the best choice for securing the KO.\n\n",
       "note": "",
       "tokens": 5624,
       "latency_ms": 9626,
       "cost_usd": 0.00097626,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 4092,
+      "completion_tokens": 1532,
+      "reasoning_tokens": 1291,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 7,
@@ -653,7 +786,6 @@
       },
       "source": "model",
       "thought": "62% SWITCH: toxapex, 38% SWITCH: incineroar",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2417,
       "latency_ms": 618,
@@ -661,7 +793,12 @@
       "probabilities": {
         "SWITCH: toxapex": 0.6206,
         "SWITCH: incineroar": 0.3794
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2417,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 8,
@@ -674,7 +811,6 @@
       },
       "source": "model",
       "thought": "42% MOVE: toxic, 27% SWITCH: incineroar, 27% MOVE: toxicspikes",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2732,
       "latency_ms": 605,
@@ -685,7 +821,12 @@
         "MOVE: recover": 0.0175,
         "MOVE: sludgebomb": 0.0288,
         "SWITCH: incineroar": 0.2709
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2732,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 8,
@@ -698,12 +839,17 @@
       },
       "source": "model",
       "thought": "Kingambit (69 HP, Supreme Overlord x2 fainted) faces Toxapex, which has low Attack, so its physical hits are weak. Toxapex's real threats are Toxic and Recover. I'm using Swords Dance to get +1 Attack, which should let Kowtow Cleave threaten a near-KO on Toxapex next turn. Iron Head is poor into Water. Unseen: Scizor, Rotom-Wash, Dragapult (fast, dangerous to Kingambit).",
-      "hidden_reasoning": "I'm checking Kingambit's matchup against Toxapex, working through type effectiveness since Toxapex is Poison/Water and weak to Electric and Grass-type moves.\n\nIron Head's Steel typing is weak here while Kowtow Cleave hits neutral with good boosts from Black Glasses and Supreme Overlord. Since Kingambit's attack is still at -1 from the earlier Parting Shot, I'm weighing whether Swords Dance would be better here given Toxapex's low attack stat and heavy bulk, though Kingambit's low HP makes it risky against Toxic or Scald.\n\nRunning the math, Kowtow Cleave with the Supreme Overlord boost from two fainted allies should still land around 40-50% on Toxapex, meaning it likely takes two hits to break through its bulk even with STAB applied.\n\nBut if Kingambit gets a Swords Dance up first, that near-doubles Atk and pushes the follow-up Cleave into OHKO territory against Toxapex's HP. Since Toxapex barely threatens Kingambit back, setting up with Swords Dance now is the better play despite the risk of Toxic or Recover.\n\n",
       "note": "",
       "tokens": 5697,
       "latency_ms": 9053,
       "cost_usd": 0.000907025,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 4341,
+      "completion_tokens": 1356,
+      "reasoning_tokens": 1153,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 9,
@@ -716,7 +862,6 @@
       },
       "source": "model",
       "thought": "73% SWITCH: incineroar, 17% MOVE: toxicspikes, 4% MOVE: sludgebomb",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2798,
       "latency_ms": 655,
@@ -727,7 +872,12 @@
         "MOVE: recover": 0.0286,
         "MOVE: sludgebomb": 0.0367,
         "SWITCH: incineroar": 0.7321
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2798,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 9,
@@ -740,12 +890,17 @@
       },
       "source": "model",
       "thought": "Kingambit (69 HP, Atk +2, Black Glasses, Supreme Overlord x2) is facing Toxapex, which has low Attack and is poisoning-capable, so its physical hits are weak. Kowtow Cleave with +2 Atk should threaten a KO on Toxapex now. Opponent's remaining unseen threats: Scizor, Rotom-Wash, Dragapult (fast, dangerous to Kingambit at low HP). Kingambit's Steel typing makes it immune to Toxic. Plan: take the Toxapex KO, then re-evaluate for Scizor/Dragapult.",
-      "hidden_reasoning": "My Kingambit is at 69 HP with +2 Attack, facing a Toxapex that already landed Toxic but can't poison me since I'm Steel-type. I'm calculating Kowtow Cleave damage against Toxapex's hefty Defense stat, factoring in Black Glasses, Supreme Overlord's boost from an earlier faint, and STAB.\n\nRunning the numbers, Kowtow Cleave should land somewhere around 150 damage, likely enough to KO or badly dent Toxapex's HP pool, and the attack drop it inflicts is a nice bonus. Since Toxapex poses no real offensive threat to me, going with Kowtow Cleave is clearly the right call here.\n\n",
       "note": "",
       "tokens": 5091,
       "latency_ms": 6882,
       "cost_usd": 0.000567925,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 4408,
+      "completion_tokens": 683,
+      "reasoning_tokens": 440,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 10,
@@ -758,7 +913,6 @@
       },
       "source": "model",
       "thought": "54% MOVE: taunt, 16% SWITCH: toxapex, 12% MOVE: partingshot",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2861,
       "latency_ms": 670,
@@ -769,7 +923,12 @@
         "MOVE: taunt": 0.5423,
         "MOVE: roar": 0.0942,
         "SWITCH: toxapex": 0.1628
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2861,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 10,
@@ -782,12 +941,17 @@
       },
       "source": "model",
       "thought": "Kingambit (69 HP, Atk +1, Black Glasses, Supreme Overlord x2) is facing Incineroar at about 58%. Incineroar is faster and its Fire moves hit Steel hard, so Kingambit may not survive a turn. Kowtow Cleave is resisted but should deal roughly 97 damage, close to a KO. Opponent's remaining unseen threats: Scizor, Rotom-Wash, Dragapult. Toxapex has Toxic and Regenerator/Recover, and Kingambit is immune to Toxic.",
-      "hidden_reasoning": "My Kingambit is at 69 HP with an attack boost, facing an Incineroar at 58% HP that could have Parting Shot or Fake Out in its moveset. I'm considering using Kowtow Cleave here.\n\nSince Incineroar is Fire/Dark, Dark-type moves get resisted, so I'm weighing Iron Head instead, but that's also not super effective against it. Sucker Punch is risky since I'm slower and it only works if Incineroar attacks first, so I'm leaning toward boosting with Swords Dance or calculating Kowtow Cleave's damage output with my current Attack boost and Black Glasses to see if I can get a solid hit despite the resistance.\n\nBoth my main attacking options land around 90-97 damage on Incineroar's roughly 117 HP, not quite a KO. Meanwhile, Incineroar's Flare Blitz hits my Steel-typing for super effective damage and likely KOs my Kingambit at 69 HP since Incineroar is faster, so I need to weigh that risk before committing to another Swords Dance.\n\nSince I'm probably taking a hit regardless of what I do this turn, I'll go for Kowtow Cleave now to maximize immediate damage output rather than setting up further.\n\n",
       "note": "",
       "tokens": 6116,
       "latency_ms": 12330,
       "cost_usd": 0.001070175,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 4421,
+      "completion_tokens": 1695,
+      "reasoning_tokens": 1472,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 11,
@@ -800,7 +964,6 @@
       },
       "source": "model",
       "thought": "53% SWITCH: toxapex, 26% MOVE: partingshot, 11% MOVE: roar",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2924,
       "latency_ms": 664,
@@ -811,7 +974,12 @@
         "MOVE: taunt": 0.0312,
         "MOVE: roar": 0.1133,
         "SWITCH: toxapex": 0.528
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2924,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 11,
@@ -824,12 +992,17 @@
       },
       "source": "model",
       "thought": "Kingambit (69 HP, Atk +1, Black Glasses) is slower than the opposing Incineroar, which is at about 22% (roughly 44 HP). Sucker Punch has +1 priority and should KO before Incineroar moves, so I'm choosing it. It fails only if the target isn't attacking, such as on a switch or a status move. Kowtow Cleave would deal more damage but would not move first. Remaining threats: Scizor, Rotom-Wash, Dragapult. Toxapex is still on their side. Kingambit is Steel, so it is immune to Toxic.",
-      "hidden_reasoning": "I'm checking type matchups between Kingambit and the low-HP Incineroar, weighing speed and resistances to figure out who wins the exchange.\n\nKowtow Cleave with the Attack boost, Supreme Overlord, Black Glasses, and STAB should easily deal enough damage to knock out Incineroar despite the resistance, but Kingambit is slower, so Incineroar moves first and a Flare Blitz could well take out Kingambit's remaining HP before it ever gets to attack. That makes me want to consider Sucker Punch instead as a way to hit before Incineroar can act.\n\nSucker Punch, with its priority, deals slightly less damage than Kowtow Cleave but still comfortably finishes off the 22%-HP Incineroar, and since taunt isn't blocking attacking moves it carries no real downside unless the opponent protects or switches. Given that risk is small, I'll go with Sucker Punch to guarantee getting the KO before Incineroar can move.\n\n",
       "note": "",
       "tokens": 5767,
       "latency_ms": 10149,
       "cost_usd": 0.000871745,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 4458,
+      "completion_tokens": 1309,
+      "reasoning_tokens": 1080,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 12,
@@ -842,7 +1015,6 @@
       },
       "source": "model",
       "thought": "61% MOVE: toxicspikes, 17% SWITCH: incineroar, 9% MOVE: toxic",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2988,
       "latency_ms": 664,
@@ -853,7 +1025,12 @@
         "MOVE: recover": 0.0533,
         "MOVE: sludgebomb": 0.0763,
         "SWITCH: incineroar": 0.1694
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2988,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 12,
@@ -866,12 +1043,17 @@
       },
       "source": "model",
       "thought": "Kingambit (69 HP, Atk +1, Black Glasses) is my last healthy-ish attacker; Incineroar and Azumarill have fainted. Opponent's Toxapex (active, full HP) is a bulky wall with low Attack. Kingambit is immune to Toxic. Sucker Punch fails if Toxapex isn't attacking, and its only revealed move is status, so I'm using Kowtow Cleave for reliable damage. Remaining threats: Scizor, Rotom-Wash, Dragapult, and Incineroar (22%, Taunt/Parting Shot user).",
-      "hidden_reasoning": "I'm checking Kingambit's current HP and stat boost against Toxapex's typing, weighing whether Dark-type Kowtow Cleave hits effectively since it's neutral against Poison/Water.\n\nKowtow Cleave with the boosted attack could deal meaningful damage to Toxapex's high defenses, but Sucker Punch is risky since Toxapex's last known move was a status move, Toxic, and it's unclear what it'll do next. Kingambit is immune to poison and resists Scald's water damage, so I'm less worried about Toxapex's offense and more about picking the right attacking move.\n\n",
       "note": "",
       "tokens": 5506,
       "latency_ms": 7074,
       "cost_usd": 0.00067758,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 4597,
+      "completion_tokens": 909,
+      "reasoning_tokens": 674,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 13,
@@ -884,7 +1066,6 @@
       },
       "source": "model",
       "thought": "62% MOVE: recover, 12% SWITCH: incineroar, 12% MOVE: toxicspikes",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 3081,
       "latency_ms": 663,
@@ -895,7 +1076,12 @@
         "MOVE: recover": 0.6231,
         "MOVE: sludgebomb": 0.0562,
         "SWITCH: incineroar": 0.1226
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 3081,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 13,
@@ -908,12 +1094,17 @@
       },
       "source": "model",
       "thought": "Kingambit (69 HP, Atk +1, Black Glasses, Supreme Overlord x2) is my last healthy attacker. Opposing Toxapex is at 38% and probably can't KO me. Kowtow Cleave did about 67% to a full-HP Toxapex earlier, so it should finish this one. Sucker Punch would fail against a status move. Toxapex has Toxic and Toxic Spikes, and Kingambit is immune to Toxic. Other opposing threats remaining: Scizor, Rotom-Wash, Dragapult, and Incineroar (22%, Taunt/Parting Shot). Toxic Spikes are on my side.",
-      "hidden_reasoning": "Kingambit is at 69/207 HP with an Attack boost and Black Glasses, facing a Toxapex at about 38% HP. Since Dark-type moves like Kowtow Cleave are neutral against Toxapex's Poison/Water typing and Toxapex has solid defense, I need to weigh whether this attack can finish it off.\n\nRecalling that Kowtow Cleave already dealt roughly 67% to a full-health Toxapex last turn, with the Attack boost now it should easily finish off the remaining 38%. Sucker Punch is riskier since it fails if Toxapex uses a status move, so Kowtow Cleave is the safer, reliable choice here.\n\n",
       "note": "",
       "tokens": 5624,
       "latency_ms": 6307,
       "cost_usd": 0.000650605,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 4805,
+      "completion_tokens": 819,
+      "reasoning_tokens": 563,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 13,
@@ -926,7 +1117,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -944,7 +1134,6 @@
       },
       "source": "model",
       "thought": "47% MOVE: partingshot, 27% MOVE: roar, 15% MOVE: taunt",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 3069,
       "latency_ms": 735,
@@ -954,7 +1143,12 @@
         "MOVE: willowisp": 0.1148,
         "MOVE: taunt": 0.1451,
         "MOVE: roar": 0.27
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 3069,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 14,
@@ -967,12 +1161,17 @@
       },
       "source": "model",
       "thought": "Kingambit (69 HP, Atk +1, Black Glasses, Supreme Overlord x2) is my last healthy attacker. Opposing Incineroar is at 22% (about 44 HP) and has revealed Taunt and Parting Shot. Garchomp, Toxapex, and Azumarill's counterpart are down. Kowtow Cleave is resisted but should still KO, and it doesn't depend on Incineroar attacking. Sucker Punch would fail if Incineroar uses a status move. Remaining threats: Scizor, Rotom-Wash, Dragapult. Kingambit is immune to Toxic, and Toxic Spikes are on my side.",
-      "hidden_reasoning": "I'm tracking Kingambit's current Attack stage at +1 after Swords Dance and Incineroar's Intimidate, with Supreme Overlord boosting its power by 20% from two fainted allies.\n\nIncineroar is at 22% HP (~44) and isn't the one that Mega Evolved—that was Garchomp. Checking type matchups, Kingambit's main moves (Kowtow Cleave, Iron Head, Sucker Punch) are all resisted or neutral against Incineroar's Fire/Dark typing, while Incineroar's Flare Blitz hits Kingambit for super effective damage since Fire beats Steel, making this exchange riskier than it first appeared.\n\nPlugging in the adjusted power with resist applied, I land around 60-70 damage after the random roll, still not enough to KO but a solid chunk given Incineroar's HP pool.\n\nThinking about speed order: Kingambit is slower, so Incineroar acts first. If it attacks, Sucker Punch gets priority and hits before Incineroar's move connects, likely securing the KO; but if Incineroar uses Parting Shot or another status move instead, Sucker Punch would whiff since it only works against attacking moves. Kowtow Cleave stays reliable regardless of what Incineroar does.\n\nIncineroar's been toggling between Taunt and Parting Shot, so it'll likely repeat Parting Shot or go for Flare Blitz. Sucker punch wins if it attacks, Kowtow wins if it doesn't — but if it uses Parting Shot to switch out, I need to consider whether Kowtow then hits the incoming switch-in instead.\n\nSince Kowtow would hit the new target either way while sucker punch would fail against a switch, Kowtow is the safer choice overall. I'll go with Kowtow Cleave.\n\n",
       "note": "",
       "tokens": 7070,
       "latency_ms": 12658,
       "cost_usd": 0.001353695,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 4826,
+      "completion_tokens": 2244,
+      "reasoning_tokens": 1985,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 15,
@@ -985,7 +1184,6 @@
       },
       "source": "model",
       "thought": "57% MOVE: partingshot, 24% MOVE: roar, 12% MOVE: taunt",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 3161,
       "latency_ms": 695,
@@ -995,7 +1193,12 @@
         "MOVE: willowisp": 0.0759,
         "MOVE: taunt": 0.1157,
         "MOVE: roar": 0.2411
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 3161,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 15,
@@ -1008,12 +1211,17 @@
       },
       "source": "model",
       "thought": "Opponent Incineroar is at 5% (about 10 HP) and has revealed Taunt and Parting Shot. Kingambit is my last healthy attacker at 69 HP and is slower than Incineroar (70 vs 72+). Kowtow Cleave never misses and doesn't depend on the target attacking, so it should KO even though it's resisted. Sucker Punch fails if Incineroar uses a status move. After this, the remaining opposing threats are Scizor, Rotom-Wash, and Dragapult. Toxic Spikes are on my side, and Kingambit is immune to Toxic.",
-      "hidden_reasoning": "With the opposing Incineroar at just 5% health, I'm checking Kingambit's attack options—its Atk is lowered but Supreme Overlord boosts it with two fainted allies, and I'm weighing whether Dark-type moves get resisted versus going with Iron Head instead.\n\n",
       "note": "",
       "tokens": 5755,
       "latency_ms": 4336,
       "cost_usd": 0.00063139,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 4969,
+      "completion_tokens": 786,
+      "reasoning_tokens": 551,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     }
   ]
 }

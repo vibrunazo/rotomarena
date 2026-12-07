@@ -4,6 +4,12 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c5",
   "date": "20261014",
+  "status": "rated",
+  "rules_hash": "2242ef916d73a99e8ae697fe891ddf632ce90d73a0c13af96ba21618d0dc3a4d",
+  "tags": [
+    "relay-finished-by-api:turn7:gemini_4_argon",
+    "relay:gemini-app-max:gemini_4_argon"
+  ],
   "players": [
     {
       "config_id": "gemini_4_argon",
@@ -38,6 +44,38 @@
   "turns": 10,
   "duration_seconds": 1645.74,
   "void_reason": null,
+  "seed": "sodium,c50c52a4a467bf7938ab9091904cde56",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,c50c52a4a467bf7938ab9091904cde56\"}",
+    ">player p1 {\"name\":\"Gemini 4 Argon\",\"team\":\"Dragonite||LumBerry|Multiscale|DragonDance,Outrage,Earthquake,ExtremeSpeed|Adamant|2,32,,,,32||||50|]Gholdengo||ChoiceScarf|GoodasGold|MakeItRain,ShadowBall,Trick,Recover|Timid|2,,,32,,32|N|||50|]Primarina||SitrusBerry|Torrent|Moonblast,SparklingAria,AquaJet,Encore|Modest|32,,,32,2,||||50|]Kingambit||BlackGlasses|SupremeOverlord|KowtowCleave,SuckerPunch,IronHead,SwordsDance|Adamant|32,32,,,2,||||50|]Sneasler||WhiteHerb|Unburden|CloseCombat,DireClaw,Acrobatics,SwordsDance|Adamant|2,32,,,,32||||50|]Garganacl||Leftovers|PurifyingSalt|SaltCure,Recover,StealthRock,Protect|Careful|32,,2,,32,||||50|\"}",
+    ">player p2 {\"name\":\"GPT-6.1 Sol\",\"team\":\"Dragonite||LumBerry|Multiscale|DragonDance,DragonClaw,ExtremeSpeed,Earthquake|Adamant|,32,,,2,32||||50|]Sneasler||WhiteHerb|Unburden|SwordsDance,CloseCombat,DireClaw,Acrobatics|Jolly|,32,,,2,32||||50|]Gholdengo||ChoiceScarf|GoodasGold|MakeItRain,ShadowBall,Thunderbolt,Trick|Timid|,,,32,2,32|N|||50|]Primarina||SitrusBerry|Torrent|Moonblast,SparklingAria,AquaJet,Encore|Modest|32,,2,32,,||||50|]Garchomp||LifeOrb|RoughSkin|SwordsDance,ScaleShot,Earthquake,FireFang|Jolly|,32,,,2,32||||50|]Rotom|RotomWash|Leftovers|Levitate|VoltSwitch,HydroPump,WillOWisp,PainSplit|Bold|32,,32,,,2|N|||50|\"}",
+    ">p1 team 3, 2, 1",
+    ">p2 team 1, 4, 3",
+    ">p1 move moonblast",
+    ">p2 switch 3",
+    ">p1 move sparklingaria",
+    ">p2 move thunderbolt",
+    ">p1 move aquajet",
+    ">p2 move thunderbolt",
+    ">p2 switch 2",
+    ">p1 move moonblast",
+    ">p2 move moonblast",
+    ">p1 move aquajet",
+    ">p2 move moonblast",
+    ">p1 switch 2",
+    ">p1 move makeitrain",
+    ">p2 move sparklingaria",
+    ">p1 move makeitrain",
+    ">p2 move aquajet",
+    ">p1 switch 3",
+    ">p1 move extremespeed",
+    ">p2 move moonblast",
+    ">p2 switch 3",
+    ">p1 move dragondance",
+    ">p2 move dragonclaw",
+    ">p1 move outrage",
+    ">p2 move dragonclaw"
+  ],
   "log": [
     "|init|battle",
     "|gametype|singles",
@@ -164,6 +202,7 @@
     "|",
     "|win|Gemini 4 Argon"
   ],
+  "reasoning_traces": 5,
   "decisions": [
     {
       "turn": 0,
@@ -176,12 +215,17 @@
       },
       "source": "model",
       "thought": "Bring Dragonite for Multiscale setup and priority, Primarina to check Dragonite/Kingambit and Encore setup, and Scarf Gholdengo to revenge Sneasler/Primarina or Trick Garganacl. Lead Dragonite; preserve Multiscale when possible. Remove opposing Gholdengo before relying on Extreme Speed. Avoid locking Gholdengo into attacks Kingambit can exploit.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2091,
       "latency_ms": 12809,
       "cost_usd": 0.0073635,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1806,
+      "completion_tokens": 285,
+      "reasoning_tokens": 174,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 0,
@@ -194,12 +238,16 @@
       },
       "source": "model",
       "thought": "Bring Primarina (lead), Gholdengo, Dragonite (DFS core). Primarina leads well against Garchomp, Dragonite, Rotom-Wash, and opposing Primarina/Gholdengo. If opponent leads Sneasler, switch immediately to Gholdengo, which is immune to both Poison (Dire Claw) and Fighting (Close Combat). Save Dragonite's Multiscale and Lum Berry to sweep late-game or pivot into Ground moves.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 106516,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop"
     },
     {
       "turn": 1,
@@ -212,12 +260,17 @@
       },
       "source": "model",
       "thought": "Preserve Dragonite’s Multiscale for later setup. Switch Scarf Gholdengo into the expected Moonblast, then threaten Primarina with Thunderbolt; reassess if it uses a Water attack. Keep Primarina for opposing Dragonite/Kingambit and Encore. Opponent’s remaining two are unknown; remove opposing Gholdengo before attempting an Extreme Speed sweep.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2177,
       "latency_ms": 12607,
       "cost_usd": 0.007556,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1895,
+      "completion_tokens": 282,
+      "reasoning_tokens": 182,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 1,
@@ -230,12 +283,16 @@
       },
       "source": "model",
       "thought": "Lead matchup: Primarina vs Dragonite (no Tera in this format). Click Moonblast to break Multiscale and deal heavy damage to Dragonite or incoming Sneasler/Rotom-Wash/Primarina. If Dragonite uses Dragon Dance, Primarina survives a +1 attack with Sitrus Berry. Keep Gholdengo healthy to wall Sneasler, and preserve our Dragonite's Multiscale and Lum Berry for late-game cleanup.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 162793,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop"
     },
     {
       "turn": 2,
@@ -248,12 +305,17 @@
       },
       "source": "model",
       "thought": "Gholdengo took 52 from resisted Moonblast, strongly suggesting Specs Primarina. Thunderbolt threatens a 2HKO while surviving another Moonblast; watch for switches or a Water attack. Preserve Dragonite’s full-health Multiscale and Lum for setup. Keep Primarina for Dragonite/Kingambit. Opponent’s other two remain unknown; remove opposing Gholdengo before relying on Extreme Speed.",
-      "hidden_reasoning": "**Calculating attack damage**\n\nI need to consider the damage for Moonblast at 52, with specs suggesting modest effectiveness given the base of 43-51 resistance. The calculations show that specs give a damage range of 49-58, compared to a non-spec range of 33-39. \n\nFor Thunderbolt, I see it has damage ranging from 94-112. Based on this, I think Thunderbolt might be my safest option to ensure that my attack can survive Moonblast and still take out the opponent.",
       "note": "",
       "tokens": 2289,
       "latency_ms": 10348,
       "cost_usd": 0.0076035,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2038,
+      "completion_tokens": 251,
+      "reasoning_tokens": 145,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 2,
@@ -266,12 +328,16 @@
       },
       "source": "model",
       "thought": "Opposing Gholdengo took 33% from Moonblast, indicating minimal bulk investment (likely Scarf, Specs, or offensive Nasty Plot). Good as Gold blocks Encore. Stay in with Primarina and click Sparkling Aria to deal ~60% to Gholdengo, putting it in Aqua Jet range while Primarina tanks any hit with Sitrus Berry. Keep our Scarf Gholdengo and Multiscale Dragonite healthy in the back.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 68329,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop"
     },
     {
       "turn": 3,
@@ -284,12 +350,17 @@
       },
       "source": "model",
       "thought": "Opposing Primarina has consumed Sitrus Berry, not Specs; it is paralyzed and knows Moonblast/Sparkling Aria. Thunderbolt dealt ~55%; attack again to leave it low or exploit paralysis. Gholdengo is expendable at 7 HP. Preserve Dragonite’s Multiscale/Lum for setup; our Primarina can finish theirs. Their other two remain unknown; opposing Gholdengo blocks Extreme Speed.",
-      "hidden_reasoning": "**Evaluating battle options**\n\nI need to decide between using Thunderbolt on the sack or switching to Primarina. If I deal 55 damage, the next hit could take down Ghold, and then I could finish off with Moonblast at 40%. Switching to Primarina gives me an advantage, but it might take 52 damage from Moonblast, which could be resisted? My own Primarina has neutral damage, so that's another factor. I think I should go with Thunderbolt for maximum damage.",
       "note": "",
       "tokens": 2339,
       "latency_ms": 9615,
       "cost_usd": 0.0073535,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2138,
+      "completion_tokens": 201,
+      "reasoning_tokens": 90,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 3,
@@ -302,12 +373,16 @@
       },
       "source": "model",
       "thought": "Opposing Gholdengo (likely Choice Scarf given 102 damage from Thunderbolt) is at 4% HP. Use Aqua Jet to KO Gholdengo before it moves, or break incoming Dragonite's Multiscale if it switches out. Even if Primarina is fully paralyzed, 131 HP survives another Thunderbolt. Keep Scarf Gholdengo and Multiscale Dragonite at 100% in the back.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 114519,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop"
     },
     {
       "turn": 3,
@@ -320,12 +395,17 @@
       },
       "source": "model",
       "thought": "Gholdengo fainted. Opposing Primarina is paralyzed at 70%, consumed Sitrus Berry, and knows Moonblast, Sparkling Aria, Aqua Jet. Send our Primarina to win the mirror with faster Moonblasts and intact Sitrus. Preserve Dragonite’s Multiscale/Lum for setup against remaining threats. Opponent’s other two are unknown; Gholdengo would block Extreme Speed.",
-      "hidden_reasoning": "**Considering legal details and species outcomes**\n\nI’m thinking about the exact legalities involved with percentages in the developer's context. It seems they mentioned something about copying legal actions related to a “SWITCH” species and how it’s typically arranged. I want to focus on straightforward options. For instance, if a dragon with Multiscale can survive a Moonblast, what about its EQ damage? If it has around 88 HP left, maybe it survives? I should also look into using Mirror strategies with para advantages!",
       "note": "",
       "tokens": 2252,
       "latency_ms": 7402,
       "cost_usd": 0.0069485,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2076,
+      "completion_tokens": 176,
+      "reasoning_tokens": 66,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 4,
@@ -338,12 +418,17 @@
       },
       "source": "model",
       "thought": "Gholdengo fainted. Opposing Primarina is paralyzed at 70%, consumed Sitrus Berry, and has Moonblast, Sparkling Aria, Aqua Jet. Our Primarina moves first; use Moonblast to win the mirror with Sitrus intact. Preserve Dragonite’s full Multiscale and Lum for setup. Their other two remain unknown; opposing Gholdengo would block Extreme Speed.",
-      "hidden_reasoning": "**Considering setup options**\n\nI need to decide between the moonblast and encore aqjet setup. I think moonblast might be the best choice since it has a solid 40-50% chance to 2HKO, which is pretty good! But, I also want to consider if I should preserve any elements during the switch. I'm weighing the pros and cons here, trying to find the most effective route. It feels like there's a lot to consider in making the right decision!",
       "note": "",
       "tokens": 2427,
       "latency_ms": 4621,
       "cost_usd": 0.0070935,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2290,
+      "completion_tokens": 137,
+      "reasoning_tokens": 31,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 4,
@@ -356,12 +441,16 @@
       },
       "source": "model",
       "thought": "We lead 3-2 against opposing Primarina and Dragonite (their Gholdengo fainted). Stay in with paralyzed Primarina and click Moonblast to chip their Primarina as much as possible. If they use a setup move like Calm Mind, use Encore next turn. Preserve Scarf Gholdengo and Multiscale Dragonite at 100% HP in the back to clean up.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 54258,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop"
     },
     {
       "turn": 5,
@@ -374,12 +463,17 @@
       },
       "source": "model",
       "thought": "Gholdengo fainted. Finish opposing Primarina with Moonblast: paralyzed at 26%, Sitrus consumed; knows Moonblast, Sparkling Aria, Aqua Jet. Our Primarina has 103/187 HP and Sitrus intact. Preserve Dragonite’s full-health Multiscale and Lum for setup against their remaining two unknown Pokémon. Opposing Gholdengo would block Extreme Speed.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2448,
       "latency_ms": 4569,
       "cost_usd": 0.006891,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2345,
+      "completion_tokens": 103,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 5,
@@ -392,12 +486,16 @@
       },
       "source": "model",
       "thought": "We lead 3-2 against Primarina (55%) and Dragonite (100%). Our paralyzed Primarina (26.7%, Torrent active) is slower and faints to Moonblast, so use Torrent Aqua Jet for ~10% priority chip. This puts opposing Primarina into guaranteed KO range for Scarf Gholdengo's Make It Rain (~49-58%). After Primarina faints, send in Gholdengo while keeping Multiscale Dragonite at 100%.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 80383,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop"
     },
     {
       "turn": 5,
@@ -410,12 +508,16 @@
       },
       "source": "model",
       "thought": "Opponent has Primarina (71%, Sitrus Berry consumed) and Dragonite (100%). Send in Scarf Gholdengo now to click Make It Rain (~49-58% damage), which 2HKOs Primarina or chips Dragonite to break Multiscale. Keep our Multiscale Lum Berry Dragonite at 100% HP in the back to sweep or clean up after Gholdengo goes down.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 34146,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop"
     },
     {
       "turn": 6,
@@ -428,12 +530,17 @@
       },
       "source": "model",
       "thought": "Our Gholdengo and opposing Primarina fainted. Primarina has 134/187 HP, Sitrus consumed. Attack Gholdengo with Sparkling Aria; surviving its hit may activate Torrent, enabling heavy damage and Aqua Jet cleanup. Preserve Dragonite’s full Multiscale/Lum for setup. Opponent’s last Pokémon is Dragonite, Kingambit, Sneasler, or Garganacl; Gholdengo’s item and moves remain unknown.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2714,
       "latency_ms": 11587,
       "cost_usd": 0.008771,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2449,
+      "completion_tokens": 265,
+      "reasoning_tokens": 147,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 6,
@@ -446,12 +553,16 @@
       },
       "source": "model",
       "thought": "Opponent has Primarina (71% HP, Sitrus Berry consumed) and Dragonite (100% HP). Click Make It Rain with Choice Scarf Gholdengo: it deals ~50% to Primarina (setting up a 2HKO even at -2 SpA) or breaks Dragonite's Multiscale if it switches in. Keep our Multiscale Lum Berry Dragonite at 100% HP in the back to clean up.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 22114,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop"
     },
     {
       "turn": 7,
@@ -464,12 +575,17 @@
       },
       "source": "model",
       "thought": "Aqua Jet with Torrent finishes opposing Gholdengo at 6%, preserving Primarina as fodder or extra damage. Both sides’ Primarina/Gholdengo except ours Primarina are gone. Dragonite remains full HP with Multiscale and Lum; seek Dragon Dance setup against their last Pokémon (Dragonite, Kingambit, Sneasler, or Garganacl). Gholdengo revealed Make It Rain and is at -2 SpA.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2649,
       "latency_ms": 5233,
       "cost_usd": 0.0074685,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2536,
+      "completion_tokens": 113,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 7,
@@ -482,12 +598,16 @@
       },
       "source": "model",
       "thought": "Opponent has Primarina (18% HP, Sitrus Berry used) and Dragonite (100% HP). Stay in with Gholdengo and click Make It Rain: either KOs Primarina, breaks Dragonite's Multiscale on a switch, or Gholdengo faints to Aqua Jet. If Gholdengo faints, bring in Multiscale Lum Berry Dragonite (Extreme Speed does ~35-41% to Primarina, breaking Multiscale if Dragonite switches in).",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 872077,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop"
     },
     {
       "turn": 7,
@@ -500,7 +620,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -518,12 +637,17 @@
       },
       "source": "model",
       "thought": "Only opposing Dragonite remains, full HP with unknown item/moves and likely Multiscale. Our Dragonite is full with Multiscale/Lum; Primarina has 34 HP. Moonblast punishes Dragon Dance heavily; opposing Extreme Speed would prevent Aqua Jet chip anyway. Preserve our Multiscale, then choose setup or immediate Dragon Claw based on its revealed move and damage.",
-      "hidden_reasoning": "**Evaluating battle tactics**\n\nI'm deciding between Aqua Jet and Moonblast. Aqua Jet breaks multiscale, but if the opponent's Dragonite uses Extreme Speed first, it could knock us out. Moonblast punishes Dragon Dance, but it only halves the attack, letting Extreme Speed take us down afterward. It seems like Moonblast is better overall, especially if we need to assess our win condition. I need to make sure I understand how each move functions regarding damage and survivability against Dragonite.**Analyzing attack strategies**\n\nI'm considering the opponent's potential moves. If they use Earthquake, Aqua Jet works while Moonblast fails. However, my Dragon Dance on multiscale can still win if I can survive. The opponent’s Dragon Claw does about 90 damage, so I need to focus on chip damage to succeed. It's possible Earthquake won't knock out my Primarina, and Extreme Speed will definitely take me down. In this situation, Moonblast seems to be the best option to punish the opponent's greed.",
       "note": "",
       "tokens": 3078,
       "latency_ms": 18832,
       "cost_usd": 0.0107535,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2670,
+      "completion_tokens": 408,
+      "reasoning_tokens": 307,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 8,
@@ -536,12 +660,16 @@
       },
       "source": "model",
       "thought": "Opponent has Primarina (18% HP) active and Dragonite (100% HP) in the back. Use Extreme Speed (+2 priority) to outprioritize Primarina's Aqua Jet (+1 priority) and OHKO it cleanly while keeping our Multiscale intact at 100% HP (or breaking opposing Dragonite's Multiscale if it switches in). Then win the 1v1 Dragonite mirror with Multiscale + Lum Berry.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 32180,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop"
     },
     {
       "turn": 8,
@@ -554,7 +682,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -572,12 +699,17 @@
       },
       "source": "model",
       "thought": "Final matchup: both Dragonite full HP; ours has Multiscale and Lum, opponent only revealed Extreme Speed. Use Dragon Claw to break their likely Multiscale while ours absorbs their first attack. Dragon Dance risks losing to consecutive Dragon attacks. Opponent’s Speed/item remain unknown; after chip, Dragon Claw should threaten the KO.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2977,
       "latency_ms": 11972,
       "cost_usd": 0.009601,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2689,
+      "completion_tokens": 288,
+      "reasoning_tokens": 195,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 9,
@@ -590,12 +722,16 @@
       },
       "source": "model",
       "thought": "1v1 Dragonite mirror (both at 100% HP). Dragon Dance is the optimal Turn 9 play: it beats Turn 9 Outrage (we survive with Multiscale at 16-29% HP and OHKO back on Turn 10 with +1 Outrage through their Multiscale while they are locked into Outrage), beats Turn 9 Extreme Speed, and matches Turn 9 Dragon Dance.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 56281,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop"
     },
     {
       "turn": 10,
@@ -608,12 +744,17 @@
       },
       "source": "model",
       "thought": "Final matchup: opposing Dragonite at 46%, +1 Attack/Speed, with Dragon Dance and Extreme Speed revealed. Our Dragonite is full HP with Multiscale and Lum Berry. Dragon Claw should KO after surviving most attacks through Multiscale; Extreme Speed lacks enough damage. Opposing boosted Outrage could KO, but no safer winning option exists.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2965,
       "latency_ms": 9833,
       "cost_usd": 0.0090835,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2742,
+      "completion_tokens": 223,
+      "reasoning_tokens": 126,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 10,
@@ -626,12 +767,16 @@
       },
       "source": "model",
       "thought": "Opposing Dragonite dealt 90 HP through Multiscale with Dragon Claw on Turn 9, confirming Adamant nature (~204 Atk) and no Choice Band. At +1 Atk/+1 Spe (198 Speed vs their <=132 Speed), our +1 Outrage outspeeds and deals 181-213 damage through Multiscale, cleanly OHKOing opposing Dragonite to win the game.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 34169,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop"
     }
   ]
 }

@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c5",
   "date": "20261020",
+  "status": "rated",
+  "rules_hash": "2242ef916d73a99e8ae697fe891ddf632ce90d73a0c13af96ba21618d0dc3a4d",
+  "tags": [],
   "players": [
     {
       "config_id": "clef",
@@ -38,6 +41,36 @@
   "turns": 10,
   "duration_seconds": 73.84,
   "void_reason": null,
+  "seed": "sodium,34b5600c8612e55ebfccd86fc52edfda",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,34b5600c8612e55ebfccd86fc52edfda\"}",
+    ">player p1 {\"name\":\"Clef\",\"team\":\"Toxapex||Leftovers|Regenerator|ToxicSpikes,Toxic,Recover,SludgeBomb|Bold|32,,32,,2,||||50|]Incineroar||Pyroarite|Intimidate|PartingShot,WillOWisp,Taunt,Roar|Impish|32,,32,,2,||||50|]Scizor||Scizorite|Technician|SwordsDance,XScissor,BulletPunch,Acrobatics|Adamant|32,32,,,2,||||50|]Rotom|RotomWash|LightBall|Levitate|ElectroBall,VoltSwitch,ShadowBall,ThunderWave|Calm|,,,32,2,32|N|||50|]Garchomp||Garchompite|RoughSkin|Earthquake,DragonClaw,SwordsDance,StealthRock|Adamant|,32,,,2,32||||50|]Dragapult||Dragoninite|Infiltrator|PhantomForce,ShadowBall,DracoMeteor,Uturn|Jolly|,,,32,2,32||||50|\"}",
+    ">player p2 {\"name\":\"GPT-6 Luna\",\"team\":\"Dragonite||LumBerry|Multiscale|DragonDance,DragonClaw,ExtremeSpeed,Earthquake|Jolly|2,32,,,,32||||50|]Kingambit||BlackGlasses|SupremeOverlord|SwordsDance,KowtowCleave,SuckerPunch,IronHead|Adamant|32,32,,,2,||||50|]Palafin||MysticWater|ZerotoHero|FlipTurn,JetPunch,WaveCrash,CloseCombat|Jolly|2,32,,,,32||||50|]Gholdengo||Leftovers|GoodasGold|NastyPlot,MakeItRain,ShadowBall,Recover|Timid|2,,,32,,32|N|||50|]Incineroar||SitrusBerry|Intimidate|FakeOut,PartingShot,WillOWisp,FlareBlitz|Impish|32,,32,,2,||||50|]Glimmora||FocusSash|ToxicDebris|StealthRock,MortalSpin,PowerGem,EarthPower|Timid|2,,,32,,32||||50|\"}",
+    ">p1 team 6, 1, 2",
+    ">p2 team 1, 4, 3",
+    ">p1 move dracometeor",
+    ">p2 move dragondance",
+    ">p1 move dracometeor",
+    ">p2 move dragonclaw",
+    ">p1 switch 3",
+    ">p1 move taunt",
+    ">p2 move earthquake",
+    ">p1 switch 2",
+    ">p2 move dragonclaw",
+    ">p1 move toxic",
+    ">p2 switch 2",
+    ">p1 move toxicspikes",
+    ">p2 move nastyplot",
+    ">p1 move sludgebomb",
+    ">p2 move shadowball",
+    ">p1 switch 2",
+    ">p2 move shadowball",
+    ">p1 move partingshot",
+    ">p2 move shadowball",
+    ">p1 switch 2",
+    ">p1 move recover",
+    ">p2 move shadowball"
+  ],
   "log": [
     "|init|battle",
     "|gametype|singles",
@@ -164,6 +197,7 @@
     "|",
     "|win|GPT-6 Luna"
   ],
+  "reasoning_traces": 7,
   "decisions": [
     {
       "turn": 0,
@@ -176,12 +210,16 @@
       },
       "source": "model",
       "thought": "Lead: 28% BRING: dragapult, 27% BRING: toxapex, 15% BRING: incineroar\nPick 2: 34% BRING: toxapex, 31% BRING: garchomp, 17% BRING: incineroar\nPick 3: 53% BRING: incineroar, 25% BRING: garchomp, 15% BRING: scizor",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 5796,
       "latency_ms": 1754,
       "cost_usd": 0.00024343199999999997,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 5796,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 0,
@@ -194,12 +232,17 @@
       },
       "source": "model",
       "thought": "Plan: Use Dragonite’s Multiscale and Lum Berry to find a setup or attack opportunity; keep Gholdengo for Toxapex and Scizor, and Palafin for Incineroar and Garchomp. Watch for Rotom-Wash’s Electric moves and Dragapult’s superior speed.",
-      "hidden_reasoning": "**Evaluating team composition**\n\nI'm considering using Palafin and thinking about bringing Glimmora instead. Glimmora’s Earth Power could be effective against Incineroar and Rotom—though Levitate counters that. Glimmora's rocks might help, but it’s weak against Garchomp. Palafin is a strong choice for revenge killing, especially against Incineroar and Garchomp with its water type. I wonder if leading with Dragonite might be the best choice since it offers versatility, allowing for moves like Wave Crash before using Palafin later.",
       "note": "",
       "tokens": 2271,
       "latency_ms": 7455,
       "cost_usd": 0.000458175,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1806,
+      "completion_tokens": 465,
+      "reasoning_tokens": 371,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 1,
@@ -212,7 +255,6 @@
       },
       "source": "model",
       "thought": "63% MOVE: dracometeor, 9% SWITCH: incineroar, 9% MOVE: shadowball",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2025,
       "latency_ms": 567,
@@ -224,7 +266,12 @@
         "MOVE: uturn": 0.073,
         "SWITCH: toxapex": 0.0556,
         "SWITCH: incineroar": 0.0909
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2025,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -237,12 +284,17 @@
       },
       "source": "model",
       "thought": "Plan: Dragonite can use Multiscale and Lum Berry to set up against Dragapult, then outspeed it at +1. Keep Gholdengo for Toxapex and Scizor, and Palafin for Incineroar and Garchomp. Watch for Rotom-Wash’s Electric moves.",
-      "hidden_reasoning": "**Considering Dragonite vs. Dragapult**\n\nI need to choose how to approach the matchup between Dragonite and Dragapult. Dragonite can use Dragon Dance, which offers an advantage, but Dragapult is likely to attack first with its speed. I’m calculating that Dragonite's Dragon Claw could potentially OHKO Dragapult, but it also depends on a few factors like defense and Speed tiers. Using Dragon Dance seems like the best move if Dragonite can survive, but I have to consider Dragapult's moves like Will-O-Wisp and the possibility of Choice Specs.",
       "note": "",
       "tokens": 2175,
       "latency_ms": 5162,
       "cost_usd": 0.000370425,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1912,
+      "completion_tokens": 263,
+      "reasoning_tokens": 175,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 2,
@@ -255,7 +307,6 @@
       },
       "source": "model",
       "thought": "24% MOVE: dracometeor, 20% MOVE: uturn, 19% SWITCH: incineroar",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2134,
       "latency_ms": 684,
@@ -267,7 +318,12 @@
         "MOVE: uturn": 0.1991,
         "SWITCH: toxapex": 0.078,
         "SWITCH: incineroar": 0.1863
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2134,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -280,12 +336,17 @@
       },
       "source": "model",
       "thought": "Dragonite is at 83 HP after Dragapult’s Draco Meteor and is +1 Attack/Speed; it now outspeeds. Use Dragon Claw to pressure or KO Dragapult before it can attack again. Keep Gholdengo for Toxapex/Scizor and Palafin for Incineroar/Garchomp.",
-      "hidden_reasoning": "**Calculating battle outcomes**\n\nI'm analyzing a potential battle scenario with Pokémon moves and stats. Dragonclaw is super effective with a +1 attack boost, possibly leading to an OHKO against Dragapult. I estimate damage calculations considering both Pokémon's stats and past hits. If Dragonclaw doesn't secure a KO, Dragonite might face another Draco hit. I'm considering switching to Palafin, but I need to calculate the risks accurately. Overall, it's about figuring out if Dragonclaw can secure a knockout depending on varying damage rolls.**Analyzing Dragonite's moves**\n\nI'm examining how Dragonite's health stands against Draco's damage, which dealt 85 due to multiscale. Now it seems like it could take another hit, but that might knock it out. If the opponent switches Pokémon to resist, I could use Dragon Dance for a boost on the next turn, although that’s risky. Dragonclaw seems like the best option since it goes first and could potentially finish off the opponent or at least force a switch.",
       "note": "",
       "tokens": 2513,
       "latency_ms": 8357,
       "cost_usd": 0.000479425,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2072,
+      "completion_tokens": 441,
+      "reasoning_tokens": 349,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 2,
@@ -298,7 +359,6 @@
       },
       "source": "model",
       "thought": "57% SWITCH: incineroar, 43% SWITCH: toxapex",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1767,
       "latency_ms": 625,
@@ -306,7 +366,12 @@
       "probabilities": {
         "SWITCH: toxapex": 0.4321,
         "SWITCH: incineroar": 0.5679
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1767,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -319,7 +384,6 @@
       },
       "source": "model",
       "thought": "40% MOVE: taunt, 26% MOVE: partingshot, 14% SWITCH: toxapex",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2078,
       "latency_ms": 578,
@@ -330,7 +394,12 @@
         "MOVE: taunt": 0.3951,
         "MOVE: roar": 0.1084,
         "SWITCH: toxapex": 0.1414
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2078,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -343,12 +412,17 @@
       },
       "source": "model",
       "thought": "Dragonite is at 83 HP and +1 Speed; Incineroar’s Intimidate canceled its Attack boost. Use Earthquake for super-effective damage, while watching for a Rotom-Wash switch-in. Preserve Palafin for Incineroar and Garchomp, and Gholdengo for Toxapex and Scizor.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2539,
       "latency_ms": 6175,
       "cost_usd": 0.000436175,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2222,
+      "completion_tokens": 317,
+      "reasoning_tokens": 224,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 4,
@@ -361,7 +435,6 @@
       },
       "source": "model",
       "thought": "35% SWITCH: toxapex, 33% MOVE: partingshot, 17% MOVE: roar",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2147,
       "latency_ms": 607,
@@ -372,7 +445,12 @@
         "MOVE: taunt": 0.0289,
         "MOVE: roar": 0.1741,
         "SWITCH: toxapex": 0.3538
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2147,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -385,12 +463,17 @@
       },
       "source": "model",
       "thought": "Dragonite is at 49% and +1 Speed; Intimidate canceled its Attack boost. Incineroar is at 50% after Earthquake and has revealed Taunt. Dragon Claw pressures likely switches, including Garchomp and Rotom-Wash, while preserving Palafin for Incineroar and Garchomp and Gholdengo for Toxapex and Scizor.",
-      "hidden_reasoning": "**Evaluating battle options**\n\nI need to make a choice here. The earthquake did a decent 50% damage despite its impact. There’s a possibility the opponent might switch, and since my earthquake is super effective, it could finish off Incineroar. But, if I anticipate a switch, maybe a Dragon Claw would be better, especially against Garchomp. Also, I have to consider that Scizor resists Dragon Claw, while Toxapex is neutral. Using EQ could also make sense, but I really need to think through the opponent's moves.**Considering battle strategy**\n\nI’m thinking about the opponent’s potential switch to Rotom, but I know Dragon Claw will still hit hard. It’s super effective against Garchomp too, which is a good option. If I go for Earthquake, it likely KOs at 50% HP, but if they switch to Rotom, I’ll miss. So, Dragon Claw could hit Garchomp and neutral targets like Toxapex and Scizor. But I’m weighing the risk of hitting Garchomp with EQ. Dragon Claw seems like the safest move. I can deal with Incineroar later with Palafin.**Making a move with Dragonite**\n\nI’m considering Dragonite’s current state at 49% and the risk of Scizor’s Bullet Punch or Garchomp retaliating. But I think I can still deal some damage before things get tricky. I’ll choose Dragon Claw because it gives me a good offensive option. It’s a bit of a gamble with my HP lower than I’d like, but it seems like the best chance to apply pressure right now!",
       "note": "",
       "tokens": 2877,
       "latency_ms": 10314,
       "cost_usd": 0.00058905,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2265,
+      "completion_tokens": 612,
+      "reasoning_tokens": 506,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 5,
@@ -403,7 +486,6 @@
       },
       "source": "model",
       "thought": "49% MOVE: toxic, 22% MOVE: toxicspikes, 16% MOVE: sludgebomb",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2226,
       "latency_ms": 614,
@@ -414,7 +496,12 @@
         "MOVE: recover": 0.0777,
         "MOVE: sludgebomb": 0.1569,
         "SWITCH: incineroar": 0.0534
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2226,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -427,12 +514,17 @@
       },
       "source": "model",
       "thought": "Dragonite is at 49% with +1 Speed; it chipped Toxapex but its physical bulk and Leftovers make it a poor target. Switch Gholdengo to pressure Toxapex and preserve Dragonite. Incineroar is at 50% and has Taunt/Intimidate; Palafin remains healthy for it and Garchomp.",
-      "hidden_reasoning": "**Considering Gholdengo vs. Toxapex**\n\nI need to decide whether to switch to Gholdengo or stick with Toxapex. Dragonclaw did around 20% damage. Gholdengo can threaten with Make It Rain and is immune to Toxapex's Toxic. I see that while Gholdengo resists the Poison and Water types, Toxapex could recover. If I switch to Gholdengo, there's a risk with Nasty Plot, but it might be worth it against Toxapex's high Special Defense. Overall, I'm leaning towards Gholdengo.",
       "note": "",
       "tokens": 2705,
       "latency_ms": 4846,
       "cost_usd": 0.00042805,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2465,
+      "completion_tokens": 240,
+      "reasoning_tokens": 140,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 6,
@@ -445,7 +537,6 @@
       },
       "source": "model",
       "thought": "63% MOVE: toxicspikes, 13% MOVE: sludgebomb, 12% SWITCH: incineroar",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2358,
       "latency_ms": 629,
@@ -456,7 +547,12 @@
         "MOVE: recover": 0.0705,
         "MOVE: sludgebomb": 0.1266,
         "SWITCH: incineroar": 0.1227
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2358,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 6,
@@ -469,12 +565,17 @@
       },
       "source": "model",
       "thought": "Gholdengo is healthy and immune to Toxapex’s Toxic; set up while it’s in, then pressure with special attacks. Dragapult is fainted; Incineroar is at 50% with Intimidate and Taunt. Keep Palafin healthy to handle Incineroar and possible Garchomp.",
-      "hidden_reasoning": "**Analyzing strategy options**\n\nI need to decide Gholdengo's move against Pex. If the opponent switches in Incineroar, they might be preparing for a Nasty Plot due to its potential threat. Available information suggests Dragapult is out, and Incineroar is at 50%. I wonder if they’ll switch. Nasty Plot is a solid setup, but I should consider Pex might have Haze or Recover. Using Shadow Ball could be better because it has no drawbacks and poses pressure, especially since Pex’s Sp. Def is fairly high.**Evaluating potential moves**\n\nI’m considering the implications of using Nasty Plot. It could get punished by Haze or a switch to Incineroar, but switching lets me keep my boosts. Using Make It Rain would hit Incineroar hard since it's resistant to Ghost-type moves, while both Dark and Fire resist my attacks. Maybe I should focus on attacking Pex to prevent any healing. For Gholdengo, Haze doesn’t target it directly because of Good as Gold. Overall, Nasty Plot is a smart setup if I can manage the threats effectively.**Planning the next move**\n\nI’m planning to use Nasty Plot for the setup, as it seems like the best option right now. Once I do that, I can launch my attack. I need to keep my notes concise, under 60 words, to stay organized and focused. This way, I can quickly refer back to them during the play, and it’ll help streamline my strategy effectively. Alright, let's keep it simple and clear!",
       "note": "",
       "tokens": 3089,
       "latency_ms": 9940,
       "cost_usd": 0.000584425,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2560,
+      "completion_tokens": 529,
+      "reasoning_tokens": 439,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 7,
@@ -487,7 +588,6 @@
       },
       "source": "model",
       "thought": "34% MOVE: sludgebomb, 29% MOVE: toxicspikes, 19% SWITCH: incineroar",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2452,
       "latency_ms": 569,
@@ -498,7 +598,12 @@
         "MOVE: recover": 0.1207,
         "MOVE: sludgebomb": 0.3359,
         "SWITCH: incineroar": 0.1884
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2452,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 7,
@@ -511,12 +616,17 @@
       },
       "source": "model",
       "thought": "Gholdengo is healthy at +2 Sp. Atk and immune to Toxapex’s status moves; use Shadow Ball to pressure it while the boost lasts. Dragapult is fainted; Incineroar is at 50% with Intimidate and Taunt. Preserve Palafin for Incineroar.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2933,
       "latency_ms": 4966,
       "cost_usd": 0.000474925,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2644,
+      "completion_tokens": 289,
+      "reasoning_tokens": 200,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 8,
@@ -529,7 +639,6 @@
       },
       "source": "model",
       "thought": "65% SWITCH: incineroar, 23% MOVE: recover, 7% MOVE: toxicspikes",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2558,
       "latency_ms": 559,
@@ -540,7 +649,12 @@
         "MOVE: recover": 0.2322,
         "MOVE: sludgebomb": 0.0216,
         "SWITCH: incineroar": 0.6538
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2558,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 8,
@@ -553,12 +667,17 @@
       },
       "source": "model",
       "thought": "Gholdengo is healthy at +2 Sp. Atk and should finish Toxapex with Shadow Ball. Toxapex has Leftovers, Toxic Spikes, Toxic, and Sludge Bomb; its Sludge Bomb failed against Gholdengo. Dragapult is fainted. Incineroar is at 50% with Intimidate and Taunt; preserve Palafin for it.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2998,
       "latency_ms": 5424,
       "cost_usd": 0.000475175,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2730,
+      "completion_tokens": 268,
+      "reasoning_tokens": 164,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 9,
@@ -571,7 +690,6 @@
       },
       "source": "model",
       "thought": "38% MOVE: partingshot, 38% SWITCH: toxapex, 11% MOVE: taunt",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2648,
       "latency_ms": 563,
@@ -582,7 +700,12 @@
         "MOVE: taunt": 0.1133,
         "MOVE: roar": 0.0868,
         "SWITCH: toxapex": 0.3758
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2648,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 9,
@@ -595,12 +718,17 @@
       },
       "source": "model",
       "thought": "Gholdengo is full HP at +2 Sp. Atk; Incineroar is at 11%, so finish it with Shadow Ball. Toxapex is the opponent’s remaining Pokémon, with Leftovers, Regenerator, Toxic, Toxic Spikes, and Sludge Bomb; Gholdengo is immune to its revealed moves.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 3028,
       "latency_ms": 4347,
       "cost_usd": 0.000469175,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2786,
+      "completion_tokens": 242,
+      "reasoning_tokens": 150,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 9,
@@ -613,7 +741,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -631,7 +758,6 @@
       },
       "source": "model",
       "thought": "85% MOVE: recover, 9% MOVE: toxicspikes, 3% MOVE: toxic",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2655,
       "latency_ms": 625,
@@ -641,7 +767,12 @@
         "MOVE: toxic": 0.0289,
         "MOVE: recover": 0.8548,
         "MOVE: sludgebomb": 0.0215
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2655,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 10,
@@ -654,12 +785,17 @@
       },
       "source": "model",
       "thought": "Gholdengo is healthy at +2 Sp. Atk and immune to Toxapex’s revealed Toxic, Toxic Spikes, and Sludge Bomb. Shadow Ball previously dealt 69% before Toxapex switched and healed with Regenerator; keep attacking to finish it.",
-      "hidden_reasoning": "**Considering strategy options**\n\nI'm thinking if another Nasty Plot is really necessary since I'm already at +2. Shadow Ball could max out at about 60%, and then there's the concern of using Leftovers or Regenerator afterward. The strategy seems pretty solid so far, but it’s important to consider if there's a better switch option or if the aim should just be to attack. I’ll have to weigh my options and make the most effective move!",
       "note": "",
       "tokens": 3181,
       "latency_ms": 6174,
       "cost_usd": 0.0005273,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2835,
+      "completion_tokens": 346,
+      "reasoning_tokens": 266,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     }
   ]
 }

@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c4",
   "date": "20261011",
+  "status": "rated",
+  "rules_hash": "1a270d4f983badf16a4f9a7efd6dd0d517759a031e205ac0f8744ce86f8f19aa",
+  "tags": [],
   "players": [
     {
       "config_id": "muse_spark_1_3",
@@ -114,6 +117,7 @@
     "|win|Muse Spark 1.3",
     "|deinit"
   ],
+  "reasoning_traces": 5,
   "decisions": [
     {
       "turn": 0,
@@ -126,12 +130,16 @@
       },
       "source": "model",
       "thought": "Lead: 40% BRING: annihilape, 24% BRING: tinkaton, 15% BRING: palafin\nPick 2: 37% BRING: tinkaton, 27% BRING: chandelure, 20% BRING: palafin\nPick 3: 45% BRING: chandelure, 31% BRING: palafin, 13% BRING: incineroar",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 5623,
       "latency_ms": 1433,
       "cost_usd": 0.00011246,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 5623,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 0,
@@ -144,12 +152,17 @@
       },
       "source": "model",
       "thought": "Gholdengo's Fighting immunity and status immunity walls Annihilape and Toxapex, the worst matchups to face. Garchomp's 169 speed outspeeds Palafin and the whole roster for likely knockouts. Primarina checks Palafin and Annihilape with resist + Moonblast.",
-      "hidden_reasoning": "Following the Pokémon battle rules to select a single best action and format the thought and decision blocks.Evaluating team composition and legality against the opponent to choose three Pokémon.Assessing mega evolution limits and type matchups to narrow the three-Pokémon selection.Evaluating speed tiers and lead matchups to finalize the Garchomp, Primarina, and Gholdengo core.Shifting to lead matchup analysis and selecting Gholdengo as the opening pick.",
       "note": "",
       "tokens": 5728,
       "latency_ms": 44324,
       "cost_usd": 0.000812298,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1717,
+      "completion_tokens": 4011,
+      "reasoning_tokens": 3799,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 1,
@@ -162,7 +175,6 @@
       },
       "source": "model",
       "thought": "88% MOVE: earthquake, 7% MOVE: phantomforce, 3% SWITCH: tinkaton",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1360,
       "latency_ms": 499,
@@ -174,7 +186,12 @@
         "MOVE: icepunch": 0.0010747613050247553,
         "SWITCH: tinkaton": 0.03018020878389877,
         "SWITCH: chandelure": 0.004138809193300385
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1360,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -187,12 +204,17 @@
       },
       "source": "model",
       "thought": "Gholdengo is immune to Fighting, so Annihilape cannot hit it with Drain Punch. Shadow Ball is super effective with a likely knockout in two hits. Despite Annihilape likely winning on speed, attacking now beats risking Nasty Plot into Rage Fist.",
-      "hidden_reasoning": "Analyzing Pokémon battle rules to select the single best turn action under speed, knockout, and matchup constraints.Evaluating type immunity and move priority to narrow the optimal turn action.Assessing speed and damage to choose Shadow Ball over Nasty Plot against the Ghost-type threat.",
       "note": "",
       "tokens": 2958,
       "latency_ms": 14017,
       "cost_usd": 0.000439082,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1289,
+      "completion_tokens": 1669,
+      "reasoning_tokens": 1519,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 1,
@@ -205,7 +227,6 @@
       },
       "source": "model",
       "thought": "79% SWITCH: tinkaton, 21% SWITCH: chandelure",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1097,
       "latency_ms": 436,
@@ -213,7 +234,12 @@
       "probabilities": {
         "SWITCH: tinkaton": 0.7885512187666192,
         "SWITCH: chandelure": 0.21144878123338093
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1097,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -226,7 +252,6 @@
       },
       "source": "model",
       "thought": "92% MOVE: knockoff, 4% MOVE: stealthrock, 2% MOVE: swordsdance",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1393,
       "latency_ms": 441,
@@ -237,7 +262,12 @@
         "MOVE: stealthrock": 0.03877972016326557,
         "MOVE: knockoff": 0.9236739905481579,
         "SWITCH: chandelure": 0.009342813325960531
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1393,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -250,12 +280,17 @@
       },
       "source": "model",
       "thought": "Gholdengo is at 49% and Tinkaton likely outspeeds with a possible Knock Off for the knockout, a bad matchup to stay in. Garchomp is faster and threatens a knockout with Earthquake. Switching preserves Gholdengo.",
-      "hidden_reasoning": "Parsing Pokémon battle rules and formatting requirements for a single legal action output.Evaluating legal move selection and opponent prediction under the single-action output constraint.Assessing switch versus stay tradeoffs given priority uncertainty and type matchups.Evaluating Garchomp as the safer switch against Knock Off and Earthquake while weighing Tinkaton's speed and damage risk.",
       "note": "",
       "tokens": 4148,
       "latency_ms": 28544,
       "cost_usd": 0.0006844,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1452,
+      "completion_tokens": 2696,
+      "reasoning_tokens": 2531,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 3,
@@ -268,7 +303,6 @@
       },
       "source": "model",
       "thought": "44% MOVE: gigatonhammer, 22% MOVE: swordsdance, 17% MOVE: stealthrock",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1527,
       "latency_ms": 460,
@@ -279,7 +313,12 @@
         "MOVE: stealthrock": 0.17469440277045997,
         "MOVE: knockoff": 0.12732810133185316,
         "SWITCH: chandelure": 0.03731868884949189
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1527,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -292,12 +331,17 @@
       },
       "source": "model",
       "thought": "Garchomp outspeeds Tinkaton and Earthquake is super effective for a likely knockout from 87%. Mega evolving risks losing speed for no needed extra power, so save it.",
-      "hidden_reasoning": "Evaluating Garchomp's move choice against Tinkaton by weighing Mega Earthquake damage versus Swords Dance setup and opponent move uncertainty.Quantifying Mega Earthquake damage range against Tinkaton's HP and defense to confirm a likely KO.Evaluating speed drop from Mega evolution against Tinkaton's max speed range and switching options.",
       "note": "",
       "tokens": 3550,
       "latency_ms": 22762,
       "cost_usd": 0.0005478,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1622,
+      "completion_tokens": 1928,
+      "reasoning_tokens": 1787,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 3,
@@ -310,14 +354,18 @@
       },
       "source": "model",
       "thought": "100% SWITCH: chandelure",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
       "cost_usd": 0.0,
       "probabilities": {
         "SWITCH: chandelure": 1.0
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -330,7 +378,6 @@
       },
       "source": "model",
       "thought": "40% MOVE: energyball [MEGA], 25% MOVE: calmmind [MEGA], 18% MOVE: shadowball [MEGA]",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1821,
       "latency_ms": 555,
@@ -344,7 +391,12 @@
         "MOVE: energyball [MEGA]": 0.39566082209938475,
         "MOVE: calmmind": 0.016189651185370788,
         "MOVE: calmmind [MEGA]": 0.24697255977515653
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1821,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -357,12 +409,17 @@
       },
       "source": "model",
       "thought": "Garchomp outspeeds Chandelure and Earthquake is super effective. Frail Chandelure should be knocked out before it moves. Staying non-Mega preserves Speed against possible Scarf.",
-      "hidden_reasoning": "Analyzing Pokémon battle rules and legal actions to select the single best turn action under speed and matchup constraints.Evaluating super-effective ground coverage against unknown Chandelure ability before committing to mega evolution.Assessing mega evolution tradeoffs for guaranteed KO while weighing speed and bulk against possible focus sash or scarf.",
       "note": "",
       "tokens": 3764,
       "latency_ms": 21015,
       "cost_usd": 0.00052075,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1708,
+      "completion_tokens": 2056,
+      "reasoning_tokens": 1916,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     }
   ]
 }

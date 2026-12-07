@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c5",
   "date": "20261013",
+  "status": "rated",
+  "rules_hash": "2242ef916d73a99e8ae697fe891ddf632ce90d73a0c13af96ba21618d0dc3a4d",
+  "tags": [],
   "players": [
     {
       "config_id": "jev_1_13",
@@ -38,6 +41,28 @@
   "turns": 6,
   "duration_seconds": 55.64,
   "void_reason": null,
+  "seed": "sodium,ff55d16ff5cecddff0ce4777763dfcf5",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,ff55d16ff5cecddff0ce4777763dfcf5\"}",
+    ">player p1 {\"name\":\"Jev 1.13\",\"team\":\"Rotom|RotomWash|Leftovers|Levitate|VoltSwitch,Thunderbolt,HydroPump,WillOWisp|Timid|,,,32,2,32|N|||50|]Aegislash||FocusSash|StanceChange|KingsShield,ShadowBall,SwordsDance,SacredSword|Adamant|32,,2,,,32||||50|]Dragapult||ChoiceScarf|Infiltrator|ShadowBall,DragonDarts,Uturn,Thunderbolt|Timid|,,,32,2,32||||50|]Corviknight||IronBall|MirrorArmor|Defog,Roost,Protect,Uturn|Bold|32,,2,,,32||||50|]Gholdengo||LifeOrb|GoodasGold|Poltergeist,NastyPlot,Thunderbolt,ShadowBall|Timid|,,,32,2,32|N|||50|]Ditto||LeppaBerry|Imposter|Transform|Timid|32,,2,,,32|N|||50|\"}",
+    ">player p2 {\"name\":\"GPT-6 Luna\",\"team\":\"Incineroar||SitrusBerry|Intimidate|FakeOut,PartingShot,FlareBlitz,WillOWisp|Impish|32,,20,,14,||||50|]Gliscor||YacheBerry|HyperCutter|Earthquake,StealthRock,Toxic,Uturn|Impish|32,,20,,,14||||50|]Dragonite||LumBerry|Multiscale|DragonDance,DragonClaw,Earthquake,ExtremeSpeed|Jolly|2,32,,,,32||||50|]Primarina||ChoiceScarf|LiquidVoice|HyperVoice,Moonblast,EnergyBall,FlipTurn|Timid|2,,,32,,32||||50|]Gholdengo||Leftovers|GoodasGold|NastyPlot,MakeItRain,ShadowBall,Recover|Modest|32,,,32,,2|N|||50|]Kingambit||BlackGlasses|SupremeOverlord|SwordsDance,KowtowCleave,SuckerPunch,IronHead|Adamant|32,32,,,2,||||50|\"}",
+    ">p1 team 3, 5, 1",
+    ">p2 team 4, 1, 6",
+    ">p1 move thunderbolt",
+    ">p2 move moonblast",
+    ">p1 switch 3",
+    ">p1 move thunderbolt",
+    ">p2 switch 3",
+    ">p1 move thunderbolt",
+    ">p2 move kowtowcleave",
+    ">p1 move thunderbolt",
+    ">p2 move suckerpunch",
+    ">p1 switch 2",
+    ">p1 move thunderbolt",
+    ">p2 switch 2",
+    ">p1 move thunderbolt",
+    ">p2 move flareblitz"
+  ],
   "log": [
     "|init|battle",
     "|gametype|singles",
@@ -131,6 +156,7 @@
     "|",
     "|win|GPT-6 Luna"
   ],
+  "reasoning_traces": 5,
   "decisions": [
     {
       "turn": 0,
@@ -143,12 +169,16 @@
       },
       "source": "model",
       "thought": "Lead: 38% BRING: dragapult, 20% BRING: rotomwash, 15% BRING: aegislash\nPick 2: 32% BRING: gholdengo, 31% BRING: rotomwash, 21% BRING: aegislash\nPick 3: 44% BRING: rotomwash, 31% BRING: aegislash, 17% BRING: corviknight",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 6268,
       "latency_ms": 1410,
       "cost_usd": 0.000263256,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 6268,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 0,
@@ -161,12 +191,17 @@
       },
       "source": "model",
       "thought": "Plan: use Primarina’s Choice Scarf to pressure Dragapult and Rotom-Wash, Incineroar to pivot and burn physical threats, and preserve Kingambit for a late-game sweep. Watch for Ditto copying Kingambit’s setup.",
-      "hidden_reasoning": "**Considering team composition**\n\nI need to select three Pokémon for my team. Primarina could serve well against threats like Dragapult and Rotom with Energy Ball, but it's vulnerable to Gholdengo and Aegislash. Incineroar can pivot and intimidate while also burning physical attackers, which might give it an edge against Aegislash and Gholdengo. Gliscor might set up hazards and has Earthquake, but I have to consider its Levitate targets. Kingambit could be a strong endgame choice, especially against Ditto. \n\nI think Primarina, Incineroar, and Kingambit could form a well-rounded team!**Choosing my team strategy**\n\nI need to bring Gliscor for setting up rocks and providing electric resistance, but I have to keep in mind that Rotom could use Hydro Pump. Primarina might deal with Rotom nicely using Energy Ball. Incineroar will handle threats like Aegislash and Gholdengo while pivoting effectively. Kingambit will be good against ghost types. I won’t have any hazard removal, but that’s manageable. I’m thinking I should lead with Primarina and bring along Incineroar and Kingambit for a solid team!",
       "note": "",
       "tokens": 2220,
       "latency_ms": 8157,
       "cost_usd": 0.000437175,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1794,
+      "completion_tokens": 426,
+      "reasoning_tokens": 341,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 1,
@@ -179,7 +214,6 @@
       },
       "source": "model",
       "thought": "83% MOVE: thunderbolt, 7% SWITCH: rotomwash, 5% SWITCH: gholdengo",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2263,
       "latency_ms": 422,
@@ -191,7 +225,12 @@
         "MOVE: thunderbolt": 0.83,
         "SWITCH: gholdengo": 0.05,
         "SWITCH: rotomwash": 0.07
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2263,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -204,12 +243,17 @@
       },
       "source": "model",
       "thought": "Plan: Primarina’s Choice Scarf can threaten Dragapult with super-effective Moonblast; preserve it for Rotom-Wash and keep Kingambit for a late-game sweep. Incineroar pivots and burns physical threats. Dragapult’s moves and item are unknown; its maximum possible Speed may exceed Primarina’s Scarf-boosted Speed.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2180,
       "latency_ms": 4601,
       "cost_usd": 0.000366925,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1928,
+      "completion_tokens": 252,
+      "reasoning_tokens": 157,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 1,
@@ -222,7 +266,6 @@
       },
       "source": "model",
       "thought": "60% SWITCH: rotomwash, 40% SWITCH: gholdengo",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1939,
       "latency_ms": 438,
@@ -230,7 +273,12 @@
       "probabilities": {
         "SWITCH: gholdengo": 0.4,
         "SWITCH: rotomwash": 0.6
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1939,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -243,7 +291,6 @@
       },
       "source": "model",
       "thought": "54% MOVE: thunderbolt, 27% MOVE: voltswitch, 15% SWITCH: gholdengo",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2260,
       "latency_ms": 393,
@@ -254,7 +301,12 @@
         "MOVE: hydropump": 0.01,
         "MOVE: willowisp": 0.02,
         "SWITCH: gholdengo": 0.15
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2260,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -267,12 +319,17 @@
       },
       "source": "model",
       "thought": "Primarina has 75 HP and is Choice-locked into Moonblast; preserve it for later. Dragapult revealed Thunderbolt and was KO’d by Moonblast. Switch Kingambit into Rotom-Wash: it takes Water and Electric neutrally, while Incineroar is weak to Water. Keep Kingambit healthy for a possible late-game sweep.",
-      "hidden_reasoning": "**Analyzing matchup strategies**\n\nI’m considering Rotom's special bulk against my moves. A Moonblast attack might deal about 40% damage. I’m locked into using Moonblast due to my scarf choice, so I need to switch. Kingambit could take some hits, but Rotom poses threats with burning and neutral Hydro Pump. Incineroar can handle Volt but is weak to water. Switching to Kingambit seems safer against Rotom, though Will-O-Wisp is a concern. I wonder if I should keep Prim for dealing with Steel types later.",
       "note": "",
       "tokens": 2523,
       "latency_ms": 10802,
       "cost_usd": 0.000509925,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2004,
+      "completion_tokens": 519,
+      "reasoning_tokens": 421,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 3,
@@ -285,7 +342,6 @@
       },
       "source": "model",
       "thought": "40% MOVE: thunderbolt, 29% SWITCH: gholdengo, 20% MOVE: voltswitch",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2414,
       "latency_ms": 411,
@@ -296,7 +352,12 @@
         "MOVE: hydropump": 0.05,
         "MOVE: willowisp": 0.06,
         "SWITCH: gholdengo": 0.29
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2414,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -309,12 +370,17 @@
       },
       "source": "model",
       "thought": "Primarina is at 75 HP and Choice-locked into Moonblast; preserve it if possible. Kingambit took 85 damage from Rotom-Wash’s Thunderbolt. Rotom is faster and has only revealed Thunderbolt; use Kowtow Cleave for reliable damage rather than risking a setup turn. Opponent’s remaining Pokémon are among Aegislash, Corviknight, Gholdengo, and Ditto.",
-      "hidden_reasoning": "**Evaluating strategy for Rotom**\n\nI'm looking at Rotom's 125-157 HP and defense stats. Kowtow is effective neutrally, with an 85 BP boosted by Black Glasses, maybe causing a 30% chance of damage. Using Swords Dance could be dangerous. I prefer using Kowtow now to inflict damage because my opponent might try to burn or use Hydro. Switching to Incineroar seems risky against Water and Thunderbolt is neutral. Primarina has a Thunderbolt weakness, so I could attack. Should I use Sucker Punch if I expect an attack? It might be weaker and won’t guarantee a KO. I'll go with Kowtow.",
       "note": "",
       "tokens": 2661,
       "latency_ms": 8275,
       "cost_usd": 0.000499425,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2216,
+      "completion_tokens": 445,
+      "reasoning_tokens": 334,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 4,
@@ -327,7 +393,6 @@
       },
       "source": "model",
       "thought": "48% MOVE: thunderbolt, 31% SWITCH: gholdengo, 18% MOVE: voltswitch",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2501,
       "latency_ms": 406,
@@ -338,7 +403,12 @@
         "MOVE: hydropump": 0.02,
         "MOVE: willowisp": 0.01,
         "SWITCH: gholdengo": 0.31
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2501,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -351,12 +421,17 @@
       },
       "source": "model",
       "thought": "Rotom-Wash is at 24% with Leftovers and has only revealed Thunderbolt; it outspeeds and will likely KO Kingambit, so use priority Sucker Punch to finish it. Primarina remains at 75 HP, Choice-locked into Moonblast. Incineroar is healthy for the remaining opponent.",
-      "hidden_reasoning": "**Calculating damage dynamics**\n\nI’m considering whether Sucker Punch or Kowtow is better for a strategy. Sucker Punch seems to have a good chance of knocking out an opponent, while Kowtow hits harder but might not get a chance to use it if the opponent attacks first. \n\nI need to run some damage calculations against Rotom's max HP and Kingambit's attack. Looks like Sucker Punch could lead to a solid knockout at around 73%. So, it seems like I should lean toward using Sucker Punch!",
       "note": "",
       "tokens": 2843,
       "latency_ms": 8438,
       "cost_usd": 0.000545425,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2336,
+      "completion_tokens": 507,
+      "reasoning_tokens": 416,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 4,
@@ -369,7 +444,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -387,7 +461,6 @@
       },
       "source": "model",
       "thought": "67% MOVE: thunderbolt, 17% MOVE: nastyplot, 13% MOVE: poltergeist",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2541,
       "latency_ms": 1141,
@@ -397,7 +470,12 @@
         "MOVE: nastyplot": 0.17,
         "MOVE: thunderbolt": 0.67,
         "MOVE: shadowball": 0.03
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2541,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -410,12 +488,17 @@
       },
       "source": "model",
       "thought": "Kingambit is critically low; preserve its priority for a later emergency. Gholdengo is full health, and Incineroar resists its likely Steel- and Ghost-type attacks. Switch Incineroar in and threaten it with Flare Blitz. Primarina remains at 75 HP and Choice-locked into Moonblast.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2758,
       "latency_ms": 5988,
       "cost_usd": 0.000475175,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2410,
+      "completion_tokens": 348,
+      "reasoning_tokens": 255,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 6,
@@ -428,7 +511,6 @@
       },
       "source": "model",
       "thought": "52% MOVE: thunderbolt, 32% MOVE: nastyplot, 13% MOVE: poltergeist",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2669,
       "latency_ms": 463,
@@ -438,7 +520,12 @@
         "MOVE: nastyplot": 0.32,
         "MOVE: thunderbolt": 0.52,
         "MOVE: shadowball": 0.03
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2669,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 6,
@@ -451,12 +538,17 @@
       },
       "source": "model",
       "thought": "Dragapult and Rotom-Wash are down; Gholdengo is at 90% with Life Orb and has revealed Thunderbolt. Incineroar can likely survive another hit and Sitrus Berry may activate; use super-effective Flare Blitz to pressure or KO it. Preserve low-HP Kingambit for Sucker Punch if possible.",
-      "hidden_reasoning": "**Calculating battle strategy**\n\nI need to determine if Flare Blitz is likely to outspeed Gholdengo and if Thunderbolt will hit neutrally. Incineroar is Fire/Dark, so Electric is neutral. At 65% health, it took 70 damage from Thunderbolt. Gholdengo is at 90%, and Flare Blitz might KO since it’s super effective against its Steel/Ghost typing. With Incineroar's attack and STAB, the damage could be high. Parting Shot could switch into Primarina, but Gholdengo's Thunderbolt is dangerous. Flare Blitz seems like the best attack.**Analyzing damage potential**\n\nI'm looking at Gholdengo's Life Orb Thunderbolt, which has a range of 137-203 Special Attack against Incineroar's 124 Special Defense. With a 90 BP Thunderbolt hitting neutrally, the damage could be around 64-76. Incineroar has 132 HP, which means it might survive and heal with a berry. Therefore, it seems like Flare Blitz is the better choice for this situation. I’ll keep my notes brief for clarity.",
       "note": "",
       "tokens": 2937,
       "latency_ms": 8888,
       "cost_usd": 0.0005118,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2551,
+      "completion_tokens": 386,
+      "reasoning_tokens": 292,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     }
   ]
 }

@@ -4,6 +4,10 @@
   "format": "gen9ou",
   "version": "v0",
   "date": "20260829",
+  "status": "retracted",
+  "reason": "the v0 pilot, retracted: see the retracted page",
+  "rules_hash": "4ede3e4e92fb307df239342d0c5b6bf9959f88d7342cb1d631da2af62143a638",
+  "tags": [],
   "players": [
     {
       "config_id": "gemini_3_6_flash",
@@ -262,6 +266,7 @@
     "|win|direct_llm_p1_d07d",
     "|deinit"
   ],
+  "reasoning_traces": 0,
   "decisions": [
     {
       "turn": 1,
@@ -274,7 +279,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -292,12 +296,14 @@
       },
       "source": "model",
       "thought": "<thought\nTurn 1 setup:\n- My Active: Gholdengo (100% HP, Air Balloon)\n- Opponent Active: Ribombee (100% HP)\n\nAnalysis:\n1. Speed & Role: Ribombee is faster (Base 124 Speed) and is almost certainly a dedicated Sticky Web lead equipped with a Focus Sash.\n2. Gholdengo's Ability: Good as Gold prevents status moves like Stun Spore or Skill Swap from targeting Gholdengo.\n3. Turn Strategy: Ribombee's primary goal is to set up Sticky Web. Gholdengo's Make It Rain is a STAB super-effective Move (Steel vs Fairy/Bug) that easily pops Ribombee's Focus Sash or OHKOs if non-Sash.\n4. Risk/Reward: Clicking Make It Rain immediately applies pressure, popping the Sash and ensuring Ribombee cannot safely pivot or harass without taking massive damage.\n\nConclusion:\nMake It Rain is the optimal, safe, high-value move on Turn 1.\n</thought>\n<decision>\nACTION: MOVE: makeitrain\n</decision>",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2226,
       "latency_ms": 10243,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 845,
+      "completion_tokens": 248
     },
     {
       "turn": 2,
@@ -310,7 +316,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -328,12 +333,14 @@
       },
       "source": "model",
       "thought": "Ribombee is at 1.0% HP and is faster than Gholdengo (Base 124 vs Base 84). Ribombee is a common suicide lead that wants to set up Sticky Web.\nGholdengo resists Moonblast and is immune to status moves targeted directly at it (like Stun Spore) due to Good as Gold.\nGholdengo is currently at -1 Special Attack (likely from using Make It Rain on Turn 1).\nUsing Shadow Ball is 100% accurate, easily knocks out the 1% HP Ribombee, and avoids dropping Gholdengo's Special Attack to -2 (unlike Make It Rain).\n\nTherefore, the optimal play is to use Shadow Ball to finish off Ribombee.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2057,
       "latency_ms": 43917,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 872,
+      "completion_tokens": 183
     },
     {
       "turn": 2,
@@ -346,7 +353,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -364,7 +370,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -382,12 +387,14 @@
       },
       "source": "model",
       "thought": "The opponent's active Pokémon is Hisuian Samurott (Water/Dark), while my active Gholdengo is at 53% HP with a -1 Special Attack stat drop. \n\n1. **Speed & Threat Analysis**: Hisuian Samurott (Base 85 Speed) naturally outspeeds Gholdengo (Base 84 Speed). Any Dark-type STAB attack (Ceaseless Edge, Knock Off, or Sucker Punch) will easily KO Gholdengo at 53% HP.\n2. **Damage Calculation**: Even if Gholdengo moved first, a -1 Special Attack Focus Blast only deals around 60-70% to Hisuian Samurott and has 70% accuracy, meaning Gholdengo cannot turn this around.\n3. **Switch Options**: \n   - **Great Tusk**: Resists Dark-type moves (Ceaseless Edge / Knock Off) due to Fighting typing. If H-Samurott uses Ceaseless Edge to set Spikes, Great Tusk can safely enter and threaten to Rapid Spin or KO with Fighting STAB.\n   - Preserving Gholdengo for later in the match (to block spin/defog or act as a check to other targets) is high value.\n\nThus, switching to Great Tusk is the optimal play.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2317,
       "latency_ms": 17143,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 862,
+      "completion_tokens": 306
     },
     {
       "turn": 4,
@@ -400,7 +407,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -418,12 +424,14 @@
       },
       "source": "model",
       "thought": "<thought\n- **Speed & Priority**: Great Tusk (Base 87 Speed) outspeeds Hisuian Samurott (Base 85 Speed) assuming equal Speed investment.\n- **Type Advantage & Damage**: Great Tusk's Close Combat is 4x super effective STAB against Hisuian Samurott (Water/Dark). With 120 BP and 131 base Attack, Close Combat guarantees an immediate OHKO on non-Focus Sash / non-Tera Samurott-Hisui.\n- **Opponent Scenarios**:\n  - If Samurott-Hisui is Choice Scarfed and locked into Ceaseless Edge from the previous turn, its attack is resisted (0.5x) by Great Tusk's Fighting typing, doing negligible damage before Tusk KOes it.\n  - If Samurott-Hisui stays in to attack without Tera, Great Tusk outspeeds and KOes it before it can land a Water-type attack.\n  - If Samurott-Hisui switches out, Close Combat still delivers heavy neutral or super-effective damage to incoming switch-ins.\n- **Conclusion**: Executing `closecombat` is the high-value play to eliminate a key opponent hazard setter/attacker while maintaining offensive momentum.\n</thought>\n<decision>\nACTION: MOVE: closecombat\n</decision>",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 3942,
       "latency_ms": 22904,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 886,
+      "completion_tokens": 291
     },
     {
       "turn": 4,
@@ -436,12 +444,14 @@
       },
       "source": "model",
       "thought": "<thought\nThe current state is turn 4 with Great Tusk having fainted. The opponent's Samurott-Hisui is at 1.0% HP, and there are Spikes active on our side of the field.\n\nEvaluating our switch options:\n1. **Dragonite**: As a Flying-type, Dragonite is completely immune to Spikes on switch-in. This preserves its 100% HP and Multiscale ability intact. Next turn, Dragonite can KO Samurott-Hisui safely (using Extreme Speed to bypass potential Sucker Punch or standard attack).\n2. **Dragapult / Kingambit / Ting-Lu / Gholdengo**: All grounded Pokémon that will take Spikes damage upon entering, unnecessarily chipping their health.\n\nSending in Dragonite avoids hazard damage entirely while maintaining full HP and Multiscale, placing us in an ideal position.\n</thought>\n<decision>\nACTION: SWITCH: dragonite\n</decision>",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1978,
       "latency_ms": 40676,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 765,
+      "completion_tokens": 205
     },
     {
       "turn": 5,
@@ -454,7 +464,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -472,12 +481,14 @@
       },
       "source": "model",
       "thought": "<thought\nThe opponent's Hisuian Samurott is at 1% HP. Hisuian Samurott naturally outspeeds Dragonite, so using a standard non-priority attack like Earthquake would allow Samurott to attack first, potentially dealing damage to break Dragonite's Multiscale or laying another layer of Spikes with Ceaseless Edge.\n\nExtreme Speed has +2 priority, guaranteeing Dragonite moves first regardless of Samurott's speed or potential priority moves (like Aqua Jet or Sucker Punch, which are +1 priority). Using Extreme Speed guarantees a clean knockout while preserving Dragonite's Multiscale and preventing any further hazard setup.\n</thought>\n<decision>\nACTION: MOVE: extremespeed\n</decision>",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1730,
       "latency_ms": 5817,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 872,
+      "completion_tokens": 156
     },
     {
       "turn": 5,
@@ -490,7 +501,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -508,7 +518,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -526,12 +535,14 @@
       },
       "source": "model",
       "thought": "<thought\nThe active match-up is Dragonite (100% HP with Multiscale intact) versus Kingambit (100% HP).\nDragonite naturally outspeeds Kingambit.\n\nKey factors to consider:\n1. **Multiscale Advantage**: At 100% HP, Dragonite takes very little damage from any of Kingambit's hits (Kowtow Cleave/Iron Head/Sucker Punch), even with Supreme Overlord boosts (only 2 allies fainted so far).\n2. **Sucker Punch Risk**: Kingambit frequently uses Sucker Punch against faster targets expecting an attack. If Kingambit uses Sucker Punch, `dragondance` completely punishes it by causing Sucker Punch to fail, granting a free setup.\n3. **Tera Risk on Opponent's Side**: Kingambit frequently carries Tera Flying, Tera Ghost, or Tera Fairy. Directly clicking `earthquake` risks dealing zero damage if Kingambit Terastallizes into Flying or Ghost. Clicking `dragondance` bypasses potential defensive Tera plays while boosting Dragonite's offensive presence.\n\nGiven that Multiscale safely absorbs any incoming hit from Kingambit while `dragondance` punishes Sucker Punch and defensive Terastallization, setting up Dragon Dance is the optimal high-reward, low-risk play.\n</thought>\n<decision>\nACTION: MOVE: dragondance\n</decision>",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2658,
       "latency_ms": 12907,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 848,
+      "completion_tokens": 305
     },
     {
       "turn": 7,
@@ -544,7 +555,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -562,12 +572,14 @@
       },
       "source": "model",
       "thought": "<thought\nThe active Pokémon is Dragonite at 70.8% HP with +1 Attack and +1 Speed boosts.\nThe opponent's active Pokémon is Kingambit at 100% HP (Dark/Steel).\n\nAnalysis of moves & options:\n1. Dragonite is at +1 Speed, making it faster than Kingambit for standard non-priority moves.\n2. Earthquake is a 100 BP Ground-type physical move hitting Kingambit for super-effective 2x damage.\n3. At +1 Attack, Earthquake deals ~70-83% damage to Kingambit, heavily chunking it or forcing a defensive Terastallization from the opponent.\n4. If Kingambit uses Sucker Punch, Dragonite survives the hit from 70.8% HP comfortably and gets off the heavy Earthquake damage.\n5. Direct Earthquake maintains offensive pressure and capitalizes on Dragonite's stat boosts.\n\nTherefore, using Earthquake is the optimal move this turn.\n</thought>\n<decision>\nACTION: MOVE: earthquake\n</decision>",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 4346,
       "latency_ms": 20113,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 890,
+      "completion_tokens": 233
     },
     {
       "turn": 8,
@@ -580,7 +592,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -598,12 +609,14 @@
       },
       "source": "model",
       "thought": "<thought\n1. **Speed & Priority**: Dragonite (+1 Speed) is naturally faster than Kingambit on 0-priority moves. However, Kingambit frequently runs Sucker Punch (+1 priority). To guarantee moving first before Sucker Punch, Dragonite must use Extreme Speed (+2 priority).\n2. **Damage Calculation**: Opponent's Kingambit is at 7.0% HP (~24 HP). Dragonite is at +1 Attack. Even though Steel resists Normal, a +1 Extreme Speed (80 BP, resisted effective 40 BP) from base 134 Attack deals ~57-68 damage minimum, easily knocking out Kingambit at 7.0% HP.\n3. **Risk vs Reward**: Extreme Speed moves before both Kowtow Cleave (0 priority) and Sucker Punch (+1 priority). Using Earthquake risks dying to Sucker Punch before getting a hit off. \n\nTherefore, Extreme Speed is the safest and optimal action to faint Kingambit this turn.\n</thought>\n<decision>\nACTION: MOVE: extremespeed\n</decision>",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 3098,
       "latency_ms": 12811,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 887,
+      "completion_tokens": 234
     },
     {
       "turn": 9,
@@ -616,7 +629,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -634,12 +646,14 @@
       },
       "source": "model",
       "thought": "<thought\nThe active Dragonite is at 8.9% HP with +1 Attack and +1 Speed.\nThe opponent's active Iron Valiant is at 41.0% HP.\n\nIron Valiant has base 90 physical defense and ~299 HP. At 41% HP, it has roughly 122 HP remaining.\nDragonite's +1 Extreme Speed (80 BP, +2 priority) deals ~160-190 damage (53-63%) to defensive 0 EV Iron Valiant, which is a guaranteed KO.\nBecause Extreme Speed has +2 priority, it bypasses any potential Booster Energy speed boost or +1 priority moves from Iron Valiant (like Vacuum Wave or Shadow Sneak).\n\nTerastallization is not required to achieve this KO, so preserving Tera for Kingambit, Dragapult, or Gholdengo in the late game is optimal.\n\nConclusion: Use Extreme Speed to eliminate Iron Valiant cleanly.\n</thought>\n<decision>\nACTION: MOVE: extremespeed\n</decision>",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2498,
       "latency_ms": 10760,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 880,
+      "completion_tokens": 232
     },
     {
       "turn": 9,
@@ -652,7 +666,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -670,7 +683,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -688,12 +700,14 @@
       },
       "source": "model",
       "thought": "<thought\n1. **Speed & Priority Analysis:**\n   - Opponent's Kingambit is at 7.0% HP and threatens Sucker Punch (+1 priority) or Kowtow Cleave (0 priority).\n   - Dragonite has +1 Attack and access to Extreme Speed (+2 priority).\n   - Extreme Speed (+2) strictly outprioritizes Sucker Punch (+1) and moves first.\n\n2. **Damage Calculation:**\n   - Dragonite at +1 Attack using Extreme Speed (BP 80, resisted by Dark/Steel 0.5x) will easily deal 12-16% to standard Kingambit, guaranteed to faint the remaining 7.0% HP.\n\n3. **Risk vs Reward:**\n   - Using Earthquake risks getting knocked out by Sucker Punch first.\n   - Using Roost risks being knocked out by Kowtow Cleave.\n   - Using Extreme Speed secures the KO before Kingambit can use Sucker Punch or any attack (unless opponent Tera Ghosts, but even then we have healthy checks on the bench like Ting-Lu and Kingambit).\n   - Extreme Speed is clearly the optimal, safest play.\n\nConclusion: Use Extreme Speed.\n</thought>\n<decision>\nACTION: MOVE: extremespeed\n</decision>",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2752,
       "latency_ms": 13207,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 909,
+      "completion_tokens": 276
     },
     {
       "turn": 11,
@@ -706,7 +720,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -724,12 +737,14 @@
       },
       "source": "model",
       "thought": "<thought\n- The opponent's Ogerpon-Wellspring is at 39.0% HP.\n- Our Dragonite has +1 Attack and +1 Speed, with 8.9% HP remaining.\n- Dragonite's Extreme Speed has +2 priority, which outspeeds any standard attack (+0) and even Sucker Punch (+1).\n- At +1 Attack, Dragonite's Extreme Speed deals 48.5% - 57.4% damage to 0 HP / 0 Def Ogerpon-Wellspring, guaranteed to KO from 39% HP.\n- Terastallization is not needed to secure this KO, preserving Tera for Kingambit, Dragapult, or Gholdengo later in the match.\n- Action: MOVE: extremespeed.\n</thought>\n<decision>\nACTION: MOVE: extremespeed\n</decision>",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2637,
       "latency_ms": 48206,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 902,
+      "completion_tokens": 192
     },
     {
       "turn": 11,
@@ -742,7 +757,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -760,7 +774,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -778,12 +791,14 @@
       },
       "source": "model",
       "thought": "<thought\nThe active opponent is Kingambit at 7.0% HP.\nOur Dragonite is at 8.9% HP with +1 Attack and +1 Speed.\n\n1. **Priority Check**: Kingambit frequently carries Sucker Punch (+1 priority). Dragonite's Extreme Speed has +2 priority, meaning Extreme Speed will hit before Sucker Punch or any standard attack.\n2. **Damage Calculation**: At +1 Attack, Dragonite's resisted Extreme Speed deals approximately 13-15% damage to maximum bulk Kingambit, easily finishing off its remaining 7.0% HP (around 28 HP).\n3. **Risk Analysis**: Earthquake is 0 priority and would lose to Sucker Punch. Roost or Dragon Dance leave us vulnerable to Kowtow Cleave/Sucker Punch. Switching gives up +1 boost momentum unnecessarily when we can KO directly. Extreme Speed minimizes risk and secures the KO immediately. Saving Terastallization for our bench (e.g., Kingambit or Dragapult) is beneficial against the opponent's final unrevealed Pokémon.\n\nTherefore, using Extreme Speed without Terastallizing is the optimal play.\n</thought>\n<decision>\nACTION: MOVE: extremespeed\n</decision>",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2829,
       "latency_ms": 12224,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 930,
+      "completion_tokens": 268
     },
     {
       "turn": 13,
@@ -796,7 +811,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -814,12 +828,14 @@
       },
       "source": "model",
       "thought": "The opponent has only two Pokémon remaining: Gholdengo (100% HP) and Kingambit (7% HP).\nMy active Pokémon is Dragonite at +1 Attack and +1 Speed, but low HP (8.9%).\n\nAnalysis:\n1. Active matchup: Dragonite (+1 Atk, +1 Spe) vs Gholdengo.\n   - Extreme Speed does not affect Gholdengo (Ghost type).\n   - Earthquake deals 4x effective ground damage to Steel/Ghost (if Gholdengo hasn't Terastallized or isn't holding Air Balloon).\n   - At +1 Attack, Earthquake from Dragonite easily OHKOs standard Gholdengo (116% - 137% damage).\n2. Priority / Speed check:\n   - If Gholdengo is non-Scarf (Specs, Nasty Plot, Covert Cloak, etc.), Dragonite at +1 Speed outspeeds and OHKOs with Earthquake.\n   - If Earthquake KOs Gholdengo, Dragonite then faces 7% HP Kingambit. Extreme Speed (+2 priority) beats Kingambit's Sucker Punch (+1 priority), securing an immediate victory.\n3. Backup plan:\n   - Even if Gholdengo is Scarf or Tera Flying / Air Balloon and KOs Dragonite, my bench contains a full HP Ting-Lu, full HP Kingambit, full HP Dragapult, and 53% Gholdengo. Ting-Lu and Kingambit effortlessly clean up Gholdengo + 7% Kingambit.\n\nThus, clicking Earthquake with Dragonite is the optimal play with maximum reward and zero true risk to the overall outcome of the battle.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 3083,
       "latency_ms": 12378,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 923,
+      "completion_tokens": 385
     },
     {
       "turn": 13,
@@ -832,12 +848,14 @@
       },
       "source": "model",
       "thought": "<thought\nThe opponent has only two Pokémon remaining: a 100% HP Gholdengo and a 7% HP Kingambit.\nMy active Dragonite just fainted, forcing a switch-in.\n\nOptions available:\n1. Ting-Lu: Immune to Psychic, heavily resists Ghost (Shadow Ball) and Dark. Extremely specially defensive and bulky. It easily walls Gholdengo and threatens both Gholdengo and the 7% Kingambit with STAB Earthquake.\n2. Kingambit: Resists Ghost and Steel, can threaten Sucker Punch/Kowtow Cleave, but taking unnecessary risk if Gholdengo carries Focus Blast.\n3. Dragapult: Faster, but susceptible to Choice Scarf Gholdengo Shadow Ball or Kingambit's Sucker Punch.\n4. Gholdengo: At 53% HP, loses 1v1 to full HP Gholdengo.\n\nTing-Lu is the absolute safest switch-in here. It takes minimal damage from Gholdengo's attacks (including Shadow Ball or Make It Rain) and easily dispatches both Gholdengo and the weak Kingambit with Ground-type attacks.\n</thought>\n<decision>\nACTION: SWITCH: tinglu\n</decision>",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2209,
       "latency_ms": 71098,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 809,
+      "completion_tokens": 268
     },
     {
       "turn": 14,
@@ -850,7 +868,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -868,12 +885,14 @@
       },
       "source": "model",
       "thought": "<thought\nThe opponent is down to just Gholdengo (100% HP) and a heavily weakened Kingambit (7.0% HP), while we have four healthy Pokémon remaining.\n\nTing-Lu is currently active against Gholdengo:\n- Ting-Lu's massive special bulk backed by Vessel of Ruin means Gholdengo cannot OHKO Ting-Lu even with super-effective coverage like Focus Blast or boosted attacks.\n- Earthquake hits Gholdengo for super-effective STAB damage, easily scoring a OHKO or dealing massive damage.\n- If the opponent switches to their 7% HP Kingambit, Earthquake will easily clean it up as well.\n\nEarthquake covers both the active Gholdengo and a potential switch to Kingambit cleanly. Even in the event of a Terastallization from Gholdengo, Ting-Lu comfortably takes a hit and keeps us in total control of the end-game with Dragapult and Kingambit in reserve.\n\nTherefore, the best action is to use Earthquake.\n</thought>\n<decision>\nACTION: MOVE: earthquake\n</decision>",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2480,
       "latency_ms": 10968,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 910,
+      "completion_tokens": 236
     },
     {
       "turn": 15,
@@ -886,7 +905,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -904,12 +922,14 @@
       },
       "source": "model",
       "thought": "<thought\nThe opponent has only two remaining Pokémon: Gholdengo at 22.0% HP and Kingambit at 7.0% HP. I have four Pokémon healthy and ready.\n\nActive matchup: Ting-Lu vs. Gholdengo (22.0% HP).\n- Ting-Lu's Earthquake is a STAB super-effective physical Ground move (100 BP).\n- Gholdengo has Steel/Ghost typing, taking 2x damage from Ground. At 22.0% HP, Earthquake is a guaranteed OHKO.\n- If the opponent switches to their 7.0% HP Kingambit, Earthquake is also super-effective against Dark/Steel and will OHKO Kingambit as well.\n- Ting-Lu's natural bulk and Vessel of Ruin ensure it survives any non-critical hit Gholdengo could attempt to throw before or after.\n\nEarthquake covers all immediate options to secure progress towards victory.\n</thought>\n<decision>\nACTION: MOVE: earthquake\n</decision>",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2202,
       "latency_ms": 28938,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 909,
+      "completion_tokens": 223
     },
     {
       "turn": 15,
@@ -922,7 +942,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -940,7 +959,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -958,12 +976,14 @@
       },
       "source": "model",
       "thought": "<thought\nThe opponent is down to their final Pokémon: Kingambit at only 7.0% HP.\nMy active Pokémon is Ting-Lu at 82.7% HP, with three healthy teammates on the bench (Kingambit, Dragapult, Gholdengo).\n\nTing-Lu easily survives any single hit from Kingambit (even with 5 Supreme Overlord boosts), as Ting-Lu's immense natural bulk and Vessel of Ruin combined with Dark/Ground typing heavily resist Kingambit's Dark STABs.\n\nEarthquake is a 100 BP STAB Ground move that is super-effective against Steel and will comfortably knock out Kingambit at 7% HP to secure the victory.\n\nTherefore, selecting Earthquake is the clear winning action.\n</thought>\n<decision>\nACTION: MOVE: earthquake\n</decision>",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2631,
       "latency_ms": 13105,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 913,
+      "completion_tokens": 185
     }
   ]
 }

@@ -11,22 +11,33 @@ import TokensScatter from '../components/TokensScatter.astro';
 import DecisionSources from '../components/DecisionSources.astro';
 import Findings from '../components/Findings.astro';
 import Citation from '../components/Citation.astro';
-import { meta, fmtInt, isModel } from '../lib/data';
+import { benches, fmtInt, headToHeadFor, isModel, mainBoard, meta } from '../lib/data';
+import { routes } from '../lib/routes';
 import modelsJson from '../data/models.json';
 
-export const models = [...modelsJson].sort((a, b) => (b.rating ?? -Infinity) - (a.rating ?? -Infinity));
+export const models = modelsJson.filter((m) => m.boards[meta.main_board]?.games)  /* the main board's figures only */
+  .map((m) => ({ ...m, ...m.boards[meta.main_board] })).sort((a, b) => (b.rating ?? -Infinity) - (a.rating ?? -Infinity));
 export const llms = models.filter((m) => isModel(m));
 export const provisional = llms.some((m) => m.provisional);
-export const r = meta.ruleset;
 export const l = meta.ladder;
-export const anchorName = models.find((m) => m.config_id === l.anchor)?.display_name;
+/* Everything below describes the main leaderboard's version, from its stored rules: what is live today */
+export const version = mainBoard.versions[mainBoard.versions.length - 1];
+export const r = meta.rulesets[version];
+export const facts = meta.version_facts[version];
+export const bench = benches.find((b) => b.main === mainBoard.id);
+export const board = meta.leaderboards.find((b) => b.id === mainBoard.id);
+export const anchorName = models.find((m) => m.config_id === mainBoard.anchor)?.display_name;
+export const amended = (facts.amendments ?? []).map((a) => a.rule);
+/* how many of the main board's contestants met each control bot */
+export const h2h = headToHeadFor(mainBoard.id);
+export const met = (bot) => llms.filter((m) => h2h.some((x) => (x.a === bot && x.b === m.config_id) || (x.b === bot && x.a === m.config_id))).length;
 
 <div class="abstract">
 
 **Abstract.** Language model benchmarks measure software engineering, mathematics, and the ability to answer
 graduate-level questions in subjects most users will never study. None of them measure competitive Pokémon. We
-present RotomArena, a benchmark in which language models play complete Generation 9 OverUsed singles battles
-against each other and against calibrated reference opponents. Ratings are fitted with a Bradley-Terry model and
+present RotomArena, a benchmark in which language models play complete competitive Pokémon battles, currently
+{bench?.title ?? mainBoard.title}, against each other and against reference opponents. Ratings are fitted with a Bradley-Terry model and
 reported with 95% bootstrap intervals. Across {fmtInt(meta.rated_matches)} rated matches and {fmtInt(meta.turns)}
 turns, the models processed {fmtInt(meta.tokens)} tokens about Pokémon. We find that the intervals are
 wide, that reasoning length is not obviously related to winning, and that a policy choosing uniformly at random
@@ -70,40 +81,44 @@ representative of the original, whose results are reported in [[5]](#ref-pokecha
 
 ### Format
 
-All games are Generation 9 OverUsed singles on a local Pokémon Showdown server.
+The main benchmark is {bench?.title ?? mainBoard.title}, version {version}. {bench?.description}
+{facts.engine === 'simulator'
+  ? <span>Games run in Pokémon Showdown's own simulator, driven directly; each records its random seed and every player's input, which together replay it exactly.</span>
+  : <span>Games run on a local Pokémon Showdown server.</span>}
 {r.team_mode === 'draft'
-  ? <span>Each model plays the team it built itself, from the rules of the format alone, with Pokémon Showdown's validator as referee; a model that fails five times plays a repaired version of its last attempt (see <a href="/teams/">Teams</a>). Every language model plays every other one, once from each side of the board. Teambuilding is therefore part of what is measured, which we consider fair, since the models chose to build those teams.</span>
-  : <span>Teams are fixed: each pairing of players plays a set of {l.games_per_set} games, covering both of our {r.teams.length} teams ({r.teams.map((t) => t.replace('_', ' ')).join(' and ')}) from both sides of the board. Teambuilding is therefore not measured.</span>}
-Leads are not fixed: each model picks its own at team preview.
+  ? <span>Each model plays teams it built itself, from the rules of the format alone, with Pokémon Showdown's validator as referee: {r.drafts ?? 1} {(r.drafts ?? 1) === 1 ? 'team' : 'teams'}, played in turn. A model that fails five times plays a repaired version of its last attempt (see <a href="/teams/">Teams</a>). Teambuilding is therefore part of what is measured, which we consider fair, since the models chose to build those teams.</span>
+  : <span>Teams are fixed: each pairing of players plays both of our {r.teams.length} teams from both sides of the board. Teambuilding is therefore not measured.</span>}
+{r.pick ? <span>At team preview each model sees both sixes and brings {r.pick}, choosing its lead.</span> : <span>Leads are not fixed: each model picks its own at team preview.</span>}
 
 ### Decisions
 
-On every turn a model receives a plain-text description of the battle: both teams as far as they are known, the
-events of the last three turns, the active Pokémon, and the list of legal actions. It replies with a short
-explanation (under 80 words) and exactly one action. We do not provide type charts, damage calculations or the
-opponent's likely sets. Knowing Pokémon is the skill under test.
+On every turn a model receives what Pokémon Showdown shows a player, in plain text: {(r.battle_state ?? 1) >= 3
+  ? <span>the whole battle log so far, both teams as far as they are known, each legal action with its tooltip, and the notes it wrote on its last {r.notes_shown} turns, which are its only memory</span>
+  : <span>both teams as far as they are known, the recent turns, the active Pokémon and the list of legal actions</span>}. It replies with short notes and exactly one action{(r.battle_state ?? 1) >= 3 && <span>; a turn with a single legal action is played without asking</span>}. We do not provide damage calculations, switch-in matchups or the opponent's likely sets, which Showdown does not show a player either. Knowing Pokémon is the skill under test.
 
-Reasoning effort is set to {r.reasoning} wherever the provider supports it, and each answer, reasoning included,
-must fit in {fmtInt(r.max_output_tokens)} output tokens. There is no chess clock; a turn is abandoned only after
-{fmtInt(r.turn_timeout / 60)} minutes, which is long enough for open-weights models running on one consumer GPU.
+{r.thinking_budget
+  ? <span>Models are sent a thinking budget of {fmtInt(r.thinking_budget)} tokens per turn, inside a cap of {fmtInt(r.max_output_tokens)} output tokens on everything they write{amended.includes('thinking_budget') && <span> (the budget replaced a {r.reasoning} reasoning effort a few hours into the version, an amendment recorded with its rules)</span>}; a few models have a setting of their own, recorded with their games. Some providers think past the budget; the cap is the limit every provider enforces. Each model's settings and the thinking it actually did are on the <a href={routes.methods}>methods</a> page.</span>
+  : <span>Reasoning effort is set to {r.reasoning} wherever the provider supports it, and each answer, reasoning included, must fit in {fmtInt(r.max_output_tokens)} output tokens.</span>}
+There is no chess clock; a turn is abandoned only after {fmtInt(r.turn_timeout / 60)} minutes.
 
 If a model gives no usable answer (it times out, the provider fails, the answer cannot be parsed, or it names an
-action that is not legal), the harness plays the first legal move on its behalf. We call this *autopilot*. Every
+action that is not legal){(r.answer_attempts ?? 1) > 1 && <span>, it is told what was wrong and answers once more; if that fails too</span>}, the harness plays the first legal move on its behalf. We call this *autopilot*. Every
 decision records which of these happened. A match is void if either side was on autopilot for more than
 {l.max_autopilot * 100}% of its turns.
 
 ### Opponents and placement
 
-New models are placed by a fixed schedule. They first play {l.control_games} games against Chimps at the Zoo, a control
-that picks a legal action uniformly at random, named for Hans Rosling's chimpanzees.<sup class="fn-ref"><a href="#fn-control">1</a></sup> They then play a
-set against each anchor ({anchorName}, a local language model, and our search bot), one set against a free
-sparring partner, and one set against the closest-rated language model. Further sets are scheduled between models
-whose rating intervals overlap the most, which is where an extra game tells us the most.
+Models play a round robin: every model meets every other, a median of {board.median_games_per_pair} games a pair,
+from both sides of the board. Two control bots play too, each on a copy of its opponent's own team, so only the play
+differs: Chimps at the Zoo, which picks a legal action uniformly at random and is named for Hans Rosling's
+chimpanzees, and PokéChamp, our search bot. {met('random_ai')} of the {llms.length} models met the chimps and
+{met('pokechamp')} met PokéChamp. Expensive models play fewer games, which widens their intervals without biasing
+their ratings.
 
 ### Ratings
 
 Ratings are Bradley-Terry strengths on the Elo scale, fitted by Newton's method with a weak prior equivalent to one
-drawn game. {anchorName} is fixed at {l.anchor_rating}; every other rating is relative to it. Intervals come from
+drawn game. {anchorName}, a local open-weights model, is fixed at {l.anchor_rating}; every other rating is relative to it. Intervals come from
 {fmtInt(l.bootstrap_samples)} parametric bootstrap refits. A rating is provisional until the model has played
 {l.provisional_games} valid games.
 
@@ -130,7 +145,8 @@ Our main findings, generated from the data at build time:
 ## Limitations
 
 The sample is small and the intervals are wide; we report them precisely so that nobody reads more into the
-ordering than it supports. Two fixed teams cover a small part of the metagame. Local models are quantized and run
+ordering than it supports. Each model's teams are its own, so a rating mixes how well it builds with how well it
+plays, and no number on this site separates the two. Local models are quantized and run
 on a single consumer GPU, so their results describe that configuration and not the model in general. Every model
 sees the same prompt, which some models will like more than others. Finally, we have not shown that skill at
 Pokémon transfers to any other task, and we have not tried very hard.
@@ -143,8 +159,11 @@ were used. The electricity was real.
 ## Reproducibility
 
 Every match on this site links its full battle log and every decision, with the model's explanation, its reasoning
-trace when the provider returns one, token counts, latency and cost. The ratings, figures and findings on this page
-are regenerated from those files by the same export that builds the site.
+trace when the provider returns one, token counts, latency and cost. Every game played is published with its status,
+rated, void or excluded, and the reason. The ratings, figures and findings on this page are regenerated from those
+files by the same export that builds the site, and `scripts/verify_audit.py` in the repository recomputes the counts
+and the ratings from the published files alone. The <a href={routes.methods}>methods</a> page lists the exact rules of
+each version.
 
 <h2 class="unnumbered">Acknowledgements</h2>
 
@@ -160,7 +179,7 @@ Any mistakes in how we use their work are ours.
 
 **The confidence intervals overlap.** We agree, and we have drawn them so that this is easy to see.
 
-**Why is the anchor a heavily quantized model running on a desktop?** Because it is always available, costs
+**Why is the anchor a quantized model running on a desktop?** Because it is always available, costs
 nothing per game, and cannot be deprecated by its vendor while we sleep.
 
 **Did the authors consider that the search bot may simply be better than the language models?** Yes. See
@@ -183,8 +202,3 @@ Figure 1.
   <li id="ref-pokeagent">S. Karten, J. Grigsby, S. Milani, K. Vodrahalli, A. Zhang, F. Fang, Y. Zhu and C. Jin. The PokéAgent Challenge: Competitive and Long-Context Learning at Scale. <em>NeurIPS Competition Track</em>, 2025. <a href="https://pokeagent.github.io/">Website</a>.</li>
 </ol>
 
-<section class="footnotes">
-  <ol>
-    <li id="fn-control">Models expected to cost more than ${l.control_max_cost_per_game_usd} per game skip the control games unless we ask for them. This is a budgetary decision and we have described it as a methodological one.</li>
-  </ol>
-</section>

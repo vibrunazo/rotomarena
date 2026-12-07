@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c5",
   "date": "20261014",
+  "status": "rated",
+  "rules_hash": "2242ef916d73a99e8ae697fe891ddf632ce90d73a0c13af96ba21618d0dc3a4d",
+  "tags": [],
   "players": [
     {
       "config_id": "mercury_decide",
@@ -38,6 +41,30 @@
   "turns": 7,
   "duration_seconds": 143.89,
   "void_reason": null,
+  "seed": "sodium,97920787759206dbd5b4a248f0d3f9b4",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,97920787759206dbd5b4a248f0d3f9b4\"}",
+    ">player p1 {\"name\":\"Mercury Decide\",\"team\":\"Garchomp||Garchompite|RoughSkin|Earthquake,SwordsDance,DragonClaw,StoneEdge|Adamant|,32,,,2,32||||50|]Scizor||Scizorite|Technician|XScissor,KnockOff,Uturn,Defog|Adamant|32,32,,,2,||||50|]Metagross||Metagrossite|ClearBody|MeteorMash,ZenHeadbutt,BulletPunch,StealthRock|Jolly|,32,,,2,32|N|||50|]Rotom|RotomWash|Leftovers|Levitate|Thunderbolt,HydroPump,VoltSwitch,WillOWisp|Timid|,,,32,2,32|N|||50|]Dragapult||LifeOrb|Infiltrator|DracoMeteor,ShadowBall,PhantomForce,Uturn|Jolly|,,,32,2,32||||50|]Toxapex||ShedShell|Regenerator|ToxicSpikes,Toxic,SludgeBomb,Protect|Bold|32,,17,,17,||||50|\"}",
+    ">player p2 {\"name\":\"Muse Spark 1.3\",\"team\":\"Dragapult||LifeOrb|Infiltrator|DracoMeteor,ShadowBall,Flamethrower,Uturn|Timid|2,,,32,,32||||50|]Gholdengo||ChoiceScarf|GoodasGold|MakeItRain,ShadowBall,FocusBlast,Trick|Timid|2,,,32,,32|N|||50|]Incineroar||LumBerry|Intimidate|FakeOut,FlareBlitz,DarkestLariat,PartingShot|Careful|32,2,,,32,||||50|]Garganacl||Leftovers|PurifyingSalt|SaltCure,Recover,IronDefense,BodyPress|Impish|32,,32,,2,||||50|]Dragonite||Dragoninite|Multiscale|DragonDance,DragonClaw,Earthquake,ExtremeSpeed|Jolly|2,32,,,,32||||50|]Azumarill||SitrusBerry|HugePower|BellyDrum,AquaJet,PlayRough,Liquidation|Adamant|32,32,,,2,||||50|\"}",
+    ">p1 team 3, 1, 5",
+    ">p2 team 3, 5, 2",
+    ">p1 switch 2",
+    ">p2 move fakeout",
+    ">p1 move earthquake mega",
+    ">p2 switch 2",
+    ">p1 move stoneedge",
+    ">p2 move dragondance",
+    ">p1 move stoneedge",
+    ">p2 move dragonclaw mega",
+    ">p1 switch 3",
+    ">p1 move dracometeor",
+    ">p2 move dragonclaw",
+    ">p1 switch 2",
+    ">p1 move meteormash",
+    ">p2 move earthquake",
+    ">p1 move bulletpunch",
+    ">p2 move extremespeed"
+  ],
   "log": [
     "|init|battle",
     "|gametype|singles",
@@ -138,6 +165,7 @@
     "|",
     "|win|Muse Spark 1.3"
   ],
+  "reasoning_traces": 8,
   "decisions": [
     {
       "turn": 0,
@@ -150,12 +178,16 @@
       },
       "source": "model",
       "thought": "Lead: 29% BRING: metagross, 26% BRING: dragapult, 18% BRING: garchomp\nPick 2: 42% BRING: garchomp, 23% BRING: scizor, 18% BRING: rotomwash\nPick 3: 40% BRING: dragapult, 31% BRING: rotomwash, 19% BRING: scizor",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 5554,
       "latency_ms": 2780,
       "cost_usd": 0.00011108,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 5554,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 0,
@@ -168,12 +200,17 @@
       },
       "source": "model",
       "thought": "Plan: Incineroar lead pivots with FakeOut/PartingShot into Mega Dragonite setup or Scarf Gholdengo revenge. Save Dragonite multiscale for sweep. Gholdengo outspeeds opposing Pult. Watch for Garchomp EQ, Rotom-W Levitate, Toxapex wall. Incineroar checks Scizor/Metagross with FlareBlitz.",
-      "hidden_reasoning": "Evaluating team preview data for a Pokemon Showdown battle to determine the next action.Identifying steel and wall coverage to select the three-Pokemon lineup.Selecting Incineroar, Dragonite, and Gholdengo to cover steels and outspeed opposing Dragapult.Evaluating Garganacl versus Toxapex and Rotom-Wash, then choosing Incineroar, Dragonite, and Gholdengo as the bring order.",
       "note": "",
       "tokens": 4736,
       "latency_ms": 23260,
       "cost_usd": 0.0007647,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1825,
+      "completion_tokens": 2911,
+      "reasoning_tokens": 2691,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 1,
@@ -186,7 +223,6 @@
       },
       "source": "model",
       "thought": "57% SWITCH: garchomp, 16% MOVE: meteormash [MEGA], 9% SWITCH: dragapult",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2251,
       "latency_ms": 625,
@@ -202,7 +238,12 @@
         "MOVE: stealthrock [MEGA]": 0.07749388028549388,
         "SWITCH: garchomp": 0.5726066970133638,
         "SWITCH: dragapult": 0.08781207056765322
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2251,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -215,12 +256,17 @@
       },
       "source": "model",
       "thought": "Plan: FakeOut stops Metagross now, then FlareBlitz. Intimidate likely blocked by ClearBody, so avoid PartingShot here. Pivot to Dragonite to setup or Gholdengo to revenge later. Watch Garchomp EQ, Rotom-W, Pex wall.",
-      "hidden_reasoning": "Evaluating the Metagross move failure and weighing Fake Out priority against type disadvantage for the Incineroar lead.Assessing Fake Out priority and type matchups to choose between flinching, pivoting, or attacking the Metagross lead.Identifying Clear Body blocks Intimidate and Parting Shot, then choosing Fake Out for priority flinch and chip.",
       "note": "",
       "tokens": 3702,
       "latency_ms": 13849,
       "cost_usd": 0.0005411,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1993,
+      "completion_tokens": 1709,
+      "reasoning_tokens": 1535,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 2,
@@ -233,7 +279,6 @@
       },
       "source": "model",
       "thought": "92% MOVE: earthquake [MEGA], 5% MOVE: earthquake, 1% MOVE: stoneedge [MEGA]",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2244,
       "latency_ms": 1107,
@@ -249,7 +294,12 @@
         "MOVE: stoneedge [MEGA]": 0.008444776184001497,
         "SWITCH: metagross": 0.0006511912162958336,
         "SWITCH: dragapult": 0.006178330239171877
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2244,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -262,12 +312,17 @@
       },
       "source": "model",
       "thought": "Plan: Pivot Incineroar out vs Garchomp EQ threat into Dragonite immune, preserve Multiscale to setup. Foe Metagross is ClearBody, Garchomp RoughSkin. Keep Gholdengo scarf to revenge Pult. Watch Rotom-W, Pex wall.",
-      "hidden_reasoning": "Evaluating a type matchup discrepancy between Fire and Dragon/Ground and weighing a speed disadvantage for turn two.Assessing type interactions and pivot options to mitigate a ground-type threat while preserving a multiscale lead.Evaluating a defensive pivot to Dragonite for Earthquake immunity versus predicting a Dragon-type attack against Gholdengo.",
       "note": "",
       "tokens": 3746,
       "latency_ms": 15564,
       "cost_usd": 0.000537,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2122,
+      "completion_tokens": 1624,
+      "reasoning_tokens": 1462,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 3,
@@ -280,7 +335,6 @@
       },
       "source": "model",
       "thought": "92% MOVE: stoneedge, 5% MOVE: dragonclaw, 2% SWITCH: dragapult",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2140,
       "latency_ms": 2057,
@@ -292,7 +346,12 @@
         "MOVE: stoneedge": 0.918935807781472,
         "SWITCH: metagross": 0.0031134029433348472,
         "SWITCH: dragapult": 0.024488811064621894
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2140,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -305,12 +364,17 @@
       },
       "source": "model",
       "thought": "Plan: Dragonite DD on immune EQ, tank hit with Multiscale, then KO Mega Garchomp. Delay Mega to keep Multiscale. Gholdengo scarf revenges Pult, Incineroar checks Scizor/Metagross. Foe Garchomp SandForce, Metagross ClearBody. Watch Rotom-W, Pex wall.",
-      "hidden_reasoning": "Evaluating Dragonite’s move options against Mega Garchomp while accounting for Multiscale and unknown Mega stats.Estimating damage ranges and KO probability for Dragon Claw versus Mega Garchomp.Evaluating Mega Evolution timing and ability change risk versus immediate KO probability.Comparing Dragon Dance setup safety with Multiscale against immediate Dragon Claw KO odds.",
       "note": "",
       "tokens": 5253,
       "latency_ms": 28529,
       "cost_usd": 0.0008151,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2355,
+      "completion_tokens": 2898,
+      "reasoning_tokens": 2710,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 4,
@@ -323,7 +387,6 @@
       },
       "source": "model",
       "thought": "76% MOVE: stoneedge, 22% MOVE: dragonclaw, 1% SWITCH: dragapult",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2218,
       "latency_ms": 887,
@@ -335,7 +398,12 @@
         "MOVE: stoneedge": 0.7643763069690238,
         "SWITCH: metagross": 0.002146975669462583,
         "SWITCH: dragapult": 0.009039105193552431
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2218,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -348,12 +416,17 @@
       },
       "source": "model",
       "thought": "Plan: +1 Dragonite outspeeds Mega Garchomp, Dragon Claw KOs. Multiscale now broken, so Mega evolve for power to secure KO and sweep. Gholdengo scarf revenges Pult, Incineroar checks Steels. Watch Rotom-W, Pex wall.",
-      "hidden_reasoning": "Evaluating a damage calculation and KO chance for Dragonite versus Mega Garchomp under stat boosts and ability effects.Refining the damage estimate with level-50 formula and super-effective multiplier against Mega Garchomp's HP range.Evaluating Earthquake versus Dragon Claw based on likely switches and type matchups.Comparing damage and coverage to weigh Dragon Claw against Earthquake for the likely switch.",
       "note": "",
       "tokens": 5149,
       "latency_ms": 26200,
       "cost_usd": 0.0007873,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2425,
+      "completion_tokens": 2724,
+      "reasoning_tokens": 2536,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 4,
@@ -366,7 +439,6 @@
       },
       "source": "model",
       "thought": "73% SWITCH: dragapult, 27% SWITCH: metagross",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1958,
       "latency_ms": 953,
@@ -374,7 +446,12 @@
       "probabilities": {
         "SWITCH: metagross": 0.2689414330889798,
         "SWITCH: dragapult": 0.7310585669110203
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1958,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -387,7 +464,6 @@
       },
       "source": "model",
       "thought": "95% MOVE: dracometeor, 2% MOVE: phantomforce, 2% SWITCH: metagross",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2290,
       "latency_ms": 895,
@@ -398,7 +474,12 @@
         "MOVE: phantomforce": 0.01735366338945994,
         "MOVE: uturn": 0.002500032246700527,
         "SWITCH: metagross": 0.01735366338945994
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2290,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -411,12 +492,17 @@
       },
       "source": "model",
       "thought": "Plan: +1 Mega Dragonite outspeeds Dragapult, Dragon Claw likely KOs. Keep scarf Gholdengo to revenge Pult if we fall, Incineroar for Metagross. Foe Garchomp was SandForce, Metagross ClearBody. Only those three brought, Garchomp gone.",
-      "hidden_reasoning": "Evaluating damage range for Dragon Claw against Dragapult to determine if it KOs at current HP.Calculating damage bounds across defense and roll variance to assess the KO chance.",
       "note": "",
       "tokens": 4226,
       "latency_ms": 15961,
       "cost_usd": 0.0005974,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2478,
+      "completion_tokens": 1748,
+      "reasoning_tokens": 1610,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 5,
@@ -429,7 +515,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -447,7 +532,6 @@
       },
       "source": "model",
       "thought": "62% MOVE: meteormash, 23% MOVE: bulletpunch, 10% MOVE: stealthrock",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2227,
       "latency_ms": 619,
@@ -457,7 +541,12 @@
         "MOVE: zenheadbutt": 0.0511969076357237,
         "MOVE: bulletpunch": 0.2294486213861303,
         "MOVE: stealthrock": 0.09564841572347169
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2227,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 6,
@@ -470,12 +559,17 @@
       },
       "source": "model",
       "thought": "Only Metagross left, so EQ with +1 Mega Dragonite to chunk/KO. Gholdengo scarf Shadow Ball and Incineroar backup if we fall. Foe Garchomp SandForce, Metagross ClearBody blocked Intimidate. Keep pressure.",
-      "hidden_reasoning": "Calculating Mega Dragonite's +1 Earthquake damage versus Metagross to confirm a KO and finalize the 60-word turn note.Reassessing damage ranges and type matchups to evaluate KO probability and switch options.",
       "note": "",
       "tokens": 3891,
       "latency_ms": 11664,
       "cost_usd": 0.0005284,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2498,
+      "completion_tokens": 1393,
+      "reasoning_tokens": 1258,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 7,
@@ -488,7 +582,6 @@
       },
       "source": "model",
       "thought": "86% MOVE: bulletpunch, 8% MOVE: meteormash, 4% MOVE: stealthrock",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2351,
       "latency_ms": 786,
@@ -498,7 +591,12 @@
         "MOVE: zenheadbutt": 0.027495552133533847,
         "MOVE: bulletpunch": 0.8553614658604731,
         "MOVE: stealthrock": 0.037581963869636185
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2351,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 7,
@@ -511,12 +609,17 @@
       },
       "source": "model",
       "thought": "Plan: Finish 10% Metagross with priority. Foe +1 Atk may carry Bullet Punch to pick 4HP Dnite before EQ, so ExtremeSpeed (+2) beats it. Gholdengo/Incineroar healthy backup if miss. Foe Garchomp SandForce, Metagross ClearBody.",
-      "hidden_reasoning": "Evaluating move priority and KO guarantees to choose ExtremeSpeed over Earthquake for a safe win.Resolving the type matchup and priority risk to confirm ExtremeSpeed secures the KO.",
       "note": "",
       "tokens": 3475,
       "latency_ms": 7861,
       "cost_usd": 0.0004388,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2562,
+      "completion_tokens": 913,
+      "reasoning_tokens": 776,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     }
   ]
 }

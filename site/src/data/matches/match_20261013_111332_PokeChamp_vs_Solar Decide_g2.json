@@ -4,6 +4,10 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c5",
   "date": "20261013",
+  "status": "void",
+  "reason": "played before control bots' opponents were told they face a copy of their own team (13 Oct)",
+  "rules_hash": "069906337719826a987fc44b60d5f1bb33cf37c92b520ad8bd574f2302ee3fb4",
+  "tags": [],
   "players": [
     {
       "config_id": "pokechamp",
@@ -38,6 +42,45 @@
   "turns": 14,
   "duration_seconds": 23.13,
   "void_reason": "played before control bots' opponents were told they face a copy of their own team (13 Oct)",
+  "seed": "sodium,d1b71ba80ca8bfcfd1ce8f75e68438db",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,d1b71ba80ca8bfcfd1ce8f75e68438db\"}",
+    ">player p1 {\"name\":\"PokeChamp\",\"team\":\"Rotom||Abomasite|Levitate|VoltSwitch,RisingVoltage,Poltergeist,WillOWisp|Adamant|,,,32,2,32|N|||50|]Tauros|TaurosPaldeaBlaze|FocusSash|Intimidate|GigaImpact,RagingBull,Reversal,Overheat|Adamant|,,,32,2,32|M|||50|]Delphox||Delphoxite|Blaze|CalmMind,Hex,Overheat,MysticalFire|Careful|,,,32,2,32||||50|]Blaziken||Blazikenite|Blaze|BlastBurn,Overheat,Reversal,GigaImpact|Careful|,,,32,2,32||||50|]Sceptile||Sceptilite|Overgrow|FrenzyPlant,Trailblaze,WorrySeed,Endure|Careful|,,,32,2,32||||50|]Garchomp||Lopunnite|SandVeil|StoneEdge,Sandstorm,StealthRock,Spikes|Careful|,,,32,2,32||||50|\"}",
+    ">player p2 {\"name\":\"Solar Decide\",\"team\":\"Rotom||Abomasite|Levitate|VoltSwitch,RisingVoltage,Poltergeist,WillOWisp|Adamant|,,,32,2,32|N|||50|]Tauros|TaurosPaldeaBlaze|FocusSash|Intimidate|GigaImpact,RagingBull,Reversal,Overheat|Adamant|,,,32,2,32|M|||50|]Delphox||Delphoxite|Blaze|CalmMind,Hex,Overheat,MysticalFire|Careful|,,,32,2,32||||50|]Blaziken||Blazikenite|Blaze|BlastBurn,Overheat,Reversal,GigaImpact|Careful|,,,32,2,32||||50|]Sceptile||Sceptilite|Overgrow|FrenzyPlant,Trailblaze,WorrySeed,Endure|Careful|,,,32,2,32||||50|]Garchomp||Lopunnite|SandVeil|StoneEdge,Sandstorm,StealthRock,Spikes|Careful|,,,32,2,32||||50|\"}",
+    ">p1 team 3, 4, 6",
+    ">p2 team 6, 1, 2",
+    ">p1 move overheat mega",
+    ">p2 move stoneedge",
+    ">p1 switch 3",
+    ">p2 switch 2",
+    ">p1 move stoneedge",
+    ">p2 switch 2",
+    ">p1 move stealthrock",
+    ">p2 switch 2",
+    ">p1 move stoneedge",
+    ">p2 switch 2",
+    ">p1 move spikes",
+    ">p2 switch 2",
+    ">p1 move stoneedge",
+    ">p2 switch 2",
+    ">p2 switch 2",
+    ">p1 move stoneedge",
+    ">p2 switch 3",
+    ">p1 move stoneedge",
+    ">p2 move reversal",
+    ">p1 move stoneedge",
+    ">p2 move reversal",
+    ">p1 move stoneedge",
+    ">p2 move reversal",
+    ">p1 switch 3",
+    ">p1 move overheat",
+    ">p2 move reversal",
+    ">p2 switch 3",
+    ">p1 switch 2",
+    ">p2 move poltergeist",
+    ">p1 move blastburn",
+    ">p2 move poltergeist"
+  ],
   "log": [
     "|init|battle",
     "|gametype|singles",
@@ -203,6 +246,7 @@
     "|",
     "|win|PokéChamp"
   ],
+  "reasoning_traces": 0,
   "decisions": [
     {
       "turn": 0,
@@ -215,7 +259,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -233,12 +276,16 @@
       },
       "source": "model",
       "thought": "Lead: 31% BRING: garchomp, 24% BRING: blaziken, 22% BRING: rotom\nPick 2: 33% BRING: rotom, 25% BRING: blaziken, 20% BRING: sceptile\nPick 3: 43% BRING: taurospaldeablaze, 26% BRING: blaziken, 21% BRING: delphox",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 6431,
       "latency_ms": 4007,
       "cost_usd": 0.00032155,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 6431,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -251,7 +298,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -269,7 +315,6 @@
       },
       "source": "model",
       "thought": "36% MOVE: stoneedge, 28% SWITCH: rotom, 13% MOVE: sandstorm",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2217,
       "latency_ms": 977,
@@ -281,7 +326,12 @@
         "MOVE: stoneedge": 0.357967,
         "SWITCH: rotom": 0.278785,
         "SWITCH: taurospaldeablaze": 0.131689
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2217,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -294,7 +344,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -312,7 +361,6 @@
       },
       "source": "model",
       "thought": "50% SWITCH: rotom, 24% MOVE: stoneedge, 14% SWITCH: taurospaldeablaze",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2292,
       "latency_ms": 1982,
@@ -324,7 +372,12 @@
         "MOVE: stoneedge": 0.237402,
         "SWITCH: rotom": 0.502579,
         "SWITCH: taurospaldeablaze": 0.143991
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2292,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -337,7 +390,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -355,7 +407,6 @@
       },
       "source": "model",
       "thought": "50% SWITCH: garchomp, 23% SWITCH: taurospaldeablaze, 11% MOVE: voltswitch",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2448,
       "latency_ms": 870,
@@ -367,7 +418,12 @@
         "MOVE: willowisp": 0.028058,
         "SWITCH: garchomp": 0.497347,
         "SWITCH: taurospaldeablaze": 0.23493
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2448,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -380,7 +436,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -398,7 +453,6 @@
       },
       "source": "model",
       "thought": "62% SWITCH: rotom, 23% SWITCH: taurospaldeablaze, 7% MOVE: stoneedge",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2494,
       "latency_ms": 1477,
@@ -410,7 +464,12 @@
         "MOVE: stoneedge": 0.065861,
         "SWITCH: rotom": 0.624872,
         "SWITCH: taurospaldeablaze": 0.229877
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2494,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -423,7 +482,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -441,7 +499,6 @@
       },
       "source": "model",
       "thought": "67% SWITCH: garchomp, 19% SWITCH: taurospaldeablaze, 7% MOVE: voltswitch",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2549,
       "latency_ms": 1372,
@@ -453,7 +510,12 @@
         "MOVE: willowisp": 0.012306,
         "SWITCH: garchomp": 0.671874,
         "SWITCH: taurospaldeablaze": 0.192495
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2549,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 6,
@@ -466,7 +528,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -484,7 +545,6 @@
       },
       "source": "model",
       "thought": "66% SWITCH: rotom, 24% SWITCH: taurospaldeablaze, 5% MOVE: stoneedge",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2607,
       "latency_ms": 856,
@@ -496,7 +556,12 @@
         "MOVE: stoneedge": 0.053788,
         "SWITCH: rotom": 0.655278,
         "SWITCH: taurospaldeablaze": 0.241063
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2607,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 7,
@@ -509,7 +574,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -527,7 +591,6 @@
       },
       "source": "model",
       "thought": "45% SWITCH: garchomp, 35% SWITCH: taurospaldeablaze, 8% MOVE: voltswitch",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2680,
       "latency_ms": 880,
@@ -539,7 +602,12 @@
         "MOVE: willowisp": 0.022591,
         "SWITCH: garchomp": 0.453745,
         "SWITCH: taurospaldeablaze": 0.353377
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2680,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 7,
@@ -552,7 +620,6 @@
       },
       "source": "model",
       "thought": "50% SWITCH: rotom, 50% SWITCH: taurospaldeablaze",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2410,
       "latency_ms": 1619,
@@ -560,7 +627,12 @@
       "probabilities": {
         "SWITCH: rotom": 0.5,
         "SWITCH: taurospaldeablaze": 0.5
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2410,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 8,
@@ -573,7 +645,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -591,7 +662,6 @@
       },
       "source": "model",
       "thought": "85% SWITCH: taurospaldeablaze, 9% MOVE: voltswitch, 3% MOVE: risingvoltage",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2752,
       "latency_ms": 932,
@@ -602,7 +672,12 @@
         "MOVE: voltswitch": 0.089095,
         "MOVE: willowisp": 0.017544,
         "SWITCH: taurospaldeablaze": 0.845308
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2752,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 9,
@@ -615,7 +690,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -633,7 +707,6 @@
       },
       "source": "model",
       "thought": "36% MOVE: reversal, 36% SWITCH: rotom, 13% MOVE: gigaimpact",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2853,
       "latency_ms": 1986,
@@ -644,7 +717,12 @@
         "MOVE: ragingbull": 0.103814,
         "MOVE: reversal": 0.362347,
         "SWITCH: rotom": 0.362347
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2853,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 10,
@@ -657,7 +735,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -675,7 +752,6 @@
       },
       "source": "model",
       "thought": "59% MOVE: reversal, 28% SWITCH: rotom, 6% MOVE: gigaimpact",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2903,
       "latency_ms": 1646,
@@ -686,7 +762,12 @@
         "MOVE: ragingbull": 0.037925,
         "MOVE: reversal": 0.59325,
         "SWITCH: rotom": 0.280231
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2903,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 11,
@@ -699,7 +780,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -717,7 +797,6 @@
       },
       "source": "model",
       "thought": "49% MOVE: reversal, 38% SWITCH: rotom, 7% MOVE: gigaimpact",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2955,
       "latency_ms": 955,
@@ -728,7 +807,12 @@
         "MOVE: ragingbull": 0.031525,
         "MOVE: reversal": 0.493133,
         "SWITCH: rotom": 0.384052
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2955,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 11,
@@ -741,7 +825,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -759,7 +842,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -777,7 +859,6 @@
       },
       "source": "model",
       "thought": "51% MOVE: reversal, 39% SWITCH: rotom, 5% MOVE: gigaimpact",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2991,
       "latency_ms": 1534,
@@ -788,7 +869,12 @@
         "MOVE: ragingbull": 0.032372,
         "MOVE: reversal": 0.506386,
         "SWITCH: rotom": 0.394374
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2991,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 12,
@@ -801,7 +887,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -819,7 +904,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -837,7 +921,6 @@
       },
       "source": "model",
       "thought": "63% MOVE: poltergeist, 23% MOVE: voltswitch, 7% MOVE: risingvoltage",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 3019,
       "latency_ms": 964,
@@ -847,7 +930,12 @@
         "MOVE: risingvoltage": 0.074987,
         "MOVE: voltswitch": 0.230977,
         "MOVE: willowisp": 0.066176
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 3019,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 14,
@@ -860,7 +948,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -878,7 +965,6 @@
       },
       "source": "model",
       "thought": "48% MOVE: poltergeist, 29% MOVE: voltswitch, 14% MOVE: risingvoltage",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 3162,
       "latency_ms": 991,
@@ -888,7 +974,12 @@
         "MOVE: risingvoltage": 0.138622,
         "MOVE: voltswitch": 0.293462,
         "MOVE: willowisp": 0.084078
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 3162,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     }
   ]
 }

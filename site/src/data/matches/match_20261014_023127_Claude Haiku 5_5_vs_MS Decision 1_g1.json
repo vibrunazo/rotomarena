@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c5",
   "date": "20261014",
+  "status": "rated",
+  "rules_hash": "2242ef916d73a99e8ae697fe891ddf632ce90d73a0c13af96ba21618d0dc3a4d",
+  "tags": [],
   "players": [
     {
       "config_id": "claude_haiku_5_5",
@@ -38,6 +41,37 @@
   "turns": 10,
   "duration_seconds": 68.79,
   "void_reason": null,
+  "seed": "sodium,ed41f3ee620cb5dfddb06833b07c6b16",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,ed41f3ee620cb5dfddb06833b07c6b16\"}",
+    ">player p1 {\"name\":\"Claude Haiku 5.5\",\"team\":\"Incineroar||SitrusBerry|Intimidate|FakeOut,FlareBlitz,PartingShot,Protect|Adamant|32,32,,,2,||||50|]Garchomp||Garchompite|RoughSkin|SwordsDance,Earthquake,StoneEdge,DragonClaw|Jolly|2,32,,,,32||||50|]Gholdengo||LifeOrb|GoodasGold|MakeItRain,ShadowBall,Thunderbolt,NastyPlot|Timid|2,,,32,,32|N|||50|]Sinistcha||Leftovers|Hospitality|MatchaGotcha,ShadowBall,Rest,SleepTalk|Calm|32,,2,,32,|N|||50|]Corviknight||ShellBell|MirrorArmor|BraveBird,Roost,Uturn,Defog|Impish|32,,32,,2,||||50|]Dragapult||ChoiceScarf|Infiltrator|DragonDarts,Thunderbolt,ShadowBall,Uturn|Jolly|2,32,,,,32||||50|\"}",
+    ">player p2 {\"name\":\"MS Decision 1\",\"team\":\"Dragapult||LifeOrb|Infiltrator|DragonDance,Hex,ShadowBall,Uturn|Jolly|,32,,,2,32||||50|]Garchomp||Garchompite|RoughSkin|Earthquake,SwordsDance,StompingTantrum,Spikes|Adamant|,32,,,2,32||||50|]Gholdengo||Gengarite|GoodasGold|ShadowBall,FlashCannon,NastyPlot,IronHead|Modest|,,,32,2,32|N|||50|]Scizor||Leftovers|Technician|BulletPunch,Uturn,XScissor,KnockOff|Adamant|,32,,,2,32||||50|]Greninja||MysticWater|Protean|HydroPump,Uturn,FlipTurn,NightSlash|Jolly|,,,32,2,32||||50|]Palafin||FocusSash|ZerotoHero|FlipTurn,AquaJet,AquaTail,Boomburst|Adamant|,32,,,2,32||||50|\"}",
+    ">p1 team 1, 3, 5",
+    ">p2 team 1, 2, 3",
+    ">p1 move partingshot",
+    ">p2 move dragondance",
+    ">p1 switch 3",
+    ">p1 move bravebird",
+    ">p2 move dragondance",
+    ">p1 move bravebird",
+    ">p2 move shadowball",
+    ">p2 switch 2",
+    ">p1 move roost",
+    ">p2 move earthquake mega",
+    ">p1 move bravebird",
+    ">p2 move swordsdance",
+    ">p1 move bravebird",
+    ">p2 move earthquake",
+    ">p1 move bravebird",
+    ">p2 move earthquake",
+    ">p1 move bravebird",
+    ">p2 move earthquake",
+    ">p2 switch 3",
+    ">p1 switch 3",
+    ">p2 move shadowball",
+    ">p1 move flareblitz",
+    ">p2 move nastyplot"
+  ],
   "log": [
     "|init|battle",
     "|gametype|singles",
@@ -182,6 +216,7 @@
     "|",
     "|win|Claude Haiku 5.5"
   ],
+  "reasoning_traces": 12,
   "decisions": [
     {
       "turn": 0,
@@ -194,12 +229,16 @@
       },
       "source": "model",
       "thought": "Lead: 63% BRING: dragapult, 18% BRING: garchomp, 6% BRING: gholdengo\nPick 2: 76% BRING: garchomp, 17% BRING: gholdengo, 3% BRING: greninja\nPick 3: 77% BRING: gholdengo, 12% BRING: scizor, 9% BRING: greninja",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 5481,
       "latency_ms": 2636,
       "cost_usd": 0.000230202,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 5481,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 0,
@@ -212,12 +251,17 @@
       },
       "source": "model",
       "thought": "Plan: Incineroar leads for Intimidate and Fake Out, with Parting Shot for pivoting. Gholdengo is the main special attacker, and Corviknight is a bulky Steel/Flying check to Greninja, Palafin and Dragapult. Watch for their Scizor and Garchomp, and Dragapult's speed (Choice Scarf is possible on our side too). Their Gholdengo is a Good as Gold threat to my Gholdengo's status plan.",
-      "hidden_reasoning": "I need to pick 3 from my team of incineroar, garchomp, gholdengo, sinistcha, corviknight, dragapult against their dragapult, garchomp, gholdengo, scizor, greninja, palafin. I'm leaning toward Incineroar for intimidate and utility moves, plus considering Corviknight for bulk and defog despite its fire/ground weaknesses against their Scizor.\n\nWeighing matchups, Corviknight resists several of their attacking types and handles greninja/dragapult well. I'll settle on incineroar, gholdengo, and corviknight as my three, leading with incineroar.\n\n",
       "note": "",
       "tokens": 3236,
       "latency_ms": 10117,
       "cost_usd": 0.00050891,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2642,
+      "completion_tokens": 594,
+      "reasoning_tokens": 393,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 1,
@@ -230,7 +274,6 @@
       },
       "source": "model",
       "thought": "74% MOVE: dragondance, 9% MOVE: shadowball, 5% SWITCH: garchomp",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1897,
       "latency_ms": 483,
@@ -242,7 +285,12 @@
         "MOVE: uturn": 0.047370653155577765,
         "SWITCH: garchomp": 0.05367798234400811,
         "SWITCH: gholdengo": 0.03255734204315433
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1897,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -255,12 +303,17 @@
       },
       "source": "model",
       "thought": "Opponent lead is Dragapult (Dragon/Ghost, outspeeds us). Fake Out is useless into it (Ghost immune to Normal). Dragapult's Atk is already at -1. Plan: Parting Shot to lower its Atk and Sp. Atk and bring in Corviknight, which resists Dragon and handles Dragapult. Watch for Scizor, Garchomp and Gholdengo (Good as Gold). Keep Incineroar's Intimidate and Fake Out for later leads.",
-      "hidden_reasoning": "Right, Dragapult is Dragon/Ghost so Fake Out won't land since it's immune to Normal moves. I should consider Protect to scout instead, or just go for an attacking move like Flare Blitz since Dragapult likely outspeeds anyway.\n\nActually, Parting Shot seems like the better call—it drops Dragapult's attack and special attack while pivoting safely into Corviknight, who resists Dragon Darts and takes Shadow Ball neutrally thanks to its Steel typing. That's the stronger play.\n\n",
       "note": "",
       "tokens": 3862,
       "latency_ms": 4954,
       "cost_usd": 0.00069176,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3038,
+      "completion_tokens": 824,
+      "reasoning_tokens": 620,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 1,
@@ -273,12 +326,17 @@
       },
       "source": "model",
       "thought": "Dragapult (Dragon/Ghost) has Dragon Dance up: Atk -1 net, SpA -1, Spe +1, and it outspeeds Incineroar. Fake Out is useless into Ghost. Switching to Corviknight: it has high bulk, Mirror Armor, Roost, and U-turn to pivot out. Plan to wear Dragapult down with Roost/U-turn, then bring Gholdengo's Shadow Ball (Ghost, super effective) to finish it. Watch for Garchomp, Scizor, Gholdengo (Good as Gold), Greninja, and Palafin.",
-      "hidden_reasoning": "Dragapult's stats are now net -1 attack, -1 special attack, +1 speed after the exchange of moves, so it's gained a speed edge but lost offensive power. I'm weighing whether to switch to Corviknight, which resists Dragon and could handle this weakened Dragapult well.\n\nChecking Gholdengo against Dragapult, Shadow Ball would hit for solid damage but Dragapult's speed with Dragon Dance edges it out too fast. Corviknight feels safer here - it can soak hits, Roost off damage, and its Mirror Armor punishes stat-drop effects, so I'll bring in Corviknight.\n\n",
       "note": "",
       "tokens": 4241,
       "latency_ms": 6841,
       "cost_usd": 0.00072996,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3098,
+      "completion_tokens": 1143,
+      "reasoning_tokens": 903,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 2,
@@ -291,7 +349,6 @@
       },
       "source": "model",
       "thought": "54% MOVE: dragondance, 17% MOVE: shadowball, 12% SWITCH: garchomp",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2130,
       "latency_ms": 441,
@@ -303,7 +360,12 @@
         "MOVE: uturn": 0.10558049588036161,
         "SWITCH: garchomp": 0.11963837558086018,
         "SWITCH: gholdengo": 0.03024931852460114
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2130,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -316,12 +378,17 @@
       },
       "source": "model",
       "thought": "Dragapult is +1 Spe, Atk -1, SpA -1 after Parting Shot, and it outspeeds everything here. Corviknight (Mirror Armor, Shell Bell) is my bulky wall. Plan: chip Dragapult with Bravebird or Roost, pivot with U-turn if Corviknight gets low, and bring Gholdengo in later for Shadow Ball. Watch for Good as Gold on Gholdengo, Garchomp, Scizor, Greninja, and Palafin.",
-      "hidden_reasoning": "I'm tracking Dragapult's stat changes - the intimidate and Dragon Dance canceled out, then Parting Shot dropped attack and special attack by one stage while speed went up, leaving it at -1 atk, -1 spa, +1 spe. Now I'm comparing speeds: Dragapult boosted is well above Corviknight's 87.\n\nWeighing Corviknight's options against a weakened but faster Dragapult - Brave Bird hits neutrally since Flying doesn't touch Ghost but also isn't resisted by Dragon, and Mirror Armor would reflect Shadow Ball's drops if any, though Ghost itself lands neutral on Flying/Steel. I'm leaning toward Brave Bird for recoil-fueled Shell Bell recovery, with Roost as the safer alternative to stay topped off, while also considering U-turn to pivot out.\n\n",
       "note": "",
       "tokens": 4692,
       "latency_ms": 7569,
       "cost_usd": 0.000858935,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3340,
+      "completion_tokens": 1352,
+      "reasoning_tokens": 1147,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 3,
@@ -334,7 +401,6 @@
       },
       "source": "model",
       "thought": "31% MOVE: shadowball, 24% MOVE: dragondance, 19% SWITCH: garchomp",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2228,
       "latency_ms": 452,
@@ -346,7 +412,12 @@
         "MOVE: uturn": 0.1667853579798558,
         "SWITCH: garchomp": 0.18899257038907047,
         "SWITCH: gholdengo": 0.04216993747072811
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2228,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -359,12 +430,17 @@
       },
       "source": "model",
       "thought": "Dragapult is at 46% and has taken Dragon Dance boosts (Spe +2, SpA -1). It outspeeds everything. Brave Bird should KO it or nearly KO it now. Gholdengo's Shadow Ball is the backup finisher for Dragapult, and Incineroar's Parting Shot can pivot later. Watch for Good as Gold on Gholdengo, plus Garchomp, Scizor, Greninja and Palafin. Corviknight has Mirror Armor and Shell Bell.",
-      "hidden_reasoning": "I'm tracking Dragapult's stat changes - its attack boost got reset through various effects like Parting Shot and Intimidate, but its speed is now boosted twice, meaning it's outspeeding my team.\n\nGiven it's at 46% and Brave Bird dealt around 54% from full last time, Corviknight's Brave Bird should KO it now even though Dragapult moves first and might hit with Dragon Darts beforehand. I'll go with Brave Bird.\n\n",
       "note": "",
       "tokens": 4295,
       "latency_ms": 4554,
       "cost_usd": 0.000523405,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3658,
+      "completion_tokens": 637,
+      "reasoning_tokens": 431,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 3,
@@ -377,7 +453,6 @@
       },
       "source": "model",
       "thought": "71% SWITCH: garchomp, 29% SWITCH: gholdengo",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1997,
       "latency_ms": 449,
@@ -385,7 +460,12 @@
       "probabilities": {
         "SWITCH: garchomp": 0.7057850278370112,
         "SWITCH: gholdengo": 0.2942149721629888
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1997,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -398,7 +478,6 @@
       },
       "source": "model",
       "thought": "74% MOVE: earthquake [MEGA], 10% MOVE: spikes, 7% MOVE: earthquake",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2524,
       "latency_ms": 466,
@@ -413,7 +492,12 @@
         "MOVE: swordsdance": 0.017348863007316143,
         "MOVE: swordsdance [MEGA]": 0.017348863007316143,
         "SWITCH: gholdengo": 0.009286177196476305
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2524,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -426,12 +510,17 @@
       },
       "source": "model",
       "thought": "Dragapult is down. Garchomp (Dragon/Ground) is now active. Ground moves like Earthquake do nothing to my Flying-type Corviknight, so it is a good check. Gholdengo is weak to Ground, so keep it out of Garchomp's path. Roosting now to get back toward full HP, then Brave Bird for damage. Save Gholdengo's Shadow Ball or Make It Rain for later. Watch for Rough Skin (Brave Bird contact) and Garchomp's Outrage or Dragon Claw. Remaining opposing threats: Gholdengo, Scizor, Greninja, Palafin.",
-      "hidden_reasoning": "Checking the matchup between Corviknight and Garchomp: since Corviknight is Flying/Steel, it's immune to Garchomp's Ground-type moves, while Dragon-type moves only hit it neutrally, so Corviknight has a solid defensive typing advantage there.\n\nBrave Bird from Corviknight hits Garchomp neutrally (no resist, no weakness), and with Corviknight's high Attack against Garchomp's moderate Defense, it could deal roughly 40-50%, though Rough Skin would punish the contact. I'm also weighing Roost to stay topped off versus switching into Gholdengo instead.\n\n",
       "note": "",
       "tokens": 5048,
       "latency_ms": 6073,
       "cost_usd": 0.00078743,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3908,
+      "completion_tokens": 1140,
+      "reasoning_tokens": 897,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 5,
@@ -444,7 +533,6 @@
       },
       "source": "model",
       "thought": "47% MOVE: swordsdance, 32% MOVE: earthquake, 10% MOVE: spikes",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2358,
       "latency_ms": 526,
@@ -455,7 +543,12 @@
         "MOVE: stompingtantrum": 0.04348972704275897,
         "MOVE: swordsdance": 0.46755862889556304,
         "SWITCH: gholdengo": 0.0632771794713033
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2358,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -468,12 +561,17 @@
       },
       "source": "model",
       "thought": "Mega Garchomp (Sand Force, Earthquake revealed) outspeeds Corviknight, but Earthquake does nothing to my Flying-type. Brave Bird now to chip it, then Roost to recover. Watch for Outrage or Dragon Claw from Garchomp. If Corviknight gets low, U-turn out to Incineroar or Gholdengo. Remaining opposing threats: Gholdengo (Good as Gold), Scizor, Greninja, Palafin. Gholdengo is weak to Ground, so keep it away from Garchomp.",
-      "hidden_reasoning": "I'm checking type matchups for Mega Garchomp against Corviknight's Brave Bird, noting Flying is neutral against both Dragon and Ground, so Earthquake would be immune against Corviknight but Brave Bird wouldn't be super effective back.\n\nSince Mega Garchomp has Sand Force instead of Rough Skin, there's no recoil punishment from Brave Bird's contact. Garchomp outspeeds Corviknight, so I'll go with Brave Bird as the move here since Earthquake is useless against the Flying-type Corviknight.\n\n",
       "note": "",
       "tokens": 4586,
       "latency_ms": 4205,
       "cost_usd": 0.00051166,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3977,
+      "completion_tokens": 609,
+      "reasoning_tokens": 387,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 6,
@@ -486,7 +584,6 @@
       },
       "source": "model",
       "thought": "72% MOVE: earthquake, 10% MOVE: spikes, 10% MOVE: swordsdance",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2454,
       "latency_ms": 476,
@@ -497,7 +594,12 @@
         "MOVE: stompingtantrum": 0.040557546718788175,
         "MOVE: swordsdance": 0.0972924968076173,
         "SWITCH: gholdengo": 0.04595772132458036
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2454,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 6,
@@ -510,12 +612,17 @@
       },
       "source": "model",
       "thought": "Garchomp (Mega, Sand Force, +2 Atk from Swords Dance) is at 65%. Its Earthquake can't hit my Flying/Steel Corviknight, and Dragon moves are resisted by Steel. Keep Brave Biting it while Corviknight stays healthy (192/205 with Shell Bell). If Corviknight drops low, U-turn out to Incineroar or Gholdengo. Gholdengo must stay away from Garchomp's Ground attacks. Remaining opposing threats: Gholdengo (Good as Gold, which blocks status moves like Parting Shot), Scizor, Greninja, Palafin. Opponent Dragapult is down.",
-      "hidden_reasoning": "Checking type matchups: Garchomp's Dragon-type moves hit Corviknight neutrally since Steel doesn't resist Dragon, so I'm weighing whether Outrage or Dragon Claw gets through despite Corviknight's typing.\n\n",
       "note": "",
       "tokens": 4894,
       "latency_ms": 4414,
       "cost_usd": 0.00058817,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 4154,
+      "completion_tokens": 740,
+      "reasoning_tokens": 478,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 7,
@@ -528,7 +635,6 @@
       },
       "source": "model",
       "thought": "58% MOVE: earthquake, 15% MOVE: spikes, 10% SWITCH: gholdengo",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2540,
       "latency_ms": 431,
@@ -539,7 +645,12 @@
         "MOVE: stompingtantrum": 0.0788987188709062,
         "MOVE: swordsdance": 0.08940396123752178,
         "SWITCH: gholdengo": 0.10130796037434431
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2540,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 7,
@@ -552,12 +663,17 @@
       },
       "source": "model",
       "thought": "Garchomp (Mega, +2 Atk, Sand Force) is at 35%. Its Earthquake cannot hit my Flying/Steel Corviknight, and Steel resists its Dragon moves. Brave Bird should nearly or fully finish it; Shell Bell keeps Corviknight healthy. If Corviknight drops low, U-turn out. Keep Gholdengo away from Garchomp's Ground attacks. Remaining opposing threats: Gholdengo (Good as Gold blocks Parting Shot), Scizor, Greninja, Palafin. Opposing Dragapult is down.",
-      "hidden_reasoning": "Garchomp's sitting at 35% HP with Mega boost and +2 Attack. Based on the previous hit, Brave Bird chipped about 30% off Garchomp, so another hit at similar damage should finish it off this time.\n\n",
       "note": "",
       "tokens": 4938,
       "latency_ms": 3773,
       "cost_usd": 0.000526925,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 4333,
+      "completion_tokens": 605,
+      "reasoning_tokens": 369,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 8,
@@ -570,7 +686,6 @@
       },
       "source": "model",
       "thought": "45% MOVE: earthquake, 27% SWITCH: gholdengo, 10% MOVE: stompingtantrum",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2624,
       "latency_ms": 492,
@@ -581,7 +696,12 @@
         "MOVE: stompingtantrum": 0.10035158205779776,
         "MOVE: swordsdance": 0.0885599603354704,
         "SWITCH: gholdengo": 0.27278388196482845
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2624,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 8,
@@ -594,12 +714,17 @@
       },
       "source": "model",
       "thought": "Garchomp (Mega, Sand Force, +2 Atk) is at 3%. Its Earthquake can't hit my Flying/Steel Corviknight, and Dragon moves are resisted by Steel. Brave Bird should finish it this turn. Corviknight is slower, so Garchomp may act first, but nothing it has revealed can kill Corviknight at 168 HP. Afterward, remaining threats are Gholdengo (Good as Gold blocks Parting Shot), Scizor, Greninja, and Palafin. Keep Gholdengo away from Ground attacks. Use U-turn if Corviknight gets low.",
-      "hidden_reasoning": "Garchomp outspeeds Corviknight, so Earthquake fizzles against it since Corviknight is immune, but Garchomp's Mega form still acts first and Corviknight's Brave Bird would then finish it off once it gets its turn.\n\n",
       "note": "",
       "tokens": 4915,
       "latency_ms": 3592,
       "cost_usd": 0.000458755,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 4447,
+      "completion_tokens": 468,
+      "reasoning_tokens": 225,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 8,
@@ -612,7 +737,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -630,7 +754,6 @@
       },
       "source": "model",
       "thought": "56% MOVE: shadowball, 39% MOVE: nastyplot, 3% MOVE: ironhead",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2676,
       "latency_ms": 472,
@@ -640,7 +763,12 @@
         "MOVE: ironhead": 0.03173147503307,
         "MOVE: nastyplot": 0.3865685259958673,
         "MOVE: shadowball": 0.5624538864855999
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2676,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 9,
@@ -653,12 +781,17 @@
       },
       "source": "model",
       "thought": "Opponent: Gholdengo (Good as Gold, immune to status, so Parting Shot fails). Dragapult, Garchomp are down. Remaining threats: Gholdengo, Scizor, Greninja, Palafin. Corviknight resists Gholdengo's Ghost-type hits but takes 2x from Thunderbolt and Brave Bird does only half damage. Switching to Incineroar: Flare Blitz is super effective on Gholdengo's Steel typing, and Dark resists its Ghost moves. Watch for Gholdengo's Nasty Plot.",
-      "hidden_reasoning": "I'm checking type matchups for Corviknight against Gholdengo, trying to work out whether Brave Bird's Flying typing is actually effective against the Steel/Ghost dual-type.\n\nI'm then weighing whether switching to Incineroar is better, since Fire hits Gholdengo for super-effective damage and Incineroar's solid special defense could tank a hit before retaliating.\n\nCorviknight isn't great here either, weak to Gholdengo's coverage and not hitting back hard. Switching to Incineroar seems like the best play since it can tank the hits and threaten back with Flare Blitz.\n\n",
       "note": "",
       "tokens": 6006,
       "latency_ms": 7038,
       "cost_usd": 0.000895885,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 4691,
+      "completion_tokens": 1315,
+      "reasoning_tokens": 1088,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 10,
@@ -671,7 +804,6 @@
       },
       "source": "model",
       "thought": "63% MOVE: nastyplot, 30% MOVE: shadowball, 4% MOVE: ironhead",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2719,
       "latency_ms": 458,
@@ -681,7 +813,12 @@
         "MOVE: ironhead": 0.040587353615596726,
         "MOVE: nastyplot": 0.6348929749982956,
         "MOVE: shadowball": 0.29990219702164994
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2719,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 10,
@@ -694,12 +831,17 @@
       },
       "source": "model",
       "thought": "Gholdengo (Good as Gold, so Parting Shot fails) is the current threat, and it outspeeds Incineroar. Its Shadow Ball is resisted by Incineroar's Dark typing. Flare Blitz is super effective on its Steel typing, so I'm attacking now. Next: Corviknight (Brave Bird, U-turn) or Gholdengo to clean up Scizor, Greninja and Palafin. Watch for Nasty Plot and Gholdengo's item, which is still unknown.",
-      "hidden_reasoning": "I'm checking Incineroar's health against a full-health Gholdengo, with items uncertain on both sides, and considering that Flare Blitz would hit Gholdengo super effectively given its Steel typing.\n\nGholdengo is faster and will move first, likely with Shadow Ball or Thunderbolt which won't be especially threatening to Incineroar's Fire/Dark typing. Flare Blitz should deal solid damage even accounting for recoil, so that's the move to go with despite moving second.\n\n",
       "note": "",
       "tokens": 5641,
       "latency_ms": 5152,
       "cost_usd": 0.000645135,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 4829,
+      "completion_tokens": 812,
+      "reasoning_tokens": 607,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     }
   ]
 }

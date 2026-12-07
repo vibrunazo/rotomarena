@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c4",
   "date": "20261011",
+  "status": "rated",
+  "rules_hash": "f1ab5184c951f5d1e6d57678759a2bcbf5042de84ec6f4d987884946310d407d",
+  "tags": [],
   "players": [
     {
       "config_id": "glm_5_3_flash",
@@ -171,6 +174,7 @@
     "|win|Mercury Decide",
     "|deinit"
   ],
+  "reasoning_traces": 12,
   "decisions": [
     {
       "turn": 0,
@@ -183,12 +187,16 @@
       },
       "source": "model",
       "thought": "Lead: 59% BRING: dragapult, 13% BRING: metagross, 10% BRING: scizor\nPick 2: 32% BRING: garchomp, 28% BRING: metagross, 19% BRING: rotomwash\nPick 3: 55% BRING: metagross, 20% BRING: rotomwash, 16% BRING: scizor",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 5629,
       "latency_ms": 1777,
       "cost_usd": 0.00011258000000000001,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 5629,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 0,
@@ -201,12 +209,17 @@
       },
       "source": "model",
       "thought": "Opponent is steel-heavy (Scizor, Metagross) plus Dragapult and Toxapex. Garchomp leads with Stealth Rock and Earthquake pressure, Gholdengo blocks status and pressures Toxapex, Sylveon handles Dragapult and covers dragons.",
-      "hidden_reasoning": "Opponent has steel-heavy team (Scizor, Metagross, Toxapex). Bring Garchomp (rocks, EQ), Gholdengo (goodasgold blocks status, strong vs Toxapex? Steel vs Poison... Make It Rain hits Toxapex), Sylveon for Dragapult. Kingambit weak to their steels? Actually Kingambit resists. Pick Garchomp, Gholdengo, Sylveon.",
       "note": "",
       "tokens": 1867,
       "latency_ms": 1961,
       "cost_usd": 0.0001521,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1684,
+      "completion_tokens": 183,
+      "reasoning_tokens": 96,
+      "finish_reason": "stop",
+      "upstream": "Together"
     },
     {
       "turn": 1,
@@ -219,7 +232,6 @@
       },
       "source": "model",
       "thought": "92% MOVE: dracometeor, 3% SWITCH: garchomp, 2% MOVE: phantomforce",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1383,
       "latency_ms": 633,
@@ -231,7 +243,12 @@
         "MOVE: uturn": 0.00792538105247676,
         "SWITCH: garchomp": 0.02766230453692033,
         "SWITCH: metagross": 0.01677803181975508
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1383,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -244,12 +261,17 @@
       },
       "source": "model",
       "thought": "Dragapult may outspeed and is immune to Earthquake; Scale Shot is super effective but weak. Stealth Rock is the safest turn-1 play, pressuring Dragapult and the opponent's likely physical switch-ins like Scizor and Garchomp.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1341,
       "latency_ms": 1166,
       "cost_usd": 9.247e-05,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1271,
+      "completion_tokens": 70,
+      "reasoning_tokens": 1,
+      "finish_reason": "stop",
+      "upstream": "InferenceNet"
     },
     {
       "turn": 2,
@@ -262,7 +284,6 @@
       },
       "source": "model",
       "thought": "62% MOVE: dracometeor, 14% MOVE: phantomforce, 10% MOVE: uturn",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1499,
       "latency_ms": 611,
@@ -274,7 +295,12 @@
         "MOVE: uturn": 0.09571355386425143,
         "SWITCH: garchomp": 0.06578289940588224,
         "SWITCH: metagross": 0.035211048708113556
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1499,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -287,12 +313,17 @@
       },
       "source": "model",
       "thought": "Garchomp is at 1 HP with its Focus Sash used, and Dragapult may outspeed, so staying in risks a free loss. Gholdengo resists Draco Meteor and Good as Gold blocks status, making it the safest pivot.",
-      "hidden_reasoning": "Garchomp at 1 HP, sash consumed. Dragapult may outspeed and KO. Sash gone, so switching is best? But switching loses momentum; Dragapult at -2. Gholdengo resists Draco and is immune to... Ghost weak to Ghost. Gholdengo good switch-in. Switch to Gholdengo.",
       "note": "",
       "tokens": 1522,
       "latency_ms": 2552,
       "cost_usd": 0.00010374,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1382,
+      "completion_tokens": 140,
+      "reasoning_tokens": 70,
+      "finish_reason": "stop",
+      "upstream": "InferenceNet"
     },
     {
       "turn": 3,
@@ -305,7 +336,6 @@
       },
       "source": "model",
       "thought": "55% MOVE: phantomforce, 38% MOVE: shadowball, 4% SWITCH: garchomp",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1610,
       "latency_ms": 588,
@@ -317,7 +347,12 @@
         "MOVE: uturn": 0.0013525731254080142,
         "SWITCH: garchomp": 0.044791070355067415,
         "SWITCH: metagross": 0.030784422440609978
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1610,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -330,12 +365,17 @@
       },
       "source": "model",
       "thought": "Dragapult is at -4 SpA, so its Draco Meteor is now weak and Gholdengo resists it anyway. Shadowball is super effective and with Life Orb should knock out the 80% Dragapult before it can do meaningful damage.",
-      "hidden_reasoning": "Dragapult at -4 SpA; Draco Meteor is weak now. Shadowball likely KOs (80% HP, SE, Life Orb). Gholdengo resists Draco anyway. Shadowball.",
       "note": "",
       "tokens": 1589,
       "latency_ms": 1947,
       "cost_usd": 0.00010905,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1480,
+      "completion_tokens": 109,
+      "reasoning_tokens": 41,
+      "finish_reason": "stop",
+      "upstream": "InferenceNet"
     },
     {
       "turn": 4,
@@ -348,14 +388,18 @@
       },
       "source": "model",
       "thought": "100% MOVE: phantomforce",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
       "cost_usd": 0.0,
       "probabilities": {
         "MOVE: phantomforce": 1.0
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -368,12 +412,17 @@
       },
       "source": "model",
       "thought": "Dragapult is at -4 SpA so its attacks are weak, while Shadow Ball hits it super effective and with Life Orb likely knocks out the 80% Dragapult. Attacking now removes the biggest threat before it can recover momentum.",
-      "hidden_reasoning": "Dragapult at -4 SpA, Phantom Force threat. Shadow Ball is 2x, likely KO with Life Orb. Gholdengo resists Draco. Shadow Ball.",
       "note": "",
       "tokens": 1603,
       "latency_ms": 1163,
       "cost_usd": 0.0002758,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1502,
+      "completion_tokens": 101,
+      "reasoning_tokens": 35,
+      "finish_reason": "stop",
+      "upstream": "BaseTen"
     },
     {
       "turn": 4,
@@ -386,12 +435,17 @@
       },
       "source": "model",
       "thought": "Gholdengo is down, so I must switch. Garchomp is at 0.5% and useless. Dragapult is at -4 SpA, so Sylveon comfortably tanks Phantom Force and threatens it with Pixilate Hyper Voice.",
-      "hidden_reasoning": "Sylveon in; Dragapult -4 SpA, Sylveon resists Ghost? No, Ghost neutral on Fairy. Sylveon tanks Phantom Force fine and threatens with Hyper Voice (Pixilate). Garchomp is nearly dead.",
       "note": "",
       "tokens": 1454,
       "latency_ms": 1070,
       "cost_usd": 0.00026045,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1333,
+      "completion_tokens": 121,
+      "reasoning_tokens": 50,
+      "finish_reason": "stop",
+      "upstream": "BaseTen"
     },
     {
       "turn": 5,
@@ -404,7 +458,6 @@
       },
       "source": "model",
       "thought": "69% SWITCH: metagross, 15% MOVE: phantomforce, 11% SWITCH: garchomp",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1735,
       "latency_ms": 636,
@@ -416,7 +469,12 @@
         "MOVE: uturn": 0.0014255945848789522,
         "SWITCH: garchomp": 0.10638759473157135,
         "SWITCH: metagross": 0.6937342205417786
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1735,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -429,12 +487,17 @@
       },
       "source": "model",
       "thought": "Hyper Voice is immune (Normal vs Ghost), and Dragapult's SpA is -4 so Draco Meteor is weak. Yawn threatens sleep, forcing Dragapult out or putting it to sleep next turn.",
-      "hidden_reasoning": "Dragapult -4 SpA, Draco weak. Sylveon Hyper Voice immune (Normal vs Ghost). Yawn forces sleep or switch. Yawn is best.",
       "note": "",
       "tokens": 1525,
       "latency_ms": 1481,
       "cost_usd": 9.465e-05,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1432,
+      "completion_tokens": 93,
+      "reasoning_tokens": 34,
+      "finish_reason": "stop",
+      "upstream": "InferenceNet"
     },
     {
       "turn": 6,
@@ -447,7 +510,6 @@
       },
       "source": "model",
       "thought": "73% MOVE: meteormash [MEGA], 24% MOVE: meteormash, 2% SWITCH: garchomp",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1966,
       "latency_ms": 543,
@@ -463,7 +525,12 @@
         "MOVE: stealthrock [MEGA]": 0.00048639905842232567,
         "SWITCH: garchomp": 0.01714615783997872,
         "SWITCH: dragapult": 0.0052292826907935465
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1966,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 6,
@@ -476,12 +543,17 @@
       },
       "source": "model",
       "thought": "Metagross falls asleep at the end of this turn from Yawn, so I just need to survive one hit. Hyper Voice is resisted by Steel and weak, so the best play is Wish to bank healing before pressuring the sleeping Metagross next turn.",
-      "hidden_reasoning": "Metagross is asleep next turn (Yawn started turn 5, so it falls asleep at end of this turn... actually Yawn: drowsy at end of turn 5, falls asleep end of turn 6). Wait, Yawn used turn 5, so Metagross becomes drowsy at end of turn 5, and falls asleep at end of turn 6. So this turn Metagross can still act. Metagross likely outspeeds and hits Sylveon hard (Meteor Mash/Iron Head super effective). Sylveon is bulky though. Hyper Voice is resisted (Steel). Yawn again? Yawn already on Metagross — using Yawn again fails while drowsy. Best: Wish to recover, or Protect? Metagross will fall asleep end of this turn regardless. Sylveon at full HP. Wish sets up healing. Actually Hyper Voice is resisted and weak. Wish is good — next turn Metagross asleep, we can Hyper Voice or pivot. Wish seems best.",
       "note": "",
       "tokens": 1697,
       "latency_ms": 2704,
       "cost_usd": 0.00035325,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1415,
+      "completion_tokens": 282,
+      "reasoning_tokens": 212,
+      "finish_reason": "stop",
+      "upstream": "Venice"
     },
     {
       "turn": 6,
@@ -494,12 +566,17 @@
       },
       "source": "model",
       "thought": "Sylveon fainted and Garchomp is my only remaining Pokémon, so I must send it in. Metagross just fell asleep from Yawn, giving Garchomp a free turn to come in—though at 0.5% HP it's hanging by a thread.",
-      "hidden_reasoning": "Only legal action is switching to Garchomp at 0.5% HP. Metagross is asleep, so Garchomp comes in safely-ish. Must send Garchomp.",
       "note": "",
       "tokens": 1401,
       "latency_ms": 2868,
       "cost_usd": 0.00025145,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1283,
+      "completion_tokens": 118,
+      "reasoning_tokens": 38,
+      "finish_reason": "stop",
+      "upstream": "Venice"
     },
     {
       "turn": 7,
@@ -512,7 +589,6 @@
       },
       "source": "model",
       "thought": "40% MOVE: bulletpunch, 31% SWITCH: garchomp, 16% MOVE: meteormash",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1697,
       "latency_ms": 588,
@@ -524,7 +600,12 @@
         "MOVE: stealthrock": 0.00930184295672726,
         "SWITCH: garchomp": 0.30803469684020246,
         "SWITCH: dragapult": 0.07788337752733596
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1697,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 7,
@@ -537,12 +618,17 @@
       },
       "source": "model",
       "thought": "Metagross is asleep and may wake this turn, while my Garchomp is at 0.5% and dies to anything. Earthquake is super effective and has the best chance to KO before it can act; protecting just delays the inevitable.",
-      "hidden_reasoning": "Metagross asleep, likely wakes. Garchomp at 0.5% — any hit kills. Earthquake likely KOs sleeping Metagross (94% HP, SE ground from 182 Atk, no item... EQ ~ 90-110%? Mega Metagross bulky, maybe not KO). But if it doesn't KO, Metagross wakes and kills. Still EQ best chance; protect only delays. EQ.",
       "note": "",
       "tokens": 1604,
       "latency_ms": 2936,
       "cost_usd": 0.0001091,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1445,
+      "completion_tokens": 159,
+      "reasoning_tokens": 91,
+      "finish_reason": "stop",
+      "upstream": "InferenceNet"
     },
     {
       "turn": 8,
@@ -555,7 +641,6 @@
       },
       "source": "model",
       "thought": "86% SWITCH: garchomp, 9% SWITCH: dragapult, 3% MOVE: bulletpunch",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1687,
       "latency_ms": 528,
@@ -567,7 +652,12 @@
         "MOVE: stealthrock": 0.0022574350486685244,
         "SWITCH: garchomp": 0.8555368443579006,
         "SWITCH: dragapult": 0.09017292669783349
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1687,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 8,
@@ -580,12 +670,17 @@
       },
       "source": "model",
       "thought": "Metagross is at 3% and asleep; Earthquake is super effective and will almost certainly KO it before it can wake and kill my 0.5% Garchomp. Finishing it now also avoids Rough Skin/protect gambles. No reason to set rocks or protect.",
-      "hidden_reasoning": "Metagross at 3%, asleep. EQ likely KOs; if it wakes it could kill my 0.5% Garchomp. EQ is best—finish it.",
       "note": "",
       "tokens": 1552,
       "latency_ms": 1504,
       "cost_usd": 0.00010636,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1438,
+      "completion_tokens": 114,
+      "reasoning_tokens": 38,
+      "finish_reason": "stop",
+      "upstream": "InferenceNet"
     },
     {
       "turn": 9,
@@ -598,7 +693,6 @@
       },
       "source": "model",
       "thought": "79% MOVE: dragonclaw, 11% MOVE: earthquake, 9% SWITCH: dragapult",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1548,
       "latency_ms": 553,
@@ -610,7 +704,12 @@
         "MOVE: stoneedge": 0.0022246318831996813,
         "SWITCH: metagrossmega": 0.00030107118601002794,
         "SWITCH: dragapult": 0.09459377727839903
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1548,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 9,
@@ -623,12 +722,17 @@
       },
       "source": "model",
       "thought": "We're at 1 HP, so if the opposing Garchomp outspeeds we faint regardless. Earthquake nearly KOed it last turn and should finish now; it's our only real win condition. Speed is a tie, so we gamble on EQ.",
-      "hidden_reasoning": "We're at 1 HP; opponent Garchomp at 37%, speed tie risk. Earthquake likely KOs (37% after EQ last turn left 37%? Actually turn 8 EQ took it to 37%). Another EQ likely KOs. But speed tie—if they move first, we die. Still EQ is best chance; scaleshot weaker. EQ.",
       "note": "",
       "tokens": 1672,
       "latency_ms": 2316,
       "cost_usd": 0.0001141,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1525,
+      "completion_tokens": 147,
+      "reasoning_tokens": 77,
+      "finish_reason": "stop",
+      "upstream": "InferenceNet"
     },
     {
       "turn": 9,
@@ -641,7 +745,6 @@
       },
       "source": "model",
       "thought": "100% SWITCH: dragapult, 0% SWITCH: metagrossmega",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1209,
       "latency_ms": 504,
@@ -649,7 +752,12 @@
       "probabilities": {
         "SWITCH: metagrossmega": 0.00218271595802789,
         "SWITCH: dragapult": 0.997817284041972
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1209,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 10,
@@ -662,7 +770,6 @@
       },
       "source": "model",
       "thought": "86% MOVE: dracometeor, 12% MOVE: shadowball, 2% MOVE: uturn",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1554,
       "latency_ms": 579,
@@ -673,7 +780,12 @@
         "MOVE: phantomforce": 0.00695499046129852,
         "MOVE: uturn": 0.021422878802955892,
         "SWITCH: metagrossmega": 7.726292811622966e-05
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1554,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 10,
@@ -686,12 +798,17 @@
       },
       "source": "model",
       "thought": "Dragapult is likely faster and will KO my 0.5% Garchomp with Draco Meteor regardless. Earthquake can't hit a Ghost, so Scaleshot is the only damaging option—super effective multi-hit chip before I go down.",
-      "hidden_reasoning": "Dragapult likely faster and will KO with Draco Meteor. Garchomp at 0.5% — dead anyway. Protect? If Dragapult faster, Draco KOs regardless. Scaleshot 2 hits likely KOs 58% Pult (SE, 25bp x hits... weak). Actually scaleshot at 25 BP SE won't KO. Earthquake does nothing (Ghost). Best: scaleshot chip? Pult likely faster and KOs us. Scaleshot still best damage.",
       "note": "",
       "tokens": 1721,
       "latency_ms": 2853,
       "cost_usd": 0.00010681,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1550,
+      "completion_tokens": 171,
+      "reasoning_tokens": 103,
+      "finish_reason": "stop",
+      "upstream": "InferenceNet"
     }
   ]
 }

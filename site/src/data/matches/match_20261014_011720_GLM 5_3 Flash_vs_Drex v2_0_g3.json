@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c5",
   "date": "20261014",
+  "status": "rated",
+  "rules_hash": "2242ef916d73a99e8ae697fe891ddf632ce90d73a0c13af96ba21618d0dc3a4d",
+  "tags": [],
   "players": [
     {
       "config_id": "glm_5_3_flash",
@@ -38,6 +41,27 @@
   "turns": 5,
   "duration_seconds": 12.96,
   "void_reason": null,
+  "seed": "sodium,df4fa316340bb01997db5c5ec15c7fd3",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,df4fa316340bb01997db5c5ec15c7fd3\"}",
+    ">player p1 {\"name\":\"GLM 5.3 Flash\",\"team\":\"Garchomp||Leftovers|RoughSkin|StealthRock,Earthquake,DragonClaw,Protect|Jolly|,28,4,,,30||||50|]Dragapult||FocusSash|Infiltrator|DragonDance,DragonDarts,PhantomForce,Protect|Jolly|,30,,4,,32||||50|]Kingambit||BlackGlasses|SupremeOverlord|SwordsDance,KowtowCleave,IronHead,SuckerPunch|Adamant|30,32,,,4,||||50|]Gholdengo||ShucaBerry|GoodasGold|MakeItRain,ShadowBall,NastyPlot,Recover|Timid|,,,30,4,32|N|||50|]Primarina||MysticWater|Torrent|Moonblast,SparklingAria,CalmMind,Protect|Modest|32,,,30,4,||||50|]Rotom|RotomWash|SitrusBerry|Levitate|VoltSwitch,HydroPump,WillOWisp,Protect|Modest|32,,,30,4,|N|||50|\"}",
+    ">player p2 {\"name\":\"Drex v2.0\",\"team\":\"Aegislash||FocusSash|StanceChange|KingsShield,ShadowBall,Protect,Poltergeist|Bashful|32,,,32,2,||||50|]Gholdengo||Leftovers|GoodasGold|ShadowBall,Recover,Protect,Trick|Timid|32,,,32,2,|N|||50|]Corviknight||IronBall|Pressure|Defog,Roost,Protect,Tailwind|Bold|32,,32,,2,||||50|]Toxapex||BigRoot|Regenerator|Protect,Recover,Toxic,ToxicSpikes|Bold|32,,32,,2,||||50|]Dragapult||ChoiceScarf|Infiltrator|ShadowBall,Uturn,Protect,DragonClaw|Timid|,,,32,2,32||||50|]Incineroar||LifeOrb|Intimidate|FakeOut,Protect,Crunch,WillOWisp|Bashful|32,32,,,2,||||50|\"}",
+    ">p1 team 1, 4, 3",
+    ">p2 team 6, 2, 5",
+    ">p1 move stealthrock",
+    ">p2 move fakeout",
+    ">p1 move earthquake",
+    ">p2 move crunch",
+    ">p2 switch 2",
+    ">p1 move earthquake",
+    ">p2 move shadowball",
+    ">p1 switch 3",
+    ">p1 move kowtowcleave",
+    ">p2 switch 3",
+    ">p2 switch 3",
+    ">p1 move kowtowcleave",
+    ">p2 move recover"
+  ],
   "log": [
     "|init|battle",
     "|gametype|singles",
@@ -132,6 +156,7 @@
     "|",
     "|win|GLM 5.3 Flash"
   ],
+  "reasoning_traces": 4,
   "decisions": [
     {
       "turn": 0,
@@ -144,12 +169,16 @@
       },
       "source": "model",
       "thought": "Lead: 25% BRING: incineroar, 20% BRING: dragapult, 17% BRING: toxapex\nPick 2: 25% BRING: gholdengo, 22% BRING: dragapult, 20% BRING: toxapex\nPick 3: 29% BRING: dragapult, 26% BRING: toxapex, 25% BRING: corviknight",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 5324,
       "latency_ms": 2935,
       "cost_usd": 0.00031944,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 5324,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 0,
@@ -162,12 +191,17 @@
       },
       "source": "model",
       "thought": "Opponent is bulky Steel-heavy: Aegislash, Gholdengo, Corviknight, Toxapex. Bring Garchomp lead (Stealth Rock, EQ hits Steels), Gholdengo (Good as Gold blocks status, Make It Rain shreds Steel cores), Kingambit as late-game cleaner. Dragapult mirror risky with sash; leave Primarina/Rotom out.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1914,
       "latency_ms": 3104,
       "cost_usd": 0.00022719,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1802,
+      "completion_tokens": 112,
+      "reasoning_tokens": 1,
+      "finish_reason": "stop",
+      "upstream": "Wafer"
     },
     {
       "turn": 1,
@@ -180,7 +214,6 @@
       },
       "source": "model",
       "thought": "47% MOVE: fakeout, 15% MOVE: protect, 12% SWITCH: gholdengo",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1887,
       "latency_ms": 408,
@@ -192,7 +225,12 @@
         "MOVE: willowisp": 0.1104,
         "SWITCH: gholdengo": 0.1188,
         "SWITCH: dragapult": 0.0634
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1887,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -205,12 +243,17 @@
       },
       "source": "model",
       "thought": "Incineroar lead likely Fake Out/U-turn pivot. EQ does big damage but they may switch to Toxapex/Corviknight. Set Stealth Rock first to punish their Steel-heavy pivots; Garchomp outspeeds everything they have. Keep Garchomp healthy vs Dragapult later.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1997,
       "latency_ms": 1480,
       "cost_usd": 0.00020375,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1916,
+      "completion_tokens": 81,
+      "reasoning_tokens": 1,
+      "finish_reason": "stop",
+      "upstream": "InferenceNet"
     },
     {
       "turn": 2,
@@ -223,7 +266,6 @@
       },
       "source": "model",
       "thought": "28% MOVE: crunch, 23% SWITCH: gholdengo, 20% MOVE: willowisp",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1904,
       "latency_ms": 725,
@@ -234,7 +276,12 @@
         "MOVE: willowisp": 0.1979,
         "SWITCH: gholdengo": 0.2266,
         "SWITCH: dragapult": 0.166
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1904,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -247,12 +294,17 @@
       },
       "source": "model",
       "thought": "Incineroar at 77%, likely Fake Out/U-turn pivot. EQ now does big damage (~40%+); if it U-turns I still hit switch-in. Set rocks later after forcing a switch. Garchomp outspeeds all. Keep Garchomp healthy vs Dragapult; Kingambit late cleaner.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2205,
       "latency_ms": 1262,
       "cost_usd": 0.00022475,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2120,
+      "completion_tokens": 85,
+      "reasoning_tokens": 1,
+      "finish_reason": "stop",
+      "upstream": "InferenceNet"
     },
     {
       "turn": 2,
@@ -265,7 +317,6 @@
       },
       "source": "model",
       "thought": "59% SWITCH: gholdengo, 41% SWITCH: dragapult",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1791,
       "latency_ms": 779,
@@ -273,7 +324,12 @@
       "probabilities": {
         "SWITCH: gholdengo": 0.5878,
         "SWITCH: dragapult": 0.4122
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1791,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -286,7 +342,6 @@
       },
       "source": "model",
       "thought": "48% MOVE: shadowball, 20% SWITCH: dragapult, 15% MOVE: trick",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2062,
       "latency_ms": 803,
@@ -297,7 +352,12 @@
         "MOVE: protect": 0.0865,
         "MOVE: trick": 0.148,
         "SWITCH: dragapult": 0.2025
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2062,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -310,12 +370,17 @@
       },
       "source": "model",
       "thought": "Incineroar dead. Gholdengo in: EQ hits it super effectively, likely big chunk/KO. If it switches to Toxapex/Corviknight, EQ still hits Toxapex. Set rocks later vs a pivot. Garchomp at 49% with -1 Atk/Def—keep it safe from Dragapult later. Kingambit late cleaner, Gholdengo handles Steel core.",
-      "hidden_reasoning": "Gholdengo immune to status; EQ hits it hard (2x). Garchomp at 49%, but EQ likely KOs or nearly. Gholdengo may switch to Toxapex. EQ now.",
       "note": "",
       "tokens": 2535,
       "latency_ms": 1677,
       "cost_usd": 0.00026095,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2386,
+      "completion_tokens": 149,
+      "reasoning_tokens": 45,
+      "finish_reason": "stop",
+      "upstream": "InferenceNet"
     },
     {
       "turn": 3,
@@ -328,12 +393,17 @@
       },
       "source": "model",
       "thought": "Garchomp dead to Gholdengo's Shadow Ball. Their Gholdengo at 38% with Leftovers. Send Kingambit: resists Shadow Ball, Kowtow Cleave threatens it hard. Their third mon unknown (Aegislash/Corv/Toxapex/Pult). Kingambit is my wincon—SD when safe, watch for Dragapult speed.",
-      "hidden_reasoning": "Gholdengo at 38%, EQ would KO but Garchomp is dead. Bring Kingambit? Gholdengo's Shadow Ball hits Kingambit neutrally? Kingambit Dark/Steel: Ghost is immune? No—Ghost doesn't affect Dark? Ghost is not immune to Dark... Shadow Ball is Ghost, Dark resists? No, Ghost hits Dark neutrally; Steel resists Ghost? Steel doesn't resist Ghost. Dark resists Ghost? No—Ghost is not resisted by Dark... Actually Ghost hits Psychic and Ghost; Dark is immune to Psychic, not Ghost. Ghost vs Dark = neutral? Ghost is not very effective against Dark! Yes, Ghost is resisted by Dark. So Kingambit resists Shadow Ball. Send Kingambit, threaten Sucker Punch/Kowtow.",
       "note": "",
       "tokens": 2556,
       "latency_ms": 2182,
       "cost_usd": 0.00026885,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2291,
+      "completion_tokens": 265,
+      "reasoning_tokens": 164,
+      "finish_reason": "stop",
+      "upstream": "InferenceNet"
     },
     {
       "turn": 4,
@@ -346,7 +416,6 @@
       },
       "source": "model",
       "thought": "30% SWITCH: dragapult, 24% MOVE: shadowball, 20% MOVE: recover",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2285,
       "latency_ms": 760,
@@ -357,7 +426,12 @@
         "MOVE: protect": 0.0981,
         "MOVE: trick": 0.1611,
         "SWITCH: dragapult": 0.2975
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2285,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -370,12 +444,17 @@
       },
       "source": "model",
       "thought": "Garchomp dead. Kingambit full HP with Supreme Overlord boost. Kowtow Cleave (SE, +boosts) should KO their 38% Gholdengo. Their last mon unknown: Aegislash/Corv/Toxapex/Dragapult. Dragapult outspeeds Kingambit—watch for it. Gholdengo is my backup; keep it healthy vs Dragapult/Toxapex. No hazards set yet.",
-      "hidden_reasoning": "Gholdengo at 38%, Kowtow Cleave likely KOs (SE, Supreme Overlord boost, blackglasses). Do that.",
       "note": "",
       "tokens": 2649,
       "latency_ms": 1138,
       "cost_usd": 0.0001827,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2501,
+      "completion_tokens": 148,
+      "reasoning_tokens": 31,
+      "finish_reason": "stop",
+      "upstream": "InferenceNet"
     },
     {
       "turn": 4,
@@ -388,7 +467,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -406,7 +484,6 @@
       },
       "source": "model",
       "thought": "28% MOVE: recover, 28% MOVE: shadowball, 26% MOVE: trick",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2308,
       "latency_ms": 769,
@@ -416,7 +493,12 @@
         "MOVE: recover": 0.28,
         "MOVE: protect": 0.1848,
         "MOVE: trick": 0.256
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2308,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -429,12 +511,17 @@
       },
       "source": "model",
       "thought": "Kowtow Cleave (SE, Supreme Overlord boost, blackglasses) easily KOs their 38% Gholdengo. Their last mon is Aegislash, Corviknight, or Toxapex. Kingambit is my wincon; SD when safe. Watch Aegislash King's Shield vs my attacks—use Kowtow Cleave carefully. Gholdengo kept healthy as backup vs Toxapex/Corv.",
-      "hidden_reasoning": "Kowtow Cleave KOs 38% Gholdengo (SE, boosted). Do that.",
       "note": "",
       "tokens": 2785,
       "latency_ms": 1309,
       "cost_usd": 0.0001958,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2647,
+      "completion_tokens": 138,
+      "reasoning_tokens": 22,
+      "finish_reason": "stop",
+      "upstream": "InferenceNet"
     }
   ]
 }

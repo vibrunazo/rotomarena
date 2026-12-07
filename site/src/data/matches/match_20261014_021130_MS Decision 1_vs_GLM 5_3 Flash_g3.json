@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c5",
   "date": "20261014",
+  "status": "rated",
+  "rules_hash": "2242ef916d73a99e8ae697fe891ddf632ce90d73a0c13af96ba21618d0dc3a4d",
+  "tags": [],
   "players": [
     {
       "config_id": "microsoft_decision_1",
@@ -38,6 +41,30 @@
   "turns": 6,
   "duration_seconds": 14.59,
   "void_reason": null,
+  "seed": "sodium,45954ec3355beee832f190626d1eaab7",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,45954ec3355beee832f190626d1eaab7\"}",
+    ">player p1 {\"name\":\"MS Decision 1\",\"team\":\"Garchomp||LifeOrb|RoughSkin|Earthquake,SwordsDance,StealthRock,DracoMeteor|Adamant|,32,,,2,32||||50|]Dragapult||ChoiceScarf|Infiltrator|Hex,ShadowBall,Uturn,SuckerPunch|Jolly|,32,,,2,32||||50|]Gholdengo||Gengarite|GoodasGold|ShadowBall,FlashCannon,FocusBlast,Hex|Modest|32,,32,,2,|N|||50|]Tyranitar||SmoothRock|SandStream|Earthquake,StoneEdge,Sandstorm,KnockOff|Adamant|,32,,,2,32||||50|]Greninja||Greninjite|Protean|HydroPump,FlipTurn,Uturn,NightSlash|Jolly|,,,32,2,32||||50|]Lucario||Lucarionite|InnerFocus|SwordsDance,CloseCombat,Earthquake,FocusBlast|Adamant|,32,,,2,32||||50|\"}",
+    ">player p2 {\"name\":\"GLM 5.3 Flash\",\"team\":\"Garchomp||Leftovers|RoughSkin|StealthRock,Earthquake,DragonClaw,Protect|Jolly|,28,4,,,30||||50|]Dragapult||FocusSash|Infiltrator|DragonDance,DragonDarts,PhantomForce,Protect|Jolly|,30,,4,,32||||50|]Kingambit||BlackGlasses|SupremeOverlord|SwordsDance,KowtowCleave,IronHead,SuckerPunch|Adamant|30,32,,,4,||||50|]Gholdengo||ShucaBerry|GoodasGold|MakeItRain,ShadowBall,NastyPlot,Recover|Timid|,,,30,4,32|N|||50|]Primarina||MysticWater|Torrent|Moonblast,SparklingAria,CalmMind,Protect|Modest|32,,,30,4,||||50|]Rotom|RotomWash|SitrusBerry|Levitate|VoltSwitch,HydroPump,WillOWisp,Protect|Modest|32,,,30,4,|N|||50|\"}",
+    ">p1 team 1, 4, 2",
+    ">p2 team 4, 5, 3",
+    ">p1 move earthquake",
+    ">p2 move makeitrain",
+    ">p1 move earthquake",
+    ">p2 move makeitrain",
+    ">p2 switch 2",
+    ">p1 move dracometeor",
+    ">p2 move moonblast",
+    ">p1 switch 2",
+    ">p1 move earthquake",
+    ">p2 move moonblast",
+    ">p1 move earthquake",
+    ">p2 move moonblast",
+    ">p1 switch 3",
+    ">p2 switch 3",
+    ">p1 move suckerpunch",
+    ">p2 move kowtowcleave"
+  ],
   "log": [
     "|init|battle",
     "|gametype|singles",
@@ -145,6 +172,7 @@
     "|",
     "|win|GLM 5.3 Flash"
   ],
+  "reasoning_traces": 5,
   "decisions": [
     {
       "turn": 0,
@@ -157,12 +185,17 @@
       },
       "source": "model",
       "thought": "Opponent has Tyranitar, Greninja, Lucario — strong vs my Garchomp. Bring Gholdengo (blocks status, beats Lucario/Greninja), Primarina (beats Garchomp/Tyranitar), Kingambit (beats Gholdengo/Greninja). Lead Gholdengo to scout; keep Dragapult home. Watch for Mega evolution on their side.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1914,
       "latency_ms": 1185,
       "cost_usd": 0.000226785,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1803,
+      "completion_tokens": 111,
+      "reasoning_tokens": 1,
+      "finish_reason": "stop",
+      "upstream": "Wafer"
     },
     {
       "turn": 0,
@@ -175,12 +208,16 @@
       },
       "source": "model",
       "thought": "Lead: 38% BRING: garchomp, 38% BRING: tyranitar, 12% BRING: dragapult\nPick 2: 55% BRING: tyranitar, 29% BRING: dragapult, 7% BRING: gholdengo\nPick 3: 63% BRING: dragapult, 26% BRING: gholdengo, 8% BRING: lucario",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 5452,
       "latency_ms": 3060,
       "cost_usd": 0.000228984,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 5452,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -193,7 +230,6 @@
       },
       "source": "model",
       "thought": "64% MOVE: earthquake, 21% MOVE: stealthrock, 5% MOVE: dracometeor",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1835,
       "latency_ms": 723,
@@ -205,7 +241,12 @@
         "MOVE: swordsdance": 0.040691990881096714,
         "SWITCH: dragapult": 0.035910555912568455,
         "SWITCH: tyranitar": 0.02796716906523778
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1835,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -218,12 +259,17 @@
       },
       "source": "model",
       "thought": "Lead Gholdengo vs Garchomp. Make It Rain is 2x SE and likely 2HKOs/KOs; Garchomp may EQ (Shuca berry covers). Keep Primarina for Garchomp/Tyranitar, Kingambit for Gholdengo/Greninja. Watch for their Mega and remaining two mons.",
-      "hidden_reasoning": "Gholdengo vs Garchomp: Make It Rain likely 2HKO? Garchomp SpD up to 150; 120 BP steel vs Dragon/Ground = 2x. Likely KO or near. Garchomp may EQ first. Make It Rain is best.",
       "note": "",
       "tokens": 2079,
       "latency_ms": 2131,
       "cost_usd": 0.00036435,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1929,
+      "completion_tokens": 150,
+      "reasoning_tokens": 58,
+      "finish_reason": "stop",
+      "upstream": "Together"
     },
     {
       "turn": 2,
@@ -236,7 +282,6 @@
       },
       "source": "model",
       "thought": "55% MOVE: earthquake, 12% MOVE: stealthrock, 10% SWITCH: dragapult",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1974,
       "latency_ms": 1273,
@@ -248,7 +293,12 @@
         "MOVE: swordsdance": 0.06616684353020258,
         "SWITCH: dragapult": 0.09627218926883065,
         "SWITCH: tyranitar": 0.08495990883478095
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1974,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -261,12 +311,17 @@
       },
       "source": "model",
       "thought": "Garchomp at 18%, Make It Rain KOs it. Gholdengo nearly dead—after KO, likely switch to Primarina (beats Garchomp/Tyranitar) or Kingambit. Their remaining 2 from dragapult/gholdengo/tyranitar/greninja/lucario. Keep Kingambit for their Gholdengo/Greninja.",
-      "hidden_reasoning": "Garchomp at 18%, Make It Rain kills. Gholdengo at 29 HP but faster likely. Just attack.",
       "note": "",
       "tokens": 2259,
       "latency_ms": 1866,
       "cost_usd": 0.00034455,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2133,
+      "completion_tokens": 126,
+      "reasoning_tokens": 26,
+      "finish_reason": "stop",
+      "upstream": "Together"
     },
     {
       "turn": 2,
@@ -279,12 +334,17 @@
       },
       "source": "model",
       "thought": "Garchomp at 8% with Life Orb recoil—any attack likely KOs it. Primarina takes EQ neutrally and Moonblast KOs back. Keep Kingambit healthy for their Gholdengo/Greninja. Remaining 2 opponents unknown from dragapult/gholdengo/tyranitar/greninja/lucario; watch for their Mega.",
-      "hidden_reasoning": "Garchomp at 8% will die to Life Orb recoil? It already took recoil. EQ kills my switch-in? Primarina resists EQ? No, Water/Fairy is neutral to Ground. Kingambit takes 2x. Primarina can tank EQ and Moonblast KOs. Switch Primarina.",
       "note": "",
       "tokens": 2248,
       "latency_ms": 2019,
       "cost_usd": 0.00027137,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2085,
+      "completion_tokens": 163,
+      "reasoning_tokens": 67,
+      "finish_reason": "stop",
+      "upstream": "Together"
     },
     {
       "turn": 3,
@@ -297,7 +357,6 @@
       },
       "source": "model",
       "thought": "29% MOVE: dracometeor, 22% SWITCH: dragapult, 20% SWITCH: tyranitar",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2155,
       "latency_ms": 522,
@@ -309,7 +368,12 @@
         "MOVE: swordsdance": 0.1054593368337993,
         "SWITCH: dragapult": 0.22325739121475818,
         "SWITCH: tyranitar": 0.19702395622614133
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2155,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -322,12 +386,17 @@
       },
       "source": "model",
       "thought": "Garchomp at 8% with Life Orb recoil—Moonblast KOs it. Primarina is my Garchomp/Tyranitar answer; keep Kingambit for their Gholdengo/Greninja. Their remaining 2 from dragapult/gholdengo/tyranitar/greninja/lucario. Watch for their Mega.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2372,
       "latency_ms": 1070,
       "cost_usd": 0.00024941,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2281,
+      "completion_tokens": 91,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop",
+      "upstream": "Together"
     },
     {
       "turn": 3,
@@ -340,7 +409,6 @@
       },
       "source": "model",
       "thought": "78% SWITCH: tyranitar, 22% SWITCH: dragapult",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1894,
       "latency_ms": 558,
@@ -348,7 +416,12 @@
       "probabilities": {
         "SWITCH: dragapult": 0.22270014914315836,
         "SWITCH: tyranitar": 0.7772998508568416
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1894,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -361,7 +434,6 @@
       },
       "source": "model",
       "thought": "46% MOVE: earthquake, 22% MOVE: stoneedge, 19% SWITCH: dragapult",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2191,
       "latency_ms": 560,
@@ -372,7 +444,12 @@
         "MOVE: sandstorm": 0.043141816132004435,
         "MOVE: stoneedge": 0.21909222034329404,
         "SWITCH: dragapult": 0.19334820583333867
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2191,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -385,12 +462,17 @@
       },
       "source": "model",
       "thought": "Primarina is my Tyranitar answer; Moonblast is 4x SE and should KO. Their last mon is from dragapult/gholdengo/greninja/lucario—Kingambit handles Gholdengo/Greninja; Primarina handles Dragapult with Moonblast. Watch for their Mega (likely Tyranitar or last mon). Keep Kingambit at full HP.",
-      "hidden_reasoning": "Moonblast KOs Tyranitar likely (4x weak, Primarina SpA 193).",
       "note": "",
       "tokens": 2523,
       "latency_ms": 1290,
       "cost_usd": 0.00027523,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2401,
+      "completion_tokens": 122,
+      "reasoning_tokens": 22,
+      "finish_reason": "stop",
+      "upstream": "Together"
     },
     {
       "turn": 5,
@@ -403,7 +485,6 @@
       },
       "source": "model",
       "thought": "43% MOVE: earthquake, 26% SWITCH: dragapult, 18% MOVE: stoneedge",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2268,
       "latency_ms": 449,
@@ -414,7 +495,12 @@
         "MOVE: sandstorm": 0.035250678874015506,
         "MOVE: stoneedge": 0.1790176973267483,
         "SWITCH: dragapult": 0.26046921267513845
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2268,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -427,12 +513,17 @@
       },
       "source": "model",
       "thought": "Moonblast KOs Tyranitar (28%, 4x SE). Their last mon from dragapult/gholdengo/greninja/lucario. Kingambit full HP handles Gholdengo/Greninja/Lucario; Primarina handles Dragapult. Primarina at 47%—sandstorm chips it. Watch for their Mega on last mon.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2589,
       "latency_ms": 1049,
       "cost_usd": 0.00027568,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2494,
+      "completion_tokens": 95,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop",
+      "upstream": "Together"
     },
     {
       "turn": 5,
@@ -445,7 +536,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -463,7 +553,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -481,7 +570,6 @@
       },
       "source": "model",
       "thought": "70% MOVE: suckerpunch, 20% MOVE: shadowball, 7% MOVE: uturn",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2485,
       "latency_ms": 476,
@@ -491,7 +579,12 @@
         "MOVE: shadowball": 0.20127404244109245,
         "MOVE: suckerpunch": 0.7025154574907346,
         "MOVE: uturn": 0.06534412228331579
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2485,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 6,
@@ -504,12 +597,17 @@
       },
       "source": "model",
       "thought": "Dragapult outspeeds Kingambit (70 vs 145+). Kowtow Cleave is SE with Supreme Overlord boost + blackglasses; should KO or nearly KO. Sucker Punch risky if Dragapult sets up. Kingambit is my last mon—play carefully, watch for its Mega (Dragapult can't mega? it could). Keep Sucker Punch as priority backup.",
-      "hidden_reasoning": "Dragapult faster; Kowtow Cleave hits hard (SE, Supreme Overlord +20%, blackglasses). Sucker Punch risky if it sets up. Kowtow Cleave likely KOs.",
       "note": "",
       "tokens": 2804,
       "latency_ms": 1521,
       "cost_usd": 0.00031775,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2659,
+      "completion_tokens": 145,
+      "reasoning_tokens": 42,
+      "finish_reason": "stop",
+      "upstream": "Together"
     }
   ]
 }

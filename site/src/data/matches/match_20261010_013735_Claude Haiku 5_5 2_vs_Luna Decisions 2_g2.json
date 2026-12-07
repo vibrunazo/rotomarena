@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c2",
   "date": "20261010",
+  "status": "rated",
+  "rules_hash": "42259c58175b284b945b241857e6fdb726347f261d09ed5b0d838e4d0344da65",
+  "tags": [],
   "players": [
     {
       "config_id": "claude_haiku_5_5",
@@ -165,6 +168,7 @@
     "|win|GPT-6 Luna Decisions",
     "|deinit"
   ],
+  "reasoning_traces": 10,
   "decisions": [
     {
       "turn": 0,
@@ -177,12 +181,16 @@
       },
       "source": "model",
       "thought": "Lead: 48% BRING: garchomp, 20% BRING: ninetalesalola, 19% BRING: rotomwash\nPick 2: 50% BRING: rotomwash, 19% BRING: gholdengo, 15% BRING: ninetalesalola\nPick 3: 86% BRING: gholdengo, 5% BRING: incineroar, 5% BRING: ninetalesalola",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 4376,
       "latency_ms": 1366,
       "cost_usd": 0.00043759999999999996,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 4376,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 0,
@@ -195,12 +203,16 @@
       },
       "source": "model",
       "thought": "Incineroar's Intimidate and Fake Out give a strong lead against their physical attackers. Gholdengo's special power covers Rotomwash and Ninetales-Alola, and Garchomp's Earthquake handles Scizor and Gholdengo-style Steel types.",
-      "hidden_reasoning": "I need to pick three Pokémon against their Garchomp, Rotom-Wash, Scizor, Incineroar, Gholdengo, and Ninetales-Alola. Incineroar looks like a strong lead with Intimidate, Fake Out, and Parting Shot, while Gholdengo could threaten Rotom-Wash with its special attacks, and I'm weighing Garchomp's matchup against their lineup too.\n\nI'm checking type matchups carefully: Scizor resists Dark but Kingambit's Iron Head is still fine against it, and I'm worried Ninetales-Alola's Ice Beam threatens my Garchomp if I bring it, though Archaludon's Steel/Dragon typing isn't weak to Ice so that's a safer option. I'm leaning toward Incineroar, Gholdengo, and a third pick, still working through whether Gholdengo's Shadow Ball actually beats Rotom-Wash given its Electric/Water typing.\n\nSettling on Incineroar, Garchomp, and Gholdengo as my team — Garchomp's Earthquake hits Scizor super effectively and their Incineroar isn't weak to Ground, so this trio covers the key threats well.\n\n",
       "note": "",
       "tokens": 3346,
       "latency_ms": 8609,
       "cost_usd": 0.0007702,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2257,
+      "completion_tokens": 1089,
+      "reasoning_tokens": 956,
+      "finish_reason": "stop"
     },
     {
       "turn": 1,
@@ -213,7 +225,6 @@
       },
       "source": "model",
       "thought": "97% MOVE: earthquake, 3% SWITCH: rotomwash, 0% MOVE: stoneedge",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1474,
       "latency_ms": 458,
@@ -225,7 +236,12 @@
         "MOVE: dragonclaw": 0.0,
         "SWITCH: rotomwash": 0.03,
         "SWITCH: gholdengo": 0.0
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1474,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -238,12 +254,16 @@
       },
       "source": "model",
       "thought": "The opposing Garchomp is faster than our Incineroar, so Fake Out is the best turn-1 play. It flinches Garchomp, which stops it from attacking this turn, and it deals chip damage.",
-      "hidden_reasoning": "Since Garchomp outspeeds my Incineroar, Fake Out is the ideal opener—it flinches them out of using Outrage or Earthquake this turn while chipping some damage. I'll go with Fake Out.\n\n",
       "note": "",
       "tokens": 2509,
       "latency_ms": 4069,
       "cost_usd": 0.0003573,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2243,
+      "completion_tokens": 266,
+      "reasoning_tokens": 167,
+      "finish_reason": "stop"
     },
     {
       "turn": 2,
@@ -256,7 +276,6 @@
       },
       "source": "model",
       "thought": "98% MOVE: earthquake, 1% MOVE: stoneedge, 1% SWITCH: rotomwash",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1532,
       "latency_ms": 400,
@@ -268,7 +287,12 @@
         "MOVE: dragonclaw": 0.0,
         "SWITCH: rotomwash": 0.01,
         "SWITCH: gholdengo": 0.0
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1532,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -281,12 +305,16 @@
       },
       "source": "model",
       "thought": "Flare Blitz is resisted by Dragon and gives recoil, plus Rough Skin punishes contact. Parting Shot drops the opposing Garchomp's Attack again and pivots Incineroar out for Gholdengo, a special attacker that Garchomp's physical attacks don't threaten much.",
-      "hidden_reasoning": "I'm weighing attack options against the weakened Garchomp, considering Flare Blitz's effectiveness given Fire's resistance to Dragon-types.\n\nParting Shot seems smarter—it cripples Garchomp's stats while letting me switch, and Gholdengo looks like a solid pivot since Steel/Ghost typing handles Garchomp reasonably well and its special attacks like Make It Rain stay strong regardless of the physical drop.\n\nActually Gholdengo switching in against their Garchomp works better since it's special-based and resists the physical Outrage/EQ threat, while Parting Shot would just drop Garchomp's attack further before the swap.\n\n",
       "note": "",
       "tokens": 3827,
       "latency_ms": 9701,
       "cost_usd": 0.0010015,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2280,
+      "completion_tokens": 1547,
+      "reasoning_tokens": 1414,
+      "finish_reason": "stop"
     },
     {
       "turn": 2,
@@ -299,12 +327,16 @@
       },
       "source": "model",
       "thought": "Incineroar must leave after Parting Shot, so this is a switch choice. Opposing Garchomp is at -2 Attack and -1 Special Attack, so its Earthquake is weak. Our Garchompite is faster and its Earthquake hits the Dragon/Ground target for strong damage, which should threaten a knockout.",
-      "hidden_reasoning": "With Incineroar forced out after Parting Shot, I need to decide between bringing in Garchomp or Gholdengo against their weakened Garchomp. I'm weighing whether our Garchomp's Earthquake would even be effective against their Dragon/Ground Garchomp given the stacked debuffs already in play.\n\nActually Earthquake against Dragon/Ground is neutral, not super effective, so the damage math is simpler than I thought. Still, switching to our Garchomp seems like a solid play.\n\n",
       "note": "",
       "tokens": 3271,
       "latency_ms": 6537,
       "cost_usd": 0.0006979,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2344,
+      "completion_tokens": 927,
+      "reasoning_tokens": 786,
+      "finish_reason": "stop"
     },
     {
       "turn": 3,
@@ -317,7 +349,6 @@
       },
       "source": "model",
       "thought": "35% MOVE: dragonclaw, 27% MOVE: earthquake, 22% SWITCH: rotomwash",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1720,
       "latency_ms": 466,
@@ -329,7 +360,12 @@
         "MOVE: dragonclaw": 0.35,
         "SWITCH: rotomwash": 0.22,
         "SWITCH: gholdengo": 0.08
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1720,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -342,12 +378,16 @@
       },
       "source": "model",
       "thought": "Outrage is super effective here, since Dragon hits their Dragon/Ground Garchomp for 2x with STAB. Their Attack is at -2, so their counterplay is weak, and our Garchomp should KO their 85% HP Garchomp before it can threaten us much.",
-      "hidden_reasoning": "Comparing speed and stat drops between the two Garchomps—ours is faster and the opponent's attack is lowered by two stages plus a special attack drop, which should reduce the damage they can deal back.\n\nChecking type matchups: Garchomp is Dragon/Ground, so Dragon-type moves like Outrage hit it for super-effective damage (2x from the Dragon part, neutral from the Ground part), while Ground moves like Earthquake are neutral against it. Their Earthquake is likely what's been hurting our team so far.\n\nRunning the numbers, Outrage from our Garchomp with 182 Atk against their reduced Defense should deal roughly 258 damage with STAB and the type bonus, which looks like a clean KO on their ~157 HP Garchomp. Since we're also faster, Outrage is the clear choice here despite the confusion risk after multiple turns.\n\n",
       "note": "",
       "tokens": 3601,
       "latency_ms": 7719,
       "cost_usd": 0.0008021,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2496,
+      "completion_tokens": 1105,
+      "reasoning_tokens": 984,
+      "finish_reason": "stop"
     },
     {
       "turn": 3,
@@ -360,7 +400,6 @@
       },
       "source": "model",
       "thought": "93% SWITCH: rotomwash, 7% SWITCH: gholdengo",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1659,
       "latency_ms": 396,
@@ -368,7 +407,12 @@
       "probabilities": {
         "SWITCH: rotomwash": 0.93,
         "SWITCH: gholdengo": 0.07
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1659,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -381,7 +425,6 @@
       },
       "source": "model",
       "thought": "79% MOVE: hydropump, 12% MOVE: voltswitch, 6% SWITCH: gholdengo",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1758,
       "latency_ms": 455,
@@ -392,7 +435,12 @@
         "MOVE: willowisp": 0.02,
         "MOVE: painsplit": 0.01,
         "SWITCH: gholdengo": 0.06
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1758,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -405,12 +453,16 @@
       },
       "source": "model",
       "thought": "Only one legal action is available: Outrage. It is super effective against Rotom-Wash's neutral-to-Dragon typing and Garchomp's Outrage should be the only attack option anyway.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2651,
       "latency_ms": 1681,
       "cost_usd": 0.0003027,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2557,
+      "completion_tokens": 94,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop"
     },
     {
       "turn": 4,
@@ -423,12 +475,16 @@
       },
       "source": "model",
       "thought": "Garchomp has fainted, so I must switch. Gholdengo has full HP, outspeeds Rotom-Wash (136 vs 86), and its Shadow Ball or Make It Rain should knock out the 42% Rotom before it can act. Incineroar at 40% HP would be a poor choice.",
-      "hidden_reasoning": "With Garchomp down, I need to pick between Incineroar at 40% and full-health Gholdengo. Gholdengo outspeeds Rotom-Wash and can hit it hard with Thunderbolt or Shadow Ball to finish it off at 42% HP.\n\nSwitching to Gholdengo seems fine overall.\n\n",
       "note": "",
       "tokens": 3502,
       "latency_ms": 5797,
       "cost_usd": 0.0006702,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2702,
+      "completion_tokens": 800,
+      "reasoning_tokens": 666,
+      "finish_reason": "stop"
     },
     {
       "turn": 5,
@@ -441,7 +497,6 @@
       },
       "source": "model",
       "thought": "53% MOVE: voltswitch, 25% MOVE: hydropump, 18% SWITCH: gholdengo",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1865,
       "latency_ms": 414,
@@ -452,7 +507,12 @@
         "MOVE: willowisp": 0.03,
         "MOVE: painsplit": 0.01,
         "SWITCH: gholdengo": 0.18
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1865,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -465,12 +525,16 @@
       },
       "source": "model",
       "thought": "Gholdengo outspeeds Rotom-Wash (136 vs 86), and Rotom-Wash is at only 42% HP. Shadow Ball with Gholdengo's 203 Sp. Atk and Life Orb should knock it out before it acts. Shadow Ball also avoids Make It Rain's self-drop.",
-      "hidden_reasoning": "Rotom-Wash is at 42% HP with Leftovers and Levitate, likely holding Hydro Pump. Gholdengo outspeeds it, and Make It Rain's Steel typing hits neutrally since Rotom-Wash is Electric/Water, so I'm checking if that's enough damage to close things out.\n\nRunning the numbers, Gholdengo's Life Orb-boosted Shadow Ball or Make It Rain should comfortably one-shot Rotom-Wash at 42% HP given its 203 Special Attack against Rotom's 107 Special Defense. Make It Rain does carry the downside of lowering my own Special Attack afterward, so I'm weighing that against Shadow Ball as the cleaner kill.\n\n",
       "note": "",
       "tokens": 3674,
       "latency_ms": 7130,
       "cost_usd": 0.0007314,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2764,
+      "completion_tokens": 910,
+      "reasoning_tokens": 769,
+      "finish_reason": "stop"
     },
     {
       "turn": 5,
@@ -483,14 +547,18 @@
       },
       "source": "model",
       "thought": "100% SWITCH: gholdengo",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
       "cost_usd": 0.0,
       "probabilities": {
         "SWITCH: gholdengo": 1.0
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 6,
@@ -503,7 +571,6 @@
       },
       "source": "model",
       "thought": "77% MOVE: shadowball, 19% MOVE: makeitrain, 3% MOVE: nastyplot",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1797,
       "latency_ms": 445,
@@ -513,7 +580,12 @@
         "MOVE: shadowball": 0.77,
         "MOVE: nastyplot": 0.03,
         "MOVE: focusblast": 0.01
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1797,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 6,
@@ -526,12 +598,16 @@
       },
       "source": "model",
       "thought": "Both Thunderbolt and Shadow Ball hit the opposing Steel/Ghost Gholdengo super effectively, but Thunderbolt has the higher base power (90 vs 80). Our Gholdengo is likely faster, so this should be a strong attack before it can retaliate. Make It Rain is only resisted by Steel, and Nasty Plot is blocked by Good as Gold.",
-      "hidden_reasoning": "I'm comparing our Gholdengo's speed and special attack against the opponent's, noting Good as Gold blocks status moves so I need to account for that when planning the matchup.\n\nChecking type effectiveness: Make It Rain is only neutral against their Steel/Ghost typing, but Shadow Ball and Thunderbolt both hit for 2x super effective damage. Thunderbolt edges out with 90 BP and strong coverage, so that's the move I'll go with against their Gholdengo.\n\n",
       "note": "",
       "tokens": 3689,
       "latency_ms": 6701,
       "cost_usd": 0.0007193,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2813,
+      "completion_tokens": 876,
+      "reasoning_tokens": 711,
+      "finish_reason": "stop"
     },
     {
       "turn": 6,
@@ -544,12 +620,16 @@
       },
       "source": "model",
       "thought": "Only one legal action is available: switching to Incineroar, which is forced since my Gholdengo fainted. Incineroar's Intimidate will also cut the opposing Gholdengo's attack on entry.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2887,
       "latency_ms": 1436,
       "cost_usd": 0.0003283,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2788,
+      "completion_tokens": 99,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop"
     },
     {
       "turn": 7,
@@ -562,7 +642,6 @@
       },
       "source": "model",
       "thought": "58% MOVE: shadowball, 21% MOVE: nastyplot, 11% MOVE: focusblast",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1786,
       "latency_ms": 399,
@@ -572,7 +651,12 @@
         "MOVE: shadowball": 0.58,
         "MOVE: nastyplot": 0.21,
         "MOVE: focusblast": 0.11
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1786,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 7,
@@ -585,12 +669,16 @@
       },
       "source": "parse_error",
       "thought": "",
-      "hidden_reasoning": "Incineroar is at 81/202 HP against Gholdengo at 90% health holding a Life Orb. Since Gholdengo is Steel/Ghost, Fire-type moves like Flare Blitz hit for double damage, making it a strong option despite the recoil.\n\nRunning the damage math, Flare Blitz with STAB and the Fire weakness looks like it should comfortably KO Gholdengo at its current HP, but speed matters — Gholdengo's base speed likely outpaces Incineroar, so it could strike first with Shadow Ball before I even get the chance to attack.\n\nFake Out won't work since Gholdengo is Steel/Ghost, immune to Normal moves. Gholdengo will likely outspeed and Shadow Ball first, so Protect just delays the inevitable, and Parting Shot fails outright since Good as Gold blocks status moves entirely.\n\nChecking speed tiers confirms Gholdengo outpaces Incineroar, so I'm estimating whether its Shadow Ball with Life Orb and high Special Attack would be enough to knock out Incineroar outright.\n\nIt easily would, so Flare Blitz is risky unless I protect first. Protecting lets me scout this turn while Incineroar still faces the same speed and power disadvantage next turn, so I'll go with Protect.\n\n",
       "note": "[PARSE ERROR] answer cut off at the 2048-token budget (missing <decision>...</decision> block). Default move played.\nRaw answer:\n",
       "tokens": 4827,
       "latency_ms": 12770,
       "cost_usd": 0.0013019,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2779,
+      "completion_tokens": 2048,
+      "reasoning_tokens": 2047,
+      "finish_reason": "length"
     },
     {
       "turn": 8,
@@ -603,7 +691,6 @@
       },
       "source": "model",
       "thought": "52% MOVE: shadowball, 43% MOVE: makeitrain, 4% MOVE: nastyplot",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1775,
       "latency_ms": 404,
@@ -613,7 +700,12 @@
         "MOVE: shadowball": 0.52,
         "MOVE: nastyplot": 0.04,
         "MOVE: focusblast": 0.01
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1775,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 8,
@@ -626,12 +718,16 @@
       },
       "source": "parse_error",
       "thought": "",
-      "hidden_reasoning": "With Incineroar at 19 HP against Gholdengo at 80%, I'm checking the type matchup: Gholdengo is Steel/Ghost, so Fire-type moves like Flare Blitz hit for super-effective damage, which is a solid option here despite Incineroar's low HP.\n\nThough speed matters here too - Gholdengo's base 84 speed edges out Incineroar's 80, meaning Gholdengo would move first and could knock out Incineroar with Shadow Ball before it even gets to attack, since Ghost is super effective against Dark types.\n\nShadow Ball resisted could still deal enough to finish off a weakened Incineroar at 19 HP, so Flare Blitz is risky if Gholdengo attacks first. Protect would dodge this turn's hit entirely, but it just delays the same speed problem next turn since Gholdengo still outpaces.\n\nParting Shot occurs to me too, but it's a special attacker so lowering Attack does nothing useful -- though it would let Incineroar switch out safely. The legal action list doesn't seem to offer a switch option though, which is strange since Parting Shot should trigger one.\n\nChecking Steel's type chart against Ghost: Steel doesn't resist Ghost, so Archaludon wouldn't gain anything defensively there. Kingambit, being Dark/Steel, would at least resist the Ghost-type damage if it came in.\n\n",
       "note": "[PARSE ERROR] answer cut off at the 2048-token budget (missing <decision>...</decision> block). Default move played.\nRaw answer:\n",
       "tokens": 4775,
       "latency_ms": 12503,
       "cost_usd": 0.0012967,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2727,
+      "completion_tokens": 2048,
+      "reasoning_tokens": 2048,
+      "finish_reason": "length"
     }
   ]
 }

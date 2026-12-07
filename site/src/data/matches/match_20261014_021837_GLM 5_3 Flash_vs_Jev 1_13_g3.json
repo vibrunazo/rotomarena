@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c5",
   "date": "20261014",
+  "status": "rated",
+  "rules_hash": "2242ef916d73a99e8ae697fe891ddf632ce90d73a0c13af96ba21618d0dc3a4d",
+  "tags": [],
   "players": [
     {
       "config_id": "glm_5_3_flash",
@@ -38,6 +41,27 @@
   "turns": 5,
   "duration_seconds": 23.78,
   "void_reason": null,
+  "seed": "sodium,322cd2ebbef903daab4cb7b4a4c10182",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,322cd2ebbef903daab4cb7b4a4c10182\"}",
+    ">player p1 {\"name\":\"GLM 5.3 Flash\",\"team\":\"Garchomp||Leftovers|RoughSkin|StealthRock,Earthquake,DragonClaw,Protect|Jolly|,28,4,,,30||||50|]Dragapult||FocusSash|Infiltrator|DragonDance,DragonDarts,PhantomForce,Protect|Jolly|,30,,4,,32||||50|]Kingambit||BlackGlasses|SupremeOverlord|SwordsDance,KowtowCleave,IronHead,SuckerPunch|Adamant|30,32,,,4,||||50|]Gholdengo||ShucaBerry|GoodasGold|MakeItRain,ShadowBall,NastyPlot,Recover|Timid|,,,30,4,32|N|||50|]Primarina||MysticWater|Torrent|Moonblast,SparklingAria,CalmMind,Protect|Modest|32,,,30,4,||||50|]Rotom|RotomWash|SitrusBerry|Levitate|VoltSwitch,HydroPump,WillOWisp,Protect|Modest|32,,,30,4,|N|||50|\"}",
+    ">player p2 {\"name\":\"Jev 1.13\",\"team\":\"Rotom|RotomWash|ChoiceScarf|Levitate|VoltSwitch,Thunderbolt,HydroPump,Trick|Timid|,,,32,2,32|N|||50|]Aegislash||FocusSash|StanceChange|KingsShield,ShadowBall,SwordsDance,SacredSword|Adamant|32,,2,,,32||||50|]Garchomp||LifeOrb|RoughSkin|Earthquake,SwordsDance,Flamethrower,StoneEdge|Jolly|,32,,,2,32||||50|]Corviknight||Leftovers|MirrorArmor|Defog,Roost,Tailwind,Uturn|Bold|32,,2,,,32||||50|]Dragapult||ExpertBelt|Infiltrator|ShadowBall,DragonDarts,Uturn,DragonDance|Timid|,,,32,2,32||||50|]Gholdengo||WiseGlasses|GoodasGold|Poltergeist,NastyPlot,ShadowBall,Trick|Timid|,,,32,2,32|N|||50|\"}",
+    ">p1 team 1, 5, 3",
+    ">p2 team 5, 3, 6",
+    ">p1 move dragonclaw",
+    ">p2 move dragondarts",
+    ">p2 switch 2",
+    ">p1 switch 2",
+    ">p2 move earthquake",
+    ">p1 switch 3",
+    ">p2 move earthquake",
+    ">p1 switch 3",
+    ">p1 move moonblast",
+    ">p2 move earthquake",
+    ">p1 switch 2",
+    ">p1 move dragonclaw",
+    ">p2 move earthquake"
+  ],
   "log": [
     "|init|battle",
     "|gametype|singles",
@@ -124,6 +148,7 @@
     "|",
     "|win|Jev 1.13"
   ],
+  "reasoning_traces": 6,
   "decisions": [
     {
       "turn": 0,
@@ -136,12 +161,16 @@
       },
       "source": "model",
       "thought": "Lead: 54% BRING: dragapult, 11% BRING: rotomwash, 11% BRING: aegislash\nPick 2: 31% BRING: garchomp, 26% BRING: gholdengo, 18% BRING: rotomwash\nPick 3: 36% BRING: gholdengo, 28% BRING: rotomwash, 27% BRING: aegislash",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 6490,
       "latency_ms": 1247,
       "cost_usd": 0.00027258,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 6490,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 0,
@@ -154,12 +183,17 @@
       },
       "source": "model",
       "thought": "Opponent has steel-heavy core (Aegislash, Corviknight, Gholdengo). Bring Garchomp (rocks, EQ) to pressure Steels, Primarina (Fairy hits Dragapult/Garchomp), Rotom-Wash for coverage/burns. Kingambit saved as late cleaner. Watch their Dragapult speed.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1897,
       "latency_ms": 2383,
       "cost_usd": 0.00022112,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1796,
+      "completion_tokens": 101,
+      "reasoning_tokens": 1,
+      "finish_reason": "stop",
+      "upstream": "Wafer"
     },
     {
       "turn": 1,
@@ -172,7 +206,6 @@
       },
       "source": "model",
       "thought": "51% MOVE: dragondarts, 20% MOVE: shadowball, 11% SWITCH: gholdengo",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2244,
       "latency_ms": 409,
@@ -184,7 +217,12 @@
         "MOVE: dragondance": 0.04,
         "SWITCH: garchomp": 0.1,
         "SWITCH: gholdengo": 0.11
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2244,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -197,12 +235,17 @@
       },
       "source": "model",
       "thought": "Their Dragapult likely outspeeds my Garchomp. Dragonclaw hits it SE; roughskin punishes contact. Plan: chip Pult, keep Garchomp healthy vs Steels, rocks later when safe. Primarina handles Pult/Garchomp; Kingambit late cleaner vs Steels.",
-      "hidden_reasoning": "Dragapult likely outspeeds; dragonclaw hits SE but Pult may be physical with Dragon Darts. Dragonclaw is fine.",
       "note": "",
       "tokens": 2028,
       "latency_ms": 2440,
       "cost_usd": 0.00034375,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1915,
+      "completion_tokens": 113,
+      "reasoning_tokens": 28,
+      "finish_reason": "stop",
+      "upstream": "Modal"
     },
     {
       "turn": 1,
@@ -215,7 +258,6 @@
       },
       "source": "model",
       "thought": "52% SWITCH: garchomp, 48% SWITCH: gholdengo",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2007,
       "latency_ms": 408,
@@ -223,7 +265,12 @@
       "probabilities": {
         "SWITCH: garchomp": 0.52,
         "SWITCH: gholdengo": 0.48
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2007,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -236,7 +283,6 @@
       },
       "source": "model",
       "thought": "69% MOVE: earthquake, 22% SWITCH: gholdengo, 3% MOVE: swordsdance",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2348,
       "latency_ms": 409,
@@ -247,7 +293,12 @@
         "MOVE: flamethrower": 0.03,
         "MOVE: stoneedge": 0.03,
         "SWITCH: gholdengo": 0.22
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2348,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -260,12 +311,17 @@
       },
       "source": "model",
       "thought": "My Garchomp nearly dead (29/183). Mirror match: their Garchomp may outspeed and EQ me. Switch to Primarina (resists nothing but takes EQ neutral, threatens Dragon Claw users with Moonblast). Save Garchomp for rocks/later chip. Kingambit late cleaner vs Steels. Their 3rd mon unknown: Rotom-W, Aegislash, Corv, or Gholdengo.",
-      "hidden_reasoning": "Garchomp at 29 HP, mirror match. Their Garchomp likely faster or EQ. Switch to Primarina? Primarina takes EQ hard? No, Water resists? No—Ground hits Water neutral. Primarina fine. But their Garchomp could Dragon Claw Primarina. Switching is safest; Garchomp nearly dead. Switch Primarina.",
       "note": "",
       "tokens": 2355,
       "latency_ms": 2455,
       "cost_usd": 0.00041975,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2165,
+      "completion_tokens": 190,
+      "reasoning_tokens": 73,
+      "finish_reason": "stop",
+      "upstream": "Modal"
     },
     {
       "turn": 3,
@@ -278,7 +334,6 @@
       },
       "source": "model",
       "thought": "66% MOVE: earthquake, 25% SWITCH: gholdengo, 5% MOVE: stoneedge",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2467,
       "latency_ms": 415,
@@ -289,7 +344,12 @@
         "MOVE: flamethrower": 0.01,
         "MOVE: stoneedge": 0.05,
         "SWITCH: gholdengo": 0.25
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2467,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -302,12 +362,17 @@
       },
       "source": "model",
       "thought": "Primarina at 19 HP dies to any EQ before moving—sac it or pivot. Switch Kingambit: takes EQ neutral, Sucker Punch punishes, threatens with Kowtow/Iron Head. Their Garchomp has Life Orb, revealed EQ only. Keep my Garchomp for rocks/later. Their 3rd mon unknown (Rotom-W, Aegislash, Corv, Gholdengo). Kingambit is my wincon vs Steels—preserve it.",
-      "hidden_reasoning": "Primarina at 19 HP, will die to EQ. Moonblast kills? Their Garchomp 90% with Life Orb. Moonblast SE from 193 SpA likely KOs. But Primarina is slower and dies to EQ first? EQ does ~? It already took 168 damage from EQ. Another EQ kills. So Primarina dies before moving. Better: switch to Kingambit (resists nothing? Kingambit takes EQ neutral, but Garchomp's EQ vs Kingambit... Dark/Steel neutral to Ground). Kingambit can Sucker Punch. Switch to Kingambit.",
       "note": "",
       "tokens": 2621,
       "latency_ms": 5423,
       "cost_usd": 0.0004817,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2368,
+      "completion_tokens": 253,
+      "reasoning_tokens": 114,
+      "finish_reason": "stop",
+      "upstream": "Modal"
     },
     {
       "turn": 3,
@@ -320,12 +385,17 @@
       },
       "source": "model",
       "thought": "Kingambit fainted to their Garchomp's EQ—lost my Steel cleaner. Both my remaining mons die to EQ; sac Primarina (19 HP, can't survive), keep Garchomp to possibly outspeed and Dragon Claw their Garchomp or get rocks up. Their 3rd mon unknown: Rotom-W, Aegislash, Corv, or Gholdengo. Their Garchomp: Life Orb, EQ only so far.",
-      "hidden_reasoning": "Kingambit fainted. Their Garchomp at 80%. My Primarina dies to EQ. Sac Primarina? Better: switch Garchomp? Garchomp also dies to EQ (29 HP). Primarina takes neutral EQ but at 19 HP dies. Either way a sac. Sac Primarina, keep Garchomp? Actually Garchomp is nearly dead anyway; keep Garchomp for rocks? Garchomp can't do much. Sac Primarina—no, Primarina could threaten with Moonblast if it survives... it won't. Sac Primarina, keep Garchomp to maybe rocks later? Garchomp at 29 dies to anything. Sac Garchomp instead? Primarina Moonblast could hit their Garchomp hard if it survives EQ—it won't at 19 HP. Either is a sac. Keep Garchomp? Garchomp outspeeds their Garchomp possibly and Dragon Claw does a lot. But 29 HP dies to EQ. Sac Primarina.",
       "note": "",
       "tokens": 2575,
       "latency_ms": 4463,
       "cost_usd": 0.00050245,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2243,
+      "completion_tokens": 332,
+      "reasoning_tokens": 188,
+      "finish_reason": "stop",
+      "upstream": "Modal"
     },
     {
       "turn": 4,
@@ -338,7 +408,6 @@
       },
       "source": "model",
       "thought": "60% MOVE: earthquake, 33% SWITCH: gholdengo, 3% MOVE: swordsdance",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2631,
       "latency_ms": 541,
@@ -349,7 +418,12 @@
         "MOVE: flamethrower": 0.01,
         "MOVE: stoneedge": 0.03,
         "SWITCH: gholdengo": 0.33
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2631,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -362,12 +436,17 @@
       },
       "source": "model",
       "thought": "Kingambit lost; only Garchomp (29HP) and Primarina (19HP) left. Their Garchomp: Life Orb, EQ only, outspeeds both. Moonblast is SE and may KO from 80%—try it; if it survives, I likely lose anyway. Their 3rd mon unknown (Rotom-W/Aegislash/Corv/Gholdengo). If Primarina dies, Garchomp must get rocks/Dragon Claw vs whatever comes.",
-      "hidden_reasoning": "Primarina 19 HP, dies to EQ. Moonblast does big damage though—SE, 193 SpA. Could KO? Their Garchomp at 80%, ~160 HP. Moonblast from Primarina: 95 BP SE, 193 SpA vs ~110 SpD — likely huge, maybe KO. Better to attack than sac. Moonblast.",
       "note": "",
       "tokens": 2646,
       "latency_ms": 3029,
       "cost_usd": 0.00046725,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2445,
+      "completion_tokens": 201,
+      "reasoning_tokens": 61,
+      "finish_reason": "stop",
+      "upstream": "Modal"
     },
     {
       "turn": 4,
@@ -380,7 +459,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -398,7 +476,6 @@
       },
       "source": "model",
       "thought": "66% MOVE: earthquake, 27% SWITCH: gholdengo, 4% MOVE: swordsdance",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2735,
       "latency_ms": 411,
@@ -409,7 +486,12 @@
         "MOVE: flamethrower": 0.01,
         "MOVE: stoneedge": 0.02,
         "SWITCH: gholdengo": 0.27
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2735,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -422,12 +504,17 @@
       },
       "source": "model",
       "thought": "Only Garchomp left (29HP) vs their Garchomp (70%, Life Orb, EQ). Dragon Claw is SE; try to KO or chip, then their 3rd mon (unknown: Rotom-W/Aegislash/Corv/Gholdengo) likely finishes me. Roughskin punishes contact. If I somehow survive, keep Dragon Claw/EQ pressure.",
-      "hidden_reasoning": "My Garchomp 29HP vs their Garchomp 70%. Dragon Claw SE: 80BP, ~2x on 70% of ~200HP — likely KO? 80*2*1.5? No STAB... 160BP effective, ~90-110 damage vs ~130-150 HP — not KO. They EQ first possibly. Speed race uncertain. Dragon Claw is best try; if I survive, chip. Actually EQ from them likely KOs me. Dragon Claw anyway.",
       "note": "",
       "tokens": 2706,
       "latency_ms": 3159,
       "cost_usd": 0.00047695,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2503,
+      "completion_tokens": 203,
+      "reasoning_tokens": 82,
+      "finish_reason": "stop",
+      "upstream": "Modal"
     }
   ]
 }

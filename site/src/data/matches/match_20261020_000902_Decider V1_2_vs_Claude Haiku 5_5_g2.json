@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c5",
   "date": "20261020",
+  "status": "rated",
+  "rules_hash": "2242ef916d73a99e8ae697fe891ddf632ce90d73a0c13af96ba21618d0dc3a4d",
+  "tags": [],
   "players": [
     {
       "config_id": "pplx_decider_v1_2",
@@ -38,6 +41,35 @@
   "turns": 8,
   "duration_seconds": 65.01,
   "void_reason": null,
+  "seed": "sodium,660ba8272186d2dfe18b91f62bf96698",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,660ba8272186d2dfe18b91f62bf96698\"}",
+    ">player p1 {\"name\":\"Decider V1.2\",\"team\":\"Tyranitar||Leftovers|SandStream|Earthquake,StealthRock,KnockOff,StoneEdge|Adamant|,32,,,2,32||||50|]Metagross||LifeOrb|ClearBody|MeteorMash,BulletPunch,IcePunch,ThunderPunch|Adamant|,32,,,2,32|N|||50|]Dragonite||ChoiceScarf|Multiscale|Outrage,ExtremeSpeed,Earthquake,AirSlash|Adamant|,32,,,2,32||||50|]Rotom|RotomWash|LightClay|Levitate|LightScreen,Reflect,VoltSwitch,WillOWisp|Calm|,,,32,2,32|N|||50|]Weavile||FocusSash|Pressure|Avalanche,NightSlash,IceShard,NastyPlot|Jolly|,32,,,2,32||||50|]Incineroar||ShedShell|Intimidate|Crunch,Roar,WillOWisp,FirePunch|Impish|32,,17,,17,||||50|\"}",
+    ">player p2 {\"name\":\"Claude Haiku 5.5\",\"team\":\"Incineroar||SitrusBerry|Intimidate|FakeOut,FlareBlitz,PartingShot,Protect|Adamant|32,32,,,2,||||50|]Garchomp||Garchompite|RoughSkin|DragonClaw,Earthquake,StoneEdge,SwordsDance|Jolly|2,32,,,,32||||50|]Kingambit||BlackGlasses|SupremeOverlord|KowtowCleave,SuckerPunch,SwordsDance,IronHead|Adamant|32,32,,,2,||||50|]Gholdengo||LifeOrb|GoodasGold|MakeItRain,ShadowBall,NastyPlot,Protect|Modest|2,,,32,,32|N|||50|]Sinistcha||Leftovers|Hospitality|MatchaGotcha,LifeDew,ShadowBall,Protect|Bold|32,,32,,2,|N|||50|]Corviknight||ShellBell|MirrorArmor|BraveBird,BodyPress,Roost,Uturn|Impish|32,2,32,,,||||50|\"}",
+    ">p1 team 1, 2, 3",
+    ">p2 team 1, 2, 4",
+    ">p1 move earthquake",
+    ">p2 move fakeout",
+    ">p1 move earthquake",
+    ">p2 move partingshot",
+    ">p2 switch 2",
+    ">p1 move stealthrock",
+    ">p2 move earthquake mega",
+    ">p1 switch 2",
+    ">p1 move icepunch",
+    ">p2 move earthquake",
+    ">p1 switch 3",
+    ">p1 move outrage",
+    ">p2 move stoneedge",
+    ">p2 switch 3",
+    ">p1 move outrage",
+    ">p2 move shadowball",
+    ">p1 move outrage",
+    ">p2 move shadowball",
+    ">p2 switch 2",
+    ">p1 move outrage",
+    ">p2 move flareblitz"
+  ],
   "log": [
     "|init|battle",
     "|gametype|singles",
@@ -173,6 +205,7 @@
     "|",
     "|win|Claude Haiku 5.5"
   ],
+  "reasoning_traces": 10,
   "decisions": [
     {
       "turn": 0,
@@ -185,12 +218,16 @@
       },
       "source": "model",
       "thought": "Lead: 33% BRING: tyranitar, 20% BRING: rotomwash, 14% BRING: weavile\nPick 2: 33% BRING: metagross, 27% BRING: dragonite, 17% BRING: rotomwash\nPick 3: 35% BRING: dragonite, 27% BRING: weavile, 25% BRING: rotomwash",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 5629,
       "latency_ms": 1542,
       "cost_usd": 0.00011258000000000001,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 5629,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 0,
@@ -203,12 +240,17 @@
       },
       "source": "model",
       "thought": "Plan: Lead Incineroar for Intimidate and Fake Out, with Garchomp (Mega) as the main physical sweeper and Gholdengo as the special attacker. Watch for Weavile's Ice moves and Tyranitar/Metagross, which threaten Garchomp. Gholdengo's Life Orb hits hard but it is fragile. Keep Incineroar's Parting Shot for pivoting. Opponent has Tyranitar, Metagross, Dragonite, Rotom-Wash, Weavile, Incineroar.",
-      "hidden_reasoning": "Looking at the opponent's lineup with Tyranitar, Metagross, Dragonite, Rotom-Wash, Weavile, and Incineroar, I'm weighing threats like Weavile's Ice coverage against Garchomp and Corviknight. I'm leaning toward Incineroar as a lead for Intimidate and Fake Out, Garchomp for its mega speed boost, and considering Kingambit's matchup against Dragonite.\n\n",
       "note": "",
       "tokens": 3251,
       "latency_ms": 4358,
       "cost_usd": 0.000585625,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2636,
+      "completion_tokens": 615,
+      "reasoning_tokens": 390,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 1,
@@ -221,7 +263,6 @@
       },
       "source": "model",
       "thought": "51% MOVE: earthquake, 25% MOVE: stealthrock, 12% MOVE: stoneedge",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1953,
       "latency_ms": 508,
@@ -233,7 +274,12 @@
         "MOVE: stoneedge": 0.11675475113382061,
         "SWITCH: metagross": 0.047033007852615445,
         "SWITCH: dragonite": 0.03616495085080626
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1953,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -246,12 +292,17 @@
       },
       "source": "model",
       "thought": "Turn 1: Fake Out is legal and flinches Tyranitar, so it cannot move this turn. Incineroar's Intimidate already dropped its Attack. Next, I want Garchomp (Mega) to handle Tyranitar with Earthquake, which is super effective. Watch for Weavile's Ice moves and Metagross, which threaten Garchomp. Keep Parting Shot for a pivot into Gholdengo or Garchomp. Sandstorm is up; Tyranitar's Sandstream is likely.",
-      "hidden_reasoning": "I'm checking the type matchup for Fake Out against Tyranitar, since Rock typing resists Normal moves at 0.5x effectiveness even though Dark doesn't resist it.\n\nThe flinch still locks Tyranitar out of acting this turn, which is the real value here over raw damage. Considering follow-ups like Flare Blitz or pivoting to Garchomp for the Ground-type advantage, but Fake Out remains the safest opening play, so I'll go with it.\n\n",
       "note": "",
       "tokens": 3711,
       "latency_ms": 4630,
       "cost_usd": 0.000615835,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3040,
+      "completion_tokens": 671,
+      "reasoning_tokens": 464,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 2,
@@ -264,7 +315,6 @@
       },
       "source": "model",
       "thought": "56% MOVE: earthquake, 20% MOVE: stealthrock, 13% MOVE: stoneedge",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2064,
       "latency_ms": 490,
@@ -276,7 +326,12 @@
         "MOVE: stoneedge": 0.1287948825415871,
         "SWITCH: metagross": 0.041570024766218454,
         "SWITCH: dragonite": 0.03412666061129716
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2064,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -289,12 +344,17 @@
       },
       "source": "model",
       "thought": "Plan: Use Parting Shot to lower Tyranitar's Atk and SpA, then bring in Garchomp (Mega) to handle Tyranitar with Earthquake, which is super effective. Garchomp outspeeds Tyranitar (169 vs 72-124). Watch for Weavile's Ice moves and Metagross, which threaten Garchomp. Keep Gholdengo for later. Sandstorm is up and Tyranitar has Leftovers. Incineroar's Flare Blitz is resisted by Tyranitar, so avoid it here.",
-      "hidden_reasoning": "Incineroar's Flare Blitz won't do much against Tyranitar's Rock typing, so I'm weighing a switch to Garchomp since Earthquake would hit Tyranitar hard.\n\nActually, Parting Shot seems better here—it drops Tyranitar's Atk and SpA another stage while bringing Garchomp in safely, since Garchomp outspeeds and resists Crunch neutrally. I'll go with Parting Shot.\n\n",
       "note": "",
       "tokens": 4103,
       "latency_ms": 5645,
       "cost_usd": 0.00057996,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3299,
+      "completion_tokens": 804,
+      "reasoning_tokens": 584,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 2,
@@ -307,12 +367,17 @@
       },
       "source": "model",
       "thought": "Turn 2: Tyranitar (Atk -2, SpA -1 after Intimidate+Parting Shot) has Leftovers and Earthquake. Opponent still has Metagross, Dragonite, Rotom-Wash, Weavile, Incineroar. Garchomp (Mega, Garchompite) outspeeds Tyranitar and its Earthquake is super effective on Tyranitar; Garchomp Mega should come in and hit Tyranitar. Watch Weavile Ice moves and Metagross threatening Garchomp. Gholdengo held for special attacks later. Avoid Flare Blitz into Tyranitar.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 3705,
       "latency_ms": 2154,
       "cost_usd": 0.00030592,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3457,
+      "completion_tokens": 248,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 3,
@@ -325,7 +390,6 @@
       },
       "source": "model",
       "thought": "36% MOVE: stealthrock, 17% SWITCH: metagross, 16% MOVE: knockoff",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2344,
       "latency_ms": 519,
@@ -337,7 +401,12 @@
         "MOVE: stoneedge": 0.03218702248590627,
         "SWITCH: metagross": 0.17447771929246647,
         "SWITCH: dragonite": 0.127321630373402
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2344,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -350,12 +419,17 @@
       },
       "source": "model",
       "thought": "Plan: Mega Garchomp (Sand Force in sandstorm) Earthquakes Tyranitar, which is super effective and likely a KO. Tyranitar's Atk and SpA are already lowered. Next, watch for Weavile's Ice moves and Metagross, which threaten Garchomp. Keep Gholdengo for special attacks. Incineroar has Parting Shot for pivoting; its Sitrus Berry is used up. Opponent still has Metagross, Dragonite, Rotom-Wash, Weavile, Incineroar. Tyranitar has Leftovers and Earthquake.",
-      "hidden_reasoning": "Garchomp is at full HP, facing a weakened Tyranitar with lowered attack. Mega Garchomp's Sand Force boosts its ground-type Earthquake in the sandstorm, and I'm checking if that hit likely secures the knockout given Tyranitar's remaining HP and defense.\n\n",
       "note": "",
       "tokens": 4438,
       "latency_ms": 4963,
       "cost_usd": 0.000478095,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3946,
+      "completion_tokens": 492,
+      "reasoning_tokens": 250,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 3,
@@ -368,7 +442,6 @@
       },
       "source": "model",
       "thought": "50% SWITCH: metagross, 50% SWITCH: dragonite",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2054,
       "latency_ms": 496,
@@ -376,7 +449,12 @@
       "probabilities": {
         "SWITCH: metagross": 0.5023727238883045,
         "SWITCH: dragonite": 0.4976272761116955
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2054,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -389,7 +467,6 @@
       },
       "source": "model",
       "thought": "76% MOVE: icepunch, 11% MOVE: meteormash, 10% SWITCH: dragonite",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2379,
       "latency_ms": 602,
@@ -400,7 +477,12 @@
         "MOVE: icepunch": 0.7567663584426155,
         "MOVE: thunderpunch": 0.0077687065428198145,
         "SWITCH: dragonite": 0.09543851213385285
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2379,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -413,12 +495,17 @@
       },
       "source": "model",
       "thought": "Tyranitar is down. Garchomp (Mega, 158 Spe) outspeeds everything except possibly a faster Weavile (130-194 Spe). Metagross is now active; Earthquake is super effective on it. Metagross's known threats are Meteor Mash/Ice Punch-type moves, so watch for Ice moves from Weavile. Remaining opponent: Metagross (active), plus one of Dragonite, Rotom-Wash, Weavile, Incineroar. Gholdengo and Incineroar (65% HP, Parting Shot) are backup pivots.",
-      "hidden_reasoning": "Metagross is Steel/Psychic, so Earthquake hits for super effective damage, and Garchomp outspeeds it easily. With STAB, sandstorm boost, and my high Attack stat, Earthquake should deal massive damage despite the risk of Clear Body, Light Metal, or a Meteor Mash counter.\n\n",
       "note": "",
       "tokens": 4360,
       "latency_ms": 3353,
       "cost_usd": 0.000586535,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3951,
+      "completion_tokens": 409,
+      "reasoning_tokens": 184,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 4,
@@ -431,7 +518,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -449,7 +535,6 @@
       },
       "source": "model",
       "thought": "49% MOVE: outrage, 38% MOVE: extremespeed, 11% MOVE: earthquake",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2358,
       "latency_ms": 522,
@@ -459,7 +544,12 @@
         "MOVE: extremespeed": 0.38435823697757443,
         "MOVE: earthquake": 0.10529432101254897,
         "MOVE: airslash": 0.022982026256919988
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2358,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -472,12 +562,17 @@
       },
       "source": "model",
       "thought": "Tyranitar and Metagross are down. Garchomp Mega (158 Spe) outspeeds the remaining threats except a fast Weavile. Dragonite is likely Multiscale, which halves damage at full HP, so Stone Edge (Rock is 2x on Dragonite/Flying, boosted 1.3x by Sand Force) is my strongest hit. Remaining opponent: Dragonite (active), plus Rotom-Wash, Weavile, and Incineroar, one of which is still unrevealed. Keep Gholdengo for Weavile or Rotom-Wash and Incineroar as a Parting Shot pivot.",
-      "hidden_reasoning": "I'm weighing attack options against Dragonite's potential multiscale at full HP—Stone Edge looks strong with Sand Force's boost, while I'm checking whether Dragon-type moves are even effective against its Dragon/Flying typing.\n\n",
       "note": "",
       "tokens": 4807,
       "latency_ms": 4841,
       "cost_usd": 0.000552075,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 4149,
+      "completion_tokens": 658,
+      "reasoning_tokens": 412,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 5,
@@ -490,12 +585,17 @@
       },
       "source": "model",
       "thought": "Garchomp is down. Opponent has Dragonite (Outrage, likely Multiscale, at full HP) active. Remaining opponent: Rotom-Wash, Weavile, and possibly Incineroar, with Weavile's Ice moves a threat. Gholdengo (100%, Life Orb) is my healthiest attacker; Shadow Ball is neutral on Dragonite. Incineroar (65%) is a Parting Shot pivot to save for later. Expect Outrage, which confuses Dragonite after use.",
-      "hidden_reasoning": "With Dragonite at full health and likely holding multiscale, I'm weighing Incineroar versus Gholdengo as the response, noting Gholdengo's Make It Rain wouldn't be very effective against a Dragon-type like Dragonite.\n\nConsidering Incineroar in, since Intimidate drops Dragonite's attack and Incineroar could tank an Outrage before potentially Parting Shot into a fresh Gholdengo with Life Orb and Nasty Plot. I'm estimating Outrage would do heavy but possibly non-lethal damage to Incineroar's 132 HP, while Gholdengo at full health could absorb a hit better.\n\nActually, leaning toward Gholdengo as the direct switch since its Shadow Ball with Life Orb punishes Dragonite more meaningfully than Incineroar's weakened Flare Blitz against Multiscale, even with the halved first hit.\n\n",
       "note": "",
       "tokens": 5047,
       "latency_ms": 9673,
       "cost_usd": 0.000778395,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3867,
+      "completion_tokens": 1180,
+      "reasoning_tokens": 971,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 6,
@@ -508,7 +608,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -526,12 +625,17 @@
       },
       "source": "model",
       "thought": "Gholdengo (100%, Life Orb, 136 Spe) is active against a full-HP Dragonite that used Outrage last turn. Outrage may lock it in, and it will confuse itself afterward. Dragonite may have Multiscale, which halves damage at full HP. Make It Rain drops my SpA by 2, so I'm using Shadow Ball to keep damage up. Incineroar (65%, Parting Shot) and Garchomp (fainted) are my remaining reserves. Rotom-Wash and Weavile remain unseen threats; Weavile's Ice moves threaten Gholdengo.",
-      "hidden_reasoning": "I'm checking the matchup: Gholdengo at full health against Dragonite, which just used Outrage and will be locked/confused next turn. I'm calculating whether Make It Rain's Steel-type damage is resisted by Dragonite's Dragon/Flying typing, and factoring in whether Multiscale is still halving the damage.\n\nSo Dragonite will be forced into Outrage again and end up confused afterward. Weighing Shadow Ball against Make It Rain, I'm leaning toward Shadow Ball since it preserves my SpA boost, though Make It Rain hits harder especially since Multiscale only halves the first hit at full HP.\n\n",
       "note": "",
       "tokens": 5403,
       "latency_ms": 9052,
       "cost_usd": 0.000845095,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 4146,
+      "completion_tokens": 1257,
+      "reasoning_tokens": 1022,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 7,
@@ -544,7 +648,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -562,12 +665,17 @@
       },
       "source": "model",
       "thought": "Gholdengo (78/164, Life Orb) is active against Dragonite at about 69%. Dragonite used Outrage and is likely confused. Its possible Multiscale only matters at full HP, so it no longer applies. Shadow Ball keeps my SpA intact. Make It Rain would drop SpA by 2. Dragonite's Outrage is resisted by Steel, so Gholdengo can take hits. Incineroar (65%, Parting Shot, Fake Out) is my reserve. Rotom-Wash and Weavile are still unseen; Weavile's Ice moves threaten Gholdengo.",
-      "hidden_reasoning": "With Gholdengo at 78/164 and Dragonite at 69% HP, Dragonite's confusion from its recent Outrage use means it might hurt itself instead of attacking, so I'm checking what happens if Gholdengo lands Shadow Ball on it.\n\nMake It Rain would hit harder but drops Gholdengo's SpA afterward, which isn't worth it against a neutral Steel matchup. Shadow Ball is the safer, more consistent choice here, so I'll stick with that.\n\n",
       "note": "",
       "tokens": 5325,
       "latency_ms": 7737,
       "cost_usd": 0.000751105,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 4274,
+      "completion_tokens": 1051,
+      "reasoning_tokens": 815,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 7,
@@ -580,7 +688,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -598,7 +705,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -616,12 +722,17 @@
       },
       "source": "model",
       "thought": "Gholdengo and Garchomp are down. Incineroar (132/202, Sitrus Berry used) is my last Pokemon. Dragonite is at 4% and has Atk -1 and SpD -1. Its ability is Innerfocus or Multiscale, and Multiscale does not apply below full HP. Flare Blitz is not very effective but will still KO it. Remaining unseen opponents: Rotom-Wash (Levitate) and Weavile (Ice moves, fast). Incineroar should keep Parting Shot for a pivot later, and Intimidate helps against physical attackers.",
-      "hidden_reasoning": "Dragonite is at 4% HP with stat drops and possibly still confused, but since it outspeeds Incineroar it'll act first even if locked into Outrage. Since Dragonite is Dragon/Flying, Flare Blitz only does resisted damage, but at 4% HP that's still enough to finish it off regardless.\n\n",
       "note": "",
       "tokens": 4991,
       "latency_ms": 8060,
       "cost_usd": 0.000495645,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 4469,
+      "completion_tokens": 522,
+      "reasoning_tokens": 292,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     }
   ]
 }

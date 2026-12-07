@@ -4,6 +4,11 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c5",
   "date": "20261019",
+  "status": "rated",
+  "rules_hash": "2242ef916d73a99e8ae697fe891ddf632ce90d73a0c13af96ba21618d0dc3a4d",
+  "tags": [
+    "batch:glm_5_3"
+  ],
   "players": [
     {
       "config_id": "glm_5_3_flash",
@@ -38,6 +43,24 @@
   "turns": 4,
   "duration_seconds": 2613.83,
   "void_reason": null,
+  "seed": "sodium,27f4b6cf0adc9fb0d6e58c8d1c92020d",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,27f4b6cf0adc9fb0d6e58c8d1c92020d\"}",
+    ">player p1 {\"name\":\"GLM 5.3 Flash\",\"team\":\"Garchomp||LifeOrb|RoughSkin|SwordsDance,Earthquake,ScaleShot,FireFang|Jolly|,32,,,2,32||||50|]Dragapult||FocusSash|Infiltrator|DragonDarts,Uturn,WillOWisp,Thunderbolt|Jolly|,32,,2,,32||||50|]Kingambit||BlackGlasses|SupremeOverlord|SwordsDance,SuckerPunch,KowtowCleave,IronHead|Adamant|32,32,,,2,||||50|]Gholdengo||Leftovers|GoodasGold|NastyPlot,MakeItRain,ShadowBall,Recover|Timid|2,,,32,,32|N|||50|]Primarina||MysticWater|Torrent|CalmMind,Moonblast,SparklingAria,Protect|Modest|32,,,32,2,||||50|]Arcanine||LumBerry|Intimidate|FlareBlitz,ExtremeSpeed,WillOWisp,MorningSun|Jolly|32,32,,,,2||||50|\"}",
+    ">player p2 {\"name\":\"GLM 5.3\",\"team\":\"Dragonite||Dragoninite|Multiscale|DragonDance,Outrage,Earthquake,ExtremeSpeed|Adamant|32,32,,,,2||||50|]Gholdengo||Leftovers|GoodasGold|NastyPlot,MakeItRain,ShadowBall,Recover|Modest|32,,,32,2,|N|||50|]Rotom|RotomWash|SitrusBerry|Levitate|HydroPump,VoltSwitch,WillOWisp,Protect|Bold|32,,32,,2,|N|||50|]Garchomp||FocusSash|RoughSkin|StealthRock,Earthquake,DragonClaw,ScaleShot|Jolly|2,32,,,,32||||50|]Mimikyu||LifeOrb|Disguise|SwordsDance,PlayRough,ShadowSneak,ShadowClaw|Jolly|2,32,,,,32||||50|]Sylveon||FairyFeather|Pixilate|HyperVoice,Moonblast,Wish,Protect|Calm|32,,2,,32,||||50|\"}",
+    ">p1 team 1, 5, 4",
+    ">p2 team 5, 1, 2",
+    ">p1 move earthquake",
+    ">p2 move swordsdance",
+    ">p1 move earthquake",
+    ">p2 move playrough",
+    ">p2 switch 3",
+    ">p1 move earthquake",
+    ">p2 move makeitrain",
+    ">p2 switch 2",
+    ">p1 move scaleshot",
+    ">p2 move outrage mega"
+  ],
   "log": [
     "|init|battle",
     "|gametype|singles",
@@ -126,6 +149,7 @@
     "|",
     "|win|GLM 5.3 Flash"
   ],
+  "reasoning_traces": 10,
   "decisions": [
     {
       "turn": 0,
@@ -138,12 +162,17 @@
       },
       "source": "model",
       "thought": "Opponent has Dragonite (likely Multiscale), Gholdengo, Rotom-W, Garchomp, Mimikyu, Sylveon. Bring Garchomp lead (Life Orb EQ pressure), Primarina (checks Dragons/Sylveon), Gholdengo (blocks status, beats Rotom/Mimikyu). Kingambit left out—Sylveon resists it. Watch for Mimikyu disguise; break it with Scaleshot multi-hit.",
-      "hidden_reasoning": "Pick team: Garchomp lead, Gholdengo, Kingambit? Mimikyu/Sylveon threaten; Primarina good vs Sylveon/Dragonite. Bring Garchomp, Primarina, Kingambit? Gholdengo blocks status. I'll take Garchomp, Primarina, Gholdengo.",
       "note": "",
       "tokens": 1988,
       "latency_ms": 2378,
       "cost_usd": 0.000291624,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1790,
+      "completion_tokens": 198,
+      "reasoning_tokens": 72,
+      "finish_reason": "stop",
+      "upstream": "InferenceNet"
     },
     {
       "turn": 0,
@@ -156,12 +185,17 @@
       },
       "source": "model",
       "thought": "Plan: Mimikyu leads—Disguise gives free Swords Dance, outspeeds their Gholdengo/Kingambit, hits Dragapult hard. Dragonite Multiscale + Dragon Dance as late sweeper with Extremespeed for Dragapult. Gholdengo handles Kingambit/Primarina. Watch their Arcanine Intimidate and Kingambit Sucker Punch mind games.",
-      "hidden_reasoning": "Bring mimikyu, gholdengo, dragonite? Mimikyu SD beats dragapult/gholdengo. Dragonite DD sweeper. Gholdengo special wall. Bring mimikyu, dragonite, gholdengo.",
       "note": "",
       "tokens": 1954,
       "latency_ms": 455101,
       "cost_usd": 0.00100466,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1796,
+      "completion_tokens": 158,
+      "reasoning_tokens": 48,
+      "finish_reason": "stop",
+      "upstream": "DeepInfra"
     },
     {
       "turn": 1,
@@ -174,12 +208,17 @@
       },
       "source": "model",
       "thought": "Mimikyu lead with Disguise. Break it with Earthquake (immune to Scaleshot). Mimikyu likely Shadow Sneak/Play Rough — Roughskin punishes contact. Then SD next turn and EQ again. Keep Garchomp healthy vs their Garchomp/Dragonite; Primarina handles Sylveon/Dragons, Gholdengo blocks status.",
-      "hidden_reasoning": "Mimikyu disguise blocks first hit. Earthquake breaks disguise (1/8). Then Mimikyu likely attacks. Better: Earthquake to break disguise, then SD later? Or SD while disguise blocks? SD is safe-ish but Mimikyu attacks. Earthquake breaks disguise and deals chip.",
       "note": "",
       "tokens": 2066,
       "latency_ms": 2047,
       "cost_usd": 0.00021395,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1909,
+      "completion_tokens": 157,
+      "reasoning_tokens": 62,
+      "finish_reason": "stop",
+      "upstream": "Wafer"
     },
     {
       "turn": 1,
@@ -192,12 +231,17 @@
       },
       "source": "model",
       "thought": "Plan: Swords Dance behind Disguise (blocks first hit regardless of speed). Then +2 Play Rough OHKOs Garchomp. If they switch to Kingambit, +2 Play Rough hurts it too; beware Sucker Punch vs Shadow Sneak. Dragonite saved as late sweeper, Gholdengo for Kingambit/Primarina.",
-      "hidden_reasoning": "Play Rough is risky if Garchomp outspeeds and hits hard (Outrage/Scale Shot). But Disguise blocks first hit anyway. Swords Dance behind Disguise is the plan; even if outsped, disguise blocks. SD then Play Rough +2 kills Garchomp.",
       "note": "",
       "tokens": 2082,
       "latency_ms": 214419,
       "cost_usd": 0.00108628,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1930,
+      "completion_tokens": 152,
+      "reasoning_tokens": 60,
+      "finish_reason": "stop",
+      "upstream": "DeepInfra"
     },
     {
       "turn": 2,
@@ -210,12 +254,17 @@
       },
       "source": "model",
       "thought": "Mimikyu disguise broken, at 87% with +2 Atk. EQ should KO it now (LO-boosted, disguise gone). Watch for Shadow Sneak priority — Garchomp at 90% could die to +2 Shadow Sneak if EQ doesn't KO, but likely does. Then keep Garchomp for their Garchomp/Dragonite; Primarina handles Sylveon, Gholdengo blocks status.",
-      "hidden_reasoning": "Mimikyu at +2, disguise broken. EQ kills? Mimikyu 87%, EQ from LO Garchomp likely OHKOes even with disguise gone. But +2 Shadow Sneak priority threatens. EQ now is safest.",
       "note": "",
       "tokens": 2266,
       "latency_ms": 1735,
       "cost_usd": 0.00023026,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2108,
+      "completion_tokens": 158,
+      "reasoning_tokens": 50,
+      "finish_reason": "stop",
+      "upstream": "Wafer"
     },
     {
       "turn": 2,
@@ -228,12 +277,17 @@
       },
       "source": "model",
       "thought": "+2 Play Rough OHKOs Garchomp (Life Orb, 90%). If they switch to Kingambit, +2 Play Rough still hits hard; beware Sucker Punch. Dragonite saved as Multiscale sweeper, Gholdengo for Kingambit/Primarina. Opponent's Garchomp has EQ only revealed so far.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2249,
       "latency_ms": 395701,
       "cost_usd": 0.00084762,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2157,
+      "completion_tokens": 92,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop",
+      "upstream": "DeepInfra"
     },
     {
       "turn": 2,
@@ -246,12 +300,17 @@
       },
       "source": "model",
       "thought": "Mimikyu died to EQ (Disguise only blocks one hit). Garchomp is Life Orb, 80%, only EQ revealed. Send Gholdengo: Make It Rain should OHKO Garchomp. Dragonite saved as Multiscale late sweeper; beware their possible Dragapult/Kingambit. Watch Kingambit Sucker Punch mind games later.",
-      "hidden_reasoning": "Gholdengo resists EQ, immune to nothing... Garchomp EQ neutral vs Gholdengo. Dragonite Multiscale tanks EQ, can DD. Gholdengo better vs Garchomp? Make It Rain OHKOs? Garchomp 80%, likely yes. But Garchomp may be faster... Gholdengo slower probably. Garchomp EQ ~30-40% to Gholdengo. Make It Rain OHKOs Garchomp (203 SpA vs 103-161 Def). Bring Gholdengo.",
       "note": "",
       "tokens": 2266,
       "latency_ms": 334861,
       "cost_usd": 0.00125262,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2058,
+      "completion_tokens": 208,
+      "reasoning_tokens": 110,
+      "finish_reason": "stop",
+      "upstream": "DeepInfra"
     },
     {
       "turn": 3,
@@ -264,12 +323,17 @@
       },
       "source": "model",
       "thought": "Mimikyu KO'd. Their Gholdengo in; my Garchomp outspeeds and EQ is 2x on it—likely big chunk or KO. Their last slot from Dragonite/Rotom-W/Garchomp/Sylveon. Keep Garchomp healthy vs their Garchomp/Dragonite; Primarina handles Sylveon, my Gholdengo blocks status and beats Rotom. Watch for their Gholdengo's Shadow Ball/Make It Rain.",
-      "hidden_reasoning": "Gholdengo immune to status; EQ hits it hard (2x). Garchomp EQ likely big damage. Stay in, EQ.",
       "note": "",
       "tokens": 2474,
       "latency_ms": 1834,
       "cost_usd": 0.00024318,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2328,
+      "completion_tokens": 146,
+      "reasoning_tokens": 29,
+      "finish_reason": "stop",
+      "upstream": "Wafer"
     },
     {
       "turn": 3,
@@ -282,12 +346,17 @@
       },
       "source": "model",
       "thought": "Gholdengo in vs Life Orb Garchomp (80%). Make It Rain should KO it now—don't let it chip me. After SpA drop, Gholdengo weaker; Dragonite (Multiscale, full) saved as late sweeper vs Dragapult/Kingambit. Beware Kingambit Sucker Punch and their possible Gholdengo mirror.",
-      "hidden_reasoning": "Make It Rain OHKOs Garchomp likely (80% HP, SpA 203 vs Garchomp). Do it.",
       "note": "",
       "tokens": 2367,
       "latency_ms": 516347,
       "cost_usd": 0.00088735,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2244,
+      "completion_tokens": 123,
+      "reasoning_tokens": 27,
+      "finish_reason": "stop",
+      "upstream": "DeepInfra"
     },
     {
       "turn": 3,
@@ -300,7 +369,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -318,12 +386,17 @@
       },
       "source": "model",
       "thought": "Dragonite likely Multiscale—first hit halved. Scaleshot multi-hit breaks it and is 2x; EQ immune. Garchomp 70%, watch Dragonite's Extreme Speed priority. Keep Garchomp for their Garchomp; Primarina handles Sylveon/Dragons, Gholdengo blocks status. Their last two unseen: Rotom-W, Sylveon.",
-      "hidden_reasoning": "Dragonite Multiscale halves damage. Scaleshot 25 BP multi-hit won't break Multiscale well. Fire Fang weak. Best: Swords Dance? Dragonite could hit hard. Scaleshot breaks Multiscale first hit, then hits. Actually Scaleshot 2-5 hits, first breaks Multiscale. But Dragonite may be physical with E-speed. Garchomp at 70%. Scaleshot is safest damage; EQ immune. Go Scaleshot.",
       "note": "",
       "tokens": 2678,
       "latency_ms": 2195,
       "cost_usd": 0.00027655,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2477,
+      "completion_tokens": 201,
+      "reasoning_tokens": 101,
+      "finish_reason": "stop",
+      "upstream": "Wafer"
     },
     {
       "turn": 4,
@@ -336,12 +409,17 @@
       },
       "source": "model",
       "thought": "Dragonite in at full HP (Multiscale halves Garchomp EQ). Mega Evolve now for speed and power; Outrage OHKOs Garchomp (70%). Expect them to bring Kingambit or Dragapult next—beware Kingambit Sucker Punch and Fairy resistance to Outrage lock. If locked into Outrage vs Fairy (Primarina), I'm in trouble; hope they don't bring it.",
-      "hidden_reasoning": "Multiscale halves EQ; Mega Dragonite outrages to KO Garchomp. Mega first turn for speed. Outrage OHKOs Garchomp.",
       "note": "",
       "tokens": 2533,
       "latency_ms": 697373,
       "cost_usd": 0.00127944,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2392,
+      "completion_tokens": 141,
+      "reasoning_tokens": 32,
+      "finish_reason": "stop",
+      "upstream": "DeepInfra"
     }
   ]
 }

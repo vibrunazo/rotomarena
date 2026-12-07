@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c5",
   "date": "20261014",
+  "status": "rated",
+  "rules_hash": "2242ef916d73a99e8ae697fe891ddf632ce90d73a0c13af96ba21618d0dc3a4d",
+  "tags": [],
   "players": [
     {
       "config_id": "glm_5_3_flash",
@@ -38,6 +41,36 @@
   "turns": 9,
   "duration_seconds": 32.54,
   "void_reason": null,
+  "seed": "sodium,fbcf2b485fa53714004c4aeaf727cd6f",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,fbcf2b485fa53714004c4aeaf727cd6f\"}",
+    ">player p1 {\"name\":\"GLM 5.3 Flash\",\"team\":\"Garchomp||Leftovers|RoughSkin|StealthRock,Earthquake,DragonClaw,Protect|Jolly|,28,4,,,30||||50|]Dragapult||FocusSash|Infiltrator|DragonDance,DragonDarts,PhantomForce,Protect|Jolly|,30,,4,,32||||50|]Kingambit||BlackGlasses|SupremeOverlord|SwordsDance,KowtowCleave,IronHead,SuckerPunch|Adamant|30,32,,,4,||||50|]Gholdengo||ShucaBerry|GoodasGold|MakeItRain,ShadowBall,NastyPlot,Recover|Timid|,,,30,4,32|N|||50|]Primarina||MysticWater|Torrent|Moonblast,SparklingAria,CalmMind,Protect|Modest|32,,,30,4,||||50|]Rotom|RotomWash|SitrusBerry|Levitate|VoltSwitch,HydroPump,WillOWisp,Protect|Modest|32,,,30,4,|N|||50|\"}",
+    ">player p2 {\"name\":\"Drex v1.5\",\"team\":\"Garchomp||LifeOrb|RoughSkin|Earthquake,DragonTail,StealthRock,StoneEdge|Jolly|32,32,,,2,||||50|]Dragapult||ChoiceScarf|Infiltrator|Uturn,DragonTail,ShadowBall,WillOWisp|Jolly|,32,,,2,32||||50|]Hydreigon||FocusSash|Levitate|Uturn,DragonTail,Earthquake,StealthRock|Jolly|,,,32,2,32||||50|]Kommo-o||Leftovers|Overcoat|Earthquake,DragonTail,StealthRock,FocusBlast|Jolly|32,32,,,2,||||50|]Gyarados||SitrusBerry|Intimidate|Earthquake,DragonTail,StoneEdge,Crunch|Jolly|,32,,,2,32||||50|]Sylveon||SilkScarf|CuteCharm|Moonblast,Protect,ShadowBall,LightScreen|Jolly|32,,,32,2,||||50|\"}",
+    ">p1 team 1, 4, 5",
+    ">p2 team 1, 3, 2",
+    ">p1 move stealthrock",
+    ">p2 move stealthrock",
+    ">p1 move earthquake",
+    ">p2 move earthquake",
+    ">p1 move earthquake",
+    ">p2 switch 2",
+    ">p1 move dragonclaw",
+    ">p2 move dragontail",
+    ">p2 switch 3",
+    ">p1 move moonblast",
+    ">p2 move shadowball",
+    ">p2 switch 2",
+    ">p1 move moonblast",
+    ">p2 move earthquake",
+    ">p1 switch 2",
+    ">p1 move makeitrain",
+    ">p2 move earthquake",
+    ">p1 switch 3",
+    ">p2 move earthquake",
+    ">p1 switch 3",
+    ">p1 move makeitrain",
+    ">p2 move earthquake"
+  ],
   "log": [
     "|init|battle",
     "|gametype|singles",
@@ -169,6 +202,7 @@
     "|",
     "|win|GLM 5.3 Flash"
   ],
+  "reasoning_traces": 9,
   "decisions": [
     {
       "turn": 0,
@@ -181,12 +215,17 @@
       },
       "source": "model",
       "thought": "Opponent has dragons (Garchomp, Dragapult, Hydreigon, Kommo-o), Gyarados, Sylveon. Bring Garchomp lead for rocks/eq, Gholdengo (Good as Gold blocks status, handles fairies/dragons), Primarina for Gyarados/Hydreigon/Sylveon. Watch for Sylveon vs my dragons—Primarina is my fairy answer.",
-      "hidden_reasoning": "Bring Garchomp lead, Gholdengo, Kingambit? Sylveon threatens Kingambit; Primarina good vs Gyarados/Hydreigon. Bring Garchomp, Gholdengo, Primarina.",
       "note": "",
       "tokens": 1967,
       "latency_ms": 2768,
       "cost_usd": 0.0003528,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1802,
+      "completion_tokens": 165,
+      "reasoning_tokens": 37,
+      "finish_reason": "stop",
+      "upstream": "Friendli"
     },
     {
       "turn": 0,
@@ -199,12 +238,16 @@
       },
       "source": "model",
       "thought": "Lead: 40% BRING: garchomp, 30% BRING: dragapult, 18% BRING: hydreigon\nPick 2: 39% BRING: hydreigon, 35% BRING: dragapult, 10% BRING: gyarados\nPick 3: 68% BRING: dragapult, 12% BRING: kommoo, 10% BRING: gyarados",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 5404,
       "latency_ms": 5700,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 5404,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -217,12 +260,17 @@
       },
       "source": "model",
       "thought": "Mirror Garchomp lead. I likely outspeed (167 vs up to 169, uncertain). Dragon Claw 2HKOs but Rough Skin chip hurts both. Better: set Stealth Rock first turn to pressure their team (Dragapult, Gyarados hurt by rocks). If they set up rocks too, EQ next. Keep Primarina for Sylveon/Hydreigon/Gyarados, Gholdengo for fairies/dragons.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2025,
       "latency_ms": 1556,
       "cost_usd": 0.00034225,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1915,
+      "completion_tokens": 110,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop",
+      "upstream": "BaseTen"
     },
     {
       "turn": 1,
@@ -235,7 +283,6 @@
       },
       "source": "model",
       "thought": "53% MOVE: stealthrock, 16% MOVE: dragontail, 16% MOVE: earthquake",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1876,
       "latency_ms": 1976,
@@ -247,7 +294,12 @@
         "MOVE: stoneedge": 0.0342,
         "SWITCH: hydreigon": 0.0704,
         "SWITCH: dragapult": 0.0463
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1876,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -260,7 +312,6 @@
       },
       "source": "model",
       "thought": "28% MOVE: earthquake, 26% MOVE: dragontail, 18% SWITCH: hydreigon",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1929,
       "latency_ms": 1372,
@@ -272,7 +323,12 @@
         "MOVE: stoneedge": 0.0699,
         "SWITCH: hydreigon": 0.1822,
         "SWITCH: dragapult": 0.1193
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1929,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -285,12 +341,17 @@
       },
       "source": "model",
       "thought": "Mirror Garchomp, both rocks up. I'm 183/183 with Leftovers. Dragon Claw 2HKOs but Rough Skin chip + possible Outrage/DClaw back hurts. EQ is safe neutral STAB; their Garchomp takes 4x? No—Ground is neutral on Dragon/Ground. Dragon Claw is SE. Risk speed tie. Better: EQ chip while staying healthy; keep Primarina for Sylveon/Gyarados/Hydreigon, Gholdengo for dragons/fairies.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2185,
       "latency_ms": 1866,
       "cost_usd": 0.00037115,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2061,
+      "completion_tokens": 124,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop",
+      "upstream": "BaseTen"
     },
     {
       "turn": 3,
@@ -303,7 +364,6 @@
       },
       "source": "model",
       "thought": "45% SWITCH: hydreigon, 19% MOVE: earthquake, 16% MOVE: dragontail",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2056,
       "latency_ms": 1321,
@@ -315,7 +375,12 @@
         "MOVE: stoneedge": 0.0267,
         "SWITCH: hydreigon": 0.4524,
         "SWITCH: dragapult": 0.1418
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2056,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -328,12 +393,17 @@
       },
       "source": "model",
       "thought": "Their Garchomp at 41%: my EQ did ~49% last turn, so EQ KOs. Speed tie risk—if they move first, their EQ does ~35% to me (I survive at 44%). EQ to KO; if I lose the tie I still survive and can EQ back. Keep Primarina for Sylveon/Gyarados/Hydreigon, Gholdengo for dragons/fairies. Watch their remaining two picks.",
-      "hidden_reasoning": "Their Garchomp at 41%, EQ likely KOs? My EQ did ~10%+LO... actually EQ did 49%? Turn2 EQ took 51→41 with LO recoil. So EQ does ~10%? No: 51%→41% was LO recoil (10%). So my EQ did 49%? Turn 2: after EQ they were 51%, then LO recoil to 41%. So EQ did ~49%. Another EQ KOs. But they may EQ me first (speed tie). I'm at 44%. Their EQ does ~35% to me. If I win tie, I KO. Risky but EQ is right.",
       "note": "",
       "tokens": 2548,
       "latency_ms": 3217,
       "cost_usd": 0.00047005,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2297,
+      "completion_tokens": 251,
+      "reasoning_tokens": 139,
+      "finish_reason": "stop",
+      "upstream": "BaseTen"
     },
     {
       "turn": 4,
@@ -346,7 +416,6 @@
       },
       "source": "model",
       "thought": "43% MOVE: dragontail, 38% SWITCH: dragapult, 8% MOVE: uturn",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2130,
       "latency_ms": 1199,
@@ -358,7 +427,12 @@
         "MOVE: stealthrock": 0.042,
         "SWITCH: garchomp": 0.0517,
         "SWITCH: dragapult": 0.3834
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2130,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -371,12 +445,17 @@
       },
       "source": "model",
       "thought": "Hydreigon Levitate, immune to EQ. Dragon Claw is SE and I likely outspeed (167 vs ≤165). Their Garchomp at 41% with Life Orb still lurking. Keep Primarina for Sylveon/Gyarados/Hydreigon, Gholdengo for dragons/fairies. Last pick unknown among Dragapult/Kommo-o/Gyarados/Sylveon.",
-      "hidden_reasoning": "Hydreigon immune to EQ; Dragon Claw hits SE. Hydreigon may outspeed? My 167 vs up to 165—I likely move first. Dragon Claw does big damage.",
       "note": "",
       "tokens": 2535,
       "latency_ms": 2047,
       "cost_usd": 0.00042925,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2395,
+      "completion_tokens": 140,
+      "reasoning_tokens": 38,
+      "finish_reason": "stop",
+      "upstream": "BaseTen"
     },
     {
       "turn": 4,
@@ -389,7 +468,6 @@
       },
       "source": "model",
       "thought": "88% SWITCH: dragapult, 12% SWITCH: garchomp",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1977,
       "latency_ms": 1984,
@@ -397,7 +475,12 @@
       "probabilities": {
         "SWITCH: garchomp": 0.1199,
         "SWITCH: dragapult": 0.8801
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1977,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -410,7 +493,6 @@
       },
       "source": "model",
       "thought": "59% MOVE: shadowball, 19% MOVE: uturn, 9% SWITCH: garchomp",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2307,
       "latency_ms": 1551,
@@ -421,7 +503,12 @@
         "MOVE: shadowball": 0.5902,
         "MOVE: willowisp": 0.0718,
         "SWITCH: garchomp": 0.0896
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2307,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -434,12 +521,17 @@
       },
       "source": "model",
       "thought": "Dragapult outspeeds Primarina; Moonblast is SE and should do huge damage, possibly KO. Their Garchomp (41%, Life Orb) threatens Primarina with EQ—keep Gholdengo ready to wall it (immune EQ, resists rock). Garchomp nearly dead, sac only if needed. Gholdengo handles Dragapult too if needed.",
-      "hidden_reasoning": "Dragapult likely faster; Moonblast SE hits hard. Primarina may be slower but Moonblast likely KOs? Dragapult 87% after rocks; Moonblast from 193 SpA vs frail Dragapult—likely big damage, maybe KO. Moonblast.",
       "note": "",
       "tokens": 2801,
       "latency_ms": 1962,
       "cost_usd": 0.00047265,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2651,
+      "completion_tokens": 150,
+      "reasoning_tokens": 55,
+      "finish_reason": "stop",
+      "upstream": "BaseTen"
     },
     {
       "turn": 5,
@@ -452,7 +544,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -470,7 +561,6 @@
       },
       "source": "model",
       "thought": "62% MOVE: earthquake, 27% MOVE: stoneedge, 9% MOVE: dragontail",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2344,
       "latency_ms": 1202,
@@ -480,7 +570,12 @@
         "MOVE: dragontail": 0.0879,
         "MOVE: stealthrock": 0.0226,
         "MOVE: stoneedge": 0.2704
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2344,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 6,
@@ -493,12 +588,17 @@
       },
       "source": "model",
       "thought": "Their Garchomp at 35% with Life Orb; Moonblast is SE and should KO even if it EQs first (Primarina tanks one EQ fine). After that, their last mon is Kommo-o/Gyarados/Sylveon—Primarina handles all, Gholdengo as backup. Keep Garchomp (9.8%) as sac. Watch for Mega Gyarados/Kommo-o.",
-      "hidden_reasoning": "Garchomp at 35%, Primarina Moonblast SE should KO (Garchomp weak to Fairy? No—Dragon/Ground, Fairy is SE vs Dragon, neutral vs Ground). Moonblast ~2x. Primarina SpA 193, Moonblast 95 BP SE vs 35% Garchomp—easily KO. Garchomp outspeeds but Primarina at 125 can take EQ (~35%?). EQ on Primarina: Garchomp Atk ~178, EQ 100BP vs Water/Fairy neutral... roughly 60-70 damage, fine. Moonblast KOs.",
       "note": "",
       "tokens": 2950,
       "latency_ms": 2379,
       "cost_usd": 0.00052545,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2713,
+      "completion_tokens": 237,
+      "reasoning_tokens": 130,
+      "finish_reason": "stop",
+      "upstream": "BaseTen"
     },
     {
       "turn": 6,
@@ -511,12 +611,17 @@
       },
       "source": "model",
       "thought": "Their Garchomp at 25% with Life Orb; Gholdengo immune to EQ and Make It Rain should KO it. Their last mon is Kommo-o/Gyarados/Sylveon—Primarina dead, so Gholdengo is my main wincon; keep Garchomp (9.8%) as sac. Watch for Mega Gyarados (Dark Pulse?) or Kommo-o. Gholdengo outspeeds their Garchomp (149 vs ≤169? risky—Garchomp may outspeed; still, EQ does nothing).",
-      "hidden_reasoning": "Their Garchomp at 25% after Life Orb recoil. Gholdengo immune to EQ, can Make It Rain to KO. Switch Gholdengo.",
       "note": "",
       "tokens": 2702,
       "latency_ms": 1877,
       "cost_usd": 0.00046375,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2535,
+      "completion_tokens": 167,
+      "reasoning_tokens": 32,
+      "finish_reason": "stop",
+      "upstream": "BaseTen"
     },
     {
       "turn": 7,
@@ -529,7 +634,6 @@
       },
       "source": "model",
       "thought": "96% MOVE: earthquake, 2% MOVE: dragontail, 1% MOVE: stoneedge",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2500,
       "latency_ms": 922,
@@ -539,7 +643,12 @@
         "MOVE: dragontail": 0.0222,
         "MOVE: stealthrock": 0.006,
         "MOVE: stoneedge": 0.0107
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2500,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 7,
@@ -552,12 +661,17 @@
       },
       "source": "model",
       "thought": "Make It Rain KOs their 25% Garchomp. Their last mon is Kommo-o, Gyarados, or Sylveon. Gholdengo is my wincon: Nasty Plot + Make It Rain/Shadow Ball, Recover to stall. Garchomp (9.8%) is a sac. Kommo-o resists Make It Rain—Shadow Ball neutral; Sylveon hits Gholdengo with Shadow Ball? No—Gholdengo immune to status only; watch Sylveon Hyper Voice.",
-      "hidden_reasoning": "Make It Rain KOs Garchomp (25%, Life Orb recoil).",
       "note": "",
       "tokens": 2919,
       "latency_ms": 1768,
       "cost_usd": 0.0004872,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2778,
+      "completion_tokens": 141,
+      "reasoning_tokens": 15,
+      "finish_reason": "stop",
+      "upstream": "BaseTen"
     },
     {
       "turn": 8,
@@ -570,7 +684,6 @@
       },
       "source": "model",
       "thought": "96% MOVE: earthquake, 2% MOVE: dragontail, 1% MOVE: stoneedge",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2612,
       "latency_ms": 911,
@@ -580,7 +693,12 @@
         "MOVE: dragontail": 0.024,
         "MOVE: stealthrock": 0.0068,
         "MOVE: stoneedge": 0.0108
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2612,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 8,
@@ -593,12 +711,17 @@
       },
       "source": "model",
       "thought": "Their Garchomp (15%, Life Orb) likely outspeeds my 30HP Gholdengo and KOs it with EQ (Shuca used). Sac my Garchomp (18HP, dies to EQ anyway), then Gholdengo comes in and Make It Rain KOs. Last unseen foe: Kommo-o, Gyarados, or Sylveon—Gholdengo is wincon; Kommo-o resists Make It Rain, use Shadow Ball/NP there.",
-      "hidden_reasoning": "Gholdengo at 30 HP, Garchomp at 15% with Life Orb EQ. Make It Rain missed last turn; it should KO (15% vs 120 BP STAB). Risk: Garchomp outspeeds and KOs Gholdengo with EQ (Shuca consumed, 30 HP). Switching Garchomp in is safe-ish? Garchomp 18 HP vs EQ = dead, but Gholdengo stays safe. Better: switch Garchomp to tank the EQ, then Make It Rain next turn. But Garchomp could die to EQ anyway (18 HP, EQ does ~100+). Actually sac Garchomp, then Gholdengo comes in and Make It Rain KOs. That's safest.",
       "note": "",
       "tokens": 3147,
       "latency_ms": 5805,
       "cost_usd": 0.0005683,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2872,
+      "completion_tokens": 275,
+      "reasoning_tokens": 154,
+      "finish_reason": "stop",
+      "upstream": "BaseTen"
     },
     {
       "turn": 8,
@@ -611,7 +734,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -629,7 +751,6 @@
       },
       "source": "model",
       "thought": "91% MOVE: earthquake, 6% MOVE: dragontail, 1% MOVE: stoneedge",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2713,
       "latency_ms": 965,
@@ -639,7 +760,12 @@
         "MOVE: dragontail": 0.0601,
         "MOVE: stealthrock": 0.0106,
         "MOVE: stoneedge": 0.0145
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2713,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 9,
@@ -652,12 +778,17 @@
       },
       "source": "model",
       "thought": "Their Garchomp at 6% with Life Orb; Make It Rain should KO (missed last turn—retry). If it survives, EQ KOs my 20HP Gholdengo. Last unseen foe: Kommo-o, Gyarados, or Sylveon. Kommo-o resists Make It Rain—use Shadow Ball/NP; Sylveon threatens with Hyper Voice; Gyarados may Mega. Recover when safe.",
-      "hidden_reasoning": "Garchomp at 6% — Make It Rain likely KOs (missed last time). If it survives, EQ KOs me. Make It Rain is best.",
       "note": "",
       "tokens": 3122,
       "latency_ms": 1923,
       "cost_usd": 0.0005187,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2978,
+      "completion_tokens": 144,
+      "reasoning_tokens": 35,
+      "finish_reason": "stop",
+      "upstream": "BaseTen"
     }
   ]
 }

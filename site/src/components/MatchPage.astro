@@ -32,7 +32,7 @@ const cost = m.decisions.reduce((n, d) => n + d.cost_usd, 0);
     </div>
   )}
   {!retracted && m.void_reason && (
-    <div class="retraction" role="note"><strong>Void.</strong> {m.void_reason}. It does not count toward the ratings.</div>
+    <div class="retraction" role="note"><strong>{m.status === 'void' ? 'Void.' : 'Excluded.'}</strong> {m.void_reason}. It does not count toward the ratings.</div>
   )}
 
   <div class="players">

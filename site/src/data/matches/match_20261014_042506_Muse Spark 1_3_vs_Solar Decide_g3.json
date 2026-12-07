@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c5",
   "date": "20261014",
+  "status": "rated",
+  "rules_hash": "2242ef916d73a99e8ae697fe891ddf632ce90d73a0c13af96ba21618d0dc3a4d",
+  "tags": [],
   "players": [
     {
       "config_id": "muse_spark_1_3",
@@ -38,6 +41,37 @@
   "turns": 9,
   "duration_seconds": 344.8,
   "void_reason": null,
+  "seed": "sodium,fe013bf10b3d6d07d58ea41584d1ab31",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,fe013bf10b3d6d07d58ea41584d1ab31\"}",
+    ">player p1 {\"name\":\"Muse Spark 1.3\",\"team\":\"Dragonite||Dragoninite|Multiscale|DragonDance,ExtremeSpeed,Earthquake,Roost|Adamant|2,32,,,,32||||50|]Gholdengo||ChoiceScarf|GoodasGold|MakeItRain,ShadowBall,FocusBlast,Trick|Timid|2,,,32,,32|N|||50|]Annihilape||Leftovers|VitalSpirit|BulkUp,RageFist,DrainPunch,Taunt|Adamant|32,32,,,2,||||50|]Volcarona||LifeOrb|FlameBody|QuiverDance,FieryDance,BugBuzz,MorningSun|Timid|2,,,32,,32||||50|]Kingambit||BlackGlasses|SupremeOverlord|SwordsDance,KowtowCleave,SuckerPunch,IronHead|Adamant|32,32,,,2,||||50|]Rotom|RotomWash|SitrusBerry|Levitate|VoltSwitch,HydroPump,WillOWisp,ThunderWave|Bold|32,,32,,2,|N|||50|\"}",
+    ">player p2 {\"name\":\"Solar Decide\",\"team\":\"Rotom||Abomasite|Levitate|ElectricTerrain,RisingVoltage,WillOWisp,VoltSwitch|Adamant|,,,32,2,32|N|||50|]Tauros|TaurosPaldeaBlaze|ChoiceScarf|Intimidate|GigaImpact,RagingBull,Trailblaze,Overheat|Adamant|,,,32,2,32|M|||50|]Bastiodon||Absolite|Sturdy|GuardSplit,StealthRock,IronDefense,StoneEdge|Careful|,,,32,2,32||||50|]Blaziken||Blazikenite|Blaze|BlastBurn,Overheat,Substitute,GigaImpact|Careful|,,,32,2,32||||50|]Excadrill||Skarmorite|SandRush|HighHorsepower,StealthRock,Bulldoze,Earthquake|Careful|,,,32,2,32||||50|]Audino||Leftovers|Healer|AllySwitch,HealPulse,SkillSwap,HelpingHand|Careful|,,,32,2,32||||50|\"}",
+    ">p1 team 6, 1, 2",
+    ">p2 team 1, 4, 2",
+    ">p1 move voltswitch",
+    ">p2 switch 2",
+    ">p1 switch 2",
+    ">p1 move earthquake",
+    ">p2 move blastburn mega",
+    ">p2 switch 2",
+    ">p1 switch 3",
+    ">p2 switch 3",
+    ">p1 switch 2",
+    ">p2 switch 3",
+    ">p1 move voltswitch",
+    ">p2 switch 3",
+    ">p1 switch 3",
+    ">p1 switch 3",
+    ">p2 switch 3",
+    ">p1 move voltswitch",
+    ">p2 switch 3",
+    ">p1 switch 2",
+    ">p1 move shadowball",
+    ">p2 switch 3",
+    ">p2 switch 3",
+    ">p1 move shadowball",
+    ">p2 move gigaimpact"
+  ],
   "log": [
     "|init|battle",
     "|gametype|singles",
@@ -157,6 +191,7 @@
     "|",
     "|win|Muse Spark 1.3"
   ],
+  "reasoning_traces": 13,
   "decisions": [
     {
       "turn": 0,
@@ -169,12 +204,16 @@
       },
       "source": "model",
       "thought": "Lead: 43% BRING: rotom, 33% BRING: blaziken, 10% BRING: audino\nPick 2: 62% BRING: blaziken, 14% BRING: taurospaldeablaze, 11% BRING: excadrill\nPick 3: 35% BRING: bastiodon, 35% BRING: taurospaldeablaze, 24% BRING: excadrill",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 6411,
       "latency_ms": 2366,
       "cost_usd": 0.00032055,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 6411,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 0,
@@ -187,12 +226,17 @@
       },
       "source": "model",
       "thought": "Plan: Mega Dragonite sweeps after setup, Gholdengo scarf revenge kills, Rotom-Wash pivots and burns physical threats. Opponent has Fighting/Fire Tauros/Blaziken and Excadrill, so keep Wash healthy. EQ 4x Bastiodon, ESpeed breaks Sturdy.",
-      "hidden_reasoning": "Evaluating team matchups and selecting three Pokémon to cover opponent threats in a Mega Evolution format.Assessing type matchups and move coverage to finalize the three-Pokémon core.Evaluating Dragonite, Gholdengo, and Rotom-Wash synergy against the opponent's likely threats.Comparing Rotom-Wash defensive utility against Annihilape offensive coverage for the final slot.",
       "note": "",
       "tokens": 4811,
       "latency_ms": 42413,
       "cost_usd": 0.0007795,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1827,
+      "completion_tokens": 2984,
+      "reasoning_tokens": 2789,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 1,
@@ -205,7 +249,6 @@
       },
       "source": "model",
       "thought": "65% SWITCH: blaziken, 15% MOVE: electricterrain, 9% SWITCH: taurospaldeablaze",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2182,
       "latency_ms": 857,
@@ -217,7 +260,12 @@
         "MOVE: willowisp": 0.022331,
         "SWITCH: blaziken": 0.652613,
         "SWITCH: taurospaldeablaze": 0.088322
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2182,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -230,12 +278,17 @@
       },
       "source": "model",
       "thought": "Plan: Opp Rotom walls Dragonite (ES immune by Ghost, EQ immune by Levitate) so must remove with Gholdengo Shadow Ball first. TWave fails vs Electric. Volt Switch pivots to Gholdengo while chipping, keeps Wash healthy for Tauros/Blaziken/Excadrill.",
-      "hidden_reasoning": "Evaluating the lead matchup and move options for Rotom-Wash against an unknown opposing Rotom form.Ruling out Thunder Wave due to Electric-type immunity and weighing Volt Switch versus Hydro Pump.Evaluating Hydro Pump coverage against likely switches and Volt Switch immunity edge cases.Assessing Volt Switch pivot risk versus Hydro Pump and Will-O-Wisp for switch-in coverage and Dragonite setup.Evaluating Volt Switch pivot versus Hydro Pump for chip and safe Gholdengo entry against Rotom.",
       "note": "",
       "tokens": 5721,
       "latency_ms": 52657,
       "cost_usd": 0.0009562,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1880,
+      "completion_tokens": 3841,
+      "reasoning_tokens": 3632,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 1,
@@ -248,12 +301,17 @@
       },
       "source": "model",
       "thought": "Volt chipped Blaziken to 64%. Bring Dragonite to tank Fire/Fighting with Multiscale resist, threaten EQ + ESpeed. Save scarf Gholdengo to remove Rotom that walls Nite. Keep Wash for Tauros/Excadrill. Expect Rotom switch to wall Nite.",
-      "hidden_reasoning": "Evaluating the forced pivot from Volt Switch and choosing between Dragonite or Gholdengo to counter Blaziken.Assessing Dragonite and Gholdengo matchups against Blaziken after the Volt Switch damage.",
       "note": "",
       "tokens": 3459,
       "latency_ms": 20999,
       "cost_usd": 0.0004928,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1990,
+      "completion_tokens": 1469,
+      "reasoning_tokens": 1327,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 2,
@@ -266,7 +324,6 @@
       },
       "source": "model",
       "thought": "77% MOVE: blastburn [MEGA], 15% MOVE: blastburn, 2% MOVE: gigaimpact",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2644,
       "latency_ms": 1563,
@@ -282,7 +339,12 @@
         "MOVE: substitute [MEGA]": 0.004053,
         "SWITCH: rotom": 0.006682,
         "SWITCH: taurospaldeablaze": 0.014146
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2644,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -295,12 +357,17 @@
       },
       "source": "model",
       "thought": "Plan: Keep Multiscale to tank Blaziken, EQ KOs from 64%. Don't Mega yet to preserve Multiscale. Expect Rotom switch walls Nite immune to EQ/ESpeed, then pivot to scarf Gholdengo Shadow Ball. Keep Wash healthy for Tauros/Excadrill.",
-      "hidden_reasoning": "Evaluating Dragonite versus Blaziken damage calculations and Mega evolution uncertainty for the turn decision.Assessing Rotom's immunity and switch risk against Dragonite's current move options.Evaluating predicted Rotom switch and weighing Gholdengo versus Rotom-Wash as the safer counter.",
       "note": "",
       "tokens": 4357,
       "latency_ms": 28671,
       "cost_usd": 0.0006497,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2217,
+      "completion_tokens": 2140,
+      "reasoning_tokens": 1983,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 2,
@@ -313,7 +380,6 @@
       },
       "source": "model",
       "thought": "56% SWITCH: rotom, 44% SWITCH: taurospaldeablaze",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2100,
       "latency_ms": 661,
@@ -321,7 +387,12 @@
       "probabilities": {
         "SWITCH: rotom": 0.562177,
         "SWITCH: taurospaldeablaze": 0.437823
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2100,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -334,7 +405,6 @@
       },
       "source": "model",
       "thought": "92% SWITCH: taurospaldeablaze, 5% MOVE: electricterrain, 2% MOVE: risingvoltage",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2398,
       "latency_ms": 887,
@@ -345,7 +415,12 @@
         "MOVE: voltswitch": 0.007032,
         "MOVE: willowisp": 0.007032,
         "SWITCH: taurospaldeablaze": 0.92097
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2398,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -358,12 +433,17 @@
       },
       "source": "model",
       "thought": "Plan: Nite walled by Rotom immune EQ/ESpeed, so pivot to scarf Gholdengo Shadow Ball to remove it. Then Mega Nite DD sweeps. Keep Wash healthy for Tauros/Excadrill. Opp Mega used, ours free. EQ 4x Bastiodon, ESpeed breaks Sturdy.",
-      "hidden_reasoning": "Evaluating type matchups and switching options between Rotom forms and Gholdengo against Dragonite.Comparing Rotom's Ghost attacks against Gholdengo's resistances to confirm the safer switch.",
       "note": "",
       "tokens": 3703,
       "latency_ms": 15226,
       "cost_usd": 0.0005065,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2341,
+      "completion_tokens": 1362,
+      "reasoning_tokens": 1218,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 4,
@@ -376,7 +456,6 @@
       },
       "source": "model",
       "thought": "71% SWITCH: rotom, 16% MOVE: gigaimpact, 8% MOVE: ragingbull",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2555,
       "latency_ms": 819,
@@ -387,7 +466,12 @@
         "MOVE: ragingbull": 0.075187,
         "MOVE: trailblaze": 0.016776,
         "SWITCH: rotom": 0.713351
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2555,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -400,12 +484,17 @@
       },
       "source": "model",
       "thought": "Plan: Opp down to Rotom+Tauros. Keep scarf Gholdengo healthy for Rotom Shadow Ball. Wash walls Tauros Fire/Fighting, immune Ground via Levitate, can burn it. Then Mega Nite sweeps. Don't risk Gholdengo into Flare Blitz/EQ.",
-      "hidden_reasoning": "Analyzing a Pokémon battle matchup to choose Gholdengo's move against Tauros-Paldea-Blaze under type effectiveness constraints.Evaluating type interactions and damage multipliers to confirm Shadow Ball as the optimal move.",
       "note": "",
       "tokens": 3893,
       "latency_ms": 22792,
       "cost_usd": 0.0005422,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2364,
+      "completion_tokens": 1529,
+      "reasoning_tokens": 1389,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 5,
@@ -418,7 +507,6 @@
       },
       "source": "model",
       "thought": "92% SWITCH: taurospaldeablaze, 4% MOVE: electricterrain, 2% MOVE: risingvoltage",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2545,
       "latency_ms": 1066,
@@ -429,7 +517,12 @@
         "MOVE: voltswitch": 0.010253,
         "MOVE: willowisp": 0.007047,
         "SWITCH: taurospaldeablaze": 0.92299
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2545,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -442,12 +535,17 @@
       },
       "source": "model",
       "thought": "Plan: Volt Switch to scarf Gholdengo to Shadow Ball Rotom. Wash walls Tauros, immune Ground, can burn/pump it. Mega Nite DD sweeps after Rotom removed. Opp Mega used. Avoid Thunder Wave vs Electric Rotom.",
-      "hidden_reasoning": "Evaluating type matchups and move options to choose a safe play for Rotom-Wash against opposing Rotom.Verifying Electric-type immunity to paralysis for Thunder Wave in Gen 7 mechanics.Evaluating Volt Switch momentum versus Hydro Pump coverage against Rotom while accounting for Tauros switch risk.",
       "note": "",
       "tokens": 4446,
       "latency_ms": 30590,
       "cost_usd": 0.0006538,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2354,
+      "completion_tokens": 2092,
+      "reasoning_tokens": 1940,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 5,
@@ -460,12 +558,17 @@
       },
       "source": "model",
       "thought": "Plan: Opp down to Tauros 61% + Rotom. Dragonite resists Tauros Fire/Fighting and EQs for 2x, best Volt Switch-in. Gholdengo answers Rotom with Shadow Ball. Wash beats Tauros with Hydro Pump, note Fire-type can't be burned so no Wisp.",
-      "hidden_reasoning": "Analyzing battle log to determine the Volt Switch switch choice between available Pokémon options.Evaluating type matchups and resistances to choose between Gholdengo and Dragonite.Comparing Dragonite and Gholdengo for surviving Tauros while accounting for stat resets and type immunities.Evaluating immediate Dragonite switch versus Gholdengo against Tauros while factoring opponent's remaining two Pokémon.",
       "note": "",
       "tokens": 4829,
       "latency_ms": 35162,
       "cost_usd": 0.0007359,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2299,
+      "completion_tokens": 2530,
+      "reasoning_tokens": 2345,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 6,
@@ -478,7 +581,6 @@
       },
       "source": "model",
       "thought": "80% SWITCH: rotom, 11% MOVE: gigaimpact, 4% MOVE: ragingbull",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2658,
       "latency_ms": 786,
@@ -489,7 +591,12 @@
         "MOVE: ragingbull": 0.0397,
         "MOVE: trailblaze": 0.024079,
         "SWITCH: rotom": 0.797388
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2658,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 6,
@@ -502,12 +609,17 @@
       },
       "source": "model",
       "thought": "Plan: Wash walls Tauros Fire/Fighting/Ground and KOs with Hydro. Dragonite risks Rotom switch immune to EQ/ESpeed. If Rotom comes, Wash Volts to scarf Gholdengo Shadow Ball. Save healthy Dragonite for Mega DD sweep after Rotom removed.",
-      "hidden_reasoning": "Evaluating Dragonite's attack stat penalty from prior Intimidate and selecting the optimal switch or move against Tauros.Reassessing Dragonite's neutral attack and Tauros's move coverage to compare KO odds versus switching to Rotom-Wash.Evaluating Rotom-Wash as the safer switch versus Tauros and predicting a potential Rotom pivot.",
       "note": "",
       "tokens": 4632,
       "latency_ms": 31734,
       "cost_usd": 0.0006724,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2540,
+      "completion_tokens": 2092,
+      "reasoning_tokens": 1921,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 7,
@@ -520,7 +632,6 @@
       },
       "source": "model",
       "thought": "86% SWITCH: taurospaldeablaze, 7% MOVE: electricterrain, 3% MOVE: risingvoltage",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2633,
       "latency_ms": 1554,
@@ -531,7 +642,12 @@
         "MOVE: voltswitch": 0.020227,
         "MOVE: willowisp": 0.015753,
         "SWITCH: taurospaldeablaze": 0.860073
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2633,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 7,
@@ -544,12 +660,17 @@
       },
       "source": "model",
       "thought": "Plan: Rotom active immune to TWave, resists Volt. Volt Switch chips and pivots to scarf Gholdengo to Shadow Ball Rotom. Keep Dragonite healthy for Tauros late, Wash walls Tauros with Hydro.",
-      "hidden_reasoning": "Analyzing Pokémon type matchups and move effectiveness to choose the optimal turn 7 action.Evaluating Volt Switch momentum versus direct switch to Gholdengo against Rotom and predicted Tauros.",
       "note": "",
       "tokens": 3632,
       "latency_ms": 18567,
       "cost_usd": 0.0004833,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2431,
+      "completion_tokens": 1201,
+      "reasoning_tokens": 1080,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 7,
@@ -562,12 +683,17 @@
       },
       "source": "model",
       "thought": "Plan: Tauros at 20% + Rotom full. Volt Switch forces pivot; bring scarf Gholdengo which outspeeds both and KOs Tauros, SE Shadow Ball vs Rotom. Dragonite walled by Rotom immune to EQ/ESpeed. Keep Dragonite healthy, Wash walls Tauros.",
-      "hidden_reasoning": "Analyzing battle log inconsistencies around Volt Switch and Rotom's active status.Evaluating switch targets against Tauros's typing and remaining HP.",
       "note": "",
       "tokens": 3665,
       "latency_ms": 18531,
       "cost_usd": 0.0004954,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2376,
+      "completion_tokens": 1289,
+      "reasoning_tokens": 1158,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 8,
@@ -580,7 +706,6 @@
       },
       "source": "model",
       "thought": "85% SWITCH: rotom, 9% MOVE: gigaimpact, 3% MOVE: ragingbull",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2738,
       "latency_ms": 1461,
@@ -591,7 +716,12 @@
         "MOVE: ragingbull": 0.033093,
         "MOVE: trailblaze": 0.005751,
         "SWITCH: rotom": 0.853486
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2738,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 8,
@@ -604,12 +734,17 @@
       },
       "source": "model",
       "thought": "Plan: Shadow Ball KOs 20% Tauros and SE vs Rotom switch-in. Scarf Gholdengo outspeeds both. Keep Dragonite healthy for late, Wash walls Tauros. Opp Rotom moves unknown, likely Volt/Wisp.",
-      "hidden_reasoning": "Evaluating type matchup and move choice for Gholdengo against low-HP Tauros under turn constraints.Resolving type interactions for Shadow Ball and Focus Blast against Fighting/Fire and Electric/Ghost.",
       "note": "",
       "tokens": 3525,
       "latency_ms": 12408,
       "cost_usd": 0.000315186,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2533,
+      "completion_tokens": 992,
+      "reasoning_tokens": 865,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 8,
@@ -622,7 +757,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -640,7 +774,6 @@
       },
       "source": "model",
       "thought": "45% MOVE: gigaimpact, 27% MOVE: ragingbull, 21% MOVE: overheat",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2791,
       "latency_ms": 645,
@@ -650,7 +783,12 @@
         "MOVE: overheat": 0.213332,
         "MOVE: ragingbull": 0.273924,
         "MOVE: trailblaze": 0.061121
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2791,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 9,
@@ -663,12 +801,17 @@
       },
       "source": "model",
       "thought": "Plan: Only Tauros at 20% remains, Rotom and Blaziken fainted. Scarf Gholdengo outspeeds and Shadow Ball KOs for win. Fighting immune, Fire resisted partially.",
-      "hidden_reasoning": "Analyzing battle state to compare Shadow Ball damage versus switching options under Choice Scarf lock.Confirming no remaining opponent Pokémon and finalizing Shadow Ball as the winning move.",
       "note": "",
       "tokens": 3542,
       "latency_ms": 14346,
       "cost_usd": 0.000322786,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2491,
+      "completion_tokens": 1051,
+      "reasoning_tokens": 937,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     }
   ]
 }

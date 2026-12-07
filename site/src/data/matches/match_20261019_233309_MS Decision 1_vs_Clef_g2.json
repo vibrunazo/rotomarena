@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c5",
   "date": "20261019",
+  "status": "rated",
+  "rules_hash": "2242ef916d73a99e8ae697fe891ddf632ce90d73a0c13af96ba21618d0dc3a4d",
+  "tags": [],
   "players": [
     {
       "config_id": "microsoft_decision_1",
@@ -38,6 +41,29 @@
   "turns": 6,
   "duration_seconds": 8.32,
   "void_reason": null,
+  "seed": "sodium,9835bb3f2f098fe90e76caafbdb4ada5",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,9835bb3f2f098fe90e76caafbdb4ada5\"}",
+    ">player p1 {\"name\":\"MS Decision 1\",\"team\":\"Dragapult||ChoiceScarf|Infiltrator|Hex,ShadowBall,Uturn,SuckerPunch|Jolly|,32,,,2,32||||50|]Garchomp||LifeOrb|RoughSkin|Earthquake,SwordsDance,DracoMeteor,StealthRock|Adamant|,32,,,2,32||||50|]Gholdengo||Leftovers|GoodasGold|ShadowBall,FlashCannon,Recover,ShadowPunch|Modest|,,,32,2,32|N|||50|]Greninja||Greninjite|Protean|HydroPump,Uturn,FlipTurn,NightSlash|Jolly|,,,32,2,32||||50|]Corviknight||FocusSash|MirrorArmor|DualWingbeat,Taunt,Thief,Uturn|Adamant|,32,,,2,32||||50|]Palafin||TwistedSpoon|ZerotoHero|Boomburst,AquaJet,FlipTurn,AquaTail|Adamant|,32,,,2,32||||50|\"}",
+    ">player p2 {\"name\":\"Clef\",\"team\":\"Toxapex||Leftovers|Regenerator|ToxicSpikes,Toxic,Recover,SludgeBomb|Bold|32,,32,,2,||||50|]Incineroar||Pyroarite|Intimidate|PartingShot,WillOWisp,Taunt,Roar|Impish|32,,32,,2,||||50|]Scizor||Scizorite|Technician|SwordsDance,XScissor,BulletPunch,Acrobatics|Adamant|32,32,,,2,||||50|]Rotom|RotomWash|LightBall|Levitate|ElectroBall,VoltSwitch,ShadowBall,ThunderWave|Calm|,,,32,2,32|N|||50|]Garchomp||Garchompite|RoughSkin|Earthquake,DragonClaw,SwordsDance,StealthRock|Adamant|,32,,,2,32||||50|]Dragapult||Dragoninite|Infiltrator|PhantomForce,ShadowBall,DracoMeteor,Uturn|Jolly|,,,32,2,32||||50|\"}",
+    ">p1 team 2, 1, 3",
+    ">p2 team 6, 5, 1",
+    ">p1 move dracometeor",
+    ">p2 move dracometeor",
+    ">p1 switch 2",
+    ">p1 move suckerpunch",
+    ">p2 move phantomforce",
+    ">p1 move suckerpunch",
+    ">p2 move phantomforce",
+    ">p1 switch 3",
+    ">p1 move shadowball",
+    ">p2 move phantomforce",
+    ">p1 move shadowball",
+    ">p2 move phantomforce",
+    ">p2 switch 2",
+    ">p1 move recover",
+    ">p2 move earthquake"
+  ],
   "log": [
     "|init|battle",
     "|gametype|singles",
@@ -130,6 +156,7 @@
     "|",
     "|win|Clef"
   ],
+  "reasoning_traces": 0,
   "decisions": [
     {
       "turn": 0,
@@ -142,12 +169,16 @@
       },
       "source": "model",
       "thought": "Lead: 41% BRING: dragapult, 19% BRING: garchomp, 16% BRING: toxapex\nPick 2: 34% BRING: garchomp, 31% BRING: toxapex, 15% BRING: incineroar\nPick 3: 46% BRING: toxapex, 26% BRING: scizor, 20% BRING: incineroar",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 5814,
       "latency_ms": 1682,
       "cost_usd": 0.000244188,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 5814,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 0,
@@ -160,12 +191,16 @@
       },
       "source": "model",
       "thought": "Lead: 43% BRING: garchomp, 38% BRING: dragapult, 7% BRING: corviknight\nPick 2: 81% BRING: dragapult, 11% BRING: gholdengo, 4% BRING: greninja\nPick 3: 78% BRING: gholdengo, 13% BRING: greninja, 7% BRING: corviknight",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 5462,
       "latency_ms": 2538,
       "cost_usd": 0.000229404,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 5462,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -178,7 +213,6 @@
       },
       "source": "model",
       "thought": "42% MOVE: dracometeor, 20% MOVE: earthquake, 14% MOVE: stealthrock",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1892,
       "latency_ms": 492,
@@ -190,7 +224,12 @@
         "MOVE: swordsdance": 0.09430677599723465,
         "SWITCH: dragapult": 0.10686357733498614,
         "SWITCH: gholdengo": 0.03931291311157591
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1892,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -203,7 +242,6 @@
       },
       "source": "model",
       "thought": "47% MOVE: dracometeor, 19% SWITCH: garchomp, 13% MOVE: uturn",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2034,
       "latency_ms": 584,
@@ -215,7 +253,12 @@
         "MOVE: uturn": 0.129,
         "SWITCH: garchomp": 0.187,
         "SWITCH: toxapex": 0.0639
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2034,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -228,7 +271,6 @@
       },
       "source": "model",
       "thought": "56% SWITCH: dragapult, 44% SWITCH: gholdengo",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1626,
       "latency_ms": 941,
@@ -236,7 +278,12 @@
       "probabilities": {
         "SWITCH: dragapult": 0.5621765008857982,
         "SWITCH: gholdengo": 0.4378234991142019
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1626,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -249,7 +296,6 @@
       },
       "source": "model",
       "thought": "58% MOVE: suckerpunch, 19% SWITCH: gholdengo, 17% MOVE: shadowball",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1964,
       "latency_ms": 501,
@@ -260,7 +306,12 @@
         "MOVE: suckerpunch": 0.5822889391153427,
         "MOVE: uturn": 0.028990455765654687,
         "SWITCH: gholdengo": 0.18904154079927188
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1964,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -273,7 +324,6 @@
       },
       "source": "model",
       "thought": "28% MOVE: phantomforce, 27% MOVE: dracometeor, 15% MOVE: shadowball",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2235,
       "latency_ms": 718,
@@ -285,7 +335,12 @@
         "MOVE: uturn": 0.1418,
         "SWITCH: garchomp": 0.0944,
         "SWITCH: toxapex": 0.0644
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2235,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -298,7 +353,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -316,7 +370,6 @@
       },
       "source": "model",
       "thought": "85% MOVE: suckerpunch, 15% SWITCH: gholdengo",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1820,
       "latency_ms": 527,
@@ -324,7 +377,12 @@
       "probabilities": {
         "MOVE: suckerpunch": 0.8519528076067262,
         "SWITCH: gholdengo": 0.1480471923932738
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1820,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -337,7 +395,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -355,7 +412,6 @@
       },
       "source": "model",
       "thought": "75% MOVE: shadowball, 12% MOVE: shadowpunch, 9% MOVE: recover",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1992,
       "latency_ms": 540,
@@ -365,7 +421,12 @@
         "MOVE: recover": 0.08985298784158731,
         "MOVE: shadowball": 0.752329945884269,
         "MOVE: shadowpunch": 0.11537352015393272
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1992,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -378,7 +439,6 @@
       },
       "source": "model",
       "thought": "36% MOVE: phantomforce, 24% SWITCH: garchomp, 17% MOVE: uturn",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2380,
       "latency_ms": 643,
@@ -390,7 +450,12 @@
         "MOVE: uturn": 0.168,
         "SWITCH: garchomp": 0.2398,
         "SWITCH: toxapex": 0.0868
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2380,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -403,7 +468,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -421,7 +485,6 @@
       },
       "source": "model",
       "thought": "77% MOVE: shadowball, 12% MOVE: shadowpunch, 7% MOVE: recover",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2022,
       "latency_ms": 995,
@@ -431,7 +494,12 @@
         "MOVE: recover": 0.07139662247993425,
         "MOVE: shadowball": 0.7675860068472429,
         "MOVE: shadowpunch": 0.11771313013881454
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2022,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -444,7 +512,6 @@
       },
       "source": "model",
       "thought": "70% SWITCH: garchomp, 30% SWITCH: toxapex",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2103,
       "latency_ms": 591,
@@ -452,7 +519,12 @@
       "probabilities": {
         "SWITCH: garchomp": 0.7042,
         "SWITCH: toxapex": 0.2958
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2103,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 6,
@@ -465,7 +537,6 @@
       },
       "source": "model",
       "thought": "51% MOVE: recover, 21% MOVE: shadowball, 21% MOVE: shadowpunch",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2188,
       "latency_ms": 535,
@@ -475,7 +546,12 @@
         "MOVE: recover": 0.5119915946383953,
         "MOVE: shadowball": 0.2134298629207924,
         "MOVE: shadowpunch": 0.2134298629207924
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2188,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 6,
@@ -488,7 +564,6 @@
       },
       "source": "model",
       "thought": "45% MOVE: earthquake, 42% MOVE: earthquake [MEGA], 4% MOVE: stealthrock",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2711,
       "latency_ms": 733,
@@ -503,7 +578,12 @@
         "MOVE: stealthrock": 0.0409,
         "MOVE: stealthrock [MEGA]": 0.0299,
         "SWITCH: toxapex": 0.0199
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2711,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     }
   ]
 }

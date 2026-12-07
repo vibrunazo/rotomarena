@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c4",
   "date": "20261011",
+  "status": "rated",
+  "rules_hash": "4c7fe2032499429163d6f8dde22fcc2804a8bd29dacf2e2858b625b47f5ce0e8",
+  "tags": [],
   "players": [
     {
       "config_id": "claude_haiku_5_5",
@@ -138,6 +141,7 @@
     "|win|Claude Haiku 5.5",
     "|deinit"
   ],
+  "reasoning_traces": 9,
   "decisions": [
     {
       "turn": 0,
@@ -150,12 +154,16 @@
       },
       "source": "model",
       "thought": "Lead: 50% BRING: rotom, 22% BRING: torterra, 20% BRING: torkoal\nPick 2: 45% BRING: torterra, 34% BRING: torkoal, 10% BRING: scrafty\nPick 3: 71% BRING: torkoal, 15% BRING: scrafty, 8% BRING: alcremierubyswirl",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 5305,
       "latency_ms": 857,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 5305,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 0,
@@ -168,12 +176,17 @@
       },
       "source": "model",
       "thought": "Incineroar leads well with Intimidate and Fake Out against physical attackers like Scrafty and Torterra. Kingambit handles Rotom and Scrafty with Dark moves, and Gholdengo's strong special attack and Thunderbolt cover Torkoal and Appletun.",
-      "hidden_reasoning": "I'm sizing up the matchup, picking three from our side against their Rotom, Torkoal, Torterra, Scrafty, Alcremie, and Appletun lineup. Incineroar looks like a strong lead with intimidate and fake out, and I'm weighing Kingambit's Dark/Steel typing since Steel covers Fairy threats like Alcremie while Dark hits back against their other picks.\n\nI'm leaning toward Incineroar, Kingambit, and Garchomp as the trio, since Garchomp handles Torkoal and Torterra well, though I'm wary that Appletun and Alcremie's typing could threaten Garchomp through Dragon and Fairy attacks respectively.\n\n",
       "note": "",
       "tokens": 3513,
       "latency_ms": 6838,
       "cost_usd": 0.0007725,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2460,
+      "completion_tokens": 1053,
+      "reasoning_tokens": 915,
+      "finish_reason": "stop",
+      "upstream": "Claude Platform on AWS"
     },
     {
       "turn": 1,
@@ -186,7 +199,6 @@
       },
       "source": "model",
       "thought": "48% SWITCH: torkoal, 18% MOVE: discharge, 10% MOVE: charge",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1251,
       "latency_ms": 30,
@@ -198,7 +210,12 @@
         "MOVE: charge": 0.1037,
         "SWITCH: torterra": 0.0758,
         "SWITCH: torkoal": 0.4794
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1251,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -211,12 +228,17 @@
       },
       "source": "model",
       "thought": "Fake Out does nothing because Rotom is Ghost-type and immune to Normal moves. Flare Blitz is a poor trade since Incineroar is slower and Rotom can hit first. Parting Shot cuts Rotom's Attack and Special Attack and brings in Kingambit, which resists Ghost and punishes Rotom's Electric/Ghost typing.",
-      "hidden_reasoning": "Right, Fake Out is Normal-type and Rotom is part Ghost, so it's completely immune — that move does nothing here. I need to consider other options like Flare Blitz instead.\n\nParting Shot could switch out safely into Kingambit or Gholdengo, lowering Rotom's Attack and Special Attack in the process. If Kingambit comes in against Rotom, its Dark-type Sucker Punch and Kowtow Cleave hit Ghost super effectively, making that a strong follow-up.\n\nAlso checking Ghost-type coverage against Kingambit: Dark/Steel actually resists Ghost, so that's not a concern. I'll go with Parting Shot.\n\n",
       "note": "",
       "tokens": 3370,
       "latency_ms": 7812,
       "cost_usd": 0.0008914,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1984,
+      "completion_tokens": 1386,
+      "reasoning_tokens": 1231,
+      "finish_reason": "stop",
+      "upstream": "Claude Platform on AWS"
     },
     {
       "turn": 2,
@@ -229,7 +251,6 @@
       },
       "source": "model",
       "thought": "25% SWITCH: rotom, 23% SWITCH: torterra, 19% MOVE: flamecharge",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1305,
       "latency_ms": 35,
@@ -241,7 +262,12 @@
         "MOVE: fissure": 0.0864,
         "SWITCH: torterra": 0.2277,
         "SWITCH: rotom": 0.2462
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1305,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -254,12 +280,17 @@
       },
       "source": "model",
       "thought": "Torkoal's Whitesmoke blocked Parting Shot on turn 1, so that option is dead. Flare Blitz is only resisted by Torkoal's Fire typing, and Kingambit resists Fire while Iron Head hits Torkoal super effectively. Kingambit also outspeeds Torkoal, so switching in is the best line.",
-      "hidden_reasoning": "Against Torkoal, Flare Blitz is resisted since both are Fire types, so that's not a great option; Torkoal's Overheat or Eruption could hurt, but it's slow. Parting Shot might be better here, letting me switch into Kingambit or Gholdengo.\n\nKingambit and Gholdengo both resist Fire as Steel-types, so switching to either blunts Torkoal's offense while hitting back hard with super-effective Steel moves — Kingambit's Iron Head especially stands out given Torkoal's shaky physical bulk despite its high Defense stat.\n\n",
       "note": "",
       "tokens": 3293,
       "latency_ms": 8049,
       "cost_usd": 0.0008109,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2089,
+      "completion_tokens": 1204,
+      "reasoning_tokens": 1056,
+      "finish_reason": "stop",
+      "upstream": "Claude Platform on AWS"
     },
     {
       "turn": 3,
@@ -272,7 +303,6 @@
       },
       "source": "model",
       "thought": "75% SWITCH: torkoal, 9% MOVE: discharge, 5% MOVE: charge",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1465,
       "latency_ms": 91,
@@ -284,7 +314,12 @@
         "MOVE: charge": 0.046,
         "SWITCH: torterra": 0.0394,
         "SWITCH: torkoal": 0.7486
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1465,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -297,12 +332,17 @@
       },
       "source": "model",
       "thought": "Rotom is Electric/Ghost, so Dark is super effective and Kingambit's Black Glasses boosts Kowtow Cleave. Kowtow Cleave never misses and is strong enough to threaten a KO. Sucker Punch would fail if Rotom switches or uses a status move, so it's the worse choice.",
-      "hidden_reasoning": "Dark is super effective against Ghost-type Rotom, so Kingambit's Kowtow Cleave with Black Glasses boost hits hard here, benefiting from STAB and the type advantage.\n\n",
       "note": "",
       "tokens": 2599,
       "latency_ms": 3933,
       "cost_usd": 0.0004499,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2124,
+      "completion_tokens": 475,
+      "reasoning_tokens": 333,
+      "finish_reason": "stop",
+      "upstream": "Claude Platform on AWS"
     },
     {
       "turn": 4,
@@ -315,7 +355,6 @@
       },
       "source": "model",
       "thought": "66% SWITCH: rotom, 9% MOVE: flamecharge, 7% MOVE: flamethrower",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1497,
       "latency_ms": 138,
@@ -327,7 +366,12 @@
         "MOVE: fissure": 0.0528,
         "SWITCH: torterra": 0.0699,
         "SWITCH: rotom": 0.658
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1497,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -340,12 +384,17 @@
       },
       "source": "model",
       "thought": "Kingambit is faster than Torkoal (102 vs 36-79), so it moves first. Torkoal is at 57% HP, and Kowtow Cleave is a strong neutral Dark STAB hit with Black Glasses, likely to KO or nearly KO. Sucker Punch would fail into a non-attacking Torkoal.",
-      "hidden_reasoning": "Since Kingambit outspeeds Torkoal at 102 vs 36-79, I'm calculating Kowtow Cleave damage with Black Glasses boost against Torkoal's roughly 101 remaining HP, factoring in the neutral Dark-vs-Fire matchup and Torkoal's defense range.\n\nWith Torkoal's defense around 144-180, Kowtow Cleave with STAB and Black Glasses lands somewhere between 67-99 damage, putting a kill borderline depending on the exact defense stat, while Sucker Punch would likely fail since Torkoal probably isn't attacking this turn, making Kowtow Cleave the clear choice.\n\n",
       "note": "",
       "tokens": 2991,
       "latency_ms": 6754,
       "cost_usd": 0.0006387,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2142,
+      "completion_tokens": 849,
+      "reasoning_tokens": 703,
+      "finish_reason": "stop",
+      "upstream": "Claude Platform on AWS"
     },
     {
       "turn": 4,
@@ -358,7 +407,6 @@
       },
       "source": "model",
       "thought": "73% SWITCH: torkoal, 27% SWITCH: torterra",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1198,
       "latency_ms": 28,
@@ -366,7 +414,12 @@
       "probabilities": {
         "SWITCH: torterra": 0.2659,
         "SWITCH: torkoal": 0.7341
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1198,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -379,7 +432,6 @@
       },
       "source": "model",
       "thought": "28% MOVE: flamecharge, 23% SWITCH: torterra, 18% MOVE: fissure",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1466,
       "latency_ms": 32,
@@ -390,7 +442,12 @@
         "MOVE: flail": 0.1463,
         "MOVE: fissure": 0.1765,
         "SWITCH: torterra": 0.2266
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1466,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -403,12 +460,17 @@
       },
       "source": "model",
       "thought": "Kingambit is faster than Torkoal (102 vs 36-79), and Torkoal is at 57% HP. Kowtow Cleave has boosted Dark power from Black Glasses and STAB, so it should knock Torkoal out, and it never misses. Sucker Punch would fail if Torkoal doesn't attack.",
-      "hidden_reasoning": "I'm calculating the Kowtow Cleave damage against Torkoal, factoring Kingambit's 205 Attack, the Black Glasses boost, and STAB, while estimating Torkoal's Defense range to see if the hit secures the KO at its current HP.\n\n",
       "note": "",
       "tokens": 2710,
       "latency_ms": 4241,
       "cost_usd": 0.0004898,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2163,
+      "completion_tokens": 547,
+      "reasoning_tokens": 404,
+      "finish_reason": "stop",
+      "upstream": "Claude Platform on AWS"
     },
     {
       "turn": 6,
@@ -421,7 +483,6 @@
       },
       "source": "model",
       "thought": "36% SWITCH: torterra, 20% MOVE: flamecharge, 16% MOVE: flamethrower",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1527,
       "latency_ms": 35,
@@ -432,7 +493,12 @@
         "MOVE: flail": 0.1403,
         "MOVE: fissure": 0.136,
         "SWITCH: torterra": 0.3639
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1527,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 6,
@@ -445,12 +511,17 @@
       },
       "source": "model",
       "thought": "Torkoal is at 12% and Kingambit's Kowtow Cleave doesn't check accuracy, so it should KO. Flame Charge can't threaten Kingambit's 109 HP in one hit. Sucker Punch would fail if Torkoal doesn't attack, so Kowtow Cleave is the reliable pick.",
-      "hidden_reasoning": "With Torkoal down to 12% HP, Kingambit's speed could outpace it even at +1, and Kowtow Cleave being Dark-type against Fire-type Torkoal is just neutral damage but almost certainly enough to finish it off regardless of accuracy checks.\n\n",
       "note": "",
       "tokens": 2864,
       "latency_ms": 4277,
       "cost_usd": 0.0005232,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2272,
+      "completion_tokens": 592,
+      "reasoning_tokens": 447,
+      "finish_reason": "stop",
+      "upstream": "Claude Platform on AWS"
     },
     {
       "turn": 7,
@@ -463,7 +534,6 @@
       },
       "source": "model",
       "thought": "28% MOVE: bulletseed, 25% MOVE: seedbomb, 18% MOVE: shellsmash",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1524,
       "latency_ms": 34,
@@ -474,7 +544,12 @@
         "MOVE: shellsmash": 0.1781,
         "MOVE: bulldoze": 0.1409,
         "SWITCH: torkoal": 0.1453
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1524,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 7,
@@ -487,12 +562,17 @@
       },
       "source": "model",
       "thought": "Torterra is at 49%, roughly 85-100 HP. Kingambit's Kowtow Cleave, boosted by Black Glasses and Supreme Overlord, should deal about the damage that took Torterra from full to 49%, so it likely knocks it out. It never misses, and Kingambit is faster than most of Torterra's possible speed range.",
-      "hidden_reasoning": "I'm calculating Kingambit's Kowtow Cleave damage against Torterra, factoring in Black Glasses, Supreme Overlord's boost from Rotom fainting, and checking the type matchup since Dark doesn't interact specially with Grass/Ground.\n\nKowtow Cleave never misses, and the earlier hit already dropped Torterra to 49%, so another hit of similar magnitude should finish it off regardless of speed order. I'll go with Kowtow Cleave over Sucker Punch since the latter only works if Torterra attacks.\n\n",
       "note": "",
       "tokens": 3004,
       "latency_ms": 5366,
       "cost_usd": 0.000574,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2320,
+      "completion_tokens": 684,
+      "reasoning_tokens": 534,
+      "finish_reason": "stop",
+      "upstream": "Claude Platform on AWS"
     },
     {
       "turn": 7,
@@ -505,14 +585,18 @@
       },
       "source": "model",
       "thought": "100% SWITCH: torkoal",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
       "cost_usd": 0.0,
       "probabilities": {
         "SWITCH: torkoal": 1.0
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 8,
@@ -525,7 +609,6 @@
       },
       "source": "model",
       "thought": "28% MOVE: flail, 26% MOVE: flamethrower, 23% MOVE: flamecharge",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1464,
       "latency_ms": 30,
@@ -535,7 +618,12 @@
         "MOVE: flamethrower": 0.262,
         "MOVE: flail": 0.2789,
         "MOVE: fissure": 0.2241
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1464,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 8,
@@ -548,12 +636,17 @@
       },
       "source": "model",
       "thought": "Kingambit outspeeds Torkoal (102 vs at most 79), and Torkoal has only 12% HP left. Kowtow Cleave never misses and has STAB plus Black Glasses and Supreme Overlord boosts, so it should KO before Torkoal moves. Sucker Punch could fail if Torkoal uses a status move.",
-      "hidden_reasoning": "Kingambit outspeeds Torkoal at 12% HP, and Kowtow Cleave never misses — with STAB, blackglasses, and the supreme overlord boost from two fainted allies, it's a guaranteed knockout even though it's not super effective against Fire.\n\n",
       "note": "",
       "tokens": 2794,
       "latency_ms": 4131,
       "cost_usd": 0.0004678,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2323,
+      "completion_tokens": 471,
+      "reasoning_tokens": 322,
+      "finish_reason": "stop",
+      "upstream": "Claude Platform on AWS"
     }
   ]
 }

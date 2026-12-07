@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c4",
   "date": "20261010",
+  "status": "rated",
+  "rules_hash": "3f7806e0dfa6053e55520c665eea4439ac66176636cb0a5347eb3b22c864934b",
+  "tags": [],
   "players": [
     {
       "config_id": "drex_v1_5",
@@ -141,6 +144,7 @@
     "|win|DeepSeek V4.1 Flash",
     "|deinit"
   ],
+  "reasoning_traces": 8,
   "decisions": [
     {
       "turn": 0,
@@ -153,12 +157,17 @@
       },
       "source": "model",
       "thought": "Opponent is dragon-heavy; Dragonite's Ice Spinner and Multiscale are excellent, Gholdengo blocks status and hits hard with Make It Rain, and Glimmora is a solid hazard lead with Focus Sash to set Stealth Rock/Spikes vs their grounded core.",
-      "hidden_reasoning": "We need to pick 3 Pokemon for bring 6 pick 3. Opponent has Garchomp, Dragapult, Kommo-o, Hydreigon, Gliscor, Milotic - mostly dragons/ground types.\n\nGood picks: Gholdengo (immune to Ground? No, Gholdengo is Steel/Ghost, immune to Normal/Fighting, resists many). Actually Good as Gold blocks status. Dragonite with Multiscale + Ice Spinner hits dragons. Kingambit strong priority Sucker Punch.\n\nGlimmora for hazards/lead. Dragonite as win-con with DD. Gholdengo for special attacker.\n\nOpponent's team is dragon-heavy. Ice coverage matters - Dragonite Ice Spinner, Glimmora... no. Gholdengo Make It Rain strong.\n\nLet's bring Glimmora lead (hazards + focus sash), Dragonite (Ice Spinner, DD win con), Gholdengo (special wallbreaker).\n\nActually Kingambit with Sucker Punch good vs Dragapult. But Dragonite has priority Extreme Speed too.\n\nI'll go Glimmora, Dragonite, Gholdengo.",
       "note": "",
       "tokens": 2077,
       "latency_ms": 3621,
       "cost_usd": 0.00059163,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1758,
+      "completion_tokens": 319,
+      "reasoning_tokens": 234,
+      "finish_reason": "stop",
+      "upstream": "Novita"
     },
     {
       "turn": 0,
@@ -171,12 +180,16 @@
       },
       "source": "model",
       "thought": "Lead: 37% BRING: garchomp, 36% BRING: dragapult, 12% BRING: hydreigon\nPick 2: 41% BRING: dragapult, 24% BRING: kommoo, 21% BRING: hydreigon\nPick 3: 38% BRING: kommoo, 34% BRING: hydreigon, 17% BRING: gliscor",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 5417,
       "latency_ms": 4366,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 5417,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -189,7 +202,6 @@
       },
       "source": "model",
       "thought": "68% MOVE: earthquake, 10% MOVE: stealthrock, 6% SWITCH: dragapult",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1283,
       "latency_ms": 1720,
@@ -201,7 +213,12 @@
         "MOVE: stoneedge": 0.0389,
         "SWITCH: dragapult": 0.0638,
         "SWITCH: kommoo": 0.0599
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1283,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -214,12 +231,17 @@
       },
       "source": "model",
       "thought": "Garchomp threatens Glimmora with a likely super-effective Earthquake, but Focus Sash guarantees Glimmora survives one hit. Glimmora's job is to set hazards, so I should get Stealth Rock up immediately while it still has full HP.",
-      "hidden_reasoning": "Glimmora vs Garchomp. Garchomp likely has Earthquake which is 2x super effective against Glimmora (Rock/Poison). Focus Sash saves it once. Best to set Stealth Rock turn 1 since Glimmora survives with Sash, or switch out. Actually Glimmora's role is to set hazards. Setting Stealth Rock turn 1 is standard. But Garchomp could KO with Earthquake - Focus Sash keeps it at 1 HP, then it sets rocks next turn. Actually better to set rocks now while sash intact.\n\nAlternatively switch to Dragonite which is immune to Ground. But Dragonite is valuable. Glimmora's job is hazards. Set Stealth Rock.\n\nActually, if Garchomp Earthquakes, Glimmora survives at 1 HP via Sash, then can set rocks. But if we set rocks now, we get rocks up immediately. Let's set Stealth Rock.",
       "note": "",
       "tokens": 1598,
       "latency_ms": 16771,
       "cost_usd": 0.0002637152,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1331,
+      "completion_tokens": 267,
+      "reasoning_tokens": 195,
+      "finish_reason": "stop",
+      "upstream": "DeepInfra"
     },
     {
       "turn": 2,
@@ -232,7 +254,6 @@
       },
       "source": "model",
       "thought": "38% MOVE: earthquake, 26% SWITCH: dragapult, 13% MOVE: dragontail",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1406,
       "latency_ms": 512,
@@ -244,7 +265,12 @@
         "MOVE: stoneedge": 0.0803,
         "SWITCH: dragapult": 0.2615,
         "SWITCH: kommoo": 0.1157
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1406,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -257,12 +283,17 @@
       },
       "source": "model",
       "thought": "Glimmora is at 1 HP and will die to any hit, so staying risks losing it for nothing if Garchomp outspeeds. Dragonite is immune to Ground, keeps Multiscale intact, and can set up Dragon Dance on a predicted Earthquake.",
-      "hidden_reasoning": "Glimmora is at 1 HP. Garchomp likely moves first or second. If Glimmora stays, it dies to any attack. Best to switch to preserve it? Actually Glimmora at 1 HP is basically dead anyway. But we could set another hazard layer (Spikes) before dying. However Garchomp may outspeed and kill it. Glimmora's speed 151 vs Garchomp 109-169 — uncertain.\n\nActually, better to switch to Gholdengo or Dragonite to preserve momentum. But Glimmora at 1 HP is useless. Setting Spikes is valuable though. If Garchomp outspeeds, we lose the chance. \n\nHmm, the safest value play: switch to Gholdengo (immune to Ground? No, Gholdengo is Steel/Ghost, Ground hits neutrally... actually Ground vs Steel is super effective). Wait Gholdengo Steel/Ghost — Ground is super effective vs Steel. So Garchomp Earthquake would hurt Gholdengo.\n\nDragonite has Multiscale and is immune to Ground (Flying). Dragonite resists Ground. Switch to Dragonite is safe.\n\nBut we lose Glimmora's chance to set Spikes. Glimmora at 1 HP — if it survives to set Spikes, great, but it likely dies. Actually if Garchomp is faster, Glimmora dies without doing anything. If Glimmora is faster, it sets Spikes then dies.\n\nGiven uncertainty, switching to Dragonite is the safe play. Dragonite with Multiscale can take a hit and set up Dragon Dance.\n\nActually, let me think. Glimmora at 1 HP — it's going to die regardless. The question is whether we get value. Setting Spikes is good but risky. Switching preserves Glimmora? No, Glimmora at 1 HP is dead weight.\n\nBest: switch to Dragonite to get a good matchup. Dragonite immune to Ground, Multiscale intact.\n\nI'll go with switch to Dragonite.",
       "note": "",
       "tokens": 1944,
       "latency_ms": 5097,
       "cost_usd": 0.000651204,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1449,
+      "completion_tokens": 495,
+      "reasoning_tokens": 420,
+      "finish_reason": "stop",
+      "upstream": "Fireworks"
     },
     {
       "turn": 3,
@@ -275,7 +306,6 @@
       },
       "source": "model",
       "thought": "34% MOVE: dragontail, 31% MOVE: stoneedge, 16% SWITCH: dragapult",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1540,
       "latency_ms": 522,
@@ -287,7 +317,12 @@
         "MOVE: stoneedge": 0.3077,
         "SWITCH: dragapult": 0.1617,
         "SWITCH: kommoo": 0.0945
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1540,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -300,12 +335,17 @@
       },
       "source": "model",
       "thought": "Garchomp is 4x weak to Ice, and Ice Spinner is 4x super effective. Even if Garchomp outspeeds, Ice Spinner should knock it out before it can threaten Dragonite further.",
-      "hidden_reasoning": "Garchomp is 4x weak to Ice. Ice Spinner is 4x super effective and Dragonite has Multiscale intact. But Garchomp may be faster. Ice Spinner should KO Garchomp regardless. Actually Garchomp at 90% with Life Orb. Ice Spinner 4x SE should OHKO. Speed uncertain but Ice Spinner KOs.",
       "note": "",
       "tokens": 1631,
       "latency_ms": 1129,
       "cost_usd": 0.000508704,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1484,
+      "completion_tokens": 147,
+      "reasoning_tokens": 79,
+      "finish_reason": "stop",
+      "upstream": "Together"
     },
     {
       "turn": 3,
@@ -318,7 +358,6 @@
       },
       "source": "model",
       "thought": "67% SWITCH: dragapult, 33% SWITCH: kommoo",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1256,
       "latency_ms": 442,
@@ -326,7 +365,12 @@
       "probabilities": {
         "SWITCH: dragapult": 0.6743,
         "SWITCH: kommoo": 0.3257
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1256,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -339,7 +383,6 @@
       },
       "source": "model",
       "thought": "33% MOVE: shadowball, 27% SWITCH: kommoo, 26% MOVE: dragontail",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1577,
       "latency_ms": 557,
@@ -350,7 +393,12 @@
         "MOVE: shadowball": 0.3258,
         "MOVE: willowisp": 0.077,
         "SWITCH: kommoo": 0.2662
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1577,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -363,12 +411,17 @@
       },
       "source": "model",
       "thought": "Dragapult outspeeds, but Dragonite's Ice Spinner is 2x super effective and Dragapult is frail, so it should KO. ExtremeSpeed is useless (Ghost immunity), and Dragonite has enough bulk to survive one hit even with Multiscale broken.",
-      "hidden_reasoning": "Dragapult is faster and likely has Dragon Darts or Shadow Ball. Dragonite at 87.5% with Multiscale broken? Multiscale only at full HP, so it's broken. Ice Spinner is super effective but Dragapult is faster. Can Dragonite survive? Dragapult likely has Dragon Darts (physical) or Shadow Ball. Dragonite is Dragon/Flying - Dragon Darts neutral, Shadow Ball neutral. Ice Spinner super effective on Dragapult (Dragon/Ghost - Ice is super effective on Dragon, neutral on Ghost = 2x). But Dragapult moves first.\n\nActually, Dragonite has ExtremeSpeed but it doesn't affect Dragapult (Ghost immune to Normal). So Ice Spinner is best offensive option. But will Dragapult KO? Dragapult's special attack with Shadow Ball... Dragonite has 120 SpD. Probably survives one hit. Ice Spinner 2x should do significant damage.\n\nAlternatively switch to Gholdengo to absorb. But Gholdengo is Ghost/Steel - Dragapult's Ghost moves neutral, Dragon moves neutral. Gholdengo could handle it.\n\nBest play: Ice Spinner to hit super effectively. Dragapult at 87% with poison. Ice Spinner likely KOs or heavily damages. Let me consider - Dragapult is frail (85-139 Def). Ice Spinner 2x from 204 Atk should KO.\n\nBut Dragapult moves first. If it KOs Dragonite, we lose. Dragapult's best move vs Dragonite: Dragon Darts (2x50 BP physical) or Shadow Ball. With Multiscale broken, Dragon Darts could do a lot. Hmm.\n\nActually safer: switch to Gholdengo which resists/is immune. Gholdengo is Steel/Ghost. Dragapult's Dragon moves neutral, Ghost moves neutral. Not great resistances. But Gholdengo has good bulk and can Recover.\n\nI think Ice Spinner is the aggressive play. Dragonite has 147 HP, decent bulk. Let me go with Ice Spinner.",
       "note": "",
       "tokens": 2132,
       "latency_ms": 18741,
       "cost_usd": 0.0003899728,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1619,
+      "completion_tokens": 513,
+      "reasoning_tokens": 434,
+      "finish_reason": "stop",
+      "upstream": "DeepInfra"
     },
     {
       "turn": 4,
@@ -381,14 +434,18 @@
       },
       "source": "model",
       "thought": "100% SWITCH: kommoo",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
       "cost_usd": 0.0,
       "probabilities": {
         "SWITCH: kommoo": 1.0
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -401,7 +458,6 @@
       },
       "source": "model",
       "thought": "72% MOVE: dragontail, 16% MOVE: earthquake, 7% MOVE: focusblast",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1532,
       "latency_ms": 682,
@@ -411,7 +467,12 @@
         "MOVE: dragontail": 0.7206,
         "MOVE: stealthrock": 0.0506,
         "MOVE: focusblast": 0.0716
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1532,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -424,12 +485,17 @@
       },
       "source": "model",
       "thought": "Kommo-o is Dragon/Fighting, so Ice Spinner hits it super effectively and should knock it out. Its Speed range (94-150) overlaps Dragonite's 132, so I can't rely on outspeeding, but Ice Spinner's power plus the poison chip makes the KO likely regardless.",
-      "hidden_reasoning": "Kommo-o is Dragon/Fighting, Ice Spinner is super effective. Dragonite at 102 HP, Multiscale broken. Kommo-o could be faster. Ice Spinner 4x effective on Kommo-o (Dragon/Fighting weak to Ice 2x actually - Dragon weak to Ice, Fighting neutral, so 2x). Actually Ice vs Dragon/Fighting = 2x. Still strong.\n\nExtremeSpeed priority +2 guarantees going first, but Ice Spinner is super effective. Kommo-o speed range 94-150, Dragonite 132. Uncertain. Ice Spinner likely KOs given 2x. But if Kommo-o is faster and has a strong move, Dragonite could faint. ExtremeSpeed priority ensures we hit first but less damage.\n\nKommo-o is poisoned already. Ice Spinner should KO. Let's go Ice Spinner.",
       "note": "",
       "tokens": 1925,
       "latency_ms": 7297,
       "cost_usd": 0.000256508,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1661,
+      "completion_tokens": 264,
+      "reasoning_tokens": 180,
+      "finish_reason": "stop",
+      "upstream": "DeepInfra"
     },
     {
       "turn": 5,
@@ -442,12 +508,17 @@
       },
       "source": "model",
       "thought": "Gholdengo is immune to Kommo-o's Fighting STAB and resists nothing threatening here, while Glimmora is at 0.6% HP and useless. Kommo-o is already at 34% and poisoned, so Gholdengo can come in safely and finish it.",
-      "hidden_reasoning": "Kommo-o at 34% with poison, likely will die to poison chip or need to be handled. Glimmora at 0.6% HP is basically dead. Gholdengo is full HP and can threaten Kommo-o with Make It Rain (Steel super effective vs Fighting? No, Steel vs Fighting neutral... actually Steel is neutral vs Fighting). Shadow Ball is neutral. But Kommo-o is Dragon/Fighting, weak to Fairy, Psychic, Ice, Flying, Dragon. Gholdengo has no super effective move. But Kommo-o is at 34% and poisoned, so it'll take poison damage. Gholdengo can just attack.\n\nActually switching Glimmora in is bad (0.6% HP). Gholdengo is the safe switch. Kommo-o likely has Fighting moves that threaten Gholdengo? Steel/Ghost - Fighting is neutral vs Ghost? No, Fighting is immune vs Ghost. Fighting vs Steel is super effective. So Kommo-o's Fighting moves would be super effective vs Gholdengo's Steel typing... wait, Ghost is immune to Fighting. So Fighting moves do nothing to Gholdengo. Gholdengo is immune to Fighting! Great.\n\nSo Gholdengo is a safe switch. Kommo-o's Dragon Tail is neutral. Gholdengo can then attack.\n\nBest action: switch to Gholdengo.",
       "note": "",
       "tokens": 1905,
       "latency_ms": 10400,
       "cost_usd": 0.0002278808,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1547,
+      "completion_tokens": 358,
+      "reasoning_tokens": 278,
+      "finish_reason": "stop",
+      "upstream": "DeepInfra"
     },
     {
       "turn": 6,
@@ -460,7 +531,6 @@
       },
       "source": "model",
       "thought": "95% MOVE: earthquake, 2% MOVE: dragontail, 2% MOVE: stealthrock",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1667,
       "latency_ms": 607,
@@ -470,7 +540,12 @@
         "MOVE: dragontail": 0.0245,
         "MOVE: stealthrock": 0.0178,
         "MOVE: focusblast": 0.0029
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1667,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 6,
@@ -483,12 +558,17 @@
       },
       "source": "model",
       "thought": "Kommo-o is at 34% HP and poisoned, so any strong special hit should knock it out. Make It Rain is Gholdengo's strongest move and with Wise Glasses it easily KOs, avoiding risk from Kommo-o's possible faster Dragon Tail.",
-      "hidden_reasoning": "Kommo-o at 34% HP, poisoned. Gholdengo can likely KO with Make It Rain or Shadow Ball. Kommo-o is Dragon/Fighting, weak to nothing Gholdengo has super effectively... Steel is neutral, Ghost is neutral. But 34% HP means any strong hit KOs. Make It Rain 120 BP with Wise Glasses should KO. Speed uncertain but Kommo-o is weakened. Just attack.\n\nShadow Ball vs Make It Rain - Make It Rain stronger. But it lowers SpA. Doesn't matter, we just need the KO. Actually Kommo-o could be faster and use Dragon Tail. But we want the KO. Make It Rain should KO 34% Kommo-o.",
       "note": "",
       "tokens": 1937,
       "latency_ms": 8983,
       "cost_usd": 0.0002809128,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1716,
+      "completion_tokens": 221,
+      "reasoning_tokens": 146,
+      "finish_reason": "stop",
+      "upstream": "DeepInfra"
     }
   ]
 }

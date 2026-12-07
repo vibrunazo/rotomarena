@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c2",
   "date": "20261009",
+  "status": "rated",
+  "rules_hash": "42259c58175b284b945b241857e6fdb726347f261d09ed5b0d838e4d0344da65",
+  "tags": [],
   "players": [
     {
       "config_id": "gemma_4_31b",
@@ -186,6 +189,7 @@
     "|win|Gemma 4 31B",
     "|deinit"
   ],
+  "reasoning_traces": 21,
   "decisions": [
     {
       "turn": 0,
@@ -198,12 +202,16 @@
       },
       "source": "model",
       "thought": "Incineroar provides Fake Out and Intimidate control against Palafin, Kingambit, and Annihilape leads. Gholdengo and Primarina cover each other with strong special offense.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1824,
       "latency_ms": 3627,
       "cost_usd": 0.000187282,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1539,
+      "completion_tokens": 285,
+      "reasoning_tokens": 207,
+      "finish_reason": "stop"
     },
     {
       "turn": 0,
@@ -216,12 +224,16 @@
       },
       "source": "model",
       "thought": "The opponent has a standard bulky offense team. Incineroar provides essential Intimidate and pivoting, Gholdengo handles Primarina and Gholdengo, and Kingambit serves as a powerful late-game cleaner.",
-      "hidden_reasoning": "The opponent's team consists of Garchomp, Gholdengo, Incineroar, Primarina, Dragonite, and Kingambit. I need a balanced core that can handle these threats. Incineroar is essential for Intimidate and pivot support. Gholdengo provides strong special offense and a switch-in to Fairy/Grass moves. Kingambit is a powerful late-game cleaner.\n\nDeciding factor: Team synergy and coverage against the opponent's core.",
       "note": "",
       "tokens": 1933,
       "latency_ms": 5781,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1755,
+      "completion_tokens": 178,
+      "reasoning_tokens": 101,
+      "finish_reason": "stop"
     },
     {
       "turn": 1,
@@ -234,12 +246,16 @@
       },
       "source": "model",
       "thought": "Fake Out is the standard lead play to gain momentum and potentially flinch the opponent, regardless of the Intimidate drops.",
-      "hidden_reasoning": "Both Incineroars have been Intimidated. Fake Out is the standard lead play to break focus sashes or gain momentum. Since both are at -1 Attack, damage is low, but the flinch chance is valuable for controlling the turn.\n\nDeciding factor: momentum/flinch.",
       "note": "",
       "tokens": 1840,
       "latency_ms": 3894,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1733,
+      "completion_tokens": 107,
+      "reasoning_tokens": 61,
+      "finish_reason": "stop"
     },
     {
       "turn": 1,
@@ -252,12 +268,16 @@
       },
       "source": "model",
       "thought": "Mirror Incineroar lead, I am faster with 80 Speed vs base 60, so my Fake Out will land first and flinch them. This wins the Fake Out war and gives free information.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1839,
       "latency_ms": 4000,
       "cost_usd": 0.000190082,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1541,
+      "completion_tokens": 298,
+      "reasoning_tokens": 229,
+      "finish_reason": "stop"
     },
     {
       "turn": 2,
@@ -270,12 +290,16 @@
       },
       "source": "model",
       "thought": "Both Incineroars are at -1 Attack. I have the speed advantage, and Parting Shot allows me to pivot out while further weakening the opponent, maintaining momentum.",
-      "hidden_reasoning": "Both Incineroars have been Intimidated. I have the speed advantage (82 vs 60). Parting Shot allows me to pivot out while lowering the opponent's stats, maintaining momentum and preparing a better matchup for the opponent's likely switch or attack.\n\nDeciding factor: momentum.",
       "note": "",
       "tokens": 1861,
       "latency_ms": 4122,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1740,
+      "completion_tokens": 121,
+      "reasoning_tokens": 64,
+      "finish_reason": "stop"
     },
     {
       "turn": 2,
@@ -288,12 +312,16 @@
       },
       "source": "model",
       "thought": "We outspeed their Incineroar with 80 vs 60 base Speed, and both are at -1 Attack so Flare Blitz is weak and bad. Parting Shot lowers them further and pivots to our good matchup.",
-      "hidden_reasoning": "Evaluating Incineroar mirror turn 2 options by comparing speed, stat drops, and legal switch targets to choose the best move.",
       "note": "",
       "tokens": 1921,
       "latency_ms": 5347,
       "cost_usd": 0.000129818,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1555,
+      "completion_tokens": 366,
+      "reasoning_tokens": 260,
+      "finish_reason": "stop"
     },
     {
       "turn": 2,
@@ -306,12 +334,16 @@
       },
       "source": "model",
       "thought": "Opposing Incineroar is heavily debuffed and Gholdengo resists its STAB moves while threatening a powerful Make It Rain.",
-      "hidden_reasoning": "The opponent's Incineroar is heavily debuffed (-2 Atk, -1 SpA) and has already taken some damage. I have used Parting Shot, which means I am switching out. The legal actions provided are only switches to Gholdengo or Kingambit (wait, the prompt says \"Your Incineroar used Parting Shot\" in the recent turns, but the current active is still Incineroar? No, Parting Shot switches the user out).\n\nWait, looking at the \"RECENT TURNS\" section:\nTurn 2:\n- Your Incineroar used Parting Shot\n- Opposing Incineroar: atk -1\n- Opposing Incineroar: spa -1\n\nThe \"YOUR ACTIVE POKÉMON\" section still lists Incineroar, but Parting Shot forces a switch. The \"LEGAL ACTIONS\" list only switches. This means I must choose who comes in.\n\nOpponent's team: Garchomp, Gholdengo, Primarina, Dragonite, Kingambit.\nOpponent's active: Incineroar (very weak).\n\nGholdengo is a great switch-in here as it resists Incineroar's STABs (Fire/Dark) and can threaten it with Make It Rain. Kingambit is also a resist, but Gholdengo's offensive pressure is higher against a weakened Incineroar.\n\nDeciding factor: Matchup. Gholdengo resists Incineroar and can potentially KO or force another switch.",
       "note": "",
       "tokens": 2088,
       "latency_ms": 11181,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1712,
+      "completion_tokens": 376,
+      "reasoning_tokens": 327,
+      "finish_reason": "stop"
     },
     {
       "turn": 3,
@@ -324,12 +356,16 @@
       },
       "source": "model",
       "thought": "Incineroar is at -2 Attack and Parting Shot is immune into Good as Gold, so it can't pivot or threaten Gholdengo. Switching to my own Gholdengo gives a good defensive mirror matchup.",
-      "hidden_reasoning": "Evaluating Incineroar's limited options at -2 attack against Gholdengo and selecting the optimal switch.",
       "note": "",
       "tokens": 2047,
       "latency_ms": 5138,
       "cost_usd": 0.0002406,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1688,
+      "completion_tokens": 359,
+      "reasoning_tokens": 260,
+      "finish_reason": "stop"
     },
     {
       "turn": 3,
@@ -342,12 +378,16 @@
       },
       "source": "model",
       "thought": "Opposing Incineroar is heavily debuffed (-2 Atk, -1 SpA) and cannot threaten Gholdengo. Nasty Plot is a safe play to boost Gholdengo's power while the opponent is unable to deal significant damage.",
-      "hidden_reasoning": "The opponent's Incineroar has -2 Attack and -1 Special Attack. Gholdengo is active and has a huge special attack stat. Incineroar is slow and cannot deal significant damage with its current debuffs. Nasty Plot is a safe way to boost Gholdengo's power further, but Shadow Ball or Make It Rain would deal significant damage. However, Incineroar likely wants to Parting Shot again or switch. Since Incineroar is heavily debuffed, Nasty Plot is a very safe play to set up.\n\nDeciding factor: bad matchup for Incineroar (heavily debuffed).",
       "note": "",
       "tokens": 2040,
       "latency_ms": 6545,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1833,
+      "completion_tokens": 207,
+      "reasoning_tokens": 134,
+      "finish_reason": "stop"
     },
     {
       "turn": 4,
@@ -360,12 +400,16 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1919,
       "latency_ms": 2612,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1857,
+      "completion_tokens": 62,
+      "reasoning_tokens": 62,
+      "finish_reason": "stop"
     },
     {
       "turn": 4,
@@ -378,12 +422,16 @@
       },
       "source": "model",
       "thought": "Opponent is +2 and likely KOs my Gholdengo first, so I can't stay in this mirror. Incineroar resists both Steel and Ghost and threatens with Parting Shot pressure.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1962,
       "latency_ms": 4667,
       "cost_usd": 0.0002251,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1673,
+      "completion_tokens": 289,
+      "reasoning_tokens": 219,
+      "finish_reason": "stop"
     },
     {
       "turn": 5,
@@ -396,12 +444,16 @@
       },
       "source": "model",
       "thought": "Opposing Incineroar has -1 Special Defense and is at 60% HP. Gholdengo has +2 Special Attack, making Shadow Ball a likely knockout.",
-      "hidden_reasoning": "The opponent's Incineroar is at 60% HP and has a -1 Special Defense boost. My Gholdengo has +2 Special Attack. Shadow Ball is neutral, but Make It Rain is super effective against nothing here (Incineroar is Fire/Dark). Wait, Make It Rain is Steel, Incineroar is Fire/Dark, so it's resisted. Shadow Ball is the better attacking move. However, Incineroar likely wants to use Parting Shot again to lower Gholdengo's stats. Shadow Ball should deal massive damage given the +2 SPA and -1 SPD on Incineroar.\n\nDeciding factor: likely knockout.",
       "note": "",
       "tokens": 2188,
       "latency_ms": 6212,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1989,
+      "completion_tokens": 199,
+      "reasoning_tokens": 142,
+      "finish_reason": "stop"
     },
     {
       "turn": 5,
@@ -414,12 +466,16 @@
       },
       "source": "model",
       "thought": "Incineroar at 60% with -1 SpD cannot survive another +2 Life Orb hit, so staying in is a likely knockout. Primarina has the best special bulk to take a boosted hit.",
-      "hidden_reasoning": "Evaluating damage and switch options to determine the best move against a boosted opposing Gholdengo.Comparing Primarina versus own Gholdengo for bulk and damage tradeoffs against the boosted opponent.",
       "note": "",
       "tokens": 2660,
       "latency_ms": 11245,
       "cost_usd": 0.0003515,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1805,
+      "completion_tokens": 855,
+      "reasoning_tokens": 738,
+      "finish_reason": "stop"
     },
     {
       "turn": 5,
@@ -432,12 +488,16 @@
       },
       "source": "model",
       "thought": "Opponent Gholdengo is at +2 SpA and spamming Shadow Ball. My Gholdengo is weak to Ghost, while Incineroar resists Ghost with Dark typing.",
-      "hidden_reasoning": "Evaluating legal switch options between Gholdengo and Incineroar against a boosted opponent Gholdengo under team constraints.",
       "note": "",
       "tokens": 2203,
       "latency_ms": 5495,
       "cost_usd": 0.0002635,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1771,
+      "completion_tokens": 432,
+      "reasoning_tokens": 337,
+      "finish_reason": "stop"
     },
     {
       "turn": 6,
@@ -450,12 +510,16 @@
       },
       "source": "model",
       "thought": "Gholdengo is at +2 Special Attack, making Shadow Ball extremely powerful. Incineroar is at 60% HP and cannot resist Ghost-type moves, making a knockout or severe damage highly likely.",
-      "hidden_reasoning": "Opposing Incineroar is at 60% HP. My Gholdengo is +2 SpA. Shadow Ball is neutral, Make It Rain is resisted. Incineroar likely has Flare Blitz or Knock Off. Shadow Ball should deal significant damage, but Incineroar often uses Parting Shot to pivot. However, Gholdengo is a strong offensive threat here.\n\nDeciding factor: likely knockout. Shadow Ball at +2 SpA should put Incineroar in range of a KO or severe damage.",
       "note": "",
       "tokens": 2267,
       "latency_ms": 5668,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2093,
+      "completion_tokens": 174,
+      "reasoning_tokens": 109,
+      "finish_reason": "stop"
     },
     {
       "turn": 6,
@@ -468,12 +532,16 @@
       },
       "source": "model",
       "thought": "Parting Shot and Taunt fail into Good as Gold, and Fake Out can't hit Ghost, so Flare Blitz is the only viable play and should KO the weakened +2 Gholdengo.",
-      "hidden_reasoning": "Evaluating damage calculations and move options to choose the safest play for Incineroar against a boosted Gholdengo.",
       "note": "",
       "tokens": 2233,
       "latency_ms": 7284,
       "cost_usd": 0.0002654,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1812,
+      "completion_tokens": 421,
+      "reasoning_tokens": 327,
+      "finish_reason": "stop"
     },
     {
       "turn": 6,
@@ -486,12 +554,16 @@
       },
       "source": "model",
       "thought": "Incineroar is fainted and only Gholdengo remains from our chosen three. Opposing Gholdengo is boosted at +2 and low on HP from Life Orb. We must send Gholdengo to continue the mirror matchup.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2030,
       "latency_ms": 3826,
       "cost_usd": 0.0002265,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1795,
+      "completion_tokens": 235,
+      "reasoning_tokens": 158,
+      "finish_reason": "stop"
     },
     {
       "turn": 7,
@@ -504,12 +576,16 @@
       },
       "source": "model",
       "thought": "The deciding factor is speed and power. My Gholdengo has +2 Special Attack and is faster than the opponent's Gholdengo, so Make It Rain should deal massive damage.",
-      "hidden_reasoning": "The deciding factor is speed and power. My Gholdengo has +2 Special Attack and is faster than the opponent's Gholdengo (106 vs 84 speed). Make It Rain is a high-BP Steel move that should deal massive damage to the opposing Gholdengo.\n\n<decision>\nMOVE: makeitrain\n</decision>",
       "note": "",
       "tokens": 2278,
       "latency_ms": 4939,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2144,
+      "completion_tokens": 134,
+      "reasoning_tokens": 74,
+      "finish_reason": "stop"
     },
     {
       "turn": 7,
@@ -522,12 +598,16 @@
       },
       "source": "model",
       "thought": "We outspeed opposing Gholdengo and Shadow Ball is super effective against Ghost, so we should KO the +2 Life Orb Gholdengo before it moves.",
-      "hidden_reasoning": "Calculating speed and type matchups to determine optimal move choice between Shadow Ball and Make It Rain.",
       "note": "",
       "tokens": 2154,
       "latency_ms": 5732,
       "cost_usd": 0.0002465,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1843,
+      "completion_tokens": 311,
+      "reasoning_tokens": 229,
+      "finish_reason": "stop"
     },
     {
       "turn": 7,
@@ -540,12 +620,16 @@
       },
       "source": "model",
       "thought": "Opposing Gholdengo is a special attacker. Incineroar resists Shadow Ball and can threaten a knockout with Flare Blitz, while providing pivoting utility.",
-      "hidden_reasoning": "The opponent has a Gholdengo active. My Gholdengo just fainted. I need to bring in a counter.\nOpponent's Gholdengo is likely to use Shadow Ball or Make It Rain.\nMy options are Incineroar and Kingambit.\nIncineroar resists Shadow Ball and can threaten Gholdengo with Flare Blitz (though Gholdengo is Steel/Ghost, Flare Blitz is super effective).\nKingambit resists Shadow Ball and can hit Gholdengo with Kowtow Cleave or Sucker Punch.\nHowever, Kingambit is also Steel/Dark, meaning it's neutral to Shadow Ball but resists it? No, Ghost is neutral to Dark, and Steel is weak to Ghost? No, Steel resists Ghost? No, Steel is neutral to Ghost. Dark resists Ghost. So Kingambit (Steel/Dark) resists Ghost.\nWait, Gholdengo is Steel/Ghost.\nGhost moves: Steel (neutral), Ghost (neutral).\nDark moves: Steel (neutral), Ghost (neutral).\nWait, Ghost is resisted by Dark. So Kingambit resists Shadow Ball.\nIncineroar (Fire/Dark) also resists Shadow Ball.\nIncineroar has Intimidate, but Gholdengo is a special attacker.\nKingambit has Supreme Overlord and high attack.\nBetween the two, Incineroar provides better utility (Parting Shot, Will-O-Wisp) and a strong STAB Flare Blitz. Kingambit is a late-game cleaner.\nSince I have Garchomp, Palafin, and Annihilape on the bench (wait, the legal actions only show Incineroar and Kingambit? Let me check the legal actions again).\nLEGAL ACTIONS:\n1. SWITCH: incineroar\n2. SWITCH: kingambit\nWait, why are only two options listed? The prompt says \"YOUR BENCH\" includes Incineroar, Kingambit, Palafin, Garchomp, and Annihilape. But the legal actions only list Incineroar and Kingambit. I must choose from the legal actions.\nIncineroar is a safer switch-in to handle Gholdengo and pivot.\n\nDeciding factor: Matchup. Incineroar resists Shadow Ball and threatens Gholdengo with Flare Blitz.",
       "note": "",
       "tokens": 2649,
       "latency_ms": 16234,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2100,
+      "completion_tokens": 549,
+      "reasoning_tokens": 495,
+      "finish_reason": "stop"
     },
     {
       "turn": 8,
@@ -558,12 +642,16 @@
       },
       "source": "model",
       "thought": "Gholdengo is weak to Fire and Incineroar has Flare Blitz. While Gholdengo is slightly faster, Flare Blitz is the most powerful option to secure a knockout or heavy damage.",
-      "hidden_reasoning": "The opponent has Gholdengo active. My active Pokémon is Incineroar. Gholdengo is Steel/Ghost, making it weak to Fire. Incineroar has Flare Blitz, which is a strong Fire-type move. Gholdengo's speed is 84, while Incineroar's is 82. Gholdengo is slightly faster. However, Flare Blitz is likely to deal massive damage or a knockout. Fake Out is Normal-type and will not hit Gholdengo (Ghost immunity). Parting Shot is useful for pivoting, but Flare Blitz is the immediate offensive threat.\n\nDeciding factor: Likely knockout with Flare Blitz.",
       "note": "",
       "tokens": 2255,
       "latency_ms": 6411,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2057,
+      "completion_tokens": 198,
+      "reasoning_tokens": 137,
+      "finish_reason": "stop"
     },
     {
       "turn": 8,
@@ -576,12 +664,16 @@
       },
       "source": "model",
       "thought": "Opposing Incineroar just switched in and likely goes for Fake Out, so Protect scouts safely and wastes it.",
-      "hidden_reasoning": "Evaluating Gholdengo's move choice against Incineroar by comparing speed and type effectiveness.",
       "note": "",
       "tokens": 2245,
       "latency_ms": 7615,
       "cost_usd": 0.0002708,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1782,
+      "completion_tokens": 463,
+      "reasoning_tokens": 389,
+      "finish_reason": "stop"
     },
     {
       "turn": 9,
@@ -594,12 +686,16 @@
       },
       "source": "model",
       "thought": "Gholdengo is weak to Fire and just used Protect, meaning it is now open to attack. Flare Blitz is the strongest option to secure a knockout.",
-      "hidden_reasoning": "The opponent's Gholdengo just used Protect. Incineroar is active. Gholdengo is weak to Fire. Flare Blitz is a strong STAB move that can deal massive damage to Gholdengo.\n\nDeciding factor: likely knockout.",
       "note": "",
       "tokens": 2068,
       "latency_ms": 3772,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1963,
+      "completion_tokens": 105,
+      "reasoning_tokens": 52,
+      "finish_reason": "stop"
     },
     {
       "turn": 9,
@@ -612,12 +708,16 @@
       },
       "source": "model",
       "thought": "Gholdengo is weak to Flare Blitz and both attacks are resisted by Incineroar, so this is a bad matchup with no switch available. Protect scouts for Flare Blitz or a switch.",
-      "hidden_reasoning": "Evaluating Gholdengo versus Incineroar type matchups and move options under no-switch constraints.",
       "note": "",
       "tokens": 2129,
       "latency_ms": 7486,
       "cost_usd": 0.0002534,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1724,
+      "completion_tokens": 405,
+      "reasoning_tokens": 312,
+      "finish_reason": "stop"
     },
     {
       "turn": 10,
@@ -630,12 +730,16 @@
       },
       "source": "model",
       "thought": "Opposing Gholdengo is at 24% HP and has already used Protect twice. Flare Blitz is super effective and will secure the knockout.",
-      "hidden_reasoning": "Opposing Gholdengo is at 24% HP and has used Protect twice in a row. It is highly unlikely to use Protect a third time. Flare Blitz is super effective and will easily secure the knockout.\n\nDeciding factor: likely knockout.",
       "note": "",
       "tokens": 2075,
       "latency_ms": 3858,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1971,
+      "completion_tokens": 104,
+      "reasoning_tokens": 52,
+      "finish_reason": "stop"
     },
     {
       "turn": 10,
@@ -648,12 +752,16 @@
       },
       "source": "model",
       "thought": "Gholdengo is low and weak to Flare Blitz, and Protect has been used twice so it will likely fail. Must attack before fainting.",
-      "hidden_reasoning": "Evaluating legal battle actions and damage calculations for Gholdengo against Incineroar with low HP.",
       "note": "",
       "tokens": 2174,
       "latency_ms": 7120,
       "cost_usd": 0.0002619,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1729,
+      "completion_tokens": 445,
+      "reasoning_tokens": 363,
+      "finish_reason": "stop"
     }
   ]
 }

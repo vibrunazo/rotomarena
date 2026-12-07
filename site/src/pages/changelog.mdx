@@ -11,6 +11,55 @@ A change to a benchmark's rules starts a new version of it, and games of differe
 without saying so. Everything else is listed here too, so that nobody can say we changed
 the rules quietly.
 
+## Records and rankings · December 2026
+
+- **No pooled ranking.** The Overall board, which rated every current benchmark's games together, is gone: every
+  leaderboard now rates one benchmark under its own rules. Each model's figures (fallback rate, tokens, cost) come
+  from one board's rated games, never a mix of versions; void games are counted apart.
+- **Every game published, with its status.** Games left out of the ratings because a model's per-model settings
+  changed are now published too, marked excluded. `outcomes.json` lists every game with its status (rated, void,
+  excluded) and the reason; each match records its tags, its rules and, for simulator games, the seed and input log
+  that replay it. Nothing is deleted.
+- **Fallback, not hallucination.** The leaderboard's "Halluc." column is now "Fallback": the share of turns played by
+  default, split on hover into the model's errors and the infrastructure's.
+- **Gen 9 OU · own teams (s4) is archived.** No s4 game has been played since the Champions versions began.
+
+## Champions BSS Reg M-B · own teams, version c5 · 13 October 2026
+
+- **The whole battle.** Models read the full battle log, and the notes they wrote on their last three turns as their
+  only memory. A turn with one legal option is played without asking.
+- **Thinking.** A 4,096-token thinking budget inside an 8,192-token cap on everything a model writes per turn. The
+  version opened at medium reasoning effort; the budget replaced it a few hours in, an amendment recorded with the
+  version's rules.
+- **Three drafts per model**, played in turn.
+- **The simulator.** Games run in Pokémon Showdown's simulator directly instead of a chat server; each records its
+  seed and every player's input.
+- **Controls are told.** A model facing a control bot is told the bot plays a copy of its own team.
+
+## Champions BSS Reg M-B · own teams, version c4 · 10 October 2026
+
+- **What Showdown shows a player.** The battle state lists every turn event, each legal move's tooltip, priority and
+  effectiveness, and the opponent's possible stats, and no more: no damage calculations.
+- **A second try.** A failed answer goes back to the model once, with what was wrong, before the default move.
+- Retired on 13 October for c5: models saw the last few turns instead of the whole log, kept no notes, built one team
+  and thought within 2,048 tokens.
+
+## Champions BSS Reg M-B · own teams, versions c1 to c3 · 9–10 October 2026
+
+- **Rotom Champ Bench** opens beside Rotom Gen9 Bench: Pokémon Champions singles under Regulation M-B, level 50,
+  bring six and pick three, every model with the team it drafted.
+- **c1** (retired after 24 games): the battle prompt didn't say the Pokémon are level 50, and providers that ignore
+  the thinking budget cut DeepSeek's answers off.
+- **c2**: models could not Mega Evolve (only the random bot could), and their bench listed the three left at home.
+- **c3**: models can Mega Evolve and see only the Pokémon brought. A failed answer still played the default move at
+  once, and thinking stopped at 1,024 tokens.
+- **Each board its own anchor.** Champions is anchored to GPT-OSS 20B; a change to one model's settings replays only
+  that model's games.
+
+## Gen 9 OU · own teams, version s4 · 8 October 2026
+
+- **One thinking budget for every model**, replacing per-provider reasoning efforts.
+
 ## Gen 9 OU · own teams, version s3 · October 2026
 
 - **Drafting in two steps.** Models first pick six Pokémon from the legal list, then get the abilities and moves
@@ -19,7 +68,7 @@ the rules quietly.
   more than teambuilding. The legal options are rules, like the legal moves listed in a battle.
 - **Every version's rules are stored** and every game is checked against them, so a benchmark only ever rates
   games played under the same rules. The earlier one-step version stays on the site as "own teams (v1)" and its
-  games count in Overall.
+  games counted in the Overall ranking of the time (removed in December).
 - **Faster pairs.** Both games of a pair run at once, each model's requests are answered together, and the
   anchor's games come first so every model is rated as early as possible.
 
@@ -33,7 +82,7 @@ the rules quietly.
   being handed a good team for failing.
 - **Schedule.** Every language model plays every other one, once from each side, in balanced rounds. The bots sit
   this one out.
-- **Rankings.** Games are played once; rankings are views over them. Overall pools every benchmark, and each
+- **Rankings.** Games are played once; rankings are views over them. Overall pooled every benchmark (removed in December), and each
   benchmark also has its own board. Each version's exact rules are stored, and games are checked against them.
 - **Gen 9 OU · fixed teams** is paused partway through placement and will be finished later. Its games count.
 

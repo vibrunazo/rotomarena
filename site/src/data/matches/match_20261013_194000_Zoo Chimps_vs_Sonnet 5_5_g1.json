@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c5",
   "date": "20261013",
+  "status": "rated",
+  "rules_hash": "2242ef916d73a99e8ae697fe891ddf632ce90d73a0c13af96ba21618d0dc3a4d",
+  "tags": [],
   "players": [
     {
       "config_id": "random_ai",
@@ -38,6 +41,26 @@
   "turns": 5,
   "duration_seconds": 21.27,
   "void_reason": null,
+  "seed": "sodium,f4db9b84616fcd992e64bc95609e3b8e",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,f4db9b84616fcd992e64bc95609e3b8e\"}",
+    ">player p1 {\"name\":\"Zoo Chimps\",\"team\":\"Kingambit||LifeOrb|SupremeOverlord|SwordsDance,KowtowCleave,IronHead,SuckerPunch|Adamant|32,32,2,,,||||50|]Gholdengo||Leftovers|GoodasGold|NastyPlot,MakeItRain,ShadowBall,Recover|Timid|2,,,32,,32|N|||50|]Incineroar||SitrusBerry|Intimidate|FakeOut,FlareBlitz,PartingShot,DarkestLariat|Careful|32,,16,,18,||||50|]Garchomp||Garchompite|RoughSkin|Earthquake,DragonClaw,RockSlide,Protect|Jolly|2,32,,,,32||||50|]Dragapult||FocusSash|ClearBody|DracoMeteor,ShadowBall,Flamethrower,Uturn|Timid|2,,,32,,32||||50|]Corviknight||LumBerry|Pressure|BraveBird,Roost,Defog,Uturn|Impish|32,,32,,2,||||50|\"}",
+    ">player p2 {\"name\":\"Sonnet 5.5\",\"team\":\"Kingambit||LifeOrb|SupremeOverlord|SwordsDance,KowtowCleave,IronHead,SuckerPunch|Adamant|32,32,2,,,||||50|]Gholdengo||Leftovers|GoodasGold|NastyPlot,MakeItRain,ShadowBall,Recover|Timid|2,,,32,,32|N|||50|]Incineroar||SitrusBerry|Intimidate|FakeOut,FlareBlitz,PartingShot,DarkestLariat|Careful|32,,16,,18,||||50|]Garchomp||Garchompite|RoughSkin|Earthquake,DragonClaw,RockSlide,Protect|Jolly|2,32,,,,32||||50|]Dragapult||FocusSash|ClearBody|DracoMeteor,ShadowBall,Flamethrower,Uturn|Timid|2,,,32,,32||||50|]Corviknight||LumBerry|Pressure|BraveBird,Roost,Defog,Uturn|Impish|32,,32,,2,||||50|\"}",
+    ">p1 team 2, 5, 1",
+    ">p2 team 4, 2, 1",
+    ">p1 move recover",
+    ">p2 move earthquake mega",
+    ">p1 switch 2",
+    ">p1 switch 3",
+    ">p2 move dragonclaw",
+    ">p1 move swordsdance",
+    ">p2 move earthquake",
+    ">p1 switch 3",
+    ">p1 move shadowball",
+    ">p2 move dragonclaw",
+    ">p1 move shadowball",
+    ">p2 move dragonclaw"
+  ],
   "log": [
     "|init|battle",
     "|gametype|singles",
@@ -122,6 +145,7 @@
     "|",
     "|win|Claude Sonnet 5.5"
   ],
+  "reasoning_traces": 3,
   "decisions": [
     {
       "turn": 0,
@@ -134,7 +158,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -152,12 +175,17 @@
       },
       "source": "model",
       "thought": "Bring Garchomp (mega), Gholdengo, Kingambit. Dragapult leads fast, but Garchomp is strong too. Watch for opposing Fake Out and Dragapult.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2840,
       "latency_ms": 1909,
       "cost_usd": 0.0068265,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2733,
+      "completion_tokens": 107,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 1,
@@ -170,7 +198,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -188,12 +215,17 @@
       },
       "source": "model",
       "thought": "Plan: Garchomp mega earthquake vs Gholdengo (super effective). Mega Garchomp is slower (Spe 169 base, mega lowers speed a bit but still fast). Keep Kingambit for later cleanup, and use Gholdengo against Dragapult/Garchomp.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 3203,
       "latency_ms": 1980,
       "cost_usd": 0.0070011,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3066,
+      "completion_tokens": 137,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 1,
@@ -206,7 +238,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -224,7 +255,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -242,12 +272,17 @@
       },
       "source": "model",
       "thought": "Turn 2: Garchomp Dragon Claw on Dragapult, which is super effective and likely a KO. Keep Gholdengo and Kingambit for later. Opponent's last Pokémon is one of Kingambit, Incineroar, Garchomp or Corviknight. Gholdengo is already down on their side.",
-      "hidden_reasoning": "Dragapult being Dragon/Ghost takes extra damage from Dragon Claw despite its speed advantage, so I'm estimating Mega Garchomp's Dragon Claw damage against Dragapult's HP and defense ranges to see how many hits it would take.\n\n",
       "note": "",
       "tokens": 3789,
       "latency_ms": 4941,
       "cost_usd": 0.0111221,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3288,
+      "completion_tokens": 501,
+      "reasoning_tokens": 361,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 3,
@@ -260,7 +295,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -278,12 +312,17 @@
       },
       "source": "model",
       "thought": "Their Gholdengo is down. They have Kingambit (80%, Supreme Overlord active) and a full-HP Dragapult left. My Garchomp is mega and outspeeds Kingambit, so Earthquake (super effective) now. Watch for their Sucker Punch. Keep Gholdengo for Dragapult (Good as Gold, Steel resists Dragon) and Kingambit for cleanup.",
-      "hidden_reasoning": "The log is a bit tangled, but it seems Dragapult switched out and Kingambit came in, getting hit by Dragon Claw down to 80%. I'm trying to piece together which Pokémon Kingambit's side has already revealed, like Gholdengo.\n\nEarthquake is super effective here, and with Garchomp's strong Attack stat against Kingambit's defenses, it should deal solid damage, maybe 60% or so. Kingambit could try Sucker Punch, but since Garchomp is attacking, I'll just go with Earthquake.\n\n",
       "note": "",
       "tokens": 4152,
       "latency_ms": 5320,
       "cost_usd": 0.0094016,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3578,
+      "completion_tokens": 574,
+      "reasoning_tokens": 405,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 3,
@@ -296,7 +335,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -314,7 +352,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -332,12 +369,17 @@
       },
       "source": "model",
       "thought": "Their last Pokémon is Dragapult at full HP; Gholdengo and Kingambit are already down. Dragon Claw is super effective and should KO. If Garchomp is outsped it should survive a hit. Gholdengo and Kingambit stay in reserve.",
-      "hidden_reasoning": "Dragapult is the opponent's last Pokémon at full health, and my Garchomp is also at full HP. Dragon Claw would be super effective here, so I'm estimating the damage with Mega Garchomp's boosted attack against Dragapult's likely defense stat to see if it's a clean knockout.\n\n",
       "note": "",
       "tokens": 4079,
       "latency_ms": 4361,
       "cost_usd": 0.0074364,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3711,
+      "completion_tokens": 368,
+      "reasoning_tokens": 246,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 5,
@@ -350,7 +392,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -368,12 +409,17 @@
       },
       "source": "model",
       "thought": "Dragapult is their last Pokémon at 1% HP with its Sash used up. Any attack KOs it. Use Dragon Claw.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 4078,
       "latency_ms": 2724,
       "cost_usd": 0.006488,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3818,
+      "completion_tokens": 260,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     }
   ]
 }

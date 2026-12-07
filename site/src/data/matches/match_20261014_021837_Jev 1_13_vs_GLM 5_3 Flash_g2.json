@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c5",
   "date": "20261014",
+  "status": "rated",
+  "rules_hash": "2242ef916d73a99e8ae697fe891ddf632ce90d73a0c13af96ba21618d0dc3a4d",
+  "tags": [],
   "players": [
     {
       "config_id": "jev_1_13",
@@ -38,6 +41,44 @@
   "turns": 13,
   "duration_seconds": 33.2,
   "void_reason": null,
+  "seed": "sodium,2d8ecb40aabecf5c0522cd06f1f2f2c3",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,2d8ecb40aabecf5c0522cd06f1f2f2c3\"}",
+    ">player p1 {\"name\":\"Jev 1.13\",\"team\":\"Rotom|RotomWash|Leftovers|Levitate|VoltSwitch,Thunderbolt,WillOWisp,Protect|Timid|,,,32,2,32|N|||50|]Aegislash||FocusSash|StanceChange|KingsShield,ShadowBall,SwordsDance,Protect|Adamant|32,,2,,,32||||50|]Toxapex||BigRoot|Regenerator|Recover,Protect,Toxic,ToxicSpikes|Bold|32,,2,,,32||||50|]Corviknight||ChoiceScarf|MirrorArmor|Uturn,IronHead,Protect,Roost|Bold|32,,2,,,32||||50|]Dragapult||LifeOrb|Infiltrator|ShadowBall,DragonDarts,Protect,Uturn|Timid|,,,32,2,32||||50|]Gholdengo||ExpertBelt|GoodasGold|Poltergeist,ShadowBall,Protect,NastyPlot|Timid|,,,32,2,32|N|||50|\"}",
+    ">player p2 {\"name\":\"GLM 5.3 Flash\",\"team\":\"Gholdengo||LifeOrb|GoodasGold|MakeItRain,ShadowBall,NastyPlot,Recover|Timid|2,,,32,,32|N|||50|]Dragapult||ChoiceScarf|ClearBody|DracoMeteor,Thunderbolt,Uturn,ShadowBall|Timid|2,,,32,,32||||50|]Garchomp||Leftovers|RoughSkin|StealthRock,ScaleShot,Earthquake,SwordsDance|Jolly|,32,,,2,32||||50|]Kingambit||BlackGlasses|SupremeOverlord|SuckerPunch,KowtowCleave,IronHead,SwordsDance|Adamant|,32,,,2,32||||50|]Primarina||MysticWater|Torrent|Moonblast,SparklingAria,CalmMind,DrainingKiss|Modest|32,,,32,2,||||50|]Glimmora||FocusSash|ToxicDebris|StealthRock,PowerGem,EarthPower,MortalSpin|Timid|,,,32,,32||||50|\"}",
+    ">p1 team 5, 6, 1",
+    ">p2 team 1, 2, 3",
+    ">p1 move shadowball",
+    ">p2 move shadowball",
+    ">p2 switch 2",
+    ">p1 move shadowball",
+    ">p2 move dracometeor",
+    ">p1 switch 3",
+    ">p1 switch 2",
+    ">p2 switch 3",
+    ">p1 move poltergeist",
+    ">p2 move earthquake",
+    ">p1 switch 2",
+    ">p1 move willowisp",
+    ">p2 move stealthrock",
+    ">p1 move voltswitch",
+    ">p2 switch 3",
+    ">p1 move thunderbolt",
+    ">p2 move thunderbolt",
+    ">p1 move thunderbolt",
+    ">p2 move thunderbolt",
+    ">p1 move thunderbolt",
+    ">p2 move thunderbolt",
+    ">p2 switch 3",
+    ">p1 move protect",
+    ">p2 move swordsdance",
+    ">p1 move protect",
+    ">p2 move swordsdance",
+    ">p1 move protect",
+    ">p2 move swordsdance",
+    ">p1 move protect",
+    ">p2 move scaleshot"
+  ],
   "log": [
     "|init|battle",
     "|gametype|singles",
@@ -200,6 +241,7 @@
     "|",
     "|win|GLM 5.3 Flash"
   ],
+  "reasoning_traces": 11,
   "decisions": [
     {
       "turn": 0,
@@ -212,12 +254,16 @@
       },
       "source": "model",
       "thought": "Lead: 49% BRING: dragapult, 14% BRING: aegislash, 14% BRING: gholdengo\nPick 2: 36% BRING: gholdengo, 20% BRING: rotomwash, 18% BRING: aegislash\nPick 3: 37% BRING: rotomwash, 29% BRING: aegislash, 18% BRING: corviknight",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 6400,
       "latency_ms": 1248,
       "cost_usd": 0.0002688,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 6400,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 0,
@@ -230,12 +276,17 @@
       },
       "source": "model",
       "thought": "Opponent is bulky/stall-leaning: Toxapex, Aegislash, Corviknight, Rotom-W, plus their own Pult/Gholdengo. Bring Gholdengo (Good as Gold blocks status, hits Corv/Aegi), Dragapult scarf (revenge/outspeed their Pult), Garchomp (rocks, EQ for Rotom/Aegi). Lead Gholdengo.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1922,
       "latency_ms": 2504,
       "cost_usd": 0.00032785,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1809,
+      "completion_tokens": 113,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop",
+      "upstream": "Crusoe"
     },
     {
       "turn": 1,
@@ -248,7 +299,6 @@
       },
       "source": "model",
       "thought": "84% MOVE: shadowball, 7% SWITCH: gholdengo, 5% SWITCH: rotomwash",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2204,
       "latency_ms": 389,
@@ -260,7 +310,12 @@
         "MOVE: uturn": 0.01,
         "SWITCH: gholdengo": 0.07,
         "SWITCH: rotomwash": 0.05
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2204,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -273,12 +328,17 @@
       },
       "source": "model",
       "thought": "Lead Gholdengo vs their Dragapult. Shadowball hits it hard (SE, STAB, Life Orb). Their Pult may outspeed mine, so keep my scarf Pult healthy as revenge. Later: Garchomp sets rocks, EQ for Rotom/Aegi. Watch for their Gholdengo/Corv; Make It Rain for Corv/Aegi.",
-      "hidden_reasoning": "Shadowball on their Pult is strong; my Gholdengo 149 vs their Pult possibly faster. Shadowball does big damage. Go shadowball.",
       "note": "",
       "tokens": 2074,
       "latency_ms": 1433,
       "cost_usd": 0.0003559,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1946,
+      "completion_tokens": 128,
+      "reasoning_tokens": 32,
+      "finish_reason": "stop",
+      "upstream": "Parasail"
     },
     {
       "turn": 1,
@@ -291,12 +351,17 @@
       },
       "source": "model",
       "thought": "Gholdengo died turn 1 to their LO Dragapult Shadow Ball. Send scarf Dragapult: it outspeeds (scarf 213 vs their max 213, scarf wins) and Shadow Ball/Draco revenge kills. Then Garchomp sets rocks, EQ for Rotom/Aegi. Their remaining 2 from Rotom/Aegi/Toxapex/Corv/Gholdengo.",
-      "hidden_reasoning": "Send Dragapult, faster with scarf, revenge with shadowball/dracometeor.",
       "note": "",
       "tokens": 2017,
       "latency_ms": 1142,
       "cost_usd": 0.0003449,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1896,
+      "completion_tokens": 121,
+      "reasoning_tokens": 17,
+      "finish_reason": "stop",
+      "upstream": "Parasail"
     },
     {
       "turn": 2,
@@ -309,7 +374,6 @@
       },
       "source": "model",
       "thought": "71% MOVE: shadowball, 9% MOVE: dragondarts, 7% SWITCH: gholdengo",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2435,
       "latency_ms": 405,
@@ -321,7 +385,12 @@
         "MOVE: uturn": 0.03,
         "SWITCH: gholdengo": 0.07,
         "SWITCH: rotomwash": 0.07
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2435,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -334,12 +403,17 @@
       },
       "source": "model",
       "thought": "Gholdengo died turn 1 to their LO Dragapult Shadow Ball. My scarf Pult outspeeds or ties theirs (213 scarf vs max 213). Draco (130 SE) likely OHKOs their 90% Pult. If it survives, Shadow Ball next. Then Garchomp sets rocks; EQ for Rotom/Aegi. Their last 2 from Rotom/Aegi/Toxapex/Corv/Gholdengo.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2246,
       "latency_ms": 1994,
       "cost_usd": 0.00037715,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2131,
+      "completion_tokens": 115,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop",
+      "upstream": "Parasail"
     },
     {
       "turn": 2,
@@ -352,7 +426,6 @@
       },
       "source": "model",
       "thought": "53% SWITCH: rotomwash, 47% SWITCH: gholdengo",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2111,
       "latency_ms": 396,
@@ -360,7 +433,12 @@
       "probabilities": {
         "SWITCH: gholdengo": 0.47,
         "SWITCH: rotomwash": 0.53
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2111,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -373,7 +451,6 @@
       },
       "source": "model",
       "thought": "42% SWITCH: gholdengo, 23% MOVE: voltswitch, 16% MOVE: willowisp",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2429,
       "latency_ms": 386,
@@ -384,7 +461,12 @@
         "MOVE: willowisp": 0.16,
         "MOVE: protect": 0.1,
         "SWITCH: gholdengo": 0.42
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2429,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -397,12 +479,17 @@
       },
       "source": "model",
       "thought": "Gholdengo dead turn 1 to LO Pult. My scarf Pult is locked into Draco (used it turn 2). Draco is weak vs Rotom-W (Levitate, resists nothing but bulky). Switch to Garchomp to pivot safely, then set Stealth Rock; EQ hits Rotom/Aegi. Opponent's 3rd mon unknown from Aegi/Toxapex/Corv/Gholdengo.",
-      "hidden_reasoning": "Rotom-W: Draco does little (resisted? Dragon vs Electric/Water neutral... Dragon is neutral vs both). Thunderbolt hits Rotom hard. But locked into Draco already? No, scarf lock: only first move executed — Dragapult hasn't executed a move this switch-in? It used Draco last turn, so it's locked into Draco. Wait, it's locked: choicescarf lock persists. So only Draco is usable? Legal actions show dracometeor or switch. Draco vs Rotom weak. Switch Garchomp to pivot, set rocks later.",
       "note": "",
       "tokens": 2399,
       "latency_ms": 3238,
       "cost_usd": 0.00043965,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2171,
+      "completion_tokens": 228,
+      "reasoning_tokens": 116,
+      "finish_reason": "stop",
+      "upstream": "Parasail"
     },
     {
       "turn": 4,
@@ -415,7 +502,6 @@
       },
       "source": "model",
       "thought": "29% MOVE: poltergeist, 28% SWITCH: rotomwash, 27% MOVE: shadowball",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2503,
       "latency_ms": 416,
@@ -426,7 +512,12 @@
         "MOVE: protect": 0.07,
         "MOVE: nastyplot": 0.09,
         "SWITCH: rotomwash": 0.28
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2503,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -439,12 +530,17 @@
       },
       "source": "model",
       "thought": "Gholdengo dead, Pult scarf-locked into Draco. Garchomp vs their Gholdengo: EQ is SE and likely 2HKOs; I outspeed (169 vs ≤149). EQ now, then set rocks. Their team: Gholdengo, Rotom-W, one of Aegi/Toxapex/Corv. Rotom-W walls Garchomp; keep Pult for revenge/Thunderbolt.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2448,
       "latency_ms": 1640,
       "cost_usd": 0.000405,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2340,
+      "completion_tokens": 108,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop",
+      "upstream": "Parasail"
     },
     {
       "turn": 4,
@@ -457,7 +553,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -475,7 +570,6 @@
       },
       "source": "model",
       "thought": "40% MOVE: willowisp, 29% MOVE: voltswitch, 25% MOVE: protect",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2514,
       "latency_ms": 427,
@@ -485,7 +579,12 @@
         "MOVE: thunderbolt": 0.06,
         "MOVE: willowisp": 0.4,
         "MOVE: protect": 0.25
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2514,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -498,12 +597,17 @@
       },
       "source": "model",
       "thought": "Rotom-W is immune to EQ (Levitate) and walls Garchomp. Set Stealth Rock now — it pressures Rotom/Corv later. Pult scarf-locked into Draco; keep for revenge. Their 3rd mon is Aegi, Toxapex, or Corv. Rotom may Volt Switch; Garchomp takes it fine.",
-      "hidden_reasoning": "Rotom-W immune to EQ. Set rocks.",
       "note": "",
       "tokens": 2498,
       "latency_ms": 1490,
       "cost_usd": 0.00041145,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2393,
+      "completion_tokens": 105,
+      "reasoning_tokens": 10,
+      "finish_reason": "stop",
+      "upstream": "Parasail"
     },
     {
       "turn": 6,
@@ -516,7 +620,6 @@
       },
       "source": "model",
       "thought": "41% MOVE: voltswitch, 34% MOVE: protect, 14% MOVE: willowisp",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2601,
       "latency_ms": 528,
@@ -526,7 +629,12 @@
         "MOVE: thunderbolt": 0.11,
         "MOVE: willowisp": 0.14,
         "MOVE: protect": 0.34
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2601,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 6,
@@ -539,12 +647,17 @@
       },
       "source": "model",
       "thought": "Rocks already set. Rotom-W walls Garchomp (Levitate, burns me). Switch to scarf Dragapult: Thunderbolt hits Rotom hard, Draco threatens their 3rd mon. Garchomp saved as EQ user vs Aegi/late cleanup. Watch for Rotom Volt Switch/WoW.",
-      "hidden_reasoning": "Rocks already set. Rotom walls Garchomp; EQ immune. Switch to Dragapult? Pult is scarf-locked into Draco... no, lock resets on switch. Switch Pult in, threaten Thunderbolt.",
       "note": "",
       "tokens": 2585,
       "latency_ms": 1319,
       "cost_usd": 0.0004336,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2454,
+      "completion_tokens": 131,
+      "reasoning_tokens": 45,
+      "finish_reason": "stop",
+      "upstream": "Parasail"
     },
     {
       "turn": 7,
@@ -557,7 +670,6 @@
       },
       "source": "model",
       "thought": "39% MOVE: thunderbolt, 28% MOVE: voltswitch, 17% MOVE: willowisp",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2663,
       "latency_ms": 406,
@@ -567,7 +679,12 @@
         "MOVE: thunderbolt": 0.39,
         "MOVE: willowisp": 0.17,
         "MOVE: protect": 0.16
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2663,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 7,
@@ -580,12 +697,17 @@
       },
       "source": "model",
       "thought": "Rocks up on their side. Rotom-W walls Garchomp; scarf Pult outspeeds and Thunderbolt hits it hard. Their 3rd mon is Aegi, Toxapex, or Corv — Draco threatens none well except Aegi. Keep Garchomp healthy for EQ vs Aegi/Corv. Rotom may Volt Switch into their 3rd; expect that.",
-      "hidden_reasoning": "Thunderbolt hits Rotom hard; scarf Pult outspeeds. Rotom may Volt Switch out. Thunderbolt now.",
       "note": "",
       "tokens": 2610,
       "latency_ms": 1545,
       "cost_usd": 0.00043665,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2481,
+      "completion_tokens": 129,
+      "reasoning_tokens": 25,
+      "finish_reason": "stop",
+      "upstream": "Parasail"
     },
     {
       "turn": 8,
@@ -598,7 +720,6 @@
       },
       "source": "model",
       "thought": "40% MOVE: thunderbolt, 25% MOVE: voltswitch, 21% MOVE: willowisp",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2763,
       "latency_ms": 453,
@@ -608,7 +729,12 @@
         "MOVE: thunderbolt": 0.4,
         "MOVE: willowisp": 0.21,
         "MOVE: protect": 0.14
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2763,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 8,
@@ -621,12 +747,17 @@
       },
       "source": "model",
       "thought": "Rocks up on their side. Scarf Pult outspeeds Rotom; Thunderbolt did ~32% last turn. Rotom heals 6%/turn with Leftovers, so keep pressuring with Thunderbolt. Garchomp saved for EQ vs their 3rd mon (Aegi/Toxapex/Corv). Watch for Volt Switch into their 3rd.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2574,
       "latency_ms": 1110,
       "cost_usd": 0.00042075,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2475,
+      "completion_tokens": 99,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop",
+      "upstream": "Parasail"
     },
     {
       "turn": 9,
@@ -639,7 +770,6 @@
       },
       "source": "model",
       "thought": "63% MOVE: thunderbolt, 18% MOVE: voltswitch, 13% MOVE: willowisp",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2846,
       "latency_ms": 464,
@@ -649,7 +779,12 @@
         "MOVE: thunderbolt": 0.63,
         "MOVE: willowisp": 0.13,
         "MOVE: protect": 0.06
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2846,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 9,
@@ -662,12 +797,17 @@
       },
       "source": "model",
       "thought": "Thunderbolt did ~32%/turn; Rotom at 45% dies this turn even with Leftovers. Pult at 39 HP risks a Thunderbolt KO, but removing Rotom is worth it. Then Garchomp (Leftovers, brn) handles their 3rd mon (Aegi/Toxapex/Corv) with EQ; SD if it's Toxapex.",
-      "hidden_reasoning": "Thunderbolt again: 45%→~13%, leftovers won't save it. Pult at 39 HP risks Thunderbolt KO (~30%+). But killing Rotom now is worth it; if Pult dies, Garchomp vs their 3rd. Thunderbolt.",
       "note": "",
       "tokens": 2707,
       "latency_ms": 1943,
       "cost_usd": 0.0004624,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2546,
+      "completion_tokens": 161,
+      "reasoning_tokens": 58,
+      "finish_reason": "stop",
+      "upstream": "Parasail"
     },
     {
       "turn": 9,
@@ -680,7 +820,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -698,7 +837,6 @@
       },
       "source": "model",
       "thought": "55% MOVE: protect, 30% MOVE: voltswitch, 9% MOVE: willowisp",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2919,
       "latency_ms": 471,
@@ -708,7 +846,12 @@
         "MOVE: thunderbolt": 0.06,
         "MOVE: willowisp": 0.09,
         "MOVE: protect": 0.55
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2919,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 10,
@@ -721,12 +864,17 @@
       },
       "source": "model",
       "thought": "Rotom at 19% but Levitate blocks EQ; Scaleshot neutral. Rocks already up. They'll likely Volt Switch to their 3rd (Aegi/Toxapex/Corv). Use Swords Dance now — Rotom's only damage is weak Tbolt/WoW (already burned). Then EQ whatever comes in; SD+EQ breaks Aegi/Corv/Toxapex. Garchomp is my last mon; keep Leftovers healing.",
-      "hidden_reasoning": "Rotom at 19%, Levitate — EQ immune. Scaleshot can't hit (Electric/Water not Dragon-weak). Stealth Rock already up. Swords Dance then they Volt Switch out. Rotom will likely Volt Switch to their 3rd (Aegi/Toxapex/Corv). SD is safe-ish; Rotom can't hurt much except WoW/Tbolt. SD then EQ next.",
       "note": "",
       "tokens": 2926,
       "latency_ms": 1602,
       "cost_usd": 0.0005103,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2722,
+      "completion_tokens": 204,
+      "reasoning_tokens": 85,
+      "finish_reason": "stop",
+      "upstream": "Parasail"
     },
     {
       "turn": 11,
@@ -739,7 +887,6 @@
       },
       "source": "model",
       "thought": "55% MOVE: protect, 26% MOVE: voltswitch, 13% MOVE: willowisp",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 3073,
       "latency_ms": 428,
@@ -749,7 +896,12 @@
         "MOVE: thunderbolt": 0.05,
         "MOVE: willowisp": 0.13,
         "MOVE: protect": 0.55
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 3073,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 11,
@@ -762,12 +914,17 @@
       },
       "source": "model",
       "thought": "Rotom at 24% with Levitate blocks EQ; Scaleshot too weak. They'll likely Volt Switch to their 3rd (Aegi/Toxapex/Corv). Stack SD to +4, then EQ the switch-in — SD+EQ breaks Aegi/Corv, and even Toxapex struggles. Leftovers + burn tick roughly cancel. Garchomp is my last mon.",
-      "hidden_reasoning": "Rotom at 24%, Levitate blocks EQ. Scaleshot hits ~5 hits? Scaleshot 25 BP ×2-5 hits, neutral vs Rotom... weak. Rotom will Volt Switch out to their 3rd (Aegi/Toxapex/Corv). SD again is fine; EQ whatever comes in. But Rotom could Tbolt chip. SD is best.",
       "note": "",
       "tokens": 3042,
       "latency_ms": 2292,
       "cost_usd": 0.00052315,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2851,
+      "completion_tokens": 191,
+      "reasoning_tokens": 84,
+      "finish_reason": "stop",
+      "upstream": "Parasail"
     },
     {
       "turn": 12,
@@ -780,7 +937,6 @@
       },
       "source": "model",
       "thought": "53% MOVE: protect, 27% MOVE: voltswitch, 12% MOVE: willowisp",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 3190,
       "latency_ms": 418,
@@ -790,7 +946,12 @@
         "MOVE: thunderbolt": 0.08,
         "MOVE: willowisp": 0.12,
         "MOVE: protect": 0.53
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 3190,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 12,
@@ -803,12 +964,17 @@
       },
       "source": "model",
       "thought": "Rotom at 30%, Levitate blocks EQ; Scaleshot too weak to finish. Rotom's damage is weak Tbolt; Leftovers offsets burn. Stack SD to +6 while it stalls/Protects, then EQ the switch-in (Aegi/Toxapex/Corv) hard. Watch for WoW burn stacking chip.",
-      "hidden_reasoning": "Rotom at 30%, Levitate blocks EQ. Scaleshot neutral, ~25 BP hits... weak. SD again to +6? Rotom will Volt Switch out eventually. SD to +6, then EQ the switch-in. Rotom can't hurt much (burned already? no, Garchomp burned). SD.",
       "note": "",
       "tokens": 3124,
       "latency_ms": 1901,
       "cost_usd": 0.00052425,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2965,
+      "completion_tokens": 159,
+      "reasoning_tokens": 68,
+      "finish_reason": "stop",
+      "upstream": "Parasail"
     },
     {
       "turn": 13,
@@ -821,7 +987,6 @@
       },
       "source": "model",
       "thought": "55% MOVE: protect, 29% MOVE: voltswitch, 10% MOVE: willowisp",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 3299,
       "latency_ms": 387,
@@ -831,7 +996,12 @@
         "MOVE: thunderbolt": 0.06,
         "MOVE: willowisp": 0.1,
         "MOVE: protect": 0.55
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 3299,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 13,
@@ -844,12 +1014,17 @@
       },
       "source": "model",
       "thought": "Garchomp at +6, Rotom 36% with Levitate (EQ immune). SD maxed. Chip with Scaleshot (neutral, boosted) to force it out or KO; then EQ the incoming Aegi/Toxapex/Corv. Leftovers offsets burn. Rotom's Tbolt is weak; no rush but Scaleshot also boosts my Speed.",
-      "hidden_reasoning": "Rotom at 36%, Levitate blocks EQ. Scaleshot can't finish. Keep stacking SD? At +6 already. Rotom will keep Protect/Volt Switch. Actually at +6, SD fails. Use Scaleshot to chip? Rotom heals 6%/turn, scaleshot ~2-5 hits weak. Rotom at 36%, scaleshot 25 BP ×hits vs resist? Dragon vs Electric/Water neutral. Weak. Better: EQ does nothing. Hmm, Rotom can Volt Switch out to its third mon. At +6, EQ the switch-in. But Rotom may just keep protecting/stalling? It can't hurt me much. Best: Scaleshot to chip Rotom low, forcing it to switch or faint. Actually scaleshot 25×2-5, at +6 attack, could do decent. Use scaleshot.",
       "note": "",
       "tokens": 3327,
       "latency_ms": 7593,
       "cost_usd": 0.00059635,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3049,
+      "completion_tokens": 278,
+      "reasoning_tokens": 179,
+      "finish_reason": "stop",
+      "upstream": "Together"
     }
   ]
 }

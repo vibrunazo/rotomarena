@@ -4,6 +4,11 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c5",
   "date": "20261016",
+  "status": "rated",
+  "rules_hash": "2242ef916d73a99e8ae697fe891ddf632ce90d73a0c13af96ba21618d0dc3a4d",
+  "tags": [
+    "batch:claude_sonnet_5_5"
+  ],
   "players": [
     {
       "config_id": "glm_5_3_flash",
@@ -38,6 +43,24 @@
   "turns": 4,
   "duration_seconds": 3981.46,
   "void_reason": null,
+  "seed": "sodium,008a8e67b49e39e4eefe99b2f7301e80",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,008a8e67b49e39e4eefe99b2f7301e80\"}",
+    ">player p1 {\"name\":\"GLM 5.3 Flash\",\"team\":\"Gholdengo||LifeOrb|GoodasGold|MakeItRain,ShadowBall,NastyPlot,Recover|Timid|2,,,32,,32|N|||50|]Dragapult||ChoiceScarf|ClearBody|DracoMeteor,Thunderbolt,Uturn,ShadowBall|Timid|2,,,32,,32||||50|]Garchomp||Leftovers|RoughSkin|StealthRock,ScaleShot,Earthquake,SwordsDance|Jolly|,32,,,2,32||||50|]Kingambit||BlackGlasses|SupremeOverlord|SuckerPunch,KowtowCleave,IronHead,SwordsDance|Adamant|,32,,,2,32||||50|]Primarina||MysticWater|Torrent|Moonblast,SparklingAria,CalmMind,DrainingKiss|Modest|32,,,32,2,||||50|]Glimmora||FocusSash|ToxicDebris|StealthRock,PowerGem,EarthPower,MortalSpin|Timid|,,,32,,32||||50|\"}",
+    ">player p2 {\"name\":\"Sonnet 5.5\",\"team\":\"Kingambit||BlackGlasses|SupremeOverlord|SwordsDance,KowtowCleave,IronHead,SuckerPunch|Adamant|32,32,,,2,||||50|]Gholdengo||Leftovers|GoodasGold|MakeItRain,ShadowBall,NastyPlot,Recover|Modest|32,,,32,,2|N|||50|]Garchomp||Garchompite|RoughSkin|SwordsDance,Earthquake,DragonClaw,StoneEdge|Jolly|2,32,,,,32||||50|]Incineroar||SitrusBerry|Intimidate|FlareBlitz,DarkestLariat,PartingShot,FakeOut|Careful|32,16,,,18,||||50|]Corviknight||ShellBell|MirrorArmor|BraveBird,Roost,IronDefense,Uturn|Impish|32,2,32,,,||||50|]Dragapult||ChoiceScarf|Infiltrator|DracoMeteor,ShadowBall,Flamethrower,Uturn|Timid|,,,32,2,32||||50|\"}",
+    ">p1 team 3, 1, 5",
+    ">p2 team 6, 3, 2",
+    ">p1 move stealthrock",
+    ">p2 move dracometeor",
+    ">p1 switch 2",
+    ">p1 move shadowball",
+    ">p2 switch 2",
+    ">p1 move makeitrain",
+    ">p2 move earthquake mega",
+    ">p1 switch 3",
+    ">p1 move moonblast",
+    ">p2 move earthquake"
+  ],
   "log": [
     "|init|battle",
     "|gametype|singles",
@@ -107,6 +130,7 @@
     "|",
     "|win|Claude Sonnet 5.5"
   ],
+  "reasoning_traces": 9,
   "decisions": [
     {
       "turn": 0,
@@ -119,12 +143,17 @@
       },
       "source": "model",
       "thought": "Opponent has strong Steel core (Gholdengo, Corviknight, Kingambit). Bring Garchomp lead (EQ/rocks hits steels), Gholdengo (Good as Gold blocks status, Make It Rain), Primarina (Fairy for Kingambit/Dragapult). Dragapult scarf risky vs their Dragapult; leave home.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1913,
       "latency_ms": 1259,
       "cost_usd": 0.00032265,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1811,
+      "completion_tokens": 102,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop",
+      "upstream": "Parasail"
     },
     {
       "turn": 0,
@@ -137,12 +166,17 @@
       },
       "source": "model",
       "thought": "Bring Dragapult (scarf, fast lead), Gholdengo, and Kingambit/Garchomp as options. Opponent has Gholdengo, Dragapult, Garchomp, Kingambit, Primarina, Glimmora. Plan: Dragapult leads, then Garchomp mega to sweep. Watch for opposing Glimmora's Toxic Debris.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2834,
       "latency_ms": 1426327,
       "cost_usd": 0.00342165,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2665,
+      "completion_tokens": 169,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 1,
@@ -155,12 +189,17 @@
       },
       "source": "model",
       "thought": "Dragapult may outspeed and can't be EQ'd (Ghost/Levitate-like). Set rocks first; Dragapult likely U-turn/Dragon move. Then bring Gholdengo to wall/hit it (Shadow Ball) or Primarina for Kingambit later. Watch for their Gholdengo/Corviknight steels — Garchomp EQ handles them.",
-      "hidden_reasoning": "Dragapult likely faster; EQ doesn't hit it. Scaleshot hits SE but weak. Stealth Rock is safe vs Ghost.",
       "note": "",
       "tokens": 2049,
       "latency_ms": 1681,
       "cost_usd": 0.0003497,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1928,
+      "completion_tokens": 121,
+      "reasoning_tokens": 26,
+      "finish_reason": "stop",
+      "upstream": "Parasail"
     },
     {
       "turn": 1,
@@ -173,12 +212,17 @@
       },
       "source": "model",
       "thought": "Turn 1: Dragapult (scarf) leads into their Garchomp. Dracometeor should KO it or nearly. After that, switch out of the scarf lock and the SpA drop. Gholdengo is good against their Dragapult and Garchomp. Garchomp is my mega sweeper.",
-      "hidden_reasoning": "My Dragapult is scarf-locked into Draco Meteor against Garchomp, so I'm calculating the damage - it's super effective dragon STAB with 130 base power, and with 152 SpA versus Garchomp's bulk this should deal heavy damage, likely in the 60-70% range depending on whether it mega evolves.\n\nWith 90% accuracy this probably OHKOs unless Garchomp is unusually bulky, though the SpA drop afterward means I'll need to switch out next turn.\n\n",
       "note": "",
       "tokens": 3339,
       "latency_ms": 516734,
       "cost_usd": 0.00477218,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2919,
+      "completion_tokens": 420,
+      "reasoning_tokens": 289,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 1,
@@ -191,12 +235,17 @@
       },
       "source": "model",
       "thought": "Garchomp died turn 1 to scarf/spec Dragapult Draco (SpA now -2). Send Gholdengo: resists nothing but takes Draco neutrally, Good as Gold blocks status, Shadow Ball hits Dragapult hard. Primarina saved for Kingambit/Dragapult. Watch for U-turn into their steels; keep Primarina healthy for Kingambit.",
-      "hidden_reasoning": "Dragapult -2 SpA. Gholdengo resists Draco? Dragon vs Steel/Ghost: neutral. Primarina resists Dragon. Bring Gholdengo in to threaten Shadow Ball; Dragapult may U-turn. Gholdengo is key vs steels; Primarina handles Dragapult/Kingambit. Send Gholdengo.",
       "note": "",
       "tokens": 2032,
       "latency_ms": 1967,
       "cost_usd": 0.00036395,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1863,
+      "completion_tokens": 169,
+      "reasoning_tokens": 70,
+      "finish_reason": "stop",
+      "upstream": "Parasail"
     },
     {
       "turn": 2,
@@ -209,12 +258,17 @@
       },
       "source": "model",
       "thought": "Garchomp dead turn 1 to Dragapult Draco (SpA -2). Gholdengo full HP, Life Orb. Shadow Ball SE on Dragapult, likely big chunk/KO. Dragapult may U-turn into Kingambit/Corviknight — Make It Rain then hits those. Keep Primarina healthy for Kingambit; watch their remaining 2 picks.",
-      "hidden_reasoning": "Shadow Ball hits Dragapult hard (SE, ~likely KO with Life Orb). Dragapult may U-turn or Draco. Shadow Ball is best.",
       "note": "",
       "tokens": 2200,
       "latency_ms": 1400,
       "cost_usd": 0.00037375,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2075,
+      "completion_tokens": 125,
+      "reasoning_tokens": 29,
+      "finish_reason": "stop",
+      "upstream": "Parasail"
     },
     {
       "turn": 2,
@@ -227,12 +281,17 @@
       },
       "source": "model",
       "thought": "Turn 2: Dragapult is locked into Draco Meteor by its scarf and is at -2 SpA. Switching to Garchomp to answer their Gholdengo with Earthquake. Next: Mega Evolve Garchomp, then Swords Dance or Earthquake. Their last Pokémon is still unknown (dragapult, kingambit, primarina or glimmora). Keep Gholdengo for their Dragapult.",
-      "hidden_reasoning": "Since Dragapult is locked into Draco Meteor, I'm considering switching to Garchomp against Gholdengo—its attacks hit Garchomp neutrally, while Garchomp's Earthquake would hit Gholdengo super effectively.\n\n",
       "note": "",
       "tokens": 3513,
       "latency_ms": 699004,
       "cost_usd": 0.00483441,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3016,
+      "completion_tokens": 497,
+      "reasoning_tokens": 321,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 3,
@@ -245,12 +304,17 @@
       },
       "source": "model",
       "thought": "Garchomp dead turn 1 to Dragapult Draco. Gholdengo 148/164 w/ Life Orb. Opp Garchomp at 32%: Make It Rain (SE, LO) should KO. Dragapult (SpA -2) still healthy, likely switches in — Shadow Ball next. Primarina saved for Kingambit/Dragapult. Their 3rd pick unknown (Kingambit/Corviknight/Gholdengo/Incineroar). Watch SpA drops stacking; Recover if low.",
-      "hidden_reasoning": "Garchomp at 32%: Make It Rain likely KOs (SE, 120 BP, Life Orb). Dragapult may come in. Make It Rain drops SpA but KO worth it.",
       "note": "",
       "tokens": 2427,
       "latency_ms": 1638,
       "cost_usd": 0.00035546,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2258,
+      "completion_tokens": 169,
+      "reasoning_tokens": 42,
+      "finish_reason": "stop",
+      "upstream": "Wafer"
     },
     {
       "turn": 3,
@@ -263,12 +327,17 @@
       },
       "source": "model",
       "thought": "Turn 3: Mega Garchomp uses Earthquake into their Life Orb Gholdengo (90% HP) and should KO it. Garchomp is at 60 HP and outspeeds it. Their last Pokémon is still unknown (dragapult, kingambit, primarina or glimmora). Keep my Gholdengo for their Dragapult. My Dragapult is scarfed, locked into Draco on entry, and at -2 SpA.",
-      "hidden_reasoning": "My Garchomp is faster and Earthquake is super effective against Gholdengo, who's at 90% HP. I'm calculating whether Mega Garchomp's boosted Attack and STAB Earthquake can secure the knockout against Gholdengo's Defense of 103.\n\nWorking through the damage, I'm getting an estimated 260-ish hit, which should comfortably KO Gholdengo's 175 HP, and Mega Garchomp still outspeeds even after its stat changes. Mega evolve and Earthquake.\n\n",
       "note": "",
       "tokens": 4170,
       "latency_ms": 578810,
       "cost_usd": 0.00637342,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3624,
+      "completion_tokens": 546,
+      "reasoning_tokens": 360,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 3,
@@ -281,7 +350,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -299,12 +367,17 @@
       },
       "source": "model",
       "thought": "Garchomp dead turn 1 to Dragapult Draco; Gholdengo KO'd by Mega Garchomp EQ. Primarina full HP. Moonblast should KO 32% Garchomp; Dragapult likely comes in after — Moonblast also hits it SE. Keep Calm Mind for later vs Kingambit/Corviknight. Watch Dragapult speed (145-213) outspeeds Primarina.",
-      "hidden_reasoning": "Garchomp at 32%, Moonblast likely KOs. Dragapult may come in after. Moonblast.",
       "note": "",
       "tokens": 2455,
       "latency_ms": 1795,
       "cost_usd": 0.00041305,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2327,
+      "completion_tokens": 128,
+      "reasoning_tokens": 23,
+      "finish_reason": "stop",
+      "upstream": "Parasail"
     },
     {
       "turn": 4,
@@ -317,12 +390,17 @@
       },
       "source": "model",
       "thought": "Turn 4: Primarina is their last Pokémon. Mega Garchomp (60 HP, faster) uses Earthquake for heavy damage; Dragon Claw is useless against Fairy. If Garchomp faints, bring Gholdengo (resists Fairy) to finish it, with scarf Dragapult as backup.",
-      "hidden_reasoning": "Their last Pokémon is Primarina, and I'm checking whether Mega Garchomp's Earthquake can get through its bulk—running the damage math with roughly 222 Attack against an estimated Defense stat suggests it should deal solid but not guaranteed one-shot damage.\n\nEarthquake likely won't KO Primarina, which could leave Garchomp vulnerable to a return Hyper Voice or Moonblast, so I'm weighing whether switching to Gholdengo is safer since it resists Fairy and takes Water neutrally, while also considering if Dragapult could clean up afterward. The safest line seems to be accepting Earthquake does heavy damage now and relying on Gholdengo or Dragapult to finish Primarina off next turn.\n\n",
       "note": "",
       "tokens": 4527,
       "latency_ms": 758575,
       "cost_usd": 0.00814906,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3630,
+      "completion_tokens": 897,
+      "reasoning_tokens": 756,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     }
   ]
 }

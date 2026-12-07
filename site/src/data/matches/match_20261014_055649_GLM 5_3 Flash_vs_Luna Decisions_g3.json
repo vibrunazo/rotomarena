@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c5",
   "date": "20261014",
+  "status": "rated",
+  "rules_hash": "2242ef916d73a99e8ae697fe891ddf632ce90d73a0c13af96ba21618d0dc3a4d",
+  "tags": [],
   "players": [
     {
       "config_id": "glm_5_3_flash",
@@ -38,6 +41,36 @@
   "turns": 9,
   "duration_seconds": 20.83,
   "void_reason": null,
+  "seed": "sodium,3a73ce8adc0fd05ce6b3228193476c16",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,3a73ce8adc0fd05ce6b3228193476c16\"}",
+    ">player p1 {\"name\":\"GLM 5.3 Flash\",\"team\":\"Garchomp||Leftovers|RoughSkin|StealthRock,Earthquake,DragonClaw,Protect|Jolly|,28,4,,,30||||50|]Dragapult||FocusSash|Infiltrator|DragonDance,DragonDarts,PhantomForce,Protect|Jolly|,30,,4,,32||||50|]Kingambit||BlackGlasses|SupremeOverlord|SwordsDance,KowtowCleave,IronHead,SuckerPunch|Adamant|30,32,,,4,||||50|]Gholdengo||ShucaBerry|GoodasGold|MakeItRain,ShadowBall,NastyPlot,Recover|Timid|,,,30,4,32|N|||50|]Primarina||MysticWater|Torrent|Moonblast,SparklingAria,CalmMind,Protect|Modest|32,,,30,4,||||50|]Rotom|RotomWash|SitrusBerry|Levitate|VoltSwitch,HydroPump,WillOWisp,Protect|Modest|32,,,30,4,|N|||50|\"}",
+    ">player p2 {\"name\":\"Luna Decisions\",\"team\":\"Garchomp||FocusSash|RoughSkin|Earthquake,SwordsDance,DragonClaw,StoneEdge|Jolly|,32,,,2,32||||50|]Rotom|RotomWash|Leftovers|Levitate|HydroPump,VoltSwitch,WillOWisp,PainSplit|Bold|32,,,32,2,|N|||50|]Scizor||Scizorite|Technician|BulletPunch,SwordsDance,Uturn,Roost|Adamant|32,32,,,2,||||50|]Clefable||Clefablite|MagicGuard|Moonblast,CalmMind,Wish,StealthRock|Bold|32,,,32,2,||||50|]Kingambit||LifeOrb|SupremeOverlord|KowtowCleave,SuckerPunch,SwordsDance,IronHead|Adamant|32,32,,,2,||||50|]Greninja||Greninjite|Protean|IceBeam,HydroPump,FlipTurn,DarkPulse|Jolly|,,,32,2,32||||50|\"}",
+    ">p1 team 1, 4, 3",
+    ">p2 team 1, 6, 2",
+    ">p1 move stealthrock",
+    ">p2 move dragonclaw",
+    ">p1 move earthquake",
+    ">p2 move dragonclaw",
+    ">p1 switch 2",
+    ">p1 move makeitrain",
+    ">p2 move earthquake",
+    ">p1 move makeitrain",
+    ">p2 move earthquake",
+    ">p1 switch 3",
+    ">p1 move suckerpunch",
+    ">p2 move earthquake",
+    ">p2 switch 2",
+    ">p1 move suckerpunch",
+    ">p2 move hydropump mega",
+    ">p1 move suckerpunch",
+    ">p2 move hydropump",
+    ">p2 switch 3",
+    ">p1 move kowtowcleave",
+    ">p2 move hydropump",
+    ">p1 move kowtowcleave",
+    ">p2 move hydropump"
+  ],
   "log": [
     "|init|battle",
     "|gametype|singles",
@@ -164,6 +197,7 @@
     "|",
     "|win|GPT-6 Luna Decisions"
   ],
+  "reasoning_traces": 9,
   "decisions": [
     {
       "turn": 0,
@@ -176,12 +210,17 @@
       },
       "source": "model",
       "thought": "Opponent has Scizor, Clefable, Greninja threats. Bring Garchomp lead (rocks, EQ), Gholdengo (blocks status, handles Clefable/Fairy), Kingambit (Sucker Punch cleanup). Dragapult sash can clean late but Kingambit more reliable. Watch Greninja speed—outspeeds most of team.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1904,
       "latency_ms": 1072,
       "cost_usd": 0.0001684,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1800,
+      "completion_tokens": 104,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop",
+      "upstream": "Friendli"
     },
     {
       "turn": 0,
@@ -194,12 +233,16 @@
       },
       "source": "model",
       "thought": "Lead: 45% BRING: garchomp, 22% BRING: greninja, 18% BRING: rotomwash\nPick 2: 50% BRING: greninja, 39% BRING: rotomwash, 5% BRING: scizor\nPick 3: 82% BRING: rotomwash, 11% BRING: clefable, 6% BRING: scizor",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 4758,
       "latency_ms": 1131,
       "cost_usd": 0.00047579999999999996,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 4758,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -212,7 +255,6 @@
       },
       "source": "model",
       "thought": "95% MOVE: dragonclaw, 3% MOVE: earthquake, 1% MOVE: swordsdance",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1653,
       "latency_ms": 415,
@@ -224,7 +266,12 @@
         "MOVE: stoneedge": 0.0,
         "SWITCH: greninja": 0.01,
         "SWITCH: rotomwash": 0.0
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1653,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -237,12 +284,17 @@
       },
       "source": "model",
       "thought": "Mirror Garchomp lead. Set rocks early, then EQ. My EQ likely 2HKOs theirs; theirs hits mine similarly. Roughskin punishes their contact moves. Keep Gholdengo for Clefable/status, Kingambit for cleanup. Greninja may outspeed everything—watch for it.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1988,
       "latency_ms": 947,
       "cost_usd": 0.00032655,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1907,
+      "completion_tokens": 81,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop",
+      "upstream": "Friendli"
     },
     {
       "turn": 2,
@@ -255,7 +307,6 @@
       },
       "source": "model",
       "thought": "97% MOVE: dragonclaw, 2% MOVE: earthquake, 1% MOVE: swordsdance",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1744,
       "latency_ms": 369,
@@ -267,7 +318,12 @@
         "MOVE: stoneedge": 0.0,
         "SWITCH: greninja": 0.0,
         "SWITCH: rotomwash": 0.0
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1744,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -280,12 +336,17 @@
       },
       "source": "model",
       "thought": "Mirror Garchomp: mine at 19.7%, theirs 87%. EQ likely 2HKO; if I'm faster I deal big damage before dying. Roughskin + rocks chip them. Gholdengo takes neutral EQ (not immune), Kingambit weak to EQ—don't switch those in on Garchomp. Keep Gholdengo for Clefable/status, Kingambit for late cleanup. Greninja may outspeed all.",
-      "hidden_reasoning": "At 19.7%, EQ trade: I EQ first if faster? Speed uncertain. EQ likely 2HKO; theirs EQ kills me. Best: EQ and hope I'm faster, or switch to Gholdengo (immune to EQ? No, Gholdengo is Steel/Ghost—Ground hits Steel... Ghost doesn't grant Ground immunity. Levitate only. So EQ hits Gholdengo). Kingambit resists EQ? Steel/Ground neutral... Steel weak to Ground, Dark neutral → super effective on Kingambit. Gholdengo takes neutral EQ. Switch to Gholdengo is safest; their EQ does ~50%? Gholdengo 115 Def, EQ neutral ~60-70. Hmm. Or EQ now: if I'm faster I deal ~55% and take KO. Roughskin already chipped them. EQ seems right—likely speed tie-ish, mine 167 max theirs 169. Risky but EQ.",
       "note": "",
       "tokens": 2377,
       "latency_ms": 3306,
       "cost_usd": 0.0004626,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2074,
+      "completion_tokens": 303,
+      "reasoning_tokens": 173,
+      "finish_reason": "stop",
+      "upstream": "Friendli"
     },
     {
       "turn": 2,
@@ -298,12 +359,17 @@
       },
       "source": "model",
       "thought": "Garchomp fainted. Opposing Garchomp at 75%, rocks up on their side. Send Gholdengo: takes neutral Dragon Claw, threatens Make It Rain, immune to status. Kingambit weak to EQ—save for late cleanup. Remaining threats: Rotom-Wash, Scizor, Clefable, Kingambit, Greninja (fast).",
-      "hidden_reasoning": "Switch Gholdengo: immune to EQ? No, Garchomp has Dragon Claw revealed. Gholdengo takes neutral Dragon Claw, can hit back with Make It Rain. Kingambit resists Dragon Claw? Dark/Steel neutral to Dragon. Kingambit weak to EQ. Gholdengo better.",
       "note": "",
       "tokens": 2184,
       "latency_ms": 1862,
       "cost_usd": 0.0003836,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2024,
+      "completion_tokens": 160,
+      "reasoning_tokens": 60,
+      "finish_reason": "stop",
+      "upstream": "Friendli"
     },
     {
       "turn": 3,
@@ -316,7 +382,6 @@
       },
       "source": "model",
       "thought": "100% MOVE: earthquake, 0% MOVE: swordsdance, 0% MOVE: dragonclaw",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1862,
       "latency_ms": 403,
@@ -328,7 +393,12 @@
         "MOVE: stoneedge": 0.0,
         "SWITCH: greninja": 0.0,
         "SWITCH: rotomwash": 0.0
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1862,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -341,12 +411,17 @@
       },
       "source": "model",
       "thought": "Garchomp fainted; rocks up on their side. Gholdengo healthy, outspeeds or ties their Garchomp. Make It Rain (120 BP, 183 SpA) should badly hurt/OHKO their frail SpD Garchomp. Kingambit saved for late cleanup; watch Greninja speed. Their remaining 2 slots unknown from Rotom/Scizor/Clefable/Kingambit/Greninja.",
-      "hidden_reasoning": "Gholdengo resists Dragon Claw? No—Dragon is neutral vs Steel/Ghost. Make It Rain hits Garchomp super effectively (Steel vs Dragon? Steel is not SE vs Dragon... Steel vs Dragon is neutral actually. Wait, Steel vs Dragon: neutral. Ground? Make It Rain is Steel only. Hmm, Steel vs Dragon neutral. Still, 120 BP STAB from 183 SpA vs Garchomp's poor SpD likely OHKO or close. Use Make It Rain.",
       "note": "",
       "tokens": 2418,
       "latency_ms": 3920,
       "cost_usd": 0.00043655,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2207,
+      "completion_tokens": 211,
+      "reasoning_tokens": 98,
+      "finish_reason": "stop",
+      "upstream": "Friendli"
     },
     {
       "turn": 4,
@@ -359,7 +434,6 @@
       },
       "source": "model",
       "thought": "97% MOVE: earthquake, 2% SWITCH: greninja, 1% MOVE: dragonclaw",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1971,
       "latency_ms": 365,
@@ -371,7 +445,12 @@
         "MOVE: stoneedge": 0.0,
         "SWITCH: greninja": 0.02,
         "SWITCH: rotomwash": 0.0
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1971,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -384,12 +463,17 @@
       },
       "source": "model",
       "thought": "Garchomp fainted; rocks up on their side. Make It Rain even at -2 SpA KOs their 8% Garchomp. Then expect Rotom-Wash/Scizor/Clefable/Kingambit/Greninja. Gholdengo low HP—use Recover after KO if needed. Kingambit saved for late cleanup; watch Greninja speed (may outspeed Gholdengo).",
-      "hidden_reasoning": "Gholdengo at 35%, SpA -2. Make It Rain at -2 still likely KOs 8% Garchomp. Do that.",
       "note": "",
       "tokens": 2443,
       "latency_ms": 1993,
       "cost_usd": 0.0002608,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2306,
+      "completion_tokens": 137,
+      "reasoning_tokens": 21,
+      "finish_reason": "stop",
+      "upstream": "Friendli"
     },
     {
       "turn": 4,
@@ -402,7 +486,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -420,7 +503,6 @@
       },
       "source": "model",
       "thought": "67% MOVE: earthquake, 27% SWITCH: greninja, 4% SWITCH: rotomwash",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2142,
       "latency_ms": 436,
@@ -432,7 +514,12 @@
         "MOVE: stoneedge": 0.0,
         "SWITCH: greninja": 0.27,
         "SWITCH: rotomwash": 0.04
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2142,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -445,12 +532,17 @@
       },
       "source": "model",
       "thought": "Garchomp and Gholdengo fainted; Kingambit alone with Supreme Overlord (+20% power). Opposing Garchomp at 8%—Sucker Punch likely KOs since it will attack. Then expect Rotom-Wash/Scizor/Clefable/Kingambit/Greninja. Rocks on their side chip switch-ins. Avoid EQ vs Rotom (Levitate); Iron Head hits Clefable/Scizor hard. Watch Greninja speed.",
-      "hidden_reasoning": "Sucker Punch likely KOs 8% Garchomp (they'll attack). Safe.",
       "note": "",
       "tokens": 2515,
       "latency_ms": 1408,
       "cost_usd": 0.0002723,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2376,
+      "completion_tokens": 139,
+      "reasoning_tokens": 15,
+      "finish_reason": "stop",
+      "upstream": "Friendli"
     },
     {
       "turn": 5,
@@ -463,7 +555,6 @@
       },
       "source": "model",
       "thought": "80% SWITCH: greninja, 20% SWITCH: rotomwash",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1896,
       "latency_ms": 431,
@@ -471,7 +562,12 @@
       "probabilities": {
         "SWITCH: greninja": 0.8,
         "SWITCH: rotomwash": 0.2
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1896,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 6,
@@ -484,7 +580,6 @@
       },
       "source": "model",
       "thought": "87% MOVE: hydropump [MEGA], 5% MOVE: icebeam [MEGA], 5% MOVE: hydropump",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2439,
       "latency_ms": 359,
@@ -499,7 +594,12 @@
         "MOVE: darkpulse": 0.0,
         "MOVE: darkpulse [MEGA]": 0.01,
         "SWITCH: rotomwash": 0.0
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2439,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 6,
@@ -512,12 +612,17 @@
       },
       "source": "model",
       "thought": "Kingambit alone, +20% from Supreme Overlord. Greninja outspeeds and resists Dark; Sucker Punch goes first if it attacks—best damage option. Rocks chip their switch-ins. Later: Iron Head for Clefable/Scizor, avoid EQ vs Rotom (Levitate). Unknown third slot from Rotom/Scizor/Clefable/Kingambit.",
-      "hidden_reasoning": "Greninja outspeeds, likely attacks; Sucker Punch priority hits first, boosted by Supreme Overlord (2 allies = +20%) and blackglasses. Greninja at 87%, frail. Sucker Punch 70*1.2*1.2 ≈ 100 BP vs Greninja's low Def... likely big chunk but not KO. Greninja resists Dark (Water/Dark). Still best option; if it attacks, Sucker Punch goes first.",
       "note": "",
       "tokens": 2807,
       "latency_ms": 1722,
       "cost_usd": 0.0003378,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2606,
+      "completion_tokens": 201,
+      "reasoning_tokens": 86,
+      "finish_reason": "stop",
+      "upstream": "Friendli"
     },
     {
       "turn": 7,
@@ -530,7 +635,6 @@
       },
       "source": "model",
       "thought": "80% MOVE: hydropump, 7% MOVE: icebeam, 7% MOVE: flipturn",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2278,
       "latency_ms": 372,
@@ -541,7 +645,12 @@
         "MOVE: flipturn": 0.07,
         "MOVE: darkpulse": 0.03,
         "SWITCH: rotomwash": 0.03
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2278,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 7,
@@ -554,12 +663,17 @@
       },
       "source": "model",
       "thought": "Kingambit alone, +20% SO. Greninja (Water, Protean) at 40%, outspeeds and resists Dark. Sucker Punch (priority, resisted) beats Kowtow if it attacks—likely Hydro Pump. If it survives, next threat from Rotom/Scizor/Clefable/Kingambit; Iron Head for Clefable/Scizor, avoid EQ vs Rotom (Levitate). Rocks chip their switch-ins.",
-      "hidden_reasoning": "Greninja is Water now, resists Dark. Sucker Punch only 0.5x and fails if it doesn't attack. Kowtow also resisted. Greninja at 40%, likely attacks. Sucker Punch resisted but priority; Kowtow resisted too. Sucker Punch: 70*0.5 vs Kowtow 85*0.5 — Sucker Punch better if it attacks. Greninja likely attacks (Hydro Pump). Use Sucker Punch.",
       "note": "",
       "tokens": 2827,
       "latency_ms": 1649,
       "cost_usd": 0.0003464,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2610,
+      "completion_tokens": 217,
+      "reasoning_tokens": 85,
+      "finish_reason": "stop",
+      "upstream": "Friendli"
     },
     {
       "turn": 7,
@@ -572,7 +686,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -590,7 +703,6 @@
       },
       "source": "model",
       "thought": "52% MOVE: hydropump, 28% MOVE: willowisp, 11% MOVE: voltswitch",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2267,
       "latency_ms": 454,
@@ -600,7 +712,12 @@
         "MOVE: voltswitch": 0.11,
         "MOVE: willowisp": 0.28,
         "MOVE: painsplit": 0.09
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2267,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 8,
@@ -613,12 +730,17 @@
       },
       "source": "model",
       "thought": "Kingambit alone, +20% SO. Rotom outspeeds; Levitate blocks EQ, Iron Head is 1/4x. Dark is neutral on Rotom—Kowtow Cleave is best damage. Sucker Punch risky if it Volt Switches/statuses. Rocks chip their switch-ins. Watch for Scizor/Clefable/Kingambit as their third.",
-      "hidden_reasoning": "Rotom resists Dark? Electric/Water: Dark is neutral actually. Kowtow Cleave neutral. Rotom outspeeds, likely Volt Switch/Thunderbolt. Kowtow is best damage. Sucker Punch risky if it status/switches. Use Kowtow Cleave.",
       "note": "",
       "tokens": 2909,
       "latency_ms": 1286,
       "cost_usd": 0.00033945,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2747,
+      "completion_tokens": 162,
+      "reasoning_tokens": 55,
+      "finish_reason": "stop",
+      "upstream": "Friendli"
     },
     {
       "turn": 9,
@@ -631,7 +753,6 @@
       },
       "source": "model",
       "thought": "64% MOVE: hydropump, 21% MOVE: willowisp, 8% MOVE: voltswitch",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2341,
       "latency_ms": 461,
@@ -641,7 +762,12 @@
         "MOVE: voltswitch": 0.08,
         "MOVE: willowisp": 0.21,
         "MOVE: painsplit": 0.07
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2341,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 9,
@@ -654,12 +780,17 @@
       },
       "source": "model",
       "thought": "Kingambit alone, +20% SO. Rotom at 22%, outspeeds; Kowtow Cleave likely KOs it. Their third is Scizor/Clefable/Kingambit—rocks chip all. If Rotom survives, watch Hydro Pump/Volt Switch. Keep Sucker Punch PP for priority later.",
-      "hidden_reasoning": "Kowtow Cleave should KO Rotom at 22% (leftovers healed to 22). Dark neutral, Kingambit strong attack. Yes, finish it.",
       "note": "",
       "tokens": 2943,
       "latency_ms": 1129,
       "cost_usd": 0.0003323,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2816,
+      "completion_tokens": 127,
+      "reasoning_tokens": 30,
+      "finish_reason": "stop",
+      "upstream": "Friendli"
     }
   ]
 }

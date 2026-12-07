@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c5",
   "date": "20261014",
+  "status": "rated",
+  "rules_hash": "2242ef916d73a99e8ae697fe891ddf632ce90d73a0c13af96ba21618d0dc3a4d",
+  "tags": [],
   "players": [
     {
       "config_id": "muse_spark_1_3",
@@ -38,6 +41,40 @@
   "turns": 11,
   "duration_seconds": 484.28,
   "void_reason": null,
+  "seed": "sodium,681e2669e0f2837e479326987155ae0a",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,681e2669e0f2837e479326987155ae0a\"}",
+    ">player p1 {\"name\":\"Muse Spark 1.3\",\"team\":\"Gholdengo||WiseGlasses|GoodasGold|NastyPlot,MakeItRain,ShadowBall,Recover|Timid|2,,,32,,32|N|||50|]Kingambit||LumBerry|SupremeOverlord|SwordsDance,KowtowCleave,SuckerPunch,IronHead|Adamant|32,32,,,2,||||50|]Dragonite||Leftovers|Multiscale|DragonDance,ExtremeSpeed,Earthquake,FirePunch|Jolly|2,32,,,,32||||50|]Rotom|RotomWash|SitrusBerry|Levitate|VoltSwitch,HydroPump,WillOWisp,Protect|Bold|32,,32,2,,|N|||50|]Garchomp||ChoiceScarf|RoughSkin|Earthquake,DragonClaw,StoneEdge,PoisonJab|Jolly|2,32,,,,32||||50|]Mimikyu||LifeOrb|Disguise|SwordsDance,PlayRough,ShadowClaw,ShadowSneak|Jolly|2,32,,,,32||||50|\"}",
+    ">player p2 {\"name\":\"Drex v2.0\",\"team\":\"Aegislash||FocusSash|StanceChange|KingsShield,ShadowBall,Protect,Poltergeist|Bashful|32,,,32,2,||||50|]Gholdengo||Leftovers|GoodasGold|ShadowBall,Recover,Protect,Trick|Timid|32,,,32,2,|N|||50|]Corviknight||IronBall|Pressure|Defog,Roost,Protect,Tailwind|Bold|32,,32,,2,||||50|]Toxapex||BigRoot|Regenerator|Protect,Recover,Toxic,ToxicSpikes|Bold|32,,32,,2,||||50|]Dragapult||ChoiceScarf|Infiltrator|ShadowBall,Uturn,Protect,DragonClaw|Timid|,,,32,2,32||||50|]Incineroar||LifeOrb|Intimidate|FakeOut,Protect,Crunch,WillOWisp|Bashful|32,32,,,2,||||50|\"}",
+    ">p1 team 4, 5, 1",
+    ">p2 team 6, 2, 5",
+    ">p1 move voltswitch",
+    ">p2 move fakeout",
+    ">p1 move voltswitch",
+    ">p2 switch 2",
+    ">p1 switch 2",
+    ">p1 move earthquake",
+    ">p2 move shadowball",
+    ">p2 switch 3",
+    ">p1 switch 2",
+    ">p2 move dragonclaw",
+    ">p1 move voltswitch",
+    ">p2 move dragonclaw",
+    ">p1 switch 3",
+    ">p1 move shadowball",
+    ">p2 switch 2",
+    ">p1 switch 2",
+    ">p2 move crunch",
+    ">p1 move earthquake",
+    ">p2 move protect",
+    ">p1 move earthquake",
+    ">p2 move willowisp",
+    ">p2 switch 2",
+    ">p1 switch 2",
+    ">p2 move dragonclaw",
+    ">p1 move shadowball",
+    ">p2 move dragonclaw"
+  ],
   "log": [
     "|init|battle",
     "|gametype|singles",
@@ -174,6 +211,7 @@
     "|",
     "|win|Muse Spark 1.3"
   ],
+  "reasoning_traces": 14,
   "decisions": [
     {
       "turn": 0,
@@ -186,12 +224,16 @@
       },
       "source": "model",
       "thought": "Lead: 24% BRING: incineroar, 18% BRING: dragapult, 17% BRING: toxapex\nPick 2: 25% BRING: gholdengo, 23% BRING: dragapult, 19% BRING: toxapex\nPick 3: 28% BRING: dragapult, 26% BRING: corviknight, 25% BRING: toxapex",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 5315,
       "latency_ms": 2308,
       "cost_usd": 0.0003189,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 5315,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 0,
@@ -204,12 +246,17 @@
       },
       "source": "model",
       "thought": "Plan: Lead Rotom-Wash to scout, burn physical threats, pivot. Garchomp scarf revenges Dragapult, Gholdengo, Incineroar, Aegislash. Gholdengo sets up late vs Toxapex, Aegislash. Keep Rotom healthy for Corviknight and Incineroar. Expect Corviknight, Toxapex, Dragapult or Incineroar.",
-      "hidden_reasoning": "Analyzing Pokémon Champions team selection and format rules to pick 3 of 6 against the opponent lineup.Evaluating type matchups and coverage for Gholdengo, Kingambit, Dragonite, and Rotom-Wash against likely opponent cores.Extending coverage analysis to Garchomp, Mimikyu, and Corviknight against Aegislash, Toxapex, and Incineroar.Finalizing a three-slot core of Rotom-Wash, Garchomp, and Gholdengo to cover the opposing threats.",
       "note": "",
       "tokens": 4803,
       "latency_ms": 42791,
       "cost_usd": 0.0007782,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1824,
+      "completion_tokens": 2979,
+      "reasoning_tokens": 2731,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 1,
@@ -222,7 +269,6 @@
       },
       "source": "model",
       "thought": "46% MOVE: fakeout, 16% MOVE: protect, 12% MOVE: willowisp",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1861,
       "latency_ms": 737,
@@ -234,7 +280,12 @@
         "MOVE: willowisp": 0.1201,
         "SWITCH: gholdengo": 0.1148,
         "SWITCH: dragapult": 0.0575
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1861,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -247,12 +298,17 @@
       },
       "source": "model",
       "thought": "Plan: Rotom pivots vs Incineroar with Volt Switch for momentum; Wisp fails vs Fire. Garchomp scarf revenges Pult/Gholdengo, Gholdengo sets up late vs Pex/Aegi. Keep Rotom healthy for Corv/Inc. Expect switch to Pex/Corv/Gholdengo.",
-      "hidden_reasoning": "Evaluating Volt Switch versus Hydro Pump for the Rotom-Wash lead against Incineroar under singles matchup constraints.Ruling out Will-O-Wisp due to Fire-type immunity and weighing Volt Switch against Hydro Pump.Evaluating Volt Switch momentum versus Hydro Pump damage and switch-in risks.",
       "note": "",
       "tokens": 3942,
       "latency_ms": 45981,
       "cost_usd": 0.0005947,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1937,
+      "completion_tokens": 2005,
+      "reasoning_tokens": 1839,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 2,
@@ -265,7 +321,6 @@
       },
       "source": "model",
       "thought": "28% SWITCH: gholdengo, 20% MOVE: crunch, 18% MOVE: willowisp",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1840,
       "latency_ms": 795,
@@ -276,7 +331,12 @@
         "MOVE: willowisp": 0.1811,
         "SWITCH: gholdengo": 0.2768,
         "SWITCH: dragapult": 0.1721
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1840,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -289,12 +349,17 @@
       },
       "source": "model",
       "thought": "Plan: Volt Switch to pivot for momentum. Garchomp scarf revenges Pult/Gholdengo, Gholdengo sets up late vs Pex/Aegi. Keep Rotom healthy for Corv/Inc. Incineroar Life Orb Fake Out, expect switch to Pex/Corv/Gholdengo or Parting Shot.",
-      "hidden_reasoning": "Evaluating Rotom's move options against Incineroar and potential switches while weighing Volt Switch pivot versus Hydro Pump damage.Comparing Hydro Pump KO chance against Incineroar with Volt Switch pivot into Garchomp while accounting for possible Parting Shot or switch.Evaluating Volt Switch pivot reliability versus Hydro Pump KO odds and switch-in matchups.",
       "note": "",
       "tokens": 3717,
       "latency_ms": 30178,
       "cost_usd": 0.000533,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2104,
+      "completion_tokens": 1613,
+      "reasoning_tokens": 1436,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 2,
@@ -307,12 +372,17 @@
       },
       "source": "model",
       "thought": "Volt Switch chipped Gholdengo to 72%. Bring Scarf Garchomp to KO with EQ, threatens Incineroar too. Keep Rotom healthy for Corv. Own Gholdengo sets up late vs Pex/Aegi. Watch Dragapult speed.",
-      "hidden_reasoning": "Evaluating the Volt Switch pivot choice between Garchomp and Gholdengo against opponent Gholdengo at 72%.Comparing Garchomp's scarfed speed advantage and Earthquake damage versus Gholdengo's mirror matchup and Nasty Plot risk.",
       "note": "",
       "tokens": 3724,
       "latency_ms": 24611,
       "cost_usd": 0.0005305,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2143,
+      "completion_tokens": 1581,
+      "reasoning_tokens": 1439,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 3,
@@ -325,7 +395,6 @@
       },
       "source": "model",
       "thought": "36% MOVE: shadowball, 19% SWITCH: dragapult, 15% MOVE: trick",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2093,
       "latency_ms": 420,
@@ -337,7 +406,12 @@
         "MOVE: trick": 0.1538,
         "SWITCH: incineroar": 0.1229,
         "SWITCH: dragapult": 0.1871
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2093,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -350,12 +424,17 @@
       },
       "source": "model",
       "thought": "Plan: Scarf Garchomp EQ KOs Gholdengo, also hits Incineroar, Pex, Aegi. Watch Corviknight immune switch-in; then pivot to Rotom. Keep Rotom healthy for Corv/Inc. Own Gholdengo sets up late vs Pex/Aegi. Opp: Gholdengo Leftovers, Incineroar Life Orb Intimidate Fake Out.",
-      "hidden_reasoning": "Estimating damage ranges for Garchomp's Earthquake against Gholdengo to confirm a likely KO at 78% HP.Evaluating type matchups and switch risks for Earthquake against Gholdengo, Incineroar, and potential Corviknight or Toxapex.",
       "note": "",
       "tokens": 3723,
       "latency_ms": 24634,
       "cost_usd": 0.000515,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2296,
+      "completion_tokens": 1427,
+      "reasoning_tokens": 1256,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 3,
@@ -368,7 +447,6 @@
       },
       "source": "model",
       "thought": "58% SWITCH: dragapult, 42% SWITCH: incineroar",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1831,
       "latency_ms": 805,
@@ -376,7 +454,12 @@
       "probabilities": {
         "SWITCH: incineroar": 0.4157,
         "SWITCH: dragapult": 0.5843
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1831,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -389,7 +472,6 @@
       },
       "source": "model",
       "thought": "33% MOVE: dragonclaw, 26% MOVE: shadowball, 18% MOVE: uturn",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2132,
       "latency_ms": 753,
@@ -400,7 +482,12 @@
         "MOVE: protect": 0.1187,
         "MOVE: dragonclaw": 0.3272,
         "SWITCH: incineroar": 0.1155
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2132,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -413,12 +500,17 @@
       },
       "source": "model",
       "thought": "Plan: Save Scarf Garchomp EQ for Incineroar. Scout Dragapult with Rotom resists Dragon vs Garchomp weakness, then Volt pivot. Keep Gholdengo healthy late. Opp: Gholdengo fainted Leftovers, Incineroar LO Intimidate Fake Out 90%, Dragapult fast unknown.",
-      "hidden_reasoning": "Analyzing Choice Scarf lock mechanics and speed stats to determine legal battle actions.Calculating effective speed with Choice Scarf and comparing it to the opponent's possible speed range.Shifting to a two-target KO and momentum analysis after confirming the opponent has only two remaining Pokémon.Evaluating Rotom-Wash as a safer switch to scout Dragapult's move and preserve Garchomp for the late-game matchup.",
       "note": "",
       "tokens": 5150,
       "latency_ms": 46648,
       "cost_usd": 0.0007973,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2327,
+      "completion_tokens": 2823,
+      "reasoning_tokens": 2626,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 5,
@@ -431,7 +523,6 @@
       },
       "source": "model",
       "thought": "53% MOVE: dragonclaw, 47% SWITCH: incineroar",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1960,
       "latency_ms": 803,
@@ -439,7 +530,12 @@
       "probabilities": {
         "MOVE: dragonclaw": 0.5303,
         "SWITCH: incineroar": 0.4697
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1960,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -452,12 +548,17 @@
       },
       "source": "model",
       "thought": "Plan: Volt Switch chips Dragapult and pivots. If Pult stays bring own Gholdengo to wall Dragon, if Incineroar comes bring Scarf Garchomp EQ. Keep Rotom healthy for Incineroar. Opp: Gholdengo fainted Leftovers, Incineroar LO Fake Out 90%, Dragapult physical Dragon Claw.",
-      "hidden_reasoning": "Calculating damage from Dragapult's Dragon Claw to infer its set and choosing turn 5.Evaluating type matchups and speed tiers to assess Garchomp's revenge-kill viability.Shifting to a Gholdengo switch-in to resist Dragon Claw while weighing a possible Ghost STAB threat.Evaluating Volt Switch versus Will-O-Wisp against a physical Dragapult while accounting for a potential Incineroar switch and momentum.",
       "note": "",
       "tokens": 5234,
       "latency_ms": 45597,
       "cost_usd": 0.0008009,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2459,
+      "completion_tokens": 2775,
+      "reasoning_tokens": 2568,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 5,
@@ -470,12 +571,17 @@
       },
       "source": "model",
       "thought": "Plan: Gholdengo walls Dragon Claw, KOs Pult with Shadow Ball. Save Scarf Garchomp EQ for Incineroar LO 90%. Keep Rotom 101 HP to pivot/WoW Incin. Opp: Gholdengo fainted Leftovers, Pult 82% physical Dragon Claw, Incin LO Fake Out.",
-      "hidden_reasoning": "Evaluating legal switch options between Garchomp and Gholdengo based on damage and prior turn state.Comparing Garchomp and Gholdengo matchups against Dragapult using type resistances and damage estimates.Evaluating Gholdengo's Dragon resistance and Shadow Ball KO chance versus Garchomp's Earthquake damage and Choice Scarf speed risk.Comparing Garchomp's Earthquake KO potential against Incineroar with Incineroar's type advantage over Gholdengo.Evaluating Gholdengo's KO reliability versus Dragapult against Incineroar switch-in and Ghost move risk.",
       "note": "",
       "tokens": 6078,
       "latency_ms": 64510,
       "cost_usd": 0.0009741,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2415,
+      "completion_tokens": 3663,
+      "reasoning_tokens": 3422,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 6,
@@ -488,7 +594,6 @@
       },
       "source": "model",
       "thought": "64% SWITCH: incineroar, 36% MOVE: dragonclaw",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2142,
       "latency_ms": 746,
@@ -496,7 +601,12 @@
       "probabilities": {
         "MOVE: dragonclaw": 0.3644,
         "SWITCH: incineroar": 0.6356
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2142,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 6,
@@ -509,12 +619,17 @@
       },
       "source": "model",
       "thought": "Plan: Gholdengo Shadow Ball KOs Pult. Save Scarf Garchomp EQ for Incineroar LO 90%. Keep Rotom 101 to pivot/WoW Incin. Opp: Gholdengo fainted Leftovers, Pult 82% physical Dragon Claw, Incin LO Fake Out Intimidate.",
-      "hidden_reasoning": "Evaluating type matchups and move coverage to decide if Gholdengo can safely wall Dragapult's revealed Dragon Claw.Assessing damage ranges for Shadow Ball against Dragapult and comparing speed and switch options.Evaluating Shadow Ball versus a potential Incineroar switch and comparing Ghost move survivability for Gholdengo.",
       "note": "",
       "tokens": 4344,
       "latency_ms": 27041,
       "cost_usd": 0.0006121,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2567,
+      "completion_tokens": 1777,
+      "reasoning_tokens": 1603,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 7,
@@ -527,7 +642,6 @@
       },
       "source": "model",
       "thought": "52% MOVE: crunch, 23% MOVE: protect, 18% SWITCH: dragapult",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2426,
       "latency_ms": 757,
@@ -538,7 +652,12 @@
         "MOVE: crunch": 0.5179,
         "MOVE: willowisp": 0.0336,
         "SWITCH: dragapult": 0.1794
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2426,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 7,
@@ -551,12 +670,17 @@
       },
       "source": "model",
       "thought": "Plan: Swap Garchomp in to EQ KO Incineroar. Save full Gholdengo to wall and KO Dragapult with Shadow Ball. Keep Rotom to pivot/burn. Opp: Gholdengo fainted Leftovers, Pult 82% physical Dragon Claw, Incin 67% LO Fake Out Intimidate.",
-      "hidden_reasoning": "Analyzing a Pokémon battle matchup and damage calculations to choose the optimal single action.Evaluating type matchups and damage to confirm Garchomp's Earthquake KO on Incineroar.",
       "note": "",
       "tokens": 4092,
       "latency_ms": 26197,
       "cost_usd": 0.0005568,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2616,
+      "completion_tokens": 1476,
+      "reasoning_tokens": 1332,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 8,
@@ -569,7 +693,6 @@
       },
       "source": "model",
       "thought": "31% MOVE: protect, 29% MOVE: willowisp, 21% MOVE: crunch",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2408,
       "latency_ms": 727,
@@ -579,7 +702,12 @@
         "MOVE: crunch": 0.2073,
         "MOVE: willowisp": 0.2874,
         "SWITCH: dragapult": 0.1992
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2408,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 8,
@@ -592,12 +720,17 @@
       },
       "source": "model",
       "thought": "Plan: Scarf Chomp EQ KOs Incin, then pressure Pult. Keep Gholdengo full to wall Pult Shadow Ball, Rotom pivot. Opp: Gholdengo fainted Leftovers, Pult 82% physical Dragon Claw, Incin 45% LO FakeOut Crunch Intimidate.",
-      "hidden_reasoning": "Analyzing Garchomp's choice scarf lock status by tracing prior moves and switch-ins to determine if move selection is restricted.Confirming the earthquake KO calculation and ruling out a faster switch or protective move.",
       "note": "",
       "tokens": 3612,
       "latency_ms": 13079,
       "cost_usd": 0.0004538,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2686,
+      "completion_tokens": 926,
+      "reasoning_tokens": 783,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 9,
@@ -610,7 +743,6 @@
       },
       "source": "model",
       "thought": "30% MOVE: willowisp, 29% MOVE: protect, 23% MOVE: crunch",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2442,
       "latency_ms": 468,
@@ -620,7 +752,12 @@
         "MOVE: crunch": 0.2302,
         "MOVE: willowisp": 0.296,
         "SWITCH: dragapult": 0.1857
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2442,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 9,
@@ -633,12 +770,17 @@
       },
       "source": "model",
       "thought": "Plan: EQ KOs 45% Incin, Protect likely fails twice. Then 3v1 vs 82% Pult: Gholdengo walls Shadow Ball, Scarf Chomp outspeeds, Rotom pivots. Opp: Gholdengo fainted Leftovers, Pult physical Dragon Claw, Incin LO FakeOut Crunch Protect Intimidate.",
-      "hidden_reasoning": "Analyzing battle state to confirm Choice Scarf lock resets on switch and current move legality.Evaluating EQ KO on Incineroar versus switching to preserve Garchomp for the Dragapult matchup.",
       "note": "",
       "tokens": 4049,
       "latency_ms": 25820,
       "cost_usd": 0.0005464,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2634,
+      "completion_tokens": 1415,
+      "reasoning_tokens": 1264,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 9,
@@ -651,7 +793,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -669,7 +810,6 @@
       },
       "source": "model",
       "thought": "46% MOVE: dragonclaw, 33% MOVE: shadowball, 13% MOVE: protect",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2526,
       "latency_ms": 795,
@@ -679,7 +819,12 @@
         "MOVE: uturn": 0.0802,
         "MOVE: protect": 0.1295,
         "MOVE: dragonclaw": 0.459
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2526,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 10,
@@ -692,12 +837,17 @@
       },
       "source": "model",
       "thought": "Plan: Up 3v1 vs 82% Pult only. Chomp locked EQ would die to super effective Claw. Save Chomp, wall Claw with Gholdengo resist, then Shadow Ball KO. Keep Rotom pivot. Opp: Gholdengo Leftovers fainted, Incin LO fainted, Pult physical Dragon Claw.",
-      "hidden_reasoning": "Analyzing Pokemon battle mechanics to confirm Garchomp is locked into Earthquake by Choice Scarf and evaluating type matchup versus Dragapult.Calculating damage ranges and type resistances to compare staying in versus switching.Extending the damage comparison to include Garchomp's KO risk from Dragapult's Dragon Claw.",
       "note": "",
       "tokens": 4987,
       "latency_ms": 42555,
       "cost_usd": 0.0007279,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2695,
+      "completion_tokens": 2292,
+      "reasoning_tokens": 2116,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 11,
@@ -710,7 +860,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -728,12 +877,17 @@
       },
       "source": "model",
       "thought": "Plan: Up 3v1 vs last Pult. Gholdengo resists Dragon Claw, Shadow Ball super effective should KO 82% Pult. Keep Chomp/Rotom backup. Opp: Gholdengo Leftovers fainted, Incin LO fainted, Pult physical Dragon Claw.",
-      "hidden_reasoning": "Evaluating type matchups and move coverage to choose the next move for Gholdengo.Calculating damage to confirm a potential KO on Dragapult with Shadow Ball.",
       "note": "",
       "tokens": 4350,
       "latency_ms": 23772,
       "cost_usd": 0.000587,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2830,
+      "completion_tokens": 1520,
+      "reasoning_tokens": 1390,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     }
   ]
 }

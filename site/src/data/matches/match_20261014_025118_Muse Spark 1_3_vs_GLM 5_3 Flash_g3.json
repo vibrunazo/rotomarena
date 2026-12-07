@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c5",
   "date": "20261014",
+  "status": "rated",
+  "rules_hash": "2242ef916d73a99e8ae697fe891ddf632ce90d73a0c13af96ba21618d0dc3a4d",
+  "tags": [],
   "players": [
     {
       "config_id": "muse_spark_1_3",
@@ -38,6 +41,33 @@
   "turns": 8,
   "duration_seconds": 250.61,
   "void_reason": null,
+  "seed": "sodium,4f05ac4ef6751ee0deb13f8ff248b538",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,4f05ac4ef6751ee0deb13f8ff248b538\"}",
+    ">player p1 {\"name\":\"Muse Spark 1.3\",\"team\":\"Dragonite||Dragoninite|Multiscale|DragonDance,ExtremeSpeed,Earthquake,Roost|Adamant|2,32,,,,32||||50|]Gholdengo||ChoiceScarf|GoodasGold|MakeItRain,ShadowBall,FocusBlast,Trick|Timid|2,,,32,,32|N|||50|]Annihilape||Leftovers|VitalSpirit|BulkUp,RageFist,DrainPunch,Taunt|Adamant|32,32,,,2,||||50|]Volcarona||LifeOrb|FlameBody|QuiverDance,FieryDance,BugBuzz,MorningSun|Timid|2,,,32,,32||||50|]Kingambit||BlackGlasses|SupremeOverlord|SwordsDance,KowtowCleave,SuckerPunch,IronHead|Adamant|32,32,,,2,||||50|]Rotom|RotomWash|SitrusBerry|Levitate|VoltSwitch,HydroPump,WillOWisp,ThunderWave|Bold|32,,32,,2,|N|||50|\"}",
+    ">player p2 {\"name\":\"GLM 5.3 Flash\",\"team\":\"Garchomp||Leftovers|RoughSkin|StealthRock,Earthquake,DragonClaw,Protect|Jolly|,28,4,,,30||||50|]Dragapult||FocusSash|Infiltrator|DragonDance,DragonDarts,PhantomForce,Protect|Jolly|,30,,4,,32||||50|]Kingambit||BlackGlasses|SupremeOverlord|SwordsDance,KowtowCleave,IronHead,SuckerPunch|Adamant|30,32,,,4,||||50|]Gholdengo||ShucaBerry|GoodasGold|MakeItRain,ShadowBall,NastyPlot,Recover|Timid|,,,30,4,32|N|||50|]Primarina||MysticWater|Torrent|Moonblast,SparklingAria,CalmMind,Protect|Modest|32,,,30,4,||||50|]Rotom|RotomWash|SitrusBerry|Levitate|VoltSwitch,HydroPump,WillOWisp,Protect|Modest|32,,,30,4,|N|||50|\"}",
+    ">p1 team 1, 2, 5",
+    ">p2 team 1, 5, 4",
+    ">p1 move dragondance",
+    ">p2 move stealthrock",
+    ">p1 move dragondance",
+    ">p2 switch 2",
+    ">p1 move earthquake",
+    ">p2 move moonblast",
+    ">p1 move earthquake mega",
+    ">p2 switch 2",
+    ">p1 move earthquake",
+    ">p2 move dragonclaw",
+    ">p2 switch 3",
+    ">p1 move earthquake",
+    ">p2 move makeitrain",
+    ">p1 switch 2",
+    ">p1 move shadowball",
+    ">p2 switch 2",
+    ">p2 switch 2",
+    ">p1 move shadowball",
+    ">p2 move shadowball"
+  ],
   "log": [
     "|init|battle",
     "|gametype|singles",
@@ -147,6 +177,7 @@
     "|",
     "|win|Muse Spark 1.3"
   ],
+  "reasoning_traces": 18,
   "decisions": [
     {
       "turn": 0,
@@ -159,12 +190,17 @@
       },
       "source": "model",
       "thought": "Opponent threats: Volcarona (fast, needs Primarina), Dragonite (Multiscale likely), Annihilape. Bring Garchomp lead to set Stealth Rock (breaks Multiscale/sash), Primarina for Dragonite/Volcarona/Kingambit, Gholdengo to block status and sweep late. Watch their Rotom-Wash for burns.",
-      "hidden_reasoning": "Pick team: Garchomp lead (rocks), Gholdengo, Primarina? Opponent threats: Volcarona, Dragonite, Annihilape. Primarina handles Dragonite/Volcarona; Gholdengo blocks status. Kingambit vs Annihilape? Take Garchomp, Primarina, Gholdengo.",
       "note": "",
       "tokens": 1976,
       "latency_ms": 1348,
       "cost_usd": 0.0002058,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1796,
+      "completion_tokens": 180,
+      "reasoning_tokens": 59,
+      "finish_reason": "stop",
+      "upstream": "Friendli"
     },
     {
       "turn": 0,
@@ -177,12 +213,17 @@
       },
       "source": "model",
       "thought": "Plan: Lead Mega Dragonite with Multiscale to setup. Gholdengo scarf outspeeds Dragapult. Kingambit covers Ghost/Dark for Gholdengo. Trio covers weaknesses: Gholdengo walls Dragon/Fairy for Dragonite, Dragonite immune Ground, Kingambit resists Ghost/Dark.",
-      "hidden_reasoning": "Analyzing Pokémon Champions team composition and Mega Evolution rules for the preview format.Evaluating speed tiers and type matchups to select three Pokémon against the opponent lineup.Finalizing the third slot by weighing Annihilape’s coverage and bulk against Volcarona’s speed and matchup spread.Evaluating Annihilape versus RotomWash as the third slot against Primarina and Dragapult matchups.Shifting to RotomWash for Primarina and Garchomp coverage while weighing Dragapult and Kingambit interactions.Evaluating a Dragonite-Gholdengo-Kingambit defensive triangle for type coverage and priority options.",
       "note": "",
       "tokens": 7127,
       "latency_ms": 80017,
       "cost_usd": 0.0012434,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1820,
+      "completion_tokens": 5307,
+      "reasoning_tokens": 5054,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 1,
@@ -195,12 +236,17 @@
       },
       "source": "model",
       "thought": "Lead Garchomp vs Dragonite. Set Stealth Rock first turn to break Multiscale and chip their team; Dragonite likely Dragon Dances or hits me. Garchomp outspeeds, Dragon Claw 2HKOs through Multiscale later. Primarina handles Volcarona/Kingambit/Dragonite; Gholdengo blocks status, sweeps late. Watch Rotom-Wash burns.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1988,
       "latency_ms": 1286,
       "cost_usd": 0.00023017,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1886,
+      "completion_tokens": 102,
+      "reasoning_tokens": 1,
+      "finish_reason": "stop",
+      "upstream": "Wafer"
     },
     {
       "turn": 1,
@@ -213,12 +259,17 @@
       },
       "source": "model",
       "thought": "Plan: Setup Dragonite on Garchomp using Multiscale, delay Mega to keep damage halve. After +1 sweep with EQ + ESpeed for Pult. Gholdengo scarf revenge kills, Kingambit cleans Ghost/Dark. Watch Rotom-Wash Levitate immune EQ and Primarina Fairy immune Dragon.",
-      "hidden_reasoning": "Analyzing the Pokemon Champions matchup and turn 1 lead decision between Dragonite and Garchomp using team composition and stats.Evaluating Mega Evolution timing and speed tiers for the Dragonite versus Garchomp matchup.Assessing Mega Dragonite's ability retention and timing for the Dragon Dance setup.",
       "note": "",
       "tokens": 4371,
       "latency_ms": 31478,
       "cost_usd": 0.0006729,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2013,
+      "completion_tokens": 2358,
+      "reasoning_tokens": 2193,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 2,
@@ -231,12 +282,17 @@
       },
       "source": "model",
       "thought": "Dragonite DD'd (+1 atk/spe), likely Outrage next; Multiscale halves first hit. Primarina is immune to Dragon—switch in to wall Outrage, then Moonblast. Keep Garchomp healthy for later EQ/rocks chip. Stealth Rock already up breaks Multiscale on future switches.",
-      "hidden_reasoning": "Dragonite DD'd, likely Outrage next. Dragon Claw through Multiscale: 80 BP SE, Garchomp 178 Atk vs Dragonite Def ~130: roughly (0.5*... ) ~ (80/50*... ) estimate: damage ≈ ((2*50/5+2)*80*178/130)/50*1.5 ≈ (42*80*1.37)/50*1.5 ≈ 138*1.5/... let's compute: 42*80=3360; *178/130≈4600; /50=92; *1.5(SE)=138; *0.5(Multiscale)=69. Dragonite HP ~180 → 2HKO. But Dragonite +1 Outrage could KO Garchomp? Outrage 120 BP, Atk +1 ~200: (42*120*200/119)/50 ≈ 169... Garchomp HP 183 — likely KO or near. Better switch Primarina to tank Outrage? Primarina resists Dragon? Fairy immune to Dragon! Switch Primarina.",
       "note": "",
       "tokens": 2385,
       "latency_ms": 2751,
       "cost_usd": 0.000359415,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2057,
+      "completion_tokens": 328,
+      "reasoning_tokens": 241,
+      "finish_reason": "stop",
+      "upstream": "Wafer"
     },
     {
       "turn": 2,
@@ -249,12 +305,17 @@
       },
       "source": "model",
       "thought": "Plan: Get to +2 on Garchomp while Multiscale protects. Delay Mega to keep halve. Then Mega + EQ/ESpeed sweep. Gholdengo scarf revenge, Kingambit cleans. Watch Rotom Levitate, Primarina Fairy.",
-      "hidden_reasoning": "Evaluating Dragonite versus Garchomp matchup, including Mega evolution stats, Multiscale, and move options.Assessing type interactions and ability changes when choosing between a second setup turn and an immediate attack.",
       "note": "",
       "tokens": 3335,
       "latency_ms": 18506,
       "cost_usd": 0.0004522,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2148,
+      "completion_tokens": 1187,
+      "reasoning_tokens": 1058,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 3,
@@ -267,12 +328,17 @@
       },
       "source": "model",
       "thought": "Dragonite at +2/+2, likely Outrage next. Primarina immune to Dragon, walls it. Moonblast is 2x SE; Multiscale halves first hit but rocks are up. Stay in, Moonblast now—Dragonite may Outrage and be locked. Keep Garchomp/Gholdengo healthy; Gholdengo blocks status later.",
-      "hidden_reasoning": "Dragonite +2 spe likely outspeeds Primarina anyway; Primarina walls Outrage. Moonblast hits hard even through Multiscale? Multiscale halves first hit. Moonblast 4x? Fairy vs Dragon 2x. Stay and Moonblast.",
       "note": "",
       "tokens": 2339,
       "latency_ms": 1285,
       "cost_usd": 0.000192246,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2190,
+      "completion_tokens": 149,
+      "reasoning_tokens": 57,
+      "finish_reason": "stop",
+      "upstream": "Wafer"
     },
     {
       "turn": 3,
@@ -285,12 +351,17 @@
       },
       "source": "model",
       "thought": "Plan: Stay non-Mega to keep Multiscale vs Primarina Ice/Fairy. At +2 +2 outspeed and EQ for near-KO. Keep Gholdengo scarf to revenge Dragapult, Kingambit for Ghosts. Watch Rotom-Wash Levitate immune EQ.",
-      "hidden_reasoning": "Evaluating a +2 Mega Dragonite Earthquake damage calculation against Primarina’s defensive stats and typing.Comparing Earthquake and ExtremeSpeed damage at +2 against Primarina while factoring in typing and Multiscale.",
       "note": "",
       "tokens": 3695,
       "latency_ms": 20395,
       "cost_usd": 0.0005071,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2319,
+      "completion_tokens": 1376,
+      "reasoning_tokens": 1243,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 4,
@@ -303,12 +374,17 @@
       },
       "source": "model",
       "thought": "Dragonite +2/+2, EQ nearly OHKO'd Primarina; it moves first, so staying = Primarina dies before Moonblast. Switch Garchomp: tanks EQ (Rough Skin chip), then Dragon Claw KOs 38% Dragonite next turn. Rocks up to break Multiscale on switches. Save Gholdengo for late sweep; Primarina nearly dead anyway.",
-      "hidden_reasoning": "Primarina at 5 HP, Dragonite +2 EQ nearly killed it. Moonblast again likely KOs (Dragonite 38%, SE). Primarina dies to EQ first? Dragonite moves first, EQ kills Primarina. So switch to Gholdengo (immune to EQ? No, EQ hits Gholdengo? Gholdengo is Steel/Ghost, Ground hits Steel... Ghost doesn't matter, EQ hits). Garchomp takes EQ fine and can Dragon Claw. But Dragonite at 38% — Moonblast would KO but Primarina dies first. Switch Garchomp: takes EQ (~40%?), then Dragon Claw KOs? Dragonite 38% with rocks... Dragon Claw 80BP vs Dragonite, likely KO at 38%. Do that.",
       "note": "",
       "tokens": 2512,
       "latency_ms": 2029,
       "cost_usd": 0.000250349,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2247,
+      "completion_tokens": 265,
+      "reasoning_tokens": 163,
+      "finish_reason": "stop",
+      "upstream": "Wafer"
     },
     {
       "turn": 4,
@@ -321,12 +397,17 @@
       },
       "source": "model",
       "thought": "Plan: At +2 +2 outspeed all, Multiscale already broken so Mega now for power. EQ KOs Primarina and hits Dragapult/Gholdengo/Kingambit switch-ins; ESpeed immune vs Ghosts. Keep Gholdengo scarf for revenge, Kingambit late.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 3727,
       "latency_ms": 25036,
       "cost_usd": 0.0005082,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2372,
+      "completion_tokens": 1355,
+      "reasoning_tokens": 1265,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 5,
@@ -339,12 +420,17 @@
       },
       "source": "model",
       "thought": "Dragonite +2/+2 at 38%, outspeeds and its EQ nearly OHKO'd Garchomp. Multiscale broken (not full HP). Dragon Claw SE from 178 Atk should KO ~68 HP Dragonite; if it survives, Garchomp likely dies to EQ anyway. Keep Gholdengo fresh for their remaining two (likely Kingambit/Volcarona answers). Primarina nearly dead, sac later.",
-      "hidden_reasoning": "Dragonite at 38%, +2. Dragon Claw: 80 BP SE, Garchomp 178 Atk. 38% Dragonite — likely KO? Multiscale broken (not full HP). Dragon Claw from 178 Atk vs Dragonite ~121-183 Def, SE 80BP: roughly 60-90 damage vs ~166-198 HP... Dragonite HP 38% of ~180 ≈ 68. Damage likely ~70-100. Risky but Dragonite outspeeds and EQ hits Garchomp hard (39/183 last time from +2 EQ... wait it was at +2 then too? Turn 4 Dragonite was +2, EQ took Garchomp from 50 to 39? Actually Garchomp went to 39 then healed to 50 — so EQ did ~111? No: Garchomp 183 max, took to 39, healed 11 → was 39 after EQ, so EQ did ~144? That seems huge. Anyway EQ nearly kills Garchomp. Dragon Claw likely KO; if not, Garchomp dies to EQ. Best play: Dragon Claw.",
       "note": "",
       "tokens": 2612,
       "latency_ms": 2269,
       "cost_usd": 0.000288152,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2264,
+      "completion_tokens": 348,
+      "reasoning_tokens": 238,
+      "finish_reason": "stop",
+      "upstream": "Wafer"
     },
     {
       "turn": 5,
@@ -357,12 +443,17 @@
       },
       "source": "model",
       "thought": "Plan: At +2 +2 Mega Dnite outspeeds and EQs Garchomp for KO. Keep Gholdengo scarf to revenge Dragapult, Kingambit for endgame. Watch Rotom-Wash Levitate immune to EQ, use ESpeed then.",
-      "hidden_reasoning": "Evaluating damage ranges and move contact effects to confirm Earthquake KO on Garchomp while avoiding Rough Skin recoil and considering a possible switch.",
       "note": "",
       "tokens": 2789,
       "latency_ms": 12526,
       "cost_usd": 0.0003232,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2346,
+      "completion_tokens": 443,
+      "reasoning_tokens": 331,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 5,
@@ -375,12 +466,17 @@
       },
       "source": "model",
       "thought": "Gholdengo immune to EQ, Make It Rain KOs 38% Dragonite. Primarina is nearly dead—sac it later or use as pivot. Their remaining two from gholdengo/annihilape/volcarona/kingambit/rotomwash; rocks up. Keep my Gholdengo healthy for endgame; watch for their Gholdengo mirror.",
-      "hidden_reasoning": "Gholdengo immune to EQ, resists nothing else... Dragonite EQ won't hit Gholdengo. Gholdengo can Make It Rain to KO 38% Dragonite. Switch Gholdengo.",
       "note": "",
       "tokens": 2259,
       "latency_ms": 1473,
       "cost_usd": 0.000171187,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2117,
+      "completion_tokens": 142,
+      "reasoning_tokens": 43,
+      "finish_reason": "stop",
+      "upstream": "Wafer"
     },
     {
       "turn": 6,
@@ -393,12 +489,17 @@
       },
       "source": "model",
       "thought": "Dragonite at 38%, +2/+2, faster than Gholdengo but EQ can't touch me. Make It Rain should KO (120 BP, 183 SpA vs ~130 SpD). If it survives, it's locked into EQ and I can Recover. Primarina is a 2.7% sac. Rocks up; unknown two of gholdengo/annihilape/volcarona/kingambit/rotomwash remain. Watch for their Gholdengo mirror—keep mine healthy.",
-      "hidden_reasoning": "Dragonite at 38%, +2/+2, faster. Make It Rain: Steel vs Dragon/Flying = neutral? Steel vs Dragon neutral, vs Flying neutral. 120 BP from 183 SpA vs ~130 SpD... likely KO. Gholdengo immune to EQ. Make It Rain.",
       "note": "",
       "tokens": 2486,
       "latency_ms": 1554,
       "cost_usd": 0.000206475,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2297,
+      "completion_tokens": 189,
+      "reasoning_tokens": 63,
+      "finish_reason": "stop",
+      "upstream": "Wafer"
     },
     {
       "turn": 6,
@@ -411,12 +512,17 @@
       },
       "source": "model",
       "thought": "Plan: +2 Mega Dnite outspeeds and OHKOs Gholdengo with super-effective EQ. Last foe is 2% Primarina, then ESpeed priority wins. No need to switch or Roost.",
-      "hidden_reasoning": "Calculating damage for Mega Dragonite's Earthquake against Gholdengo using level 50 stats and modifiers.Confirming Earthquake guarantees the OHKO and rules out other viable opponent options.",
       "note": "",
       "tokens": 3189,
       "latency_ms": 12910,
       "cost_usd": 0.0003975,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2403,
+      "completion_tokens": 786,
+      "reasoning_tokens": 671,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 6,
@@ -429,12 +535,17 @@
       },
       "source": "model",
       "thought": "Plan: Send Scarf Gholdengo to KO weakened foe. Immune to Focus Blast, resists Make It Rain, outspeeds. Save Kingambit healthy to pick off 2% Primarina with Sucker Punch.",
-      "hidden_reasoning": "Evaluating the optimal switch between Scarf Gholdengo and Kingambit to KO opponent Gholdengo and handle Primarina.Balancing Scarf Gholdengo's speed and coverage against Kingambit priority for the Primarina matchup.",
       "note": "",
       "tokens": 3612,
       "latency_ms": 22361,
       "cost_usd": 0.0004934,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2290,
+      "completion_tokens": 1322,
+      "reasoning_tokens": 1190,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 7,
@@ -447,12 +558,17 @@
       },
       "source": "model",
       "thought": "Gholdengo at 18%, SpA -2; their Gholdengo 93% likely KOs me with Shadowball/Make It Rain. Sac Primarina (2.7%) as pivot: switch in, it likely dies, Gholdengo re-enters safely. Then Recover/Nasty Plot vs their last two (unknown from annihilape/volcarona/kingambit/rotomwash). Rocks up. Keep Gholdengo for endgame sweep.",
-      "hidden_reasoning": "Gholdengo at 18%, SpA -2. Their Gholdengo 93%. Shadowball from -2 likely weak; their Gholdengo could Make It Rain KO me. Recover to 68%? They might Make It Rain me. Better: switch Primarina as sac? Primarina 2.7% dies to anything. Actually switching keeps Gholdengo safe; Primarina takes hit, dies, then Gholdengo comes in fresh-ish. But Primarina could Moonblast their Gholdengo meaningfully? 2.7% HP, dies first. Sac Primarina, preserve Gholdengo. But then Gholdengo comes in and takes a hit anyway. Alternatively Recover: they likely Make It Rain (resisted? Steel vs Steel/Ghost: Steel resisted, Ghost neutral → 0.5x). Their Make It Rain at -0 vs my 18%: probably still KOs. Shadowball from them: SE, KOs. So staying is risky. Switch Primarina: they hit Primarina, it dies, Gholdengo back in. That's a free pivot. Do that.",
       "note": "",
       "tokens": 2865,
       "latency_ms": 2735,
       "cost_usd": 0.00030971,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2510,
+      "completion_tokens": 355,
+      "reasoning_tokens": 237,
+      "finish_reason": "stop",
+      "upstream": "Wafer"
     },
     {
       "turn": 7,
@@ -465,12 +581,17 @@
       },
       "source": "model",
       "thought": "Plan: Foe left is 18% -2 Gholdengo + 2% Primarina. Scarf Gholdengo outspeeds, Shadowball KOs Gholdengo even if they stay. Either move KOs Primarina if they sac. Keep Kingambit healthy for cleanup.",
-      "hidden_reasoning": "Analyzing battle state to confirm opponent has only two Pokémon left and selecting Shadow Ball to KO the low-HP Gholdengo.Evaluating type matchups and speed to confirm Shadow Ball reliably KOs both possible targets.",
       "note": "",
       "tokens": 3564,
       "latency_ms": 12271,
       "cost_usd": 0.00046,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2528,
+      "completion_tokens": 1036,
+      "reasoning_tokens": 897,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 7,
@@ -483,7 +604,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -501,12 +621,17 @@
       },
       "source": "model",
       "thought": "Gholdengo 18% vs their Gholdengo 93%. They likely Shadowball and KO me; Recover only helps if they Nasty Plot. Shadowball deals ~50-60% (SE) and may SpD drop—best damage. Last unknown: annihilape/volcarona/kingambit/rotomwash. Rocks up. If I survive, Recover next.",
-      "hidden_reasoning": "I'm at 18% vs their Gholdengo 93%. I'm likely slower or faster? Either. Shadowball from them likely KOs me. Best: Recover to survive? They may Shadowball and KO me (18%). Recover doesn't help if they attack. Shadowball mine does ~? Their SpD ~99-157; my SpA 183, -0. 80 BP SE: maybe ~50-60%. Not KO. Make It Rain resisted, weak. Best play: Shadowball and hope, or Recover if they set up Nasty Plot? Their Gholdengo likely Shadowballs. I'm probably dead either way; Shadowball is best damage. Actually if I'm faster, Shadowball then they KO me. Recover only if they Nasty Plot. Risky. Take Shadowball.",
       "note": "",
       "tokens": 2818,
       "latency_ms": 4941,
       "cost_usd": 0.000263483,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2553,
+      "completion_tokens": 265,
+      "reasoning_tokens": 168,
+      "finish_reason": "stop",
+      "upstream": "Wafer"
     },
     {
       "turn": 8,
@@ -519,12 +644,17 @@
       },
       "source": "model",
       "thought": "Plan: Opponent down to last 18% -2 Gholdengo. Scarf Shadow Ball outspeeds and KOs for win. Stay locked, don't switch to Kingambit and risk giving free turn.",
-      "hidden_reasoning": "Evaluating type matchup and KO chance to choose between continuing Shadow Ball or switching.Confirming opponent has no remaining Pokemon and that attacking secures the win.",
       "note": "",
       "tokens": 3450,
       "latency_ms": 13608,
       "cost_usd": 0.0004456,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2444,
+      "completion_tokens": 1006,
+      "reasoning_tokens": 896,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     }
   ]
 }

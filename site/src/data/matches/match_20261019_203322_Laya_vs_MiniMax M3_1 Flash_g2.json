@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c5",
   "date": "20261019",
+  "status": "rated",
+  "rules_hash": "2242ef916d73a99e8ae697fe891ddf632ce90d73a0c13af96ba21618d0dc3a4d",
+  "tags": [],
   "players": [
     {
       "config_id": "laya",
@@ -38,6 +41,33 @@
   "turns": 8,
   "duration_seconds": 34.23,
   "void_reason": null,
+  "seed": "sodium,ae329757abcbaa751e932499ffc532c3",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,ae329757abcbaa751e932499ffc532c3\"}",
+    ">player p1 {\"name\":\"Laya\",\"team\":\"Rotom||Leftovers|Levitate|DoubleTeam,Discharge,RisingVoltage,Charge|Quirky|32,,,32,2,|N|||50|]Torkoal||Delphoxite|WhiteSmoke|Flamethrower,FlameCharge,Fissure,FireSpin|Quirky|32,32,,,2,||||50|]Torterra||Victreebelite|Overgrow|Trailblaze,Bulldoze,EnergyBall,Growth|Quirky|32,32,,,2,||||50|]Scrafty||Scraftinite|Intimidate|Trailblaze,Fling,ZenHeadbutt,Encore|Quirky|32,32,,,2,||||50|]Sinistcha|SinistchaMasterpiece|Tyranitarite|Heatproof|EnergyBall,RagePowder,Poltergeist,LifeDew|Quirky|32,32,,,2,|N|||50|]Simisear||BrightPowder|Blaze|BlazeKick,FlameCharge,Flamethrower,Fling|Quirky|32,32,,,2,||||50|\"}",
+    ">player p2 {\"name\":\"MiniMax M3.1 Flash\",\"team\":\"Rotom|RotomWash|Magnet|Levitate|Thunderbolt,HydroPump,WillOWisp,VoltSwitch|Timid|,,,32,2,32|N|||50|]Gholdengo||ChoiceScarf|GoodasGold|MakeItRain,ShadowBall,FocusBlast,Trick|Timid|,,,32,2,32|N|||50|]Kingambit||Leftovers|Defiant|SwordsDance,FoulPlay,IronHead,SuckerPunch|Adamant|,32,,,2,32||||50|]Arcanine|ArcanineHisui|MuscleBand|Intimidate|FlareBlitz,ExtremeSpeed,WillOWisp,MorningSun|Jolly|,32,,,2,32||||50|]Annihilape||BlackBelt|VitalSpirit|BulkUp,DrainPunch,RageFist,ShadowPunch|Jolly|,32,,2,,32||||50|]Hatterene||TwistedSpoon|MagicBounce|TrickRoom,DazzlingGleam,Psychic,HealingWish|Timid|32,,,2,32,|F|||50|\"}",
+    ">p1 team 3, 2, 1",
+    ">p2 team 2, 3, 4",
+    ">p1 move trailblaze",
+    ">p2 move shadowball",
+    ">p1 move trailblaze",
+    ">p2 move shadowball",
+    ">p1 move trailblaze",
+    ">p2 move shadowball",
+    ">p1 switch 3",
+    ">p1 move risingvoltage",
+    ">p2 move shadowball",
+    ">p1 switch 2",
+    ">p1 move flamethrower",
+    ">p2 move shadowball",
+    ">p2 switch 3",
+    ">p1 move flamethrower",
+    ">p2 move willowisp",
+    ">p1 move flamethrower",
+    ">p2 move flareblitz",
+    ">p1 move flamethrower",
+    ">p2 move flareblitz"
+  ],
   "log": [
     "|init|battle",
     "|gametype|singles",
@@ -150,6 +180,7 @@
     "|",
     "|win|MiniMax M3.1 Flash"
   ],
+  "reasoning_traces": 10,
   "decisions": [
     {
       "turn": 0,
@@ -162,12 +193,17 @@
       },
       "source": "model",
       "thought": "Lead Gholdengo for its speed, special pressure, and Steel resistance to threats such as Torkoal; keep Kingambit and Arcanine-Hisui as physical backups. Avoid Rotom-Wash as it overlaps Gholdengo’s Electric coverage. Plan to scout and preserve Kingambit for the opponent’s slower Grass/Dark threats.",
-      "hidden_reasoning": "We need choose. Lead Gholdengo, then Kingambit, Arcanine perhaps. Opponent fire weakness and unusual Sinistcha. Gholdengo scarf outspeeds likely, but Torkoal weather. Rotom Wash as backup doesn't add redundancy, Gholdengo can exploit. Annihilape bulk vs? Hatterene. Best Gholdengo, Kingambit, Arcanine. Need scout.",
       "note": "",
       "tokens": 2177,
       "latency_ms": 2273,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1990,
+      "completion_tokens": 187,
+      "reasoning_tokens": 88,
+      "finish_reason": "stop",
+      "upstream": "Minimax"
     },
     {
       "turn": 0,
@@ -180,12 +216,16 @@
       },
       "source": "model",
       "thought": "Lead: 37% BRING: torterra, 23% BRING: torkoal, 15% BRING: rotom\nPick 2: 42% BRING: torkoal, 27% BRING: scrafty, 16% BRING: rotom\nPick 3: 39% BRING: rotom, 36% BRING: scrafty, 15% BRING: sinistchamasterpiece",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 5325,
       "latency_ms": 9761,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 5325,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -198,7 +238,6 @@
       },
       "source": "model",
       "thought": "56% MOVE: trailblaze, 14% MOVE: bulldoze, 11% SWITCH: rotom",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1852,
       "latency_ms": 108,
@@ -210,7 +249,12 @@
         "MOVE: growth": 0.1027,
         "SWITCH: torkoal": 0.0372,
         "SWITCH: rotom": 0.1093
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1852,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -223,12 +267,17 @@
       },
       "source": "model",
       "thought": "Lead Gholdengo and use Shadow Ball against Torterra for safe super-effective damage while retaining Choice Scarf. Torterra is the likely physical attacker, so preserve Kingambit and Arcanine-Hisui for it if it switches. Two opposing reserves remain; avoid overcommitting before scouting their moves.",
-      "hidden_reasoning": "We need choose. Gholdengo vs Torterra. Shadowball good, super effective, 80 BP safe accuracy. Make rain bad. Focus blast perhaps strong but accuracy. Trick could reveal item and steal, but Torterra unknown item; status immunity irrelevant. Choice scarf locks move. Shadowball likely. Need notes <=60.",
       "note": "",
       "tokens": 2239,
       "latency_ms": 2221,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2092,
+      "completion_tokens": 147,
+      "reasoning_tokens": 68,
+      "finish_reason": "stop",
+      "upstream": "Minimax"
     },
     {
       "turn": 2,
@@ -241,7 +290,6 @@
       },
       "source": "model",
       "thought": "74% MOVE: trailblaze, 11% MOVE: bulldoze, 6% MOVE: energyball",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1942,
       "latency_ms": 48,
@@ -253,7 +301,12 @@
         "MOVE: growth": 0.058,
         "SWITCH: torkoal": 0.0177,
         "SWITCH: rotom": 0.0177
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1942,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -266,12 +319,17 @@
       },
       "source": "model",
       "thought": "Choice Scarf locks Gholdengo into Shadow Ball, which is our only legal attacking action. Torterra is at 56% and already took a super-effective hit; another Shadow Ball should threaten the KO. Keep Kingambit and Arcanine-Hisui ready once we learn which two reserves join.",
-      "hidden_reasoning": "We need choose. Choice scarf locked shadow ball already, so can only shadowball. At 56%, another likely KO? 80 BP neutral? Ghost vs Grass super effective, Torterra defense high. First did 44%. second likely KO. Use.",
       "note": "",
       "tokens": 2280,
       "latency_ms": 2045,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2147,
+      "completion_tokens": 133,
+      "reasoning_tokens": 54,
+      "finish_reason": "stop",
+      "upstream": "Minimax"
     },
     {
       "turn": 3,
@@ -284,7 +342,6 @@
       },
       "source": "model",
       "thought": "63% MOVE: trailblaze, 10% MOVE: growth, 9% MOVE: bulldoze",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2002,
       "latency_ms": 47,
@@ -296,7 +353,12 @@
         "MOVE: growth": 0.0962,
         "SWITCH: torkoal": 0.028,
         "SWITCH: rotom": 0.0651
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2002,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -309,12 +371,17 @@
       },
       "source": "model",
       "thought": "Use Shadow Ball again to finish Torterra at 11%; stay locked into Choice Scarf and preserve both backups for the two undisclosed opponents. After this KO, reassess their leads and switch into the appropriate physical attacker.",
-      "hidden_reasoning": "We need KO likely. Shadowball. Notes under 60 words.",
       "note": "",
       "tokens": 2353,
       "latency_ms": 1454,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2275,
+      "completion_tokens": 78,
+      "reasoning_tokens": 16,
+      "finish_reason": "stop",
+      "upstream": "Minimax"
     },
     {
       "turn": 3,
@@ -327,7 +394,6 @@
       },
       "source": "model",
       "thought": "56% SWITCH: rotom, 44% SWITCH: torkoal",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1648,
       "latency_ms": 37,
@@ -335,7 +401,12 @@
       "probabilities": {
         "SWITCH: torkoal": 0.4417,
         "SWITCH: rotom": 0.5583
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1648,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -348,7 +419,6 @@
       },
       "source": "model",
       "thought": "50% MOVE: risingvoltage, 18% MOVE: discharge, 16% MOVE: charge",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1931,
       "latency_ms": 46,
@@ -359,7 +429,12 @@
         "MOVE: risingvoltage": 0.5013,
         "MOVE: charge": 0.1577,
         "SWITCH: torkoal": 0.0571
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1931,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -372,12 +447,17 @@
       },
       "source": "model",
       "thought": "Torterra is gone; Rotom is the active scout. Keep Gholdengo locked into Choice Scarf Shadow Ball, which is super-effective and can reveal Rotom’s move, speed, and item. Preserve full-health Kingambit and Arcanine-Hisui for the two remaining threats, especially Scrafty or Sinistcha.",
-      "hidden_reasoning": "We need choose. Gholdengo locked. Shadowball Rotom SE and scouts. Likely best attack. But Rotom possibly Scarf speed, can move first. Gholdengo frail-ish. Scouting necessary. Could switch Kingambit but what move unknown. Attack gains info and damage. Use Shadow Ball. Notes under 60.",
       "note": "",
       "tokens": 2494,
       "latency_ms": 2090,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2337,
+      "completion_tokens": 157,
+      "reasoning_tokens": 70,
+      "finish_reason": "stop",
+      "upstream": "Minimax"
     },
     {
       "turn": 4,
@@ -390,7 +470,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -408,7 +487,6 @@
       },
       "source": "model",
       "thought": "60% MOVE: flamethrower, 16% MOVE: flamecharge, 13% MOVE: fissure",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1956,
       "latency_ms": 46,
@@ -418,7 +496,12 @@
         "MOVE: flamecharge": 0.1591,
         "MOVE: fissure": 0.1259,
         "MOVE: firespin": 0.1146
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1956,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -431,12 +514,17 @@
       },
       "source": "model",
       "thought": "Torkoal is the final lead, with Scrafty and Sinistcha likely remaining. Gholdengo is locked into Choice Scarf Shadow Ball and outspeeds Torkoal; its high SpD should still allow repeated hits. Keep both healthy physical backups ready, especially against Scrafty’s Intimidate.",
-      "hidden_reasoning": "We need choose. Scarf locked, can shadowball. Torkoal likely sturdy, 4x shadowball? Ghost vs Fire neutral 2? Gholdengo steel/ghost, ghost vs fire 2x, fire vs steel .5 =&gt; 1x, special defense huge. Shadowball likely 2/3 kill. Could switch and lose scarf. Best attack. Remaining opponents likely scrafty/sinistcha since brought three, yes torterra rotom torkoal. Need manage Scrafty immunity? Shadowball super effective Scrafty, but scarf. Sinistcha also super. Continue.",
       "note": "",
       "tokens": 2669,
       "latency_ms": 2570,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2453,
+      "completion_tokens": 216,
+      "reasoning_tokens": 131,
+      "finish_reason": "stop",
+      "upstream": "Minimax"
     },
     {
       "turn": 5,
@@ -449,12 +537,17 @@
       },
       "source": "model",
       "thought": "Gholdengo is fainted, so switch to full-health Arcanine-Hisui. Its Intimidate can soften Scrafty if it appears, while Flare Blitz and superior speed should exploit Torkoal’s low Speed and 46% HP. Keep Kingambit for Scrafty or Sinistcha.",
-      "hidden_reasoning": "We need choose switch. Torkoal 46, Gholdengo dead. Arcanine physical risks fire, Kingambit resists steel but dark. Torkoal likely special. Arcanine better speed and intimidate, flare blitz. Need kill. Switch Arcanine. Notes under 60.",
       "note": "",
       "tokens": 2567,
       "latency_ms": 1767,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2415,
+      "completion_tokens": 152,
+      "reasoning_tokens": 65,
+      "finish_reason": "stop",
+      "upstream": "Minimax"
     },
     {
       "turn": 6,
@@ -467,7 +560,6 @@
       },
       "source": "model",
       "thought": "37% MOVE: flamethrower, 25% MOVE: flamecharge, 19% MOVE: fissure",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2188,
       "latency_ms": 55,
@@ -477,7 +569,12 @@
         "MOVE: flamecharge": 0.2522,
         "MOVE: fissure": 0.1904,
         "MOVE: firespin": 0.1904
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2188,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 6,
@@ -490,12 +587,17 @@
       },
       "source": "model",
       "thought": "Torkoal is weak to nothing useful and very slow, but resists Flare Blitz. Apply Will-O-Wisp to secure the KO through burn damage while weakening its Flamethrower. Save Kingambit for the two undisclosed threats, likely Scrafty and Sinistcha.",
-      "hidden_reasoning": "We need choose. Torkoal 46, flareblitz resisted and recoil, extreme priority normal neutral likely best 80. Could burn via willow then residual, but need KO. Extreme speed likely safe. Weather none morningsun heals 1/2 useless. Flare blaze 120 resisted, damage perhaps 45 due atk and band, could KO from 46 likely; Fire resist means ~35% of 120, attack 167 vs def 150-211, damage 40-55, not guaranteed and recoil. Extreme 80 neutral ~55%. Torkoal HP remaining maybe 80, extreme does ~55-65, leaves. Then flare potentially. Better willowisp burn 33% per turn, takes 1/16, then another. Opponent Flamethrower. Burn halves attack irrelevant. We can burn then likely Torkoal uses flamethrower, then flare blitz. But burn chip. Extreme now likely 60%, then flame. Need optimize. Torkoal physical def high, normal neutral. Flare resisted. Willow burn could secure, since Torkoal slow and Gholdengo did 54% from full with neutral special. Extreme from 170 atk vs defense likely 55%; 46 remains 45. Burn and chip. Burn may prevent Flamethrower. Choose willowisp. Accuracy 85. Since Torkoal potentially White Smoke doesn't prevent burn. Drought absent weather. Yes.",
       "note": "",
       "tokens": 3005,
       "latency_ms": 4815,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2625,
+      "completion_tokens": 380,
+      "reasoning_tokens": 304,
+      "finish_reason": "stop",
+      "upstream": "Minimax"
     },
     {
       "turn": 7,
@@ -508,7 +610,6 @@
       },
       "source": "model",
       "thought": "37% MOVE: flamethrower, 23% MOVE: firespin, 21% MOVE: flamecharge",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2252,
       "latency_ms": 56,
@@ -518,7 +619,12 @@
         "MOVE: flamecharge": 0.2088,
         "MOVE: fissure": 0.1931,
         "MOVE: firespin": 0.2258
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2252,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 7,
@@ -531,12 +637,17 @@
       },
       "source": "model",
       "thought": "Torkoal is at 46%, slow, and Revealed only Flamethrower. Flare Blitz is resisted, but Muscle Band damage should still KO while Arcanine can safely absorb the resisted hit. Will-O-Wisp only burned 15% last turn, so prioritize the immediate knockout. Keep Kingambit for Scrafty or Sinistcha.",
-      "hidden_reasoning": "We need choose. Burn 85%, then likely need attack. Flare blitz maybe guaranteed? At 46%, likely 120 power resisted, muscle band, damage perhaps 60-75%? Need calculate Tork def high. Flare Blitz likely not enough? In prior Ghold shadow did 54%. Flare physical perhaps around 40%. Will-o-wisp can burn and 85% likely. Burn halves attack, but already not relevant. We want KO eventually. Extreme Speed neutral 80 guaranteed-ish, likely 50-60% and could KO. Tork HP 84ish, Extreme Speed with band 88 BP, attack 167, defense likely 180: damage ~ (42*88*167/180)/50 +2 = 74%, maybe 60 after def. Could KO from 46? 88/50 base = 1.76, calc 73. So likely not. Flare 120 resisted, defense: 42*132*167/180/50=109 * .75*1.1=90, enough from 46. Recoil okay. Use flare blitz, likely KO.",
       "note": "",
       "tokens": 3027,
       "latency_ms": 3795,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2697,
+      "completion_tokens": 330,
+      "reasoning_tokens": 236,
+      "finish_reason": "stop",
+      "upstream": "Minimax"
     },
     {
       "turn": 8,
@@ -549,7 +660,6 @@
       },
       "source": "model",
       "thought": "29% MOVE: flamethrower, 25% MOVE: flamecharge, 23% MOVE: firespin",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2354,
       "latency_ms": 61,
@@ -559,7 +669,12 @@
         "MOVE: flamecharge": 0.2491,
         "MOVE: fissure": 0.2303,
         "MOVE: firespin": 0.234
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2354,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 8,
@@ -572,12 +687,17 @@
       },
       "source": "model",
       "thought": "Torkoal is at 24%, slow, and revealed only Flamethrower. Flare Blitz is resisted but should still KO with Muscle Band; recoil is safe at 128 HP. After removing it, keep Kingambit for the two undisclosed threats, likely Scrafty and Sinistcha.",
-      "hidden_reasoning": "We need choose KO likely flareblitz did enough previous 46 to24, another kills likely, recoil won't kill at 128. Or extreme speed neutral and faster; do it. Flare resistance 0.5 but 120 band 88? Attack 167, defense maybe ~200; damage perhaps 70. Current 42 HP, flare likely kill, recoil 29 leaving 99. Extreme speed BP80 neutral against fire? Fire resists normal? Both Fire resists? Fire is resistant to Fire, Bug, Grass, Ice, Steel; normal no, neutral. 80 likely perhaps 80 damage. Flare guaranteed likely. Since 42 HP, flare 1.1 maybe damage 80, kill. use flareblitz.",
       "note": "",
       "tokens": 3023,
       "latency_ms": 3636,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2788,
+      "completion_tokens": 235,
+      "reasoning_tokens": 153,
+      "finish_reason": "stop",
+      "upstream": "Minimax"
     }
   ]
 }

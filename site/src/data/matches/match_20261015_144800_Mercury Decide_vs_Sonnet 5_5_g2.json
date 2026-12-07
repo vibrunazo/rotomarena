@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c5",
   "date": "20261015",
+  "status": "rated",
+  "rules_hash": "2242ef916d73a99e8ae697fe891ddf632ce90d73a0c13af96ba21618d0dc3a4d",
+  "tags": [],
   "players": [
     {
       "config_id": "mercury_decide",
@@ -38,6 +41,25 @@
   "turns": 4,
   "duration_seconds": 46.2,
   "void_reason": null,
+  "seed": "sodium,e25fc70faa425e54adc95db8b6ee0789",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,e25fc70faa425e54adc95db8b6ee0789\"}",
+    ">player p1 {\"name\":\"Mercury Decide\",\"team\":\"Garchomp||Garchompite|RoughSkin|Earthquake,SwordsDance,DragonClaw,StoneEdge|Adamant|,32,,,2,32||||50|]Scizor||Scizorite|Technician|XScissor,KnockOff,BulletPunch,Uturn|Adamant|32,32,,,2,||||50|]Metagross||Metagrossite|LightMetal|MeteorMash,ZenHeadbutt,BulletPunch,StealthRock|Jolly|,32,,,2,32|N|||50|]Rotom|RotomWash|Leftovers|Levitate|Thunderbolt,HydroPump,VoltSwitch,WillOWisp|Timid|,,,32,2,32|N|||50|]Dragapult||LifeOrb|Infiltrator|DragonPulse,ShadowBall,PhantomForce,Uturn|Jolly|,,,32,2,32||||50|]Toxapex||ShedShell|Regenerator|ToxicSpikes,Recover,SludgeBomb,Toxic|Bold|32,,17,,17,||||50|\"}",
+    ">player p2 {\"name\":\"Sonnet 5.5\",\"team\":\"Kingambit||BlackGlasses|SupremeOverlord|SwordsDance,KowtowCleave,IronHead,SuckerPunch|Adamant|32,32,,,2,||||50|]Gholdengo||Leftovers|GoodasGold|MakeItRain,ShadowBall,NastyPlot,Recover|Modest|32,,,32,,2|N|||50|]Garchomp||Garchompite|RoughSkin|SwordsDance,Earthquake,DragonClaw,StoneEdge|Jolly|2,32,,,,32||||50|]Incineroar||SitrusBerry|Intimidate|FlareBlitz,DarkestLariat,PartingShot,FakeOut|Careful|32,16,,,18,||||50|]Corviknight||ShellBell|MirrorArmor|BraveBird,Roost,IronDefense,Uturn|Impish|32,2,32,,,||||50|]Dragapult||ChoiceScarf|Infiltrator|DracoMeteor,ShadowBall,Flamethrower,Uturn|Timid|,,,32,2,32||||50|\"}",
+    ">p1 team 5, 1, 3",
+    ">p2 team 3, 2, 1",
+    ">p1 move dragonpulse",
+    ">p2 move dragonclaw mega",
+    ">p1 switch 2",
+    ">p1 move dragonclaw mega",
+    ">p2 move dragonclaw",
+    ">p2 switch 3",
+    ">p1 move earthquake",
+    ">p2 move suckerpunch",
+    ">p1 switch 3",
+    ">p1 move stealthrock",
+    ">p2 move kowtowcleave"
+  ],
   "log": [
     "|init|battle",
     "|gametype|singles",
@@ -120,6 +142,7 @@
     "|",
     "|win|Claude Sonnet 5.5"
   ],
+  "reasoning_traces": 2,
   "decisions": [
     {
       "turn": 0,
@@ -132,12 +155,17 @@
       },
       "source": "model",
       "thought": "Plan: lead Garchomp (Mega available), with Gholdengo and Kingambit behind. Their team has Garchomp, Scizor, Metagross, Rotom-Wash, Dragapult and Toxapex. Gholdengo is good against Toxapex, Dragapult and Garchomp. Kingambit handles Rotom and Metagross-type matchups.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2822,
       "latency_ms": 2229,
       "cost_usd": 0.0058601,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2657,
+      "completion_tokens": 165,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 0,
@@ -150,12 +178,16 @@
       },
       "source": "model",
       "thought": "Lead: 43% BRING: dragapult, 23% BRING: metagross, 16% BRING: rotomwash\nPick 2: 33% BRING: garchomp, 29% BRING: metagross, 18% BRING: scizor\nPick 3: 44% BRING: metagross, 24% BRING: rotomwash, 18% BRING: scizor",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 5547,
       "latency_ms": 12365,
       "cost_usd": 0.00011093999999999999,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 5547,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -168,7 +200,6 @@
       },
       "source": "model",
       "thought": "96% MOVE: dragonpulse, 1% MOVE: phantomforce, 1% SWITCH: garchomp",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1950,
       "latency_ms": 639,
@@ -180,7 +211,12 @@
         "MOVE: uturn": 0.004424955603603796,
         "SWITCH: garchomp": 0.010614916674386413,
         "SWITCH: metagross": 0.009367631086339584
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1950,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -193,12 +229,17 @@
       },
       "source": "model",
       "thought": "Plan: Garchomp leads and Mega Evolves now. Gholdengo is good against Dragapult and Toxapex (Good as Gold blocks status). Kingambit handles Rotom and Metagross. Their Dragapult may outspeed me or have Dragon Darts, Shadow Ball or Phantom Force.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 3272,
       "latency_ms": 2624,
       "cost_usd": 0.0071841,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3124,
+      "completion_tokens": 148,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 1,
@@ -211,7 +252,6 @@
       },
       "source": "model",
       "thought": "59% SWITCH: garchomp, 41% SWITCH: metagross",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1612,
       "latency_ms": 545,
@@ -219,7 +259,12 @@
       "probabilities": {
         "SWITCH: garchomp": 0.5926665999540697,
         "SWITCH: metagross": 0.4073334000459302
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1612,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -232,7 +277,6 @@
       },
       "source": "model",
       "thought": "52% MOVE: dragonclaw [MEGA], 28% MOVE: earthquake [MEGA], 13% MOVE: dragonclaw",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2251,
       "latency_ms": 7155,
@@ -247,7 +291,12 @@
         "MOVE: stoneedge": 0.00032330624018094727,
         "MOVE: stoneedge [MEGA]": 0.00016256858691803775,
         "SWITCH: metagross": 0.002388927945831366
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2251,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -260,12 +309,17 @@
       },
       "source": "model",
       "thought": "Turn 2: Mega Garchomp is at 29 HP. It is faster or about equal in speed, so I use Dragon Claw to chip or KO their Garchomp. Gholdengo and Kingambit are both weak to Earthquake. Their Dragapult is dead (Life Orb, Dragon Pulse). Unseen: Scizor, Metagross, Rotom-Wash and Toxapex, one of which is still to come.",
-      "hidden_reasoning": "Our Garchomp is at 29 HP against the opposing Garchomp, which could outspeed us and whose Rough Skin would deal 23 damage on contact, leaving us just barely alive, but a Dragon Claw from a Mega Garchomp with 222 Attack would be super effective and almost certainly knock us out.\n\nSwitching options look mixed: Gholdengo takes Earthquake at 2x effectiveness and could lose 60-70% of its HP, while Kingambit resists Dragon but is doubly weak to Earthquake, so neither switch is clean. If we instead stay in and attack with Dragon Claw while outspeeding, we'd do heavy damage to Garchomp's roughly 183-215 HP pool but likely not secure the KO.\n\nSwitching Gholdengo in risks the EQ hit, plus possible Rough Skin chip damage. I'll just go with Dragon Claw here.\n\n",
       "note": "",
       "tokens": 4447,
       "latency_ms": 11323,
       "cost_usd": 0.0174711,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3316,
+      "completion_tokens": 1131,
+      "reasoning_tokens": 955,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 2,
@@ -278,12 +332,17 @@
       },
       "source": "model",
       "thought": "Garchomp (mega) is at 16% and has used Dragon Claw. It is probably faster than my Gholdengo or close. Gholdengo is Steel/Ghost, so Dragon Claw is resisted and Earthquake is super effective. Kingambit has Sucker Punch to finish it. Unseen: Scizor, Metagross, Rotom-Wash, Toxapex (one more comes).",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 3378,
       "latency_ms": 3226,
       "cost_usd": 0.0046342,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3211,
+      "completion_tokens": 167,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 3,
@@ -296,12 +355,17 @@
       },
       "source": "model",
       "thought": "Opponent Garchomp (mega, sandforce) is at 16%. Sucker Punch should finish it. Their remaining unseen Pokémon: Scizor, Metagross, Rotom-Wash, Toxapex (one comes). Gholdengo is in the back. Kingambit has 1 fainted ally, so its attacks get a 10% boost.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 3672,
       "latency_ms": 1838,
       "cost_usd": 0.0051177,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3520,
+      "completion_tokens": 152,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 3,
@@ -314,7 +378,6 @@
       },
       "source": "model",
       "thought": "72% MOVE: earthquake, 27% SWITCH: metagross, 1% MOVE: swordsdance",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2197,
       "latency_ms": 5702,
@@ -325,7 +388,12 @@
         "MOVE: dragonclaw": 0.00042657111210021533,
         "MOVE: stoneedge": 0.00045408258516510823,
         "SWITCH: metagross": 0.26653992548432903
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2197,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -338,7 +406,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -356,7 +423,6 @@
       },
       "source": "model",
       "thought": "53% MOVE: stealthrock, 42% MOVE: meteormash, 5% MOVE: bulletpunch",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2246,
       "latency_ms": 611,
@@ -366,7 +432,12 @@
         "MOVE: zenheadbutt": 0.0023187429487047623,
         "MOVE: bulletpunch": 0.049576910259377396,
         "MOVE: stealthrock": 0.5330019841540956
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2246,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -379,12 +450,17 @@
       },
       "source": "model",
       "thought": "Opponent's last Pokémon is Metagross; Dragapult and Garchomp are down. Kingambit is at full HP and has a 10% Supreme Overlord boost. Kowtow Cleave is super effective on Metagross and likely a KO even though Metagross is faster. Gholdengo is in reserve.",
-      "hidden_reasoning": "I'm assessing Metagross's likely moveset against Kingambit, noting Meteor Mash would be resisted by Steel/Dark typing while Earthquake would hit super effectively.\n\nCalculating damage, Kowtow Cleave looks like a near-guaranteed KO on Metagross at full power, while Sucker Punch, despite going first due to priority, might leave Metagross at low HP rather than securing the kill outright. Kingambit should likely survive an incoming Earthquake, so Kowtow Cleave seems like the safer, more reliable finishing move.\n\n",
       "note": "",
       "tokens": 4574,
       "latency_ms": 10383,
       "cost_usd": 0.0124011,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3700,
+      "completion_tokens": 874,
+      "reasoning_tokens": 737,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     }
   ]
 }

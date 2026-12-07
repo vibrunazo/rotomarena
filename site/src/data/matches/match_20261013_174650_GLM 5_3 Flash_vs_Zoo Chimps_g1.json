@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c5",
   "date": "20261013",
+  "status": "rated",
+  "rules_hash": "2242ef916d73a99e8ae697fe891ddf632ce90d73a0c13af96ba21618d0dc3a4d",
+  "tags": [],
   "players": [
     {
       "config_id": "glm_5_3_flash",
@@ -38,6 +41,26 @@
   "turns": 5,
   "duration_seconds": 50.57,
   "void_reason": null,
+  "seed": "sodium,0205d69e743ae6702df3768998902b7a",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,0205d69e743ae6702df3768998902b7a\"}",
+    ">player p1 {\"name\":\"GLM 5.3 Flash\",\"team\":\"Garchomp||LifeOrb|RoughSkin|SwordsDance,Earthquake,ScaleShot,FireFang|Jolly|,32,,,2,32||||50|]Dragapult||FocusSash|Infiltrator|DragonDarts,Uturn,WillOWisp,Thunderbolt|Jolly|,32,,2,,32||||50|]Kingambit||BlackGlasses|SupremeOverlord|SwordsDance,SuckerPunch,KowtowCleave,IronHead|Adamant|32,32,,,2,||||50|]Gholdengo||Leftovers|GoodasGold|NastyPlot,MakeItRain,ShadowBall,Recover|Timid|2,,,32,,32|N|||50|]Primarina||MysticWater|Torrent|CalmMind,Moonblast,SparklingAria,Protect|Modest|32,,,32,2,||||50|]Arcanine||LumBerry|Intimidate|FlareBlitz,ExtremeSpeed,WillOWisp,MorningSun|Jolly|32,32,,,,2||||50|\"}",
+    ">player p2 {\"name\":\"Zoo Chimps\",\"team\":\"Garchomp||LifeOrb|RoughSkin|SwordsDance,Earthquake,ScaleShot,FireFang|Jolly|,32,,,2,32||||50|]Dragapult||FocusSash|Infiltrator|DragonDarts,Uturn,WillOWisp,Thunderbolt|Jolly|,32,,2,,32||||50|]Kingambit||BlackGlasses|SupremeOverlord|SwordsDance,SuckerPunch,KowtowCleave,IronHead|Adamant|32,32,,,2,||||50|]Gholdengo||Leftovers|GoodasGold|NastyPlot,MakeItRain,ShadowBall,Recover|Timid|2,,,32,,32|N|||50|]Primarina||MysticWater|Torrent|CalmMind,Moonblast,SparklingAria,Protect|Modest|32,,,32,2,||||50|]Arcanine||LumBerry|Intimidate|FlareBlitz,ExtremeSpeed,WillOWisp,MorningSun|Jolly|32,32,,,,2||||50|\"}",
+    ">p1 team 1, 2, 3",
+    ">p2 team 5, 4, 2",
+    ">p1 move earthquake",
+    ">p2 move calmmind",
+    ">p1 move earthquake",
+    ">p2 switch 2",
+    ">p2 switch 3",
+    ">p1 move scaleshot",
+    ">p2 move thunderbolt",
+    ">p2 switch 2",
+    ">p1 move earthquake",
+    ">p2 move protect",
+    ">p1 move earthquake",
+    ">p2 move moonblast"
+  ],
   "log": [
     "|init|battle",
     "|gametype|singles",
@@ -124,6 +147,7 @@
     "|",
     "|win|GLM 5.3 Flash"
   ],
+  "reasoning_traces": 4,
   "decisions": [
     {
       "turn": 0,
@@ -136,7 +160,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -154,12 +177,17 @@
       },
       "source": "model",
       "thought": "Mirror match. Bring Garchomp lead (Life Orb, fast), Dragapult (sash, fastest), Kingambit (late-game cleaner). Gholdengo/Primarina left out—opponent may bring them; Garchomp EQ hits Gholdengo, Dragapult outspeeds most. Watch for their lead choice turn 1.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1949,
       "latency_ms": 2472,
       "cost_usd": 0.00015425,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1850,
+      "completion_tokens": 99,
+      "reasoning_tokens": 1,
+      "finish_reason": "stop",
+      "upstream": "InferenceNet"
     },
     {
       "turn": 1,
@@ -172,7 +200,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -190,12 +217,17 @@
       },
       "source": "model",
       "thought": "Mirror match. Their Primarina lead is slow; EQ is neutral on Water/Fairy. Chip it, then pivot to Dragapult vs their likely Gholdengo/Garchomp. Keep Kingambit for late game. Watch for their Garchomp outspeeding mine if max speed.",
-      "hidden_reasoning": "Primarina resists EQ? No—Primarina is Water/Fairy, Ground is neutral. EQ hits neutrally. Swords dance is risky but EQ chip is fine. Just EQ.",
       "note": "",
       "tokens": 2094,
       "latency_ms": 16088,
       "cost_usd": 0.00021624,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1978,
+      "completion_tokens": 116,
+      "reasoning_tokens": 40,
+      "finish_reason": "stop",
+      "upstream": "Near AI"
     },
     {
       "turn": 2,
@@ -208,7 +240,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -226,12 +257,17 @@
       },
       "source": "model",
       "thought": "Primarina at 24% with +1 CM; my EQ already did ~76%, so EQ should KO. Life Orb recoil fine. After KO, expect their Garchomp/Gholdengo in; keep Dragapult (sash) and Kingambit fresh. Their Garchomp may outspeed mine if max speed—consider Dragapult pivot later.",
-      "hidden_reasoning": "Primarina at 24%, +1 SpA/SpD. EQ again likely KOs (first EQ did ~76%? 24% left). Yes, EQ kills.",
       "note": "",
       "tokens": 2271,
       "latency_ms": 6736,
       "cost_usd": 0.0001415133,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2142,
+      "completion_tokens": 129,
+      "reasoning_tokens": 38,
+      "finish_reason": "stop",
+      "upstream": "OpenInference"
     },
     {
       "turn": 2,
@@ -244,7 +280,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -262,7 +297,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -280,12 +314,17 @@
       },
       "source": "model",
       "thought": "Their Dragapult may outspeed mine (145-213). Scaleshot is SE STAB, 2-5 hits should KO it. Primarina at 24% +1 CM is a later cleanup target—Kingambit's Sucker Punch/Kowtow can handle it. Keep Dragapult (sash) fresh for their Garchomp. Watch for their Dragapult's speed investment.",
-      "hidden_reasoning": "Their Dragapult likely faster. Scaleshot hits it hard (2-5 hits, SE). Garchomp at 147, Life Orb recoil. Scaleshot vs Dragapult: 25 BP x hits, SE 2x, STAB 1.5. Roughly 25*2*1.5=75 per hit before stats; Atk 182 vs Def ~95-139. Likely 2-3 hits KO. But risk of speed tie. Alternatively switch Dragapult in (sash) to threaten. Their Dragapult could hit mine with dragondarts. Scaleshot seems good—Dragon STAB SE. Do it.",
       "note": "",
       "tokens": 2680,
       "latency_ms": 11561,
       "cost_usd": 0.0002406618,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2444,
+      "completion_tokens": 236,
+      "reasoning_tokens": 135,
+      "finish_reason": "stop",
+      "upstream": "OpenInference"
     },
     {
       "turn": 3,
@@ -298,7 +337,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -316,7 +354,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -334,12 +371,17 @@
       },
       "source": "model",
       "thought": "Primarina at 24% with +1 CM; my EQ already did ~76% and SpD boost doesn't affect physical EQ. EQ KOs it. Then expect their Garchomp (may outspeed mine) — keep Dragapult sash ready to pivot, Kingambit for late game. Garchomp at 129 HP, Life Orb recoil adds up.",
-      "hidden_reasoning": "Primarina at 24% with +1 SpA/SpD. EQ did ~76% first turn (before CM). Now +1 SpD reduces... EQ is physical, SpD doesn't matter. EQ should KO again. But it's faster? No, I'm faster. EQ KO.",
       "note": "",
       "tokens": 2727,
       "latency_ms": 8422,
       "cost_usd": 0.0001703277,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2569,
+      "completion_tokens": 158,
+      "reasoning_tokens": 63,
+      "finish_reason": "stop",
+      "upstream": "OpenInference"
     },
     {
       "turn": 5,
@@ -352,7 +394,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -370,12 +411,17 @@
       },
       "source": "model",
       "thought": "Primarina at 24% with +1 CM; my EQ did ~76% before, EQ KOs it. Then their Garchomp comes in — mine is at 129 HP with +1 Spe, may be outsped if theirs is max speed. Keep Dragapult sash and Kingambit fresh for cleanup. Life Orb recoil adding up.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2720,
       "latency_ms": 5246,
       "cost_usd": 0.0001139823,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2628,
+      "completion_tokens": 92,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop",
+      "upstream": "OpenInference"
     }
   ]
 }

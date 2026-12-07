@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c4",
   "date": "20261011",
+  "status": "rated",
+  "rules_hash": "f1ab5184c951f5d1e6d57678759a2bcbf5042de84ec6f4d987884946310d407d",
+  "tags": [],
   "players": [
     {
       "config_id": "muse_spark_1_3",
@@ -147,6 +150,7 @@
     "|win|Muse Spark 1.3",
     "|deinit"
   ],
+  "reasoning_traces": 9,
   "decisions": [
     {
       "turn": 0,
@@ -159,12 +163,16 @@
       },
       "source": "model",
       "thought": "Lead: 51% BRING: dragapult, 17% BRING: metagross, 13% BRING: rotomwash\nPick 2: 34% BRING: garchomp, 30% BRING: metagross, 20% BRING: rotomwash\nPick 3: 52% BRING: metagross, 22% BRING: rotomwash, 17% BRING: scizor",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 5611,
       "latency_ms": 1947,
       "cost_usd": 0.00011221999999999998,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 5611,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 0,
@@ -177,12 +185,17 @@
       },
       "source": "model",
       "thought": "Opponent has fast Dragapult and bulky Rotom-Wash/Toxapex plus two Steels. Incineroar lead gives safe Intimidate, Fake Out, and Taunt pivot, Gholdengo walls Toxapex, Dragonite gives Ice Punch and ExtremeSpeed for speed control.",
-      "hidden_reasoning": "Analyzing Pokémon battle rules and legal action format while keeping reasoning concise and within word limit.Selecting three Pokémon from the team list under the bring-order and lead constraints.Evaluating type matchups and mega evolution limits to finalize the three-Pokémon selection.Resolving type interactions and speed tiers to address Rotom Wash and Dragapult threats.Evaluating Dragonite versus Garchomp and Primarina as the third slot to cover Ground immunity and priority.",
       "note": "",
       "tokens": 5509,
       "latency_ms": 43201,
       "cost_usd": 0.0009306,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1712,
+      "completion_tokens": 3797,
+      "reasoning_tokens": 3590,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 1,
@@ -195,7 +208,6 @@
       },
       "source": "model",
       "thought": "95% MOVE: dracometeor, 2% SWITCH: garchomp, 2% SWITCH: metagross",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1369,
       "latency_ms": 529,
@@ -207,7 +219,12 @@
         "MOVE: uturn": 0.00821257465623921,
         "SWITCH: garchomp": 0.022324087130440567,
         "SWITCH: metagross": 0.017386020683691238
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1369,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -220,12 +237,17 @@
       },
       "source": "model",
       "thought": "Incineroar is slower and Fake Out fails vs Ghost, while Flare Blitz is resisted by Dragon. This is a bad matchup to stay in. Parting Shot weakens Dragapult and pivots to keep momentum.",
-      "hidden_reasoning": "Evaluating Incineroar versus Dragapult type matchups and move effectiveness for turn one.Assessing Dragapult speed and common moves against Incineroar's Intimidate and Parting Shot.",
       "note": "",
       "tokens": 2761,
       "latency_ms": 20402,
       "cost_usd": 0.0004164,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1358,
+      "completion_tokens": 1403,
+      "reasoning_tokens": 1280,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 1,
@@ -238,12 +260,17 @@
       },
       "source": "model",
       "thought": "Parting Shot forces us out, and Gholdengo is a bad matchup to switch into if debuffed Dragapult stays and clicks Ghost STAB. Dragonite's Multiscale lets it scout safely, and its speed plus Ice Punch threatens Garchomp.",
-      "hidden_reasoning": "Evaluating turn decision for Pokémon Champions singles by applying speed, knockout, and matchup constraints to select one legal action.Validating the chosen action against the legal action set and battle state constraints.Evaluating Gholdengo versus Dragonite against the opponent's likely switch and Dragapult's debuffed state.Comparing Ghost-type vulnerability against Dragapult's STAB versus Multiscale survivability and Ice Punch coverage for the likely switch.",
       "note": "",
       "tokens": 3922,
       "latency_ms": 31974,
       "cost_usd": 0.00059035,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1328,
+      "completion_tokens": 2594,
+      "reasoning_tokens": 2412,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 2,
@@ -256,7 +283,6 @@
       },
       "source": "model",
       "thought": "43% SWITCH: garchomp, 38% SWITCH: metagross, 10% MOVE: dracometeor",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1686,
       "latency_ms": 548,
@@ -268,7 +294,12 @@
         "MOVE: uturn": 0.007802176002098423,
         "SWITCH: garchomp": 0.425984426728865,
         "SWITCH: metagross": 0.37592993713749795
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1686,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -281,12 +312,17 @@
       },
       "source": "model",
       "thought": "Dragapult is at -3 SpA after Draco plus Parting Shot so it can't threaten Multiscale Dragonite and will likely switch. This is a free setup turn. Mega Dragon Dance gives Attack and Speed to outrun Pult and pressure Garchomp and Steels.",
-      "hidden_reasoning": "Evaluating Dragonite's move options against a debuffed Dragapult while accounting for speed and Ghost-type immunity.Assessing Mega Evolution timing and ability changes against the debuffed Dragapult.Evaluating Mega Dragon Dance versus coverage moves against likely switch-ins and ability tradeoffs.",
       "note": "",
       "tokens": 3362,
       "latency_ms": 24214,
       "cost_usd": 0.0005124,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1600,
+      "completion_tokens": 1762,
+      "reasoning_tokens": 1607,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 3,
@@ -299,7 +335,6 @@
       },
       "source": "model",
       "thought": "36% MOVE: swordsdance [MEGA], 22% MOVE: stoneedge [MEGA], 19% SWITCH: metagross",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1949,
       "latency_ms": 561,
@@ -315,7 +350,12 @@
         "MOVE: stoneedge [MEGA]": 0.21644005146019413,
         "SWITCH: dragapult": 0.006957454053614286,
         "SWITCH: metagross": 0.19100767500887175
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1949,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -328,12 +368,17 @@
       },
       "source": "model",
       "thought": "We are +1 Speed and move first, and +1 Ice Punch is 4x super effective on Garchomp for a likely knockout. Multiscale protects us if they survive or have priority.",
-      "hidden_reasoning": "Calculating damage and turn order to choose between attacking Garchomp now or switching to Dragapult.Confirming Ice Punch OHKO on Garchomp and weighing switch risk versus other bench threats.",
       "note": "",
       "tokens": 2471,
       "latency_ms": 11334,
       "cost_usd": 0.0003388,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1554,
+      "completion_tokens": 917,
+      "reasoning_tokens": 802,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 3,
@@ -346,7 +391,6 @@
       },
       "source": "model",
       "thought": "94% SWITCH: metagross, 6% SWITCH: dragapult",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1347,
       "latency_ms": 513,
@@ -354,7 +398,12 @@
       "probabilities": {
         "SWITCH: dragapult": 0.0600866447038573,
         "SWITCH: metagross": 0.9399133552961428
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1347,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -367,7 +416,6 @@
       },
       "source": "model",
       "thought": "42% MOVE: stealthrock, 37% MOVE: bulletpunch, 10% SWITCH: dragapult",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1456,
       "latency_ms": 533,
@@ -378,7 +426,12 @@
         "MOVE: bulletpunch": 0.3664468218473173,
         "MOVE: stealthrock": 0.415238624557391,
         "SWITCH: dragapult": 0.10498877225342791
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1456,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -391,12 +444,17 @@
       },
       "source": "model",
       "thought": "We outspeed Metagross at +1 and Earthquake is super effective for a likely knockout. Multiscale at full HP protects us from being KOed first. No reason to switch out of a winning setup.",
-      "hidden_reasoning": "Evaluating Dragonite vs Metagross matchup and Mega evolution state to choose the best move.Assessing speed tiers and stat resets on switch to confirm Earthquake is the safest immediate move.",
       "note": "",
       "tokens": 2561,
       "latency_ms": 13755,
       "cost_usd": 0.00028885,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1621,
+      "completion_tokens": 940,
+      "reasoning_tokens": 827,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 5,
@@ -409,7 +467,6 @@
       },
       "source": "model",
       "thought": "100% SWITCH: dragapult, 0% MOVE: bulletpunch, 0% MOVE: stealthrock",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1364,
       "latency_ms": 522,
@@ -420,7 +477,12 @@
         "MOVE: bulletpunch": 0.0015004069828185747,
         "MOVE: stealthrock": 0.0003347862100025979,
         "SWITCH: dragapult": 0.9979831844754647
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1364,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -433,12 +495,17 @@
       },
       "source": "model",
       "thought": "Metagross at 8% is a guaranteed knockout, but it could use Bullet Punch priority to break Multiscale before Dragapult revenge kills.\nExtremeSpeed has +2 priority to knock it out first and keep Multiscale intact for Dragapult's Draco Meteor.",
-      "hidden_reasoning": "Evaluating turn options by comparing Dragonite’s +1 speed against Dragapult and confirming ExtremeSpeed KOes Metagross while preserving priority.Assessing switch-in risk by contrasting ExtremeSpeed’s priority immunity with Earthquake’s coverage on Dragapult.Evaluating ExtremeSpeed versus Earthquake to preserve Multiscale against a likely Bullet Punch break.",
       "note": "",
       "tokens": 3263,
       "latency_ms": 22771,
       "cost_usd": 0.0004976,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1550,
+      "completion_tokens": 1713,
+      "reasoning_tokens": 1556,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 6,
@@ -451,7 +518,6 @@
       },
       "source": "model",
       "thought": "91% MOVE: dracometeor, 4% MOVE: shadowball, 4% MOVE: phantomforce",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1438,
       "latency_ms": 539,
@@ -462,7 +528,12 @@
         "MOVE: phantomforce": 0.03546229411154011,
         "MOVE: uturn": 0.009544549253279059,
         "SWITCH: metagross": 0.00022446628364877842
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1438,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 6,
@@ -475,12 +546,17 @@
       },
       "source": "model",
       "thought": "Dragonite is faster than Dragapult and at +1 Attack, so super-effective Ice Punch should knockout before it moves.",
-      "hidden_reasoning": "Evaluating the turn action by weighing speed, likely knockout, and bad matchup against legal moves and switches.Calculating damage and speed to confirm ice punch as the safe kill versus dragondance setup.",
       "note": "",
       "tokens": 2991,
       "latency_ms": 19257,
       "cost_usd": 0.000390794,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1587,
+      "completion_tokens": 1404,
+      "reasoning_tokens": 1305,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 6,
@@ -493,14 +569,18 @@
       },
       "source": "model",
       "thought": "100% SWITCH: metagross",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
       "cost_usd": 0.0,
       "probabilities": {
         "SWITCH: metagross": 1.0
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 7,
@@ -513,7 +593,6 @@
       },
       "source": "model",
       "thought": "93% MOVE: bulletpunch, 3% MOVE: meteormash, 2% MOVE: stealthrock",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1326,
       "latency_ms": 541,
@@ -523,7 +602,12 @@
         "MOVE: zenheadbutt": 0.01925976399085389,
         "MOVE: bulletpunch": 0.9279874182712171,
         "MOVE: stealthrock": 0.024730026483663726
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1326,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 7,
@@ -536,12 +620,17 @@
       },
       "source": "model",
       "thought": "We move first with +1 Speed and Earthquake is super effective on Metagross. At 8% HP this is a guaranteed knockout to win the game.",
-      "hidden_reasoning": "Calculating a guaranteed KO on the last opponent Pokémon with a priority move given speed and HP advantage.Comparing priority interactions and Multiscale bulk to confirm Earthquake guarantees the KO.",
       "note": "",
       "tokens": 2333,
       "latency_ms": 11514,
       "cost_usd": 0.0003143,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1523,
+      "completion_tokens": 810,
+      "reasoning_tokens": 710,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     }
   ]
 }

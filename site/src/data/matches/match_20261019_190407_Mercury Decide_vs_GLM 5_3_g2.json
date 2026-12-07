@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c5",
   "date": "20261019",
+  "status": "rated",
+  "rules_hash": "2242ef916d73a99e8ae697fe891ddf632ce90d73a0c13af96ba21618d0dc3a4d",
+  "tags": [],
   "players": [
     {
       "config_id": "mercury_decide",
@@ -38,6 +41,29 @@
   "turns": 6,
   "duration_seconds": 22.77,
   "void_reason": null,
+  "seed": "sodium,edaae01dfd94a6b5a73bdcbac250a217",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,edaae01dfd94a6b5a73bdcbac250a217\"}",
+    ">player p1 {\"name\":\"Mercury Decide\",\"team\":\"Garchomp||Garchompite|RoughSkin|Earthquake,SwordsDance,DragonClaw,StoneEdge|Adamant|,32,,,2,32||||50|]Scizor||Scizorite|Technician|XScissor,KnockOff,BulletPunch,Uturn|Adamant|32,32,,,2,||||50|]Metagross||Metagrossite|LightMetal|MeteorMash,ZenHeadbutt,BulletPunch,StealthRock|Jolly|,32,,,2,32|N|||50|]Rotom|RotomWash|Leftovers|Levitate|Thunderbolt,HydroPump,VoltSwitch,WillOWisp|Timid|,,,32,2,32|N|||50|]Dragapult||LifeOrb|Infiltrator|DragonPulse,ShadowBall,PhantomForce,Uturn|Jolly|,,,32,2,32||||50|]Toxapex||ShedShell|Regenerator|ToxicSpikes,Recover,SludgeBomb,Toxic|Bold|32,,17,,17,||||50|\"}",
+    ">player p2 {\"name\":\"GLM 5.3\",\"team\":\"Garchomp||YacheBerry|RoughSkin|SwordsDance,Earthquake,DragonClaw,StoneEdge|Jolly|,32,,,,32||||50|]Dragonite||LumBerry|Multiscale|DragonDance,ExtremeSpeed,Earthquake,FirePunch|Adamant|,32,,,,32||||50|]Gholdengo||Leftovers|GoodasGold|NastyPlot,ShadowBall,MakeItRain,Recover|Timid|32,,,32,,|N|||50|]Rotom|RotomWash|SitrusBerry|Levitate|VoltSwitch,HydroPump,WillOWisp,Protect|Bold|32,,32,,2,|N|||50|]Gyarados||WacanBerry|Intimidate|DragonDance,Waterfall,Bounce,Earthquake|Jolly|,32,,,,32||||50|]Clefable||TwistedSpoon|Unaware|CalmMind,Moonblast,Moonlight,ThunderWave|Calm|32,,2,,32,||||50|\"}",
+    ">p1 team 5, 1, 3",
+    ">p2 team 1, 3, 2",
+    ">p1 move dragonpulse",
+    ">p2 move dragonclaw",
+    ">p2 switch 3",
+    ">p1 move dragonpulse",
+    ">p2 move dragondance",
+    ">p1 move dragonpulse",
+    ">p2 switch 2",
+    ">p1 move shadowball",
+    ">p2 move shadowball",
+    ">p1 switch 3",
+    ">p1 move zenheadbutt mega",
+    ">p2 move recover",
+    ">p2 switch 2",
+    ">p1 move meteormash",
+    ">p2 move earthquake"
+  ],
   "log": [
     "|init|battle",
     "|gametype|singles",
@@ -135,6 +161,7 @@
     "|",
     "|win|Mercury Decide"
   ],
+  "reasoning_traces": 8,
   "decisions": [
     {
       "turn": 0,
@@ -147,12 +174,17 @@
       },
       "source": "model",
       "thought": "Opp likely brings Garchomp, Dragapult, Scizor/Metagross. My Garchomp lead (Yache, 169 Spe) beats their Garchomp and threatens Metagross/Scizor with EQ. Gholdengo walls Scizor/Metagross/Toxapex; watch Dragapult Shadow Ball. Dragonite in back for Dragapult (Extreme Speed) and late-game sweep.",
-      "hidden_reasoning": "Opponent likely brings Garchomp, Dragapult, Scizor/Metagross. I bring Garchomp (lead), Gholdengo, Dragonite. Gholdengo handles Scizor/Metagross? Actually Gholdengo weak to Ghost/Dark—Dragapult. Dragonite handles Dragapult? Dragapult faster. Bring Garchomp lead with Yache, Gholdengo, Dragonite.",
       "note": "",
       "tokens": 1997,
       "latency_ms": 2264,
       "cost_usd": 0.000596779,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1801,
+      "completion_tokens": 196,
+      "reasoning_tokens": 103,
+      "finish_reason": "stop",
+      "upstream": "Wafer"
     },
     {
       "turn": 0,
@@ -165,12 +197,16 @@
       },
       "source": "model",
       "thought": "Lead: 60% BRING: dragapult, 12% BRING: metagross, 10% BRING: scizor\nPick 2: 31% BRING: garchomp, 27% BRING: scizor, 27% BRING: metagross\nPick 3: 48% BRING: metagross, 29% BRING: scizor, 14% BRING: rotomwash",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 5546,
       "latency_ms": 2758,
       "cost_usd": 0.00011092,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 5546,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -183,7 +219,6 @@
       },
       "source": "model",
       "thought": "96% MOVE: dragonpulse, 1% MOVE: phantomforce, 1% SWITCH: garchomp",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1908,
       "latency_ms": 1010,
@@ -195,7 +230,12 @@
         "MOVE: uturn": 0.003915053097099586,
         "SWITCH: garchomp": 0.012059212514094869,
         "SWITCH: metagross": 0.008288167471599328
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1908,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -208,12 +248,17 @@
       },
       "source": "model",
       "thought": "Lead matchup: my Garchomp vs Dragapult. Dragon Claw is super effective and likely 2HKOs. Dragapult may outspeed (145-213 vs my 169). If it's special with Draco Meteor, I take ~50% and can retaliate with Dragon Claw or Extreme Speed via Dragonite later. Keep Yache in mind for Ice coverage. Plan: chip Dragapult, then bring Gholdengo for Scizor/Metagross.",
-      "hidden_reasoning": "Dragon Claw is the play; Dragapult may outspeed though. Dragon Claw does ~60%+. If it's faster and specs, it could hurt. Still Dragon Claw is best.",
       "note": "",
       "tokens": 2074,
       "latency_ms": 2239,
       "cost_usd": 0.0012682,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1924,
+      "completion_tokens": 150,
+      "reasoning_tokens": 37,
+      "finish_reason": "stop",
+      "upstream": "Inceptron"
     },
     {
       "turn": 1,
@@ -226,12 +271,17 @@
       },
       "source": "model",
       "thought": "Garchomp fainted to crit Dragon Pulse (Dragapult special, Life Orb, ~90%). Dragonite in: Multiscale tanks one hit, Extreme Speed priority chips Dragapult. Plan: DD or ESpeed; watch for their likely Garchomp/Scizor backline. Gholdengo saved for Scizor/Metagross.",
-      "hidden_reasoning": "Dragonite: Extreme Speed priority, Multiscale intact. Bring Dragonite.",
       "note": "",
       "tokens": 2030,
       "latency_ms": 1379,
       "cost_usd": 0.00120745,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1923,
+      "completion_tokens": 107,
+      "reasoning_tokens": 16,
+      "finish_reason": "stop",
+      "upstream": "Inceptron"
     },
     {
       "turn": 2,
@@ -244,7 +294,6 @@
       },
       "source": "model",
       "thought": "96% MOVE: dragonpulse, 1% SWITCH: metagross, 1% MOVE: phantomforce",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2059,
       "latency_ms": 631,
@@ -256,7 +305,12 @@
         "MOVE: uturn": 0.0006047844662087498,
         "SWITCH: garchomp": 0.008348792030359674,
         "SWITCH: metagross": 0.013764831005105704
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2059,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -269,12 +323,17 @@
       },
       "source": "model",
       "thought": "Dragonite at full HP, Multiscale active. Dragapult (LO, special Dragon Pulse) outspeeds but Multiscale halves damage. Plan: Dragon Dance now (tank one hit), then ESpeed priority KO next turn. If they switch to Scizor/Metagross, Fire Punch/EQ. Gholdengo saved for steels.",
-      "hidden_reasoning": "Dragapult outspeeds; Multiscale halves damage. DD up then ESpeed. Dragapult likely Dragon Pulse again — Multiscale halves, ~40%? Then DD boosts. Do DD.",
       "note": "",
       "tokens": 2231,
       "latency_ms": 1988,
       "cost_usd": 0.0013401,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2098,
+      "completion_tokens": 133,
+      "reasoning_tokens": 41,
+      "finish_reason": "stop",
+      "upstream": "Inceptron"
     },
     {
       "turn": 3,
@@ -287,7 +346,6 @@
       },
       "source": "model",
       "thought": "98% MOVE: dragonpulse, 1% SWITCH: metagross, 0% MOVE: phantomforce",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2167,
       "latency_ms": 565,
@@ -299,7 +357,12 @@
         "MOVE: uturn": 0.000510444759399192,
         "SWITCH: garchomp": 0.0035431889109502892,
         "SWITCH: metagross": 0.005841730923592564
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2167,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -312,12 +375,17 @@
       },
       "source": "model",
       "thought": "Dragonite at 53%, Multiscale broken; +1 ESpeed likely won't KO Dragapult (80%), and another Dragon Pulse KOs Dragonite. Switch to Gholdengo: resists nothing special but tanks Dragon Pulse neutrally, can Recover, and threatens Shadow Ball (Dragapult weak to Ghost). Watch for opposing Shadow Ball/U-turn; their backline likely Garchomp + Scizor/Metagross.",
-      "hidden_reasoning": "Dragonite at 88/166, Multiscale broken. Dragapult at 80%. ESpeed +1 Atk: 204*1.5=306 Atk, ESpeed 80 BP... Dragapult LO special. ESpeed damage: roughly 306*80/... estimate ~45-55%? Dragapult HP ~163-195, at 80% ≈ 130-156. ESpeed likely ~40-50% → not KO. Dragon Pulse again would KO Dragonite (88 HP, ~78 damage last time at full multiscale... actually 88 damage taken at full HP with multiscale, so without it ~176 → KO). So Dragonite dies to another Dragon Pulse unless ESpeed KOs. Better: ESpeed now to chip; if not KO, we lose Dragonite. Alternatively switch to Gholdengo — resists Dragon Pulse (immune? No, Ghost/Steel: Dragon neutral). Gholdengo takes Dragon Pulse neutrally, ~fine, and can Recover. But Dragapult may have Shadow Ball/U-turn. Gholdengo walls Dragon Pulse, threatens Shadow Ball back (Dragapult weak to Ghost). Switch to Gholdengo seems safest.\n\nActually ESpeed at +1: 306 Atk vs Def 85-139, 80 BP, neutral. Damage ≈ ((306*80)/... rough: 42*306*80/(139*... )). Estimate: ~35-45% of max. Dragapult at 80% → likely survives with ~35-45%. Then Dragonite faints. So switch Gholdengo.",
       "note": "",
       "tokens": 2704,
       "latency_ms": 3985,
       "cost_usd": 0.00145524,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2268,
+      "completion_tokens": 436,
+      "reasoning_tokens": 327,
+      "finish_reason": "stop",
+      "upstream": "Inceptron"
     },
     {
       "turn": 4,
@@ -330,7 +398,6 @@
       },
       "source": "model",
       "thought": "79% MOVE: shadowball, 20% MOVE: phantomforce, 1% SWITCH: metagross",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2325,
       "latency_ms": 679,
@@ -342,7 +409,12 @@
         "MOVE: uturn": 0.0005246774915628422,
         "SWITCH: garchomp": 0.0012586358718107327,
         "SWITCH: metagross": 0.011941604665905044
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2325,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -355,12 +427,17 @@
       },
       "source": "model",
       "thought": "Gholdengo tanks Dragon Pulse (took ~22 with LO recoil on them). Shadow Ball is super effective vs Dragapult; two hits likely KO (they're at 70%, LO draining ~10%/turn). Their backline: likely Scizor/Metagross steels—save Make It Rain for them. Dragonite at 53% saved for late. Plan: Shadow Ball now; Recover when low; beware Cursed Body disabling.",
-      "hidden_reasoning": "Shadow Ball pressure; Nasty Plot risky if they stay. Shadow Ball 2HKOs Dragapult likely. Just attack.",
       "note": "",
       "tokens": 2465,
       "latency_ms": 1939,
       "cost_usd": 0.00106709,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2331,
+      "completion_tokens": 134,
+      "reasoning_tokens": 25,
+      "finish_reason": "stop",
+      "upstream": "Inceptron"
     },
     {
       "turn": 4,
@@ -373,7 +450,6 @@
       },
       "source": "model",
       "thought": "53% SWITCH: metagross, 47% SWITCH: garchomp",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2070,
       "latency_ms": 592,
@@ -381,7 +457,12 @@
       "probabilities": {
         "SWITCH: garchomp": 0.46879062662624377,
         "SWITCH: metagross": 0.5312093733737563
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2070,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -394,7 +475,6 @@
       },
       "source": "model",
       "thought": "24% MOVE: zenheadbutt [MEGA], 18% MOVE: bulletpunch [MEGA], 16% MOVE: zenheadbutt",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2661,
       "latency_ms": 982,
@@ -409,7 +489,12 @@
         "MOVE: stealthrock": 0.028145967819917187,
         "MOVE: stealthrock [MEGA]": 0.040952141534099686,
         "SWITCH: garchomp": 0.08669568430801362
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2661,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -422,12 +507,17 @@
       },
       "source": "model",
       "thought": "Gholdengo at 10% vs full Metagross (unknown moves, likely physical: Zen Headbutt, EQ, Ice/Bullet Punch). Shadow Ball is SE but needs ~3 hits; can't afford to stay at 10%. Plan: Recover now to ~50%, then Shadow Ball repeatedly; Leftovers stack. Dragonite (53%, Multiscale broken) saved for their last mon (likely Scizor/Garchomp/Rotom-W). Beware Bullet Punch priority vs Gholdengo.",
-      "hidden_reasoning": "Gholdengo at 10%, Metagross likely faster or could KO. Recover to 50%, but Metagross hits hard (Zen Headbutt/EQ—EQ hits Gholdengo neutrally? Gholdengo is Steel/Ghost, EQ neutral). Shadow Ball is SE vs Metagross. At 20/194, one hit likely KOs. Recover first? Metagross could KO anyway. Better: Recover to survive, or Shadow Ball to damage. Metagross 100% HP, Shadow Ball ~35-40% — need 3 hits. Risky. Switch to Dragonite to preserve Gholdengo? Dragonite at 53%, Multiscale broken; Metagross likely has Ice Punch/Zen Headbutt. Hmm.\n\nI think Recover: heal to ~117/194, tank a hit, then Shadow Ball spam. But Metagross attack could do ~60-70%. Alternatively Shadow Ball now while they might set up. Recover seems safest to keep Gholdengo alive as steel-check.",
       "note": "",
       "tokens": 2834,
       "latency_ms": 3577,
       "cost_usd": 0.00141636,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2500,
+      "completion_tokens": 334,
+      "reasoning_tokens": 212,
+      "finish_reason": "stop",
+      "upstream": "Inceptron"
     },
     {
       "turn": 5,
@@ -440,7 +530,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -458,7 +547,6 @@
       },
       "source": "model",
       "thought": "93% MOVE: meteormash, 3% SWITCH: garchomp, 2% MOVE: zenheadbutt",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2432,
       "latency_ms": 612,
@@ -469,7 +557,12 @@
         "MOVE: bulletpunch": 0.005869759126145603,
         "MOVE: stealthrock": 0.016984711200680097,
         "SWITCH: garchomp": 0.028003047956812292
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2432,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 6,
@@ -482,12 +575,17 @@
       },
       "source": "model",
       "thought": "Dragonite (53%, Multiscale broken, +1 Atk/+1 Spe from Turn 2) vs full Mega Metagross. EQ is SE and at +1 should 2HKO; Fire Punch also SE but weaker. Metagross may outspeed (117-178) and could carry Ice Punch/Ice Punch coverage—risky. Plan: EQ now; if it survives and I do too, EQ again. Their last mon is from Garchomp/Scizor/Rotom-W/Toxapex; save ESpeed for priority needs.",
-      "hidden_reasoning": "Dragonite 53% vs Mega Metagross. EQ is SE, likely 2HKOs? Mega Gross bulky. Metagross may outspeed and Zen Headbutt did ~39 to Gholdengo... vs Dragonite neutral. EQ from 204 Atk vs Mega Gross: ~60-70%? Two EQs likely KO. But Metagross could KO Dragonite first? Zen Headbutt neutral on Dragonite ~40%? Metagross might have Ice Punch (SE on Dragonite). Safer: EQ now.",
       "note": "",
       "tokens": 2817,
       "latency_ms": 2874,
       "cost_usd": 0.00128485,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2571,
+      "completion_tokens": 246,
+      "reasoning_tokens": 110,
+      "finish_reason": "stop",
+      "upstream": "Inceptron"
     }
   ]
 }

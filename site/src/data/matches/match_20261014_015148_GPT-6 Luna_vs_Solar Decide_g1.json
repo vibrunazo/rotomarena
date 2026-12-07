@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c5",
   "date": "20261014",
+  "status": "rated",
+  "rules_hash": "2242ef916d73a99e8ae697fe891ddf632ce90d73a0c13af96ba21618d0dc3a4d",
+  "tags": [],
   "players": [
     {
       "config_id": "gpt_6_luna",
@@ -38,6 +41,28 @@
   "turns": 6,
   "duration_seconds": 40.52,
   "void_reason": null,
+  "seed": "sodium,78d6822faa0108c53884fff647fbaf27",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,78d6822faa0108c53884fff647fbaf27\"}",
+    ">player p1 {\"name\":\"GPT-6 Luna\",\"team\":\"Incineroar||SitrusBerry|Intimidate|FakeOut,PartingShot,FlareBlitz,WillOWisp|Impish|32,,20,,14,||||50|]Gliscor||YacheBerry|HyperCutter|Earthquake,StealthRock,Toxic,Uturn|Impish|32,,20,,,14||||50|]Dragonite||LumBerry|Multiscale|DragonDance,DragonClaw,Earthquake,ExtremeSpeed|Jolly|2,32,,,,32||||50|]Primarina||ChoiceScarf|LiquidVoice|HyperVoice,Moonblast,EnergyBall,FlipTurn|Timid|2,,,32,,32||||50|]Gholdengo||Leftovers|GoodasGold|NastyPlot,MakeItRain,ShadowBall,Recover|Modest|32,,,32,,2|N|||50|]Kingambit||BlackGlasses|SupremeOverlord|SwordsDance,KowtowCleave,SuckerPunch,IronHead|Adamant|32,32,,,2,||||50|\"}",
+    ">player p2 {\"name\":\"Solar Decide\",\"team\":\"Rotom||Abomasite|Levitate|VoltSwitch,RisingVoltage,Discharge,ElectricTerrain|Adamant|,,,32,2,32|N|||50|]Tauros|TaurosPaldeaBlaze|FocusSash|AngerPoint|GigaImpact,RagingBull,HighHorsepower,Trailblaze|Adamant|,,,32,2,32|M|||50|]Delphox||Delphoxite|Blaze|RolePlay,MysticalFire,Overheat,SunnyDay|Adamant|,,,32,2,32||||50|]Glimmora||Glimmoranite|ToxicDebris|StealthRock,Spikes,SludgeBomb,ToxicSpikes|Careful|,,,32,2,32||||50|]Garchomp||Absolite|SandVeil|GigaImpact,StealthRock,Sandstorm,StoneEdge|Careful|,,,32,2,32||||50|]Roserade||Leftovers|PoisonPoint|RainDance,GigaDrain,SeedBomb,PowerWhip|Careful|,,,32,2,32||||50|\"}",
+    ">p1 team 4, 2, 6",
+    ">p2 team 5, 1, 2",
+    ">p1 move moonblast",
+    ">p2 switch 2",
+    ">p1 move moonblast",
+    ">p2 switch 2",
+    ">p1 move moonblast",
+    ">p2 switch 2",
+    ">p2 switch 3",
+    ">p1 move moonblast",
+    ">p2 switch 2",
+    ">p2 switch 2",
+    ">p1 move moonblast",
+    ">p2 move gigaimpact",
+    ">p1 move moonblast",
+    ">p2 move recharge"
+  ],
   "log": [
     "|init|battle",
     "|gametype|singles",
@@ -121,6 +146,7 @@
     "|",
     "|win|GPT-6 Luna"
   ],
+  "reasoning_traces": 3,
   "decisions": [
     {
       "turn": 0,
@@ -133,12 +159,16 @@
       },
       "source": "model",
       "thought": "Lead: 70% BRING: garchomp, 12% BRING: rotom, 8% BRING: roserade\nPick 2: 44% BRING: rotom, 21% BRING: glimmora, 14% BRING: roserade\nPick 3: 50% BRING: taurospaldeablaze, 24% BRING: delphox, 16% BRING: glimmora",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 6461,
       "latency_ms": 3268,
       "cost_usd": 0.00032304999999999996,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 6461,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 0,
@@ -151,12 +181,17 @@
       },
       "source": "model",
       "thought": "Bring Primarina to pressure Garchomp, Tauros, and Delphox; Gliscor covers Rotom and provides an Electric immunity; Kingambit checks Rotom and Delphox. Preserve Gliscor against Rotom and watch for Tauros’s Fighting attacks.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2411,
       "latency_ms": 8905,
       "cost_usd": 0.0005278,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1807,
+      "completion_tokens": 604,
+      "reasoning_tokens": 516,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 1,
@@ -169,7 +204,6 @@
       },
       "source": "model",
       "thought": "46% SWITCH: rotom, 17% SWITCH: taurospaldeablaze, 13% MOVE: gigaimpact",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2211,
       "latency_ms": 902,
@@ -181,7 +215,12 @@
         "MOVE: stoneedge": 0.042879,
         "SWITCH: rotom": 0.460991,
         "SWITCH: taurospaldeablaze": 0.169589
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2211,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -194,12 +233,17 @@
       },
       "source": "model",
       "thought": "Keep Primarina for Garchomp and the Fire types; Moonblast pressures Garchomp now. Save Gliscor for Rotom and Kingambit for Rotom/Delphox. Scarf Primarina is locked into its first move.",
-      "hidden_reasoning": "**Evaluating Moonblast strategy**\n\nI need to consider using Moonblast with a scarf on Primarina to potentially achieve an OHKO against Garchomp. The damage calculations suggest that, with 178 SpA, Moonblast might deal around 75-90% to Garchomp. However, Garchomp's Earthquake poses a significant threat to Primarina, hitting super effectively. Flip Turn could be an option, but it feels weaker, so sticking with Moonblast seems best given the high damage potential against Garchomp. I'll update my notes on this strategy.",
       "note": "",
       "tokens": 2109,
       "latency_ms": 4507,
       "cost_usd": 0.00033855,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1909,
+      "completion_tokens": 200,
+      "reasoning_tokens": 127,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 2,
@@ -212,7 +256,6 @@
       },
       "source": "model",
       "thought": "43% SWITCH: garchomp, 26% MOVE: discharge, 14% SWITCH: taurospaldeablaze",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2272,
       "latency_ms": 651,
@@ -224,7 +267,12 @@
         "MOVE: voltswitch": 0.083952,
         "SWITCH: garchomp": 0.426346,
         "SWITCH: taurospaldeablaze": 0.138414
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2272,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -237,12 +285,17 @@
       },
       "source": "model",
       "thought": "Primarina is Choice Scarf-locked into Moonblast; its boosted Speed outruns Rotom’s known range, so finish the weakened Rotom. Preserve Primarina for Garchomp and Fire types; Gliscor covers Electric moves, while Kingambit can pressure Delphox.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2191,
       "latency_ms": 4249,
       "cost_usd": 0.000364175,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1950,
+      "completion_tokens": 241,
+      "reasoning_tokens": 160,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 3,
@@ -255,7 +308,6 @@
       },
       "source": "model",
       "thought": "54% SWITCH: rotom, 33% SWITCH: taurospaldeablaze, 6% MOVE: gigaimpact",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2310,
       "latency_ms": 866,
@@ -267,7 +319,12 @@
         "MOVE: stoneedge": 0.016436,
         "SWITCH: rotom": 0.544272,
         "SWITCH: taurospaldeablaze": 0.330117
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2310,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -280,12 +337,17 @@
       },
       "source": "model",
       "thought": "Primarina is Scarf-locked into Moonblast; finish the 1% Garchomp or punish a switch. Keep Primarina for the Fire types; save Gliscor for Rotom and Kingambit for Delphox.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2348,
       "latency_ms": 4400,
       "cost_usd": 0.000384925,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2104,
+      "completion_tokens": 244,
+      "reasoning_tokens": 173,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 3,
@@ -298,7 +360,6 @@
       },
       "source": "model",
       "thought": "85% SWITCH: taurospaldeablaze, 15% SWITCH: garchomp",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1998,
       "latency_ms": 869,
@@ -306,7 +367,12 @@
       "probabilities": {
         "SWITCH: garchomp": 0.148047,
         "SWITCH: taurospaldeablaze": 0.851953
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1998,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -319,7 +385,6 @@
       },
       "source": "model",
       "thought": "35% SWITCH: garchomp, 27% MOVE: gigaimpact, 27% MOVE: ragingbull",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2323,
       "latency_ms": 959,
@@ -330,7 +395,12 @@
         "MOVE: ragingbull": 0.27204,
         "MOVE: trailblaze": 0.077941,
         "SWITCH: garchomp": 0.349306
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2323,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -343,12 +413,17 @@
       },
       "source": "model",
       "thought": "Primarina is Choice Scarf-locked into Moonblast and has the speed advantage over Tauros; keep attacking while it’s effective. Gliscor can threaten Tauros with Earthquake, and Kingambit remains healthy for the remaining 1% Garchomp.",
-      "hidden_reasoning": "**Considering battle strategy**\n\nI’m thinking about the potential risk with Tauros and its ice coverage. I don’t want to reveal too much there. I note that Primarina performs well against fire, and its fairy-type moves are effective against fighting types, so attacking seems like a good choice! I also want to keep my notes concise, aiming for a max of 60 characters. This strategy should give me a strong edge in the battle!",
       "note": "",
       "tokens": 2568,
       "latency_ms": 5959,
       "cost_usd": 0.0004533,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2215,
+      "completion_tokens": 353,
+      "reasoning_tokens": 276,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 4,
@@ -361,7 +436,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -379,7 +453,6 @@
       },
       "source": "model",
       "thought": "52% MOVE: gigaimpact, 32% MOVE: ragingbull, 13% MOVE: trailblaze",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2338,
       "latency_ms": 978,
@@ -389,7 +462,12 @@
         "MOVE: highhorsepower": 0.026078,
         "MOVE: ragingbull": 0.317695,
         "MOVE: trailblaze": 0.132435
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2338,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -402,12 +480,17 @@
       },
       "source": "model",
       "thought": "Primarina is Choice Scarf-locked into Moonblast. Tauros-Paldea-Blaze resists both Fire and Fighting attacks against Primarina, so staying in is relatively safe; Moonblast is neutral damage. Gliscor’s Earthquake threatens Tauros, but preserve it for possible Glimmora/Roserade or Electric coverage.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2715,
       "latency_ms": 6895,
       "cost_usd": 0.0005058,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2271,
+      "completion_tokens": 444,
+      "reasoning_tokens": 353,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 6,
@@ -420,7 +503,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -438,12 +520,17 @@
       },
       "source": "model",
       "thought": "Primarina is Choice Scarf-locked into Moonblast and has 58 HP; Tauros is at 28% after revealing Giga Impact. Stay in to finish it before it can act again. Rotom and Garchomp are fainted; Gliscor and Kingambit remain healthy.",
-      "hidden_reasoning": "**Analyzing battle strategy**\n\nI need to make a choice. Is Primarina faster with a scarf? It has a speed of 184, which is indeed quicker than Tauros, whose range is 108-167. If Moonblast hits, it has a 28% chance to knock out the opposing Tauros, which was at 28% after a hit. The Tauros is likely locked into Giga Impact and should recharge next turn, so I can use Moonblast for the potential KO. I should take this action.",
       "note": "",
       "tokens": 2590,
       "latency_ms": 4699,
       "cost_usd": 0.0004193,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2335,
+      "completion_tokens": 255,
+      "reasoning_tokens": 171,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     }
   ]
 }

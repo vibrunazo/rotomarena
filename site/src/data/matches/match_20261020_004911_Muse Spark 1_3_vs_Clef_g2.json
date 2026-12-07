@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c5",
   "date": "20261020",
+  "status": "rated",
+  "rules_hash": "2242ef916d73a99e8ae697fe891ddf632ce90d73a0c13af96ba21618d0dc3a4d",
+  "tags": [],
   "players": [
     {
       "config_id": "muse_spark_1_3",
@@ -38,6 +41,40 @@
   "turns": 11,
   "duration_seconds": 352.5,
   "void_reason": null,
+  "seed": "sodium,b5962f9500afaaca58006e92b9b7e940",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,b5962f9500afaaca58006e92b9b7e940\"}",
+    ">player p1 {\"name\":\"Muse Spark 1.3\",\"team\":\"Gholdengo||WiseGlasses|GoodasGold|NastyPlot,MakeItRain,ShadowBall,Recover|Timid|2,,,32,,32|N|||50|]Kingambit||LumBerry|SupremeOverlord|SwordsDance,KowtowCleave,SuckerPunch,IronHead|Adamant|32,32,,,2,||||50|]Dragonite||Leftovers|Multiscale|DragonDance,ExtremeSpeed,Earthquake,FirePunch|Jolly|2,32,,,,32||||50|]Rotom|RotomWash|SitrusBerry|Levitate|VoltSwitch,HydroPump,WillOWisp,Protect|Bold|32,,32,2,,|N|||50|]Garchomp||ChoiceScarf|RoughSkin|Earthquake,DragonClaw,StoneEdge,PoisonJab|Jolly|2,32,,,,32||||50|]Mimikyu||LifeOrb|Disguise|SwordsDance,PlayRough,ShadowClaw,ShadowSneak|Jolly|2,32,,,,32||||50|\"}",
+    ">player p2 {\"name\":\"Clef\",\"team\":\"Toxapex||Leftovers|Regenerator|ToxicSpikes,Toxic,Recover,SludgeBomb|Bold|32,,32,,2,||||50|]Incineroar||Pyroarite|Intimidate|PartingShot,WillOWisp,Taunt,Roar|Impish|32,,32,,2,||||50|]Scizor||Scizorite|Technician|SwordsDance,XScissor,BulletPunch,Acrobatics|Adamant|32,32,,,2,||||50|]Rotom|RotomWash|LightBall|Levitate|ElectroBall,VoltSwitch,ShadowBall,ThunderWave|Calm|,,,32,2,32|N|||50|]Garchomp||Garchompite|RoughSkin|Earthquake,DragonClaw,SwordsDance,StealthRock|Adamant|,32,,,2,32||||50|]Dragapult||Dragoninite|Infiltrator|PhantomForce,ShadowBall,DracoMeteor,Uturn|Jolly|,,,32,2,32||||50|\"}",
+    ">p1 team 1, 5, 4",
+    ">p2 team 6, 1, 2",
+    ">p1 switch 3",
+    ">p2 move shadowball",
+    ">p1 move voltswitch",
+    ">p2 move dracometeor",
+    ">p1 switch 2",
+    ">p1 move dragonclaw",
+    ">p2 move dracometeor",
+    ">p2 switch 3",
+    ">p1 switch 2",
+    ">p2 move partingshot",
+    ">p2 switch 2",
+    ">p1 switch 3",
+    ">p2 move toxicspikes",
+    ">p1 move nastyplot",
+    ">p2 move toxicspikes",
+    ">p1 move shadowball",
+    ">p2 switch 2",
+    ">p1 move shadowball",
+    ">p2 switch 2",
+    ">p1 move shadowball",
+    ">p2 switch 2",
+    ">p1 move shadowball",
+    ">p2 switch 2",
+    ">p2 switch 2",
+    ">p1 move shadowball",
+    ">p2 move partingshot"
+  ],
   "log": [
     "|init|battle",
     "|gametype|singles",
@@ -177,6 +214,7 @@
     "|",
     "|win|Muse Spark 1.3"
   ],
+  "reasoning_traces": 13,
   "decisions": [
     {
       "turn": 0,
@@ -189,12 +227,16 @@
       },
       "source": "model",
       "thought": "Lead: 34% BRING: dragapult, 21% BRING: toxapex, 19% BRING: garchomp\nPick 2: 32% BRING: toxapex, 31% BRING: garchomp, 16% BRING: incineroar\nPick 3: 46% BRING: incineroar, 28% BRING: garchomp, 16% BRING: scizor",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 5802,
       "latency_ms": 2105,
       "cost_usd": 0.00062622,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 5802,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 0,
@@ -207,12 +249,17 @@
       },
       "source": "model",
       "thought": "Plan: Lead Gholdengo blocks status, beats Pex/Rotom. Scarf Chomp revenges Dragapult, EQs Incin/Scizor/Pex. Rotom walls Incin/Chomp, burns, pivots. Expect Incin lead, go Rotom. Keep Chomp healthy for late speed control.",
-      "hidden_reasoning": "Reviewing the provided team preview to assess Pokémon stats, moves, items, and abilities for battle strategy.Evaluating type matchups and mega evolution constraints to select the three Pokémon for the matchup.Selecting Gholdengo, Garchomp, and Rotom Wash to cover the opponent's six Pokémon with offense and defensive pivot roles.",
       "note": "",
       "tokens": 4194,
       "latency_ms": 31237,
       "cost_usd": 0.0006564,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1824,
+      "completion_tokens": 2370,
+      "reasoning_tokens": 2198,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 1,
@@ -225,7 +272,6 @@
       },
       "source": "model",
       "thought": "61% MOVE: shadowball, 13% MOVE: phantomforce, 9% SWITCH: incineroar",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2018,
       "latency_ms": 533,
@@ -237,7 +283,12 @@
         "MOVE: uturn": 0.079,
         "SWITCH: toxapex": 0.076,
         "SWITCH: incineroar": 0.0881
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2018,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -250,12 +301,17 @@
       },
       "source": "model",
       "thought": "Plan: Dragapult likely outspeeds Gholdengo and threatens SE Shadow Ball/Fire. Preserve Gholdengo for Pex/Rotom. Scout with Rotom which resists Fire and takes neutral Ghost/Dragon, then pivot. Keep Scarf Chomp healthy to revenge Dragapult late.",
-      "hidden_reasoning": "Adjusting the turn-one plan for a Dragapult lead by reevaluating speed control and Gholdengo's matchup against it.Evaluating speed tiers and type matchups between Gholdengo and Dragapult.Comparing switch options and speed ranges to avoid a super-effective hit from Dragapult.Evaluating speed and damage ranges to weigh staying versus switching against Dragapult.Choosing Rotom-Wash as the safer pivot against Dragapult after comparing damage and coverage risks.",
       "note": "",
       "tokens": 5541,
       "latency_ms": 47983,
       "cost_usd": 0.0009151,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1931,
+      "completion_tokens": 3610,
+      "reasoning_tokens": 3424,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 2,
@@ -268,7 +324,6 @@
       },
       "source": "model",
       "thought": "27% MOVE: dracometeor, 21% MOVE: shadowball, 20% MOVE: uturn",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2142,
       "latency_ms": 897,
@@ -280,7 +335,12 @@
         "MOVE: uturn": 0.2047,
         "SWITCH: toxapex": 0.0593,
         "SWITCH: incineroar": 0.1218
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2142,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -293,12 +353,17 @@
       },
       "source": "model",
       "thought": "Rotom tanked Shadow Ball, Dragapult likely special. Volt Switch chips then pivot to Scarf Chomp to outspeed and revenge with Dragon Claw. Preserve Gholdengo for Pex/Rotom. Sitrus should heal Rotom after this hit.",
-      "hidden_reasoning": "Analyzing Pokemon battle damage, type matchups, and speed to choose Rotom-Wash's next move.Evaluating type resistances and burn utility against Dragapult's likely special set.Confirming Jolly Garchomp’s neutral attack and speed stats to validate the scarfed revenge role.Evaluating Volt Switch momentum against direct switch while accounting for Sitrus timing and accuracy risk.",
       "note": "",
       "tokens": 5167,
       "latency_ms": 45066,
       "cost_usd": 0.0008299,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2035,
+      "completion_tokens": 3132,
+      "reasoning_tokens": 2972,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 2,
@@ -311,12 +376,17 @@
       },
       "source": "model",
       "thought": "Dragapult -2 SpA after Draco, at 82%. Scarf Chomp outspeeds and KOs with Dragon Claw. Preserve Gholdengo from Shadow Ball, Rotom low. Expect switch to Pex/Incin/Scizor after revenge.",
-      "hidden_reasoning": "Evaluating legal switch options after Volt Switch forced a mandatory switch from Dragapult.Assessing type matchups and speed tiers to confirm Garchomp can revenge kill Dragapult.",
       "note": "",
       "tokens": 3046,
       "latency_ms": 10693,
       "cost_usd": 0.0004033,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2059,
+      "completion_tokens": 987,
+      "reasoning_tokens": 867,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 3,
@@ -329,7 +399,6 @@
       },
       "source": "model",
       "thought": "32% MOVE: dracometeor, 24% MOVE: uturn, 20% SWITCH: incineroar",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2388,
       "latency_ms": 611,
@@ -341,7 +410,12 @@
         "MOVE: uturn": 0.2398,
         "SWITCH: toxapex": 0.0932,
         "SWITCH: incineroar": 0.1957
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2388,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -354,12 +428,17 @@
       },
       "source": "model",
       "thought": "Plan: Scarf Chomp outspeeds Dragapult even max speed. Dragon Claw likely KOs from 82% at -2. If they switch expect Scizor resists Dragon or Incineroar. Keep Gholdengo healthy for Pex/Rotom, Rotom low at 36%.",
-      "hidden_reasoning": "Calculating damage and speed tiers to confirm a KO on Dragapult with Choice Scarf Garchomp.Refining damage ranges for Dragapult and noting worst-case defense and type resistances.Evaluating Earthquake versus Dragon Claw against likely switches and immunities.Balancing Earthquake versus Dragon Claw against probable switches, immunities, and locked-move risk.",
       "note": "",
       "tokens": 5048,
       "latency_ms": 42549,
       "cost_usd": 0.000788,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2216,
+      "completion_tokens": 2832,
+      "reasoning_tokens": 2668,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 3,
@@ -372,7 +451,6 @@
       },
       "source": "model",
       "thought": "72% SWITCH: incineroar, 28% SWITCH: toxapex",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2037,
       "latency_ms": 574,
@@ -380,7 +458,12 @@
       "probabilities": {
         "SWITCH: toxapex": 0.2798,
         "SWITCH: incineroar": 0.7202
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2037,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -393,7 +476,6 @@
       },
       "source": "model",
       "thought": "35% MOVE: partingshot, 19% MOVE: taunt, 17% SWITCH: toxapex",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2366,
       "latency_ms": 916,
@@ -404,7 +486,12 @@
         "MOVE: taunt": 0.194,
         "MOVE: roar": 0.1464,
         "SWITCH: toxapex": 0.1725
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2366,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -417,12 +504,17 @@
       },
       "source": "model",
       "thought": "Plan: Scarf Chomp locked on Dragon Claw, weak vs Incineroar at -1. Switch to Rotom resists Fire, threatens Pump/Wisp. Gholdengo healthy blocks Parting Shot/Wisp later. Foe Dragapult down after Shadow Ball/Draco. Expect Fake Out/Flare Blitz/U-turn.",
-      "hidden_reasoning": "Analyzing a Choice Scarf-locked Garchomp's limited move options and Incineroar matchup to determine the optimal action.Evaluating switch options against Incineroar's priority Fake Out and type matchups.Comparing Rotom-Wash and Gholdengo switch-ins against Incineroar's STABs and status moves.",
       "note": "",
       "tokens": 3863,
       "latency_ms": 25069,
       "cost_usd": 0.0005509,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2217,
+      "completion_tokens": 1646,
+      "reasoning_tokens": 1476,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 4,
@@ -435,7 +527,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -453,7 +544,6 @@
       },
       "source": "model",
       "thought": "40% MOVE: toxicspikes, 29% MOVE: toxic, 19% MOVE: sludgebomb",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2418,
       "latency_ms": 614,
@@ -464,7 +554,12 @@
         "MOVE: recover": 0.0183,
         "MOVE: sludgebomb": 0.1933,
         "SWITCH: incineroar": 0.0906
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2418,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -477,12 +572,17 @@
       },
       "source": "model",
       "thought": "Plan: Gholdengo walls Pex, immune to Toxic and blocks status, can Nasty Plot. Preserve Rotom for Incineroar. Scarf Chomp EQs both to clean. Foe down to Pex+Incin after Dragapult out. Expect Toxic/Recover/Scald.",
-      "hidden_reasoning": "Evaluating remaining opponent team and choice-lock state to choose Rotom's next move.Assessing Volt Switch damage at -1 SpA and Gholdengo's status immunity versus Toxapex.Comparing Volt Switch chip and momentum against a direct Gholdengo switch while weighing Rotom's survivability and Intimidate reset.",
       "note": "",
       "tokens": 4690,
       "latency_ms": 32537,
       "cost_usd": 0.000691,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2470,
+      "completion_tokens": 2220,
+      "reasoning_tokens": 2062,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 6,
@@ -495,7 +595,6 @@
       },
       "source": "model",
       "thought": "40% MOVE: toxicspikes, 34% MOVE: toxic, 18% SWITCH: incineroar",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2433,
       "latency_ms": 937,
@@ -506,7 +605,12 @@
         "MOVE: recover": 0.0253,
         "MOVE: sludgebomb": 0.0545,
         "SWITCH: incineroar": 0.1773
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2433,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 6,
@@ -519,12 +623,17 @@
       },
       "source": "model",
       "thought": "Gholdengo immune to TSpikes/status walls Pex. Nasty Plot to break Pex with Shadow Ball. Keep Rotom (Levitate immune to spikes) for Incineroar. Save Scarf Chomp to EQ clean late but avoid poison switch. Foe left Pex+Incin after Dragapult fainted.",
-      "hidden_reasoning": "Evaluating team state and move options to select a single battle action within the 60-word note limit.Selecting Nasty Plot to exploit the immunity matchup while preserving Rotom for Incineroar under the word limit.Evaluating type matchups and status immunity to choose the optimal move and switch.",
       "note": "",
       "tokens": 4843,
       "latency_ms": 26673,
       "cost_usd": 0.0007155,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2531,
+      "completion_tokens": 2312,
+      "reasoning_tokens": 2155,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 7,
@@ -537,7 +646,6 @@
       },
       "source": "model",
       "thought": "53% SWITCH: incineroar, 28% MOVE: toxic, 9% MOVE: sludgebomb",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2499,
       "latency_ms": 606,
@@ -548,7 +656,12 @@
         "MOVE: recover": 0.0314,
         "MOVE: sludgebomb": 0.0888,
         "SWITCH: incineroar": 0.5291
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2499,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 7,
@@ -561,12 +674,17 @@
       },
       "source": "model",
       "thought": "Plan: Stay with Gholdengo vs Pex, +2 Shadow Ball to break. Avoid switching Chomp into TSpikes poison. Keep Rotom (Levitate immune) for Incineroar. Foe down Dragapult, left Pex+Incin. Expect Recover/Haze.",
-      "hidden_reasoning": "Evaluating Pokemon type matchups to choose Shadow Ball over Make It Rain for higher damage against Toxapex.Assessing Haze and switch-in risks plus Toxic Spikes immunity to pick the immediate attack.",
       "note": "",
       "tokens": 3477,
       "latency_ms": 11207,
       "cost_usd": 0.0004367,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2587,
+      "completion_tokens": 890,
+      "reasoning_tokens": 762,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 8,
@@ -579,7 +697,6 @@
       },
       "source": "model",
       "thought": "45% SWITCH: toxapex, 35% MOVE: taunt, 10% MOVE: partingshot",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2567,
       "latency_ms": 549,
@@ -590,7 +707,12 @@
         "MOVE: taunt": 0.3534,
         "MOVE: roar": 0.0542,
         "SWITCH: toxapex": 0.4502
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2567,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 8,
@@ -603,12 +725,17 @@
       },
       "source": "model",
       "thought": "Plan: Stay Gholdengo, +2 already, immune to TSpikes and Parting Shot. Spam Shadow Ball to KO Incineroar or chip Pex on switch. Keep Rotom Levitate for Incin fire, save Scarf Chomp to EQ late. Foe left Pex+Incin, expect Haze or Flare Blitz/Knock.",
-      "hidden_reasoning": "Evaluating Gholdengo's +2 move options against Incineroar's HP and likely responses while checking type matchups.Assessing damage scaling from a +4 boost versus Incineroar's attack output and survivability.Evaluating Gholdengo's survivability against Incineroar and switch options given Toxic Spikes and Good as Gold.",
       "note": "",
       "tokens": 4624,
       "latency_ms": 34631,
       "cost_usd": 0.0006633,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2615,
+      "completion_tokens": 2009,
+      "reasoning_tokens": 1832,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 9,
@@ -621,7 +748,6 @@
       },
       "source": "model",
       "thought": "46% SWITCH: incineroar, 30% MOVE: recover, 16% MOVE: toxic",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2670,
       "latency_ms": 594,
@@ -632,7 +758,12 @@
         "MOVE: recover": 0.2975,
         "MOVE: sludgebomb": 0.0505,
         "SWITCH: incineroar": 0.4573
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2670,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 9,
@@ -645,12 +776,17 @@
       },
       "source": "model",
       "thought": "+2 Gholdengo KO Pex with Shadow Ball. Stay immune to TSpikes/Parting. Keep Levitate Rotom for Incineroar, save Scarf Chomp healthy to EQ late. Foe down Dragapult, Pex low, Incin 53%.",
-      "hidden_reasoning": "Calculating damage to confirm Shadow Ball KO on Toxapex and assessing Incineroar switch risk.",
       "note": "",
       "tokens": 3345,
       "latency_ms": 7094,
       "cost_usd": 0.0003935,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2755,
+      "completion_tokens": 590,
+      "reasoning_tokens": 486,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 10,
@@ -663,7 +799,6 @@
       },
       "source": "model",
       "thought": "61% SWITCH: toxapex, 18% MOVE: partingshot, 12% MOVE: taunt",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2735,
       "latency_ms": 605,
@@ -674,7 +809,12 @@
         "MOVE: taunt": 0.115,
         "MOVE: roar": 0.0569,
         "SWITCH: toxapex": 0.6094
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2735,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 10,
@@ -687,12 +827,17 @@
       },
       "source": "model",
       "thought": "Plan: +2 Shadow Ball KOs 9% Incin or chunks Pex on switch. Keep Gholdengo healthy, Steel immune to TSpikes. Save Scarf Chomp, Rotom Levitate avoids TSpikes. Foe: Incin PartingShot Intimidate, Pex Regen Leftovers TSpikes, Dragapult dead.",
-      "hidden_reasoning": "Analyzing a Pokemon battle state to evaluate Gholdengo’s immunity to Toxic Spikes and decide the optimal move.Confirming Levitate and Steel typing grant Toxic Spikes immunity and verifying damage calculations.",
       "note": "",
       "tokens": 4016,
       "latency_ms": 18850,
       "cost_usd": 0.0005268,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2764,
+      "completion_tokens": 1252,
+      "reasoning_tokens": 1110,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 10,
@@ -705,7 +850,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -723,7 +867,6 @@
       },
       "source": "model",
       "thought": "54% MOVE: partingshot, 26% MOVE: taunt, 13% MOVE: roar",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2757,
       "latency_ms": 687,
@@ -733,7 +876,12 @@
         "MOVE: willowisp": 0.0685,
         "MOVE: taunt": 0.2585,
         "MOVE: roar": 0.1341
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2757,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 11,
@@ -746,12 +894,17 @@
       },
       "source": "model",
       "thought": "Plan: KO last 9% Incineroar with +2 Gholdengo to win. Immune to Parting Shot. Save Scarf Chomp healthy, Rotom avoids TSpikes via Levitate. Foe: Dragapult and Pex fainted, Incin Intimidate only Parting Shot seen, watch Sucker Punch.",
-      "hidden_reasoning": "Analyzing the battle state to confirm a guaranteed KO and ruling out opponent priority or status moves.Evaluating priority move viability against remaining HP and move legality constraints.",
       "note": "",
       "tokens": 3776,
       "latency_ms": 18288,
       "cost_usd": 0.000471,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2842,
+      "completion_tokens": 934,
+      "reasoning_tokens": 802,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     }
   ]
 }

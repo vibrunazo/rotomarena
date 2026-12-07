@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c5",
   "date": "20261019",
+  "status": "rated",
+  "rules_hash": "2242ef916d73a99e8ae697fe891ddf632ce90d73a0c13af96ba21618d0dc3a4d",
+  "tags": [],
   "players": [
     {
       "config_id": "minimax_m3_1_flash",
@@ -38,6 +41,28 @@
   "turns": 6,
   "duration_seconds": 26.35,
   "void_reason": null,
+  "seed": "sodium,f2206cea405a83a19c3fb5d839a3c8d9",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,f2206cea405a83a19c3fb5d839a3c8d9\"}",
+    ">player p1 {\"name\":\"MiniMax M3.1 Flash\",\"team\":\"Rotom|RotomWash|LifeOrb|Levitate|NastyPlot,Discharge,HydroPump,VoltSwitch|Timid|4,,,30,,30|N|||50|]Mimikyu||FocusSash|Disguise|SwordsDance,ShadowClaw,PlayRough,PainSplit|Jolly|4,30,,,,30||||50|]Kingambit||ChoiceScarf|Defiant|SuckerPunch,IronHead,DarkPulse,LowKick|Jolly|,30,,,4,30||||50|]Gholdengo||ExpertBelt|GoodasGold|NastyPlot,MakeItRain,ShadowBall,FocusBlast|Timid|4,,,30,,30|N|||50|]Dragapult||Leftovers|ClearBody|DragonDarts,DracoMeteor,ShadowBall,Uturn|Jolly|4,30,,,,30||||50|]Ceruledge||MuscleBand|WeakArmor|PhantomForce,ShadowClaw,FlameCharge,BitterBlade|Jolly|4,30,,,,30||||50|\"}",
+    ">player p2 {\"name\":\"Laya\",\"team\":\"Rotom||Leftovers|Levitate|DoubleTeam,Discharge,RisingVoltage,Charge|Quirky|32,,,32,2,|N|||50|]Torkoal||Delphoxite|WhiteSmoke|Flamethrower,FlameCharge,Fissure,FireSpin|Quirky|32,32,,,2,||||50|]Torterra||Victreebelite|Overgrow|Trailblaze,Bulldoze,EnergyBall,Growth|Quirky|32,32,,,2,||||50|]Scrafty||Scraftinite|Intimidate|Trailblaze,Fling,ZenHeadbutt,Encore|Quirky|32,32,,,2,||||50|]Sinistcha|SinistchaMasterpiece|Tyranitarite|Heatproof|EnergyBall,RagePowder,Poltergeist,LifeDew|Quirky|32,32,,,2,|N|||50|]Simisear||BrightPowder|Blaze|BlazeKick,FlameCharge,Flamethrower,Fling|Quirky|32,32,,,2,||||50|\"}",
+    ">p1 team 1, 2, 4",
+    ">p2 team 3, 2, 1",
+    ">p1 move hydropump",
+    ">p2 move trailblaze",
+    ">p1 move hydropump",
+    ">p2 move trailblaze",
+    ">p2 switch 3",
+    ">p1 switch 3",
+    ">p2 move risingvoltage",
+    ">p1 move shadowball",
+    ">p2 move risingvoltage",
+    ">p2 switch 2",
+    ">p1 move focusblast",
+    ">p2 move flamethrower",
+    ">p1 move focusblast",
+    ">p2 move flamethrower"
+  ],
   "log": [
     "|init|battle",
     "|gametype|singles",
@@ -122,6 +147,7 @@
     "|",
     "|win|MiniMax M3.1 Flash"
   ],
+  "reasoning_traces": 7,
   "decisions": [
     {
       "turn": 0,
@@ -134,12 +160,17 @@
       },
       "source": "model",
       "thought": "Lead Rotom-Wash: excellent speed, strong special bulk, and immunities to Torkoal’s Fire moves. Keep Mimikyu for revenge killing weakened opponents and Gholdengo for Steel/Ghost resilience, especially against Rotom and Sinistcha. Avoid unnecessary status setup until threats are identified.",
-      "hidden_reasoning": "We need choose. Need infer unknown moves. Strong core Rotom, Gholdengo, Mimikyu? Opponent has 3 too perhaps preview only six. Bring Rotom lead, Mimikyu, Gholdengo. Torkoal bulky physical, Rotom risks burn but water immune. Gholdengo resists ghost? steel yes, but Torkoal fire. Mimikyu scarf? sash. Rotom outspeeds likely. Lead Rotom.",
       "note": "",
       "tokens": 2169,
       "latency_ms": 2768,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1983,
+      "completion_tokens": 186,
+      "reasoning_tokens": 97,
+      "finish_reason": "stop",
+      "upstream": "Minimax"
     },
     {
       "turn": 0,
@@ -152,12 +183,16 @@
       },
       "source": "model",
       "thought": "Lead: 50% BRING: torterra, 19% BRING: rotom, 12% BRING: torkoal\nPick 2: 34% BRING: torkoal, 25% BRING: scrafty, 18% BRING: rotom\nPick 3: 63% BRING: rotom, 16% BRING: scrafty, 13% BRING: sinistchamasterpiece",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 5304,
       "latency_ms": 9728,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 5304,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -170,7 +205,6 @@
       },
       "source": "model",
       "thought": "49% MOVE: trailblaze, 16% MOVE: growth, 14% MOVE: bulldoze",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1854,
       "latency_ms": 103,
@@ -182,7 +216,12 @@
         "MOVE: growth": 0.1622,
         "SWITCH: torkoal": 0.0656,
         "SWITCH: rotom": 0.0645
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1854,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -195,12 +234,17 @@
       },
       "source": "model",
       "thought": "Torterra is slower, bulky, and possibly has Shell Armor, so avoid depending on critical hits. Use strong Water damage while preserving Gholdengo and Mimikyu. A direct Hydro Pump is best; Discharge is resisted and may waste a turn.",
-      "hidden_reasoning": "We need choose. Hydro pump risks miss and 110, likely good. Nasty plot can 2HKO perhaps Torterra SpD up to 150, Rotom SpA155: neutral water 110 BP: 110*155*110/50/150*2 ~47% before defense roll, 2HKO. Nasty then hydro always kill, but opponent acts between. Discharge resisted and no effect? Electric does affect grass but ground no. Could scout via discharge, also Rotom. Hydro best perhaps. Need exact. Notes &lt;=60.",
       "note": "",
       "tokens": 2272,
       "latency_ms": 2969,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2083,
+      "completion_tokens": 189,
+      "reasoning_tokens": 119,
+      "finish_reason": "stop",
+      "upstream": "Minimax"
     },
     {
       "turn": 2,
@@ -213,7 +257,6 @@
       },
       "source": "model",
       "thought": "57% MOVE: trailblaze, 16% MOVE: bulldoze, 11% MOVE: growth",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1990,
       "latency_ms": 46,
@@ -225,7 +268,12 @@
         "MOVE: growth": 0.1058,
         "SWITCH: torkoal": 0.0328,
         "SWITCH: rotom": 0.0289
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1990,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -238,12 +286,17 @@
       },
       "source": "model",
       "thought": "Torterra is at 36% and Rotom-Wash outspeeds it. Hydro Pump is the strongest reliable attack; Nasty Plot risks allowing another Trailblaze, while Discharge and Volt Switch are ineffective. If Torterra survives, preserve Mimikyu and Gholdengo for revenge and cleanup.",
-      "hidden_reasoning": "We need decide. Rotom 45 hp, torterra 36. Hydro pump likely OHKO? Rotom SpA 155, torterra SpD maybe 110+, damage 110 BP water, likely 2HKO maybe. Nasty plot risky. Could switch Gholdengo to safely finish? Mimikyu revenge. Hydro pump again, perhaps OHKO. Life orb recoil already? Current HP loss from attack weird likely life orb? 45 after hit. Hydro Pump could die if torterra retaliation, but 36% and likely can hit. Better discharge? no. Nasty plot at +2 boosts damage but Torterra can Trailblaze and likely survive, then kill. We need win. Torterra speed perhaps 102, Rotom 149, move first. Hydro pump 80% and likely OHKO. Do it.",
       "note": "",
       "tokens": 2498,
       "latency_ms": 4016,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2242,
+      "completion_tokens": 256,
+      "reasoning_tokens": 175,
+      "finish_reason": "stop",
+      "upstream": "Minimax"
     },
     {
       "turn": 2,
@@ -256,7 +309,6 @@
       },
       "source": "model",
       "thought": "54% SWITCH: rotom, 46% SWITCH: torkoal",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1650,
       "latency_ms": 37,
@@ -264,7 +316,12 @@
       "probabilities": {
         "SWITCH: torkoal": 0.4571,
         "SWITCH: rotom": 0.5429
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1650,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -277,7 +334,6 @@
       },
       "source": "model",
       "thought": "33% MOVE: risingvoltage, 22% MOVE: discharge, 21% MOVE: charge",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1933,
       "latency_ms": 45,
@@ -288,7 +344,12 @@
         "MOVE: risingvoltage": 0.3262,
         "MOVE: charge": 0.2074,
         "SWITCH: torkoal": 0.0851
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1933,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -301,12 +362,17 @@
       },
       "source": "model",
       "thought": "Rotom-Wash is at 33 HP and now faces an Electric/Ghost Rotom, making Water attacks risky and possibly ineffective. Gholdengo has strong Ghost/Steel offense, good special bulk, and can safely scout or remove Rotom while preserving Mimikyu as a revenge attacker. Switch to Gholdengo now.",
-      "hidden_reasoning": "We need decide. Rotom low 33, opposing Rotom possibly threatens. Mimikyu scout? Gholdengo has immunities and can shadowball. Switch Gholdengo best, but opponent could nuke. Mimikyu revenge. Rotom-Wash is frail. Hydro pump 80% and not great against Rotom (resisted), could still. Gholdengo into Rotom safe-ish and strong. Lead Gholdengo.",
       "note": "",
       "tokens": 2585,
       "latency_ms": 2594,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2408,
+      "completion_tokens": 177,
+      "reasoning_tokens": 92,
+      "finish_reason": "stop",
+      "upstream": "Minimax"
     },
     {
       "turn": 4,
@@ -319,7 +385,6 @@
       },
       "source": "model",
       "thought": "31% MOVE: risingvoltage, 29% MOVE: discharge, 17% MOVE: charge",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2031,
       "latency_ms": 47,
@@ -330,7 +395,12 @@
         "MOVE: risingvoltage": 0.3063,
         "MOVE: charge": 0.1745,
         "SWITCH: torkoal": 0.0774
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2031,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -343,12 +413,17 @@
       },
       "source": "model",
       "thought": "Gholdengo is healthy enough to pressure Rotom, and Shadow Ball is super effective with optional Sp. Def reduction. Avoid Make It Rain and Focus Blast against Rotom; Nasty Plot risks a fast Rising Voltage. Preserve Mimikyu’s Focus Sash as revenge insurance.",
-      "hidden_reasoning": "We need choose. Shadow ball immediate, but Rotom possibly fast and rising voltage. Gholdengo can endure. Nasty plot risky. Shadowball best. Notes under 60.",
       "note": "",
       "tokens": 2580,
       "latency_ms": 1847,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2467,
+      "completion_tokens": 113,
+      "reasoning_tokens": 39,
+      "finish_reason": "stop",
+      "upstream": "Minimax"
     },
     {
       "turn": 4,
@@ -361,7 +436,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -379,7 +453,6 @@
       },
       "source": "model",
       "thought": "42% MOVE: flamethrower, 23% MOVE: flamecharge, 18% MOVE: firespin",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2066,
       "latency_ms": 48,
@@ -389,7 +462,12 @@
         "MOVE: flamecharge": 0.2349,
         "MOVE: fissure": 0.1692,
         "MOVE: firespin": 0.1773
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2066,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -402,12 +480,17 @@
       },
       "source": "model",
       "thought": "Gholdengo is faster and healthy enough versus Torkoal. Focus Blast is super effective and can threaten the slow Fire type, while Shadow Ball is neutral. Use Focus Blast now; if it misses, continue pressuring rather than switching. Keep Mimikyu and damaged Rotom-Wash for the remaining Scrafty/Sinistcha threats.",
-      "hidden_reasoning": "We need choose action. Gholdengo vs Torkoal. Shadow ball neutral? Ghost vs Fire 1x, expert belt no. Focus blast super effective 2x but 70 accuracy, likely best. Torkoal special defense maybe 100+, focus blast 120, SpA 183, 2x. Nasty plot then shadow ball perhaps. Need account opponent likely switch? all 3 seen, remaining Scrafty Sinistcha. Torkoal likely fire moves. Focus blast good. Could switch Mimikyu to scout? Gholdengo likely can kill with Focus Blast, but 70% and torkoal bulky. Shadow ball accurate, 80. Torkoal SpD high, focus blast 120. Choose focusblast perhaps. Notes under 60 words.",
       "note": "",
       "tokens": 2835,
       "latency_ms": 2984,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2578,
+      "completion_tokens": 257,
+      "reasoning_tokens": 169,
+      "finish_reason": "stop",
+      "upstream": "Minimax"
     },
     {
       "turn": 6,
@@ -420,7 +503,6 @@
       },
       "source": "model",
       "thought": "35% MOVE: flamethrower, 24% MOVE: firespin, 22% MOVE: flamecharge",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2136,
       "latency_ms": 51,
@@ -430,7 +512,12 @@
         "MOVE: flamecharge": 0.2182,
         "MOVE: fissure": 0.1896,
         "MOVE: firespin": 0.2434
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2136,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 6,
@@ -443,12 +530,17 @@
       },
       "source": "model",
       "thought": "Gholdengo is at 6 HP, but Focus Blast is 4× super effective and should KO Torkoal before it attacks. If it misses, consider Mimikyu’s Disguise as a pivot. Preserve Focus Sash for later Scrafty/Sinistcha threats.",
-      "hidden_reasoning": "We need choose. Gholdengo 6 hp, Torkoal 40. Focus blast can kill but then Flamethrower kills likely, order Gholdengo first, could KO. Shadow ball super effective? Ghost vs Fire = 1, not super. Focus blast 4x, expert belt, likely kill. Do it. If miss, danger. Maybe Mimikyu has disguise, can switch, but losing Gholdengo. Focus blast best. Notes under 60.",
       "note": "",
       "tokens": 2833,
       "latency_ms": 2151,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2654,
+      "completion_tokens": 179,
+      "reasoning_tokens": 102,
+      "finish_reason": "stop",
+      "upstream": "Minimax"
     }
   ]
 }

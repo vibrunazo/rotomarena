@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c4",
   "date": "20261011",
+  "status": "rated",
+  "rules_hash": "f1ab5184c951f5d1e6d57678759a2bcbf5042de84ec6f4d987884946310d407d",
+  "tags": [],
   "players": [
     {
       "config_id": "microsoft_decision_1",
@@ -132,6 +135,7 @@
     "|win|Muse Spark 1.3",
     "|deinit"
   ],
+  "reasoning_traces": 7,
   "decisions": [
     {
       "turn": 0,
@@ -144,12 +148,16 @@
       },
       "source": "model",
       "thought": "Lead: 57% BRING: dragapult, 30% BRING: garchomp, 5% BRING: gholdengo\nPick 2: 74% BRING: garchomp, 19% BRING: gholdengo, 3% BRING: greninja\nPick 3: 83% BRING: gholdengo, 9% BRING: scizor, 7% BRING: greninja",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 5454,
       "latency_ms": 2844,
       "cost_usd": 0.000229068,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 5454,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 0,
@@ -162,12 +170,17 @@
       },
       "source": "model",
       "thought": "Incineroar gives Fake Out, Intimidate and a safe lead into Dragapult and Gholdengo. Dragonite handles opposing Garchomp and Dragapult with Ice Punch and priority. Primarina covers Garchomp, Greninja and Palafin.",
-      "hidden_reasoning": "Analyzing team and opponent matchups to select the optimal three Pokémon for the 3v3 singles format.Finalizing the three-Pokémon selection by weighing type coverage and lead options against the opponent's fast dragons.",
       "note": "",
       "tokens": 9256,
       "latency_ms": 53090,
       "cost_usd": 0.0015048,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 2,
+      "prompt_tokens": 3464,
+      "completion_tokens": 5792,
+      "reasoning_tokens": 5527,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 1,
@@ -180,7 +193,6 @@
       },
       "source": "model",
       "thought": "44% MOVE: suckerpunch, 18% SWITCH: garchomp, 16% MOVE: shadowball",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1337,
       "latency_ms": 946,
@@ -192,7 +204,12 @@
         "MOVE: uturn": 0.11071029409078646,
         "SWITCH: garchomp": 0.18253041675294635,
         "SWITCH: gholdengo": 0.07608999818039305
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1337,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -205,12 +222,17 @@
       },
       "source": "model",
       "thought": "Incineroar is slower than Dragapult and in a bad matchup to stay in, weak to Ghost and unable to hit it with Fake Out. Parting Shot lowers its offenses and pivots out to preserve momentum.",
-      "hidden_reasoning": "Following Pokémon battle rules to select a single legal action based on speed, knockout potential, and matchup.Evaluating speed and knockout potential to choose a single legal move against Dragapult.Ruling out Fake Out due to Ghost immunity and weighing Parting Shot pivot versus direct switch to Primarina.Evaluating Parting Shot debuff and pivot against direct Primarina switch given Dragapult's speed and type matchup.",
       "note": "",
       "tokens": 4114,
       "latency_ms": 16136,
       "cost_usd": 0.0006867,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1361,
+      "completion_tokens": 2753,
+      "reasoning_tokens": 2583,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 1,
@@ -223,12 +245,17 @@
       },
       "source": "model",
       "thought": "Parting Shot forces a switch out. Primarina is immune to Dragon and resists Dark, while Dragonite is weak to Dragon STAB, so Primarina is the safe pivot.",
-      "hidden_reasoning": "Analyzing Pokémon battle constraints and selecting the single best legal action based on speed, knockout, or matchup.Validating the chosen move against the legal action list and retry policy.Selecting Primarina over Dragonite due to Fairy immunity and Dark resistance versus Dragapult's STAB.",
       "note": "",
       "tokens": 3165,
       "latency_ms": 12563,
       "cost_usd": 0.0005066,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1264,
+      "completion_tokens": 1901,
+      "reasoning_tokens": 1767,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 2,
@@ -241,7 +268,6 @@
       },
       "source": "model",
       "thought": "48% SWITCH: garchomp, 33% MOVE: suckerpunch, 20% SWITCH: gholdengo",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1338,
       "latency_ms": 452,
@@ -250,7 +276,12 @@
         "MOVE: suckerpunch": 0.32663490492434416,
         "SWITCH: garchomp": 0.47525101070672005,
         "SWITCH: gholdengo": 0.19811408436893577
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1338,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -263,12 +294,17 @@
       },
       "source": "model",
       "thought": "Dragapult is faster so it moves first, but at -2 Attack and -1 SpA it cannot threaten Primarina. Moonblast is super effective and a likely knockout on frail Dragapult.",
-      "hidden_reasoning": "Evaluating competitive Pokémon turn constraints and selecting a single legal action from the provided list.Verifying the active Pokémon and move legality against the opponent's revealed team.Selecting Moonblast as the likely knockout given the type advantage and damage estimate.",
       "note": "",
       "tokens": 3246,
       "latency_ms": 9476,
       "cost_usd": 0.0005072,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1420,
+      "completion_tokens": 1826,
+      "reasoning_tokens": 1698,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 2,
@@ -281,7 +317,6 @@
       },
       "source": "model",
       "thought": "62% SWITCH: dragapult, 38% SWITCH: gholdengo",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1202,
       "latency_ms": 562,
@@ -289,7 +324,12 @@
       "probabilities": {
         "SWITCH: dragapult": 0.6224593312018546,
         "SWITCH: gholdengo": 0.37754066879814546
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1202,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -302,7 +342,6 @@
       },
       "source": "model",
       "thought": "42% MOVE: shadowball, 25% SWITCH: gholdengo, 15% MOVE: suckerpunch",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1522,
       "latency_ms": 439,
@@ -313,7 +352,12 @@
         "MOVE: suckerpunch": 0.15379080251276675,
         "MOVE: uturn": 0.13571990686351587,
         "SWITCH: gholdengo": 0.2535581673408413
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1522,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -326,12 +370,17 @@
       },
       "source": "model",
       "thought": "Dragapult outspeeds but Primarina is immune to its Dragon STAB, so this is a good matchup to stay in. Super-effective Moonblast threatens a likely knockout before it can break through.",
-      "hidden_reasoning": "Following the two-to-four sentence thought limit and selecting the single best legal action based on speed, knockout, or matchup.Evaluating speed disadvantage and type matchup to pick the optimal legal move.",
       "note": "",
       "tokens": 3059,
       "latency_ms": 13596,
       "cost_usd": 0.0004594,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1524,
+      "completion_tokens": 1535,
+      "reasoning_tokens": 1422,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 3,
@@ -344,14 +393,18 @@
       },
       "source": "model",
       "thought": "100% SWITCH: gholdengo",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
       "cost_usd": 0.0,
       "probabilities": {
         "SWITCH: gholdengo": 1.0
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -364,7 +417,6 @@
       },
       "source": "model",
       "thought": "83% MOVE: shadowball, 9% MOVE: recover, 4% MOVE: flashcannon",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1464,
       "latency_ms": 1199,
@@ -374,7 +426,12 @@
         "MOVE: ironhead": 0.036640884635076594,
         "MOVE: recover": 0.0878969129001839,
         "MOVE: shadowball": 0.8339426407215024
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1464,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -387,12 +444,17 @@
       },
       "source": "model",
       "thought": "Primarina is in a bad matchup to switch out of. Gholdengo outspeeds and threatens super effective Steel damage.\nIncineroar resists both Steel and Ghost STAB, so it safely absorbs the hit.",
-      "hidden_reasoning": "Evaluating turn action choice under Pokémon Champions rules with speed, knockout, and matchup factors.Assessing move selection against Gholdengo's type matchup and speed advantage.Evaluating Incineroar versus Dragonite for a safe switch into Gholdengo's Steel and Ghost STAB.",
       "note": "",
       "tokens": 3368,
       "latency_ms": 12861,
       "cost_usd": 0.0005186,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1550,
+      "completion_tokens": 1818,
+      "reasoning_tokens": 1674,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 5,
@@ -405,7 +467,6 @@
       },
       "source": "model",
       "thought": "65% MOVE: shadowball, 19% MOVE: recover, 10% MOVE: ironhead",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1484,
       "latency_ms": 476,
@@ -415,7 +476,12 @@
         "MOVE: ironhead": 0.0992422422450472,
         "MOVE: recover": 0.18540891788081876,
         "MOVE: shadowball": 0.6471407107759366
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1484,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -428,12 +494,17 @@
       },
       "source": "model",
       "thought": "Incineroar resists Shadow Ball and threatens a super-effective Flare Blitz for a likely knockout. Parting Shot and Taunt fail into Good as Gold, and switching loses a good matchup.",
-      "hidden_reasoning": "Evaluating Pokemon battle move legality and effectiveness against a Steel/Ghost type on the second turn.Assessing move interactions and damage output against a Steel/Ghost type with an ability that blocks status moves.",
       "note": "",
       "tokens": 2572,
       "latency_ms": 7933,
       "cost_usd": 0.0003538,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1606,
+      "completion_tokens": 966,
+      "reasoning_tokens": 849,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     }
   ]
 }

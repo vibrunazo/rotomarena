@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c5",
   "date": "20261019",
+  "status": "rated",
+  "rules_hash": "2242ef916d73a99e8ae697fe891ddf632ce90d73a0c13af96ba21618d0dc3a4d",
+  "tags": [],
   "players": [
     {
       "config_id": "gpt_6_luna",
@@ -38,6 +41,30 @@
   "turns": 7,
   "duration_seconds": 59.51,
   "void_reason": null,
+  "seed": "sodium,4ac80bf75457cff01ef6163bd73b32ea",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,4ac80bf75457cff01ef6163bd73b32ea\"}",
+    ">player p1 {\"name\":\"GPT-6 Luna\",\"team\":\"Incineroar||SitrusBerry|Intimidate|FakeOut,PartingShot,FlareBlitz,WillOWisp|Impish|32,,20,,14,||||50|]Gliscor||YacheBerry|HyperCutter|Earthquake,StealthRock,Toxic,Uturn|Impish|32,,20,,,14||||50|]Dragonite||LumBerry|Multiscale|DragonDance,DragonClaw,Earthquake,ExtremeSpeed|Jolly|2,32,,,,32||||50|]Primarina||ChoiceScarf|LiquidVoice|HyperVoice,Moonblast,EnergyBall,FlipTurn|Timid|2,,,32,,32||||50|]Gholdengo||Leftovers|GoodasGold|NastyPlot,MakeItRain,ShadowBall,Recover|Modest|32,,,32,,2|N|||50|]Kingambit||BlackGlasses|SupremeOverlord|SwordsDance,KowtowCleave,SuckerPunch,IronHead|Adamant|32,32,,,2,||||50|\"}",
+    ">player p2 {\"name\":\"MiniMax M3.1 Flash\",\"team\":\"Rotom|RotomWash|LifeOrb|Levitate|NastyPlot,Discharge,HydroPump,VoltSwitch|Timid|4,,,30,,30|N|||50|]Mimikyu||FocusSash|Disguise|SwordsDance,ShadowClaw,PlayRough,PainSplit|Jolly|4,30,,,,30||||50|]Kingambit||ChoiceScarf|Defiant|SuckerPunch,IronHead,DarkPulse,LowKick|Jolly|,30,,,4,30||||50|]Gholdengo||ExpertBelt|GoodasGold|NastyPlot,MakeItRain,ShadowBall,FocusBlast|Timid|4,,,30,,30|N|||50|]Dragapult||Leftovers|ClearBody|DragonDarts,DracoMeteor,ShadowBall,Uturn|Jolly|4,30,,,,30||||50|]Ceruledge||MuscleBand|WeakArmor|PhantomForce,ShadowClaw,FlameCharge,BitterBlade|Jolly|4,30,,,,30||||50|\"}",
+    ">p1 team 4, 1, 6",
+    ">p2 team 4, 2, 1",
+    ">p1 move hypervoice",
+    ">p2 move shadowball",
+    ">p1 move hypervoice",
+    ">p2 move shadowball",
+    ">p2 switch 2",
+    ">p1 switch 3",
+    ">p2 move swordsdance",
+    ">p1 move ironhead",
+    ">p2 move playrough",
+    ">p1 move ironhead",
+    ">p2 move playrough",
+    ">p2 switch 3",
+    ">p1 move suckerpunch",
+    ">p2 move discharge",
+    ">p1 move suckerpunch",
+    ">p2 move discharge"
+  ],
   "log": [
     "|init|battle",
     "|gametype|singles",
@@ -131,6 +158,7 @@
     "|",
     "|win|GPT-6 Luna"
   ],
+  "reasoning_traces": 13,
   "decisions": [
     {
       "turn": 0,
@@ -143,12 +171,17 @@
       },
       "source": "model",
       "thought": "Lead with Gholdengo for broad special and Steel coverage. Keep Mimikyu as an Intimidate-resistant physical attacker and Disguise user, with Rotom-Wash as the fast Water/Electric closer. Preserve Kingambit, Dragapult, and Ceruledge in case a different trio proves troublesome.",
-      "hidden_reasoning": "We need choose. Opponent no Gholdengo on lead presumably random. Best lead Rotom-Wash, then Mimikyu, Gholdengo? Need coverage. Incineroar threatens. Gholdengo our best. Lead Gholdengo perhaps matchup versus Incineroar? Dragonite/Primarina, Gholdengo good and resists. Mimikyu handles physical but dragonite. Bring Gholdengo lead, Rotom, Mimikyu. Could choose Kingambit. Focus sash Mimikyu, not immune to faint but Dragon hits. Gholdengo has no status protection, Rotom levitate. Good. Team is broad, opponent likely Bring 3 unknown. Lead Gholdengo for special/steel coverage, Mimikyu second, Rotom third. If Primarina Gholdengo struggles, Rotom strong. If Incineroar, Mimikyu great, Rotom strong. Dragonite Mimikyu/ Rotom; Gholdengo okay. Yes.",
       "note": "",
       "tokens": 2276,
       "latency_ms": 3441,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1982,
+      "completion_tokens": 294,
+      "reasoning_tokens": 204,
+      "finish_reason": "stop",
+      "upstream": "Minimax"
     },
     {
       "turn": 0,
@@ -161,12 +194,17 @@
       },
       "source": "model",
       "thought": "Plan: Primarina leads to threaten Dragapult and pivot; keep Incineroar for burns and pressure on Ghost/Steel foes, but avoid Intimidate into possible Defiant Kingambit. Save our Kingambit for an endgame with Sucker Punch.",
-      "hidden_reasoning": "**Evaluating team strategy**\n\nI’m considering my team lineup with Kingambit as a strong cleaner against the enemy's ghosts, needing to watch for their Kingambit and Intimidate. I think it makes sense to lead with Incineroar, although Primarina might offer advantages with a scarf against Dragapult. However, Rotom could likely lead instead, and I need to be cautious about switching in. If I choose Primarina, it'll have the speed advantage, but it may not hit Gholdengo well. It seems like leading with Primarina is my best option.",
       "note": "",
       "tokens": 2360,
       "latency_ms": 8216,
       "cost_usd": 0.0005068,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1795,
+      "completion_tokens": 565,
+      "reasoning_tokens": 478,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 1,
@@ -179,12 +217,17 @@
       },
       "source": "model",
       "thought": "Lead Gholdengo is exposed to Primarina’s special offense. Use Shadowball now for reliable neutral damage and possible SpD drops, while preserving Nasty Plot and the other two Pokémon. Watch Primarina’s revealed moves; if it has Moonblast or Sparkling Aria, prioritize switching into Rotom-Wash or Mimikyu rather than risking aOHKO. Keep Gholdengo as a special attacker against Kingambit, Gliscor, or Dragonite.",
-      "hidden_reasoning": "We need choose. Primarina special likely broad. Gholdengo maybe focus blast, shadowball. Nasty plot risky but Primarina likely modest speed and SpA. Could use shadowball neutral? Primarina Water/Fairy, Ghost neutral, Steel resisted. Focus blast resisted. Shadowball 80 and SpAtk 183 vs likely HP ~170 SpDef ~150, 40% neutral. Nasty plot then shadowball next turn, but Primarina can hurt, maybe Hydro Pump? We lack Primarina moves. Need choose immediate. Shadowball is safe and can damage. Maybe focusblast has 70% and resisted, and Primarina likely Calm Mind? Focus blast chance SpDef drop. Shadowball likely. But expert belt super effective? Ghost vs Water/Fairy neutral. Could switch Rotom-Wash, better speed and perhaps Primarina. Gholdengo likely lead was bad against Primarina. Rotom-Wash has hydro pump, but Primarina Water resists. Discharge neutral. Nasty plot Gholdengo? opponent may switch. Shadowball.",
       "note": "",
       "tokens": 2410,
       "latency_ms": 4297,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2080,
+      "completion_tokens": 330,
+      "reasoning_tokens": 217,
+      "finish_reason": "stop",
+      "upstream": "Minimax"
     },
     {
       "turn": 1,
@@ -197,12 +240,17 @@
       },
       "source": "model",
       "thought": "Plan: Primarina threatens Gholdengo with Liquid Voice Hyper Voice; keep Incineroar for burns and pressure on Ghost/Steel foes, avoiding Intimidate into possible Defiant Kingambit. Save our Kingambit for an endgame with Sucker Punch. Opponent has brought Gholdengo; two more Pokémon remain hidden.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2360,
       "latency_ms": 6131,
       "cost_usd": 0.000474175,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1882,
+      "completion_tokens": 478,
+      "reasoning_tokens": 386,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 2,
@@ -215,12 +263,17 @@
       },
       "source": "model",
       "thought": "Primarina is Choice-locked into Liquid Voice Hyper Voice, which dealt 53% to Gholdengo; finish it if possible. Keep Incineroar healthy for burns and avoid Intimidate into possible Defiant Kingambit. Save our Kingambit for an endgame with Sucker Punch.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2094,
       "latency_ms": 3863,
       "cost_usd": 0.0003378,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1891,
+      "completion_tokens": 203,
+      "reasoning_tokens": 118,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 2,
@@ -233,12 +286,17 @@
       },
       "source": "model",
       "thought": "Gholdengo is faster and healthy enough to attack. Shadow Ball is neutral, more accurate than Focus Blast, and preserves Nasty Plot/Make It Rain. Avoid setting up into Hyper Voice; finish Primarina if possible. If it reveals Moonblast or Sparkling Aria, switch to Mimikyu or Rotom-Wash next.",
-      "hidden_reasoning": "We need choose. Gholdengo at 47%, Primarina 59. Shadow ball likely safe, perhaps kill. Nasty plot risk Hyper Voice. Focus blast resisted. Shadowball likely 40-50% and could kill. Choose shadowball. Could switch Rotom to resist water? Primarina STAB hurts. Mimikyu takes physical perhaps good. But Gholdengo outspeeds, shadow ball.",
       "note": "",
       "tokens": 2404,
       "latency_ms": 4088,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2232,
+      "completion_tokens": 172,
+      "reasoning_tokens": 86,
+      "finish_reason": "stop",
+      "upstream": "Minimax"
     },
     {
       "turn": 2,
@@ -251,12 +309,17 @@
       },
       "source": "model",
       "thought": "Gholdengo fainted after two Hyper Voices, so Primarina has strong special damage. Switch to Mimikyu: Ghost typing immune to Normal Hyper Voice, and Disguise/Focus Sash can absorb a hit. Plan to set up with Swords Dance and pressure Primarina while preserving Rotom-Wash as the Water/Electric closer against the remaining foes.",
-      "hidden_reasoning": "We need choose switch. Rotom-wash likely Primarina maybe threatens Hyper Voice, but Rotom has no ghost immunity. Mimikyu Ghost immune to normal, Hyper Voice sound is normal? Hyper Voice sound normal and Mimikyu immune via Ghost. So Mimikyu is ideal switch, but Primarina fairy play? only revealed hypervoice. Need preserve Gholdengo. Mimikyu can set up swords dance perhaps. Switch mimikyu, likely safe. Notes mention Primarina 59, Gholdengo fainted. Choose Mimikyu due immunity.",
       "note": "",
       "tokens": 2327,
       "latency_ms": 2636,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2118,
+      "completion_tokens": 209,
+      "reasoning_tokens": 116,
+      "finish_reason": "stop",
+      "upstream": "Minimax"
     },
     {
       "turn": 3,
@@ -269,12 +332,17 @@
       },
       "source": "model",
       "thought": "Primarina’s Hyper Voice is neutral against Mimikyu and Gholdengo, but physical pressure is ineffective. Set up Swords Dance now while Mimikyu is healthy and faster; then threaten Shadow Claw or Play Rough. Rotom-Wash remains the anti-Water closer, and Mimikyu’s Disguise/Focus Sash help against Hyper Voice.",
-      "hidden_reasoning": "We need decide. Mimikyu can SD, but Primarina special and Mimikyu weak SpD. Shadowclaw neutral physical perhaps Primarina and threatens. Focus sash. Better SD? At 59%, Shadowclaw 70 maybe ~35-45%, while Primarina hyper voice ~? 70 to Mimikyu. Could hit. Swords dance ensures. But opponent can switch. Pain split heals and halves HP, gimmicky. Shadow claw likely. Mimikyu physical attack 140, against neutral 85 defense, 70 BP, maybe 35%. Two hit. Swords Dance first is standard. Primarina likely stay and kill, but Hyper Voice neutral and Mimikyu SpD 125, roughly 55%? It took Gholdengo 87. Mimikyu survives maybe 57, then kill next. SD now allows next kill. Do SD.",
       "note": "",
       "tokens": 2586,
       "latency_ms": 3392,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2313,
+      "completion_tokens": 273,
+      "reasoning_tokens": 181,
+      "finish_reason": "stop",
+      "upstream": "Minimax"
     },
     {
       "turn": 3,
@@ -287,12 +355,17 @@
       },
       "source": "model",
       "thought": "Primarina is Choice Scarf-locked into Hyper Voice; Mimikyu’s Disguise blocks the first hit. Switch Kingambit, which resists Fairy and Ghost, then threaten it with Iron Head. Keep Incineroar away from Mimikyu’s likely Fairy attack. Opponent has used Gholdengo and Mimikyu; one of Rotom-Wash, Kingambit, Dragapult, or Ceruledge remains.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2454,
       "latency_ms": 5203,
       "cost_usd": 0.000444675,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2086,
+      "completion_tokens": 368,
+      "reasoning_tokens": 254,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 4,
@@ -305,12 +378,17 @@
       },
       "source": "model",
       "thought": "Mimikyu’s +2 Attack and superior speed let it pressure Kingambit before setup. Play Rough has stronger BP than Shadow Claw and can soften Kingambit, though a miss is possible. If it survives the hit, consider another Swords Dance or a second Play Rough. Preserve Rotom-Wash for the unseen foe or Primarina.",
-      "hidden_reasoning": "We need choose. Mimikyu +2, attack shadowclaw 140 =&gt; 196, King Def maybe 160, likely 1HKO? HP 190. At +2 196, neutral steel/ghost; defense perhaps 150, damage maybe 55-65%, two hits. Another SD risky but speed advantage lets act, King likely swords dance/iron head/kowtow. Could SD again to +4 ensure KO, but opponent maybe Swords Dance too, Mimikyu frail. Pain split equalizes, full 134 / halves king around 100, still huge. Shadow claw now perhaps dangerous. Need get damage. SD +2 likely safe immediate and build +4, but enemy could attack. Mimikyu disguise catches one. Could Shadow claw, KO maybe 44% due steel defense, not enough. Play rough neutral steel? 90 and crit but slightly less. SD is best setup, and Kambit slower. Third SD next. Yet if King uses Swords Dance, then Mimikyu physical perhaps equal. Shadow claw super effective ghost vs steel? Ghost is super effective Steel indeed! Typing: Steel resists Ghost? Steel resists Dragon, Fairy, Poison? Steel resists Ghost? In modern, Steel resists Ghost? Steel is resistant to Dragon, Fairy, Poison, Steel? Psychic. Ghost vs Steel = super effective I think yes. So shadowclaw strong, maybe KO. Specifically defense neutral steel 150, base atk with 140 and +2 =196, 70 BP, STAB 1.5: 196*70/150=91 *1.5 STAB =136, roll 94-160; 2HKO. If crit 273 KO. Play rough 90: 196*90/150*1.5=176, likely KO! Fairy neutral vs steel, physical no resist, SpDef irrelevant. 252? Damage formula 196*90/150=117.6 *1.5=176, random 124-228; King HP ~190, could 2HKO unless Def max 189: min 94? Formula actual 42*90/189=20*1.5=30 *198=59? Wait calculate level 50 formula [(42*90*196/189)/50]+2 =81, STAB 121, 64-162. So likely. Shadow claw super effective gives 91-136 likely and perhaps 2HKO. Need choose playrough potentially lower attack (10%) and better BP, and Mimikyu attack high. Could be intended. But Play Rough against Steel, and King perhaps Swords Dance. Use playrough to attack. Focus sash. Let's do playrough.",
       "note": "",
       "tokens": 3138,
       "latency_ms": 7615,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2485,
+      "completion_tokens": 653,
+      "reasoning_tokens": 563,
+      "finish_reason": "stop",
+      "upstream": "Minimax"
     },
     {
       "turn": 4,
@@ -323,12 +401,17 @@
       },
       "source": "model",
       "thought": "Kingambit is healthy against Mimikyu’s +2; use super-effective Iron Head to break Disguise and threaten a KO. Gholdengo is fainted; Primarina is Scarf-locked to Hyper Voice and at 59%. Keep Incineroar for burns and beware Intimidate if their last Pokémon is Defiant Kingambit.",
-      "hidden_reasoning": "**Considering damage calculations**\n\nI'm analyzing how Sucker Punch works here, especially since it breaks Mimikyu's disguise and does about 35% damage. The priority of Sucker Punch comes first, followed by Mimikyu's attack. Comparing Iron Head, which is also super effective, I'm estimating the damage it deals after breaking the disguise. With various calculations and modifiers, it looks like Iron Head is likely the better option for effective damage output. But I need to be wary of Mimikyu's potential to counterattack.",
       "note": "",
       "tokens": 2932,
       "latency_ms": 10578,
       "cost_usd": 0.000616175,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2266,
+      "completion_tokens": 666,
+      "reasoning_tokens": 571,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 5,
@@ -341,12 +424,17 @@
       },
       "source": "model",
       "thought": "Mimikyu retains +2 Attack and outspeeds Kingambit. Play Rough is super effective and can threaten the unscathed foe; avoid Swords Dance, which would waste its stronger immediate damage. If it becomes low, use Pain Split or switch to Rotom-Wash, preserving Rotom against Primarina and the unseen final Pokémon.",
-      "hidden_reasoning": "We need choose. Mimikyu at +2, Kingambit full. Play rough likely 4x? Fairy vs dark super, steel neutral => 2x, not 4. At +2 90 BP, perhaps ~70-80% given defense. Do another playrough better than SD. Focus sash full? HP 118 so sash won't activate. Disguise consumed. Could switch, but why. Play rough. Need notes <=60 words.",
       "note": "",
       "tokens": 2734,
       "latency_ms": 2381,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2549,
+      "completion_tokens": 185,
+      "reasoning_tokens": 97,
+      "finish_reason": "stop",
+      "upstream": "Minimax"
     },
     {
       "turn": 5,
@@ -359,12 +447,17 @@
       },
       "source": "model",
       "thought": "Kingambit is healthy with Mimikyu’s Disguise broken; use Iron Head to exploit its Fairy weakness. Mimikyu is at +2 and has shown Swords Dance and Play Rough; Kingambit resists Fairy. Gholdengo is fainted. Primarina is Scarf-locked into Hyper Voice at 59%; preserve Incineroar for burns. Opponent has one unseen Pokémon remaining: Rotom-Wash, Kingambit, Dragapult, or Ceruledge.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2698,
       "latency_ms": 4963,
       "cost_usd": 0.000465425,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2356,
+      "completion_tokens": 342,
+      "reasoning_tokens": 218,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 5,
@@ -377,7 +470,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -395,12 +487,17 @@
       },
       "source": "model",
       "thought": "Kingambit is at 49% against full-health Rotom-Wash, which likely outspeeds and may have Hydro Pump or Volt Switch. Sucker Punch can chip it before Kingambit goes down if it attacks; then Primarina can threaten it with super-effective Energy Ball. Gholdengo and Mimikyu are fainted.",
-      "hidden_reasoning": "**Analyzing battle strategy**\n\nI need to choose wisely here. Switching Rotom-W into Kingambit gives me options like Hydro Pump, Willowisp, or Volt Switch. If I switch in Primarina, Scarf Primarina could resist water and be immune to electric, though it's currently locked into Hyper Voice. Primarina's Energy Ball might be able to score a KO, especially if Rotom is outspeeding. Kingambit’s Sucker Punch could be problematic, but Rotom’s attack will still yield modest damage. Ultimately, switching to Primarina seems best for a favorable Energy Ball threat.**Evaluating battle moves**\n\nI’m calculating 90 x 2 for SpA at 178 against Rotom's SpD, which is around 114 to 174, and HP of 125 to 157. This leads me to believe the damage could be between 70-100%, but not guaranteed. If I predict a Volt Switch, that might hit hard, especially since Primarina can’t resist it well—water is weak against electric! I could let Kingambit take a hit with Sucker Punch, but Hydro Pump could take it down. Ultimately, switching to Primarina might not be worth it either.",
       "note": "",
       "tokens": 3064,
       "latency_ms": 13322,
       "cost_usd": 0.00058955,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2513,
+      "completion_tokens": 551,
+      "reasoning_tokens": 458,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 6,
@@ -413,12 +510,17 @@
       },
       "source": "model",
       "thought": "Kingambit is weakened to 49% and threatens Rotom with strong physical attacks. Rotom is faster and can safely attack directly. Use Discharge for reliable neutral damage and possible paralysis; avoid Nasty Plot, which gives Kingambit another turn to attack. Keep Rotom healthy for Primarina and the unseen final Pokémon.",
-      "hidden_reasoning": "We need choose. Kingambit 49, Rotom special attacker. Discharge 80 neutral, hydro 110 but Steel resists? Water vs steel 0.5, electric neutral, special resists water/steel? Water neutral vs steel? Steel resists water 0.5. Nasty plot risky. Discharge likely. Need preserve? No need switch. Discharge can do ~? Rotom SpA 155, Kingambit SpD, 49% HP. likely 40-50%, perhaps KO? Use discharge, life orb. Nasty plot then hydro? Kingambit physical. Discharge.",
       "note": "",
       "tokens": 2780,
       "latency_ms": 13320,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2572,
+      "completion_tokens": 208,
+      "reasoning_tokens": 125,
+      "finish_reason": "stop",
+      "upstream": "Minimax"
     },
     {
       "turn": 7,
@@ -431,12 +533,17 @@
       },
       "source": "model",
       "thought": "Rotom-Wash is faster and must secure the KO on the nearly defeated Kingambit before it attacks. Discharge is reliable, stronger than Volt Switch, and should finish at 3% HP. If it survives, face Hyper Voice with Rotom’s Electric typing; preserve the final available slot against the unseen Pokémon.",
-      "hidden_reasoning": "We need decide. Rotom 27 hp, kingambit 3. Need KO. Discharge likely 80 BP with SpA155 vs def perhaps, life orb, enough? Level 50 damage ~ (42*80*155/130)/50+2=82 perhaps with life orb 106, KO. But Kingambit Sucker Punch first? Rotom faster, move first. Need attack. Discharge. Could hydro pump maybe 110 and likely KO, but 80% miss and kingambit hits. Discharge reliable. Parasysis irrelevant. Use discharge. Notes under 60.",
       "note": "",
       "tokens": 2845,
       "latency_ms": 2617,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2640,
+      "completion_tokens": 205,
+      "reasoning_tokens": 124,
+      "finish_reason": "stop",
+      "upstream": "Minimax"
     },
     {
       "turn": 7,
@@ -449,12 +556,17 @@
       },
       "source": "model",
       "thought": "Rotom-Wash is the opponent’s last Pokémon, at 20% with Life Orb; its Discharge left Kingambit at 7 HP. Sucker Punch dealt about 60% before recoil, so use it again to finish if Rotom attacks. If Kingambit falls, Primarina’s Energy Ball threatens the weakened Rotom.",
-      "hidden_reasoning": "**Analyzing battle strategy**\n\nI'm figuring out if I should use Sucker Punch to potentially knock out Rotom. It has a max HP of 100 and is currently at 20%. Previously, Sucker Punch brought it down to 30%, and then recoil took it to 20%. Rotom will likely use Discharge, but might predict a switch. All my other Pokémon are fainted, so I can’t switch out. Since Sucker Punch has priority, it’s a calculated risk to try for the KO now.",
       "note": "",
       "tokens": 2853,
       "latency_ms": 4337,
       "cost_usd": 0.000452925,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2596,
+      "completion_tokens": 257,
+      "reasoning_tokens": 163,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     }
   ]
 }

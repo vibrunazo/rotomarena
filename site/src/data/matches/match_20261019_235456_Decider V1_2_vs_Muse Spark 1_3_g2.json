@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c5",
   "date": "20261019",
+  "status": "rated",
+  "rules_hash": "2242ef916d73a99e8ae697fe891ddf632ce90d73a0c13af96ba21618d0dc3a4d",
+  "tags": [],
   "players": [
     {
       "config_id": "pplx_decider_v1_2",
@@ -38,6 +41,43 @@
   "turns": 12,
   "duration_seconds": 547.07,
   "void_reason": null,
+  "seed": "sodium,1f6b597daf3c337688a7ad4945c1b33d",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,1f6b597daf3c337688a7ad4945c1b33d\"}",
+    ">player p1 {\"name\":\"Decider V1.2\",\"team\":\"Tyranitar||Leftovers|SandStream|Earthquake,StealthRock,KnockOff,StoneEdge|Adamant|,32,,,2,32||||50|]Metagross||LifeOrb|ClearBody|MeteorMash,BulletPunch,IcePunch,ThunderPunch|Adamant|,32,,,2,32|N|||50|]Dragonite||ChoiceScarf|Multiscale|Outrage,ExtremeSpeed,Earthquake,AirSlash|Adamant|,32,,,2,32||||50|]Rotom|RotomWash|LightClay|Levitate|LightScreen,Reflect,VoltSwitch,WillOWisp|Calm|,,,32,2,32|N|||50|]Weavile||FocusSash|Pressure|Avalanche,NightSlash,IceShard,NastyPlot|Jolly|,32,,,2,32||||50|]Incineroar||ShedShell|Intimidate|Crunch,Roar,WillOWisp,FirePunch|Impish|32,,17,,17,||||50|\"}",
+    ">player p2 {\"name\":\"Muse Spark 1.3\",\"team\":\"Gholdengo||WiseGlasses|GoodasGold|NastyPlot,MakeItRain,ShadowBall,Recover|Timid|2,,,32,,32|N|||50|]Kingambit||LumBerry|SupremeOverlord|SwordsDance,KowtowCleave,SuckerPunch,IronHead|Adamant|32,32,,,2,||||50|]Dragonite||Leftovers|Multiscale|DragonDance,ExtremeSpeed,Earthquake,FirePunch|Jolly|2,32,,,,32||||50|]Rotom|RotomWash|SitrusBerry|Levitate|VoltSwitch,HydroPump,WillOWisp,Protect|Bold|32,,32,2,,|N|||50|]Garchomp||ChoiceScarf|RoughSkin|Earthquake,DragonClaw,StoneEdge,PoisonJab|Jolly|2,32,,,,32||||50|]Mimikyu||LifeOrb|Disguise|SwordsDance,PlayRough,ShadowClaw,ShadowSneak|Jolly|2,32,,,,32||||50|\"}",
+    ">p1 team 1, 2, 3",
+    ">p2 team 4, 3, 5",
+    ">p1 move stealthrock",
+    ">p2 move willowisp",
+    ">p1 move stoneedge",
+    ">p2 move voltswitch",
+    ">p2 switch 3",
+    ">p1 move earthquake",
+    ">p2 move earthquake",
+    ">p1 switch 2",
+    ">p1 move icepunch",
+    ">p2 switch 3",
+    ">p1 move thunderpunch",
+    ">p2 move willowisp",
+    ">p1 move thunderpunch",
+    ">p2 move hydropump",
+    ">p1 move thunderpunch",
+    ">p2 move protect",
+    ">p1 move thunderpunch",
+    ">p2 move hydropump",
+    ">p1 move thunderpunch",
+    ">p2 move hydropump",
+    ">p2 switch 3",
+    ">p1 move icepunch",
+    ">p2 move earthquake",
+    ">p1 switch 3",
+    ">p1 move outrage",
+    ">p2 switch 2",
+    ">p2 switch 2",
+    ">p1 move outrage",
+    ">p2 move dragonclaw"
+  ],
   "log": [
     "|init|battle",
     "|gametype|singles",
@@ -207,6 +247,7 @@
     "|",
     "|win|Perplexity Decider V1.2"
   ],
+  "reasoning_traces": 15,
   "decisions": [
     {
       "turn": 0,
@@ -219,12 +260,16 @@
       },
       "source": "model",
       "thought": "Lead: 31% BRING: tyranitar, 25% BRING: rotomwash, 15% BRING: weavile\nPick 2: 30% BRING: metagross, 23% BRING: dragonite, 18% BRING: rotomwash\nPick 3: 29% BRING: dragonite, 27% BRING: rotomwash, 23% BRING: weavile",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 5617,
       "latency_ms": 1636,
       "cost_usd": 0.00011234,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 5617,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 0,
@@ -237,12 +282,17 @@
       },
       "source": "model",
       "thought": "Plan: Bring Rotom + Dragonite + Scarf Garchomp. Rotom burns Tyranitar/Metagross/Incineroar, pivots. Dragonite DD sweeps with EQ/Fire Punch + ESpeed. Garchomp revenge kills Weavile/Dragonite. Expect Mega Metagross/Tyranitar + Incineroar support.",
-      "hidden_reasoning": "Analyzing Gen 9 VGC team matchups with Mega Evolution rules to determine viable Mega options and counters.Evaluating Mega Evolution mechanics without items and mapping type matchups for the core team.Selecting Garchomp, Rotom-Wash, and Gholdengo as the core to cover the opposing Mega Tyranitar and Mega Metagross.Evaluating matchup coverage and speed tiers to choose between Gholdengo and Mimikyu for the final slot.",
       "note": "",
       "tokens": 5207,
       "latency_ms": 44661,
       "cost_usd": 0.0008597,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1817,
+      "completion_tokens": 3390,
+      "reasoning_tokens": 3184,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 1,
@@ -255,7 +305,6 @@
       },
       "source": "model",
       "thought": "42% MOVE: stealthrock, 27% MOVE: stoneedge, 24% MOVE: knockoff",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1906,
       "latency_ms": 687,
@@ -267,7 +316,12 @@
         "MOVE: stoneedge": 0.26524772157864307,
         "SWITCH: metagross": 0.03364239927036979,
         "SWITCH: dragonite": 0.026591611510277658
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1906,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -280,12 +334,17 @@
       },
       "source": "model",
       "thought": "Plan: Burn Ttar lead, pivot Rotom, DD Dragonite sweep, Scarf Chomp revenge Weavile/Dnite. Expect Mega Ttar/Metagross + Incineroar. Keep Multiscale intact, keep Rotom healthy for Wisp/pivot.",
-      "hidden_reasoning": "Evaluating Rotom-Wash versus Tyranitar lead matchup and move options under Mega Evolution format constraints.Assessing Will-O-Wisp versus Hydro Pump and Volt Switch tradeoffs against the lead.",
       "note": "",
       "tokens": 3404,
       "latency_ms": 22068,
       "cost_usd": 0.0004901,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1907,
+      "completion_tokens": 1497,
+      "reasoning_tokens": 1374,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 2,
@@ -298,7 +357,6 @@
       },
       "source": "model",
       "thought": "37% MOVE: stoneedge, 35% MOVE: knockoff, 13% SWITCH: metagross",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2012,
       "latency_ms": 577,
@@ -310,7 +368,12 @@
         "MOVE: stoneedge": 0.3676719152398579,
         "SWITCH: metagross": 0.1284654107414628,
         "SWITCH: dragonite": 0.1101877093488665
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2012,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -323,12 +386,17 @@
       },
       "source": "model",
       "thought": "Burned Ttar, rocks up. Plan: pivot Rotom with Volt Switch, preserve health, then DD Dragonite sweep and Scarf Chomp revenge Weavile/Dnite. Expect crippled Ttar to switch to Dragonite/Rotom/Metagross.",
-      "hidden_reasoning": "Evaluating Rotom's move choice against a burned Tyranitar in sandstorm with hazards, weighing Volt Switch pivot versus Hydro Pump damage.Assessing Rock-type neutrality and Stealth Rock damage for switching to Dragonite or Garchomp.Evaluating Volt Switch momentum versus Hydro Pump damage against Tyranitar and likely switches.Balancing Volt Switch momentum against Hydro Pump damage while factoring burn and sandstorm chip.",
       "note": "",
       "tokens": 4546,
       "latency_ms": 34491,
       "cost_usd": 0.000590874,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2069,
+      "completion_tokens": 2477,
+      "reasoning_tokens": 2310,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 2,
@@ -341,12 +409,17 @@
       },
       "source": "model",
       "thought": "Burned Ttar crippled. Rocks break Dragonite Multiscale, Stone Edge 2x vs Dragonite. Garchomp resists Rock, immune to sand, threatens EQ. Pivot to Chomp now, preserve Dragonite sweep later.",
-      "hidden_reasoning": "Evaluating type matchups and hazard damage to choose between Dragonite and Garchomp for the forced switch.Comparing residual damage and speed tiers to decide the pivot into Tyranitar.",
       "note": "",
       "tokens": 3024,
       "latency_ms": 13916,
       "cost_usd": 0.0003971,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2077,
+      "completion_tokens": 947,
+      "reasoning_tokens": 830,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 3,
@@ -359,7 +432,6 @@
       },
       "source": "model",
       "thought": "32% MOVE: earthquake, 21% SWITCH: metagross, 19% MOVE: knockoff",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2299,
       "latency_ms": 518,
@@ -371,7 +443,12 @@
         "MOVE: stoneedge": 0.05703822241703833,
         "SWITCH: metagross": 0.21234127412854492,
         "SWITCH: dragonite": 0.1399768088547824
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2299,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -384,12 +461,17 @@
       },
       "source": "model",
       "thought": "Plan: KO burned Ttar with EQ. Beware Dragonite/Rotom immune switch to block EQ; then pivot. Scarf Chomp outspeeds Weavile. Rocks break Dragonite Multiscale, preserve sweep. Rotom still for Wisp/pivot.",
-      "hidden_reasoning": "Evaluating Pokemon battle damage and move lock mechanics for Garchomp versus Tyranitar.Assessing switch-in options that are immune or resistant to Earthquake.Evaluating Earthquake immunity and Choice Scarf lock risks against predicted switches.Assessing switch-in risk and move coverage versus Earthquake lock-in.Evaluating sacrifice timing and priority threats against the locked move risk.Comparing Stone Edge and Dragon Claw coverage against immunities and Multiscale.Evaluating Dragon Claw as the safer locked choice versus EQ's higher risk from immunities.",
       "note": "",
       "tokens": 7590,
       "latency_ms": 72509,
       "cost_usd": 0.0012898,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2282,
+      "completion_tokens": 5308,
+      "reasoning_tokens": 5115,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 3,
@@ -402,7 +484,6 @@
       },
       "source": "model",
       "thought": "61% SWITCH: metagross, 39% SWITCH: dragonite",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2017,
       "latency_ms": 488,
@@ -410,7 +491,12 @@
       "probabilities": {
         "SWITCH: metagross": 0.6093248569678449,
         "SWITCH: dragonite": 0.39067514303215517
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2017,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -423,7 +509,6 @@
       },
       "source": "model",
       "thought": "78% MOVE: icepunch, 11% MOVE: meteormash, 8% SWITCH: dragonite",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2355,
       "latency_ms": 526,
@@ -434,7 +519,12 @@
         "MOVE: icepunch": 0.7829081542962179,
         "MOVE: thunderpunch": 0.006642956334132434,
         "SWITCH: dragonite": 0.07908683014990513
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2355,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -447,12 +537,17 @@
       },
       "source": "model",
       "thought": "Plan: Ttar removed. Scarf Chomp EQ-locked vs Metagross, foe likely pivots to immune Dragonite/Rotom-Wash. Switch to Rotom to block Steel, scout, Wisp or Volt out. Keep Dragonite healthy for late sweep, preserve Chomp for Weavile revenge.",
-      "hidden_reasoning": "Analyzing Choice Scarf lock mechanics and speed tiers to evaluate staying in versus switching against Metagross.Verifying speed calculations against Choice Scarf and confirming type matchup before committing to Earthquake.Evaluating a switch to Rotom-Wash to avoid a locked move against an immune target.",
       "note": "",
       "tokens": 3809,
       "latency_ms": 25262,
       "cost_usd": 0.0005348,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2270,
+      "completion_tokens": 1539,
+      "reasoning_tokens": 1386,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 5,
@@ -465,7 +560,6 @@
       },
       "source": "model",
       "thought": "48% MOVE: thunderpunch, 32% SWITCH: dragonite, 16% MOVE: icepunch",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2478,
       "latency_ms": 518,
@@ -476,7 +570,12 @@
         "MOVE: icepunch": 0.16006785032341578,
         "MOVE: thunderpunch": 0.4760877728554346,
         "SWITCH: dragonite": 0.321878837567729
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2478,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -489,12 +588,17 @@
       },
       "source": "model",
       "thought": "Plan: Keep Rotom as Metagross wall, dragons both 4x weak to Ice Punch. Burn Metagross to halve its attack, then pivot. Preserve Scarf Chomp for Weavile revenge, Dragonite for late sweep. Rocks already break Multiscale.",
-      "hidden_reasoning": "Analyzing type matchups and damage calculations to choose the next move for Rotom versus Metagross.Evaluating speed tiers and sand damage to weigh Will-O-Wisp against a potential second Ice Punch.Assessing type matchups and hazard impact to rule out switching into Ice Punch and favor burning Metagross.Evaluating Volt Switch momentum versus Will-O-Wisp burn utility against likely switch-ins and sand chip.Reassessing Metagross coverage and recoil mechanics to weigh Will-O-Wisp against a potential Steel STAB KO.",
       "note": "",
       "tokens": 6073,
       "latency_ms": 55013,
       "cost_usd": 0.0009645,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2501,
+      "completion_tokens": 3572,
+      "reasoning_tokens": 3375,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 6,
@@ -507,7 +611,6 @@
       },
       "source": "model",
       "thought": "70% MOVE: thunderpunch, 20% SWITCH: dragonite, 5% MOVE: icepunch",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2583,
       "latency_ms": 579,
@@ -518,7 +621,12 @@
         "MOVE: icepunch": 0.04539792327387842,
         "MOVE: thunderpunch": 0.6977877259895656,
         "SWITCH: dragonite": 0.20392364666938503
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2583,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 6,
@@ -531,12 +639,17 @@
       },
       "source": "model",
       "thought": "Plan: Metagross burned, LO + burn chip kills it. Keep Rotom in, both Dragons/Garchomp 4x weak to Ice Punch, Garchomp immune to Thunder only. Attack with Hydro Pump, don't force bad Volt pivot. Preserve Scarf Chomp for Weavile, Dragonite for late sweep.",
-      "hidden_reasoning": "Evaluating low-HP Rotom versus burned Metagross damage and coverage to choose between Dragonite and Garchomp.Assessing burned Metagross chip damage and Rotom's survival to compare Volt Switch pivot versus Protect scouting.Evaluating Protect to stall burn chip against switching to a 4x Ice-weak teammate.Comparing Hydro Pump damage and accuracy against Protect to preserve HP and stall burn damage.Evaluating Hydro Pump versus Volt Switch given Life Orb recoil interaction and possible switch-ins.",
       "note": "",
       "tokens": 6309,
       "latency_ms": 52321,
       "cost_usd": 0.0010004,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2614,
+      "completion_tokens": 3695,
+      "reasoning_tokens": 3495,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 7,
@@ -549,7 +662,6 @@
       },
       "source": "model",
       "thought": "79% MOVE: thunderpunch, 14% SWITCH: dragonite, 3% MOVE: icepunch",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2691,
       "latency_ms": 678,
@@ -560,7 +672,12 @@
         "MOVE: icepunch": 0.03072216053160651,
         "MOVE: thunderpunch": 0.7905585833258478,
         "SWITCH: dragonite": 0.13986589896737595
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2691,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 7,
@@ -573,12 +690,17 @@
       },
       "source": "model",
       "thought": "Plan: Trade Rotom for burned LO Metagross. Avoid locking Scarf Chomp EQ into possible Dragonite/Rotom immune. Stall with Protect for burn chip, then Hydro to finish. Keep Dragonite healthy, avoid rocks breaking Multiscale early. Save Chomp to revenge Weavile.",
-      "hidden_reasoning": "Analyzing battle state and damage calculations to verify Rotom's HP and Metagross burn status for turn 7.Evaluating Volt Switch versus Hydro Pump damage and Metagross burn plus Life Orb recoil over subsequent turns.Extending damage and hazard calculations to include Volt Switch, Protect, and Stealth Rock interactions.Evaluating Protect versus Volt Switch for momentum, scouting, and burn chip while accounting for speed and accuracy.Shifting to Protect to block a potential Meteor Mash KO and preserve Rotom for a safe Volt Switch pivot.Evaluating Meteor Mash risk versus Volt Switch momentum while weighing opponent switch and coverage options.Shifting to Hydro Pump plus Protect to avoid Choice lock and preserve Rotom.Evaluating Hydro Pump miss risk versus Volt Switch lock and Protect stall for Rotom survival.",
       "note": "",
       "tokens": 8179,
       "latency_ms": 78081,
       "cost_usd": 0.0013647,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2711,
+      "completion_tokens": 5468,
+      "reasoning_tokens": 5213,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 8,
@@ -591,7 +713,6 @@
       },
       "source": "model",
       "thought": "72% MOVE: thunderpunch, 21% SWITCH: dragonite, 4% MOVE: icepunch",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2756,
       "latency_ms": 599,
@@ -602,7 +723,12 @@
         "MOVE: icepunch": 0.03712513412353578,
         "MOVE: thunderpunch": 0.7194726754022502,
         "SWITCH: dragonite": 0.20540453381732876
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2756,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 8,
@@ -615,12 +741,17 @@
       },
       "source": "model",
       "thought": "Plan: Trade Rotom for burned LO Metagross. Hydro for max damage, force LO+burn chip to KO. Keep Scarf Chomp to revenge Weavile, Dragonite healthy for late sweep. Don't hard switch dragons into Ice Punch. Last foe unknown Dragonite/Rotom/Weavile/Incineroar.",
-      "hidden_reasoning": "Analyzing Pokémon battle damage calculations and move options to determine the optimal turn 8 play.Evaluating residual HP and recoil effects to compare surviving a hit versus switching out.Comparing Hydro Pump's accuracy risk and KO potential against Volt Switch's safe pivot given Metagross's revealed moveset and type matchups.Evaluating Hydro Pump versus Volt Switch given Rotom's low HP and Stealth Rock damage on re-entry.",
       "note": "",
       "tokens": 5178,
       "latency_ms": 27512,
       "cost_usd": 0.0007599,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2757,
+      "completion_tokens": 2421,
+      "reasoning_tokens": 2238,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 9,
@@ -633,7 +764,6 @@
       },
       "source": "model",
       "thought": "73% MOVE: thunderpunch, 19% SWITCH: dragonite, 4% MOVE: icepunch",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2848,
       "latency_ms": 643,
@@ -644,7 +774,12 @@
         "MOVE: icepunch": 0.0410265726103132,
         "MOVE: thunderpunch": 0.7266244890836203,
         "SWITCH: dragonite": 0.1859987360242999
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2848,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 9,
@@ -657,12 +792,17 @@
       },
       "source": "model",
       "thought": "Plan: Sac low Rotom to finish burned LO Metagross. Hydro Pump max damage, then revenge with Scarf Garchomp EQ which KOs. Avoid Volt Switch giving free hit on incoming. Keep Dragonite healthy for last foe Weavile/Dragonite/Rotom/Incineroar.",
-      "hidden_reasoning": "Evaluating Protect move success rate and damage calculations for Rotom versus burned Metagross to determine the optimal turn 9 action.Comparing Volt Switch pivot utility against Hydro Pump KO odds and Protect burn chip while accounting for speed and Life Orb recoil.Evaluating a scarfed Garchomp switch to KO the burned Metagross while avoiding Ice Punch.Comparing Hydro Pump versus Volt Switch to avoid giving Metagross a free hit on the incoming revenge killer.",
       "note": "",
       "tokens": 5273,
       "latency_ms": 35252,
       "cost_usd": 0.0007694,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2852,
+      "completion_tokens": 2421,
+      "reasoning_tokens": 2236,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 9,
@@ -675,12 +815,17 @@
       },
       "source": "model",
       "thought": "Plan: Send Scarf Chomp to revenge 22% burned Metagross, keep Dragonite Multiscale intact from rocks. Chomp outspeeds and EQs for KO. Beware 4x Ice Punch but we move first. Save Dragonite healthy for last foe.",
-      "hidden_reasoning": "Evaluating switch options after Rotom fainted, balancing Stealth Rock impact on Multiscale against Garchomp’s speed to safely revenge Metagross.Resolving Garchomp’s scarfed speed versus Weavile and Stealth Rock damage to preserve Dragonite’s Multiscale.Confirming Garchomp outspeeds and KOs Metagross while preserving Dragonite’s Multiscale.",
       "note": "",
       "tokens": 4560,
       "latency_ms": 24688,
       "cost_usd": 0.0006373,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2747,
+      "completion_tokens": 1813,
+      "reasoning_tokens": 1644,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 10,
@@ -693,7 +838,6 @@
       },
       "source": "model",
       "thought": "58% MOVE: icepunch, 34% SWITCH: dragonite, 4% MOVE: meteormash",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2967,
       "latency_ms": 549,
@@ -704,7 +848,12 @@
         "MOVE: icepunch": 0.5791060907983125,
         "MOVE: thunderpunch": 0.008278860754088336,
         "SWITCH: dragonite": 0.34250059809741046
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2967,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 10,
@@ -717,12 +866,17 @@
       },
       "source": "model",
       "thought": "Plan: Scarf Chomp locked EQ KOs 22% burned Metagross. Keep Dragonite full for last foe unknown. Avoid rocks breaking Multiscale. Preserve Chomp to revenge Weavile if last.",
-      "hidden_reasoning": "Analyzing a Pokemon battle scenario to confirm Choice Scarf locks Garchomp to Earthquake and that it will KO Metagross despite the burn.",
       "note": "",
       "tokens": 3414,
       "latency_ms": 6158,
       "cost_usd": 0.0003857,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2971,
+      "completion_tokens": 443,
+      "reasoning_tokens": 344,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 10,
@@ -735,7 +889,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -753,7 +906,6 @@
       },
       "source": "model",
       "thought": "54% MOVE: outrage, 31% MOVE: extremespeed, 12% MOVE: earthquake",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2939,
       "latency_ms": 1192,
@@ -763,7 +915,12 @@
         "MOVE: extremespeed": 0.30960986588401324,
         "MOVE: earthquake": 0.11846180184571961,
         "MOVE: airslash": 0.0317623941663222
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2939,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 11,
@@ -776,12 +933,17 @@
       },
       "source": "model",
       "thought": "Locked EQ can't hit flying Dragonite, must switch own Dragonite despite rocks breaking Multiscale. Plan: Dragon Dance race, ExtremeSpeed priority, EQ coverage. Keep Chomp scarf to revenge later.",
-      "hidden_reasoning": "Analyzing battle state and choice-lock constraints to determine the only legal switch action.Evaluating Stealth Rock damage and speed calculations to confirm switching is the only viable move.",
       "note": "",
       "tokens": 4478,
       "latency_ms": 16984,
       "cost_usd": 0.0006026,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2930,
+      "completion_tokens": 1548,
+      "reasoning_tokens": 1444,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 11,
@@ -794,7 +956,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -812,7 +973,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -830,12 +990,17 @@
       },
       "source": "model",
       "thought": "Opp Dnite locked in Outrage, we outspeed. EQ useless vs flying. Dragon Claw (STAB 2x) outdamages Stone Edge and is accurate, best OHKO chance if InnerFocus frail. Likely Multiscale survives then we fall to Outrage, but no other play.",
-      "hidden_reasoning": "Analyzing battle state to determine if Choice Scarf lock resets after switching and which moves are legal.Evaluating damage calculations and move legality given type matchups and speed advantage.Recalculating damage ranges and survival thresholds to confirm the KO outcome.",
       "note": "",
       "tokens": 5376,
       "latency_ms": 37601,
       "cost_usd": 0.0007683,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3069,
+      "completion_tokens": 2307,
+      "reasoning_tokens": 2163,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     }
   ]
 }

@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c5",
   "date": "20261019",
+  "status": "rated",
+  "rules_hash": "2242ef916d73a99e8ae697fe891ddf632ce90d73a0c13af96ba21618d0dc3a4d",
+  "tags": [],
   "players": [
     {
       "config_id": "minimax_m3_1_flash",
@@ -38,6 +41,24 @@
   "turns": 4,
   "duration_seconds": 15.08,
   "void_reason": null,
+  "seed": "sodium,5abcb9b101579531b3581a3968715e5f",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,5abcb9b101579531b3581a3968715e5f\"}",
+    ">player p1 {\"name\":\"MiniMax M3.1 Flash\",\"team\":\"Rotom|RotomWash|Magnet|Levitate|Thunderbolt,HydroPump,WillOWisp,VoltSwitch|Timid|,,,32,2,32|N|||50|]Gholdengo||ChoiceScarf|GoodasGold|MakeItRain,ShadowBall,FocusBlast,Trick|Timid|,,,32,2,32|N|||50|]Kingambit||Leftovers|Defiant|SwordsDance,FoulPlay,IronHead,SuckerPunch|Adamant|,32,,,2,32||||50|]Arcanine|ArcanineHisui|MuscleBand|Intimidate|FlareBlitz,ExtremeSpeed,WillOWisp,MorningSun|Jolly|,32,,,2,32||||50|]Annihilape||BlackBelt|VitalSpirit|BulkUp,DrainPunch,RageFist,ShadowPunch|Jolly|,32,,2,,32||||50|]Hatterene||TwistedSpoon|MagicBounce|TrickRoom,DazzlingGleam,Psychic,HealingWish|Timid|32,,,2,32,|F|||50|\"}",
+    ">player p2 {\"name\":\"Jev 1.13\",\"team\":\"Rotom|RotomWash|Leftovers|Levitate|VoltSwitch,Thunderbolt,WillOWisp,Protect|Timid|,,,32,2,32|N|||50|]Aegislash||FocusSash|StanceChange|KingsShield,ShadowBall,SwordsDance,Protect|Adamant|32,,2,,,32||||50|]Toxapex||BigRoot|Regenerator|Recover,Protect,Toxic,ToxicSpikes|Bold|32,,2,,,32||||50|]Corviknight||ChoiceScarf|MirrorArmor|Uturn,IronHead,Protect,Roost|Bold|32,,2,,,32||||50|]Dragapult||LifeOrb|Infiltrator|ShadowBall,DragonDarts,Protect,Uturn|Timid|,,,32,2,32||||50|]Gholdengo||ExpertBelt|GoodasGold|Poltergeist,ShadowBall,Protect,NastyPlot|Timid|,,,32,2,32|N|||50|\"}",
+    ">p1 team 2, 1, 3",
+    ">p2 team 5, 6, 1",
+    ">p1 move shadowball",
+    ">p2 move shadowball",
+    ">p2 switch 3",
+    ">p1 move shadowball",
+    ">p2 move thunderbolt",
+    ">p1 move shadowball",
+    ">p2 move thunderbolt",
+    ">p2 switch 2",
+    ">p1 move shadowball",
+    ">p2 move shadowball"
+  ],
   "log": [
     "|init|battle",
     "|gametype|singles",
@@ -105,6 +126,7 @@
     "|",
     "|win|MiniMax M3.1 Flash"
   ],
+  "reasoning_traces": 5,
   "decisions": [
     {
       "turn": 0,
@@ -117,12 +139,16 @@
       },
       "source": "model",
       "thought": "Lead: 44% BRING: dragapult, 17% BRING: gholdengo, 15% BRING: aegislash\nPick 2: 48% BRING: gholdengo, 17% BRING: rotomwash, 14% BRING: aegislash\nPick 3: 39% BRING: rotomwash, 26% BRING: aegislash, 20% BRING: corviknight",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 6424,
       "latency_ms": 1315,
       "cost_usd": 0.000269808,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 6424,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 0,
@@ -135,12 +161,17 @@
       },
       "source": "model",
       "thought": "Lead Gholdengo for broad special coverage and Scarf speed, with Rotom-Wash and Kingambit as flexible backups. Threat order: Dragapult, Corviknight, opposing Rotom-Wash. Use Rotom’s Water moves against Corviknight and Gholdengo against Dragons; Kingambit handles physical threats and can set up Swords Dance.",
-      "hidden_reasoning": "We need choose 3. Need strategize. Our Rotom vs their Rotom. Lead maybe Gholdengo scarf, back Rotom, Kingambit. Mega available maybe Gholdengo. Opponent threats Dragapult, Corviknight. Gholdengo outspeeds most, Rotom 151. Kingambit handles physical. Could lead Rotom to threaten Hydro/Tbolt and scout. Their Rotom possibly choice specs. Best Gholdengo lead for broad coverage, but Shadowball resisted by? Corviknight ghost neutral steel resisted? Corviknight is steel/ghost, shadowball resisted. Dragapult neutral. Aegislash resisted. Make it rain good steel vs steel no effect. Focus blast. Maybe Mega Gholdengo is strong. Team preview only, no actions. Lead Gholdengo, back Rotom, Kingambit. Opp may lead Rotom. Notes under 60.",
       "note": "",
       "tokens": 2276,
       "latency_ms": 3441,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1990,
+      "completion_tokens": 286,
+      "reasoning_tokens": 186,
+      "finish_reason": "stop",
+      "upstream": "Minimax"
     },
     {
       "turn": 1,
@@ -153,7 +184,6 @@
       },
       "source": "model",
       "thought": "85% MOVE: shadowball, 7% SWITCH: gholdengo, 3% MOVE: protect",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2217,
       "latency_ms": 381,
@@ -165,7 +195,12 @@
         "MOVE: uturn": 0.01,
         "SWITCH: gholdengo": 0.07,
         "SWITCH: rotomwash": 0.03
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2217,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -178,12 +213,17 @@
       },
       "source": "model",
       "thought": "Lead Gholdengo is a strong matchup against Dragapult: Shadow Ball is super effective, while its Choice Scarf may outpace Dragon Pulse. Avoid Focus Blast against Ghost. Threaten Dragapult first, then assess its revealed speed and moves before deciding whether Rotom-Wash or Kingambit should enter.",
-      "hidden_reasoning": "We need choose move. Scarf locked perhaps first move, make rain lowers SpA, shadow ball better but Dragapult can possibly outspeed. Trick useful? Unknown item. Make it rain weakens Dragapult special, Gholdengo special. Shadowball super effective but 80. Focus no effect. Choose shadowball likely. Need exact format notes <=60 words.",
       "note": "",
       "tokens": 2283,
       "latency_ms": 2517,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2127,
+      "completion_tokens": 156,
+      "reasoning_tokens": 75,
+      "finish_reason": "stop",
+      "upstream": "Minimax"
     },
     {
       "turn": 1,
@@ -196,7 +236,6 @@
       },
       "source": "model",
       "thought": "51% SWITCH: rotomwash, 49% SWITCH: gholdengo",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1867,
       "latency_ms": 396,
@@ -204,7 +243,12 @@
       "probabilities": {
         "SWITCH: gholdengo": 0.49,
         "SWITCH: rotomwash": 0.51
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1867,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -217,7 +261,6 @@
       },
       "source": "model",
       "thought": "42% MOVE: thunderbolt, 32% SWITCH: gholdengo, 22% MOVE: voltswitch",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2165,
       "latency_ms": 384,
@@ -228,7 +271,12 @@
         "MOVE: willowisp": 0.01,
         "MOVE: protect": 0.03,
         "SWITCH: gholdengo": 0.32
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2165,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -241,12 +289,17 @@
       },
       "source": "model",
       "thought": "Turn 2: Continue Gholdengo and attack the revealed opposing Rotom-Wash with Shadow Ball. It is super effective, has strong accuracy, and may leave Rotom exposed to a second hit or a future switch. Gholdengo’s Scarf likely gives favorable speed. Keep Rotom-Wash and Kingambit benched for Aegislash, Toxapex, or Corviknight.",
-      "hidden_reasoning": "We need decide. Gholdengo shadowball against rotom ghost neutral? Rotom Water/Electric weak to ghost? Ghost super against ghost, yes SE actually. Gholdengo special attack 185, Rotom SpD min 114. Shadow 80. Could kill likely ~? damage 80*185/114=130, yes. Rotom max HP157, 2HKO perhaps damage 130 leaves 27. Choice lock. Better attack. Need avoid possibly speed, but scarf likely. Shadowball. Notes under60.",
       "note": "",
       "tokens": 2375,
       "latency_ms": 3792,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2164,
+      "completion_tokens": 211,
+      "reasoning_tokens": 112,
+      "finish_reason": "stop",
+      "upstream": "Minimax"
     },
     {
       "turn": 3,
@@ -259,7 +312,6 @@
       },
       "source": "model",
       "thought": "42% MOVE: thunderbolt, 38% SWITCH: gholdengo, 17% MOVE: voltswitch",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2237,
       "latency_ms": 378,
@@ -270,7 +322,12 @@
         "MOVE: willowisp": 0.01,
         "MOVE: protect": 0.02,
         "SWITCH: gholdengo": 0.38
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2237,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -283,12 +340,17 @@
       },
       "source": "model",
       "thought": "Continue Gholdengo and finish the weakened opposing Rotom-Wash with Shadow Ball. It is super effective, and Gholdengo is healthy enough to risk another Thunderbolt. Keep Kingambit benched for the final unidentified threat; Rotom-Wash remains useful against Corviknight.",
-      "hidden_reasoning": "We need choose. Shadow ball likely kill Rotom, but scarf locked okay. Do it. Notes <=60.",
       "note": "",
       "tokens": 2440,
       "latency_ms": 1841,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2340,
+      "completion_tokens": 100,
+      "reasoning_tokens": 25,
+      "finish_reason": "stop",
+      "upstream": "Minimax"
     },
     {
       "turn": 3,
@@ -301,7 +363,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -319,7 +380,6 @@
       },
       "source": "model",
       "thought": "50% MOVE: shadowball, 41% MOVE: poltergeist, 5% MOVE: nastyplot",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2254,
       "latency_ms": 374,
@@ -329,7 +389,12 @@
         "MOVE: shadowball": 0.5,
         "MOVE: protect": 0.04,
         "MOVE: nastyplot": 0.05
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2254,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -342,12 +407,17 @@
       },
       "source": "model",
       "thought": "Opposing Gholdengo is the immediate threat and likely has Choice Scarf; my Gholdengo is faster only if it invested accordingly. Shadow Ball is resisted by Steel but still usable, while switching to Kingambit risks opposing Focus Blast/Shadow Ball. Keep Gholdengo active and attack now, preserving Rotom-Wash for Corviknight and Kingambit as a later steel answer.",
-      "hidden_reasoning": "We need choose. Mirror Gholdengo, Shadow ball SE against steel? Steel resists ghost 0.5, but super effective due Steel? Ghost vs Steel is resisted, Gholdengo Steel/Ghost: steel resists ghost, ghost resists steel, 0.5. Other Gholdengo perhaps scarf. Our at 87, likely switch Rotom? But rotom could die. Kingambit resists steel/ghost? Dark neutral steel, ghost immune dark, good versus Gholdengo physically, but opponent special likely. Shadowball safest. Need notes <=60.",
       "note": "",
       "tokens": 2615,
       "latency_ms": 3073,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2400,
+      "completion_tokens": 215,
+      "reasoning_tokens": 117,
+      "finish_reason": "stop",
+      "upstream": "Minimax"
     }
   ]
 }

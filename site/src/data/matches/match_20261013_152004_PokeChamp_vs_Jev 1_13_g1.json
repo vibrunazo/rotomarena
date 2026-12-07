@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c5",
   "date": "20261013",
+  "status": "rated",
+  "rules_hash": "2242ef916d73a99e8ae697fe891ddf632ce90d73a0c13af96ba21618d0dc3a4d",
+  "tags": [],
   "players": [
     {
       "config_id": "pokechamp",
@@ -38,6 +41,30 @@
   "turns": 6,
   "duration_seconds": 4.58,
   "void_reason": null,
+  "seed": "sodium,c6d733ecf069550bba696979ff4defaf",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,c6d733ecf069550bba696979ff4defaf\"}",
+    ">player p1 {\"name\":\"PokeChamp\",\"team\":\"Rotom|RotomWash|Leftovers|Levitate|VoltSwitch,Thunderbolt,HydroPump,WillOWisp|Timid|,,,32,2,32|N|||50|]Aegislash||FocusSash|StanceChange|KingsShield,ShadowBall,SwordsDance,SacredSword|Adamant|32,,2,,,32||||50|]Dragapult||ChoiceScarf|Infiltrator|ShadowBall,DragonDarts,Uturn,Thunderbolt|Timid|,,,32,2,32||||50|]Corviknight||IronBall|MirrorArmor|Defog,Roost,Protect,Uturn|Bold|32,,2,,,32||||50|]Gholdengo||LifeOrb|GoodasGold|Poltergeist,NastyPlot,Thunderbolt,ShadowBall|Timid|,,,32,2,32|N|||50|]Ditto||LeppaBerry|Imposter|Transform|Timid|32,,2,,,32|N|||50|\"}",
+    ">player p2 {\"name\":\"Jev 1.13\",\"team\":\"Rotom|RotomWash|Leftovers|Levitate|VoltSwitch,Thunderbolt,HydroPump,WillOWisp|Timid|,,,32,2,32|N|||50|]Aegislash||FocusSash|StanceChange|KingsShield,ShadowBall,SwordsDance,SacredSword|Adamant|32,,2,,,32||||50|]Dragapult||ChoiceScarf|Infiltrator|ShadowBall,DragonDarts,Uturn,Thunderbolt|Timid|,,,32,2,32||||50|]Corviknight||IronBall|MirrorArmor|Defog,Roost,Protect,Uturn|Bold|32,,2,,,32||||50|]Gholdengo||LifeOrb|GoodasGold|Poltergeist,NastyPlot,Thunderbolt,ShadowBall|Timid|,,,32,2,32|N|||50|]Ditto||LeppaBerry|Imposter|Transform|Timid|32,,2,,,32|N|||50|\"}",
+    ">p1 team 5, 1, 3",
+    ">p2 team 3, 5, 2",
+    ">p1 move shadowball",
+    ">p2 move shadowball",
+    ">p2 switch 3",
+    ">p1 move shadowball",
+    ">p2 move shadowball",
+    ">p1 switch 2",
+    ">p1 move voltswitch",
+    ">p2 switch 2",
+    ">p1 switch 3",
+    ">p1 move shadowball",
+    ">p2 move shadowball",
+    ">p2 switch 2",
+    ">p1 move shadowball",
+    ">p2 move kingsshield",
+    ">p1 move shadowball",
+    ">p2 move kingsshield"
+  ],
   "log": [
     "|init|battle",
     "|gametype|singles",
@@ -135,6 +162,7 @@
     "|",
     "|win|PokéChamp"
   ],
+  "reasoning_traces": 0,
   "decisions": [
     {
       "turn": 0,
@@ -147,7 +175,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -165,12 +192,16 @@
       },
       "source": "model",
       "thought": "Lead: 48% BRING: dragapult, 16% BRING: ditto, 11% BRING: rotomwash\nPick 2: 32% BRING: gholdengo, 23% BRING: rotomwash, 20% BRING: aegislash\nPick 3: 33% BRING: rotomwash, 33% BRING: aegislash, 17% BRING: corviknight",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 6376,
       "latency_ms": 1386,
       "cost_usd": 0.000267792,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 6376,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -183,7 +214,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -201,7 +231,6 @@
       },
       "source": "model",
       "thought": "71% MOVE: shadowball, 10% SWITCH: aegislash, 8% MOVE: thunderbolt",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2279,
       "latency_ms": 466,
@@ -213,7 +242,12 @@
         "MOVE: thunderbolt": 0.08,
         "SWITCH: gholdengo": 0.07,
         "SWITCH: aegislash": 0.1
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2279,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -226,7 +260,6 @@
       },
       "source": "model",
       "thought": "51% SWITCH: aegislash, 49% SWITCH: gholdengo",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1996,
       "latency_ms": 416,
@@ -234,7 +267,12 @@
       "probabilities": {
         "SWITCH: gholdengo": 0.49,
         "SWITCH: aegislash": 0.51
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1996,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -247,7 +285,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -265,7 +302,6 @@
       },
       "source": "model",
       "thought": "62% MOVE: shadowball, 22% SWITCH: gholdengo, 15% MOVE: kingsshield",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2346,
       "latency_ms": 450,
@@ -276,7 +312,12 @@
         "MOVE: swordsdance": 0.01,
         "MOVE: sacredsword": 0.0,
         "SWITCH: gholdengo": 0.22
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2346,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -289,7 +330,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -307,7 +347,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -325,7 +364,6 @@
       },
       "source": "model",
       "thought": "63% SWITCH: gholdengo, 25% MOVE: kingsshield, 7% MOVE: shadowball",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2487,
       "latency_ms": 403,
@@ -336,7 +374,12 @@
         "MOVE: swordsdance": 0.01,
         "MOVE: sacredsword": 0.04,
         "SWITCH: gholdengo": 0.63
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2487,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -349,7 +392,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -367,7 +409,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -385,7 +426,6 @@
       },
       "source": "model",
       "thought": "48% MOVE: shadowball, 40% MOVE: poltergeist, 7% MOVE: nastyplot",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2720,
       "latency_ms": 530,
@@ -396,7 +436,12 @@
         "MOVE: thunderbolt": 0.01,
         "MOVE: shadowball": 0.48,
         "SWITCH: aegislash": 0.04
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2720,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -409,7 +454,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -427,7 +471,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -445,7 +488,6 @@
       },
       "source": "model",
       "thought": "61% MOVE: kingsshield, 36% MOVE: shadowball, 3% MOVE: swordsdance",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2692,
       "latency_ms": 432,
@@ -455,7 +497,12 @@
         "MOVE: shadowball": 0.36,
         "MOVE: swordsdance": 0.03,
         "MOVE: sacredsword": 0.0
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2692,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 6,
@@ -468,7 +515,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -486,7 +532,6 @@
       },
       "source": "model",
       "thought": "50% MOVE: kingsshield, 44% MOVE: shadowball, 5% MOVE: swordsdance",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2728,
       "latency_ms": 442,
@@ -496,7 +541,12 @@
         "MOVE: shadowball": 0.44,
         "MOVE: swordsdance": 0.05,
         "MOVE: sacredsword": 0.01
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2728,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     }
   ]
 }

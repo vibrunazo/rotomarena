@@ -4,6 +4,11 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c5",
   "date": "20261017",
+  "status": "rated",
+  "rules_hash": "2242ef916d73a99e8ae697fe891ddf632ce90d73a0c13af96ba21618d0dc3a4d",
+  "tags": [
+    "batch:claude_opus_5_5"
+  ],
   "players": [
     {
       "config_id": "claude_opus_5_5",
@@ -38,6 +43,48 @@
   "turns": 15,
   "duration_seconds": 8748.97,
   "void_reason": null,
+  "seed": "sodium,57d67f66d58a1079877439c3d2c58f4b",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,57d67f66d58a1079877439c3d2c58f4b\"}",
+    ">player p1 {\"name\":\"Opus 5.5\",\"team\":\"Garchomp||Garchompite|RoughSkin|SwordsDance,Earthquake,DragonClaw,StoneEdge|Jolly|2,32,,,,32||||50|]Dragonite||LumBerry|Multiscale|DragonDance,ExtremeSpeed,Earthquake,FirePunch|Adamant|2,32,,,,32||||50|]Kingambit||BlackGlasses|SupremeOverlord|SwordsDance,KowtowCleave,SuckerPunch,IronHead|Adamant|32,32,,,2,||||50|]Gholdengo||ChoiceScarf|GoodasGold|MakeItRain,ShadowBall,FocusBlast,Trick|Timid|2,,,32,,32|N|||50|]Rotom|RotomWash|SitrusBerry|Levitate|HydroPump,VoltSwitch,WillOWisp,PainSplit|Bold|32,,32,,2,|N|||50|]Annihilape||Leftovers|Defiant|BulkUp,RageFist,DrainPunch,Protect|Careful|32,,2,,32,||||50|\"}",
+    ">player p2 {\"name\":\"Muse Spark 1.3\",\"team\":\"Dragonite||Dragoninite|Multiscale|DragonDance,ExtremeSpeed,Earthquake,Roost|Adamant|2,32,,,,32||||50|]Gholdengo||ChoiceScarf|GoodasGold|MakeItRain,ShadowBall,FocusBlast,Trick|Timid|2,,,32,,32|N|||50|]Annihilape||Leftovers|VitalSpirit|BulkUp,RageFist,DrainPunch,Taunt|Adamant|32,32,,,2,||||50|]Volcarona||LifeOrb|FlameBody|QuiverDance,FieryDance,BugBuzz,MorningSun|Timid|2,,,32,,32||||50|]Kingambit||BlackGlasses|SupremeOverlord|SwordsDance,KowtowCleave,SuckerPunch,IronHead|Adamant|32,32,,,2,||||50|]Rotom|RotomWash|SitrusBerry|Levitate|VoltSwitch,HydroPump,WillOWisp,ThunderWave|Bold|32,,32,,2,|N|||50|\"}",
+    ">p1 team 1, 4, 3",
+    ">p2 team 6, 1, 2",
+    ">p1 move dragonclaw mega",
+    ">p2 move willowisp",
+    ">p1 switch 2",
+    ">p2 move hydropump",
+    ">p1 move shadowball",
+    ">p2 switch 2",
+    ">p1 move shadowball",
+    ">p2 move earthquake mega",
+    ">p1 switch 2",
+    ">p1 move dragonclaw",
+    ">p2 switch 2",
+    ">p1 move dragonclaw",
+    ">p2 move thunderwave",
+    ">p1 move dragonclaw",
+    ">p2 move hydropump",
+    ">p1 move stoneedge",
+    ">p2 move hydropump",
+    ">p1 switch 3",
+    ">p1 move kowtowcleave",
+    ">p2 move willowisp",
+    ">p2 switch 3",
+    ">p1 move kowtowcleave",
+    ">p2 move focusblast",
+    ">p1 move suckerpunch",
+    ">p2 move focusblast",
+    ">p2 switch 2",
+    ">p1 move kowtowcleave",
+    ">p2 move roost",
+    ">p1 move swordsdance",
+    ">p2 move roost",
+    ">p1 move swordsdance",
+    ">p2 move earthquake",
+    ">p1 move suckerpunch",
+    ">p2 move extremespeed"
+  ],
   "log": [
     "|init|battle",
     "|gametype|singles",
@@ -221,6 +268,7 @@
     "|",
     "|win|Muse Spark 1.3"
   ],
+  "reasoning_traces": 33,
   "decisions": [
     {
       "turn": 0,
@@ -233,12 +281,17 @@
       },
       "source": "model",
       "thought": "Plan: Bring Mega Dragonite sweeper, Scarf Gholdengo revenge, Rotom-Wash wall for Garchomp/Dragonite. Rotom burns physical threats, pivots to Dragonite to setup, Gholdengo cleans. No Grass/Dragon coverage so Rotom mirror needs Trick/Taunt pressure.",
-      "hidden_reasoning": "Parsing team preview and battle format rules for Pokémon Champions singles to select a turn-one action.Evaluating Mega Dragonite mechanics and team composition to choose the three-Pokémon lineup.Assessing type matchups and speed tiers to confirm Rotom-Wash and Gholdengo as Garchomp counters.Evaluating defensive coverage and mirror matchup risks to finalize the three-Pokémon selection.Identifying a type-coverage gap with no Dragon, Ice, or Fairy moves and prioritizing Rotom-Wash for the Electric matchup.",
       "note": "",
       "tokens": 6043,
       "latency_ms": 39744,
       "cost_usd": 0.0010263,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1823,
+      "completion_tokens": 4220,
+      "reasoning_tokens": 4011,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 0,
@@ -251,12 +304,17 @@
       },
       "source": "model",
       "thought": "Brought Garchomp (lead), Gholdengo (Scarf), Kingambit. Garchomp: Swords Dance or EQ. Gholdengo: revenge-kill / Trick. Kingambit: late-game cleaner with Sucker Punch.\nWatch for their Volcarona (Quiver Dance) and their Dragonite (Dragon Dance). Their Rotom-Wash may burn my physical attackers.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2837,
       "latency_ms": 516673,
       "cost_usd": 0.00650437,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2652,
+      "completion_tokens": 185,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 1,
@@ -269,12 +327,17 @@
       },
       "source": "model",
       "thought": "Lead Rotom vs Garchomp good: immune EQ. Plan: burn Garchomp with Wisp to cripple, then Hydro pressure, pivot to Dragonite to setup, keep Gholdengo scarf to revenge. Watch for Mega Garchomp/Dragonite.",
-      "hidden_reasoning": "Evaluating the Rotom-Wash versus Garchomp lead matchup and Mega evolution options for team composition.Assessing Will-O-Wisp versus Thunderwave for the Rotom-Wash lead against Garchomp.",
       "note": "",
       "tokens": 2834,
       "latency_ms": 13760,
       "cost_usd": 0.0003777,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1891,
+      "completion_tokens": 943,
+      "reasoning_tokens": 817,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 1,
@@ -287,12 +350,17 @@
       },
       "source": "model",
       "thought": "Garchomp Mega'd T1, Dragon Clawing Rotom-Wash (Levitate, EQ useless). If Garchomp gets burned, switch to Gholdengo (Good as Gold blocks status); Trick Scarf onto Rotom is an option. Kingambit is the late cleaner with Sucker Punch. Watch for Volcarona/Dragonite setup. Log Rotom's moves and speed.",
-      "hidden_reasoning": "Thinking through Rotom-Wash against Garchomp — Levitate makes it immune to Earthquake, but Garchomp outspeeds and Mega Garchomp's boosted Attack is threatening. I'm weighing whether Will-O-Wisp, Hydro Pump, or a switch to something like Kingambit is the better play here.\n\nGholdengo looks appealing as a switch since its Good as Gold ability blocks status like WoW entirely, and it's neutral to Hydro Pump and Volt Switch. I could even consider Trick to cripple Rotom with the scarf, though that costs me speed control on Gholdengo. Running the numbers on Mega Garchomp's Dragon Claw, it does roughly 50% to offensive Rotom builds or around 37% to bulkier ones, so Rotom likely responds with Will-O-Wisp. Ultimately I'll just mega evolve and go with Dragon Claw now since it's reliable compared to the riskier 80%-accuracy Stone Edge.\n\n",
       "note": "",
       "tokens": 4000,
       "latency_ms": 515536,
       "cost_usd": 0.01491552,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3060,
+      "completion_tokens": 940,
+      "reasoning_tokens": 643,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 2,
@@ -305,12 +373,17 @@
       },
       "source": "model",
       "thought": "Plan: Burned Mega Garchomp walled by Rotom Levitate. Hydro Pump for chip, Sitrus will proc soon. Volt immune, Wisp/TWave useless vs brn. Keep Dragonite to setup later, Scarf Gholdengo to revenge. Watch switch to their Rotom/Gholdengo.",
-      "hidden_reasoning": "Evaluating damage ranges and turn order to choose Rotom-Wash's move against Mega Garchomp.Ruling out Volt Switch due to Ground immunity and discarding failed status moves for Hydro Pump or switching.",
       "note": "",
       "tokens": 3485,
       "latency_ms": 22842,
       "cost_usd": 0.0004944,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2026,
+      "completion_tokens": 1459,
+      "reasoning_tokens": 1324,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 2,
@@ -323,12 +396,17 @@
       },
       "source": "model",
       "thought": "Garchomp is burned (Rotom has Will-O-Wisp), so it is mostly spent; keep it as a sack or for chip damage. Gholdengo comes in now (Good as Gold blocks status). Plan: Trick the Scarf onto Rotom, or Shadow Ball it (about 40% per hit, Make It Rain is resisted). Kingambit is the late cleaner. Watch for Volcarona/Dragonite setup. Log Rotom's other moves.",
-      "hidden_reasoning": "Garchomp is now burned, with Dragon Claw dealing 37% while unhurt and the burn tick bringing it down roughly 18% more. Rotom sits at 63%, so I'm weighing switching to Gholdengo or using a scarf Make It Rain, checking that Steel-type move's effectiveness against Rotom's typing before deciding, since Water/Electric resist it heavily while Shadow Ball stays neutral.\n\nShadow Ball from Gholdengo should chunk Rotom for roughly 40% per hit, meaning two hits finishes it off, and Trick onto Rotom would cripple it by locking it into a scarfed move like Will-O-Wisp. Since burned Garchomp isn't doing much useful work anymore, switching into Gholdengo looks like the better line here.\n\n",
       "note": "",
       "tokens": 3779,
       "latency_ms": 695872,
       "cost_usd": 0.01196261,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3170,
+      "completion_tokens": 609,
+      "reasoning_tokens": 416,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 3,
@@ -341,12 +419,17 @@
       },
       "source": "model",
       "thought": "Plan: Preserve Rotom for burned Mega Chomp. Pivot Multiscale Dragonite to absorb Gholdengo Shadow Ball and EQ for KO. Keep Scarf Gholdengo to revenge. Their Gholdengo 51%, immune to status. Avoid own Gholdengo into Ghost attack.",
-      "hidden_reasoning": "Evaluating Rotom-Wash move options against Gholdengo by accounting for type matchups and ability immunity.Comparing Hydro Pump KO chance versus Volt Switch pivot safety given damage and accuracy tradeoffs.Evaluating damage ranges and accuracy against Rotom-Wash to compare Hydro Pump KO probability with Volt Switch pivot safety.Assessing Volt Switch failure risk against a Ground-immune switch versus Hydro Pump damage on the current target.Evaluating Volt Switch speed-order risk and pivoting to Dragonite to safely absorb a Shadow Ball with Multiscale.Comparing Hydro Pump’s KO chance against Volt Switch’s safer pivot to Dragonite with Multiscale.Evaluating Hydro Pump’s KO probability versus Volt Switch’s momentum and a direct Dragonite switch for safety.",
       "note": "",
       "tokens": 7582,
       "latency_ms": 42085,
       "cost_usd": 0.0012976,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2188,
+      "completion_tokens": 5394,
+      "reasoning_tokens": 5155,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 3,
@@ -359,12 +442,17 @@
       },
       "source": "model",
       "thought": "Gholdengo is Scarfed (about 223 Speed), so it outspeeds Rotom-Wash. Shadow Ball Rotom twice; Hydro Pump did 79 HP to Gholdengo. Rotom has Will-O-Wisp and Hydro Pump. Garchomp is burned, so it is a sack or chip damage. Kingambit is the late cleaner with Sucker Punch, so keep it away from Will-O-Wisp. Watch for Volcarona/Dragonite setup; Gholdengo's Make It Rain is the revenge kill for Dragonite.",
-      "hidden_reasoning": "I need to reconsider the speed comparison—Gholdengo's 149 is its raw stat, but with Choice Scarf it jumps to 223, which outpaces Rotom's 151. That changes the matchup calculus: Shadow Ball from Rotom would deal around 40% per hit, but if Gholdengo moves first with a scarf, it could use Trick or another move before taking that damage.\n\nTricking the scarf onto Rotom would lock it into whatever move it commits to—risky if it's Hydro Pump but potentially useful if it gets stuck on something weaker like Will-O-Wisp. Switching to Kingambit is another option since Hydro Pump is only neutral against it, though the burn chance is a concern.\n\nRunning the damage numbers, Shadow Ball twice should be enough to take down Rotom, and Gholdengo can likely survive the return Hydro Pump unless there's an unlucky high roll. I'll go with Shadow Ball as the safer, more direct line.\n\n",
       "note": "",
       "tokens": 4404,
       "latency_ms": 453923,
       "cost_usd": 0.01620999,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3409,
+      "completion_tokens": 995,
+      "reasoning_tokens": 542,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 4,
@@ -377,12 +465,17 @@
       },
       "source": "model",
       "thought": "Plan: Mega EQ KOs 51% Gholdengo. Preserve Rotom for burned Mega Chomp. Keep Scarf Gholdengo to revenge last mon. Expect Shadow Ball, Dragonite survives.",
-      "hidden_reasoning": "Calculating damage ranges and KO probability for Dragonite versus Gholdengo under current HP and stat conditions.Evaluating speed tie risk and Mega evolution impact on the damage calculation.",
       "note": "",
       "tokens": 3615,
       "latency_ms": 11316,
       "cost_usd": 0.0004858,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2372,
+      "completion_tokens": 1243,
+      "reasoning_tokens": 1137,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 4,
@@ -395,12 +488,17 @@
       },
       "source": "model",
       "thought": "Gholdengo is Scarf-locked into Shadow Ball (about 22% to Dragonite). Dragonite's Multiscale is broken and it is at -1 Speed, so burned Mega Garchomp still outspeeds it; burned Dragon Claw does about 55%. Rotom-Wash (63%) has Will-O-Wisp and Hydro Pump. Kingambit is the late cleaner; keep it away from Will-O-Wisp. One opponent Pokémon still unseen.",
-      "hidden_reasoning": "Gholdengo is locked into Shadow Ball with Dragonite at 78% and Multiscale already broken, speed lowered by one stage, suggesting Dragon Dance or Extreme Speed/Earthquake coverage incoming. Shadow Ball would only do about 22% to Dragonite, so I'm weighing whether switching to Kingambit is the safer play.\n\nDragonite could carry Extreme Speed, Earthquake, Fire Punch, or Dragon Dance, and Kingambit resists most of that while Garchomp's burned Dragon Claw would only net around 55-60% without the KO. If I stay with Gholdengo it likely dies to Earthquake and sets up Kingambit's Supreme Overlord boost, or I could sack Garchomp first to chip Dragonite down before bringing in a cleaner finisher.\n\nSticking with Shadow Ball now seems best: it drops Gholdengo's HP from 78% to roughly 56%, and if it survives I keep attacking, while if it faints I can bring in Garchomp for a likely KO with Dragon Claw.\n\n",
       "note": "",
       "tokens": 4537,
       "latency_ms": 393969,
       "cost_usd": 0.01584504,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3515,
+      "completion_tokens": 1022,
+      "reasoning_tokens": 824,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 4,
@@ -413,12 +511,17 @@
       },
       "source": "model",
       "thought": "Gholdengo is down. Burned Mega Garchomp (158 Speed) outspeeds -1 Dragonite (17%), so Dragon Claw KOs it, unless it has Extreme Speed. Rotom-Wash (63%) has Will-O-Wisp and Hydro Pump. Kingambit (Supreme Overlord, now boosted) is the late cleaner; keep it away from Will-O-Wisp and Sucker Punch the weakened targets. One opponent Pokémon still unseen.",
-      "hidden_reasoning": "Dragonite is at 17% with its speed dropped a stage, and even with Mega Garchomp's 158 speed outpacing it, a burned Dragon Claw should still easily finish it off given how little HP remains.\n\n",
       "note": "",
       "tokens": 4065,
       "latency_ms": 393791,
       "cost_usd": 0.01071848,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3459,
+      "completion_tokens": 606,
+      "reasoning_tokens": 401,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 5,
@@ -431,12 +534,17 @@
       },
       "source": "model",
       "thought": "Plan: Burned Mega Chomp walled by Levitate Rotom. Preserve 30HP Mega Nite for ESpeed revenge later. Pivot Rotom to absorb Dragon Claw, threaten Hydro. Keep Scarf Gholdengo for last unknown. Expect Dragon Claw, EQ immune.",
-      "hidden_reasoning": "Evaluating Dragonite's survival odds and move priority against burned Mega Garchomp to choose the optimal turn action.Assessing Rotom Wash and Gholdengo as defensive switches against burned Mega Garchomp.",
       "note": "",
       "tokens": 3361,
       "latency_ms": 9324,
       "cost_usd": 0.0004392,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2330,
+      "completion_tokens": 1031,
+      "reasoning_tokens": 901,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 5,
@@ -449,12 +557,17 @@
       },
       "source": "model",
       "thought": "Dragon Claw should KO Dragonite this turn. Next is Rotom-Wash (63%, Will-O-Wisp/Hydro Pump), Levitate so no Earthquake. Chip it with Dragon Claw or Stone Edge, or sack Garchomp. Kingambit (Supreme Overlord, +1 boost) is the late cleaner; keep it away from Will-O-Wisp and use Sucker Punch on weakened foes. One opposing Pokémon is still unseen.",
-      "hidden_reasoning": "With Garchomp outspeeding Dragonite even at -1 speed, a burned Mega Garchomp's Dragon Claw still deals STAB super effective damage against the Dragon/Flying Mega Dragonite, easily taking it down from its remaining 17% HP despite the attack drop from burn. The only wildcard is a potential Extreme Speed, but there's nothing more to plan for that.\n\n",
       "note": "",
       "tokens": 4313,
       "latency_ms": 513591,
       "cost_usd": 0.01235781,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3810,
+      "completion_tokens": 503,
+      "reasoning_tokens": 194,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 6,
@@ -467,12 +580,17 @@
       },
       "source": "model",
       "thought": "Plan: Burned Mega Chomp walled by Levitate Rotom. TWave it to cripple speed, then Hydro stall as burn chips. Preserve 30HP Mega Nite for ESpeed revenge. Keep Scarf Gholdengo healthy for last unknown. Volt Switch useless vs Ground.",
-      "hidden_reasoning": "Analyzing Pokemon matchup damage and type interactions to decide whether to keep Rotom healthy or switch.Evaluating Thunder Wave for speed control versus Hydro Pump damage given Electric immunity and burn-reduced damage.",
       "note": "",
       "tokens": 3273,
       "latency_ms": 8989,
       "cost_usd": 0.000417,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2376,
+      "completion_tokens": 897,
+      "reasoning_tokens": 771,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 6,
@@ -485,12 +603,17 @@
       },
       "source": "model",
       "thought": "Burned Garchomp's Dragon Claw does about 24% to Rotom-Wash, so it should drop to about 42%. Kingambit (Supreme Overlord +1, Black Glasses) should KO Rotom with Kowtow Cleave from about 50%. Kingambit must avoid Will-O-Wisp. Dragonite (17%) outspeeds Kingambit, so Sucker Punch it. One opposing Pokémon is unseen: Gholdengo, Annihilape, Volcarona or Kingambit.",
-      "hidden_reasoning": "Rotom-Wash is at 66% after Sitrus kicked in, with Dragon Claw dealing 24% and Stone Edge threatening around 30% at 80% accuracy, though neither move secures a KO. I'm weighing whether switching to Kingambit is risky given Will-O-Wisp potential, while Garchomp sits comfortably at 88%.\n\nRunning the math on Swords Dance lines: even boosted, two Dragon Claws or two Stone Edges don't cleanly break through Rotom's HP, and Hydro Pump recoil on Garchomp (factoring burn) could leave it dead before it lands a second hit. The sequencing matters a lot here -- if Garchomp attacks first each turn but Rotom's Hydro Pump plus burn damage outpaces its own offense, I need to find a turn order where Garchomp either finishes Rotom off or switches out before taking the fatal hit.\n\nSimplifying: just attacking with Dragon Claw is the safer, more consistent choice over Stone Edge, since Stone Edge's crit chance isn't reliable enough to offset its lower accuracy-adjusted damage. That whittles Rotom down to around 18%, setting up Kingambit to clean up afterward -- though I need to account for Rotom's Volt Switch possibility and Dragonite's speed advantage against Kingambit if it switches in. I'm now checking whether Kingambit's Kowtow Cleave, boosted by Supreme Overlord and Black Glasses, can secure a solid chunk of damage on Rotom to make this plan work.\n\n",
       "note": "",
       "tokens": 5497,
       "latency_ms": 577029,
       "cost_usd": 0.02315512,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3927,
+      "completion_tokens": 1570,
+      "reasoning_tokens": 1230,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 7,
@@ -503,12 +626,17 @@
       },
       "source": "model",
       "thought": "Plan: Rotom walls burned Mega Chomp (Levitate, burn halves Claw). TWave/Volt useless vs Ground, so Hydro Pump chip + burn stall. Preserve 30HP Mega Nite ESpeed revenge, keep Scarf Gholdengo for last unknown. Expect Dragon Claw.",
-      "hidden_reasoning": "Analyzing Pokemon battle damage and type immunities to choose between Hydro Pump, Will-O-Wisp, and switching.Estimating Hydro Pump damage against Mega Garchomp given Rotom's HP and burn status.",
       "note": "",
       "tokens": 3928,
       "latency_ms": 22844,
       "cost_usd": 0.0005413,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2443,
+      "completion_tokens": 1485,
+      "reasoning_tokens": 1353,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 7,
@@ -521,12 +649,17 @@
       },
       "source": "model",
       "thought": "Garchomp (burned, 158 Spe) keeps using Dragon Claw: about 22% per hit on Rotom-Wash (45%), and it KOs Dragonite (17%) if it switches in. Kingambit (Supreme Overlord +1, Black Glasses) is the late cleaner; keep it away from Will-O-Wisp. Use Sucker Punch on Dragonite (faster). Unseen fourth: Gholdengo, Annihilape, Volcarona or Kingambit.",
-      "hidden_reasoning": "Rotom's down to 45%, with Dragon Claw dealing around 21-24% per hit, so two more should finish it. Thunder Wave failed, but Garchomp's already burned and still landing hits. I'm weighing Stone Edge's higher power and crit chance against its lower accuracy versus the reliability of Dragon Claw.\n\nSticking with Dragon Claw makes sense—if Rotom switches to Dragonite, it would still KO at 17% since multiscale would already be broken. If something unexpected like Gholdengo or Kingambit comes in resisting dragon, that's a different story, but otherwise this plan holds up fine.\n\n",
       "note": "",
       "tokens": 4483,
       "latency_ms": 393828,
       "cost_usd": 0.01311494,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 4020,
+      "completion_tokens": 463,
+      "reasoning_tokens": 262,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 8,
@@ -539,12 +672,17 @@
       },
       "source": "model",
       "thought": "Plan: Burned Mega Chomp at 37% dies to Hydro Pump + burn. Rotom survives one burned Claw (~30 dmg). Keep Mega Nite ESpeed for revenge, keep Scarf Gholdengo healthy for last unknown.",
-      "hidden_reasoning": "Analyzing battle state and damage calculations to evaluate Rotom’s survivability against Mega Garchomp.Evaluating Hydro Pump accuracy risk and potential opponent switch to the remaining team members.Comparing Hydro Pump KO chance against switching to Gholdengo or Dragonite given burn damage and type matchups.",
       "note": "",
       "tokens": 4234,
       "latency_ms": 16959,
       "cost_usd": 0.0005936,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2532,
+      "completion_tokens": 1702,
+      "reasoning_tokens": 1563,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 8,
@@ -557,12 +695,17 @@
       },
       "source": "model",
       "thought": "Garchomp (burned, 69 HP) tries Stone Edge to KO Rotom-Wash (26%). Kingambit (Supreme Overlord, Black Glasses) is the late cleaner and must avoid Will-O-Wisp. Use Sucker Punch on Dragonite (17%, faster than Kingambit, has Earthquake). Unseen fourth: Gholdengo, Annihilape, Volcarona or Kingambit.",
-      "hidden_reasoning": "I'm checking whether Stone Edge can KO Rotom at 26% HP given Dragon Claw's observed damage rolls—factoring in the 80% accuracy and high crit chance, a crit seems necessary to secure the KO since the non-crit roll looks borderline.\n\n",
       "note": "",
       "tokens": 4868,
       "latency_ms": 575194,
       "cost_usd": 0.0155056,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 4122,
+      "completion_tokens": 746,
+      "reasoning_tokens": 376,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 8,
@@ -575,7 +718,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -593,12 +735,17 @@
       },
       "source": "model",
       "thought": "Plan: Rotom at 16 HP dies anyway, so burn Kingambit to halve Supreme Overlord attacks. Wisp also beats Sucker Punch. Then revenge with Scarf Gholdengo Focus Blast 4x or Mega Nite Earthquake. Preserve Gholdengo.",
-      "hidden_reasoning": "Evaluating Rotom's last action against Kingambit by weighing Will-O-Wisp versus Thunder Wave and item uncertainty.Analyzing Sucker Punch interaction with Will-O-Wisp and comparing Volt Switch pivot versus direct switch options.Evaluating Will-O-Wisp versus Thunder Wave against Kingambit while weighing speed and priority interactions.",
       "note": "",
       "tokens": 4528,
       "latency_ms": 40147,
       "cost_usd": 0.000636,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2696,
+      "completion_tokens": 1832,
+      "reasoning_tokens": 1682,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 9,
@@ -611,12 +758,17 @@
       },
       "source": "model",
       "thought": "Kingambit (Supreme Overlord +2 fainted, Black Glasses) is my last Pokémon. Rotom-Wash is at 10% (Will-O-Wisp, Hydro Pump, Thunder Wave, Sitrus already used). Dragonite is at 17%, Multiscale already broken, faster than me, has Earthquake. Sucker Punch Dragonite if it attacks. Unseen fourth: Gholdengo, Annihilape, Volcarona or Kingambit. Against a Fire or Fighting threat, consider Swords Dance or Sucker Punch.",
-      "hidden_reasoning": "Kingambit gets +20% power with two allies down, so Sucker Punch would likely KO the weakened Rotom if it attacks, but Rotom at 10% HP might instead Will-O-Wisp to cripple Kingambit since Sucker Punch fails against status moves, or risk a Hydro Pump that only does moderate damage before Kowtow Cleave finishes it off either way.\n\n",
       "note": "",
       "tokens": 5012,
       "latency_ms": 575090,
       "cost_usd": 0.0165631,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 4176,
+      "completion_tokens": 836,
+      "reasoning_tokens": 362,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 9,
@@ -629,12 +781,17 @@
       },
       "source": "model",
       "thought": "Plan: Burned Kingambit halved, Gholdengo at full survives one burned Kowtow/Sucker and OHKOs back with 4x Focus Blast. Save 30HP Mega Nite for emergency ESpeed. Expect Kowtow.",
-      "hidden_reasoning": "Evaluating Dragonite Mega vs Gholdengo switch options against a burned Kingambit with Supreme Overlord active.Assessing type matchups and priority interactions to compare damage and speed outcomes.Evaluating burned Kingambit damage versus Gholdengo and Dragonite survivability against Sucker Punch and priority.",
       "note": "",
       "tokens": 4809,
       "latency_ms": 48079,
       "cost_usd": 0.0007003,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2615,
+      "completion_tokens": 2194,
+      "reasoning_tokens": 2051,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 10,
@@ -647,12 +804,17 @@
       },
       "source": "model",
       "thought": "Plan: Burned Kingambit halved, Scarf Gholdengo outspeeds and OHKOs with 4x Focus Blast. Survives one burned Kowtow. Save 30HP Mega Nite for ESpeed emergency. Expect Kowtow, Sucker Punch possible.",
-      "hidden_reasoning": "Evaluating Focus Blast risk versus guaranteed damage to secure the KO on a burned Kingambit while accounting for accuracy and survivability.Calculating Kowtow Cleave damage with STAB, Supreme Overlord, burn, and type matchup against Gholdengo.",
       "note": "",
       "tokens": 4365,
       "latency_ms": 28622,
       "cost_usd": 0.0005892,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2838,
+      "completion_tokens": 1527,
+      "reasoning_tokens": 1391,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 10,
@@ -665,12 +827,17 @@
       },
       "source": "model",
       "thought": "Kingambit (burned, Supreme Overlord +2, Black Glasses) is my last Pokémon. Kowtow Cleave does about 75-90% to their Gholdengo, Sucker Punch about 65%. Their Gholdengo probably has Focus Blast, which is 4x on me. Dragonite is at 17%, faster than me and has Earthquake, so Sucker Punch it. Rotom-Wash has fainted.",
-      "hidden_reasoning": "With Kingambit burned halving attack, I'm calculating Kowtow Cleave's damage against Gholdengo with Super Overlord boost, Black Glasses, STAB, and super effectiveness — landing around 147 damage, which should put Gholdengo at roughly 75-90% of its HP remaining.\n\n",
       "note": "",
       "tokens": 5354,
       "latency_ms": 515223,
       "cost_usd": 0.0133124,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 4410,
+      "completion_tokens": 944,
+      "reasoning_tokens": 649,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 11,
@@ -683,12 +850,17 @@
       },
       "source": "model",
       "thought": "Plan: Kingambit is last mon at 88% brn. Scarf Gholdengo outspeeds, must hit Focus Blast to OHKO and win. Will die to Kowtow if miss. Save 30HP Mega Nite with EQ/ESpeed for backup. Expect Kowtow, Sucker possible.",
-      "hidden_reasoning": "Analyzing a Pokemon battle state to determine if the choice-locked Gholdengo must use Focus Blast or switch, while evaluating HP and damage outcomes.Evaluating Focus Blast accuracy and KO chance versus switching to Dragonite against the last opponent Pokemon.",
       "note": "",
       "tokens": 4349,
       "latency_ms": 27710,
       "cost_usd": 0.0005905,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2793,
+      "completion_tokens": 1556,
+      "reasoning_tokens": 1414,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 11,
@@ -701,12 +873,17 @@
       },
       "source": "model",
       "thought": "Kingambit (burned, Supreme Overlord +2, Black Glasses) is my last Pokémon. Their Gholdengo is at 23% with Focus Blast, so Sucker Punch it. Next is Dragonite: 17%, Mega, faster than me, has Earthquake, so Sucker Punch it too. If they stall or set up and Sucker Punch fails, switch to Kowtow Cleave. Sucker Punch PP: 8.",
-      "hidden_reasoning": "Gholdengo at 23% HP will KO with Sucker Punch if it attacks, but switching to Dragonite or using Nasty Plot/Recover would dodge it, so Kowtow Cleave is the safer bet though risky against a potential Focus Blast.\n\n",
       "note": "",
       "tokens": 5106,
       "latency_ms": 515991,
       "cost_usd": 0.016313,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 4513,
+      "completion_tokens": 593,
+      "reasoning_tokens": 244,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 11,
@@ -719,7 +896,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -737,12 +913,17 @@
       },
       "source": "model",
       "thought": "Plan: Only Nite left at 30HP vs 82% burned Kingambit. EQ can't OHKO and loses to Sucker. ESpeed chips but then die to Kowtow and lose. Roost first outspeeds, heals to survive Kowtow or bait Sucker fail, then EQ + ESpeed + burn can win.",
-      "hidden_reasoning": "Calculating damage range for Earthquake against Kingambit under level 50 stats and burn conditions.Comparing burned Kingambit damage estimates against remaining HP to assess KO risk.Evaluating priority interactions and burn chip damage to rule out a guaranteed KO.Identifying Roost as the only move that outspeeds and survives Kowtow to enable a follow-up counterplay.",
       "note": "",
       "tokens": 5677,
       "latency_ms": 54676,
       "cost_usd": 0.0008399,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2955,
+      "completion_tokens": 2722,
+      "reasoning_tokens": 2548,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 12,
@@ -755,12 +936,17 @@
       },
       "source": "model",
       "thought": "Kingambit is my last Pokémon: burned, 171 HP, Supreme Overlord +2, Black Glasses. Their last is Dragonite-Mega at 17%, faster, with Earthquake. Using Kowtow Cleave because it KOs through attacks and Dragon Dance and isn't wasted on Roost. If it Roosts, keep using Cleave. Sucker Punch only when it is sure to attack.",
-      "hidden_reasoning": "With Dragonite at 17% and moving first as Mega, I'm checking if Earthquake can take down Kingambit at 171 HP - estimating Mega Dragonite's attack around 193, the hit lands for roughly 62 damage, not enough to finish it off.\n\nSucker Punch fails against Roost or Dragon Dance, but Kowtow Cleave with burn and +2 Overlord boost should reliably KO Dragonite's 17% health regardless of what it does, since even a post-Roost hit does solid damage. The real question is whether Dragonite's Earthquake plus a crit could kill Kingambit first, but that seems unlikely enough that Kowtow Cleave is the safer, more decisive play.\n\n",
       "note": "",
       "tokens": 5754,
       "latency_ms": 758421,
       "cost_usd": 0.01858334,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 4592,
+      "completion_tokens": 1162,
+      "reasoning_tokens": 839,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 13,
@@ -773,12 +959,17 @@
       },
       "source": "model",
       "thought": "Plan: Kingambit last at 76% brn. Nite at 60 survives one burned Kowtow. Roost again to 144 to survive two hits and punish Sucker fail, then EQ + ESpeed + burn to KO. Avoid losing to damage roll or SD boost.",
-      "hidden_reasoning": "Calculating damage and priority to decide between Earthquake and ExtremeSpeed for a lethal KO.Evaluating Earthquake versus ExtremeSpeed damage and priority against Kingambit.Comparing Roost versus Earthquake sequencing and Sucker Punch priority to secure the KO.",
       "note": "",
       "tokens": 5237,
       "latency_ms": 72450,
       "cost_usd": 0.0007431,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3043,
+      "completion_tokens": 2194,
+      "reasoning_tokens": 2058,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 13,
@@ -791,12 +982,17 @@
       },
       "source": "model",
       "thought": "Kingambit is my last: burned, Black Glasses, Supreme Overlord +2. Using Swords Dance now. Unboosted Cleave does about 32% to their Mega Dragonite (35%, Multiscale, has Roost and Earthquake, faster). At +2, Cleave does about 64%. If Dragonite attacks, Sucker Punch to KO. If it Roosts, Cleave or a second Swords Dance. Avoid letting it reach full HP (Multiscale).",
-      "hidden_reasoning": "Dragonite's at 35%, and Cleave only did about 32% last turn, so it likely won't KO this time either. If Roost heals it back up to around 85%, the next Cleave would only bring it to roughly 53%, so this could turn into a stalling loop unless something changes.\n\nWeighing other options: Sucker Punch is weaker than Cleave, Iron Head is also weaker without a damage boost, and Swords Dance would double Cleave's output but still might not KO if Dragonite roosts back to 85% first. Dragonite also threatens Earthquake, which is super effective on Kingambit's Steel typing, so there's real risk in giving it a free turn. The burn reducing physical damage complicates the math too -- betting on Cleave rolling high enough to KO at 35% feels like the gamble to consider.\n\nLooking at the long game, Swords Dance scales better if Dragonite keeps roosting: at +2 Cleave gets to roughly 64%, at +4 it's well over 100%, enough to break through Multiscale and burn chip. Even if Dragonite attacks instead of rooting, Sucker Punch and Cleave without boosts don't KO, so I'm not losing much by setting up. I'll go with Swords Dance.\n\n",
       "note": "",
       "tokens": 6001,
       "latency_ms": 274694,
       "cost_usd": 0.0228681,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 4650,
+      "completion_tokens": 1351,
+      "reasoning_tokens": 921,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 14,
@@ -809,12 +1005,17 @@
       },
       "source": "model",
       "thought": "Plan: Kingambit last, 71% brn +2. Nite 144 HP survives one burned +2 hit. Attack now, don't stall SD. EQ first for big super-effective damage, then ESpeed priority beats Sucker/Kowtow to finish with burn chip.",
-      "hidden_reasoning": "Calculating damage and move choice for Dragonite-Mega versus Kingambit considering burn and attack modifiers.Evaluating EQ damage range and priority interaction between ExtremeSpeed and Sucker Punch.Comparing EQ and Roost options against Sucker Punch and Kowtow priority and damage thresholds.",
       "note": "",
       "tokens": 5377,
       "latency_ms": 24743,
       "cost_usd": 0.000762,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3134,
+      "completion_tokens": 2243,
+      "reasoning_tokens": 2101,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 14,
@@ -827,12 +1028,17 @@
       },
       "source": "model",
       "thought": "Kingambit is my last: burned, Black Glasses, Supreme Overlord. Using a second Swords Dance to reach +4. Mega Dragonite (85%, Multiscale, Roost, Earthquake, faster) Roosts often. At +4, Cleave is about 128% when Dragonite is not at full HP, about 64% if it is. Then keep using Cleave. Sucker Punch PP: 7. Cleave PP: 13.",
-      "hidden_reasoning": "Dragonite's at 85%, no Multiscale since it's not full health, and Kingambit is still +2 after the burn. Unboosted Last Resort did about 32%, so a +2 hit would land around 64%, not quite lethal from 85%. If Cleave drops it to roughly 21%, it might try Roost to heal back up rather than risk staying low.\n\nSince Kingambit outspeeds, if it Roosts first to full health Multiscale kicks back in, halving my damage—meaning I'd need another Swords Dance to push through at +4 or higher to break through that cushion even with the burn chipping it each turn.\n\n",
       "note": "",
       "tokens": 6135,
       "latency_ms": 576956,
       "cost_usd": 0.0176705,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 4776,
+      "completion_tokens": 1359,
+      "reasoning_tokens": 950,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 15,
@@ -845,12 +1051,17 @@
       },
       "source": "model",
       "thought": "Plan: Kingambit at 6% brn +4 last mon. ESpeed +2 priority beats Sucker +1 and KOs despite resist. EQ would lose to Sucker priority. Finish now, burn also chips.",
-      "hidden_reasoning": "Evaluating move options for Dragonite-Mega against Kingambit, weighing priority and burn damage to decide the safe KO.Recalculating damage at +4 with burn to confirm ExtremeSpeed outspeeds Kowtow Cleave.",
       "note": "",
       "tokens": 4284,
       "latency_ms": 32563,
       "cost_usd": 0.0005365,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3203,
+      "completion_tokens": 1081,
+      "reasoning_tokens": 960,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 15,
@@ -863,12 +1074,17 @@
       },
       "source": "model",
       "thought": "Kingambit is my last: 13 HP, burned, +4 Atk, Black Glasses, Supreme Overlord. Mega Dragonite (85%, Multiscale, Roost, Earthquake, faster) must be hit first. Sucker Punch at +4 does about 105% when Dragonite is not at full HP. Burn leaves me at 1 HP after this turn. If it Roosts, Sucker Punch again next turn.",
-      "hidden_reasoning": "Kingambit at 13 HP will take 12 burn damage and barely survive at 1 HP, but since Dragonite moves first, Kingambit needs Sucker Punch to strike before Cleave can finish it off, so I'm comparing Sucker Punch's damage output against Cleave's to see if it can knock Dragonite out first.\n\n",
       "note": "",
       "tokens": 5540,
       "latency_ms": 455039,
       "cost_usd": 0.0178915,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 4883,
+      "completion_tokens": 657,
+      "reasoning_tokens": 292,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     }
   ]
 }

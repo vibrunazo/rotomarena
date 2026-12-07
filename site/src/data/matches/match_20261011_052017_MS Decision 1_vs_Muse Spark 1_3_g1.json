@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c4",
   "date": "20261011",
+  "status": "rated",
+  "rules_hash": "f1ab5184c951f5d1e6d57678759a2bcbf5042de84ec6f4d987884946310d407d",
+  "tags": [],
   "players": [
     {
       "config_id": "microsoft_decision_1",
@@ -127,6 +130,7 @@
     "|win|Muse Spark 1.3",
     "|deinit"
   ],
+  "reasoning_traces": 7,
   "decisions": [
     {
       "turn": 0,
@@ -139,12 +143,16 @@
       },
       "source": "model",
       "thought": "Lead: 56% BRING: dragapult, 30% BRING: garchomp, 5% BRING: gholdengo\nPick 2: 66% BRING: garchomp, 24% BRING: gholdengo, 5% BRING: scizor\nPick 3: 82% BRING: gholdengo, 10% BRING: scizor, 7% BRING: greninja",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 5454,
       "latency_ms": 2427,
       "cost_usd": 0.000229068,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 5454,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 0,
@@ -157,12 +165,17 @@
       },
       "source": "model",
       "thought": "Opponent's speed with Dragapult and Greninja likely outspeeds us, so Multiscale plus priority is the deciding factor to survive. Incineroar lead gives Intimidate and Fake Out to scout a bad matchup. Primarina walls Palafin and opposing Garchomp.",
-      "hidden_reasoning": "Evaluating turn decision constraints and selecting a single legal action from the provided options.Selecting three Pokémon from the team within the legal bring constraints.Evaluating speed tiers and coverage to choose a defensive pivot, revenge killer, and special attacker.",
       "note": "",
       "tokens": 3999,
       "latency_ms": 23004,
       "cost_usd": 0.0006295,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1703,
+      "completion_tokens": 2296,
+      "reasoning_tokens": 2145,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 1,
@@ -175,7 +188,6 @@
       },
       "source": "model",
       "thought": "41% MOVE: suckerpunch, 19% SWITCH: garchomp, 17% MOVE: shadowball",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1337,
       "latency_ms": 447,
@@ -187,7 +199,12 @@
         "MOVE: uturn": 0.11717580907544636,
         "SWITCH: garchomp": 0.19319024883418554,
         "SWITCH: gholdengo": 0.08053367731121218
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1337,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -200,12 +217,17 @@
       },
       "source": "model",
       "thought": "Incineroar is slower and can't touch Dragapult with Fake Out immune and Flare Blitz resisted, so this is a bad matchup to stay in. Parting Shot pivots out while dropping its offenses for Primarina.",
-      "hidden_reasoning": "Analyzing Pokémon Champions turn rules and selecting a single legal action based on speed, knockout, or matchup.Evaluating speed disadvantage and move options to pick the safest single action.Ruling out ineffective moves and selecting a pivot or switch against the ghost-type lead.",
       "note": "",
       "tokens": 3548,
       "latency_ms": 21346,
       "cost_usd": 0.0005735,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1361,
+      "completion_tokens": 2187,
+      "reasoning_tokens": 2048,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 1,
@@ -218,12 +240,17 @@
       },
       "source": "model",
       "thought": "Parting Shot forces us out and Dragapult's speed means it will move first next turn. At -2 Attack it cannot break Dragonite's Multiscale, giving a free Dragon Dance. Deciding factor: speed and safe setup into a bad matchup to switch out of.",
-      "hidden_reasoning": "Evaluating turn-by-turn Pokémon battle rules and selecting the single best legal action under format constraints.Validating the chosen move against the legal action set and retrying on invalid or empty output.Evaluating Primarina versus Dragonite against Dragapult given type matchups, Multiscale, and speed tiers.Selecting Dragonite for a free setup turn due to Multiscale and a weakened Dragapult.",
       "note": "",
       "tokens": 3930,
       "latency_ms": 31264,
       "cost_usd": 0.000635982,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1264,
+      "completion_tokens": 2666,
+      "reasoning_tokens": 2488,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 2,
@@ -236,7 +263,6 @@
       },
       "source": "model",
       "thought": "61% MOVE: suckerpunch, 29% SWITCH: garchomp, 11% SWITCH: gholdengo",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1329,
       "latency_ms": 474,
@@ -245,7 +271,12 @@
         "MOVE: suckerpunch": 0.6074815478494672,
         "SWITCH: garchomp": 0.2869539817152182,
         "SWITCH: gholdengo": 0.10556447043531475
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1329,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -258,12 +289,17 @@
       },
       "source": "model",
       "thought": "Dragapult is likely faster, but at -2 Attack it cannot KO through full HP Multiscale. This is a free setup turn, and staying non-Mega preserves Multiscale protection.",
-      "hidden_reasoning": "Following the Pokémon battle rules to select a single best action with a concise thought and one legal decision line.Evaluating legal moves against the opponent's Dragapult under the current battle state.Assessing Mega Evolution and Ice Punch damage versus Dragapult's speed and defenses.",
       "note": "",
       "tokens": 3832,
       "latency_ms": 23015,
       "cost_usd": 0.0006155,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1509,
+      "completion_tokens": 2323,
+      "reasoning_tokens": 2192,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 3,
@@ -276,7 +312,6 @@
       },
       "source": "model",
       "thought": "67% MOVE: suckerpunch, 25% SWITCH: garchomp, 8% SWITCH: gholdengo",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1413,
       "latency_ms": 926,
@@ -285,7 +320,12 @@
         "MOVE: suckerpunch": 0.6723537120940146,
         "SWITCH: garchomp": 0.24734509313177405,
         "SWITCH: gholdengo": 0.08030119477421126
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1413,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -298,12 +338,17 @@
       },
       "source": "model",
       "thought": "We outspeed Dragapult at +1 Speed, so +1 Ice Punch should knockout its frail bulk before it moves. Staying base keeps Multiscale to blunt weakened Sucker Punch.",
-      "hidden_reasoning": "Evaluating turn options for Dragonite vs Dragapult given speed, boosts, and Mega availability.Assessing Sucker Punch damage under -2 Attack and Multiscale, and Mega evolution ability tradeoffs.",
       "note": "",
       "tokens": 2898,
       "latency_ms": 20126,
       "cost_usd": 0.0004228,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1568,
+      "completion_tokens": 1330,
+      "reasoning_tokens": 1216,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 3,
@@ -316,7 +361,6 @@
       },
       "source": "model",
       "thought": "73% SWITCH: garchomp, 27% SWITCH: gholdengo",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1309,
       "latency_ms": 460,
@@ -324,7 +368,12 @@
       "probabilities": {
         "SWITCH: garchomp": 0.7310585844894971,
         "SWITCH: gholdengo": 0.26894141551050293
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1309,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -337,7 +386,6 @@
       },
       "source": "model",
       "thought": "62% MOVE: dracometeor, 14% MOVE: swordsdance, 12% MOVE: earthquake",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1551,
       "latency_ms": 750,
@@ -348,7 +396,12 @@
         "MOVE: stealthrock": 0.05791431387268517,
         "MOVE: swordsdance": 0.13892921671624042,
         "SWITCH: gholdengo": 0.05791431387268517
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1551,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -361,12 +414,17 @@
       },
       "source": "model",
       "thought": "Dragonite outspeeds Garchomp at +1 Speed, and +1 Ice Punch is 4x super effective for a likely knockout. Multiscale is already broken, so Mega Evolving now adds power with no downside.",
-      "hidden_reasoning": "Evaluating speed and knockout potential to select the single best legal action within format constraints.Assessing opponent ability and move options to pick the safest mega evolution action.Evaluating mega evolution impact and contact damage risks before confirming the ice punch action.",
       "note": "",
       "tokens": 3444,
       "latency_ms": 17949,
       "cost_usd": 0.0005267,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1621,
+      "completion_tokens": 1823,
+      "reasoning_tokens": 1686,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 4,
@@ -379,14 +437,18 @@
       },
       "source": "model",
       "thought": "100% SWITCH: gholdengo",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
       "cost_usd": 0.0,
       "probabilities": {
         "SWITCH: gholdengo": 1.0
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -399,7 +461,6 @@
       },
       "source": "model",
       "thought": "69% MOVE: shadowball, 15% MOVE: recover, 11% MOVE: ironhead",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1482,
       "latency_ms": 431,
@@ -409,7 +470,12 @@
         "MOVE: ironhead": 0.10514062182198085,
         "MOVE: recover": 0.15297870207860123,
         "MOVE: shadowball": 0.6856029566676095
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1482,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -422,12 +488,17 @@
       },
       "source": "model",
       "thought": "Dragonite is faster and already +1 Attack, so super-effective Earthquake should knockout Gholdengo. Switching would waste the boost and momentum.",
-      "hidden_reasoning": "Reviewing Pokémon battle rules and selecting a single legal action under turn constraints.Evaluating super-effective damage and priority tradeoffs to pick the single legal move.",
       "note": "",
       "tokens": 2592,
       "latency_ms": 11389,
       "cost_usd": 0.0003625,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1559,
+      "completion_tokens": 1033,
+      "reasoning_tokens": 940,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     }
   ]
 }

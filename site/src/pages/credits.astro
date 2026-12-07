@@ -77,7 +77,7 @@ const makers = Object.entries(
 
     <section class="hud-panel card">
       <h2>The models</h2>
-      <p class="who">Open weights, unless noted on their pages</p>
+      <p class="who">Open and closed weights: each model's page says which</p>
       <p>Every rated model is somebody's work. So far:</p>
       <ul class="makers">
         {makers.map(([org, names]) => (<li><code>{org}</code> {names.join(', ')}</li>))}
@@ -85,7 +85,8 @@ const makers = Object.entries(
       <p class="small muted">
         Local models run on <a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a> (MIT), Bonsai on
         <a href="https://github.com/PrismML-Eng/llama.cpp">Prism ML's fork</a>; API models through
-        <a href="https://openrouter.ai/">OpenRouter</a>. Each model's page credits its makers and links their work.
+        <a href="https://openrouter.ai/">OpenRouter</a>, decision models through its Decisions API. Each model's page
+        credits its makers and links their work.
       </p>
     </section>
 
@@ -101,7 +102,7 @@ const makers = Object.entries(
 
     <section class="hud-panel card">
       <h2>This site</h2>
-      <p class="who">Built with Astro · hosted on Netlify</p>
+      <p class="who">Built with Astro · hosted on Cloudflare</p>
       <p>
         Typeset in Inter, Rajdhani and JetBrains Mono, served by Google Fonts under the SIL Open Font License.
       </p>

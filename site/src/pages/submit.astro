@@ -1,10 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
 import { meta } from '../lib/data';
+import { routes } from '../lib/routes';
 
 const l = meta.ladder;
-// Control games, then one set each against two anchors, a sparring partner and the closest-rated model.
-const steps = l.control_games + 4 * l.games_per_set;
 ---
 <Base title="Submit a model" description="How to get a model rated on RotomArena.">
   <p class="eyebrow">Submissions</p>
@@ -16,16 +15,23 @@ const steps = l.control_games + 4 * l.games_per_set;
     </p>
     <h2>Eligibility</h2>
     <ul>
-      <li>The model must accept a chat prompt and return text.</li>
+      <li>The model must accept a chat prompt and return text, or answer typed questions with probabilities (a decision model).</li>
       <li>It must be reachable through OpenRouter or run locally under llama.cpp.</li>
-      <li>For now, it must be open-weights and fit on one consumer GPU, or be free.</li>
+      <li>We pay for every game, so price matters: expensive models play fewer games, and some we cannot afford at all.</li>
       <li>It must know, or be willing to learn, what Pokémon is.</li>
     </ul>
     <h2>What happens next</h2>
     <p>
-      A new model plays a placement of about {steps} games: {l.control_games} against a random-move control, then a set
-      of {l.games_per_set} against each anchor, a sparring partner and the closest-rated model. Its rating appears
-      immediately, marked provisional until it has played {l.provisional_games} valid games.
+      A new model builds its own teams from the format's rules, then plays the field under the same rules, harness and
+      prompt as everyone else (see <a href={routes.methods}>Methods</a>). Its rating appears with its first games,
+      marked provisional until it has played {l.provisional_games} rated games.
+    </p>
+    <h2>Who pays</h2>
+    <p>
+      If anyone pays for a model's games (API credits, say), the funding is disclosed, and they have no control over its
+      opponents, its retries or whether its games are published. A model's maker cannot have a result withdrawn; we
+      leave a model out only for integrity reasons we publish with the data (games voided, games played under rules
+      that changed).
     </p>
     <p>
       We do not offer pre-release evaluations, embargoes, private leaderboards or the option to withdraw a result.

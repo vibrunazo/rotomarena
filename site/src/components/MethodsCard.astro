@@ -1,0 +1,250 @@
+---
+// The benchmark card of one leaderboard (Epoch AI's Benchmark Reviews rubric, sections 1 to 3), generated from the
+// version's stored rules (meta.rulesets), its facts (meta.version_facts) and the board's exported figures. Nothing
+// here is typed by hand that the data can say; parts that only some versions have (c6's two ladders, its check run
+// and budget) show only when their data is there.
+import { allModels, boardModels, boards, fmtCost, fmtInt, fmtPct, isModel, matchEntries, meta, type Board } from '../lib/data';
+import { routes } from '../lib/routes';
+
+interface Props { board: Board }
+const { board } = Astro.props;
+const version = board.versions[board.versions.length - 1];
+const rules = (meta.rulesets as Record<string, any>)[version] ?? {};
+const facts = (meta.version_facts as Record<string, any>)[version] ?? {};
+const leaderboard = meta.leaderboards.find((b) => b.id === board.id)!;
+const models = await boardModels(board.id);
+const contestants = models.filter(isModel);
+const everyone = (await allModels()).filter((m) => m.boards[board.id]);
+const anchor = everyone.find((m) => m.config_id === board.anchor);
+const threeNumbers = models.some((m) => m.main || m.mirror || m.own_team);  // c6's two ladders and their mean
+
+// What happened to every game of this board's versions
+const status: Record<string, number> = {};
+for (const { data } of await matchEntries()) {
+  if (data.version && board.versions.includes(data.version)) status[data.status] = (status[data.status] ?? 0) + 1;
+}
+
+// Resolution: the median half-width of the ranked models' 95% intervals
+const halfWidths = contestants.filter((m) => m.rating !== null && m.ci_low !== null && m.ci_high !== null)
+  .map((m) => (m.ci_high! - m.ci_low!) / 2).sort((a, b) => a - b);
+const medianHalf = halfWidths.length ? Math.round(halfWidths[Math.floor(halfWidths.length / 2)]) : null;
+
+// The rules as stored, labelled; per-model entries are in the table further down
+const LABELS: Record<string, string> = {
+  format: 'Showdown format', team_mode: 'Teams', drafts: 'Drafts per model', pick: 'Pokémon brought (of six)',
+  battle_state: 'Battle state version', notes_shown: 'Own notes shown (turns)', answer_attempts: 'Tries per decision',
+  thinking_budget: 'Thinking budget per turn (tokens)', max_output_tokens: 'Output cap per turn (tokens)',
+  draft_max_output_tokens: 'Output cap per draft answer (tokens)', reasoning: 'Reasoning level sent',
+  turn_timeout: 'Hang guard (seconds)', profile: 'Profile', draft_prompts: 'Draft prompt version',
+  control_team: 'Control bots play', battle_prompt: 'Battle prompt (sha256, first 12)', dex_text: 'Showdown texts (sha256)',
+  decision_prompt: 'Decision-model prompt (sha256)', draft_prompt: 'Draft prompt (sha256)',
+  decision_draft_prompt: 'Decision-model draft prompt (sha256)',
+};
+const PER_MODEL = ['thinking_exceptions', 'provider_routing', 'agent_versions'];
+const ruleRows = Object.entries(rules).filter(([k, v]) => k !== 'version' && !PER_MODEL.includes(k) && v !== null && typeof v !== 'object')
+  .map(([k, v]) => [LABELS[k] ?? k, typeof v === 'number' ? fmtInt(v) : String(v)]);
+if (rules.teams && rules.team_mode !== 'draft') ruleRows.push(['Fixed teams', rules.teams.join(', ')]);
+
+// Who isn't rated here, and why: every model with games on this board but none rated, every model with excluded
+// games, every retired one
+const unrated = everyone.filter((m) => isModel(m) && !m.boards[board.id].games);
+const withExcluded = everyone.filter((m) => m.boards[board.id].excluded_count > 0);
+const retired = contestants.filter((m) => m.retired);
+const withdrawn = everyone.filter((m) => m.boards[board.id].withdrawn);  // c6: DNF, Not run (cost), served model changed
+const never = (board.exclusions ?? []).map((x) => ({ ...x, name: everyone.find((m) => m.config_id === x.config_id)?.display_name ?? x.config_id }));
+const funded = board.credit_funded ?? {};
+const prereg = facts.preregistration;
+const drafted = contestants.filter((m) => m.drafts?.length || m.own_minus_mirror);
+const share = (x: number | null | undefined) => (x == null ? '—' : fmtPct(x, 1));
+---
+<section class="prose">
+  <p class="lede">
+    <strong>{board.title}</strong>, version {board.versions.join(', ')}{board.archived && ' (archived)'}.{' '}
+    {facts.registered_at && <>Rules stored {facts.registered_at.slice(0, 10)}.{' '}</>}
+    {facts.engine === 'simulator' && <>Played in Pokémon Showdown's simulator, driven directly: every game records its seed and input log, which replay it exactly.</>}
+    {facts.engine === 'server' && <>Played on a local Pokémon Showdown server (no seed was recorded).</>}
+    {facts.engine === 'mixed' && <>Played partly on a local Showdown server and partly in its simulator.</>}
+  </p>
+  <p class="small muted">
+    {fmtInt(status.rated ?? 0)} rated games, {fmtInt(status.void ?? 0)} void and {fmtInt((status.excluded_rules ?? 0) + (status.excluded_settings ?? 0) + (status.excluded_withdrawn ?? 0))} excluded;
+    all published, with the reason for each in <code>outcomes.json</code>. <a href={routes.board(board.id)}>The leaderboard</a>.
+  </p>
+</section>
+
+<h2>Rules</h2>
+<div class="table-scroll">
+  <table class="rules">
+    <tbody>{ruleRows.map(([k, v]) => <tr><th>{k}</th><td><code>{v}</code></td></tr>)}</tbody>
+  </table>
+</div>
+{facts.amendments?.length > 0 && (
+  <div class="prose">
+    <p>Amended during the version (recorded in <code>data/rulesets/{version}.json</code>):</p>
+    <ul>{facts.amendments.map((a: any) => <li><code>{a.rule}</code>: {String(a.before)} → {String(a.after)}, {String(a.at).slice(0, 16).replace('T', ' ')} UTC{a.note && `. ${a.note}`}</li>)}</ul>
+  </div>
+)}
+
+<h2>What is measured</h2>
+<div class="prose">
+  <p>
+    A model plays Pokémon from what a player sees on Pokémon Showdown, in one request per decision: no damage
+    calculator, no search, no tools and no memory beyond {(rules.battle_state ?? 1) >= 3 ? `its own notes from its last ${rules.notes_shown} turns` : 'the recent turns shown to it'}.
+    That is the capability under test, by design: the limits are the construct, not an oversight.{' '}
+    {rules.team_mode === 'draft' && <>Each model also builds the teams it plays, from the format's rules alone, so its rating mixes building with playing.</>}
+  </p>
+  {threeNumbers ? (
+    <p>
+      Each model has three numbers. <strong>Own-Team</strong>: draft, bring and play, against others doing the same.{' '}
+      <strong>Mirror</strong>: bring and play when both sides hold the same six and are told so, the only scale the
+      control bots are on.{' '}<strong>Main</strong>: the mean of the two, so play counts in both halves; it is play plus
+      half the draft effect, not a split. No number isolates drafting, and drafting has no bot or chance baseline.
+    </p>
+  ) : (
+    <p>
+      One rating per model: a Bradley-Terry fit over every rated game on this board, on the Elo scale (+400 means
+      10:1 expected odds), anchored to {anchor?.display_name ?? board.anchor} at {meta.ladder.anchor_rating}. Each
+      player gets one virtual draw against a fixed opponent, a weak prior that keeps unbeaten models finite.
+    </p>
+  )}
+  <p>
+    Intervals are 95% parametric bootstrap intervals ({fmtInt(meta.ladder.bootstrap_samples)} refits).{' '}
+    {medianHalf !== null && <>The median model's interval is about ±{medianHalf}: the table ranks tiers, not neighbours.{' '}</>}
+    {rules.team_mode === 'draft' && <>The intervals don't include draft-to-draft variance.{' '}</>}
+    A game ends when a side has no Pokémon left, or in a tie at Showdown's turn limit (turn 1000); a tie counts half a
+    win each. Ranks don't depend on the anchor: it only fixes where the scale sits.
+  </p>
+</div>
+
+<h2>Players and scaffolds</h2>
+<div class="prose">
+  <ul>
+    <li><strong>Language models</strong> read the state as text and answer with notes and one action. An unusable answer{' '}
+      {(rules.answer_attempts ?? 1) > 1 ? 'is sent back once with what was wrong; if the second try fails too, the' : 'means the'}{' '}
+      first legal move is played on its behalf (a fallback). A game is void if either side falls back on more than{' '}
+      {fmtPct(meta.ladder.max_autopilot)} of its turns.</li>
+    <li><strong>Decision models</strong> (System-1) see the same state but answer typed questions with a probability for
+      every option, through OpenRouter's Decisions API or a local server. A question with more options than the model
+      takes at once is split into chunks, and the chunks' picks are asked again. They write no notes, so they keep no memory between turns. Their drafts are built
+      the same way, one question at a time: six picks, then each set's ability, item (Item Clause enforced by leaving
+      taken items out), nature, spread from a short list of presets, and moves.</li>
+    <li><strong>Control bots</strong> play a copy of their opponent's team, so only the play differs: Chimps at the Zoo
+      picks a legal action uniformly at random; PokéChamp searches one turn ahead from what has been revealed, after
+      Karten, Nguyen and Jin's design. The bots never play each other.</li>
+  </ul>
+  <p>This is a mix of model-specific and common scaffolds: every language model gets the same prompt and harness; decision models and bots get the interfaces they can use.</p>
+</div>
+
+<h2>Settings and thinking, per model</h2>
+<p class="prose small muted">
+  As its rated games recorded them (batching from the registry), and as observed in those games; * marks a model whose
+  games were played under more than one setting (the most common is shown). Thinking is the tokens per request that
+  providers reported, in games played through the API; some providers report none. A budget is sent to every model,
+  but some providers think past it: the output cap is the limit every provider enforces. Cost is at the model's own
+  prices: list price, or without the batch discount.
+</p>
+<div class="table-scroll">
+  <table class="settings">
+    <thead><tr><th>Model</th><th class="r">Budget</th><th class="r">Cap</th><th>Routing · batch</th><th>Served by</th>
+      <th class="r">Thinking median</th><th class="r">90th pct.</th><th class="r">≥ budget</th><th class="r">2nd tries</th><th class="r">Cost / game</th></tr></thead>
+    <tbody>
+      {contestants.map((m) => (
+        <tr>
+          <td><a href={routes.model(m.config_id)}>{m.display_name}</a>{m.quantization && m.quantization !== 'provider-served' && <span class="muted small"> {m.quantization}</span>}{funded[m.config_id] && <span class="muted small" title="Run on API credits the maintainer holds: outside the dollar cap, otherwise like every model"> · credits: {funded[m.config_id]}</span>}</td>
+          <td class="r num">{m.type === 'decision' ? '—' : typeof m.settings.thinking_exception === 'string' ? m.settings.thinking_exception : m.settings.thinking_budget != null ? fmtInt(m.settings.thinking_budget) : m.settings.reasoning ?? '—'}{m.type !== 'decision' && m.settings.varied && '*'}</td>
+          <td class="r num">{m.type !== 'decision' && m.settings.max_output_tokens != null ? fmtInt(m.settings.max_output_tokens) : '—'}</td>
+          <td class="small">{m.settings.provider_routing?.join(', ') ?? '—'}{m.settings.batch && ' · batched'}</td>
+          <td class="small">{m.upstreams.slice(0, 2).map((u) => `${u.name} ${fmtPct(u.share)}`).join(', ') || '—'}</td>
+          <td class="r num">{m.thinking ? fmtInt(m.thinking.median) : '—'}</td>
+          <td class="r num">{m.thinking ? fmtInt(m.thinking.p90) : '—'}</td>
+          <td class="r num">{share(m.thinking?.at_or_over_budget)}</td>
+          <td class="r num">{share(m.second_try_rate)}</td>
+          <td class="r num">{fmtCost(m.list_cost_per_game_usd ?? m.direct_cost_per_game_usd ?? m.cost_per_game_usd)}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+
+{(unrated.length > 0 || withExcluded.length > 0 || retired.length > 0 || withdrawn.length > 0 || never.length > 0) && (
+  <>
+    <h2>Not rated, or not shown</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Model</th><th>What</th><th class="r">Games</th></tr></thead>
+        <tbody>
+          {unrated.map((m) => <tr><td><a href={routes.model(m.config_id)}>{m.display_name}</a></td><td>Every game void: its games are published, not rated</td><td class="r num">{m.boards[board.id].void_games}</td></tr>)}
+          {withExcluded.map((m) => <tr><td><a href={routes.model(m.config_id)}>{m.display_name}</a></td><td>Games excluded: played under per-model settings since changed, and replayed under the new ones</td><td class="r num">{m.boards[board.id].excluded_count}</td></tr>)}
+          {never.map((x) => <tr><td>{x.name}</td><td>{x.why}</td><td class="r num">0</td></tr>)}
+          {withdrawn.map((m) => <tr><td><a href={routes.model(m.config_id)}>{m.display_name}</a></td><td>{m.boards[board.id].withdrawn}. Its games are published; it plays no more</td><td class="r num">{m.boards[board.id].games}</td></tr>)}
+          {retired.map((m) => <tr><td><a href={routes.model(m.config_id)}>{m.display_name}</a></td><td>Retired: no longer played and left off the table; its games still count in everyone's ratings</td><td class="r num">{m.games}</td></tr>)}
+        </tbody>
+      </table>
+    </div>
+  </>
+)}
+
+{drafted.length > 0 && (
+  <>
+    <h2>Drafts</h2>
+    <p class="prose small muted">
+      Description, not a test: each draft's own-team record, the range of the model's Own-Team rating when each draft's
+      games are left out in turn, and Own-Team minus Mirror, centred on the field's mean, with its interval (at these
+      counts it separates only the extremes). No column of the table isolates drafting, and drafting has no bot or
+      chance baseline. The ratings' weak prior (one virtual draw against a fixed opponent) pulls a model with few games
+      a little toward the middle.
+    </p>
+    <div class="table-scroll">
+      <table class="settings">
+        <thead><tr><th>Model</th><th>Own-team record by draft</th><th class="r">Leaving one draft out</th><th class="r">Own-Team − Mirror (95%)</th></tr></thead>
+        <tbody>
+          {drafted.map((m) => (
+            <tr>
+              <td><a href={routes.model(m.config_id)}>{m.display_name}</a></td>
+              <td class="small num">{(m.drafts ?? []).map((d) => `#${d.draft} ${d.wins}–${d.losses}${d.draws ? `–${d.draws}` : ''}`).join(', ') || '—'}</td>
+              <td class="r num">{m.leave_one_draft_out ? `${Math.round(m.leave_one_draft_out[0])}–${Math.round(m.leave_one_draft_out[1])}` : '—'}</td>
+              <td class="r num">{m.own_minus_mirror ? `${m.own_minus_mirror.value > 0 ? '+' : ''}${Math.round(m.own_minus_mirror.value)} (${Math.round(m.own_minus_mirror.ci_low)} to ${Math.round(m.own_minus_mirror.ci_high)})` : '—'}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </>
+)}
+
+{prereg && (
+  <>
+    <h2>Published before the first game</h2>
+    <div class="prose small">
+      <p>Rules hash <code>{prereg.rules_hash}</code>; rules file <code>{prereg.rules_file_sha256}</code>; code
+        <code>{prereg.repo_commit}</code>{prereg.repo_uncommitted_changes ? ' (with uncommitted changes)' : ''}; Pokémon
+        Showdown <code>{prereg.showdown_commit}</code>. Every draft's team hash is in
+        <code>data/rulesets/{version}.preregistration.json</code>.</p>
+    </div>
+  </>
+)}
+
+<h2>Contamination</h2>
+<div class="prose">
+  <p>
+    The environment is public (Pokémon Showdown is open source) and so is every game we play, transcripts included,
+    so a model trained on them could learn from them. New versions get new drafts and every game a new seed, which
+    bounds what can be memorised, and a model trained on RotomArena's own games is disclosed on its page.
+  </p>
+</div>
+
+<h2>Reproducing it</h2>
+<div class="prose">
+  <p>
+    Every game is a file in <code>site/src/data/matches/</code> of the public repository, its hidden reasoning in{' '}
+    <code>reasoning/</code>, its status in <code>outcomes.json</code> and the rules it recorded in{' '}
+    <code>rulesets.json</code>.{' '}<code>uv run python scripts/verify_audit.py</code> recounts every status and refits
+    every board's ratings from those files alone, with its own solver.
+  </p>
+  {boards.length > 1 && <p class="small">Other versions: {boards.filter((b) => b.id !== board.id).map((b, i) => <>{i > 0 && ', '}<a href={routes.methodsFor(b.id)}>{b.title}</a></>)}.</p>}
+</div>
+
+<style>
+  .rules th { font-weight: 500; color: var(--text-dim); text-align: left; padding-right: 1.5rem; }
+  .settings td, .settings th { white-space: nowrap; }
+  h2 { margin-top: 2.2rem; }
+</style>

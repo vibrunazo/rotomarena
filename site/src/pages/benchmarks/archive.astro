@@ -16,7 +16,7 @@ const href = (id: string) => routes.board(id);
   </p>
   {sections.map(({ bench, boards }) => (
     <section id={bench.id}>
-      <h2><a href={routes.bench(bench.id)}>{bench.title}</a></h2>
+      <h2>{bench.main ? <a href={routes.bench(bench.id)}>{bench.title}</a> : bench.title}</h2>
       <div class="table-scroll">
         <table>
           <thead><tr><th>Leaderboard</th><th>Why it was retired</th><th class="r">Rated games</th><th class="r">Models</th></tr></thead>

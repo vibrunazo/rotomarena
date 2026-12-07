@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c5",
   "date": "20261014",
+  "status": "rated",
+  "rules_hash": "2242ef916d73a99e8ae697fe891ddf632ce90d73a0c13af96ba21618d0dc3a4d",
+  "tags": [],
   "players": [
     {
       "config_id": "gpt_6_luna",
@@ -38,6 +41,55 @@
   "turns": 18,
   "duration_seconds": 165.26,
   "void_reason": null,
+  "seed": "sodium,a076dd4bc8d153a12d339230b8188667",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,a076dd4bc8d153a12d339230b8188667\"}",
+    ">player p1 {\"name\":\"GPT-6 Luna\",\"team\":\"Incineroar||SitrusBerry|Intimidate|FakeOut,PartingShot,FlareBlitz,WillOWisp|Impish|32,,20,,14,||||50|]Gliscor||YacheBerry|HyperCutter|Earthquake,StealthRock,Toxic,Uturn|Impish|32,,20,,,14||||50|]Dragonite||LumBerry|Multiscale|DragonDance,DragonClaw,Earthquake,ExtremeSpeed|Jolly|2,32,,,,32||||50|]Primarina||ChoiceScarf|LiquidVoice|HyperVoice,Moonblast,EnergyBall,FlipTurn|Timid|2,,,32,,32||||50|]Gholdengo||Leftovers|GoodasGold|NastyPlot,MakeItRain,ShadowBall,Recover|Modest|32,,,32,,2|N|||50|]Kingambit||BlackGlasses|SupremeOverlord|SwordsDance,KowtowCleave,SuckerPunch,IronHead|Adamant|32,32,,,2,||||50|\"}",
+    ">player p2 {\"name\":\"Drex v2.0\",\"team\":\"Aegislash||FocusSash|StanceChange|KingsShield,ShadowBall,Protect,Poltergeist|Bashful|32,,,32,2,||||50|]Gholdengo||Leftovers|GoodasGold|ShadowBall,Recover,Protect,Trick|Timid|32,,,32,2,|N|||50|]Corviknight||IronBall|Pressure|Defog,Roost,Protect,Tailwind|Bold|32,,32,,2,||||50|]Toxapex||BigRoot|Regenerator|Protect,Recover,Toxic,ToxicSpikes|Bold|32,,32,,2,||||50|]Dragapult||ChoiceScarf|Infiltrator|ShadowBall,Uturn,Protect,DragonClaw|Timid|,,,32,2,32||||50|]Incineroar||LifeOrb|Intimidate|FakeOut,Protect,Crunch,WillOWisp|Bashful|32,32,,,2,||||50|\"}",
+    ">p1 team 1, 4, 5",
+    ">p2 team 6, 2, 5",
+    ">p1 move fakeout",
+    ">p2 move fakeout",
+    ">p1 move partingshot",
+    ">p2 move willowisp",
+    ">p1 switch 2",
+    ">p1 move hypervoice",
+    ">p2 switch 2",
+    ">p1 switch 2",
+    ">p2 move shadowball",
+    ">p1 move flareblitz",
+    ">p2 switch 3",
+    ">p1 switch 2",
+    ">p2 move dragonclaw",
+    ">p1 move moonblast",
+    ">p2 switch 3",
+    ">p1 switch 2",
+    ">p2 move shadowball",
+    ">p1 move flareblitz",
+    ">p2 move trick",
+    ">p2 switch 2",
+    ">p1 switch 2",
+    ">p2 move crunch",
+    ">p1 move hypervoice",
+    ">p2 move willowisp",
+    ">p2 switch 3",
+    ">p1 switch 3",
+    ">p2 move shadowball",
+    ">p1 switch 3",
+    ">p2 move shadowball",
+    ">p1 switch 2",
+    ">p2 move shadowball",
+    ">p1 move flareblitz",
+    ">p2 move shadowball",
+    ">p1 move partingshot",
+    ">p2 move shadowball",
+    ">p1 switch 2",
+    ">p1 move moonblast",
+    ">p2 move shadowball",
+    ">p1 switch 3",
+    ">p1 move shadowball",
+    ">p2 move shadowball"
+  ],
   "log": [
     "|init|battle",
     "|gametype|singles",
@@ -255,6 +307,7 @@
     "|",
     "|win|Drex v2.0"
   ],
+  "reasoning_traces": 18,
   "decisions": [
     {
       "turn": 0,
@@ -267,12 +320,16 @@
       },
       "source": "model",
       "thought": "Lead: 26% BRING: incineroar, 19% BRING: dragapult, 17% BRING: toxapex\nPick 2: 25% BRING: gholdengo, 23% BRING: dragapult, 19% BRING: toxapex\nPick 3: 30% BRING: dragapult, 25% BRING: toxapex, 24% BRING: corviknight",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 5333,
       "latency_ms": 2425,
       "cost_usd": 0.00031998,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 5333,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 0,
@@ -285,12 +342,17 @@
       },
       "source": "model",
       "thought": "Bring Incineroar for utility and pressure on the Steel types, Primarina for Dragapult and opposing Incineroar, and Gholdengo to pressure Toxapex and Corviknight while blocking status. Lead Incineroar for Intimidate and pivoting; preserve Primarina for Dragapult.",
-      "hidden_reasoning": "**Analyzing team balance**\n\nI need to choose three Pokémon while considering the opponent’s team, which includes Steel Core, Toxapex, Dragapult, and Incineroar. My Primarina Scarf would do well against Dragapult, and Incineroar offers utility. Gliscor’s Earthquake is effective against Steel types, but there’s Corviknight and Gholdengo to think about. Gholdengo handles Toxapex and can use Nasty Plot, but I need to watch out for Aegislash. Kingambit is a strong endgame option, but it could struggle against Fighting types. I might go with Incineroar, Primarina, and Gholdengo.**Planning my team strategy**\n\nIt looks like the opponent could have Aegislash, Gholdengo, Corviknight, or Toxapex. Incineroar doesn't match up well against Toxapex or Primarina. I should pick Gholdengo, Primarina, and Incineroar for my team. Leading with Incineroar could be smart since it can fake out and intimidate physical threats like Dragapult, Incineroar, or Aegislash. If the opponent leads with Toxapex, I can pivot with a Parting Shot to bring in Gholdengo. Leading with Incineroar seems like the safest option for utility.",
       "note": "",
       "tokens": 2310,
       "latency_ms": 8050,
       "cost_usd": 0.000478425,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1804,
+      "completion_tokens": 506,
+      "reasoning_tokens": 409,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 1,
@@ -303,7 +365,6 @@
       },
       "source": "model",
       "thought": "55% MOVE: fakeout, 13% MOVE: willowisp, 10% MOVE: crunch",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1908,
       "latency_ms": 732,
@@ -315,7 +376,12 @@
         "MOVE: willowisp": 0.1295,
         "SWITCH: gholdengo": 0.0775,
         "SWITCH: dragapult": 0.039
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1908,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -328,12 +394,17 @@
       },
       "source": "model",
       "thought": "Bring Incineroar for utility and pressure on Steel types, Primarina for Dragapult and opposing Incineroar, and Gholdengo to pressure Toxapex and Corviknight. Opponent led Incineroar; both leads are at -1 Attack from Intimidate. Preserve Primarina for Dragapult.",
-      "hidden_reasoning": "**Evaluating battle strategy**\n\nI need to make a choice here. So, we have Incineroar with fake out, which is free but might require a switch. Using fake out can help chip away at the opponent, and I should consider that they might fake out too. The damage from a fake out into the opposing Incineroar is usually low since it’s resisted. Should I use Parting Shot? If I predict their Parting Shot, I could switch Primarina in to absorb a hit. Using fake out first seems optimal to deny the opponent’s move.",
       "note": "",
       "tokens": 2194,
       "latency_ms": 4349,
       "cost_usd": 0.000353675,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1982,
+      "completion_tokens": 212,
+      "reasoning_tokens": 122,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 2,
@@ -346,7 +417,6 @@
       },
       "source": "model",
       "thought": "28% MOVE: willowisp, 23% MOVE: crunch, 21% SWITCH: gholdengo",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1891,
       "latency_ms": 935,
@@ -357,7 +427,12 @@
         "MOVE: willowisp": 0.2764,
         "SWITCH: gholdengo": 0.2071,
         "SWITCH: dragapult": 0.1252
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1891,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -370,12 +445,17 @@
       },
       "source": "model",
       "thought": "Opponent Incineroar is Life Orb with Fake Out; both leads are at -1 Attack. Parting Shot can weaken it further and pivot safely to scarf Primarina, which pressures opposing Incineroar and Dragapult. Save Gholdengo for their Steel types and Toxapex.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2362,
       "latency_ms": 5353,
       "cost_usd": 0.0003938,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2099,
+      "completion_tokens": 263,
+      "reasoning_tokens": 179,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 2,
@@ -388,12 +468,17 @@
       },
       "source": "model",
       "thought": "Opponent Incineroar is Life Orb with Fake Out; it is at -2 Attack and -1 Sp. Atk. Switch Primarina in to threaten it with Liquid Voice Hyper Voice, which becomes super-effective Water damage. Save Gholdengo for their Steel types and Toxapex; preserve Primarina for Dragapult too.",
-      "hidden_reasoning": "**Evaluating Primarina's strategy**\n\nI think I need to switch to Primarina, especially since I'm facing Incineroar, which is at -2 atk and -1 spa. I wonder if my choice scarf Primarina’s Moonblast can put pressure on them. Liquid Voice changes sound moves to Water, so Hyper Voice becomes super effective on Fire types like Incineroar. I'll pivot safely, but the opponent might switch to a Steel type like Gholdengo. Still, Primarina's Water-type moves are strong against Incineroar. I’ll go with Primarina for now!",
       "note": "",
       "tokens": 2373,
       "latency_ms": 4959,
       "cost_usd": 0.000396675,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2106,
+      "completion_tokens": 267,
+      "reasoning_tokens": 175,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 3,
@@ -406,7 +491,6 @@
       },
       "source": "model",
       "thought": "30% SWITCH: gholdengo, 24% SWITCH: dragapult, 18% MOVE: willowisp",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2091,
       "latency_ms": 768,
@@ -417,7 +501,12 @@
         "MOVE: willowisp": 0.1825,
         "SWITCH: gholdengo": 0.2974,
         "SWITCH: dragapult": 0.2394
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2091,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -430,12 +519,17 @@
       },
       "source": "model",
       "thought": "Opponent's Life Orb Incineroar has Fake Out and Will-O-Wisp and is at -2 Attack, -1 Sp. Atk. Primarina is Choice Scarf; preserve it for Dragapult, but Liquid Voice Hyper Voice is super-effective Water damage that pressures the active Incineroar.",
-      "hidden_reasoning": "**Analyzing move options**\n\nI need to figure out the best strategy. Using Hypervoice with Liquid Voice for a water STAB seems effective, but I'm stuck on whether the opponent might switch to Dragapult or Toxapex since both have resistances to water. Primarina could pressure Incineroar, and I suspect they might switch to avoid a big hit. I'll need to calculate whether Hypervoice can still score a KO against Incineroar, despite the possible switches. Estimating the damage, I’m leaning toward Hypervoice as a solid option, but I need to be cautious about switching dynamics.**Considering attack options**\n\nI’m weighing my options against Dragapult and Incineroar. Moonblast is great for Dragapult, but Incineroar takes neutral damage. Maybe I should use Flip Turn to deal damage and pivot, especially if I think my opponent might switch. However, I also really want to hit Incineroar with Hypervoice since it’s a STAB with super effectiveness. If I'm locked into Hypervoice, I need to be strategic and consider if they might switch to Toxapex. Moonblast seems safer overall, hitting neutral against Incineroar and super effective against Dragapult.",
       "note": "",
       "tokens": 2937,
       "latency_ms": 10403,
       "cost_usd": 0.000611925,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2284,
+      "completion_tokens": 653,
+      "reasoning_tokens": 568,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 4,
@@ -448,7 +542,6 @@
       },
       "source": "model",
       "thought": "32% MOVE: shadowball, 19% SWITCH: dragapult, 14% MOVE: trick",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2189,
       "latency_ms": 761,
@@ -460,7 +553,12 @@
         "MOVE: trick": 0.1439,
         "SWITCH: incineroar": 0.1343,
         "SWITCH: dragapult": 0.1887
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2189,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -473,12 +571,17 @@
       },
       "source": "model",
       "thought": "Opponent Gholdengo is at 62% with Leftovers; Primarina’s Choice Scarf locks it into Hyper Voice, which won’t finish Gholdengo. Switch to Incineroar to resist Make It Rain and be immune to Shadow Ball. Save Primarina for Dragapult; opposing Incineroar has Life Orb, Fake Out, and Will-O-Wisp.",
-      "hidden_reasoning": "**Analyzing battle strategy**\n\nI'm thinking about the displayed speed of 123 and questioning why that might not indicate anything factually relevant. Prim's speed is definitely a concern, given it can deliver a strong hit. I've calculated damage percentages and realized a switch would be beneficial. I could switch to Incineroar, which resists Steel and is immune to Ghost-type moves, allowing it to perform more effectively in this scenario. I think this switch could provide a strategic advantage.",
       "note": "",
       "tokens": 2755,
       "latency_ms": 8192,
       "cost_usd": 0.000524675,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2274,
+      "completion_tokens": 481,
+      "reasoning_tokens": 379,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 5,
@@ -491,7 +594,6 @@
       },
       "source": "model",
       "thought": "32% SWITCH: dragapult, 15% MOVE: shadowball, 15% SWITCH: incineroar",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2275,
       "latency_ms": 728,
@@ -503,7 +605,12 @@
         "MOVE: trick": 0.1419,
         "SWITCH: incineroar": 0.1509,
         "SWITCH: dragapult": 0.3235
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2275,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -516,12 +623,17 @@
       },
       "source": "model",
       "thought": "Opposing Gholdengo is at 69% with Leftovers and Shadow Ball; Incineroar resists it. Parting Shot is blocked by Good as Gold, so attack with super-effective Flare Blitz. Keep Primarina healthy for possible Dragapult; opposing Incineroar has Life Orb, Fake Out, and Will-O-Wisp.",
-      "hidden_reasoning": "**Evaluating attack options**\n\nI’m considering whether to use Flare Blitz or switch. I know Incineroar resists Shadow Ball since it's immune to ghost, but Shadow Ball also isn't very effective against dark types. Gholdengo’s Make It Rain threatens Incineroar with a super effective hit. I suspect Flare Blitz could deal substantial damage, but I need to think about how bulky Gholdengo is at 69%. Parting Shot won’t work due to Gholdengo’s immunity to status effects. So, Flare Blitz seems to be the best option.**Analyzing Incineroar's options**\n\nIncineroar might heal with Sitrus Berry if it drops below half health; it's currently at 72% after taking 20% from Shadow Ball. The opponent could switch to Toxapex, but our Flare Blitz will still hurt. I’m considering switching to Primarina to threaten Gholdengo with a super effective Hyper Voice, but I know it's previously choice-locked. Gholdengo isn't weak to water, so damage will be neutral. Flare Blitz seems to be the straightforward option here, even if they predict a switch.",
       "note": "",
       "tokens": 3045,
       "latency_ms": 8567,
       "cost_usd": 0.000578925,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2516,
+      "completion_tokens": 529,
+      "reasoning_tokens": 434,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 6,
@@ -534,7 +646,6 @@
       },
       "source": "model",
       "thought": "27% MOVE: dragonclaw, 25% MOVE: uturn, 15% MOVE: shadowball",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2371,
       "latency_ms": 779,
@@ -546,7 +657,12 @@
         "MOVE: dragonclaw": 0.2744,
         "SWITCH: incineroar": 0.0869,
         "SWITCH: gholdengo": 0.1238
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2371,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 6,
@@ -559,12 +675,17 @@
       },
       "source": "model",
       "thought": "Primarina is healthy and Choice Scarf can threaten Dragapult with super-effective Moonblast; keep it available to revenge-kill. Incineroar’s Flare Blitz already dealt a critical hit, leaving Dragapult at 49%. Opponent’s Incineroar has Life Orb, Fake Out, and Will-O-Wisp; their Gholdengo has Leftovers and Shadow Ball.",
-      "hidden_reasoning": "**Considering Pokemon strategy**\n\nI'm thinking about Incineroar's situation, sitting at half health with Sitrus Berry triggered at 119. If I can get him under 101, I could switch to Primarina for a better chance to revenge with Moonblast, especially if Primarina has a Choice Scarf to boost its speed. The opponent might switch, but I suspect they'll stay in. Is Gholdengo immune to Dragon-type attacks? I need to decide whether to switch to Primarina to preserve Incineroar, since he's critical for my overall strategy. Then, I’ll go for Moonblast.",
       "note": "",
       "tokens": 3018,
       "latency_ms": 6996,
       "cost_usd": 0.00053055,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2609,
+      "completion_tokens": 409,
+      "reasoning_tokens": 307,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 7,
@@ -577,7 +698,6 @@
       },
       "source": "model",
       "thought": "61% SWITCH: gholdengo, 30% SWITCH: incineroar, 10% MOVE: dragonclaw",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2247,
       "latency_ms": 730,
@@ -586,7 +706,12 @@
         "MOVE: dragonclaw": 0.0962,
         "SWITCH: incineroar": 0.2968,
         "SWITCH: gholdengo": 0.607
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2247,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 7,
@@ -599,12 +724,17 @@
       },
       "source": "model",
       "thought": "Primarina is immune to Dragapult’s revealed Dragon Claw; use Scarf Moonblast to finish it. Opposing Incineroar has Life Orb, Fake Out, and Will-O-Wisp; opposing Gholdengo has Leftovers and Shadow Ball. Save Incineroar for Gholdengo if possible; it is at 119/202 HP.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2913,
       "latency_ms": 3744,
       "cost_usd": 0.00044055,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2709,
+      "completion_tokens": 204,
+      "reasoning_tokens": 108,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 8,
@@ -617,7 +747,6 @@
       },
       "source": "model",
       "thought": "32% MOVE: shadowball, 17% SWITCH: incineroar, 15% MOVE: trick",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2474,
       "latency_ms": 814,
@@ -629,7 +758,12 @@
         "MOVE: trick": 0.147,
         "SWITCH: incineroar": 0.1725,
         "SWITCH: dragapult": 0.127
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2474,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 8,
@@ -642,12 +776,17 @@
       },
       "source": "model",
       "thought": "Opponent Gholdengo is at 52% with Leftovers and Shadow Ball; Primarina is Choice-locked into resisted Moonblast. Switch Incineroar in to resist Shadow Ball and threaten super-effective Flare Blitz. Opposing Incineroar has Life Orb, Fake Out, and Will-O-Wisp; Dragapult is at 49% and revealed Dragon Claw, which Primarina is immune to.",
-      "hidden_reasoning": "**Analyzing Incineroar's moves**\n\nI’m considering Incineroar's potential with Flare Blitz against Gholdengo. If Incineroar is at -1 attack due to Intimidate, that could change the outcome, but it seems like Flare Blitz would still deal significant damage, potentially over 60%. I need to remember that it already took some damage from Dragapult critical hit. Since Fire-type moves are super effective, switching in before attacking could be strategic. I’ll make a note of that!",
       "note": "",
       "tokens": 3049,
       "latency_ms": 6292,
       "cost_usd": 0.000540425,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2624,
+      "completion_tokens": 425,
+      "reasoning_tokens": 315,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 9,
@@ -660,7 +799,6 @@
       },
       "source": "model",
       "thought": "21% MOVE: trick, 18% MOVE: shadowball, 18% SWITCH: incineroar",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2623,
       "latency_ms": 429,
@@ -672,7 +810,12 @@
         "MOVE: trick": 0.2068,
         "SWITCH: incineroar": 0.1762,
         "SWITCH: dragapult": 0.1708
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2623,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 9,
@@ -685,12 +828,17 @@
       },
       "source": "model",
       "thought": "Opposing Gholdengo is at 58% with Leftovers and Shadow Ball; my Incineroar is at 115 HP and -1 Sp. Def, but Flare Blitz is super effective and may KO. Primarina is healthy with Choice Scarf and Hyper Voice previously dealt 44% to Gholdengo. Opposing Dragapult is at 49% and revealed Dragon Claw; Primarina is immune.",
-      "hidden_reasoning": "**Evaluating attack choices**\n\nI'm considering whether to use Flare Blitz, which likely inflicts heavy damage. Gholdengo is faster and Shadow Ball could be a threat. With Incineroar at 115 HP and -1 SpD, it took a hit from Shadow Ball earlier. Another crit could be a risk, while Flare Blitz could deal decent damage, considering type advantages. I think I should switch to Primarina, which resists Shadow Ball, and it could also use Hyper Voice effectively against Gholdengo.**Analyzing damage options**\n\nI’m trying to figure out if Moonblast will deal about 58% damage. I saw it did 7% because it was resisted, and Gholdengo might switch. If Primarina uses Hyper Voice and Gholdengo is at 58%, it could potentially finish it off, considering it does around 44% with Leftovers. Flare Blitz seems like the best offensive move, although I risk Incineroar getting knocked out. Parting Shot is an option, but it may not work due to Gholdengo’s immunity. It feels like calculating damage could indicate a good chance of a knockout!**Considering speed and attacks**\n\nThe opponent is faster, which puts me in a tight spot. I’m really worried they could hit first with Shadow Ball and potentially knock me out. I should think through my options carefully; I may need to play strategically. I wonder if there’s a way to outmaneuver them or maybe set up a defensive play that could help me survive. It feels crucial to assess the risks here and decide on the best course of action!",
       "note": "",
       "tokens": 3584,
       "latency_ms": 12030,
       "cost_usd": 0.00071005,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2885,
+      "completion_tokens": 699,
+      "reasoning_tokens": 589,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 9,
@@ -703,7 +851,6 @@
       },
       "source": "model",
       "thought": "60% SWITCH: incineroar, 40% SWITCH: dragapult",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2459,
       "latency_ms": 732,
@@ -711,7 +858,12 @@
       "probabilities": {
         "SWITCH: incineroar": 0.5966,
         "SWITCH: dragapult": 0.4034
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2459,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 10,
@@ -724,7 +876,6 @@
       },
       "source": "model",
       "thought": "28% MOVE: crunch, 26% MOVE: willowisp, 18% MOVE: protect",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2804,
       "latency_ms": 803,
@@ -735,7 +886,12 @@
         "MOVE: crunch": 0.2822,
         "MOVE: willowisp": 0.2574,
         "SWITCH: dragapult": 0.1445
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2804,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 10,
@@ -748,12 +904,17 @@
       },
       "source": "model",
       "thought": "Gholdengo is gone. Opposing Life Orb Incineroar has Fake Out, Will-O-Wisp, and Intimidate; Dragapult is at 49% and has revealed Dragon Claw, which Primarina is immune to. Keep Primarina healthy to pressure both; switch it in now to avoid Fake Out flinching Parting Shot.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 3544,
       "latency_ms": 7273,
       "cost_usd": 0.00063005,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3045,
+      "completion_tokens": 499,
+      "reasoning_tokens": 403,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 11,
@@ -766,7 +927,6 @@
       },
       "source": "model",
       "thought": "36% MOVE: willowisp, 24% SWITCH: dragapult, 23% MOVE: protect",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2770,
       "latency_ms": 789,
@@ -776,7 +936,12 @@
         "MOVE: crunch": 0.1687,
         "MOVE: willowisp": 0.3601,
         "SWITCH: dragapult": 0.2411
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2770,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 11,
@@ -789,12 +954,17 @@
       },
       "source": "model",
       "thought": "Gholdengo is down. Opposing Life Orb Incineroar has Fake Out, Will-O-Wisp, and Crunch; Dragapult is at 49% and revealed Dragon Claw, which Primarina is immune to. Primarina is Choice Scarf-locked after its next move, so use Water-type Liquid Voice Hyper Voice to pressure Incineroar.",
-      "hidden_reasoning": "**Analyzing Primarina’s moves**\n\nI need to pick the best move for Primarina. Hyper Voice is strong with a water STAB, but let's see if it hits Incineroar hard, given its weaknesses. Considering prior damage logs, Gholdengo takes neutral damage from Hyper Voice, but Incineroar will be hit super effectively. Since Primarina's speed is good, I expect Hyper Voice to do decent damage, around 70-85%. If the opponent switches to Dragapult, it may take around 44%. I think Hyper Voice is my strongest option against Incineroar overall.",
       "note": "",
       "tokens": 3489,
       "latency_ms": 6384,
       "cost_usd": 0.000565425,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3144,
+      "completion_tokens": 345,
+      "reasoning_tokens": 248,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 11,
@@ -807,7 +977,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -825,7 +994,6 @@
       },
       "source": "model",
       "thought": "66% MOVE: shadowball, 18% MOVE: protect, 14% MOVE: uturn",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2845,
       "latency_ms": 722,
@@ -835,7 +1003,12 @@
         "MOVE: uturn": 0.1436,
         "MOVE: protect": 0.18,
         "MOVE: dragonclaw": 0.0149
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2845,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 12,
@@ -848,12 +1021,17 @@
       },
       "source": "model",
       "thought": "Gholdengo is down on their side; only Dragapult remains at 49%. Primarina is locked into Water-type Hyper Voice, which Dragapult resists, while Dragon Claw cannot hit it. Switch to healthy Gholdengo, which also resists Dragon and can threaten Dragapult with super-effective Shadow Ball.",
-      "hidden_reasoning": "**Considering Gholdengo's strategy**\n\nGholdengo resists Dragon Claw and has leftovers, which is good. I could use Shadow Ball since Dragapult is faster, but Gholdengo might survive the hit. If the opponent uses Dragon Claw, the damage would be low. A safer option could be to switch Gholdengo and likely KO Dragapult with Shadow Ball, especially since Dragapult is at 49% health. I'll go with Gholdengo for this plan; it feels like the best move!",
       "note": "",
       "tokens": 3678,
       "latency_ms": 8841,
       "cost_usd": 0.00068655,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3073,
+      "completion_tokens": 605,
+      "reasoning_tokens": 516,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 13,
@@ -866,7 +1044,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -884,12 +1061,17 @@
       },
       "source": "model",
       "thought": "Opposing Dragapult is at 49% and has revealed Dragon Claw and Shadow Ball. Its Shadow Ball previously nearly KO’d Gholdengo, so preserve Gholdengo and switch Primarina in; Primarina is immune to Dragon Claw and can threaten Dragapult with Moonblast.",
-      "hidden_reasoning": "**Analyzing battle strategy**\n\nI need to consider selecting Shadow Ball. Dragapult's speed likely lets it kill my Pokémon if it has 62 HP left, since Shadow Ball is super effective against Gholdengo. It dealt 132 damage, dropping Gholdengo to 62 HP. I wonder if switching to Primarina, which resists Ghost-type moves, could work. Primarina might take Shadow Ball decently, absorbing 60-80 damage.\n\nI also need to remember that switching resets the choice lock, allowing Primarina to use Moonblast next turn.**Considering Gholdengo's attack**\n\nI think Gholdengo should attack with Shadow Ball, but it might faint from the incoming move since the opponent is at 49%. The previous damage to Gholdengo was significant, going from 194 to 50 HP. I should switch to Primarina because it can likely survive Shadow Ball and then use Moonblast. Plus, Primarina is immune to Dragon-type moves, making it a safer choice. I’ll switch now! I need to note this down in under 60 words.",
       "note": "",
       "tokens": 3608,
       "latency_ms": 7517,
       "cost_usd": 0.000597925,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3216,
+      "completion_tokens": 392,
+      "reasoning_tokens": 310,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 14,
@@ -902,7 +1084,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -920,12 +1101,17 @@
       },
       "source": "model",
       "thought": "Dragapult is at 49% and has revealed Dragon Claw and Shadow Ball; Shadow Ball does about 35% to Primarina and nearly KO’d Gholdengo. Preserve Primarina to threaten with Moonblast later. Switch in Incineroar, which resists Shadow Ball; use Fake Out next if Dragapult stays.",
-      "hidden_reasoning": "**Evaluating battle strategy**\n\nI need to consider choosing Moonblast as the likely move. Primarina is slower, and Dragapult's Shadow Ball can probably knock it out at 46 HP. Earlier, Shadow Ball dealt 55 damage, so the second hit would likely finish it off. Primarina's 178 SpA means Moonblast does more than 49% at half HP. If it gets attacked first, it could survive, but with 46 HP, it would likely go down. I think switching to Gholdengo to handle Shadow Ball makes sense, but it may also get knocked out. Incineroar could resist and survive a Shadow Ball, allowing for a counter.**Analyzing battle options**\n\nPrimarina is at 46 HP and took 35% damage from Shadow Ball. I’m considering using Moonblast, which might deal enough damage before it goes down. The opponent goes first, and I’m thinking about sacrificing Primarina for the move. If I switch to Incineroar, it can resist Shadow Ball and survive, maybe around 35-45 damage. I could use Fake Out for some priority, but Dragapult might have immunity from Fake Out. \n\nIf I don't take damage when switching and then use Parting Shot, I could pivot back to Primarina for a safe attack. It seems Moonblast might be my best bet here!**Choosing the right switch**\n\nI see that at 46 HP, Primarina would likely be knocked out by a 55 damage hit. Switching to Incineroar seems like a good move to preserve Primarina for a potential cleanup later. Incineroar should be able to take a resisted Shadow Ball hit. I’m estimating that the damage from Dragapult’s Shadow Ball might be around 40 due to Incineroar's 124 Special Defense and Dark typing. I’m curious about how Ghost-type attacks interact with Dark-types, but I think I should be safe here!",
       "note": "",
       "tokens": 3912,
       "latency_ms": 11616,
       "cost_usd": 0.00073305,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3261,
+      "completion_tokens": 651,
+      "reasoning_tokens": 558,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 15,
@@ -938,7 +1124,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -956,12 +1141,17 @@
       },
       "source": "model",
       "thought": "Dragapult is at 49% and has revealed Dragon Claw and Shadow Ball. Incineroar resists both and is the safest active Pokémon; keep Primarina and Gholdengo out of Shadow Ball range. Flare Blitz can chip toward a KO, though it is resisted.",
-      "hidden_reasoning": "**Deciding on a strategy**\n\nI need to figure out my next move. Incineroar has 72 HP and is at -1 attack, while Dragapult used Shadow Ball for 12 special damage. Incin resists, leaving it at 60 HP. Switching in Primarina comes with risks because Shadow Ball could deal around 35% health, potentially knocking it out at 29%. With Gholdengo also in the mix and probably facing a KO from Shadow Ball, I think staying with Incin is the safer option. I might use Parting Shot to switch, but I can’t ignore the threat from Dragapult’s priority move.**Evaluating the switch strategy**\n\nI’m considering using Parting Shot to drop Dragapult's special attack before switching in Primarina. If I do that, Primarina can handle the Shadow Ball, taking around 26% damage. If it goes in with 101 HP, it could drop to 46 after that hit. Then I would want to use Moonblast, but Dragapult is faster. If I keep Incineroar, I can use Flare Blitz, which won’t KO me, and I have some healing from leftovers. It’s a tough call!**Considering attack options**\n\nI see that using Wisp could really hinder physical attackers since Shadow Ball is a known special move. However, Dragon Claw is resisted. If I go for Parting Shot first, it lowers Dragapult's special attack, and then I can switch to keep Incineroar. With the target at 49%, Flare Blitz can do some damage. Historically, a critical hit would deal about half, so non-crit could do around 25%. It’s tempting to attack twice, but that comes with risks!",
       "note": "",
       "tokens": 4137,
       "latency_ms": 11899,
       "cost_usd": 0.00080205,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3377,
+      "completion_tokens": 760,
+      "reasoning_tokens": 678,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 16,
@@ -974,7 +1164,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -992,12 +1181,17 @@
       },
       "source": "model",
       "thought": "Dragapult is at 14%; Incineroar is too low to survive another hit. Parting Shot weakens its attack and pivots to Primarina, which can finish it with Moonblast. Primarina is low, so preserve it after Dragapult goes down.",
-      "hidden_reasoning": "**Analyzing battle strategy**\n\nSo, if Primarina enters, it can use Moonblast to take out the opponent. I’m wondering if Flare Blitz might be better. If Dragapult attacks first, Incineroar might faint without hitting back. Using Parting Shot guarantees a chance for Primarina to come in safely. If Incineroar resists and takes a hit, then switching to Primarina might keep it alive at 29% health after a Shadow Ball. I think I’ll stick with Parting Shot for lowering SpA and setting up.",
       "note": "",
       "tokens": 3973,
       "latency_ms": 10334,
       "cost_usd": 0.000706175,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3414,
+      "completion_tokens": 559,
+      "reasoning_tokens": 480,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 16,
@@ -1010,12 +1204,17 @@
       },
       "source": "model",
       "thought": "Dragapult is at 14% and has revealed Dragon Claw and Shadow Ball. Primarina survived Shadow Ball before and should finish with Moonblast; preserve it if possible. Gholdengo is also low and takes super-effective damage from Shadow Ball.",
-      "hidden_reasoning": "**Evaluating battle moves**\n\nI'm analyzing the situation in a Pokémon battle. Gholdengo can use Shadow Ball effectively against Primarina, but it's also vulnerable to it. Should I consider using Flip Turn? If I switch to Primarina, that might be risky if Dragapult attacks. Gholdengo is weak to ghost moves and could be taken out by a Shadow Ball. Primarina's health is low, but it can survive for now and retaliate with Moonblast. Let’s see how this plays out!",
       "note": "",
       "tokens": 3744,
       "latency_ms": 8825,
       "cost_usd": 0.00064605,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3269,
+      "completion_tokens": 475,
+      "reasoning_tokens": 401,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 17,
@@ -1028,7 +1227,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -1046,12 +1244,17 @@
       },
       "source": "model",
       "thought": "Dragapult is at 14% with Shadow Ball and Dragon Claw revealed. Primarina is low but Choice Scarf should let it move first and finish with super-effective Moonblast. Gholdengo is also low; keep it for any remaining Steel-types if possible.",
-      "hidden_reasoning": "**Analyzing battle strategy**\n\nI need to decide whether to choose Moonblast with Primarina, who is currently locked into a Choice Scarf move. Since Dragapult is at 14% health, Moonblast should likely score a KO, but I'm worried about speed. Primarina has a speed of 123, while Dragapult is 145+, meaning it might attack first. If Dragapult survives, Shadow Ball could take Primarina out since it's currently at 46 HP. It’s a tough call, given my restrictions and Dragapult's health!**Deciding on Moonblast**\n\nI'm weighing the options for Moonblast as my best chance for revenge if I can outspeed the opponent. I think Primarina's speed with the Choice Scarf might actually be around 184.5, since the listed base stat is 123. If my calculations are right, Dragapult's speed could range from 145 to 213, meaning it typically moves first unless affected by priority. Given that Moonblast is super effective and could knock out Dragapult at 14%, I should choose it! I'll take notes on the remaining enemies too.",
       "note": "",
       "tokens": 3921,
       "latency_ms": 7877,
       "cost_usd": 0.0006573,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3475,
+      "completion_tokens": 446,
+      "reasoning_tokens": 369,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 17,
@@ -1064,7 +1267,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -1082,7 +1284,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -1100,12 +1301,17 @@
       },
       "source": "model",
       "thought": "Dragapult is at 14% and outspeeds Gholdengo. Its Shadow Ball previously dealt about 74% to Gholdengo, so attack now and hope to finish it before being knocked out.",
-      "hidden_reasoning": "**Analyzing battle strategy**\n\nI need to decide on using Shadow Ball. Dragapult is faster, and Gholdengo has 62 HP left. A Shadow Ball could be super effective and might KO Dragapult, which is at 14%. But will Dragapult attack first and potentially take me out? In the past, Shadow Ball did 132 damage when Gholdengo was at full health — it did 144 damage from 194 to 50. I might need to attack, as surviving with recovery may not be an option.",
       "note": "",
       "tokens": 3677,
       "latency_ms": 4954,
       "cost_usd": 0.000543925,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3452,
+      "completion_tokens": 225,
+      "reasoning_tokens": 160,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     }
   ]
 }

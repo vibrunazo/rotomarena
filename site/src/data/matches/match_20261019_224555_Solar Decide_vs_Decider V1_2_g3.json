@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c5",
   "date": "20261019",
+  "status": "rated",
+  "rules_hash": "2242ef916d73a99e8ae697fe891ddf632ce90d73a0c13af96ba21618d0dc3a4d",
+  "tags": [],
   "players": [
     {
       "config_id": "solar_decide_flash",
@@ -38,6 +41,36 @@
   "turns": 10,
   "duration_seconds": 17.08,
   "void_reason": null,
+  "seed": "sodium,70c3911a693a05ba593eb3302f1b72ee",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,70c3911a693a05ba593eb3302f1b72ee\"}",
+    ">player p1 {\"name\":\"Solar Decide\",\"team\":\"Rotom||Abomasite|Levitate|ElectricTerrain,RisingVoltage,WillOWisp,VoltSwitch|Adamant|,,,32,2,32|N|||50|]Tauros|TaurosPaldeaBlaze|ChoiceScarf|Intimidate|GigaImpact,RagingBull,Trailblaze,Overheat|Adamant|,,,32,2,32|M|||50|]Bastiodon||Absolite|Sturdy|GuardSplit,StealthRock,IronDefense,StoneEdge|Careful|,,,32,2,32||||50|]Blaziken||Blazikenite|Blaze|BlastBurn,Overheat,Substitute,GigaImpact|Careful|,,,32,2,32||||50|]Excadrill||Skarmorite|SandRush|HighHorsepower,StealthRock,Bulldoze,Earthquake|Careful|,,,32,2,32||||50|]Audino||Leftovers|Healer|AllySwitch,HealPulse,SkillSwap,HelpingHand|Careful|,,,32,2,32||||50|\"}",
+    ">player p2 {\"name\":\"Decider V1.2\",\"team\":\"Tyranitar||Leftovers|SandStream|Earthquake,StealthRock,KnockOff,StoneEdge|Adamant|,32,,,2,32||||50|]Metagross||LifeOrb|ClearBody|MeteorMash,BulletPunch,IcePunch,ThunderPunch|Adamant|,32,,,2,32|N|||50|]Dragonite||ChoiceScarf|Multiscale|Outrage,ExtremeSpeed,Earthquake,AirSlash|Adamant|,32,,,2,32||||50|]Rotom|RotomWash|LightClay|Levitate|LightScreen,Reflect,VoltSwitch,WillOWisp|Calm|,,,32,2,32|N|||50|]Weavile||FocusSash|Pressure|Avalanche,NightSlash,IceShard,NastyPlot|Jolly|,32,,,2,32||||50|]Incineroar||ShedShell|Intimidate|Crunch,Roar,WillOWisp,FirePunch|Impish|32,,17,,17,||||50|\"}",
+    ">p1 team 1, 4, 2",
+    ">p2 team 1, 3, 2",
+    ">p1 switch 2",
+    ">p2 move stealthrock",
+    ">p1 move blastburn mega",
+    ">p2 move earthquake",
+    ">p1 switch 2",
+    ">p1 switch 3",
+    ">p2 move knockoff",
+    ">p1 switch 3",
+    ">p2 move earthquake",
+    ">p1 switch 3",
+    ">p2 move knockoff",
+    ">p1 switch 3",
+    ">p2 move earthquake",
+    ">p1 switch 3",
+    ">p2 move knockoff",
+    ">p1 switch 3",
+    ">p2 move earthquake",
+    ">p1 switch 3",
+    ">p2 move knockoff",
+    ">p1 switch 3",
+    ">p1 move electricterrain",
+    ">p2 move knockoff"
+  ],
   "log": [
     "|init|battle",
     "|gametype|singles",
@@ -189,6 +222,7 @@
     "|",
     "|win|Perplexity Decider V1.2"
   ],
+  "reasoning_traces": 0,
   "decisions": [
     {
       "turn": 0,
@@ -201,12 +235,16 @@
       },
       "source": "model",
       "thought": "Lead: 31% BRING: tyranitar, 25% BRING: rotomwash, 12% BRING: dragonite\nPick 2: 31% BRING: dragonite, 27% BRING: metagross, 18% BRING: rotomwash\nPick 3: 37% BRING: metagross, 25% BRING: rotomwash, 20% BRING: weavile",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 5621,
       "latency_ms": 1545,
       "cost_usd": 0.00011242,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 5621,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 0,
@@ -219,12 +257,16 @@
       },
       "source": "model",
       "thought": "Lead: 41% BRING: rotom, 32% BRING: blaziken, 9% BRING: audino\nPick 2: 58% BRING: blaziken, 15% BRING: excadrill, 15% BRING: taurospaldeablaze\nPick 3: 32% BRING: excadrill, 32% BRING: taurospaldeablaze, 25% BRING: bastiodon",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 6411,
       "latency_ms": 3987,
       "cost_usd": 0.00032055,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 6411,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -237,7 +279,6 @@
       },
       "source": "model",
       "thought": "40% MOVE: stealthrock, 30% MOVE: knockoff, 23% MOVE: stoneedge",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1909,
       "latency_ms": 507,
@@ -249,7 +290,12 @@
         "MOVE: stoneedge": 0.228582653978266,
         "SWITCH: dragonite": 0.022513775988600448,
         "SWITCH: metagross": 0.02787056583980797
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1909,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -262,7 +308,6 @@
       },
       "source": "model",
       "thought": "71% SWITCH: blaziken, 10% SWITCH: taurospaldeablaze, 7% MOVE: electricterrain",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2196,
       "latency_ms": 1417,
@@ -274,7 +319,12 @@
         "MOVE: willowisp": 0.024234,
         "SWITCH: blaziken": 0.708216,
         "SWITCH: taurospaldeablaze": 0.095847
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2196,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -287,7 +337,6 @@
       },
       "source": "model",
       "thought": "69% MOVE: earthquake, 10% MOVE: stoneedge, 7% SWITCH: dragonite",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2105,
       "latency_ms": 500,
@@ -299,7 +348,12 @@
         "MOVE: stoneedge": 0.10441613092773623,
         "SWITCH: dragonite": 0.07260448017816129,
         "SWITCH: metagross": 0.05649246623728629
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2105,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -312,7 +366,6 @@
       },
       "source": "model",
       "thought": "75% MOVE: blastburn [MEGA], 17% MOVE: blastburn, 2% MOVE: gigaimpact",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2562,
       "latency_ms": 1674,
@@ -328,7 +381,12 @@
         "MOVE: substitute [MEGA]": 0.005085,
         "SWITCH: rotom": 0.00396,
         "SWITCH: taurospaldeablaze": 0.0095
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2562,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -341,7 +399,6 @@
       },
       "source": "model",
       "thought": "68% SWITCH: rotom, 32% SWITCH: taurospaldeablaze",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2063,
       "latency_ms": 861,
@@ -349,7 +406,12 @@
       "probabilities": {
         "SWITCH: rotom": 0.679179,
         "SWITCH: taurospaldeablaze": 0.320821
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2063,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -362,7 +424,6 @@
       },
       "source": "model",
       "thought": "49% MOVE: knockoff, 27% MOVE: stoneedge, 8% SWITCH: metagross",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2213,
       "latency_ms": 549,
@@ -374,7 +435,12 @@
         "MOVE: stoneedge": 0.2724508711190047,
         "SWITCH: dragonite": 0.08001398152906214,
         "SWITCH: metagross": 0.08428941305343193
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2213,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -387,7 +453,6 @@
       },
       "source": "model",
       "thought": "91% SWITCH: taurospaldeablaze, 5% MOVE: electricterrain, 3% MOVE: risingvoltage",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2377,
       "latency_ms": 1517,
@@ -398,7 +463,12 @@
         "MOVE: voltswitch": 0.011431,
         "MOVE: willowisp": 0.007856,
         "SWITCH: taurospaldeablaze": 0.90808
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2377,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -411,7 +481,6 @@
       },
       "source": "model",
       "thought": "76% MOVE: earthquake, 7% MOVE: stoneedge, 7% SWITCH: dragonite",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2469,
       "latency_ms": 538,
@@ -423,7 +492,12 @@
         "MOVE: stoneedge": 0.06874734203058364,
         "SWITCH: dragonite": 0.06636164293684951,
         "SWITCH: metagross": 0.05028073146206988
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2469,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -436,7 +510,6 @@
       },
       "source": "model",
       "thought": "80% SWITCH: rotom, 10% MOVE: gigaimpact, 4% MOVE: ragingbull",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2578,
       "latency_ms": 1453,
@@ -447,7 +520,12 @@
         "MOVE: ragingbull": 0.044989,
         "MOVE: trailblaze": 0.035037,
         "SWITCH: rotom": 0.797446
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2578,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -460,7 +538,6 @@
       },
       "source": "model",
       "thought": "44% MOVE: knockoff, 32% MOVE: stoneedge, 9% SWITCH: metagross",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2557,
       "latency_ms": 571,
@@ -472,7 +549,12 @@
         "MOVE: stoneedge": 0.32147567241875963,
         "SWITCH: dragonite": 0.08823562730213351,
         "SWITCH: metagross": 0.0913946204439995
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2557,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -485,7 +567,6 @@
       },
       "source": "model",
       "thought": "89% SWITCH: taurospaldeablaze, 6% MOVE: electricterrain, 3% MOVE: risingvoltage",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2645,
       "latency_ms": 825,
@@ -496,7 +577,12 @@
         "MOVE: voltswitch": 0.016321,
         "MOVE: willowisp": 0.008736,
         "SWITCH: taurospaldeablaze": 0.891071
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2645,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 6,
@@ -509,7 +595,6 @@
       },
       "source": "model",
       "thought": "74% MOVE: earthquake, 8% MOVE: stoneedge, 7% SWITCH: dragonite",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2679,
       "latency_ms": 524,
@@ -521,7 +606,12 @@
         "MOVE: stoneedge": 0.07535310846849443,
         "SWITCH: dragonite": 0.07154773861073893,
         "SWITCH: metagross": 0.05276605755433914
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2679,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 6,
@@ -534,7 +624,6 @@
       },
       "source": "model",
       "thought": "70% SWITCH: rotom, 16% MOVE: gigaimpact, 7% MOVE: ragingbull",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2790,
       "latency_ms": 853,
@@ -545,7 +634,12 @@
         "MOVE: ragingbull": 0.074269,
         "MOVE: trailblaze": 0.039753,
         "SWITCH: rotom": 0.70464
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2790,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 7,
@@ -558,7 +652,6 @@
       },
       "source": "model",
       "thought": "85% SWITCH: taurospaldeablaze, 8% MOVE: electricterrain, 4% MOVE: risingvoltage",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2812,
       "latency_ms": 834,
@@ -569,7 +662,12 @@
         "MOVE: voltswitch": 0.01992,
         "MOVE: willowisp": 0.012082,
         "SWITCH: taurospaldeablaze": 0.847039
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2812,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 7,
@@ -582,7 +680,6 @@
       },
       "source": "model",
       "thought": "53% MOVE: knockoff, 22% MOVE: stoneedge, 10% SWITCH: metagross",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2720,
       "latency_ms": 1344,
@@ -594,7 +691,12 @@
         "MOVE: stoneedge": 0.21572148709622901,
         "SWITCH: dragonite": 0.09407592833493862,
         "SWITCH: metagross": 0.09913606066259367
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2720,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 8,
@@ -607,7 +709,6 @@
       },
       "source": "model",
       "thought": "75% MOVE: earthquake, 7% MOVE: stoneedge, 5% SWITCH: dragonite",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2813,
       "latency_ms": 535,
@@ -619,7 +720,12 @@
         "MOVE: stoneedge": 0.07245213330228899,
         "SWITCH: dragonite": 0.05214148694561622,
         "SWITCH: metagross": 0.05042064178187827
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2813,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 8,
@@ -632,7 +738,6 @@
       },
       "source": "model",
       "thought": "65% SWITCH: rotom, 19% MOVE: gigaimpact, 7% MOVE: ragingbull",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2931,
       "latency_ms": 1418,
@@ -643,7 +748,12 @@
         "MOVE: ragingbull": 0.06894,
         "MOVE: trailblaze": 0.060839,
         "SWITCH: rotom": 0.654084
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2931,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 9,
@@ -656,7 +766,6 @@
       },
       "source": "model",
       "thought": "49% MOVE: knockoff, 27% MOVE: stoneedge, 10% SWITCH: metagross",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2854,
       "latency_ms": 552,
@@ -668,7 +777,12 @@
         "MOVE: stoneedge": 0.2694508615919072,
         "SWITCH: dragonite": 0.09091907248234823,
         "SWITCH: metagross": 0.09863272407000094
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2854,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 9,
@@ -681,7 +795,6 @@
       },
       "source": "model",
       "thought": "92% SWITCH: taurospaldeablaze, 5% MOVE: electricterrain, 2% MOVE: risingvoltage",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2953,
       "latency_ms": 832,
@@ -692,7 +805,12 @@
         "MOVE: voltswitch": 0.009031,
         "MOVE: willowisp": 0.004834,
         "SWITCH: taurospaldeablaze": 0.921156
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2953,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 9,
@@ -705,7 +823,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -723,7 +840,6 @@
       },
       "source": "model",
       "thought": "54% MOVE: knockoff, 22% MOVE: stoneedge, 8% SWITCH: metagross",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2964,
       "latency_ms": 577,
@@ -735,7 +851,12 @@
         "MOVE: stoneedge": 0.21909802834238482,
         "SWITCH: dragonite": 0.07616626719809948,
         "SWITCH: metagross": 0.08398348954751984
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2964,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 10,
@@ -748,7 +869,6 @@
       },
       "source": "model",
       "thought": "41% MOVE: electricterrain, 25% MOVE: risingvoltage, 17% MOVE: voltswitch",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 3023,
       "latency_ms": 858,
@@ -758,7 +878,12 @@
         "MOVE: risingvoltage": 0.248552,
         "MOVE: voltswitch": 0.170827,
         "MOVE: willowisp": 0.170827
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 3023,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     }
   ]
 }

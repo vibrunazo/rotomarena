@@ -4,6 +4,11 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c5",
   "date": "20261018",
+  "status": "rated",
+  "rules_hash": "2242ef916d73a99e8ae697fe891ddf632ce90d73a0c13af96ba21618d0dc3a4d",
+  "tags": [
+    "batch:glm_5_3"
+  ],
   "players": [
     {
       "config_id": "glm_5_3",
@@ -38,6 +43,28 @@
   "turns": 6,
   "duration_seconds": 3663.31,
   "void_reason": null,
+  "seed": "sodium,3c75f7727c114de384b2e3eb4cdc68e8",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,3c75f7727c114de384b2e3eb4cdc68e8\"}",
+    ">player p1 {\"name\":\"GLM 5.3\",\"team\":\"Garchomp||YacheBerry|RoughSkin|SwordsDance,Earthquake,ScaleShot,StoneEdge|Jolly|,32,,,,32||||50|]Dragonite||LumBerry|Multiscale|DragonDance,ExtremeSpeed,Earthquake,DragonClaw|Adamant|,32,,,,32||||50|]Gholdengo||Leftovers|GoodasGold|MakeItRain,ShadowBall,Recover,Protect|Modest|32,,,32,,|N|||50|]Rotom|RotomWash|SitrusBerry|Levitate|HydroPump,VoltSwitch,WillOWisp,Protect|Bold|32,,32,,,|N|||50|]Mimikyu||SpellTag|Disguise|SwordsDance,PlayRough,ShadowSneak,ShadowClaw|Jolly|,32,,,,32||||50|]Toxapex||ShucaBerry|Regenerator|Recover,Toxic,Haze,Surf|Bold|32,,32,,,||||50|\"}",
+    ">player p2 {\"name\":\"GLM 5.3 Flash\",\"team\":\"Garchomp||Leftovers|RoughSkin|StealthRock,Earthquake,DragonClaw,Protect|Jolly|,28,4,,,30||||50|]Dragapult||FocusSash|Infiltrator|DragonDance,DragonDarts,PhantomForce,Protect|Jolly|,30,,4,,32||||50|]Kingambit||BlackGlasses|SupremeOverlord|SwordsDance,KowtowCleave,IronHead,SuckerPunch|Adamant|30,32,,,4,||||50|]Gholdengo||ShucaBerry|GoodasGold|MakeItRain,ShadowBall,NastyPlot,Recover|Timid|,,,30,4,32|N|||50|]Primarina||MysticWater|Torrent|Moonblast,SparklingAria,CalmMind,Protect|Modest|32,,,30,4,||||50|]Rotom|RotomWash|SitrusBerry|Levitate|VoltSwitch,HydroPump,WillOWisp,Protect|Modest|32,,,30,4,|N|||50|\"}",
+    ">p1 team 3, 2, 5",
+    ">p2 team 1, 4, 3",
+    ">p1 move makeitrain",
+    ">p2 move earthquake",
+    ">p1 switch 3",
+    ">p1 move swordsdance",
+    ">p2 move earthquake",
+    ">p1 move playrough",
+    ">p2 move earthquake",
+    ">p1 move playrough",
+    ">p2 move earthquake",
+    ">p1 switch 2",
+    ">p1 move dragonclaw",
+    ">p2 move stealthrock",
+    ">p1 move earthquake",
+    ">p2 move dragonclaw"
+  ],
   "log": [
     "|init|battle",
     "|gametype|singles",
@@ -125,6 +152,7 @@
     "|",
     "|win|GLM 5.3 Flash"
   ],
+  "reasoning_traces": 12,
   "decisions": [
     {
       "turn": 0,
@@ -137,12 +165,17 @@
       },
       "source": "model",
       "thought": "Opponent has strong walls: Toxapex, Gholdengo, Mimikyu. Bring Garchomp lead (rocks, EQ), Gholdengo (Good as Gold blocks status, NP sweeper), Kingambit (late-game cleaner, beats Toxapex/Gholdengo). Dragapult sits out; Primarina/Rotom also benched. Plan: rocks early, wear down, Kingambit cleans with Supreme Overlord.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1916,
       "latency_ms": 1644,
       "cost_usd": 0.0001911,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1794,
+      "completion_tokens": 122,
+      "reasoning_tokens": 1,
+      "finish_reason": "stop",
+      "upstream": "Wafer"
     },
     {
       "turn": 0,
@@ -155,12 +188,17 @@
       },
       "source": "model",
       "thought": "Opponent likely brings Gholdengo, Kingambit, Dragapult. My Gholdengo mirrors theirs (Good as Gold blocks status); Dragonite with Multiscale + Extreme Speed is a strong wincon; Mimikyu checks Dragapult and opposing Garchomp with Disguise + Fairy. Watch for Kingambit Sucker Punch—keep Mimikyu healthy for it.",
-      "hidden_reasoning": "Opponent likely brings Gholdengo, Kingambit, Dragapult or Primarina. My picks: Gholdengo, Dragonite, Garchomp? Dragonite weak to Dragapult/Kingambit ice... Garchomp handles Kingambit/Gholdengo? Gholdengo mirror is annoying. Bring Gholdengo, Dragonite, Mimikyu? Mimikyu handles Dragapult and Garchomp. I'll bring gholdengo, dragonite, mimikyu.",
       "note": "",
       "tokens": 2000,
       "latency_ms": 274762,
       "cost_usd": 0.00111316,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1794,
+      "completion_tokens": 206,
+      "reasoning_tokens": 100,
+      "finish_reason": "stop",
+      "upstream": "DeepInfra"
     },
     {
       "turn": 1,
@@ -173,12 +211,17 @@
       },
       "source": "model",
       "thought": "Lead Garchomp vs their Gholdengo. I outspeed; EQ is 2x and should chunk hard. Rocks later when safe. Expect them to switch to Toxapex/Rotom or attack. Keep Garchomp healthy for their Garchomp/Dragonite. Kingambit saved as late cleaner vs Toxapex/Gholdengo.",
-      "hidden_reasoning": "EQ hits Gholdengo hard; Garchomp outspeeds.",
       "note": "",
       "tokens": 1991,
       "latency_ms": 1385,
       "cost_usd": 0.00033575,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1885,
+      "completion_tokens": 106,
+      "reasoning_tokens": 11,
+      "finish_reason": "stop",
+      "upstream": "Friendli"
     },
     {
       "turn": 1,
@@ -191,12 +234,17 @@
       },
       "source": "model",
       "thought": "Lead Gholdengo vs Garchomp. Make It Rain is my best neutral hit (120 BP) but drops SpA 2; Shadow Ball safer long-term. Garchomp likely faster and may EQ (I'm immune) or SD. Plan: chip Garchomp, keep Dragonite's Multiscale intact for late-game sweep; Mimikyu saved for Dragapult/Kingambit.",
-      "hidden_reasoning": "Shadow Ball vs Garchomp is weak; Make It Rain hits Garchomp neutral (Steel vs Ground... Steel vs Ground is not very effective? Steel vs Ground: neutral actually. Steel is resisted by Steel/Fire/Water/Electric; Ground resists? No—Ground resists Poison and Rock, weak to Water/Grass/Ice. Steel vs Ground is neutral). Make It Rain neutral 120 BP, drops SpA. Shadow Ball neutral 80. Garchomp likely faster and hits hard with EQ (immune to my EQ but I'm special). Make It Rain does good damage.",
       "note": "",
       "tokens": 2130,
       "latency_ms": 336471,
       "cost_usd": 0.00120698,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1906,
+      "completion_tokens": 224,
+      "reasoning_tokens": 122,
+      "finish_reason": "stop",
+      "upstream": "DeepInfra"
     },
     {
       "turn": 1,
@@ -209,12 +257,17 @@
       },
       "source": "model",
       "thought": "Gholdengo fainted to EQ turn 1 (opponent Garchomp has EQ, likely Scarf or fast). Send Mimikyu: Disguise absorbs one EQ, then Swords Dance and +2 Play Rough should KO Garchomp. Save Dragonite's Multiscale for later; watch for Kingambit Sucker Punch and Dragapult later. Opponent's remaining 2: likely Dragapult/Kingambit.",
-      "hidden_reasoning": "Gholdengo fainted; must send in Dragonite or Mimikyu. Dragonite Multiscale tanks EQ, can DD and Extreme Speed. But Garchomp faster, EQ breaks Multiscale. Mimikyu: Disguise tanks one hit, Play Rough OHKOs? Garchomp bulky... Play Rough 90BP fairy vs Garchomp 4x? No, Dragon/Ground: Fairy neutral, Ice 4x. Mimikkyu +2 Play Rough after SD likely KO. Send Mimikyu, SD as Disguise absorbs EQ, then Play Rough.",
       "note": "",
       "tokens": 2063,
       "latency_ms": 578979,
       "cost_usd": 0.00111855,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1831,
+      "completion_tokens": 232,
+      "reasoning_tokens": 122,
+      "finish_reason": "stop",
+      "upstream": "DeepInfra"
     },
     {
       "turn": 2,
@@ -227,12 +280,17 @@
       },
       "source": "model",
       "thought": "Their Gholdengo fainted turn 1; Mimikyu with disguise is in. EQ breaks disguise (neutral). Then set rocks later vs their remaining 2 (likely Garchomp/Dragonite/Toxapex/Rotom). Keep Garchomp healthy; Kingambit saved as late cleaner. Mimikyu may outspeed some of my team but not Garchomp.",
-      "hidden_reasoning": "Mimikyu has disguise; EQ hits it neutrally (Ground vs Ghost/Fairy = neutral? Ground vs Ghost neutral, vs Fairy neutral → neutral). Break disguise with EQ, or set rocks. Rocks is good while disguise blocks. But Mimikyu may attack. EQ to break disguise is fine; rocks also fine. I'll EQ to break disguise and chip.",
       "note": "",
       "tokens": 2266,
       "latency_ms": 2271,
       "cost_usd": 0.00040045,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2093,
+      "completion_tokens": 173,
+      "reasoning_tokens": 79,
+      "finish_reason": "stop",
+      "upstream": "Friendli"
     },
     {
       "turn": 2,
@@ -245,12 +303,17 @@
       },
       "source": "model",
       "thought": "Mimikyu in vs Garchomp, Disguise intact. Plan: Swords Dance now (Disguise blocks EQ), then +2 Play Rough KOs Garchomp. Watch for Kingambit Sucker Punch later—use Shadow Sneak priority carefully. Dragonite (Multiscale, Lum) saved as backup wincon.",
-      "hidden_reasoning": "Play Rough now (Disguise absorbs EQ anyway, but SD then PR risks miss). Actually SD is safe since Disguise blocks EQ. But if Garchomp switches? SD then +2 Play Rough KOs. Risk: they stay, EQ breaks disguise, I take 1/8, then +2 PR KOs. If they switch to Kingambit, SD helps too. Go Swords Dance.",
       "note": "",
       "tokens": 2211,
       "latency_ms": 460325,
       "cost_usd": 0.00099392,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2038,
+      "completion_tokens": 173,
+      "reasoning_tokens": 84,
+      "finish_reason": "stop",
+      "upstream": "DeepInfra"
     },
     {
       "turn": 3,
@@ -263,12 +326,17 @@
       },
       "source": "model",
       "thought": "Mimikyu disguise broken, at +2, 87%. My Garchomp outspeeds; EQ should chunk/KO it. If it survives, it may Shadow Claw/Sneak — Garchomp fragile to +2 hits. Then set rocks vs their last two (likely Garchomp/Dragonite/Rotom/Toxapex). Keep Kingambit as late cleaner.",
-      "hidden_reasoning": "Mimikyu at +2, disguise broken. EQ hits it hard (neutral, immune? Mimikyu is Ghost/Fairy — Ground is neutral). EQ could KO? Mimikyu 87%, EQ from 178 Atk likely 2HKO. But +2 Mimikyu threatens Garchomp. EQ now while it's at 87% — likely big chunk. Safer: EQ again.",
       "note": "",
       "tokens": 2460,
       "latency_ms": 3036,
       "cost_usd": 0.00043375,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2275,
+      "completion_tokens": 185,
+      "reasoning_tokens": 67,
+      "finish_reason": "stop",
+      "upstream": "Friendli"
     },
     {
       "turn": 3,
@@ -281,12 +349,17 @@
       },
       "source": "model",
       "thought": "Mimikyu at +2 Atk, Disguise broken, 114/130 HP. +2 Play Rough KOs Garchomp. Rough Skin chip irrelevant. After KO, expect Dragapult or Kingambit; use Shadow Sneak priority vs Dragapult, beware Kingambit Sucker Punch. Dragonite saved as backup wincon.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2297,
       "latency_ms": 578802,
       "cost_usd": 0.0009386,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2206,
+      "completion_tokens": 91,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop",
+      "upstream": "DeepInfra"
     },
     {
       "turn": 4,
@@ -299,12 +372,17 @@
       },
       "source": "model",
       "thought": "Mimikyu at 2%, +2. EQ KOs it (no disguise left). Then expect their 3rd mon: likely Garchomp/Dragonite/Rotom/Toxapex. Set rocks next when safe. Keep Kingambit as late cleaner; Gholdengo handles Toxapex/Rotom poorly vs Rotom? Watch for their Garchomp outspeeding Kingambit.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2423,
       "latency_ms": 1626,
       "cost_usd": 0.0004002,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2318,
+      "completion_tokens": 105,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop",
+      "upstream": "Friendli"
     },
     {
       "turn": 4,
@@ -317,12 +395,17 @@
       },
       "source": "model",
       "thought": "Mimikyu at 3 HP, +2 Atk, Spell Tag. Play Rough missed turn 3; retry now — +2 Play Rough KOs Garchomp. If it misses again, Garchomp's EQ kills me; then Dragonite (Multiscale + Lum) is last hope. After KO, expect Dragapult or Kingambit; Shadow Sneak for Dragapult, beware Kingambit Sucker Punch.",
-      "hidden_reasoning": "Play Rough again — +2 KO.",
       "note": "",
       "tokens": 2360,
       "latency_ms": 516951,
       "cost_usd": 0.00117825,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2243,
+      "completion_tokens": 117,
+      "reasoning_tokens": 8,
+      "finish_reason": "stop",
+      "upstream": "DeepInfra"
     },
     {
       "turn": 4,
@@ -335,7 +418,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -353,12 +435,17 @@
       },
       "source": "model",
       "thought": "Dragonite full HP, likely Multiscale — Dragonclaw won't KO through it. Set Stealth Rock now: punishes Multiscale (25% per switch) and their whole team. Garchomp outspeeds Dragonite. Keep Kingambit as late cleaner; Gholdengo for Toxapex/Rotom. Watch for Dragonite EQ/Extreme Speed.",
-      "hidden_reasoning": "Dragonite at full HP, Multiscale halves damage. Dragonclaw won't KO through Multiscale likely. Set rocks now — Dragonite likely stays or switches; rocks punish Multiscale. Rocks also hit Dragonite hard.",
       "note": "",
       "tokens": 2578,
       "latency_ms": 1742,
       "cost_usd": 0.00043745,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2433,
+      "completion_tokens": 145,
+      "reasoning_tokens": 52,
+      "finish_reason": "stop",
+      "upstream": "Friendli"
     },
     {
       "turn": 5,
@@ -371,12 +458,17 @@
       },
       "source": "model",
       "thought": "Dragonite in at full HP, Multiscale halves Garchomp's EQ (~35-40 dmg). Garchomp at 100%. Plan: Dragon Claw (SE) to KO over 2-3 turns; Lum cures confusion/status. If Garchomp outspeeds, still fine. After KO, expect Dragapult/Kingambit—Dragon Dance then Extreme Speed spam could sweep. Beware Rough Skin contact chip.",
-      "hidden_reasoning": "Multiscale intact, EQ does half. Dragon Claw super effective. Garchomp could outspeed. Just Dragon Claw twice? EQ from Garchomp halved ~40%. Dragon Claw 80 BP SE vs EQ neutral... Dragon Claw ~ similar. Use dragonclaw.",
       "note": "",
       "tokens": 2410,
       "latency_ms": 456881,
       "cost_usd": 0.00126994,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2245,
+      "completion_tokens": 165,
+      "reasoning_tokens": 56,
+      "finish_reason": "stop",
+      "upstream": "DeepInfra"
     },
     {
       "turn": 6,
@@ -389,12 +481,17 @@
       },
       "source": "model",
       "thought": "Dragonite at 87%, Multiscale broken (took Rough Skin chip). Dragonclaw SE from 178 Atk likely KOs it. Garchomp at 12 HP dies to almost anything anyway. After this, Kingambit/Gholdengo handle their last mon (likely Toxapex or Rotom). Keep Kingambit as cleaner.",
-      "hidden_reasoning": "Garchomp at 12 HP, Dragonite at 87% (Multiscale broken by rocks? No—rocks only on switch-in; Dragonite took roughskin chip, so Multiscale broken). Dragonclaw at 87% Dragonite: likely KO? Garchomp 178 Atk, SE 80BP vs Dragonite — probably KO. Dragonite Dragonclaw KOs Garchomp anyway. Dragonclaw is best.",
       "note": "",
       "tokens": 2717,
       "latency_ms": 1774,
       "cost_usd": 0.000473,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2530,
+      "completion_tokens": 187,
+      "reasoning_tokens": 77,
+      "finish_reason": "stop",
+      "upstream": "Friendli"
     },
     {
       "turn": 6,
@@ -407,12 +504,17 @@
       },
       "source": "model",
       "thought": "Dragonite 146/166, Multiscale broken. Garchomp at 6% with Leftovers (heals ~1/16, so EQ still KOs). Use non-contact Earthquake to avoid Rough Skin. After KO, expect Dragapult or Kingambit; Dragonite can't outspeed Dragapult—consider Dragon Dance on a slower switch-in, or Extreme Speed priority. Beware Kingambit Sucker Punch.",
-      "hidden_reasoning": "Garchomp at 6%, EQ non-contact KOs without Rough Skin chip.",
       "note": "",
       "tokens": 2475,
       "latency_ms": 460076,
       "cost_usd": 0.00124732,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2351,
+      "completion_tokens": 124,
+      "reasoning_tokens": 17,
+      "finish_reason": "stop",
+      "upstream": "DeepInfra"
     }
   ]
 }

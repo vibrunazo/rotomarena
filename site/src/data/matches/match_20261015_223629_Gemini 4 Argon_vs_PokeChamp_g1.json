@@ -4,6 +4,11 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c5",
   "date": "20261015",
+  "status": "rated",
+  "rules_hash": "2242ef916d73a99e8ae697fe891ddf632ce90d73a0c13af96ba21618d0dc3a4d",
+  "tags": [
+    "batch:gemini_4_argon"
+  ],
   "players": [
     {
       "config_id": "gemini_4_argon",
@@ -38,6 +43,29 @@
   "turns": 6,
   "duration_seconds": 3887.53,
   "void_reason": null,
+  "seed": "sodium,dc35d53dd62146ffcc37ea9425bf8535",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,dc35d53dd62146ffcc37ea9425bf8535\"}",
+    ">player p1 {\"name\":\"Gemini 4 Argon\",\"team\":\"Dragonite||LumBerry|Multiscale|DragonDance,Outrage,Earthquake,ExtremeSpeed|Adamant|2,32,,,,32||||50|]Gholdengo||ChoiceScarf|GoodasGold|MakeItRain,ShadowBall,Trick,Recover|Timid|2,,,32,,32|N|||50|]Primarina||SitrusBerry|Torrent|Moonblast,SparklingAria,AquaJet,Encore|Modest|32,,,32,2,||||50|]Kingambit||BlackGlasses|SupremeOverlord|KowtowCleave,SuckerPunch,IronHead,SwordsDance|Adamant|32,32,,,2,||||50|]Sneasler||WhiteHerb|Unburden|CloseCombat,DireClaw,Acrobatics,SwordsDance|Adamant|2,32,,,,32||||50|]Garganacl||Leftovers|PurifyingSalt|SaltCure,Recover,StealthRock,Protect|Careful|32,,2,,32,||||50|\"}",
+    ">player p2 {\"name\":\"PokeChamp\",\"team\":\"Dragonite||LumBerry|Multiscale|DragonDance,Outrage,Earthquake,ExtremeSpeed|Adamant|2,32,,,,32||||50|]Gholdengo||ChoiceScarf|GoodasGold|MakeItRain,ShadowBall,Trick,Recover|Timid|2,,,32,,32|N|||50|]Primarina||SitrusBerry|Torrent|Moonblast,SparklingAria,AquaJet,Encore|Modest|32,,,32,2,||||50|]Kingambit||BlackGlasses|SupremeOverlord|KowtowCleave,SuckerPunch,IronHead,SwordsDance|Adamant|32,32,,,2,||||50|]Sneasler||WhiteHerb|Unburden|CloseCombat,DireClaw,Acrobatics,SwordsDance|Adamant|2,32,,,,32||||50|]Garganacl||Leftovers|PurifyingSalt|SaltCure,Recover,StealthRock,Protect|Careful|32,,2,,32,||||50|\"}",
+    ">p1 team 3, 2, 1",
+    ">p2 team 4, 2, 3",
+    ">p1 move moonblast",
+    ">p2 move ironhead",
+    ">p1 move moonblast",
+    ">p2 move ironhead",
+    ">p2 switch 2",
+    ">p1 move sparklingaria",
+    ">p2 move makeitrain",
+    ">p1 move aquajet",
+    ">p2 move makeitrain",
+    ">p2 switch 3",
+    ">p1 move moonblast",
+    ">p2 move moonblast",
+    ">p1 switch 2",
+    ">p1 move makeitrain",
+    ">p2 move sparklingaria"
+  ],
   "log": [
     "|init|battle",
     "|gametype|singles",
@@ -125,6 +153,7 @@
     "|",
     "|win|Gemini 4 Argon"
   ],
+  "reasoning_traces": 0,
   "decisions": [
     {
       "turn": 0,
@@ -137,7 +166,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -155,12 +183,17 @@
       },
       "source": "model",
       "thought": "Mirror team match. Bringing Primarina (lead), Gholdengo, Dragonite.\nPlan: Primarina beats Dragonite, Garganacl, Kingambit, and Gholdengo 1v1. If opponent leads Sneasler, switch immediately to Gholdengo (immune to Dire Claw and Close Combat). Scarf Gholdengo (223 Spe) outspeeds unboosted Sneasler (172 Spe) and +1 Dragonite (198 Spe).",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 5941,
       "latency_ms": 637316,
       "cost_usd": 0.021045,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2165,
+      "completion_tokens": 3776,
+      "reasoning_tokens": 3643,
+      "finish_reason": "stop",
+      "upstream": "Google"
     },
     {
       "turn": 1,
@@ -173,7 +206,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -191,12 +223,17 @@
       },
       "source": "model",
       "thought": "Mirror team match. Our team: Primarina (80 Spe, Sitrus), Scarf Gholdengo (223 Spe), Lum Dragonite (132 Spe).\nOpp lead: Kingambit.\nPlan: Moonblast Kingambit (2HKO, and covers Dragonite switch-in). If Kingambit uses Swords Dance and is slower, Encore it Turn 2. If Torrent activates, Sparkling Aria is 135 BP.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 3308,
       "latency_ms": 396256,
       "cost_usd": 0.00734,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2300,
+      "completion_tokens": 1008,
+      "reasoning_tokens": 888,
+      "finish_reason": "stop",
+      "upstream": "Google"
     },
     {
       "turn": 2,
@@ -209,7 +246,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -227,12 +263,17 @@
       },
       "source": "model",
       "thought": "Mirror team match. Primarina (80 Spe) outsped Kingambit and did 50% with Moonblast; Iron Head did 111 dmg, Sitrus healed us to 122/187. Even if Kingambit uses Sucker Punch (resisted) or survives on a low roll and uses Iron Head (max 118), Primarina lives and KOs. Back: Scarf Gholdengo (223 Spe), Lum Dragonite (132 Spe).",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 3681,
       "latency_ms": 273805,
       "cost_usd": 0.008529,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2469,
+      "completion_tokens": 1212,
+      "reasoning_tokens": 1080,
+      "finish_reason": "stop",
+      "upstream": "Google"
     },
     {
       "turn": 2,
@@ -245,7 +286,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -263,7 +303,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -281,12 +320,17 @@
       },
       "source": "model",
       "thought": "Mirror team match. Up 3-2. Opposing Gholdengo is Choice Scarf (164 HP, 115 Def, 185 SpA, 111 SpD, 149 Spe; Make It Rain, Shadow Ball, Trick, Recover). Primarina (122 HP) survives non-crit Make It Rain (91-108 dmg) or Shadow Ball (61-72 dmg), dropping into Torrent range (<=62 HP) to hit back with 82-97% Torrent Sparkling Aria, followed by Torrent Aqua Jet.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 4395,
       "latency_ms": 455631,
       "cost_usd": 0.011339,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2659,
+      "completion_tokens": 1736,
+      "reasoning_tokens": 1584,
+      "finish_reason": "stop",
+      "upstream": "Google"
     },
     {
       "turn": 4,
@@ -299,7 +343,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -317,12 +360,17 @@
       },
       "source": "model",
       "thought": "Mirror team match. Up 3-2. Opposing Gholdengo is at 9% HP (~15 HP) and Choice-locked into Make It Rain at -2 SpA. Torrent Aqua Jet deals 25-31 damage (15-18%), guaranteed to KO Gholdengo before it moves, or break Multiscale/chip their last Pokemon if it switches. Back: Scarf Gholdengo (100%), Lum Dragonite (100%).",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 3563,
       "latency_ms": 515223,
       "cost_usd": 0.006739,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2769,
+      "completion_tokens": 794,
+      "reasoning_tokens": 668,
+      "finish_reason": "stop",
+      "upstream": "Google"
     },
     {
       "turn": 4,
@@ -335,7 +383,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -353,7 +400,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -371,12 +417,17 @@
       },
       "source": "model",
       "thought": "Mirror team match. Up 3-1 vs opposing Primarina (187 HP, Sitrus Berry, 80 Spe). Click Moonblast with our Primarina: if we win the speed tie (or if they Aqua Jet, which only deals 12-15 dmg), we deal 48-57% before fainting. Afterward, Scarf Gholdengo (Make It Rain) and Multiscale Dragonite (Earthquake/Extreme Speed) easily clean up.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 3717,
       "latency_ms": 577140,
       "cost_usd": 0.006841,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2936,
+      "completion_tokens": 781,
+      "reasoning_tokens": 656,
+      "finish_reason": "stop",
+      "upstream": "Google"
     },
     {
       "turn": 5,
@@ -389,12 +440,17 @@
       },
       "source": "model",
       "thought": "Mirror team match. Up 2-1 vs opposing Primarina at 56% HP (~105/187 HP, Sitrus Berry intact). Send in Scarf Gholdengo and click Make It Rain (91-109 dmg). Even on a low roll where Sitrus Berry heals Primarina (+46 HP to <=60 HP), our 100% Multiscale Dragonite in the back guaranteed OHKOs with Extreme Speed (66-78) or Earthquake (82-97).",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 3985,
       "latency_ms": 697896,
       "cost_usd": 0.008905,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2755,
+      "completion_tokens": 1230,
+      "reasoning_tokens": 1092,
+      "finish_reason": "stop",
+      "upstream": "Google"
     },
     {
       "turn": 6,
@@ -407,7 +463,6 @@
       },
       "source": "model",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
@@ -425,12 +480,17 @@
       },
       "source": "model",
       "thought": "Mirror team match. Up 2-1 vs opposing Primarina at 56% HP (~105/187 HP, Sitrus Berry intact). Click Make It Rain (91-109 dmg) to either KO outright or leave Primarina at <=60 HP after Sitrus Berry. Even if Primarina survives and crits Gholdengo, 100% Multiscale Dragonite in the back guaranteed KOs with Earthquake (82-97 dmg) or Extreme Speed (66-78 dmg).",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 3713,
       "latency_ms": 334006,
       "cost_usd": 0.006629,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2984,
+      "completion_tokens": 729,
+      "reasoning_tokens": 590,
+      "finish_reason": "stop",
+      "upstream": "Google"
     }
   ]
 }

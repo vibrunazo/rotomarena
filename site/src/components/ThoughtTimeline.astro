@@ -1,10 +1,12 @@
 ---
 // Every decision, in order: what the model said it was thinking, what it chose, and what that cost.
 // Class names are prefixed where Showdown's battle.css (loaded by the replay) already styles them, e.g. .turn.
-import type { Match } from '../lib/data';
+import { reasoningTraces, type Match } from '../lib/data';
 
 interface Props { match: Match }
 const { match } = Astro.props;
+const traces = reasoningTraces(match.id);
+const decisions = match.decisions.map((d, i) => ({ ...d, hidden_reasoning: traces[String(i)] ?? '' }));
 const names = Object.fromEntries(match.players.map((p) => [p.role, p.display_name]));
 
 const verb: Record<string, string> = { move: 'used', switch: 'switched to', lead: 'led with', bring: 'brought' };
@@ -16,13 +18,13 @@ const tags: Record<string, { label: string; cls: string; title: string }> = {
   invalid: { label: 'hallucination', cls: 'bad', title: 'Chose an action that was not available; default move played' },
 };
 const pretty = (id: string) => id.replace(/^./, (c) => c.toUpperCase());
-const turns = [...new Set(match.decisions.map((d) => d.turn))];
+const turns = [...new Set(decisions.map((d) => d.turn))];
 ---
 <ol class="timeline">
   {turns.map((turn) => (
     <li class="tl-turn">
       <div class="tl-turn-label eyebrow">{turn === 0 ? 'Team preview' : `Turn ${turn}`}</div>
-      {match.decisions.filter((d) => d.turn === turn).map((d) => {
+      {decisions.filter((d) => d.turn === turn).map((d) => {
         const tag = tags[d.source];
         return (
           <div class={`decision side-${d.role}`}>

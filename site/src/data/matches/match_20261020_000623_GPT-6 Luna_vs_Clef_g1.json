@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c5",
   "date": "20261020",
+  "status": "rated",
+  "rules_hash": "2242ef916d73a99e8ae697fe891ddf632ce90d73a0c13af96ba21618d0dc3a4d",
+  "tags": [],
   "players": [
     {
       "config_id": "gpt_6_luna",
@@ -38,6 +41,51 @@
   "turns": 15,
   "duration_seconds": 118.5,
   "void_reason": null,
+  "seed": "sodium,da873a7abdbadb76f900ca06998b01c0",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,da873a7abdbadb76f900ca06998b01c0\"}",
+    ">player p1 {\"name\":\"GPT-6 Luna\",\"team\":\"Incineroar||SitrusBerry|Intimidate|FakeOut,PartingShot,FlareBlitz,WillOWisp|Impish|32,,20,,14,||||50|]Gliscor||YacheBerry|HyperCutter|Earthquake,StealthRock,Toxic,Uturn|Impish|32,,20,,,14||||50|]Dragonite||LumBerry|Multiscale|DragonDance,DragonClaw,Earthquake,ExtremeSpeed|Jolly|2,32,,,,32||||50|]Primarina||ChoiceScarf|LiquidVoice|HyperVoice,Moonblast,EnergyBall,FlipTurn|Timid|2,,,32,,32||||50|]Gholdengo||Leftovers|GoodasGold|NastyPlot,MakeItRain,ShadowBall,Recover|Modest|32,,,32,,2|N|||50|]Kingambit||BlackGlasses|SupremeOverlord|SwordsDance,KowtowCleave,SuckerPunch,IronHead|Adamant|32,32,,,2,||||50|\"}",
+    ">player p2 {\"name\":\"Clef\",\"team\":\"Toxapex||Leftovers|Regenerator|ToxicSpikes,Toxic,Recover,SludgeBomb|Bold|32,,32,,2,||||50|]Dragapult||ChoiceScarf|Infiltrator|PhantomForce,ShadowBall,DragonClaw,Uturn|Jolly|,,,32,2,32||||50|]Scizor||Scizorite|Technician|SwordsDance,BulletPunch,XScissor,Defog|Adamant|32,32,,,2,||||50|]Rotom|RotomWash|LightBall|Levitate|ElectroBall,VoltSwitch,HydroPump,WillOWisp|Calm|,,,32,2,32|N|||50|]Garchomp||Garchompite|RoughSkin|Earthquake,SwordsDance,DragonClaw,StealthRock|Adamant|,32,,,2,32||||50|]Chandelure||Chandelurite|Infiltrator|Hex,ShadowBall,CalmMind,WillOWisp|Modest|,,,32,2,32||||50|\"}",
+    ">p1 team 4, 2, 1",
+    ">p2 team 1, 2, 3",
+    ">p1 move energyball",
+    ">p2 move toxic",
+    ">p1 move energyball",
+    ">p2 move sludgebomb",
+    ">p1 switch 3",
+    ">p2 move sludgebomb",
+    ">p1 switch 2",
+    ">p2 move toxicspikes",
+    ">p1 move earthquake",
+    ">p2 move toxic",
+    ">p1 move earthquake",
+    ">p2 switch 2",
+    ">p1 move uturn",
+    ">p2 switch 3",
+    ">p1 switch 2",
+    ">p1 move flareblitz",
+    ">p2 move swordsdance mega",
+    ">p2 switch 3",
+    ">p1 move partingshot",
+    ">p2 move uturn",
+    ">p2 switch 2",
+    ">p1 switch 2",
+    ">p1 move earthquake",
+    ">p2 move toxic",
+    ">p1 move earthquake",
+    ">p2 move recover",
+    ">p2 switch 2",
+    ">p1 move earthquake",
+    ">p2 move shadowball",
+    ">p1 switch 3",
+    ">p1 switch 2",
+    ">p2 move shadowball",
+    ">p1 move partingshot",
+    ">p2 move shadowball",
+    ">p1 switch 2",
+    ">p1 move moonblast",
+    ">p2 move shadowball"
+  ],
   "log": [
     "|init|battle",
     "|gametype|singles",
@@ -242,6 +290,7 @@
     "|",
     "|win|GPT-6 Luna"
   ],
+  "reasoning_traces": 14,
   "decisions": [
     {
       "turn": 0,
@@ -254,12 +303,16 @@
       },
       "source": "model",
       "thought": "Lead: 38% BRING: toxapex, 27% BRING: dragapult, 14% BRING: garchomp\nPick 2: 38% BRING: dragapult, 30% BRING: scizor, 20% BRING: garchomp\nPick 3: 49% BRING: scizor, 33% BRING: garchomp, 11% BRING: chandelure",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 5822,
       "latency_ms": 1608,
       "cost_usd": 0.000244524,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 5822,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 0,
@@ -272,12 +325,17 @@
       },
       "source": "model",
       "thought": "Plan: Use Primarina to pressure Garchomp and Dragapult, with Gliscor for Ground immunity and hazards and Incineroar for Scizor/Chandelure. Watch for Rotom-Wash against Gliscor; pivot out with U-turn or Parting Shot.",
-      "hidden_reasoning": "**Considering team composition**\n\nI'm thinking that rocks are good to have. Should I lead with attacks from Primarina? I wonder if I could bring Gholdengo instead of Gliscor since I need to resist Ground from Chomp while keeping electric immunity. Maybe I need to leave out Kingambit because of Scizor? Incineroar can handle it. I’m leaning toward bringing Gliscor, Primarina, and Incineroar. Leading with Primarina could scare Chomp, but there's the potential threat from Scarf Rotom-W. I'll pick Primarina first!",
       "note": "",
       "tokens": 2283,
       "latency_ms": 7803,
       "cost_usd": 0.000464175,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1806,
+      "completion_tokens": 477,
+      "reasoning_tokens": 386,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 1,
@@ -290,7 +348,6 @@
       },
       "source": "model",
       "thought": "32% MOVE: toxic, 31% MOVE: toxicspikes, 22% MOVE: sludgebomb",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1998,
       "latency_ms": 451,
@@ -302,7 +359,12 @@
         "MOVE: sludgebomb": 0.2184,
         "SWITCH: dragapult": 0.0835,
         "SWITCH: scizor": 0.0572
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1998,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -315,12 +377,17 @@
       },
       "source": "model",
       "thought": "Plan: Primarina pressures the opposing team with Choice Scarf; use Energy Ball now against Toxapex, and pivot if it locks us into a poor matchup. Gliscor handles Garchomp and sets Stealth Rock; Incineroar checks Scizor and Chandelure. Opponent’s other two picks remain unknown.",
-      "hidden_reasoning": "**Evaluating Pokémon strategy**\n\nWe need to make a choice. Prim's scarf and liquid voice become water, while Toxapex has a resistance to water but can still be hit by a stab move. Using Energy Ball is a strong option since it's super effective against Rotom and Garchomp. Scizor resists it, and Dragapult is neutral. I think Energy Ball is a solid play, though Toxapex might switch to Scizor. I'll finalize my plan around Energy Ball.",
       "note": "",
       "tokens": 2142,
       "latency_ms": 4382,
       "cost_usd": 0.000348675,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1926,
+      "completion_tokens": 216,
+      "reasoning_tokens": 124,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 2,
@@ -333,7 +400,6 @@
       },
       "source": "model",
       "thought": "42% MOVE: sludgebomb, 28% MOVE: toxicspikes, 11% SWITCH: dragapult",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2106,
       "latency_ms": 1114,
@@ -345,7 +411,12 @@
         "MOVE: sludgebomb": 0.4224,
         "SWITCH: dragapult": 0.1129,
         "SWITCH: scizor": 0.0845
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2106,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -358,12 +429,17 @@
       },
       "source": "model",
       "thought": "Primarina is Choice Scarf-locked into Energy Ball and badly poisoned; keep pressure on Toxapex or punish a switch to Rotom-Wash/Garchomp. Save Gliscor for Garchomp and Incineroar for Scizor/Chandelure. Opponent’s two other picks are still unknown.",
-      "hidden_reasoning": "**Analyzing battle strategies**\n\nI'm considering my options with my choice-locked Pokémon. If they switch into Dragapult or Scizor, my Energy Ball does about 27% to Toxapex. Repeated hits will add up, especially since Toxapex might get poisoned, escalating that damage over time. I think switching to Gliscor could be risky, as Toxapex usually has Toxic and Scald. Primarina needs to avoid staying in too long due to the Toxic timer. Energy Ball seems to be my best move right now.",
       "note": "",
       "tokens": 2311,
       "latency_ms": 6841,
       "cost_usd": 0.0004043,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2003,
+      "completion_tokens": 308,
+      "reasoning_tokens": 218,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 3,
@@ -376,7 +452,6 @@
       },
       "source": "model",
       "thought": "57% MOVE: sludgebomb, 13% MOVE: toxicspikes, 11% SWITCH: dragapult",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2222,
       "latency_ms": 537,
@@ -388,7 +463,12 @@
         "MOVE: sludgebomb": 0.5702,
         "SWITCH: dragapult": 0.1067,
         "SWITCH: scizor": 0.092
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2222,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -401,12 +481,17 @@
       },
       "source": "model",
       "thought": "Primarina is Choice Scarf-locked into Energy Ball and is too low to stay in against Sludge Bomb. Switch Incineroar to preserve it; Incineroar can pressure Toxapex and check Scizor or Chandelure. Save Gliscor for Garchomp and consider Stealth Rock once there’s an opening.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2701,
       "latency_ms": 8602,
       "cost_usd": 0.00052955,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2189,
+      "completion_tokens": 512,
+      "reasoning_tokens": 415,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 4,
@@ -419,7 +504,6 @@
       },
       "source": "model",
       "thought": "26% MOVE: toxicspikes, 20% MOVE: sludgebomb, 17% MOVE: recover",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2432,
       "latency_ms": 611,
@@ -431,7 +515,12 @@
         "MOVE: sludgebomb": 0.2029,
         "SWITCH: dragapult": 0.1165,
         "SWITCH: scizor": 0.1255
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2432,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -444,12 +533,17 @@
       },
       "source": "model",
       "thought": "Primarina is Choice Scarf-locked into Energy Ball and badly poisoned at 39.5%; preserve it if possible. Toxapex has Leftovers, Toxic, and Sludge Bomb, and is at 50%. Switch Gliscor in to absorb Poison moves and threaten it with Earthquake; save Incineroar for Scizor or Chandelure. Opponent’s other two Pokémon remain unknown.",
-      "hidden_reasoning": "**Considering Pokémon strategy**\n\nI need to select the right move here. Incineroar is poisoned likely from Toxapex's sludge bomb. Should I switch to Gliscor? It's immune to poison and resists it, plus it can set rocks or use earthquake. Toxapex resists water, so I should think this through. If I switch to Gliscor, I could take advantage of its immunity and maybe hit with earthquake. I also have to consider Primarina's status. I’ll choose to switch to Gliscor.",
       "note": "",
       "tokens": 2744,
       "latency_ms": 4637,
       "cost_usd": 0.00044605,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2469,
+      "completion_tokens": 275,
+      "reasoning_tokens": 165,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 5,
@@ -462,7 +556,6 @@
       },
       "source": "model",
       "thought": "23% MOVE: toxic, 23% SWITCH: dragapult, 17% MOVE: recover",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2649,
       "latency_ms": 609,
@@ -474,7 +567,12 @@
         "MOVE: sludgebomb": 0.0918,
         "SWITCH: dragapult": 0.229,
         "SWITCH: scizor": 0.1467
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2649,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -487,12 +585,17 @@
       },
       "source": "model",
       "thought": "Toxapex is at 56% with Leftovers, Toxic, Sludge Bomb, and Toxic Spikes; Primarina is badly poisoned and low, while Incineroar is poisoned. Gliscor is healthy and threatens Toxapex with super-effective Earthquake. Keep Gliscor for Garchomp if possible; the opponent’s other two picks are unknown.",
-      "hidden_reasoning": "**Evaluating battle strategies**\n\nI need to determine if Earthquake is the right move. Toxapex has a 56% chance of being effective, and while Gliscor has a high attack stat, the damage might only reach 40-60%, which probably won't secure a KO. Gliscor's Poison typing means Toxapex's poison moves might not work. There's also a chance the opponent might switch to Rotom-Wash, which is immune to Ground moves. I need to consider these possibilities while deciding my strategy.**Considering strategy with Toxapex**\n\nI might consider setting up Stealth Rock early, but there's a risk of getting hit with Toxic or status effects. If Toxapex switches out, I could create valuable hazards. However, if it stays in, Gliscor could end up badly poisoned, which would be harmful. I think Earthquake could deal about 45% damage, and Toxapex’s Sludge Bomb would be weak against Gliscor. I’ll give Earthquake a try and see how it goes.",
       "note": "",
       "tokens": 2927,
       "latency_ms": 7739,
       "cost_usd": 0.00052255,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2509,
+      "completion_tokens": 418,
+      "reasoning_tokens": 319,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 6,
@@ -505,7 +608,6 @@
       },
       "source": "model",
       "thought": "52% SWITCH: dragapult, 22% SWITCH: scizor, 13% MOVE: recover",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2764,
       "latency_ms": 650,
@@ -517,7 +619,12 @@
         "MOVE: sludgebomb": 0.0559,
         "SWITCH: dragapult": 0.5198,
         "SWITCH: scizor": 0.2167
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2764,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 6,
@@ -530,12 +637,17 @@
       },
       "source": "model",
       "thought": "Toxapex is at 24% with Leftovers; Earthquake should finish it before it can heal again. Gliscor is badly poisoned but still useful against Garchomp. Primarina is Scarf-locked no longer, but badly poisoned and low; Incineroar is poisoned. Opponent’s remaining picks are unknown among Dragapult, Scizor, Rotom-Wash, Garchomp, and Chandelure.",
-      "hidden_reasoning": "**Deciding strategy for EQ**\n\nI need to decide if EQ will finish the job at around 24%. The previous EQ took 38%, dropping from 56 to 18, and then healed to 24. Since it’s about the same 38% for kills, I’ll keep my notes under 60 words to maintain clarity. Considering Gliscor is poisoned with a toxic timer, it’s important to ensure I kill Pex precisely. Let's focus and plan this out.",
       "note": "",
       "tokens": 2787,
       "latency_ms": 3594,
       "cost_usd": 0.000413175,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2614,
+      "completion_tokens": 173,
+      "reasoning_tokens": 61,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 7,
@@ -548,7 +660,6 @@
       },
       "source": "model",
       "thought": "40% SWITCH: scizor, 17% MOVE: shadowball, 14% MOVE: dragonclaw",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2859,
       "latency_ms": 604,
@@ -560,7 +671,12 @@
         "MOVE: uturn": 0.087,
         "SWITCH: toxapex": 0.0688,
         "SWITCH: scizor": 0.399
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2859,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 7,
@@ -573,12 +689,17 @@
       },
       "source": "model",
       "thought": "Toxapex regenerated to 90% when it switched out. Gliscor is badly poisoned and Dragapult is faster; U-turn for chip and pivot to poisoned Incineroar, preserving Gliscor for the possible Garchomp. Primarina is low and poisoned. Opponent also brought Dragapult; third pick remains unknown.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 3287,
       "latency_ms": 8631,
       "cost_usd": 0.0006118,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2751,
+      "completion_tokens": 536,
+      "reasoning_tokens": 444,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 7,
@@ -591,12 +712,17 @@
       },
       "source": "model",
       "thought": "Opponent’s three are Toxapex (Regenerator, Leftovers; Toxic, Sludge Bomb, Toxic Spikes), Dragapult (55%), and Scizor (92%). Gliscor is badly poisoned; Primarina is low and badly poisoned. Switch Incineroar into Scizor, then threaten it with Flare Blitz. Preserve Gliscor for Earthquake against Toxapex.",
-      "hidden_reasoning": "**Choosing the right switch**\n\nI need to choose which Pokémon to switch. Scizor's bullet punch is a threat, while Incineroar can resist steel and bug moves, plus its intimidate ability isn’t too concerning here. However, Incineroar’s fire type can threaten with flare blitz. Toxic spikes might factor in; currently, I’m already poisoned. Primarina could take a low hit from U-turn, but it’s in a bad spot. I’ll switch to Incineroar and need to make notes on all my picks, including Scizor and Dragapult’s details.",
       "note": "",
       "tokens": 2932,
       "latency_ms": 5045,
       "cost_usd": 0.000445175,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2722,
+      "completion_tokens": 210,
+      "reasoning_tokens": 101,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 8,
@@ -609,7 +735,6 @@
       },
       "source": "model",
       "thought": "32% MOVE: swordsdance [MEGA], 13% MOVE: defog [MEGA], 12% MOVE: defog",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 3215,
       "latency_ms": 1161,
@@ -625,7 +750,12 @@
         "MOVE: defog [MEGA]": 0.1265,
         "SWITCH: toxapex": 0.0269,
         "SWITCH: dragapult": 0.0566
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 3215,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 8,
@@ -638,12 +768,17 @@
       },
       "source": "model",
       "thought": "Scizor is at 92% and Attack -1 after Intimidate; Incineroar can threaten it with 4× super-effective Flare Blitz. Toxapex has Regenerator, Leftovers, Toxic, Sludge Bomb, and Toxic Spikes; it has healed back to 90%. Dragapult is at 55%. All three of my Pokémon are poisoned, so prioritize damage before poison wears them down.",
-      "hidden_reasoning": "**Considering battle strategies**\n\nI need to decide on using Flare Blitz definitely here. Scizor is at -1, and Incineroar is at a decent health point where Sitrus will likely trigger at half, but it’s not there yet. I think Flare Blitz can get the OHKO. The opposing Pokémon might use U-turn or Superpower, especially since they’re intimidated. I want to take notes for future reference as well. Toxic Spikes are affecting all grounded Pokémon, and Toxapex is at 90 now, having regenerated. I should consider removing Scizor. Flare Blitz seems like the right move.",
       "note": "",
       "tokens": 3194,
       "latency_ms": 5590,
       "cost_usd": 0.000478675,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2982,
+      "completion_tokens": 212,
+      "reasoning_tokens": 100,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 8,
@@ -656,7 +791,6 @@
       },
       "source": "model",
       "thought": "71% SWITCH: dragapult, 29% SWITCH: toxapex",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2694,
       "latency_ms": 630,
@@ -664,7 +798,12 @@
       "probabilities": {
         "SWITCH: toxapex": 0.2862,
         "SWITCH: dragapult": 0.7138
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2694,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 9,
@@ -677,7 +816,6 @@
       },
       "source": "model",
       "thought": "37% MOVE: uturn, 32% SWITCH: toxapex, 19% MOVE: dragonclaw",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 3046,
       "latency_ms": 618,
@@ -688,7 +826,12 @@
         "MOVE: dragonclaw": 0.1945,
         "MOVE: uturn": 0.3706,
         "SWITCH: toxapex": 0.317
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 3046,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 9,
@@ -701,12 +844,17 @@
       },
       "source": "model",
       "thought": "Scizor is down; opposing Dragapult is at 55%, with Toxapex still at 90% and able to Regenerate. All three of my Pokémon are poisoned, and Primarina is low. Use Parting Shot to soften Dragapult and pivot to Gliscor, which can threaten it with Earthquake.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 3493,
       "latency_ms": 6871,
       "cost_usd": 0.00060305,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3049,
+      "completion_tokens": 444,
+      "reasoning_tokens": 353,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 9,
@@ -719,7 +867,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -737,12 +884,17 @@
       },
       "source": "model",
       "thought": "Toxapex is at 57%, with Regenerator, Leftovers, Toxic, Sludge Bomb, and Toxic Spikes; Dragapult is at 55% and has U-turn. Scizor is down. All three Pokémon are poisoned, and Incineroar is critically low. Switch Gliscor in to threaten Toxapex with Earthquake; save Primarina if possible for later.",
-      "hidden_reasoning": "**Considering Gliscor's viability**\n\nI need to focus on switching to Gliscor since it's the most viable option. The user likely understands that Pex can be toxic, but Gliscor is already affected by poison. With toxic spikes, Gliscor already comes in poisoned. Switching to Gliscor could allow an Earthquake to potentially take out Pex, especially with its low health. I also see that while Incin and Prim have low poison, Gliscor seems like the better choice overall.",
       "note": "",
       "tokens": 3212,
       "latency_ms": 4088,
       "cost_usd": 0.0004783,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3007,
+      "completion_tokens": 205,
+      "reasoning_tokens": 97,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 10,
@@ -755,7 +907,6 @@
       },
       "source": "model",
       "thought": "35% MOVE: toxic, 29% MOVE: recover, 15% SWITCH: dragapult",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 3221,
       "latency_ms": 703,
@@ -766,7 +917,12 @@
         "MOVE: recover": 0.2856,
         "MOVE: sludgebomb": 0.0957,
         "SWITCH: dragapult": 0.1493
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 3221,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 10,
@@ -779,12 +935,17 @@
       },
       "source": "model",
       "thought": "Toxapex is at 63% with Regenerator, Leftovers, Toxic, Sludge Bomb, and Toxic Spikes; Dragapult is at 55% and revealed U-turn. Scizor is down. All three Pokémon are poisoned; Gliscor is active and fastest against Toxapex. Use Earthquake for immediate pressure, including if Dragapult switches in.",
-      "hidden_reasoning": "**Analyzing earthquake strategy**\n\nI've got to choose Earthquake. It seems like Toxapex might switch due to Dragapult's immunity. Since Dragapult is a ghost dragon, Earthquake hits neutrally—likely causing around 45% damage. Against Toxapex, Earthquake at around 63% could deal about 40%, potentially forcing a regen switch. The opponent might expect an Earthquake switch from Dragapult, but it still lands effectively. Overall, it feels like using Earthquake is the best immediate option. I'd also include notes about poison status and the game state.",
       "note": "",
       "tokens": 3413,
       "latency_ms": 4646,
       "cost_usd": 0.000502675,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3210,
+      "completion_tokens": 203,
+      "reasoning_tokens": 103,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 11,
@@ -797,7 +958,6 @@
       },
       "source": "model",
       "thought": "42% MOVE: recover, 39% SWITCH: dragapult, 8% MOVE: sludgebomb",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 3327,
       "latency_ms": 659,
@@ -808,7 +968,12 @@
         "MOVE: recover": 0.4193,
         "MOVE: sludgebomb": 0.0782,
         "SWITCH: dragapult": 0.3924
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 3327,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 11,
@@ -821,12 +986,17 @@
       },
       "source": "model",
       "thought": "Toxapex is at 29% with Leftovers and Regenerator; Earthquake has dealt about 40% and may KO if it stays. Dragapult is at 55% and has U-turn; Scizor is fainted. All my Pokémon are poisoned, and Gliscor is active at 116 HP. Opponent’s other brought Pokémon are unknown.",
-      "hidden_reasoning": "**Analyzing battle strategy**\n\nI need to choose Earthquake (EQ). Toxapex is at 29%, and EQ did about 34% on the previous turn. If I turn the previous 63 to 23, that's 40 points, leaving 29. So, my current EQ likely kills, as it deals 40% damage. I’m considering that Toxapex may switch to Dragapult, which isn’t immune to Ground moves. I should track the toxic counts, as the pressure increases on the remaining opposing team.",
       "note": "",
       "tokens": 3603,
       "latency_ms": 5823,
       "cost_usd": 0.00056505,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3297,
+      "completion_tokens": 306,
+      "reasoning_tokens": 208,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 11,
@@ -839,7 +1009,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -857,7 +1026,6 @@
       },
       "source": "model",
       "thought": "46% MOVE: shadowball, 25% MOVE: phantomforce, 20% MOVE: dragonclaw",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 3352,
       "latency_ms": 670,
@@ -867,7 +1035,12 @@
         "MOVE: shadowball": 0.4573,
         "MOVE: dragonclaw": 0.2037,
         "MOVE: uturn": 0.0922
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 3352,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 12,
@@ -880,12 +1053,17 @@
       },
       "source": "model",
       "thought": "Toxapex and Mega Scizor are down; Dragapult is at 55% and has used U-turn. Gliscor is at 83 HP and badly poisoned; Incineroar and Primarina are also poisoned and low. Earthquake has already taken a large chunk from Dragapult and may KO if it stays, so keep pressing it.",
-      "hidden_reasoning": "**Calculating battle strategies**\n\nI need to analyze the situation with Dragapult and Gliscor. If Gliscor uses Earthquake, it deals 45% damage to Dragapult. Ground-type moves are neutral against Dragon/Ghost. However, Dragapult is likely faster and could hit back with U-turn, dealing some damage to Gliscor before switching. I’m considering using scarfed Primarina for a Moonblast, which may outspeed Dragapult. With initial speeds, Primarina might struggle to keep up unless maxed out. I think Moonblast can knock out Dragapult at 55% health.**Evaluating battle options**\n\nI need to think about the situation with Prim and how Toxic Spikes drain its health. If I switch Prim in anticipation of Dragapult using U-turn, it could hit super effectively, but Bug moves are neutral against Fairy/Water. I believe Fairy resists Bug, so that helps. If Gliscor stays in and faces U-turn or dragon attacks, Earthquake could be a solid option to KO if Dragapult remains. However, I also need to consider the potential Toxic damage affecting Gliscor soon. Earthquake seems like the best move here.",
       "note": "",
       "tokens": 3840,
       "latency_ms": 8968,
       "cost_usd": 0.000665175,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3346,
+      "completion_tokens": 494,
+      "reasoning_tokens": 399,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 12,
@@ -898,12 +1076,17 @@
       },
       "source": "model",
       "thought": "Toxapex and Mega Scizor are down; Dragapult is at 8% after revealing U-turn and Shadow Ball. Gliscor is fainted. Switch Primarina in to revenge with its Choice Scarf and Moonblast, though Dragapult may outspeed if extremely fast. My poisoned Incineroar is at 64 HP.",
-      "hidden_reasoning": "**Analyzing speed matchups**\n\nI need to check if a Primarina can outspeed a Dragapult with a Choice Scarf. Primarina's speed is around 184.5, while Dragapult's minimum speed is 145 but could exceed that. I'd say Primarina likely outspeeds unless Dragapult is maxed out. Incineroar is slower and might be knocked out. The best bet is to switch in Primarina and use Moonblast, but I have to watch out for potential speed issues there.",
       "note": "",
       "tokens": 3471,
       "latency_ms": 5162,
       "cost_usd": 0.00053055,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3213,
+      "completion_tokens": 258,
+      "reasoning_tokens": 163,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 13,
@@ -916,7 +1099,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -934,12 +1116,17 @@
       },
       "source": "model",
       "thought": "Dragapult is at 8%; Primarina is poisoned and may be KOed by Shadow Ball before it can move. Switch Incineroar, which resists Ghost, then use priority Fake Out to finish Dragapult. Gliscor and Mega Scizor are fainted; Toxapex is fainted.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 3894,
       "latency_ms": 7533,
       "cost_usd": 0.0006603,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3431,
+      "completion_tokens": 463,
+      "reasoning_tokens": 372,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 14,
@@ -952,7 +1139,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -970,12 +1156,17 @@
       },
       "source": "model",
       "thought": "Dragapult is at 8%; Incineroar is at 10 HP and will likely fall to its next hit. Use Parting Shot to lower Dragapult’s Sp. Atk before bringing in poisoned Primarina, then try to finish it with Moonblast.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 3940,
       "latency_ms": 6937,
       "cost_usd": 0.00064805,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3525,
+      "completion_tokens": 415,
+      "reasoning_tokens": 337,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 14,
@@ -988,7 +1179,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -1006,7 +1196,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -1024,12 +1213,17 @@
       },
       "source": "model",
       "thought": "Dragapult is at 8%; Primarina should survive one Shadow Ball and finish it with super-effective Moonblast. Incineroar and Gliscor are fainted; Toxapex and Mega Scizor are down.",
-      "hidden_reasoning": "**Evaluating battle strategy**\n\nI need to choose Moonblast for my attack. Dragapult is at 8%, and Primarina is poisoned at 62%. I think Shadow Ball damage is crucial. I dealt 129 damage to Gliscor, which suggests that my attacks are strong. Shadow Ball is super effective against Primarina, possibly leading to a OHKO. I’ll confirm the likelihood of Dragapult hitting first, and with its low health, I expect Moonblast to secure a KO. Let's proceed carefully!",
       "note": "",
       "tokens": 3770,
       "latency_ms": 4897,
       "cost_usd": 0.0005608,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3531,
+      "completion_tokens": 239,
+      "reasoning_tokens": 169,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     }
   ]
 }

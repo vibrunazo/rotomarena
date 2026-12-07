@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c3",
   "date": "20261010",
+  "status": "rated",
+  "rules_hash": "0159bda50d7c169f31a84e1135d5416c224a536db18431e79bc4e84caf450be2",
+  "tags": [],
   "players": [
     {
       "config_id": "glm_5_3_flash",
@@ -165,6 +168,7 @@
     "|l|☆Claude Haiku 5.5",
     "|deinit"
   ],
+  "reasoning_traces": 16,
   "decisions": [
     {
       "turn": 0,
@@ -177,12 +181,16 @@
       },
       "source": "model",
       "thought": "Opponent has Incineroar, Kingambit, and Sinistcha — strong vs Kingambit and Sylveon. Garchomp leads well with Focus Sash to set Stealth Rock against their slow team, with Gholdengo and Dragonite backing it up.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1598,
       "latency_ms": 3394,
       "cost_usd": 0.0002691,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1514,
+      "completion_tokens": 84,
+      "reasoning_tokens": 84,
+      "finish_reason": "stop"
     },
     {
       "turn": 0,
@@ -195,12 +203,16 @@
       },
       "source": "model",
       "thought": "Incineroar's Intimidate and Fake Out give tempo on turn 1 and blunt the physical attackers. Garchomp and Gholdengo cover the opponent's Steel and Dragon threats (Kingambit, Gholdengo, Dragonite), and Gholdengo's Special power also handles Sylveon.",
-      "hidden_reasoning": "Looking at team preview, I'm weighing matchups: the opponent's garchomp threatens kingambit with EQ for super effective damage, while incineroar's intimidate and fake out make it a solid lead. I'm also considering gholdengo's bulk and offense as a strong pick for this matchup.\n\nI'll settle on incineroar, garchomp, and gholdengo as my lead three.\n\n",
       "note": "",
       "tokens": 3057,
       "latency_ms": 5389,
       "cost_usd": 0.0006273,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2253,
+      "completion_tokens": 804,
+      "reasoning_tokens": 655,
+      "finish_reason": "stop"
     },
     {
       "turn": 1,
@@ -213,12 +225,16 @@
       },
       "source": "model",
       "thought": "Incineroar is slower and likely setting up or pivoting; Earthquake hits it hard and may KO or force damage, while Stealth Rock is safe but wastes my strong lead matchup. With Sash intact and Intimidate dropping my attack, EQ still deals solid damage now.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1158,
       "latency_ms": 3592,
       "cost_usd": 0.000123969,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1083,
+      "completion_tokens": 75,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop"
     },
     {
       "turn": 1,
@@ -231,12 +247,16 @@
       },
       "source": "model",
       "thought": "Incineroar just switched in, so Fake Out will go through and flinch the opposing Garchomp, stopping its attack this turn. Earthquake would hit my Incineroar for super-effective damage, so the flinch is the key tempo gain. Flare Blitz only does half damage to Garchomp.",
-      "hidden_reasoning": "Since Incineroar just switched in this turn, Fake Out will land on Garchomp, flinching it and dropping its effective action for the turn. I'm thinking Flareblitz could follow up hard since Garchomp's typing leaves it vulnerable to fire damage.\n\n",
       "note": "",
       "tokens": 2194,
       "latency_ms": 4024,
       "cost_usd": 0.0004334,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1659,
+      "completion_tokens": 535,
+      "reasoning_tokens": 405,
+      "finish_reason": "stop"
     },
     {
       "turn": 2,
@@ -249,12 +269,16 @@
       },
       "source": "model",
       "thought": "Garchomp outspeeds Incineroar and Earthquake hits it hard, likely KOing or forcing it out while it's already chipped. Setting rocks is fine but taking the free damage now is better since Incineroar is slow and can't threaten much back.",
-      "hidden_reasoning": "Incineroar likely switches or attacks; Earthquake hits hard. Garchomp at -1, EQ does big damage to Incineroar.",
       "note": "",
       "tokens": 1247,
       "latency_ms": 2774,
       "cost_usd": 0.00022415,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1141,
+      "completion_tokens": 106,
+      "reasoning_tokens": 28,
+      "finish_reason": "stop"
     },
     {
       "turn": 2,
@@ -267,12 +291,16 @@
       },
       "source": "parse_error",
       "thought": "",
-      "hidden_reasoning": "I'm checking the matchup: opponent's Garchomp is at 86% HP with a -1 attack drop, while my Incineroar sits at 177/202. Flare Blitz against Garchomp would be neutral damage since Fire is resisted by Dragon but super effective against Ground, so I'm working out the actual damage roll based on Garchomp's base stats at level 50.\n\nFlare Blitz wouldn't KO, leaving Garchomp around 159 HP remaining. I'm weighing Parting Shot instead, which would further weaken Garchomp's attack while bringing in Gholdengo safely. Checking type matchups, Gholdengo's Steel/Ghost typing is vulnerable to Garchomp's Earthquake, but Garchomp is immune to Thunderbolt since it's Ground-type, so Shadow Ball would be the better neutral option there.\n\nSince Garchomp outspeeds Incineroar, it would move first, and I need to figure out how much Earthquake damage it would do to Incineroar given the Fire/Dark typing against Ground.\n\nWeighing Parting Shot to pivot into Gholdengo versus switching into my own Garchomp, which would take 2x Earthquake damage due to the Ground/Dragon typing. Flare Blitz nearly knocking out the opposing Garchomp is tempting, but the follow-up Earthquake risk on Incineroar makes this a tough call either way.\n\nThat works out fine for the switch.\n\n",
       "note": "[PARSE ERROR] answer cut off at the 2048-token budget (missing <decision>...</decision> block). Default move played.\nRaw answer:\n<thought>\nOpposing Garchomp is faster than Incineroar (102 vs 80) and threatens a 2x Earthquake, so Flare Blitz would leave Incineroar exposed to a counterattack. Parting Shot lowers its Attack again and pivots Incine",
       "tokens": 3744,
       "latency_ms": 12336,
       "cost_usd": 0.0011936,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1696,
+      "completion_tokens": 2048,
+      "reasoning_tokens": 1956,
+      "finish_reason": "length"
     },
     {
       "turn": 3,
@@ -285,12 +313,16 @@
       },
       "source": "model",
       "thought": "Incineroar is at 25% and slower than Garchomp; Earthquake already did massive damage and should finish it before it can act. Knocking it out also avoids another Intimidate or Fake Out.",
-      "hidden_reasoning": "Incineroar at 25%, EQ likely KOs. But Intimidate dropped attack; EQ still kills. Finish it.",
       "note": "",
       "tokens": 1387,
       "latency_ms": 3226,
       "cost_usd": 0.000134148,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1297,
+      "completion_tokens": 90,
+      "reasoning_tokens": 27,
+      "finish_reason": "stop"
     },
     {
       "turn": 3,
@@ -303,12 +335,16 @@
       },
       "source": "model",
       "thought": "Incineroar at 51 HP is in danger: Earthquake is 2x on it and Rough Skin chips it on contact, so Flare Blitz would likely kill it through recoil and Rough Skin. Parting Shot drops the opposing Garchomp's Attack to -2, weakens its Earthquake, and lets me pivot to a healthier teammate.",
-      "hidden_reasoning": "Incineroar's at 51/202 HP while Garchomp sits around 55% HP and -1 Attack; Garchomp likely outspeeds. Flare Blitz would be resisted since Garchomp is Dragon/Ground, and I'd also take Rough Skin recoil on top of the self-damage.\n\nProtect buys a turn but doesn't solve the Earthquake weakness — Ground hits Incineroar's Fire typing for 2x and could KO at this HP. Parting Shot could lower Garchomp's Attack further while pivoting to Gholdengo, who resists Earthquake somewhat via Steel bulk, though its own moves (Shadow Ball, Thunderbolt, Make It Rain) are mostly neutral against Garchomp.\n\nI'm also weighing bringing in our own Garchomp instead—Ground-type attacks are neutral against its Dragon/Ground typing, and it's got solid bulk and speed to trade with the opposing Garchomp. Overall, Parting Shot looks like the safest play: it weakens the opponent's offense while letting me switch Incineroar out for a healthier attacker.\n\n",
       "note": "",
       "tokens": 3222,
       "latency_ms": 9314,
       "cost_usd": 0.0008482,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1907,
+      "completion_tokens": 1315,
+      "reasoning_tokens": 1165,
+      "finish_reason": "stop"
     },
     {
       "turn": 3,
@@ -321,12 +357,16 @@
       },
       "source": "model",
       "thought": "Incineroar fainted, so I must switch. Gholdengo is 2x weak to the opponent's Earthquake, while my Garchomp takes only neutral damage and is much faster. Their Garchomp is at 55% and has -1 Attack, so my Garchomp can likely trade or win the exchange.",
-      "hidden_reasoning": "Incineroar fainted, so I need to switch in. The opponent's Garchomp is at 55% HP with its attack lowered one stage, and I'm weighing whether my own Garchomp or Gholdengo is the safer option against their Earthquake.\n\nGholdengo is Steel/Ghost, so it's weak to Ground and would take 2x from Earthquake, while Garchomp doesn't share that vulnerability — switching to Garchomp is clearly the better call here.\n\n",
       "note": "",
       "tokens": 2813,
       "latency_ms": 7029,
       "cost_usd": 0.0006573,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1873,
+      "completion_tokens": 940,
+      "reasoning_tokens": 807,
+      "finish_reason": "stop"
     },
     {
       "turn": 4,
@@ -339,12 +379,16 @@
       },
       "source": "model",
       "thought": "Mirror Garchomp matchup: mine is faster (169 vs 102) and Earthquake hits neutrally, likely chunking hard or KOing. Staying in and attacking is best; Stealth Rock wastes tempo.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1427,
       "latency_ms": 1220,
       "cost_usd": 0.0002354,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1366,
+      "completion_tokens": 61,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop"
     },
     {
       "turn": 4,
@@ -357,12 +401,16 @@
       },
       "source": "model",
       "thought": "Opponent Garchomp is at 55% and only has -1 Attack. Our Garchomp outspeeds it, and Mega Garchomp's Earthquake is a 2x hit with 100% accuracy. Mega evolution raises Attack further, so Mega Earthquake should KO before the opponent moves.",
-      "hidden_reasoning": "I'm weighing whether my Mega Garchomp should use Earthquake against the opponent's weakened Garchomp, who's at 55% HP with lowered Attack from Rough Skin recoil, since both share Ground typing but Mega Garchomp's superior stats could still let it push through.\n\nOur Garchomp's speed of 169 suggests it might already be mega-evolved given the stat boost. Regardless, Earthquake is the clear choice over Stone Edge since it's guaranteed to hit and still hits for 2x, and it's not a contact move so Rough Skin recoil isn't a factor either way.\n\nGoing with mega Earthquake.\n\n",
       "note": "",
       "tokens": 3416,
       "latency_ms": 8915,
       "cost_usd": 0.0009024,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2014,
+      "completion_tokens": 1402,
+      "reasoning_tokens": 1262,
+      "finish_reason": "stop"
     },
     {
       "turn": 4,
@@ -375,12 +423,16 @@
       },
       "source": "model",
       "thought": "Opposing Garchomp is slower than both my options, but Dragonite is immune to Earthquake and has Multiscale, making it a free safe switch-in. Gholdengo would take a strong Earthquake. Dragonite can then threaten with Ice Spinner or Dragon Claw.",
-      "hidden_reasoning": "Opponent Garchomp slower (92 vs both). Dragonite with Multiscale resists EQ? No, Dragon/Flying immune to Ground! Dragonite switch is safe.",
       "note": "",
       "tokens": 1461,
       "latency_ms": 1228,
       "cost_usd": 0.00025835,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1349,
+      "completion_tokens": 112,
+      "reasoning_tokens": 35,
+      "finish_reason": "stop"
     },
     {
       "turn": 5,
@@ -393,12 +445,16 @@
       },
       "source": "model",
       "thought": "My Choice Scarf Dragonite outspeeds their Garchomp, and Multiscale keeps me safe this turn. Dragon Claw hits their weakened Garchomp hard and likely finishes it off.",
-      "hidden_reasoning": "Dragonite faster with scarf, Multiscale intact. Dragon Claw likely KOs? Garchomp took 29% from EQ; Dragon Claw from 186 Atk likely ~60-70%. Dragon Claw is safe and likely KO.",
       "note": "",
       "tokens": 1484,
       "latency_ms": 1389,
       "cost_usd": 0.00026005,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1377,
+      "completion_tokens": 107,
+      "reasoning_tokens": 48,
+      "finish_reason": "stop"
     },
     {
       "turn": 5,
@@ -411,12 +467,16 @@
       },
       "source": "model",
       "thought": "Earthquake is useless here because Dragonite is Flying-type and immune to Ground. Mega Garchomp's Outrage hits Dragonite super effectively and never misses, while Stone Edge is only 80% accurate. Outrage is the reliable choice.",
-      "hidden_reasoning": "I'm checking matchup details: our Mega Garchomp at 133/185 against a full-HP Dragonite, considering whether Multiscale applies and how Earthquake interacts with Dragonite's Dragon/Flying typing since Ground doesn't hit Flying-types.\n\nEarthquake would be useless here due to Dragonite's immunity, so I'm comparing Outrage versus Stone Edge—both hit for 2x effectively, but Outrage's 100% accuracy and no Multiscale concerns make it the safer, stronger choice over the riskier 80%-accuracy Stone Edge.\n\n",
       "note": "",
       "tokens": 2819,
       "latency_ms": 6809,
       "cost_usd": 0.0005887,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2052,
+      "completion_tokens": 767,
+      "reasoning_tokens": 650,
+      "finish_reason": "stop"
     },
     {
       "turn": 5,
@@ -429,12 +489,16 @@
       },
       "source": "model",
       "thought": "Garchomp fainted and my active Pokémon has fainted, so the only legal action is switching in Gholdengo. I have no choice other than that switch.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2082,
       "latency_ms": 1644,
       "cost_usd": 0.0002414,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1999,
+      "completion_tokens": 83,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop"
     },
     {
       "turn": 6,
@@ -447,12 +511,16 @@
       },
       "source": "model",
       "thought": "Dragonite is locked by Choice Scarf into weak options vs Gholdengo, and Dragon Claw only hits neutrally while their Gholdengo can Nasty Plot. My own Gholdengo is faster (149 vs 84) and mirrors safely, preserving Dragonite for later.",
-      "hidden_reasoning": "Gholdengo immune to Dragon? No—Steel neutral, Ghost... Dragon hits Steel neutrally, Ghost not immune. Dragon Claw fine. Gholdengo mirror: mine faster (145 vs 84), scarf locked. Dragon Claw hits their Gholdengo neutrally; my Gholdengo could switch in safely. But Dragonite locked into Dragon Claw vs Gholdengo is bad—Gholdengo resists nothing... Dragon neutral. Switching to my Gholdengo gives Good as Gold vs Make It Rain later. Dragon Claw does modest damage; opponent may Nasty Plot. Switching to my Gholdengo is safer mirror.",
       "note": "",
       "tokens": 1469,
       "latency_ms": 2067,
       "cost_usd": 0.00029175,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1265,
+      "completion_tokens": 204,
+      "reasoning_tokens": 127,
+      "finish_reason": "stop"
     },
     {
       "turn": 6,
@@ -465,12 +533,16 @@
       },
       "source": "model",
       "thought": "Gholdengo is much faster than Dragonite (136 vs 80), so it moves first. Thunderbolt is super effective against Dragon/Flying, giving an effective 180 power versus 120 for Make It Rain, and it should threaten a knockout.",
-      "hidden_reasoning": "I'm comparing Gholdengo's Make It Rain against Dragonite's defenses, checking that Steel is neutral against Dragon-type so there's no resistance to worry about.\n\nThunderbolt actually looks stronger here since Dragonite's Flying typing is weak to Electric, giving it effective double the damage over Make It Rain's neutral 120 BP. Since Gholdengo outspeeds Dragonite at 136 vs 80, it strikes first, and even if Dragonite retaliates with Dragon Claw, Gholdengo's solid defense should let it survive—so Thunderbolt is the better choice.\n\n",
       "note": "",
       "tokens": 2347,
       "latency_ms": 5395,
       "cost_usd": 0.0004839,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1724,
+      "completion_tokens": 623,
+      "reasoning_tokens": 505,
+      "finish_reason": "stop"
     },
     {
       "turn": 7,
@@ -483,12 +555,16 @@
       },
       "source": "model",
       "thought": "Mirror match: my Gholdengo is faster (149 vs 84) and Make It Rain off 185 SpA with Life Orb should KO the opposing Gholdengo from 90% before it acts. No need to switch.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1405,
       "latency_ms": 1843,
       "cost_usd": 0.0002342,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1338,
+      "completion_tokens": 67,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop"
     },
     {
       "turn": 7,
@@ -501,12 +577,16 @@
       },
       "source": "model",
       "thought": "Our Gholdengo is much faster (136 vs 84 base speed), so we move first. The opponent is at 46% HP, and Shadow Ball is super effective against their Ghost typing with STAB, so it should knock them out. Make It Rain would be resisted by their Steel typing.",
-      "hidden_reasoning": "Our Gholdengo outspeeds theirs significantly, 136 vs their likely slower speed, and their Gholdengo is already down to 46% HP. I'm checking whether Thunderbolt would be effective here, but Steel/Ghost typing resists Electric so that's not the ideal move.\n\nShadow Ball is actually the better choice since Ghost hits Ghost super effectively, and with STAB the damage output looks much stronger than Thunderbolt would be.\n\nI also check Make It Rain, but Steel vs their Steel/Ghost typing gets resisted, so that's worse. And since we outspeed Gholdengo, we're free to attack first.\n\n",
       "note": "",
       "tokens": 2819,
       "latency_ms": 6868,
       "cost_usd": 0.0006811,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1821,
+      "completion_tokens": 998,
+      "reasoning_tokens": 873,
+      "finish_reason": "stop"
     },
     {
       "turn": 7,
@@ -519,12 +599,16 @@
       },
       "source": "model",
       "thought": "Gholdengo fainted, so I must send in Dragonite. It's the only legal action; Multiscale lets it take a hit and Dragon Claw can finish the weakened Gholdengo next turn.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1459,
       "latency_ms": 1160,
       "cost_usd": 0.00024055,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1397,
+      "completion_tokens": 62,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop"
     },
     {
       "turn": 8,
@@ -537,12 +621,16 @@
       },
       "source": "model",
       "thought": "Gholdengo is at 32% and immune to Earthquake, but Dragon Claw from 186 Atk should KO it. Dragonite outspeeds anyway with the scarf, so no risk.",
-      "hidden_reasoning": "Gholdengo at 32%, Dragon Claw super effective? No—Steel/Ghost neutral to Dragon. Dragon Claw 80 BP from 186 Atk likely KOs 32% Gholdengo. Earthquake immune. Dragon Claw.",
       "note": "",
       "tokens": 1518,
       "latency_ms": 1686,
       "cost_usd": 0.00024246,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1410,
+      "completion_tokens": 108,
+      "reasoning_tokens": 48,
+      "finish_reason": "stop"
     },
     {
       "turn": 8,
@@ -555,12 +643,16 @@
       },
       "source": "model",
       "thought": "Gholdengo is faster (136 vs Dragonite's 80), so it moves first. Thunderbolt is 2x super effective against Dragon/Flying with no self-debuff, while Make It Rain drops our Sp. Atk. Shadow Ball is neutral, so Thunderbolt is the best damage option.",
-      "hidden_reasoning": "Comparing speed stats, Gholdengo outpaces Dragonite, and I'm checking whether Thunderbolt gets a double-type advantage against Dragonite's Dragon/Flying typing since Electric hits Flying for 2x.\n\nWeighing damage options: Thunderbolt's 2x effectiveness without STAB ends up roughly matching Make It Rain's STAB bonus, but Make It Rain carries the drawback of slashing Gholdengo's own Special Attack by two stages, making Thunderbolt the cleaner choice with no downside. Shadow Ball comes out neutral against Dragonite, so it's weaker than either option here — Thunderbolt is the pick.\n\n",
       "note": "",
       "tokens": 2742,
       "latency_ms": 6217,
       "cost_usd": 0.0005942,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1942,
+      "completion_tokens": 800,
+      "reasoning_tokens": 661,
+      "finish_reason": "stop"
     }
   ]
 }

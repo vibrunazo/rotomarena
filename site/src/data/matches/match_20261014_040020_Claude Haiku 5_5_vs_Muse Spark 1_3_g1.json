@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c5",
   "date": "20261014",
+  "status": "rated",
+  "rules_hash": "2242ef916d73a99e8ae697fe891ddf632ce90d73a0c13af96ba21618d0dc3a4d",
+  "tags": [],
   "players": [
     {
       "config_id": "claude_haiku_5_5",
@@ -38,6 +41,42 @@
   "turns": 11,
   "duration_seconds": 307.24,
   "void_reason": null,
+  "seed": "sodium,7e950b24f78825cfb20344aaa88638b1",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,7e950b24f78825cfb20344aaa88638b1\"}",
+    ">player p1 {\"name\":\"Claude Haiku 5.5\",\"team\":\"Incineroar||SitrusBerry|Intimidate|FakeOut,FlareBlitz,PartingShot,Protect|Adamant|32,32,,,2,||||50|]Garchomp||Garchompite|RoughSkin|SwordsDance,Earthquake,StoneEdge,DragonClaw|Jolly|2,32,,,,32||||50|]Gholdengo||LifeOrb|GoodasGold|MakeItRain,ShadowBall,Thunderbolt,NastyPlot|Timid|2,,,32,,32|N|||50|]Sinistcha||Leftovers|Hospitality|MatchaGotcha,ShadowBall,Rest,SleepTalk|Calm|32,,2,,32,|N|||50|]Corviknight||ShellBell|MirrorArmor|BraveBird,Roost,Uturn,Defog|Impish|32,,32,,2,||||50|]Dragapult||ChoiceScarf|Infiltrator|DragonDarts,Thunderbolt,ShadowBall,Uturn|Jolly|2,32,,,,32||||50|\"}",
+    ">player p2 {\"name\":\"Muse Spark 1.3\",\"team\":\"Dragapult||LifeOrb|Infiltrator|DracoMeteor,ShadowBall,Flamethrower,Uturn|Timid|2,,,32,,32||||50|]Gholdengo||ChoiceScarf|GoodasGold|MakeItRain,ShadowBall,FocusBlast,Trick|Timid|2,,,32,,32|N|||50|]Incineroar||LumBerry|Intimidate|FakeOut,FlareBlitz,DarkestLariat,PartingShot|Careful|32,2,,,32,||||50|]Garganacl||Leftovers|PurifyingSalt|SaltCure,Recover,IronDefense,BodyPress|Impish|32,,32,,2,||||50|]Dragonite||Dragoninite|Multiscale|DragonDance,DragonClaw,Earthquake,ExtremeSpeed|Jolly|2,32,,,,32||||50|]Azumarill||SitrusBerry|HugePower|BellyDrum,AquaJet,PlayRough,Liquidation|Adamant|32,32,,,2,||||50|\"}",
+    ">p1 team 1, 2, 5",
+    ">p2 team 3, 5, 1",
+    ">p1 move fakeout",
+    ">p2 move fakeout",
+    ">p1 move partingshot",
+    ">p2 move partingshot",
+    ">p2 switch 2",
+    ">p1 switch 2",
+    ">p1 move stoneedge mega",
+    ">p2 move dragondance mega",
+    ">p1 move dragonclaw",
+    ">p2 switch 3",
+    ">p2 switch 2",
+    ">p1 move earthquake",
+    ">p2 move fakeout",
+    ">p1 move earthquake",
+    ">p2 move partingshot",
+    ">p2 switch 3",
+    ">p1 move stoneedge",
+    ">p2 move dragonclaw",
+    ">p1 move dragonclaw",
+    ">p2 move dragonclaw",
+    ">p1 switch 3",
+    ">p1 move bravebird",
+    ">p2 move dragonclaw",
+    ">p2 switch 3",
+    ">p1 move bravebird",
+    ">p2 move fakeout",
+    ">p1 move bravebird",
+    ">p2 move flareblitz"
+  ],
   "log": [
     "|init|battle",
     "|gametype|singles",
@@ -194,6 +233,7 @@
     "|",
     "|win|Claude Haiku 5.5"
   ],
+  "reasoning_traces": 27,
   "decisions": [
     {
       "turn": 0,
@@ -206,12 +246,17 @@
       },
       "source": "model",
       "thought": "Plan: Lead Incineroar for Intimidate, Fake Out and Parting Shot. Garchomp is the main sweeper (Mega, Swords Dance). Corviknight is the bulky Steel/Flying answer to their Dragonite and Azumarill. Their Gholdengo and Dragapult are the threats to watch. Their Garganacl is a wall that hurts Corviknight's Flying typing with Rock moves.",
-      "hidden_reasoning": "I need to pick three from my team against their dragapult, gholdengo, incineroar, garganacl, dragonite, azumarill squad. Weighing matchups: their dragapult's ghost typing, their gholdengo as a steel-type that's tricky for my own Gholdengo, and whether Corviknight can handle the pressure.\n\nI'll settle on incineroar for intimidate and pivoting, garchomp for mega offense against their dragon-types, and corviknight for bulk and defog support, leading with incineroar.\n\n",
       "note": "",
       "tokens": 3339,
       "latency_ms": 4621,
       "cost_usd": 0.000620025,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2660,
+      "completion_tokens": 679,
+      "reasoning_tokens": 494,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 0,
@@ -224,12 +269,17 @@
       },
       "source": "model",
       "thought": "Plan: Lead Incineroar for Intimidate, Fake Out, Parting Shot pivot. Bring Mega Dragonite as setup sweeper and fast Life Orb Dragapult for Corviknight, Sinistcha, Garchomp. Expect opp Garchomp, Dragapult, Incineroar. Keep Incineroar healthy for pivoting.",
-      "hidden_reasoning": "Parsing team preview and battle format rules to frame the turn action response structure.Evaluating team composition and mega evolution constraints to select the three-pokemon lineup.Refining the three-pokemon lineup by weighing lead safety, type coverage, and wincon synergy.",
       "note": "",
       "tokens": 4342,
       "latency_ms": 22276,
       "cost_usd": 0.0006863,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1821,
+      "completion_tokens": 2521,
+      "reasoning_tokens": 2350,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 1,
@@ -242,12 +292,17 @@
       },
       "source": "model",
       "thought": "Lead Incineroar vs their Incineroar (both Intimidated, both at -1 Atk). Plan: Fake Out now for tempo, then Parting Shot to pivot Incineroar out for Garchomp, who is my main sweeper with Swords Dance and Garchompite. Corviknight handles Dragonite and Azumarill. Watch Gholdengo and Dragapult, which are their main threats. Garganacl's Rock moves are a problem for Corviknight. Unknown opponent items so far.",
-      "hidden_reasoning": "Since it's turn one, Fake Out is legal and their Incineroar is leading, so targeting it with Fake Out gives a clean 40 BP flinch with no type disadvantage—good opening move.\n\n",
       "note": "",
       "tokens": 3290,
       "latency_ms": 2854,
       "cost_usd": 0.000424685,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2994,
+      "completion_tokens": 296,
+      "reasoning_tokens": 95,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 1,
@@ -260,12 +315,17 @@
       },
       "source": "model",
       "thought": "Plan: Lead Incineroar mirror, Fake Out to win priority and chip. Pivot with Parting Shot to Dragapult/Dragonite later. Keep Dragonite mega sweep ready, Dragapult for ghosts. Opp likely Garchomp/Dragapult in back.",
-      "hidden_reasoning": "Analyzing a Pokemon lead matchup and Fake Out priority versus Parting Shot to determine turn order and flinch interaction.",
       "note": "",
       "tokens": 2562,
       "latency_ms": 7230,
       "cost_usd": 0.0003106,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2018,
+      "completion_tokens": 544,
+      "reasoning_tokens": 437,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 2,
@@ -278,12 +338,17 @@
       },
       "source": "model",
       "thought": "Plan: Parting Shot now to cut their Incineroar's Atk and SpA and pivot my Incineroar out. Bring in Garchomp, my main sweeper, and Mega it with Swords Dance next turn. Their Incineroar is at -1 Atk from my Intimidate. Watch Gholdengo and Dragapult, which are their main threats. Corviknight handles Dragonite and Azumarill, and Garganacl's Rock moves hurt Corviknight. Their items are still unknown.",
-      "hidden_reasoning": "I'm considering using Parting Shot to drop the opponent's Atk and SpA while switching into Garchomp, since Garchomp resists Fire-type damage from Incineroar and isn't hit hard by it.\n\n",
       "note": "",
       "tokens": 3550,
       "latency_ms": 3177,
       "cost_usd": 0.000356915,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3152,
+      "completion_tokens": 398,
+      "reasoning_tokens": 198,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 2,
@@ -296,12 +361,17 @@
       },
       "source": "model",
       "thought": "Mirror Incineroar both -1. Opp revealed Fake Out only. Plan: Parting Shot to debuff and pivot to Dragonite to start Dance sweep. Keep Dragapult healthy for Gholdengo/Sinistcha/Corv. Preserve Incineroar HP for later Intimidate cycle vs Garchomp/Dragapult.",
-      "hidden_reasoning": "Analyzing a Pokémon battle turn to choose between attacking moves and Parting Shot with an implied switch under ambiguous action constraints.Evaluating Parting Shot versus a hard switch under ambiguous switch-target handling and mirror-match momentum.",
       "note": "",
       "tokens": 3524,
       "latency_ms": 16459,
       "cost_usd": 0.0004977,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2071,
+      "completion_tokens": 1453,
+      "reasoning_tokens": 1305,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 2,
@@ -314,12 +384,17 @@
       },
       "source": "model",
       "thought": "Plan: Parting Shot forces pivot vs weakened Incineroar. Go Dragonite with Multiscale to tank hit and start Dragon Dance sweep. Keep Dragapult healthy for ghosts, Incineroar for later Intimidate cycle.",
-      "hidden_reasoning": "Evaluating forced switch options after Parting Shot and comparing Dragonite versus Dragapult matchups against Incineroar.Resolving type matchups to justify switching to Dragonite over Dragapult against Incineroar.",
       "note": "",
       "tokens": 2802,
       "latency_ms": 12383,
       "cost_usd": 0.0003537,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2067,
+      "completion_tokens": 735,
+      "reasoning_tokens": 608,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 2,
@@ -332,12 +407,17 @@
       },
       "source": "model",
       "thought": "Team: Incineroar, Garchomp (Garchompite, Swords Dance), Corviknight. Opponent has shown Incineroar (Parting Shot, Intimidate), Dragonite (now at -1 Atk, -1 SpA from my Parting Shot). Still unseen: Gholdengo, Dragapult, Garganacl, Azumarill (one more to come, possibly Dragapult or Gholdengo). Switching Garchomp in: it outspeeds Dragonite and wins Dragon/Flying matchups with Stone Edge or Dragon Claw. Keep Corviknight for Azumarill/Dragonite, and watch Gholdengo and Dragapult threats. Opponent items unknown.",
-      "hidden_reasoning": "My Incineroar has dropped stats, and the opposing Dragonite is also weakened with Atk and SpA both down. I'm weighing switching to Garchomp against Dragonite, considering Multiscale and Rough Skin interactions, and whether Dragonite still outspeeds.\n\nGarchomp at 169 speed outpaces Dragonite's range, so it should get the first hit in unless Dragonite sets up Dragon Dance. Rock-type moves hit Dragonite's Flying typing hard, though Multiscale at full health will cut incoming damage, while Earthquake is useless against it. I'll go with the Garchomp switch.\n\n",
       "note": "",
       "tokens": 4033,
       "latency_ms": 4745,
       "cost_usd": 0.00047928,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3440,
+      "completion_tokens": 593,
+      "reasoning_tokens": 319,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 3,
@@ -350,12 +430,17 @@
       },
       "source": "model",
       "thought": "Garchomp (Mega) is active against their Dragonite, which is at -1 Atk and -1 SpA from my Parting Shot. Dragonite may have Multiscale, which halves damage at full HP. Garchomp outspeeds everything they showed. Dragonite is weak to Rock and Dragon. Watch Gholdengo and Dragapult, the remaining unknown. Incineroar can Parting Shot out later. Corviknight handles Azumarill and Dragonite. Garganacl's Rock moves hurt Corviknight.",
-      "hidden_reasoning": "With Garchomp's stats dropped, I'm checking if Dragonite's Multiscale could halve incoming damage at full HP, and confirming Stone Edge hits Dragonite super effectively through its Flying typing. I'm also noting Mega Garchomp's Sand Force wouldn't matter without sandstorm active.\n\nWeighing options: Dragon Claw offers perfect accuracy and same type effectiveness as Stone Edge but less power, while Stone Edge's 80% accuracy risk is worth it given Mega Garchomp's boosted Attack and Dragonite's own -1 Attack penalty. I'll go with Mega Evolve and Stone Edge since the power and effectiveness outweigh the accuracy risk.\n\n",
       "note": "",
       "tokens": 4887,
       "latency_ms": 5913,
       "cost_usd": 0.000720555,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3905,
+      "completion_tokens": 982,
+      "reasoning_tokens": 763,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 3,
@@ -368,12 +453,17 @@
       },
       "source": "model",
       "thought": "Plan: Mega Dragonite DD vs Garchomp, Multiscale tanks hit at full. At -1 need DD to neutral + speed. Keep Dragapult to nuke ghosts, Incineroar for Intimidate cycle. Opp Incineroar Fake Out/Parting Shot, Garchomp set unknown.",
-      "hidden_reasoning": "Evaluating Dragonite versus Garchomp matchup and mega evolution options under uncertain custom rules.Balancing Dragonite setup versus switching to Incineroar or Dragapult against Garchomp.",
       "note": "",
       "tokens": 3622,
       "latency_ms": 27370,
       "cost_usd": 0.0004821,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2423,
+      "completion_tokens": 1199,
+      "reasoning_tokens": 1058,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 4,
@@ -386,12 +476,17 @@
       },
       "source": "model",
       "thought": "Dragonite is at 57% with multiscale no longer active, and Garchomp Mega should KO it with either Dragon Claw or Stone Edge. I'm choosing Dragon Claw for its 100% accuracy. Dragonite has Dragon Dance and may outspeed me after another boost. Afterward, watch for Gholdengo or Dragapult as the last unseen threat. Incineroar can Parting Shot out later, and Corviknight covers Azumarill. Garganacl's Rock moves hurt Corviknight.",
-      "hidden_reasoning": "Dragonite's at 57% HP so Multiscale isn't active. It got +1 Speed from Dragon Dance, but the Attack boost seems to have been cancelled out by Parting Shot's -1 Attack, leaving only the SpA drop and Speed boost showing on the field.\n\nMega Garchomp with 158 Speed is likely faster than Dragonite now, and I'm weighing Stone Edge versus Dragon Claw as the finishing move — Stone Edge hits harder with crit chance but only 80% accuracy, while Dragon Claw is guaranteed to connect at 100% accuracy with slightly lower power, both being super effective against Dragonite's Dragon/Flying typing. I'm running the damage math to see if either move can secure the KO against Dragonite's remaining HP.\n\nCalculating Stone Edge's expected damage, it comes out well over 200 against Dragonite's roughly 104 remaining HP once I factor in STAB and the type effectiveness bonus, so either move should be lethal. With Multiscale already broken, I'll go with Dragon Claw for the guaranteed accuracy rather than risk Stone Edge missing.\n\n",
       "note": "",
       "tokens": 4950,
       "latency_ms": 7489,
       "cost_usd": 0.000909385,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3877,
+      "completion_tokens": 1073,
+      "reasoning_tokens": 863,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 4,
@@ -404,12 +499,17 @@
       },
       "source": "model",
       "thought": "Plan: Dragonite dies to Stone Edge now (multiscale gone), Dragon Claw won't KO. Preserve DD boost potential, pivot to Dragapult to tank neutral hit and threaten Draco KO next turn. Keep Incineroar for Intimidate later. Opp Garchomp likely Stone Edge again.",
-      "hidden_reasoning": "Analyzing battle state and stat boosts to choose the next move for Mega Dragonite.Evaluating type matchups and damage to decide between Dragon Dance and attacking.Comparing damage ranges and KO odds to weigh staying in versus switching out.Evaluating switch options and damage to preserve Dragonite and threaten a KO next turn.Calculating damage ranges to rule out staying and confirm Dragapult as the safer switch.",
       "note": "",
       "tokens": 5706,
       "latency_ms": 35891,
       "cost_usd": 0.000855894,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2366,
+      "completion_tokens": 3340,
+      "reasoning_tokens": 3150,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 4,
@@ -422,12 +522,17 @@
       },
       "source": "model",
       "thought": "Plan: Sacced Dragapult, now Intimidate with Incineroar to check Garchomp. Fake Out next then pivot to Dragonite to sweep. Preserve Dragonite 57% +1 Spe. Opp Mega Garchomp has StoneEdge/DragonClaw, Incineroar FakeOut/PartingShot.",
-      "hidden_reasoning": "Analyzing battle log damage calculations and Dragapult fainting against Garchomp's Dragon Claw.Evaluating switch options against Garchomp while reconciling damage mismatch and stat changes.Comparing Incineroar and Dragonite survivability versus Garchomp to justify the switch choice.",
       "note": "",
       "tokens": 4076,
       "latency_ms": 16499,
       "cost_usd": 0.0005929,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2223,
+      "completion_tokens": 1853,
+      "reasoning_tokens": 1686,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 5,
@@ -440,12 +545,17 @@
       },
       "source": "model",
       "thought": "Opponent has lost Dragapult. Remaining unseen: Gholdengo, Garganacl, Azumarill. Known: Incineroar (Parting Shot, Intimidate), Dragonite (Dragon Dance, Multiscale, fainted-to-be-damaged at 57%). Garchomp Mega is at -1 Atk and outspeeds all shown. Earthquake is 100% accurate and super effective on Fire/Dark Incineroar, so it should KO or nearly KO it. Next: Corviknight for Azumarill or Garganacl (watch its Rock moves), Incineroar Parting Shot for Gholdengo. Gholdengo has Good as Gold, which blocks status moves like Parting Shot.",
-      "hidden_reasoning": "Incineroar is at 91%, Fire/Dark typing, so Earthquake from my Garchomp is super effective with perfect accuracy despite the Atk drop, while Stone Edge is also super effective but riskier at 80% accuracy—Earthquake looks like the safer, reliable choice here.\n\n",
       "note": "",
       "tokens": 4586,
       "latency_ms": 3606,
       "cost_usd": 0.000478825,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 4074,
+      "completion_tokens": 512,
+      "reasoning_tokens": 235,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 5,
@@ -458,12 +568,17 @@
       },
       "source": "model",
       "thought": "Plan: Fake Out Garchomp to block hit, then Parting Shot into Dragonite to sweep. Preserve Dragonite 57% neutral Atk +1 Spe. Opp Mega Garchomp StoneEdge/DragonClaw at -1, Incineroar FakeOut/PartingShot in back.",
-      "hidden_reasoning": "Evaluating Incineroar vs Mega Garchomp matchup and Dragonite attack stat changes to decide the next move.Assessing type matchups and priority options to confirm Fake Out legality and next turn sequencing.",
       "note": "",
       "tokens": 3918,
       "latency_ms": 13486,
       "cost_usd": 0.000397186,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2499,
+      "completion_tokens": 1419,
+      "reasoning_tokens": 1279,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 6,
@@ -476,12 +591,17 @@
       },
       "source": "model",
       "thought": "Opponent: Dragapult, Dragonite fainted/down. Their Incineroar (91%, Intimidate, Fake Out, Parting Shot) is active. Garchomp Mega (159/185, -1 Atk) outspeeds it. Earthquake is 100% accurate and super effective, so use it now. Remaining unseen: Gholdengo (Good as Gold blocks Parting Shot), Garganacl (Rock moves hurt Corviknight), Azumarill. Corviknight handles Azumarill; Incineroar can Parting Shot Gholdengo later.",
-      "hidden_reasoning": "Opponent's Incineroar is at 91% after Fake Out and a crit, while my Garchomp sits at 159/185 HP with an Attack drop. Since Garchomp outspeeds, Earthquake is the clear choice here given its super effective damage against Incineroar.\n\n",
       "note": "",
       "tokens": 4892,
       "latency_ms": 8999,
       "cost_usd": 0.00058545,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 4164,
+      "completion_tokens": 728,
+      "reasoning_tokens": 502,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 6,
@@ -494,12 +614,17 @@
       },
       "source": "model",
       "thought": "Plan: Parting Shot to -2 Garchomp then Dragonite sweeps with +1 Spe. Preserve Incineroar to Intimidate later. Opp Mega Garchomp StoneEdge/DragonClaw, likely Earthquake vs Incineroar; Incineroar tanks. Opp Incineroar FakeOut/PartingShot in back.",
-      "hidden_reasoning": "Evaluating Incineroar versus Mega Garchomp matchup and pivoting options to bring in Dragonite at neutral attack with increased speed.Assessing Earthquake damage versus Incineroar's bulk at -1 attack and confirming Darkest Lariat ignores target stat changes.Evaluating Parting Shot pivot to Dragonite against potential switch and damage calculations.",
       "note": "",
       "tokens": 4392,
       "latency_ms": 17235,
       "cost_usd": 0.0006281,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2503,
+      "completion_tokens": 1889,
+      "reasoning_tokens": 1707,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 6,
@@ -512,7 +637,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -530,12 +654,17 @@
       },
       "source": "model",
       "thought": "Opponent's Dragonite-Mega (57%, about 104 HP, fresh and unboosted) is immune to Earthquake, so I'm not using it. Stone Edge is super effective and may KO, though it has 80% accuracy. If it misses or leaves Dragonite alive, Garchomp is still at -2 Atk and could take a hard hit. Opponent is known to have Incineroar (7%, Fake Out, Parting Shot, Intimidate), Gholdengo (unseen, Good as Gold), Garganacl and Azumarill. Corviknight handles Azumarill; Incineroar's Parting Shot is blocked by Good as Gold.",
-      "hidden_reasoning": "Tracking the stat changes: my Garchomp is down to -2 Attack and -1 Special Attack from the Parting Shot hits, while Dragonite Mega sits at 57% HP with Multiscale no longer active since it's not at full health, and I'm trying to recall whether its earlier Dragon Dance boosts to Attack and Speed are still in play.\n\nSince the opposing Incineroar's Parting Shot forced a switch, Dragonite Mega likely came in fresh with its stat boosts reset. Given it's Dragon/Flying with Aerilate as a Mega, I'm noting that Earthquake from Garchomp would be immune against it due to the Flying typing.\n\nComparing Garchomp's remaining options, Stone Edge looks like the stronger play here since Rock is super effective against Flying, while Dragon Claw is merely neutral against the Flying part despite STAB. Running the numbers with Garchomp's lowered attack, Stone Edge at roughly 104 damage looks like it could nearly KO the 57%-health Dragonite Mega, especially with a crit, whereas Dragon Claw's ~84 damage falls short—though Stone Edge's 80% accuracy adds some risk.\n\nDragon moves hit Garchomp neutrally and Mega Dragonite's attack could do serious damage. Weighing the odds, Stone Edge's crit/high-roll chance gives maybe a 40% KO versus Dragon Claw's guaranteed-but-insufficient damage, so there's a real tradeoff between going for broke now versus setting up a guaranteed finish next turn, especially since Multiscale isn't currently active.\n\n",
       "note": "",
       "tokens": 6637,
       "latency_ms": 12674,
       "cost_usd": 0.00139283,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 4314,
+      "completion_tokens": 2323,
+      "reasoning_tokens": 2070,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 7,
@@ -548,12 +677,17 @@
       },
       "source": "model",
       "thought": "Plan: Dragon Claw Garchomp now then ExtremeSpeed to finish. Preserve Dragonite 57% to sweep. Opp Mega Garchomp -2 with StoneEdge/DClaw/EQ, Incineroar FakeOut/PartingShot in back, third unknown watch Corviknight/Dragapult.",
-      "hidden_reasoning": "Reconstructing Dragonite-Mega’s stat stages and damage calculations to evaluate the optimal move for turn 7.Recalculating type matchups and speed tiers after the stat reset on switch.Evaluating damage ranges and crit risk to compare Dragon Dance setup versus immediate attack.Comparing Earthquake and Dragon Claw against likely Garchomp stay versus Incineroar switch.Evaluating Fake Out priority and Corviknight coverage to favor Dragon Claw over Dragon Dance.",
       "note": "",
       "tokens": 6173,
       "latency_ms": 35669,
       "cost_usd": 0.0009743,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2603,
+      "completion_tokens": 3570,
+      "reasoning_tokens": 3365,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 8,
@@ -566,12 +700,17 @@
       },
       "source": "model",
       "thought": "Garchomp Mega (31 HP, Atk -2) is facing Dragonite-Mega at 18% (about 33 HP). Dragonite-Mega is no longer at full HP, so Multiscale is off. Dragon Claw is 100% accurate and super effective, so it should KO. Next: Incineroar and Corviknight. Corviknight handles Azumarill, and Rock moves hurt it. Incineroar's Parting Shot is blocked by Good as Gold on Gholdengo. Garganacl and Gholdengo are still unseen.",
-      "hidden_reasoning": "Garchomp is at 31 HP with its attack dropped two stages, while Dragonite-Mega has fallen to 18% health, meaning Multiscale is no longer active since it only applies at full HP—so damage going forward should hit at full strength.\n\nComparing options: Stone Edge is 80% accurate but super effective against Dragonite-Mega's Flying typing with high crit chance and STAB, while Dragon Claw is 100% accurate and also super effective since Dragon moves hit Dragon types for 2x. I'm running rough damage math on Stone Edge against Dragonite-Mega's defenses, factoring in Garchomp's -2 attack stage, to see if it's a likely KO at 18% HP.\n\n",
       "note": "",
       "tokens": 5695,
       "latency_ms": 6686,
       "cost_usd": 0.00084966,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 4469,
+      "completion_tokens": 1226,
+      "reasoning_tokens": 1008,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 8,
@@ -584,12 +723,17 @@
       },
       "source": "model",
       "thought": "Plan: KO low Garchomp with Dragon Claw before it KOs 31HP Dragonite. Expect switch to Incineroar to Intimidate tank. Dragon Claw hits Garchomp, Dragapult, Sinistcha, Corviknight; Earthquake only better vs Incineroar/Gholdengo. Opp Garchomp -2 StoneEdge/DClaw/EQ, Incin at 100%.",
-      "hidden_reasoning": "Evaluating damage calculations and move priority to confirm a KO on opposing Garchomp.Assessing opponent switch risk and damage ranges to choose between Dragon Claw and ExtremeSpeed.Evaluating priority and switch scenarios to avoid a faster revenge kill after the KO.Comparing move effectiveness and ghost immunity to rule out priority against likely switches.Evaluating likely switch-ins and ability interactions to choose the move with the broadest coverage.Comparing Dragon Claw and Earthquake for KO reliability and switch-in coverage.",
       "note": "",
       "tokens": 7424,
       "latency_ms": 42670,
       "cost_usd": 0.0012191,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2657,
+      "completion_tokens": 4767,
+      "reasoning_tokens": 4532,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 8,
@@ -602,12 +746,17 @@
       },
       "source": "model",
       "thought": "Garchomp fainted. Opponent has Dragonite-Mega at 18% (Multiscale off, not full HP), Incineroar at 7%, and Gholdengo, Garganacl and Azumarill unseen. Gholdengo's Good as Gold blocks Parting Shot. Dragonite's Dragon Claw is resisted by Corviknight's Steel typing. Corviknight is the only Pokémon that can attack this turn, since Garchomp is down, so I switch it in. Incineroar stays in reserve for the 7% Incineroar.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 9707,
       "latency_ms": 7646,
       "cost_usd": 0.001003395,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 2,
+      "prompt_tokens": 8515,
+      "completion_tokens": 1192,
+      "reasoning_tokens": 740,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 9,
@@ -620,12 +769,17 @@
       },
       "source": "model",
       "thought": "Garchomp fainted. Corviknight (205 HP, Mirror Armor, Shell Bell) is in against Dragonite-Mega at 18% (about 30 HP). Dragonite moves first, but its Dragon Claw is resisted by Steel and Corviknight survives it. Bravebird (100% accuracy, neutral) should KO. Afterward, Incineroar can finish the 7% Incineroar. Watch for Gholdengo (Good as Gold blocks Parting Shot), Garganacl (Rock hurts Corviknight's Flying), and Azumarill. Corviknight handles Azumarill.",
-      "hidden_reasoning": "Corviknight has 205 HP against a Dragonite-Mega sitting at just 18%, but Dragonite's speed outpaces Corviknight's so it strikes first; since Dragonite isn't at full HP, Multiscale won't kick in to halve the damage, and I'm checking whether Steel resists Dragon-type moves like Dragon Claw.\n\nSteel does resist Dragon, so Dragon Claw isn't a big threat here. Brave Bird is neutral against Dragon/Flying but with Corviknight's 107 Attack and 120 base power plus guaranteed accuracy, it should be enough to knock out Dragonite-Mega even if it tries to Dragon Dance first, so Brave Bird is the right call.\n\n",
       "note": "",
       "tokens": 5204,
       "latency_ms": 8657,
       "cost_usd": 0.00062601,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 4392,
+      "completion_tokens": 812,
+      "reasoning_tokens": 572,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 9,
@@ -638,12 +792,17 @@
       },
       "source": "model",
       "thought": "Plan: Dragonite walled by Corviknight, so chip with Dragon Claw then revenge with Incineroar Flare Blitz. Sac Dragonite first to preserve switch. Opp Garchomp fainted, Corv moves unknown, likely Brave Bird/Body Press, their Incineroar 100% with FakeOut/PartingShot in back.",
-      "hidden_reasoning": "Evaluating Dragonite's ineffective damage options against Corviknight and the risk of being walled at low HP.Recalculating net attack after Parting Shot and Dragon Dance and comparing move effectiveness.Evaluating switch timing and damage ranges to preserve Dragonite against Corviknight.",
       "note": "",
       "tokens": 5031,
       "latency_ms": 21954,
       "cost_usd": 0.0007239,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2823,
+      "completion_tokens": 2208,
+      "reasoning_tokens": 2040,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 9,
@@ -656,7 +815,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -674,12 +832,17 @@
       },
       "source": "model",
       "thought": "Turn 10: Opposing Incineroar is at 7% and is the only opposing Pokémon on the field. Dragonite-Mega and Dragapult are fainted, and Garchomp is down. Bravebird (100% accuracy, neutral) should KO it. Mirror Armor reflects Parting Shot and Intimidate drops. Remaining unseen threats: Gholdengo (Good as Gold blocks Parting Shot), Garganacl (Rock hurts Flying), and Azumarill (Corviknight handles it). Keep Incineroar for the next threat.",
-      "hidden_reasoning": "Opponent's Incineroar is down to 7% HP with an attack drop from Mirror Armor reflecting its boost. I'm considering whether Corviknight's Brave Bird can secure the KO given the type matchup and speed advantage.\n\nBrave Bird at 120 power with Corviknight's attack stat should easily finish off 7% HP, and since the damage dealt is small, the recoil will be minor too, plus Shell Bell will offset it. Going with Brave Bird.\n\n",
       "note": "",
       "tokens": 5229,
       "latency_ms": 3916,
       "cost_usd": 0.00054202,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 4630,
+      "completion_tokens": 599,
+      "reasoning_tokens": 376,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 10,
@@ -692,12 +855,17 @@
       },
       "source": "model",
       "thought": "Plan: Last mon Incineroar 15HP -1 vs Corv 84% + Incin 100%. Fake Out first for priority flinch to survive Brave Bird, then Flare Blitz. Mirror Armor blocks Parting Shot, Darkest Lariat weaker than Flare Blitz.",
-      "hidden_reasoning": "Applying Pokemon move legality and priority checks to determine viable turn 10 action under HP and KO constraints.Evaluating damage and recoil tradeoffs for the last Pokemon under HP and KO constraints.",
       "note": "",
       "tokens": 4086,
       "latency_ms": 19146,
       "cost_usd": 0.000521,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2962,
+      "completion_tokens": 1124,
+      "reasoning_tokens": 992,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     },
     {
       "turn": 11,
@@ -710,12 +878,17 @@
       },
       "source": "model",
       "thought": "Opponent Incineroar is at 7% and is their only active Pokémon. Dragonite-Mega and Dragapult are fainted. Bravebird should KO it; Mirror Armor reflects any Parting Shot or Intimidate. Keep Incineroar in reserve. Remaining unseen threats: Gholdengo (Good as Gold blocks Parting Shot), Garganacl (Rock hurts Flying, so Corviknight should avoid it or use Incineroar), and Azumarill (Corviknight handles it).",
-      "hidden_reasoning": "Incineroar is at 7% and already used Fake Out, so it can't flinch Corviknight again; Brave Bird should KO unless Incineroar Protects or Parting Shots into Mirror Armor, but otherwise the attack should go through fine.\n\n",
       "note": "",
       "tokens": 5090,
       "latency_ms": 3455,
       "cost_usd": 0.000434555,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 4670,
+      "completion_tokens": 420,
+      "reasoning_tokens": 212,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 11,
@@ -728,12 +901,17 @@
       },
       "source": "model",
       "thought": "Plan: Only Incineroar 15HP left vs Corv 82% + Incin 100%. Must Flare Blitz for super-effective chip, hope burn. Parting Shot backfires vs Mirror Armor and no switch. Will faint to Brave Bird.",
-      "hidden_reasoning": "Evaluating a Pokemon damage calculation and KO chance with low HP and recoil tradeoffs.",
       "note": "",
       "tokens": 3544,
       "latency_ms": 6495,
       "cost_usd": 0.0004147,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2941,
+      "completion_tokens": 603,
+      "reasoning_tokens": 502,
+      "finish_reason": "stop",
+      "upstream": "Meta"
     }
   ]
 }

@@ -5,7 +5,10 @@ import LeaderboardTable from '../components/LeaderboardTable.astro';
 import Findings from '../components/Findings.astro';
 import { allModels, boardModels, boards, fmtDate, fmtInt, isModel, leaderboardHref, liveBenches, mainBoard, meta } from '../lib/data';
 
-const llms = (await allModels()).filter((m) => isModel(m) && m.games > 0);
+// every model rated on some board (each board counts its own games; no figure here pools them)
+const llms = (await allModels()).filter((m) => isModel(m) && Object.values(m.boards).some((b) => b.games > 0));
+// rated games on the benchmarks' current boards (archived versions' games are on the archive page)
+const liveRated = liveBenches.reduce((n, b) => n + (boards.find((x) => x.id === b.main)?.rated_matches ?? 0), 0);
 // Each benchmark's standings, top five of its main leaderboard
 const standings = await Promise.all(liveBenches.map(async (bench) => {
   const all = (await boardModels(bench.main!)).filter((m) => m.games > 0 && !m.retired);
@@ -13,7 +16,14 @@ const standings = await Promise.all(liveBenches.map(async (bench) => {
   const calc = all.find((m) => m.type === 'pokechamp');
   const contestants = all.filter(isModel);
   const above = calc?.rating != null ? contestants.filter((m) => (m.rating ?? -Infinity) > calc.rating!).length : null;
-  return { bench, models: all.slice(0, 5), above, contestants: contestants.length, calc };
+  // c6 (two ladders): PokéChamp is on the Mirror ladder only, so the headline compares Mirror ratings, intervals first
+  const pc = calc?.mirror;
+  const mirrored = contestants.filter((m) => m.mirror?.rating != null);
+  const mirror = pc && pc.rating != null ? {
+    clear: mirrored.filter((m) => m.mirror!.ci_low != null && pc.ci_high != null && m.mirror!.ci_low > pc.ci_high).length,
+    point: mirrored.filter((m) => m.mirror!.rating! > pc.rating!).length, of: mirrored.length,
+  } : null;
+  return { bench, models: all.slice(0, 5), above, contestants: contestants.length, calc, mirror };
 }));
 const stats = [
   [fmtInt(meta.rated_matches), 'rated matches'],
@@ -24,7 +34,7 @@ const stats = [
 ---
 <Base title="RotomArena">
   <section class="hero">
-    <p class="eyebrow">{liveBenches.length} {liveBenches.length === 1 ? 'benchmark' : 'benchmarks'} · {fmtInt(meta.rated_matches)} rated games</p>
+    <p class="eyebrow">{liveBenches.length} {liveBenches.length === 1 ? 'benchmark' : 'benchmarks'} · {fmtInt(liveRated)} rated games</p>
     <h1>Which AI model is best at Pokémon?</h1>
     <p class="lede prose">
       Other benchmarks measure how well AI agents write code. RotomArena measures what people actually care about.
@@ -48,11 +58,17 @@ const stats = [
   </dl>
 
   <h2>Current standings</h2>
-  {standings.map(({ bench, models, above, contestants, calc }) => (
+  {standings.map(({ bench, models, above, contestants, calc, mirror }) => (
     <section class="standing">
       <h3><a href={routes.bench(bench.id)}>{bench.title}</a></h3>
       <p class="small muted">{bench.tagline}</p>
-      {above !== null && calc && (
+      {mirror && calc && (
+        <p class="calc"><strong class="num">{mirror.clear} of {mirror.of}</strong> models have a Mirror rating whose
+          interval clears <a href={`/models/${calc.config_id}/`}>{calc.display_name}</a>'s ({mirror.point} rate above it
+          on point ratings). In those games the model is told the bot's sets; the bot plays from the moves it has
+          seen.</p>
+      )}
+      {!mirror && above !== null && calc && (
         <p class="calc"><strong class="num">{above} of {contestants}</strong> models rate above <a href={`/models/${calc.config_id}/`}>{calc.display_name}</a>,
           a bot that picks each move with a one-turn damage calculator.{above < contestants / 2 ? ' The rest have been outplayed by arithmetic.' : ''}</p>
       )}

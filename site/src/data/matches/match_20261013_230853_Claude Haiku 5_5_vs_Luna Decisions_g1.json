@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c5",
   "date": "20261013",
+  "status": "rated",
+  "rules_hash": "2242ef916d73a99e8ae697fe891ddf632ce90d73a0c13af96ba21618d0dc3a4d",
+  "tags": [],
   "players": [
     {
       "config_id": "claude_haiku_5_5",
@@ -38,6 +41,34 @@
   "turns": 8,
   "duration_seconds": 58.24,
   "void_reason": null,
+  "seed": "sodium,ed9475435aec9ac408dbb24e7e0fe6c8",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,ed9475435aec9ac408dbb24e7e0fe6c8\"}",
+    ">player p1 {\"name\":\"Claude Haiku 5.5\",\"team\":\"Incineroar||SitrusBerry|Intimidate|FakeOut,FlareBlitz,PartingShot,Protect|Adamant|32,32,,,2,||||50|]Garchomp||Garchompite|RoughSkin|SwordsDance,Earthquake,StoneEdge,DragonClaw|Jolly|2,32,,,,32||||50|]Gholdengo||LifeOrb|GoodasGold|MakeItRain,ShadowBall,Thunderbolt,NastyPlot|Timid|2,,,32,,32|N|||50|]Sinistcha||Leftovers|Hospitality|MatchaGotcha,ShadowBall,Rest,SleepTalk|Calm|32,,2,,32,|N|||50|]Corviknight||ShellBell|MirrorArmor|BraveBird,Roost,Uturn,Defog|Impish|32,,32,,2,||||50|]Dragapult||ChoiceScarf|Infiltrator|DragonDarts,Thunderbolt,ShadowBall,Uturn|Jolly|2,32,,,,32||||50|\"}",
+    ">player p2 {\"name\":\"Luna Decisions\",\"team\":\"Garchomp||FocusSash|RoughSkin|Earthquake,SwordsDance,DragonClaw,StoneEdge|Jolly|,32,,,2,32||||50|]Rotom|RotomWash|Leftovers|Levitate|HydroPump,VoltSwitch,WillOWisp,PainSplit|Bold|32,,,32,2,|N|||50|]Scizor||Scizorite|Technician|BulletPunch,SwordsDance,Uturn,Roost|Adamant|32,32,,,2,||||50|]Clefable||Clefablite|MagicGuard|Moonblast,CalmMind,Wish,StealthRock|Bold|32,,,32,2,||||50|]Kingambit||LifeOrb|SupremeOverlord|KowtowCleave,SuckerPunch,SwordsDance,IronHead|Adamant|32,32,,,2,||||50|]Greninja||Greninjite|Protean|IceBeam,HydroPump,FlipTurn,DarkPulse|Jolly|,,,32,2,32||||50|\"}",
+    ">p1 team 1, 2, 3",
+    ">p2 team 2, 1, 3",
+    ">p1 move fakeout",
+    ">p2 move hydropump",
+    ">p1 move partingshot",
+    ">p2 move hydropump",
+    ">p1 switch 3",
+    ">p1 move shadowball",
+    ">p2 move hydropump",
+    ">p1 move shadowball",
+    ">p2 switch 2",
+    ">p1 move shadowball",
+    ">p2 move earthquake",
+    ">p1 switch 2",
+    ">p1 move dragonclaw mega",
+    ">p2 move dragonclaw",
+    ">p2 switch 3",
+    ">p1 move earthquake",
+    ">p2 move bulletpunch mega",
+    ">p1 switch 3",
+    ">p1 move flareblitz",
+    ">p2 move bulletpunch"
+  ],
   "log": [
     "|init|battle",
     "|gametype|singles",
@@ -164,6 +195,7 @@
     "|",
     "|win|GPT-6 Luna Decisions"
   ],
+  "reasoning_traces": 11,
   "decisions": [
     {
       "turn": 0,
@@ -176,12 +208,16 @@
       },
       "source": "model",
       "thought": "Lead: 74% BRING: rotomwash, 12% BRING: garchomp, 11% BRING: greninja\nPick 2: 68% BRING: garchomp, 17% BRING: scizor, 8% BRING: greninja\nPick 3: 37% BRING: scizor, 29% BRING: kingambit, 17% BRING: clefable",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 4769,
       "latency_ms": 1558,
       "cost_usd": 0.00047690000000000005,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 4769,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 0,
@@ -194,12 +230,17 @@
       },
       "source": "model",
       "thought": "Opponent threats: Kingambit, Scizor, Garchomp, Greninja, Rotom-Wash, Clefable. Plan: lead Incineroar for Intimidate and Fake Out support. Garchomp (Mega) is the main sweeper; Gholdengo covers special attacks and Steel-type targets. Watch for Scizor and Kingambit Steel/Dark threats, and keep Garchomp away from Ground-weak damage.",
-      "hidden_reasoning": "I need to pick three against an opponent fielding Kingambit, Scizor, and Garchomp as key threats. Incineroar and mega Garchomp look like strong picks, and I'm weighing Corviknight for its defensive utility alongside them.\n\nActually Gholdengo fits better as a special attacker that handles Kingambit and Scizor cleanly, so I'll go with Incineroar, Garchomp, and Gholdengo, leading with Incineroar for intimidate and fake out.\n\n",
       "note": "",
       "tokens": 3113,
       "latency_ms": 3960,
       "cost_usd": 0.00044581,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2646,
+      "completion_tokens": 467,
+      "reasoning_tokens": 275,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 1,
@@ -212,7 +253,6 @@
       },
       "source": "model",
       "thought": "90% MOVE: hydropump, 10% MOVE: voltswitch, 0% MOVE: willowisp",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1653,
       "latency_ms": 429,
@@ -224,7 +264,12 @@
         "MOVE: painsplit": 0.0,
         "SWITCH: garchomp": 0.0,
         "SWITCH: scizor": 0.0
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1653,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -237,12 +282,17 @@
       },
       "source": "model",
       "thought": "Lead Incineroar (Intimidate already cut Rotom-Wash's Attack). Turn 1: Fake Out for free damage and flinch. Rotom-Wash resists Fire-type Flare Blitz, so Incineroar should use Fake Out and Parting Shot/pivot later. Garchomp (Mega) is my main sweeper; watch for Scizor and Kingambit Steel threats to it. Gholdengo handles Steel/Ghost targets. Opponent has Garchomp, Scizor, Clefable, Kingambit, Greninja left.",
-      "hidden_reasoning": "Since Rotom-Wash has Levitate and no immunity to Fake Out, leading with Incineroar's Fake Out to flinch it while Rotom-Wash poses no Ground threat makes sense as the opening move.\n\n",
       "note": "",
       "tokens": 3312,
       "latency_ms": 2500,
       "cost_usd": 0.000447135,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2963,
+      "completion_tokens": 349,
+      "reasoning_tokens": 127,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 2,
@@ -255,7 +305,6 @@
       },
       "source": "model",
       "thought": "90% MOVE: hydropump, 10% MOVE: voltswitch, 0% MOVE: willowisp",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1718,
       "latency_ms": 2502,
@@ -267,7 +316,12 @@
         "MOVE: painsplit": 0.0,
         "SWITCH: garchomp": 0.0,
         "SWITCH: scizor": 0.0
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1718,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -280,12 +334,17 @@
       },
       "source": "model",
       "thought": "Incineroar faces Rotom-Wash (Levitate, Leftovers, Atk -1 from Intimidate). Flare Blitz is resisted by Water, so I'm not attacking into it. Plan: Parting Shot to drop its Atk and SpA, then bring in Gholdengo, whose Shadow Ball and Make It Rain hit Rotom neutrally with Life Orb. Garchomp can't use Earthquake on Levitate. Watch Scizor and Kingambit for Steel and Dark threats to Garchomp and Gholdengo.",
-      "hidden_reasoning": "Incineroar is at 91% HP with lowered attack, facing a faster Rotom-Wash that resists Flare Blitz and likely has Volt Switch or a strong electric/water move ready to punish.\n\nI'm weighing Parting Shot into Gholdengo over just staying in — the Atk/SpA drop would help offset Gholdengo's lower SpD while giving it a neutral Shadow Ball matchup against Rotom-Wash. Garchomp could also sweep later, but Gholdengo seems like the stronger immediate switch-in since Rotom's attacks are neutral or resisted against it.\n\n",
       "note": "",
       "tokens": 4350,
       "latency_ms": 7316,
       "cost_usd": 0.000744135,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3194,
+      "completion_tokens": 1156,
+      "reasoning_tokens": 936,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 2,
@@ -298,12 +357,17 @@
       },
       "source": "model",
       "thought": "Incineroar is at 58/202 and is slower than Rotom-Wash, which has Levitate (immune to Earthquake), Leftovers, and Hydro Pump. Rotom's Attack is -2 and its SpA is -1. I'm switching to Gholdengo, which hits Rotom neutrally with Shadow Ball and Make It Rain and has more HP and speed to absorb Hydro Pump. Garchomp can't Earthquake Rotom. Watch for Scizor and Kingambit Steel/Dark threats to Garchomp. Incineroar can later return for Parting Shot or Fake Out once healthy, or Protect to stall Sitrus.",
-      "hidden_reasoning": "With Incineroar low on health and outsped by Rotom-Wash, I'm weighing a switch instead—Gholdengo takes neutral damage from Rotom's moves but is vulnerable to Hydro Pump, so I'm considering whether Garchomp might be the safer option here.\n\n",
       "note": "",
       "tokens": 4048,
       "latency_ms": 4322,
       "cost_usd": 0.00052649,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3346,
+      "completion_tokens": 702,
+      "reasoning_tokens": 445,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 3,
@@ -316,7 +380,6 @@
       },
       "source": "model",
       "thought": "38% MOVE: hydropump, 35% MOVE: voltswitch, 19% SWITCH: garchomp",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1925,
       "latency_ms": 394,
@@ -328,7 +391,12 @@
         "MOVE: painsplit": 0.01,
         "SWITCH: garchomp": 0.19,
         "SWITCH: scizor": 0.06
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1925,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -341,12 +409,17 @@
       },
       "source": "model",
       "thought": "Gholdengo is in on Rotom-Wash, which has Leftovers, Levitate (immune to Earthquake) and Hydro Pump, with Attack at -2 and SpA at -1 from my earlier moves. Make It Rain is shown at 1/4x against it, so I'm using Shadow Ball (neutral, 20% SpD drop). Incineroar is at 58/202 and can Parting Shot or Fake Out later. Garchomp has Mega Garchompite but must avoid Scizor's and Kingambit's Steel/Dark pressure. Still unseen: Scizor, Clefable, Kingambit, Greninja, Garchomp.",
-      "hidden_reasoning": "I'm checking type matchups for Make It Rain against Rotom-Wash—Steel doesn't resist Electric or Water, so it should hit at neutral effectiveness rather than the quarter damage I initially considered.\n\nShadow Ball is neutral against Rotom-Wash and given its 80 base power plus Life Orb boost, it looks like the strongest option against Rotom's defenses, better than Thunderbolt which gets reduced to neutral due to the Water typing offsetting the Electric resistance.\n\n",
       "note": "",
       "tokens": 4635,
       "latency_ms": 5364,
       "cost_usd": 0.00069094,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3671,
+      "completion_tokens": 964,
+      "reasoning_tokens": 712,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 4,
@@ -359,7 +432,6 @@
       },
       "source": "model",
       "thought": "64% SWITCH: garchomp, 19% MOVE: hydropump, 11% MOVE: voltswitch",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2049,
       "latency_ms": 375,
@@ -371,7 +443,12 @@
         "MOVE: painsplit": 0.01,
         "SWITCH: garchomp": 0.64,
         "SWITCH: scizor": 0.04
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2049,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -384,12 +461,17 @@
       },
       "source": "model",
       "thought": "Gholdengo (82/164, Life Orb) should KO Rotom-Wash (38%) with Shadow Ball, which did about 64% last hit. Rotom's Hydro Pump is super effective on Gholdengo, so Gholdengo could be at risk if Rotom is faster. Afterward, Garchomp can't use Earthquake on Levitate Rotom. Opponent still has Garchomp, Scizor, Clefable, Kingambit, Greninja to come. Watch for Scizor and Kingambit Steel/Dark threats to Garchomp. Incineroar (58/202) can Parting Shot or Fake Out later.",
-      "hidden_reasoning": "Rotom-Wash is down to 38% HP while Gholdengo sits at 82/164 holding a Life Orb, and I'm checking speed since Gholdengo should outpace Rotom here. Given that the previous Shadow Ball chunked roughly 64% of Rotom's max HP, another hit at Rotom's current 38% should be enough to finish it off.\n\n",
       "note": "",
       "tokens": 4462,
       "latency_ms": 3720,
       "cost_usd": 0.00050515,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3874,
+      "completion_tokens": 588,
+      "reasoning_tokens": 342,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 5,
@@ -402,7 +484,6 @@
       },
       "source": "model",
       "thought": "100% MOVE: earthquake, 0% MOVE: swordsdance, 0% MOVE: dragonclaw",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2114,
       "latency_ms": 474,
@@ -414,7 +495,12 @@
         "MOVE: stoneedge": 0.0,
         "SWITCH: rotomwash": 0.0,
         "SWITCH: scizor": 0.0
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2114,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -427,12 +513,17 @@
       },
       "source": "model",
       "thought": "Opponent Garchomp is active at 36% and Rotom-Wash is benched at 38%. Gholdengo (66/164, Life Orb, 149 speed) should KO Garchomp with Shadow Ball, which is neutral. Garchomp's speed range overlaps mine, so it may hit first. If Gholdengo survives, switch Incineroar in later to Parting Shot or Fake Out. Remaining opponent threats: Scizor, Clefable, Kingambit, Greninja (one more to come). Rotom-Wash's Hydro Pump is super effective on Gholdengo, and Earthquake can't hit Levitate Rotom. Garchomp (Mega) should avoid Steel/Dark types.",
-      "hidden_reasoning": "I'm assessing the battle state—opposing Garchomp is low at around 36% HP while my Gholdengo, Garchomp, and Incineroar are in better shape. I'm weighing whether Shadow Ball from Gholdengo can finish off the weakened Garchomp, noting the neutral type matchup.\n\n",
       "note": "",
       "tokens": 4788,
       "latency_ms": 4350,
       "cost_usd": 0.000572645,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 4080,
+      "completion_tokens": 708,
+      "reasoning_tokens": 436,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 5,
@@ -445,12 +536,17 @@
       },
       "source": "model",
       "thought": "Gholdengo has fainted. Switching in full-HP Garchomp, which can Mega Evolve next turn. Opponent Garchomp is at 36%, and Earthquake is neutral against our Dragon/Ground Garchomp. Opponent Rotom-Wash (Levitate) is immune to Earthquake, so use Stone Edge or Dragon Claw on it. Remaining opponent threats: Scizor, Clefable, Kingambit, Greninja (one more to come). Avoid Steel/Dark matchups where possible. Incineroar (28.7%) can Parting Shot later.",
-      "hidden_reasoning": "With Gholdengo down, I need to pick a replacement—Garchomp (full health, can Mega Evolve) or Incineroar at lower health. The opposing Garchomp just used Earthquake and sits at 36%, so I'm weighing whether my Garchomp can outspeed it after Mega Evolving.\n\nChecking type matchups: Earthquake hits my Dragon/Ground Garchomp neutrally, so I'm safe switching in. My Garchomp should be able to finish off the weakened opponent with Stone Edge, Dragon Claw, or EQ, and it also resists any potential Hydro Pump from a Rotom-Wash switch-in. I'll go ahead and switch to Garchomp.\n\n",
       "note": "",
       "tokens": 4567,
       "latency_ms": 5214,
       "cost_usd": 0.0005553,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3826,
+      "completion_tokens": 741,
+      "reasoning_tokens": 508,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 6,
@@ -463,7 +559,6 @@
       },
       "source": "model",
       "thought": "93% MOVE: dragonclaw, 3% SWITCH: scizor, 2% MOVE: earthquake",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2224,
       "latency_ms": 520,
@@ -475,7 +570,12 @@
         "MOVE: stoneedge": 0.0,
         "SWITCH: rotomwash": 0.02,
         "SWITCH: scizor": 0.03
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2224,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 6,
@@ -488,12 +588,17 @@
       },
       "source": "model",
       "thought": "Opponent Garchomp is at 36% and its Earthquake is revealed. My Garchomp is at full HP, so I'm Mega Evolving now and using Dragon Claw, which is super effective on Garchomp. Dragon Claw should KO. Rotom-Wash (Levitate) is immune to Earthquake, so Stone Edge or Dragon Claw is needed for it. Remaining opposing threats: Scizor, Clefable, Kingambit, Greninja (one of them). Avoid Steel/Dark matchups. Incineroar (28.7%) can Parting Shot later.",
-      "hidden_reasoning": "Opponent's Garchomp is at 36% while mine is full HP, and I'm checking type effectiveness since it has Earthquake revealed—Ground moves are neutral against my Dragon/Ground typing, so I'm not too worried about that threat.\n\nMy Dragon Claw would hit super effectively against their Garchomp (dragon vs dragon), which combined with their low HP should net a clean KO, while Stone Edge or Earthquake would just be neutral. I'm also weighing speed tiers to see who moves first, since mega evolving doesn't change Garchomp's base speed.\n\nMega evolving now seems like a good call since it boosts attack and only costs us our one-time mega, strengthening the Dragon Claw damage enough to finish off their Garchomp. I'll go with Dragon Claw while mega evolving.\n\n",
       "note": "",
       "tokens": 5459,
       "latency_ms": 7005,
       "cost_usd": 0.000813575,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 4296,
+      "completion_tokens": 1163,
+      "reasoning_tokens": 925,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 6,
@@ -506,7 +611,6 @@
       },
       "source": "model",
       "thought": "81% SWITCH: scizor, 19% SWITCH: rotomwash",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2001,
       "latency_ms": 657,
@@ -514,7 +618,12 @@
       "probabilities": {
         "SWITCH: rotomwash": 0.19,
         "SWITCH: scizor": 0.81
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2001,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 7,
@@ -527,7 +636,6 @@
       },
       "source": "model",
       "thought": "75% MOVE: bulletpunch [MEGA], 21% MOVE: bulletpunch, 1% MOVE: swordsdance",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2508,
       "latency_ms": 588,
@@ -542,7 +650,12 @@
         "MOVE: roost": 0.0,
         "MOVE: roost [MEGA]": 0.0,
         "SWITCH: rotomwash": 0.0
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2508,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 7,
@@ -555,12 +668,17 @@
       },
       "source": "model",
       "thought": "Garchomp Mega (36/185) outspeeds Scizor and Earthquake is super effective on Bug/Steel, so it should KO. Earthquake is the clear choice over Stone Edge (neutral) or Dragon Claw (resisted). Opponent still has Rotom-Wash (38%, Levitate, Hydro Pump, Leftovers) and Kingambit, Clefable, Greninja to come. Scizor might have Bullet Punch priority, which could threaten my low-HP Garchomp. Garchomp can't hit Rotom with Earthquake, so it needs Stone Edge or Dragon Claw for that. Incineroar (28.7%) can Parting Shot later.",
-      "hidden_reasoning": "My Garchomp Mega is at 36/185 HP but much faster, facing a full-health Scizor. Earthquake would hit for double damage against Scizor's Bug/Steel typing, so I'm checking whether that damage with Garchomp's attack stat is enough to knock it out.\n\nCrunching the numbers against Scizor's likely defense range, the STAB and type advantage push Earthquake's damage well above Scizor's HP, so it should score the KO. Stone Edge would only be neutral against Scizor, making Earthquake clearly the better choice, and priority Bullet Punch is a risk I can't avoid anyway so I'll commit to Earthquake.\n\n",
       "note": "",
       "tokens": 5172,
       "latency_ms": 5764,
       "cost_usd": 0.00083231,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 4368,
+      "completion_tokens": 804,
+      "reasoning_tokens": 540,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 7,
@@ -573,7 +691,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -591,7 +708,6 @@
       },
       "source": "model",
       "thought": "40% MOVE: bulletpunch, 31% MOVE: uturn, 17% SWITCH: rotomwash",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2358,
       "latency_ms": 1050,
@@ -602,7 +718,12 @@
         "MOVE: uturn": 0.31,
         "MOVE: roost": 0.05,
         "SWITCH: rotomwash": 0.17
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2358,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 8,
@@ -615,12 +736,17 @@
       },
       "source": "model",
       "thought": "Incineroar (58/202) faces Mega Scizor (100%, Technician, Bullet Punch 60 effective power, -1 Atk from Intimidate). Flare Blitz is 4x super effective and should KO. Scizor's Bullet Punch priority means it may hit first, but Incineroar should survive unless it crits. Remaining opponents: Rotom-Wash (38%, Levitate, Hydro Pump, Leftovers), Kingambit, Clefable, Greninja. Gholdengo and Garchomp are down. Parting Shot is useful later to weaken a physical attacker and switch out Incineroar.",
-      "hidden_reasoning": "Incineroar is at 58/202 HP facing a Mega Scizor with Technician, whose attack is lowered by Intimidate; I'm noting that its Bullet Punch gets boosted to 60 power with Technician and still has priority, making it a real threat at this HP.\n\nOn the flip side, Flare Blitz from Incineroar is 4x effective against Scizor's Bug/Steel typing, so with STAB it should likely one-shot it even factoring in Scizor's bulk as a mega. I'm checking whether Bullet Punch's damage after the Intimidate drop and Incineroar's decent Defense would actually finish Incineroar off, since Bullet Punch isn't super effective against Fire/Dark.\n\n",
       "note": "",
       "tokens": 5617,
       "latency_ms": 8007,
       "cost_usd": 0.000814755,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 4448,
+      "completion_tokens": 1169,
+      "reasoning_tokens": 927,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     }
   ]
 }

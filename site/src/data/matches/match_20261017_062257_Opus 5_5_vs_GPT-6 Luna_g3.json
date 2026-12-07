@@ -4,6 +4,11 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c5",
   "date": "20261017",
+  "status": "rated",
+  "rules_hash": "2242ef916d73a99e8ae697fe891ddf632ce90d73a0c13af96ba21618d0dc3a4d",
+  "tags": [
+    "batch:claude_opus_5_5"
+  ],
   "players": [
     {
       "config_id": "claude_opus_5_5",
@@ -38,6 +43,42 @@
   "turns": 12,
   "duration_seconds": 6254.34,
   "void_reason": null,
+  "seed": "sodium,1766e738afeb773477c672b586a9f792",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,1766e738afeb773477c672b586a9f792\"}",
+    ">player p1 {\"name\":\"Opus 5.5\",\"team\":\"Garchomp||Garchompite|RoughSkin|SwordsDance,Earthquake,DragonClaw,StoneEdge|Jolly|2,32,,,,32||||50|]Dragonite||LumBerry|Multiscale|DragonDance,ExtremeSpeed,Earthquake,FirePunch|Adamant|2,32,,,,32||||50|]Kingambit||BlackGlasses|SupremeOverlord|SwordsDance,KowtowCleave,SuckerPunch,IronHead|Adamant|32,32,,,2,||||50|]Gholdengo||ChoiceScarf|GoodasGold|MakeItRain,ShadowBall,FocusBlast,Trick|Timid|2,,,32,,32|N|||50|]Rotom|RotomWash|SitrusBerry|Levitate|HydroPump,VoltSwitch,WillOWisp,PainSplit|Bold|32,,32,,2,|N|||50|]Annihilape||Leftovers|Defiant|BulkUp,RageFist,DrainPunch,Protect|Careful|32,,2,,32,||||50|\"}",
+    ">player p2 {\"name\":\"GPT-6 Luna\",\"team\":\"Rotom|RotomWash|Leftovers|Levitate|VoltSwitch,HydroPump,WillOWisp,PainSplit|Timid|32,,,18,,16|N|||50|]Gliscor||YacheBerry|HyperCutter|Earthquake,StealthRock,Toxic,Uturn|Impish|32,,22,,12,||||50|]Gholdengo||LifeOrb|GoodasGold|MakeItRain,ShadowBall,NastyPlot,Recover|Timid|2,,,32,,32|N|||50|]Primarina||ChoiceScarf|LiquidVoice|HyperVoice,Moonblast,PsychicNoise,IceBeam|Timid|2,,,32,,32||||50|]Dragonite||Dragoninite|Multiscale|DragonDance,ExtremeSpeed,Earthquake,Roost|Jolly|2,32,,,,32||||50|]Kingambit||BlackGlasses|SupremeOverlord|SwordsDance,KowtowCleave,SuckerPunch,IronHead|Adamant|32,32,,,2,||||50|\"}",
+    ">p1 team 1, 4, 3",
+    ">p2 team 4, 1, 3",
+    ">p1 switch 3",
+    ">p2 move icebeam",
+    ">p1 move ironhead",
+    ">p2 switch 2",
+    ">p1 switch 2",
+    ">p2 move hydropump",
+    ">p1 move trick",
+    ">p2 move hydropump",
+    ">p1 switch 2",
+    ">p1 move kowtowcleave",
+    ">p2 move hydropump",
+    ">p1 move suckerpunch",
+    ">p2 move hydropump",
+    ">p2 switch 2",
+    ">p1 move ironhead",
+    ">p2 move moonblast",
+    ">p1 move suckerpunch",
+    ">p2 switch 3",
+    ">p1 switch 3",
+    ">p2 move nastyplot",
+    ">p1 move earthquake mega",
+    ">p2 move makeitrain",
+    ">p2 switch 3",
+    ">p1 move earthquake",
+    ">p2 move icebeam",
+    ">p1 switch 3",
+    ">p1 move suckerpunch",
+    ">p2 move icebeam"
+  ],
   "log": [
     "|init|battle",
     "|gametype|singles",
@@ -181,6 +222,7 @@
     "|",
     "|win|Claude Opus 5.5"
   ],
+  "reasoning_traces": 19,
   "decisions": [
     {
       "turn": 0,
@@ -193,12 +235,17 @@
       },
       "source": "model",
       "thought": "Lead Scarf Primarina to threaten Garchomp and Dragonite; keep Rotom-Wash for bulky pivots and Kingambit, and Gholdengo for opposing Gholdengo and Annihilape. Watch for Kingambit threatening Gholdengo.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2625,
       "latency_ms": 9386,
       "cost_usd": 0.0006378,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1799,
+      "completion_tokens": 826,
+      "reasoning_tokens": 741,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 0,
@@ -211,12 +258,17 @@
       },
       "source": "model",
       "thought": "Brought Garchomp lead (Mega, SD/EQ), Gholdengo scarf (revenge/Trick walls), Kingambit late cleaner. Watch opp Primarina/Rotom-Wash vs Garchomp; Gliscor walls EQ. Opp Kingambit hit with Focus Blast/EQ.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2805,
       "latency_ms": 333974,
       "cost_usd": 0.00575723,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2651,
+      "completion_tokens": 154,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 1,
@@ -229,12 +281,17 @@
       },
       "source": "model",
       "thought": "Use Scarf Primarina to remove Garchomp with Ice Beam; keep Rotom-Wash for bulky pivots and Kingambit, Gholdengo for opposing Gholdengo and Annihilape. Track which two opponents were brought and their revealed moves/items.",
-      "hidden_reasoning": "**Analyzing Primarina's move choices**\n\nI notice we have a scarf Primarina with Liquid Voice, meaning Hyper Voice can benefit from Water STAB. However, Ice Beam poses a serious threat with a 4x effectiveness against Garchomp. Considering Garchomp's speed range of 109-169 and Primarina's effective speed of 184.5, it will move first nearly every time. With Garchomp's max HP at 215 and Sp. Defense up to 150, Ice Beam should likely be a one-hit KO. So, I’ll go with Ice Beam.",
       "note": "",
       "tokens": 2075,
       "latency_ms": 3052,
       "cost_usd": 0.00032455,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1901,
+      "completion_tokens": 174,
+      "reasoning_tokens": 97,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 1,
@@ -247,12 +304,17 @@
       },
       "source": "model",
       "thought": "Swapped Garchomp out of Primarina (Moonblast likely OHKOs chomp). Kingambit Iron Head should OHKO Primarina. Garchomp still has Mega available; save it for Kingambit/Gholdengo/Rotom targets. Watch Gliscor (EQ immune) and Rotom-W (WoW). Gholdengo scarf for revenge.",
-      "hidden_reasoning": "Moonblast likely OHKOs or near-OHKOs Garchomp given the Fairy/Dragon weakness, even accounting for its decent SpD — I'm estimating around 200+ damage against its 185 HP. Switching to Kingambit makes more sense since Steel resists Fairy and Dark is neutral against Primarina's typing.\n\nChecking Gholdengo as an alternative switch-in, it resists Moonblast too but its damage output with Make It Rain isn't strong enough to be decisive. Kingambit's Iron Head gets STAB-adjacent Steel coverage plus the 2x weakness, likely OHKOing Primarina, while Kingambit itself survives a neutral Moonblast comfortably — so switching to Kingambit and firing Iron Head is the clear play, accepting the risk that they pivot to something like Rotom or Gliscor in response.\n\n",
       "note": "",
       "tokens": 3979,
       "latency_ms": 515404,
       "cost_usd": 0.0152818,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3052,
+      "completion_tokens": 927,
+      "reasoning_tokens": 661,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 2,
@@ -265,12 +327,17 @@
       },
       "source": "model",
       "thought": "Kingambit switched into Primarina’s Ice Beam, taking 16%; Primarina is Choice-locked into Ice Beam, so switch it out. Bring in Rotom-Wash to threaten Kingambit with Hydro Pump or cripple it with Will-O-Wisp. Opponent has also brought Garchomp; third pick remains unknown.",
-      "hidden_reasoning": "**Evaluating battle strategy**\n\nI need to decide whether to switch Rotom. It likely resists steel and is neutral to dark, while Rotom-W has a neutral stance against steel and dark types. Kingambit could use moves like Sucker Punch or Kowtow Cleave. Rotom can effectively use Hydro Pump, so switching seems smart, especially since it's locked into Ice Beam. However, Rotom-W's Hydro Pump can threaten, and using Will-O-Wisp could be risky with Kingambit's Defiant ability. I should update my selection to switch Rotom.",
       "note": "",
       "tokens": 2232,
       "latency_ms": 4066,
       "cost_usd": 0.000368175,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1994,
+      "completion_tokens": 238,
+      "reasoning_tokens": 146,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 2,
@@ -283,12 +350,17 @@
       },
       "source": "model",
       "thought": "Kingambit in vs Primarina (Ice Beam seen, did ~15%). Iron Head should OHKO most Primarina. Garchomp Mega unused; save for Kingambit/Gholdengo/Rotom. Watch Gliscor (EQ immune), Rotom-W (WoW). Gholdengo scarf for revenge. Kingambit late cleaner with Supreme Overlord.",
-      "hidden_reasoning": "I'm calculating Iron Head damage from Kingambit against Primarina, checking if it OHKOes across her Defense range given the STAB and super-effective multipliers — even at high bulk the damage looks lethal.\n\n",
       "note": "",
       "tokens": 3597,
       "latency_ms": 394678,
       "cost_usd": 0.01019416,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3087,
+      "completion_tokens": 510,
+      "reasoning_tokens": 226,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 3,
@@ -301,12 +373,17 @@
       },
       "source": "model",
       "thought": "Kingambit switched into Primarina’s Ice Beam and is at 84%; it has revealed Iron Head. My Rotom-Wash is healthy with Leftovers and moves first. Hydro Pump threatens solid damage; preserve Primarina, still Choice-locked into Ice Beam. Opponent also brought Garchomp; third pick is unknown.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2502,
       "latency_ms": 4309,
       "cost_usd": 0.000425925,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2200,
+      "completion_tokens": 302,
+      "reasoning_tokens": 211,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 3,
@@ -319,12 +396,17 @@
       },
       "source": "model",
       "thought": "Kingambit is at 84% and has seen Primarina's Ice Beam. Rotom-W is likely to Will-O-Wisp, so I'm pivoting to Gholdengo (Good as Gold blocks status). Gholdengo Shadow Ball spam on Rotom; scarf outspeeds Primarina. Keep Kingambit healthy for a late Supreme Overlord sweep (Kowtow ~50% on Rotom). Garchomp is walled by Rotom/Gliscor; it needs to dodge Primarina.",
-      "hidden_reasoning": "I'm working out the matchup between Rotom-Wash and Kingambit, considering Rotom's likely Will-O-Wisp/Hydro Pump/Volt Switch set against Kingambit's Kowtow Cleave, and estimating how much damage that neutral Dark-type hit would do to Rotom's bulk.\n\nSwitching to Gholdengo seems appealing since it's immune to status like Will-O-Wisp and can threaten back with Shadow Ball, though a scarf set would lock it into that move. I'm weighing whether Kowtow Cleave now is the better play versus pivoting to Gholdengo to safely absorb whatever Rotom throws and retaliate, while also considering how Garchomp and Primarina factor into the broader matchup.\n\n",
       "note": "",
       "tokens": 4346,
       "latency_ms": 395489,
       "cost_usd": 0.01661278,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3421,
+      "completion_tokens": 925,
+      "reasoning_tokens": 711,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 4,
@@ -337,12 +419,17 @@
       },
       "source": "model",
       "thought": "Opponent brought Garchomp, Kingambit, and Gholdengo. Kingambit revealed Iron Head and is at 84%; opposing Gholdengo is at 43% after Rotom’s Hydro Pump. Rotom is healthy with Leftovers. Hydro Pump threatens Gholdengo and punishes a Garchomp switch; preserve Scarf Primarina for Garchomp.",
-      "hidden_reasoning": "**Evaluating attack options**\n\nI need to decide between using Hydro Pump or Volt Switch against Gholdengo. Hydro Pump already did some damage, but would Volt Switch finish it off? Since Hydro Pump faced resistance, it might be better. I estimate Hydro Pump has a good chance to knock out Gholdengo given its previous damage. But there's a concern about accuracy. If the opponent switches to Garchomp or Kingambit, Hydro Pump would hit Garchomp super-effectively. So, maybe Hydro Pump is the safer choice!**Considering opponent's moves**\n\nI need to be cautious about my next move. There's a risk that Gholdengo could attack before I do, and they might use Hydro Pump. I need to remember that I've already seen Gholdengo's moves and what items they could be holding, like a Choice Scarf. It's important for me to keep track of these details so I can make the best decision. I don’t want to underestimate their speed!",
       "note": "",
       "tokens": 2658,
       "latency_ms": 5876,
       "cost_usd": 0.000476175,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2274,
+      "completion_tokens": 384,
+      "reasoning_tokens": 284,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 4,
@@ -355,12 +442,17 @@
       },
       "source": "model",
       "thought": "Tricking scarf onto Rotom-W to cripple it and gain Leftovers. Track which move Rotom gets locked into and exploit it. Primarina has Ice Beam; keep Garchomp away from it, Kingambit Iron Head handles it. 4th opponent mon unknown (gliscor/gholdengo/dragonite/kingambit). Save Kingambit for a late Supreme Overlord sweep. Mega shown as unavailable.",
-      "hidden_reasoning": "Gholdengo's speed with the scarf should let us outspeed most threats here. I'm checking whether Garchomp's mega is actually available or if that's a red herring, and considering using Trick to cripple Rotom-Wash by locking it into a move.\n\nIf Shadow Ball doesn't secure the KO, we'd likely eat a Hydro Pump and die, so trading scarf for leftovers while locking Rotom into Hydro Pump seems like decent value even if Gholdengo falls. I'm also weighing switching to Kingambit or Garchomp instead, since neither takes huge damage from Hydro Pump, but Trick now still seems like the stronger long-term play since it cripples Rotom regardless of the immediate trade.\n\n",
       "note": "",
       "tokens": 5006,
       "latency_ms": 575846,
       "cost_usd": 0.0213923,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3592,
+      "completion_tokens": 1414,
+      "reasoning_tokens": 881,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 4,
@@ -373,12 +465,17 @@
       },
       "source": "model",
       "thought": "Rotom-W now has Choice Scarf and is locked into Hydro Pump, so it will likely switch out. Kingambit (Supreme Overlord +1 from the fainted Gholdengo) hits Rotom with Kowtow Cleave (~80%) and Primarina with Iron Head. Save Garchomp for the unknown 4th mon (Dragon Claw for Dragonite, careful of Gliscor). Mega shows as unavailable.",
-      "hidden_reasoning": "Trick swapped items so Rotom ended up with the scarf and Gholdengo with leftovers, meaning Rotom is now locked into Hydro Pump after using it. Hydro Pump against Garchomp isn't very effective since Dragon resists Water.\n\nNeither Ground nor Kingambit take bonus damage from Water, and Rotom's Hydro Pump only hit Gholdengo for about 93 (neutral damage). I'm running the numbers on Kingambit's Kowtow Cleave against Rotom with its Overlord and Black Glasses boosts, estimating roughly 80% damage, which looks stronger than anything Garchomp can do here since it can't touch Rotom with Earthquake and its other options deal less. That makes Kingambit the better pick to bring in, though I need to account for Primarina potentially switching in and hitting it with a neutral Moonblast.\n\n",
       "note": "",
       "tokens": 4348,
       "latency_ms": 334126,
       "cost_usd": 0.01721887,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3416,
+      "completion_tokens": 932,
+      "reasoning_tokens": 748,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 5,
@@ -391,12 +488,17 @@
       },
       "source": "model",
       "thought": "Rotom is Choice-locked into Hydro Pump after Gholdengo’s Trick, but is healthy and threatens Kingambit; use it while Kingambit is in. Kingambit is at 84% and has revealed Iron Head; Supreme Overlord is active. Opponent’s Gholdengo is fainted; Garchomp remains at full HP. Preserve Primarina for Garchomp.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2697,
       "latency_ms": 4946,
       "cost_usd": 0.0004503,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2395,
+      "completion_tokens": 302,
+      "reasoning_tokens": 198,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 5,
@@ -409,12 +511,17 @@
       },
       "source": "model",
       "thought": "Rotom-W has Choice Scarf and is locked into Hydro Pump, which does ~95 damage to Kingambit. Kowtow Cleave (SO +1) does about 70% to Rotom; if Rotom stays, finish it with Sucker Punch. Primarina has Ice Beam; Iron Head it. The 4th opponent is unknown. Garchomp is a full-HP backup: Dragon Claw for Dragonite, beware Gliscor. Mega is unavailable.",
-      "hidden_reasoning": "Rotom's scarf-locked Hydro Pump hits Kingambit neutrally, dealing around 95 damage given its 107 SpD and 175 HP, leaving it vulnerable to a second hit of similar magnitude.\n\nKowtow Cleave boosted by Sword of Ruin and black glasses should chunk Rotom to roughly 73% of its HP, enough to KO in two hits, while Sucker Punch offers a priority finisher but risks whiffing if Rotom switches out of its lock. Overall Kowtow Cleave feels like the safer line since Kingambit can tank Rotom's Hydro Pump and clean up with Sucker Punch next turn.\n\n",
       "note": "",
       "tokens": 4597,
       "latency_ms": 456378,
       "cost_usd": 0.01654273,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3748,
+      "completion_tokens": 849,
+      "reasoning_tokens": 475,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 6,
@@ -427,12 +534,17 @@
       },
       "source": "model",
       "thought": "Rotom is at 54 HP and Choice-locked into Hydro Pump; Kingambit is at 84% with Iron Head and Kowtow Cleave. Opposing Gholdengo is fainted; Garchomp remains at full. Rotom outspeeds, so keep pressuring Kingambit with Hydro Pump and preserve Primarina for Garchomp.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2891,
       "latency_ms": 5831,
       "cost_usd": 0.0005218,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2463,
+      "completion_tokens": 428,
+      "reasoning_tokens": 331,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 6,
@@ -445,12 +557,17 @@
       },
       "source": "model",
       "thought": "Rotom-W has Choice Scarf, is locked into Hydro Pump and is at 34%; Sucker Punch should KO it before it moves. Primarina has Ice Beam; use Iron Head on it, since Kowtow is resisted. The 4th opponent is unknown (Gliscor, Gholdengo, Dragonite or Kingambit). Garchomp is a full-HP backup: Dragon Claw for Dragonite, beware Gliscor. Mega is unavailable.",
-      "hidden_reasoning": "Rotom is locked into Hydro Pump at 34% HP with a Scarf, so Sucker Punch should get the jump and likely KO it given the damage math. The risk is Rotom switching out before Sucker Punch connects, but Kowtow would still threaten the incoming switch, and if Rotom stays in, Kingambit survives the Hydro Pump easily at 175 HP.\n\n",
       "note": "",
       "tokens": 4628,
       "latency_ms": 274718,
       "cost_usd": 0.01559185,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3848,
+      "completion_tokens": 780,
+      "reasoning_tokens": 452,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 6,
@@ -463,12 +580,17 @@
       },
       "source": "model",
       "thought": "Rotom is fainted; opposing Gholdengo is down. Kingambit is at 84% with Iron Head, Kowtow Cleave, and Sucker Punch; Supreme Overlord activated. Bring Primarina in: it resists Dark and can pressure Kingambit with Moonblast. Garchomp remains at full, so preserve Primarina if possible.",
-      "hidden_reasoning": "**Analyzing Pokémon matchup**\n\nI need to consider Primarina as a good choice since it resists dark, while fairy moves threaten Kingambit. However, Kingambit's Sucker Punch can still do damage, and Primarina is likely faster because it has a Scarf. Moonblast could potentially KO Kingambit, but I’m not certain of the odds. Hyper Voice might also be effective, but it’s neutral damage. Gholdengo is at risk from Kingambit, which complicates the situation further. Switching to Primarina seems like a solid plan for the matchup!**Evaluating Primarina's moves**\n\nPrimarina’s Liquid Voice causes Hyper Voice to be a water-type move with STAB, making it effectively 90 power. Steel resists water, which keeps it neutral against Kingambit while dark moves are neutral. However, Moonblast, with a slightly higher STAB power of 142 compared to Hyper Voice's 135, might do better overall. Kingambit’s Sucker Punch is super effective, but since it's dark and fairy resists dark, it ends up being neutral. Since Kingambit fainted once, now is a good time to bring in Primarina!",
       "note": "",
       "tokens": 2834,
       "latency_ms": 6620,
       "cost_usd": 0.00051805,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2397,
+      "completion_tokens": 437,
+      "reasoning_tokens": 340,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 7,
@@ -481,12 +603,17 @@
       },
       "source": "model",
       "thought": "Rotom and opposing Gholdengo are down. Kingambit is at 84% with Iron Head, Kowtow Cleave, and Sucker Punch; Primarina resists its Dark moves. Use Moonblast to pressure Kingambit and hit a possible Garchomp switch super effectively. Preserve Primarina if possible for Garchomp; own Gholdengo is healthy with Life Orb.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2985,
       "latency_ms": 5785,
       "cost_usd": 0.0005133,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2611,
+      "completion_tokens": 374,
+      "reasoning_tokens": 272,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 7,
@@ -499,12 +626,17 @@
       },
       "source": "model",
       "thought": "Primarina has Ice Beam and probably Moonblast or a Water move (~85 damage to Kingambit). Iron Head is neutral and should do ~70% with SO +1; hit it twice. The opponent's last mon is unknown (Gliscor, Gholdengo, Dragonite or Kingambit). Garchomp is a full-HP backup: Dragon Claw for Dragonite, Earthquake for Gholdengo or Kingambit, Stone Edge or Swords Dance vs Gliscor. Mega is unavailable.",
-      "hidden_reasoning": "I'm working through Kingambit vs Primarina's matchup, checking that Iron Head is neutral against Fairy-types since Steel's resistance from Water cancels out, while Kowtow Clean gets resisted by Fairy. Primarina probably has Moonblast as a neutral option against Kingambit.\n\nRunning the damage math, Iron Head deals roughly 70% to Primarina while its Moonblast or Hydro Pump takes Kingambit down about 40% per hit, so it comes down to speed order and whether I should Swords Dance first or just attack twice — either path trades similarly, but Swords Dance sets up more power for whatever comes after. I'll go with Iron Head as the safer, more immediate choice.\n\n",
       "note": "",
       "tokens": 5190,
       "latency_ms": 509729,
       "cost_usd": 0.01596991,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3886,
+      "completion_tokens": 1304,
+      "reasoning_tokens": 864,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 8,
@@ -517,12 +649,17 @@
       },
       "source": "model",
       "thought": "Rotom and opposing Gholdengo are down. Kingambit is at 38% and has Iron Head, Kowtow Cleave, and Sucker Punch; Primarina is at 19% and likely dies to Sucker Punch. Switch to full-health Gholdengo to make Sucker Punch fail. Garchomp remains at full.",
-      "hidden_reasoning": "**Analyzing battle strategy**\n\nI need to make a decision. Primarina is locked into Moonblast and can't switch, so we're legal only for that move. Kingambit is at 38%, and Moonblast did 46% earlier, which means it could likely finish off the opponent. If we attack, the opposing Kingambit could use Sucker Punch, which is super effective against Gholdengo but resisted by Primarina. With Gholdengo switched in, Sucker Punch could hit hard, but Iron Head is resisted. I wonder if there’s a better move here!**Evaluating move strategy**\n\nOkay, Kingambit is at 38%, and I'm wondering if Gholdengo can use Make It Rain to potentially finish it off. Steel STAB against Dark/Steel would normally be resisted, so I'm not sure that would work. Shadow Ball is neutral, but Dark resists Ghost, which isn't ideal. If I use Nasty Plot or Recover, that might set me up better. I could switch Gholdengo to avoid Sucker Punch damage. It seems like Moonblast is my best move here!**Assessing Gholdengo's survival**\n\nI need to consider whether Gholdengo can survive a Kowtow Cleave hit. Given its full health and 115 defense, the Dark-type attack is super effective, and it's boosted, which could deal about 60-70% damage. That sounds risky! There's a chance it could survive, but I’m wondering if it can take that hit and then finish off the opponent afterward. I really have to think about the best move here!",
       "note": "",
       "tokens": 3531,
       "latency_ms": 10677,
       "cost_usd": 0.000810675,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2546,
+      "completion_tokens": 985,
+      "reasoning_tokens": 891,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 8,
@@ -535,12 +672,17 @@
       },
       "source": "model",
       "thought": "Sucker Punch this turn should KO Primarina (19%) before it moves; its Moonblast did 96, more than Kingambit's 79 HP. The opponent's last mon is unknown (Gliscor, Gholdengo, Dragonite or Kingambit). Garchomp is a full-HP backup: Dragon Claw for Dragonite, Earthquake for Gholdengo or Kingambit, Swords Dance or Stone Edge vs Gliscor. Kingambit's Sucker Punch PP is low (7). Mega is unavailable.",
-      "hidden_reasoning": "Primarina is at 19% HP but faster, and another Moonblast would knock out Kingambit at 79 HP. I'm checking whether Kingambit's priority Sucker Punch or other resisted moves could threaten Primarina before it gets that KO.\n\nSucker Punch effective damage comes out around 42% of Primarina's remaining health, easily enough to KO it at 19% unless it switches out or uses something like Calm Mind instead of attacking. I'll go with Sucker Punch as the safest play.\n\n",
       "note": "",
       "tokens": 4690,
       "latency_ms": 455660,
       "cost_usd": 0.01557348,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 4004,
+      "completion_tokens": 686,
+      "reasoning_tokens": 344,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 9,
@@ -553,12 +695,17 @@
       },
       "source": "model",
       "thought": "Rotom and opposing Gholdengo are down. Kingambit is at 38%; Primarina is at 19%. Gholdengo is healthy and faster, but Sucker Punch threatens it if it attacks. Nasty Plot avoids Sucker Punch; then boosted Shadow Ball may finish Kingambit. Garchomp remains at full.",
-      "hidden_reasoning": "**Analyzing Pokémon battle strategies**\n\nI’m considering strategy involving Kingambit and Gholdengo. Kingambit has a 38% health, and I'm weighing moves like make it rain and Shadow Ball. I think Gholdengo's Shadow Ball may do around 20-30% damage, but I'm weighing how Dark moves like Sucker Punch can hit Gholdengo super effectively. It's interesting to note Kingambit’s Supreme Overlord boosting, and I’m cautious about low HP situations. I could switch to Primarina, but Iron Head poses a risk. It's a complex calculation!**Evaluating battle moves**\n\nI'm analyzing a matchup between Gholdengo and Kingambit. Gholdengo is faster, but I’m unsure if Shadow Ball will do enough damage. Kingambit is at 38% health and took 46% from a prior Moonblast. It seems like Shadow Ball might do about 20% damage, especially since it's resisted. But I'm considering if I can use Nasty Plot to bait Kingambit’s Sucker Punch, which could fail. If I can pull that off, I might stand a chance to take him down eventually!**Considering attack strategies**\n\nI’m weighing the options for Kingambit here. If he uses Kowtow or Iron Head, Gholdengo can resist the Steel-type move, maybe even being immune. However, I have to factor in that Dark is super effective against Gholdengo. If Kingambit is predicting my attack, he might use Sucker Punch, which complicates things. Using Nasty Plot could be safe from Sucker Punch, but I still need to watch out for regular attacks. It's a tricky situation!",
       "note": "",
       "tokens": 3309,
       "latency_ms": 9548,
       "cost_usd": 0.000650925,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2676,
+      "completion_tokens": 633,
+      "reasoning_tokens": 542,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 9,
@@ -571,12 +718,17 @@
       },
       "source": "model",
       "thought": "Opponent's last two: Gholdengo (100%) and Primarina (19%, Ice Beam/Moonblast). Garchomp outspeeds both; Earthquake KOs or nearly KOs Gholdengo and finishes Primarina (Dragon Claw is useless on Fairy). Keep Kingambit (79 HP, weak to Focus Blast) for Sucker Punch on Primarina. Rotom had the Scarf, so Gholdengo is probably not scarfed. Kingambit's Sucker Punch PP is 6.",
-      "hidden_reasoning": "Gholdengo switched in and survived Sucker Punch, now outspeeding my Kingambit at 79 HP. Its Make It Rain and Shadow Ball would be resisted, but Focus Blast hits for 4x effective damage if it has that move, and Nasty Plot is also a concern.\n\nChecking the math, Kowtow Cleave or even my own Sucker Punch likely KOs Gholdengo depending on its defensive spread, but a Nasty Plot means Sucker Punch would whiff. I'm also weighing switching to Garchomp, who outspeeds Gholdengo and can OHKO with Earthquake regardless of its bulk.\n\nThe safer play might actually be switching to Garchomp, keeping Kingambit's Sucker Punch available for Primarina. But I need to consider what Gholdengo does to Garchomp on the switch-in - if it's scarfed, it could outspeed and potentially chip or even threaten a KO with a boosted Make It Rain, though item clause likely rules that out.\n\nWeighing the opponent's likely moves with Kingambit, Sucker Punch covers both Focus Blast and Make It Rain, but fails against Nasty Plot. Switching to Garchomp seems like the more robust choice since it handles Focus Blast fine and can follow up with Earthquake, while keeping Kingambit alive for Primarina later.\n\n",
       "note": "",
       "tokens": 6153,
       "latency_ms": 515696,
       "cost_usd": 0.02913646,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 4130,
+      "completion_tokens": 2023,
+      "reasoning_tokens": 1518,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 10,
@@ -589,12 +741,17 @@
       },
       "source": "model",
       "thought": "Rotom and opposing Gholdengo are down. Gholdengo is full HP at +2 with Life Orb; Garchomp is full and may outspeed, but boosted Make It Rain should KO if it lands. Primarina is at 19%; Kingambit is at 38% with Iron Head, Kowtow Cleave, and Sucker Punch.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 3238,
       "latency_ms": 6976,
       "cost_usd": 0.0006158,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2675,
+      "completion_tokens": 563,
+      "reasoning_tokens": 466,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 10,
@@ -607,12 +764,17 @@
       },
       "source": "model",
       "thought": "Mega Garchomp's speed is about 159 and still outspeeds Gholdengo (max 149). Mega Earthquake should KO Gholdengo (+2 SpA, Nasty Plot). Then Earthquake finishes Primarina (19%, Ice Beam/Moonblast); Garchomp outspeeds it too. Keep Kingambit (79 HP) as a backup with Sucker Punch (6 PP).",
-      "hidden_reasoning": "I'm checking whether Mega Garchomp still outspeeds Gholdengo despite the speed drop to 92 base, then calculating its boosted Attack stat and how hard an Earthquake would hit Gholdengo's defense.\n\nRunning the Earthquake damage math against Gholdengo's likely bulk, it looks like a solid KO range even against max defensive investment, confirming Mega Garchomp hits noticeably harder than its non-Mega form here.\n\n",
       "note": "",
       "tokens": 5145,
       "latency_ms": 575773,
       "cost_usd": 0.01586364,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 4419,
+      "completion_tokens": 726,
+      "reasoning_tokens": 377,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 10,
@@ -625,7 +787,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -643,12 +804,17 @@
       },
       "source": "model",
       "thought": "Rotom-Wash and Gholdengo are down. Primarina is at 19%; Kingambit is at 38%, with Iron Head, Kowtow Cleave, and Sucker Punch revealed. Mega Garchomp is full and has revealed Earthquake. Ice Beam is the best chance to KO Garchomp before it attacks.",
-      "hidden_reasoning": "**Evaluating attack options**\n\nI need to decide between Ice Beam from Primarina and Mega Garchomp. Ice Beam is super effective at 4x damage, so it's likely to take Garchomp out. Primarina has a high SpA of 178, with a base power of 90. Garchomp's special defense might max out at around 161, and its HP could be about 215. I should calculate damage output to see if Ice Beam guarantees a KO. \n\nI'm leaning toward Ice Beam being the best choice even though it locks me in.**Clarifying item interactions**\n\nI'm trying to figure out the situation with the Choice Scarf and Primarina. It initially used Ice Beam and then Moonblast, which makes it odd that it appears to have the Scarf now—maybe it got it from a Trick? So, Rotom used Trick to give it the Scarf, while opposing Gholdengo received Leftovers, not Primarina. \n\nPrimarina could have had the Scarf from the start, but after switching out, it shouldn't be locked anymore. Now it can choose Ice Beam again. I'll need to take notes on this scenario for clarity.",
       "note": "",
       "tokens": 3203,
       "latency_ms": 6949,
       "cost_usd": 0.000591925,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2692,
+      "completion_tokens": 511,
+      "reasoning_tokens": 420,
+      "finish_reason": "stop",
+      "upstream": "OpenAI"
     },
     {
       "turn": 11,
@@ -661,12 +827,17 @@
       },
       "source": "model",
       "thought": "Last turn: Earthquake from full-HP Mega Garchomp, which outspeeds Primarina (19%), should win the game. Primarina has Ice Beam and Moonblast. Kingambit (79 HP, Sucker Punch 6 PP) is the backup if something goes wrong.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 4430,
       "latency_ms": 576545,
       "cost_usd": 0.01034587,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 4301,
+      "completion_tokens": 129,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     },
     {
       "turn": 11,
@@ -679,7 +850,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -697,7 +867,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -715,12 +884,17 @@
       },
       "source": "model",
       "thought": "Final turn: Primarina is at 19% and faster than Kingambit, and its Moonblast KOs Kingambit (79 HP). Sucker Punch (about 23% damage through the resist, with priority) should KO it. If Sucker Punch fails because Primarina used a status move, go for Iron Head next turn.",
-      "hidden_reasoning": "Primarina at 19% HP but faster, Kingambit at 79 HP. Moonblast already dealt 96 damage earlier, so another Moonblast should KO Kingambit before Iron Head connects. Sucker Punch is the real risk though, since its priority could get around Primarina's speed advantage.\n\n",
       "note": "",
       "tokens": 4900,
       "latency_ms": 333634,
       "cost_usd": 0.0160875,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 4272,
+      "completion_tokens": 628,
+      "reasoning_tokens": 334,
+      "finish_reason": "stop",
+      "upstream": "Anthropic"
     }
   ]
 }

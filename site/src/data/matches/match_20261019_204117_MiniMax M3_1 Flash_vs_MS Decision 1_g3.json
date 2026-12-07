@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c5",
   "date": "20261019",
+  "status": "rated",
+  "rules_hash": "2242ef916d73a99e8ae697fe891ddf632ce90d73a0c13af96ba21618d0dc3a4d",
+  "tags": [],
   "players": [
     {
       "config_id": "minimax_m3_1_flash",
@@ -38,6 +41,40 @@
   "turns": 11,
   "duration_seconds": 40.02,
   "void_reason": null,
+  "seed": "sodium,442da9b665dff9bc8aa937d3abd9184a",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,442da9b665dff9bc8aa937d3abd9184a\"}",
+    ">player p1 {\"name\":\"MiniMax M3.1 Flash\",\"team\":\"Gholdengo||LifeOrb|GoodasGold|NastyPlot,ShadowBall,FocusBlast,MakeItRain|Timid|,,2,32,,32|N|||50|]Kingambit||Leftovers|Defiant|SwordsDance,IronHead,KowtowCleave,SuckerPunch|Jolly|,32,2,,,32||||50|]Corviknight||SharpBeak|Pressure|BraveBird,IronHead,Roost,Uturn|Bold|32,,4,,30,||||50|]Toxapex||BigRoot|Regenerator|ToxicSpikes,Toxic,Recover,Haze|Bold|32,,,,32,2||||50|]Scovillain||Scovillainite|Chlorophyll|FireBlast,EnergyBall,SpicyExtract,WillOWisp|Jolly|,32,2,,,32||||50|]Rotom|RotomWash|ChoiceScarf|Levitate|Thunderbolt,HydroPump,WillOWisp,VoltSwitch|Timid|,,2,32,,32|N|||50|\"}",
+    ">player p2 {\"name\":\"MS Decision 1\",\"team\":\"Garchomp||LifeOrb|RoughSkin|Earthquake,SwordsDance,StealthRock,DracoMeteor|Adamant|,32,,,2,32||||50|]Dragapult||ChoiceScarf|Infiltrator|Hex,ShadowBall,Uturn,SuckerPunch|Jolly|,32,,,2,32||||50|]Gholdengo||Gengarite|GoodasGold|ShadowBall,FlashCannon,FocusBlast,Hex|Modest|32,,32,,2,|N|||50|]Tyranitar||SmoothRock|SandStream|Earthquake,StoneEdge,Sandstorm,KnockOff|Adamant|,32,,,2,32||||50|]Greninja||Greninjite|Protean|HydroPump,FlipTurn,Uturn,NightSlash|Jolly|,,,32,2,32||||50|]Lucario||Lucarionite|InnerFocus|SwordsDance,CloseCombat,Earthquake,FocusBlast|Adamant|,32,,,2,32||||50|\"}",
+    ">p1 team 1, 3, 2",
+    ">p2 team 1, 4, 2",
+    ">p1 move shadowball",
+    ">p2 move earthquake",
+    ">p1 switch 2",
+    ">p1 move ironhead",
+    ">p2 move earthquake",
+    ">p1 move ironhead",
+    ">p2 move stealthrock",
+    ">p1 move bravebird",
+    ">p2 switch 2",
+    ">p1 move ironhead",
+    ">p2 move stoneedge",
+    ">p1 move ironhead",
+    ">p2 move stoneedge",
+    ">p1 switch 3",
+    ">p1 move ironhead",
+    ">p2 move earthquake",
+    ">p2 switch 3",
+    ">p1 move suckerpunch",
+    ">p2 move suckerpunch",
+    ">p1 move suckerpunch",
+    ">p2 move suckerpunch",
+    ">p1 move kowtowcleave",
+    ">p2 move suckerpunch",
+    ">p2 switch 2",
+    ">p1 move kowtowcleave",
+    ">p2 move earthquake"
+  ],
   "log": [
     "|init|battle",
     "|gametype|singles",
@@ -194,6 +231,7 @@
     "|",
     "|win|Microsoft-Decision-1"
   ],
+  "reasoning_traces": 13,
   "decisions": [
     {
       "turn": 0,
@@ -206,12 +244,17 @@
       },
       "source": "model",
       "thought": "Lead Gholdengo for pressure and possible Mega Evolution, with Corviknight and Kingambit as durable Steel-backed backups. Expect fast Dragon moves, especially Dragapult; Corviknight handles it best, while Kingambit threatens physical attackers after setup.",
-      "hidden_reasoning": "We need choose lead/order. Need infer meta. Gholdengo lead, Corviknight second, Kingambit third perhaps. Gholdengo immune? Their gholdengo mirror. Scovillain mega could be strong but opponent unknown. Need pick 3. Rotom wash scarfed threatens grass and can pivot, but Gholdengo sturdy. Lead Gholdengo likely. Back Corviknight, Kingambit. Mega means Gholdengo can mega. Maybe lead Scovillain to intimidate? No. Gholdengo is strongest special but mirror. Corviknight handles dragons via Brave Bird, Kingambit steel. Need notes under 60. Exact.",
       "note": "",
       "tokens": 2199,
       "latency_ms": 2657,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1983,
+      "completion_tokens": 216,
+      "reasoning_tokens": 138,
+      "finish_reason": "stop",
+      "upstream": "Minimax"
     },
     {
       "turn": 0,
@@ -224,12 +267,16 @@
       },
       "source": "model",
       "thought": "Lead: 60% BRING: garchomp, 20% BRING: tyranitar, 13% BRING: dragapult\nPick 2: 65% BRING: tyranitar, 24% BRING: dragapult, 5% BRING: lucario\nPick 3: 78% BRING: dragapult, 12% BRING: gholdengo, 6% BRING: lucario",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 5473,
       "latency_ms": 2671,
       "cost_usd": 0.000229866,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 5473,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -242,7 +289,6 @@
       },
       "source": "model",
       "thought": "66% MOVE: earthquake, 17% MOVE: stealthrock, 6% MOVE: dracometeor",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1845,
       "latency_ms": 622,
@@ -254,7 +300,12 @@
         "MOVE: swordsdance": 0.04800742700066,
         "SWITCH: dragapult": 0.037388221741357315,
         "SWITCH: tyranitar": 0.022677102798267675
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1845,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -267,12 +318,17 @@
       },
       "source": "model",
       "thought": "Lead Gholdengo and pressure Garchomp with Shadow Ball, which exploits its weak Ghost defenses. Preserve Nasty Plot against likely physical threats such as Tyranitar or Lucario; Mega Evolution is unavailable. Watch for Garchomp’s speed and Dragon moves, and keep Corviknight as the anti-Dragon switch.",
-      "hidden_reasoning": "We need choose. Gholdengo vs Garchomp. Nasty plot likely strong but garchomp possibly scarf, unknown moves. Could focusblast 70. Shadowball super effective 2x, safe. Maybe setup as likely Garchomp physical. Makeitrain bad. Shadowball immediate. Need infer speed. We should perhaps switch Corviknight to scout and resist physical, but opponent Garchomp could kill? Gholdengo pressure. Shadowball likely. Life orb 80 BP against def, Garchomp spdef weak, can 2HKO perhaps. Use shadowball.",
       "note": "",
       "tokens": 2291,
       "latency_ms": 3120,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2085,
+      "completion_tokens": 206,
+      "reasoning_tokens": 123,
+      "finish_reason": "stop",
+      "upstream": "Minimax"
     },
     {
       "turn": 1,
@@ -285,12 +341,17 @@
       },
       "source": "model",
       "thought": "Gholdengo is fainted, so bring Corviknight against Garchomp: Flying avoids Earthquake, resists Dragon, and can pressure it with Brave Bird or Iron Head. Save Kingambit for later setup or a physical attacker. Watch for Dragapult’s speed and the opponent’s Sand Stream.",
-      "hidden_reasoning": "We need choose switch. Need strategic. Garchomp active, our dead Ghold. Corviknight can handle dragon, but Garchomp EQ super effective? Corviknight flying immune ground, and dragon resisted. Kingambit steel, EQ neutral but physical. Bring corviknight likely. Notes.",
       "note": "",
       "tokens": 2165,
       "latency_ms": 2312,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2022,
+      "completion_tokens": 143,
+      "reasoning_tokens": 64,
+      "finish_reason": "stop",
+      "upstream": "Minimax"
     },
     {
       "turn": 2,
@@ -303,7 +364,6 @@
       },
       "source": "model",
       "thought": "67% MOVE: earthquake, 13% MOVE: stealthrock, 8% MOVE: swordsdance",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2033,
       "latency_ms": 515,
@@ -315,7 +375,12 @@
         "MOVE: swordsdance": 0.07980023901559587,
         "SWITCH: dragapult": 0.04840129161535519,
         "SWITCH: tyranitar": 0.04271398993164471
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2033,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -328,12 +393,17 @@
       },
       "source": "model",
       "thought": "Corviknight can safely pressure Garchomp with Iron Head, dealing solid neutral damage and potentially flinching. Avoid Brave Bird’s heavy recoil against Rock/Ground. If Garchomp switches, U-turn can pivot; preserve Kingambit for setup and late-game threats.",
-      "hidden_reasoning": "We need act. Garchomp faster, Corviknight frail. Iron head likely best, 2HKO? BP80 steel neutral against dragon ground? Steel neutral ground, dragon steel resisted, BP80. Brave bird huge but Garchomp rock/ground 4x, likely 2HKO and recoil. Ironhead. Could switch Kingambit, but EQ dangerous and it threatens. Iron Head can perhaps 2HKO. Pick ironhead, flinch. Notes under 60.",
       "note": "",
       "tokens": 2386,
       "latency_ms": 2538,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2209,
+      "completion_tokens": 177,
+      "reasoning_tokens": 104,
+      "finish_reason": "stop",
+      "upstream": "Minimax"
     },
     {
       "turn": 3,
@@ -346,7 +416,6 @@
       },
       "source": "model",
       "thought": "26% MOVE: stealthrock, 23% MOVE: swordsdance, 21% SWITCH: tyranitar",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2112,
       "latency_ms": 553,
@@ -358,7 +427,12 @@
         "MOVE: swordsdance": 0.23233762974209424,
         "SWITCH: dragapult": 0.18094472798009711,
         "SWITCH: tyranitar": 0.2050372386012447
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2112,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -371,12 +445,17 @@
       },
       "source": "model",
       "thought": "Garchomp is at 65% and only Earthquake is revealed. Corviknight is safely immune to it, while Iron Head offers better accuracy, flinch chance, and no recoil. Avoid bringing Kingambit into a possible Sand Stream; continue attacking and preserve Gholdengo’s return. If Garchomp switches, consider U-turn for a pivot.",
-      "hidden_reasoning": "We need choose. Ironhead likely 2HKO from 65? Corvik Atk96, sharp beak only flying. Ironhead neutral steel vs dragon ground, likely ~100-120, Garch 65 HP ~139. Could take two. Need avoid EQ immunity anyway. Ironhead flinch and no recoil, Rough Skin. Brave bird perhaps huge and 33% recoil, could OHKO? Corvik Atk 96, brave 120 STAB sharp 1.2 effective rock/ground 2x? Flying vs Ground neutral, Dragon neutral, no. damage maybe 150-180, not OHKO. Ironhead twice. Switch Kingambit risks EQ. Stay.",
       "note": "",
       "tokens": 2535,
       "latency_ms": 3533,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2301,
+      "completion_tokens": 234,
+      "reasoning_tokens": 144,
+      "finish_reason": "stop",
+      "upstream": "Minimax"
     },
     {
       "turn": 4,
@@ -389,7 +468,6 @@
       },
       "source": "model",
       "thought": "35% SWITCH: tyranitar, 31% MOVE: swordsdance, 21% SWITCH: dragapult",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2182,
       "latency_ms": 500,
@@ -401,7 +479,12 @@
         "MOVE: swordsdance": 0.30561247726737306,
         "SWITCH: dragapult": 0.2100441790906152,
         "SWITCH: tyranitar": 0.3463043058534444
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2182,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -414,12 +497,17 @@
       },
       "source": "model",
       "thought": "Garchomp is at 42% and faster, so avoid stalling. Brave Bird with Sharp Beak is strongly effective and likely finishes it, with manageable recoil. If it survives, reconsider; if Garchomp switches, U-turn can pivot. Preserve Kingambit and Gholdengo for the two remaining opponents.",
-      "hidden_reasoning": "We need decide. Iron head likely KO at 42 depending calc. Corvik at 155, Garchomp 42% (~90 hp). Iron head neutral from 96 atk to defense perhaps 130: 58-70, 2 hits. Brave bird flying vs dragon ground 2x, 96*120*1.2 STAB*1.5 item = 207 damage huge, recoil 67, Corvik left 88. Could KO. But Life Orb. Brave bird likely KO Garchomp, preserve others, despite recoil. Sharp beak. Do it.",
       "note": "",
       "tokens": 2606,
       "latency_ms": 3368,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2400,
+      "completion_tokens": 206,
+      "reasoning_tokens": 123,
+      "finish_reason": "stop",
+      "upstream": "Minimax"
     },
     {
       "turn": 5,
@@ -432,7 +520,6 @@
       },
       "source": "model",
       "thought": "41% MOVE: stoneedge, 32% SWITCH: dragapult, 9% MOVE: knockoff",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2261,
       "latency_ms": 1116,
@@ -444,7 +531,12 @@
         "MOVE: stoneedge": 0.41424332569720684,
         "SWITCH: dragapult": 0.3226130264350877,
         "SWITCH: garchomp": 0.06352627147802806
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2261,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -457,12 +549,17 @@
       },
       "source": "model",
       "thought": "Tyranitar is at 82% and likely outspeeds Corviknight, so avoid a resisted attack that could allow Stealth Rock. Iron Head is super effective, has no recoil, and can flinch. Keep Kingambit available for the incoming Dragapult/Gholdengo/Greninja/Lucario; Corviknight is safe from Garchomp’s Earthquake and has Iron Head coverage.",
-      "hidden_reasoning": "We need choose. Iron head. Corviknight fully recover. Tyranitar 82 and inferno likely. Uturn could pivot to Kingambit after damage, but Garchomp low bench, Kingambit perhaps takes EQ? Ground immunity actually Kingambit immune Ground. Tyranitar stone edge. Iron head safe and no recoil. Use.",
       "note": "",
       "tokens": 2746,
       "latency_ms": 2044,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2573,
+      "completion_tokens": 173,
+      "reasoning_tokens": 74,
+      "finish_reason": "stop",
+      "upstream": "Minimax"
     },
     {
       "turn": 6,
@@ -475,7 +572,6 @@
       },
       "source": "model",
       "thought": "43% MOVE: stoneedge, 30% SWITCH: dragapult, 10% MOVE: knockoff",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2325,
       "latency_ms": 527,
@@ -487,7 +583,12 @@
         "MOVE: stoneedge": 0.43194565050586203,
         "SWITCH: dragapult": 0.29687159691814463,
         "SWITCH: garchomp": 0.05845748346969611
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2325,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 6,
@@ -500,12 +601,17 @@
       },
       "source": "model",
       "thought": "Iron Head is the safest immediate attack: it is super effective, has no recoil, and may flinch Tyranitar, which is already at 41%. Avoid Roost because it loses the Knock Off advantage and risks a slower foe attacking. If Iron Head does not finish Tyranitar, pivot to Kingambit; preserve Gholdengo for the final opponent, likely Dragapult.",
-      "hidden_reasoning": "We need decide. Corviknight 48 hp, tyranitar 41, ironhead likely KO? 80 BP steel vs rock/dark, likely 2H? Defense 117+, at 41%, probably damage 40-60. Need kill, switch Kingambit risky. Iron head. Could roost then attack, but sandstorm and tyranitar. Ironhead best. Notes mention hazard and pivot perhaps.",
       "note": "",
       "tokens": 2852,
       "latency_ms": 2341,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2666,
+      "completion_tokens": 186,
+      "reasoning_tokens": 90,
+      "finish_reason": "stop",
+      "upstream": "Minimax"
     },
     {
       "turn": 6,
@@ -518,7 +624,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -536,7 +641,6 @@
       },
       "source": "model",
       "thought": "63% MOVE: earthquake, 14% SWITCH: dragapult, 9% MOVE: knockoff",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2533,
       "latency_ms": 516,
@@ -548,7 +652,12 @@
         "MOVE: stoneedge": 0.05161991770117923,
         "SWITCH: dragapult": 0.14031748427366691,
         "SWITCH: garchomp": 0.0751065370785139
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2533,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 7,
@@ -561,12 +670,17 @@
       },
       "source": "model",
       "thought": "Tyranitar is at 41%, nearly defeated, and Iron Head is super effective without recoil. Attack now; Sucker Punch is resisted and risks a Stone Edge before KO, while Swords Dance wastes time. If it survives the hit, finish it next turn. Preserve Kingambit as the sole survivor for the last opponent.",
-      "hidden_reasoning": "We need act. Ironhead likely kill. Need note under 60.",
       "note": "",
       "tokens": 2830,
       "latency_ms": 1488,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2728,
+      "completion_tokens": 102,
+      "reasoning_tokens": 17,
+      "finish_reason": "stop",
+      "upstream": "Minimax"
     },
     {
       "turn": 7,
@@ -579,7 +693,6 @@
       },
       "source": "model",
       "thought": "87% SWITCH: dragapult, 13% SWITCH: garchomp",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2317,
       "latency_ms": 1354,
@@ -587,7 +700,12 @@
       "probabilities": {
         "SWITCH: dragapult": 0.8670357735451835,
         "SWITCH: garchomp": 0.1329642264548166
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2317,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 8,
@@ -600,7 +718,6 @@
       },
       "source": "model",
       "thought": "49% MOVE: suckerpunch, 23% MOVE: shadowball, 20% SWITCH: garchomp",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2648,
       "latency_ms": 485,
@@ -611,7 +728,12 @@
         "MOVE: suckerpunch": 0.4913421985982353,
         "MOVE: uturn": 0.04033182369579955,
         "SWITCH: garchomp": 0.20482190126093916
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2648,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 8,
@@ -624,12 +746,17 @@
       },
       "source": "model",
       "thought": "Dragapult is likely faster and can threaten Kingambit, so use priority Sucker Punch for immediate super-effective damage before it attacks. At 65% HP, avoid Swords Dance; if Sucker Punch does not KO, continue attacking. Garchomp remains at 42% behind Dragapult.",
-      "hidden_reasoning": "We need choose. Kingambit low hp, dragapult likely dangerous. Sucker priority, SE, but 70 and drag ghost immune? Dark super effective ghosts yes. Ironhead resisted. Kowtow 85 SE. Sucker punch usually goes first and if target attacks. Dragapult likely attacks, best immediate. Could perhaps swords dance bad. Use suckerpunch, 70% and priority. Need account garchomp 42 remains, but Dragapult focus. Sucker punch may not finish, and next can. Notes.",
       "note": "",
       "tokens": 3103,
       "latency_ms": 3109,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2912,
+      "completion_tokens": 191,
+      "reasoning_tokens": 111,
+      "finish_reason": "stop",
+      "upstream": "Minimax"
     },
     {
       "turn": 9,
@@ -642,7 +769,6 @@
       },
       "source": "model",
       "thought": "87% MOVE: suckerpunch, 13% SWITCH: garchomp",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2574,
       "latency_ms": 487,
@@ -650,7 +776,12 @@
       "probabilities": {
         "MOVE: suckerpunch": 0.8670357615200475,
         "SWITCH: garchomp": 0.13296423847995262
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2574,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 9,
@@ -663,12 +794,17 @@
       },
       "source": "model",
       "thought": "Dragapult is at 93% and outspeeds Kingambit. Sucker Punch has priority, is super effective, and should knock it out before it can attack. Avoid setup; Kingambit is at 48% HP with Garchomp still behind at 42%.",
-      "hidden_reasoning": "We need choose. Dragapult at 93, King 48. Priority sucker likely does ~? Atk 187 vs def ~110, 70 SE 2x = 238 damage, likely KO! Previous crit from Drag dealt 30. Use sucker punch. Need exactly.",
       "note": "",
       "tokens": 3137,
       "latency_ms": 3153,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3001,
+      "completion_tokens": 136,
+      "reasoning_tokens": 60,
+      "finish_reason": "stop",
+      "upstream": "Minimax"
     },
     {
       "turn": 10,
@@ -681,7 +817,6 @@
       },
       "source": "model",
       "thought": "88% MOVE: suckerpunch, 12% SWITCH: garchomp",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2677,
       "latency_ms": 505,
@@ -689,7 +824,12 @@
       "probabilities": {
         "MOVE: suckerpunch": 0.8807970670261976,
         "SWITCH: garchomp": 0.11920293297380237
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2677,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 10,
@@ -702,12 +842,17 @@
       },
       "source": "model",
       "thought": "Dragapult is faster and has already used Sucker Punch, so Kingambit’s Sucker Punch may fail. Kowtow Cleave is my strongest reliable move and super effective, potentially KOing Dragapult before Garchomp returns. Avoid Swords Dance with only 40% HP.",
-      "hidden_reasoning": "We need choose. King 40 hp, drag 87. Priority sucker likely does ~? Atk 187 vs def maybe 85-139, 70 super effective = around 60% maybe not KO. Kowtow 85 likely ~50%. Sucker fails if target not attacking, but drag will attack. However repeated sucker failed turns oddly because target perhaps used priority move causing order? Log: drag used sucker then king sucker failed, impossible priority both perhaps random order and king got after drag, then target no longer \"attacking\" so fail. Sucker Punch is unusable after target already moved. Use Kowtow, but Drag faster hits first, could faint. Ironhead lower. Kowtow likely best. Could swords dance and risk hit, no.",
       "note": "",
       "tokens": 3315,
       "latency_ms": 3207,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3075,
+      "completion_tokens": 240,
+      "reasoning_tokens": 159,
+      "finish_reason": "stop",
+      "upstream": "Minimax"
     },
     {
       "turn": 10,
@@ -720,7 +865,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -738,7 +882,6 @@
       },
       "source": "model",
       "thought": "86% MOVE: earthquake, 7% MOVE: dracometeor, 6% MOVE: swordsdance",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2916,
       "latency_ms": 508,
@@ -748,7 +891,12 @@
         "MOVE: earthquake": 0.8631098994751933,
         "MOVE: stealthrock": 0.010864948242642327,
         "MOVE: swordsdance": 0.05517677314857735
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2916,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 11,
@@ -761,12 +909,17 @@
       },
       "source": "model",
       "thought": "Garchomp is at 42% and is likely to attack; Kingambit is at 31% in sandstorm. Use Kowtow Cleave for its Dark-type STAB and accuracy without relying on speed or flinch, accepting Rough Skin recoil. Avoid Swords Dance while badly damaged. If it survives, finish with Iron Head or Sucker Punch.",
-      "hidden_reasoning": "We need act. Garchomp 42, King 31, rough skin contact, likely EQ danger, ironhead doesn't contact? physical and rough skin only contact, so use ironhead. Need likely KO: 85 BP with attack stats, at 42. Ironhead maybe. Kowtow super effective but contact and risk. Garchomp 42 and King 31, Sucker priority but likely failed? Target may attack. Ironhead flinch 20. Choose ironhead, safe from EQ? Garchomp could EQ. Compute King attack 187, Garch def likely ~130, 80 BP ironhead ~110, at 42 HP ~77? life orb? ours no. Kowtow 85 ~115. Iron head can 2HKO maybe. Kowtow super effective 2x, likely 1/2. Garchomp Ground means Dark neutral? Garchomp dragon ground, dark neutral. Ironhead steel resisted? Garchomp steel? Dragon/ground, steel neutral, super? no. Kowtow likely. Need immediate KO perhaps Kowtow leaves ~? 42% of 200 =84, King attack with 2x 85 BP, likely damage 80-90, and contact recoil 1/8 =22 HP, leaving 9 plus leftovers 11 =20, garchomp perhaps survives. Ironhead 80 likely 70, 2 hit. Sucker priority perhaps 70 dark neutral, less. Use Kowtow likely best, but contact rough skin. Swords dance no.",
       "note": "",
       "tokens": 3562,
       "latency_ms": 5735,
       "cost_usd": 0.0,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3142,
+      "completion_tokens": 420,
+      "reasoning_tokens": 324,
+      "finish_reason": "stop",
+      "upstream": "Minimax"
     }
   ]
 }

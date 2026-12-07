@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c4",
   "date": "20261010",
+  "status": "rated",
+  "rules_hash": "3f7806e0dfa6053e55520c665eea4439ac66176636cb0a5347eb3b22c864934b",
+  "tags": [],
   "players": [
     {
       "config_id": "pplx_decider_v1_1_27b",
@@ -183,6 +186,7 @@
     "|win|Claude Haiku 5.5",
     "|deinit"
   ],
+  "reasoning_traces": 13,
   "decisions": [
     {
       "turn": 0,
@@ -195,12 +199,16 @@
       },
       "source": "model",
       "thought": "Lead: 37% BRING: annihilape, 24% BRING: tinkaton, 14% BRING: chandelure\nPick 2: 35% BRING: tinkaton, 27% BRING: chandelure, 24% BRING: palafin\nPick 3: 48% BRING: chandelure, 27% BRING: palafin, 15% BRING: incineroar",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 5635,
       "latency_ms": 1546,
       "cost_usd": 0.0001127,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 5635,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 0,
@@ -213,12 +221,17 @@
       },
       "source": "model",
       "thought": "Incineroar leads for Intimidate and Fake Out tempo against the physical attackers. Garchomp brings fast, hard-hitting pressure with Swords Dance and Earthquake. Gholdengo adds a special threat with Life Orb that covers Toxapex and Tinkaton.",
-      "hidden_reasoning": "I need to pick 3 team members against their Palafin, Toxapex, Incineroar, Annihilape, Chandelure, Tinkaton lineup. Garchomp's Earthquake hits several of their Poison/Steel types hard, though Tinkaton's Fairy typing blocks my Dragon moves, so I'm weighing matchups like Incineroar for Intimidate and Fake Out utility alongside Garchomp's raw power.\n\nI'll settle on Incineroar, Garchomp, and Gholdengo as a solid lead trio, with Gholdengo's Steel/Ghost typing giving decent coverage against Toxapex and Chandelure.\n\n",
       "note": "",
       "tokens": 3084,
       "latency_ms": 5418,
       "cost_usd": 0.0005552,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2467,
+      "completion_tokens": 617,
+      "reasoning_tokens": 478,
+      "finish_reason": "stop",
+      "upstream": "Claude Platform on AWS"
     },
     {
       "turn": 1,
@@ -231,7 +244,6 @@
       },
       "source": "model",
       "thought": "74% MOVE: closecombat, 24% MOVE: earthquake, 2% SWITCH: tinkaton",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1409,
       "latency_ms": 486,
@@ -243,7 +255,12 @@
         "MOVE: icepunch": 0.0007942339551646773,
         "SWITCH: tinkaton": 0.0196440335557785,
         "SWITCH: chandelure": 0.00454671178399258
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1409,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -256,12 +273,17 @@
       },
       "source": "model",
       "thought": "Fake Out is useless here: Annihilape is Ghost-type, so it's immune to Normal moves, and Inner Focus would block the flinch anyway. Parting Shot lowers its Attack and Special Attack and gives me a free switch to Gholdengo, which hits Annihilape's Ghost weakness with Shadow Ball.",
-      "hidden_reasoning": "Right, Annihilape is Ghost-type, and Ghost types are immune to Normal-type moves, so Fake Out simply fails against it regardless of Inner Focus.\n\nI'm also considering Flare Blitz, which hits Fighting/Ghost neutrally since neither resists nor is weak to Fire. Then there's Parting Shot as an option to debuff and pivot into something like Gholdengo, though I need to check the typing matchup carefully since Annihilape's combined Fighting/Ghost typing gives it immunity to Normal and resistances that complicate a Ghost-type switch-in.\n\nFlare Blitz from Incineroar wouldn't KO Annihilape given its HP range, so Parting Shot seems better—it weakens the opponent and brings in Gholdengo for free, giving me a solid switch opportunity despite speed uncertainty. I'll go with Parting Shot.\n\n",
       "note": "",
       "tokens": 3583,
       "latency_ms": 9069,
       "cost_usd": 0.0009711,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2051,
+      "completion_tokens": 1532,
+      "reasoning_tokens": 1388,
+      "finish_reason": "stop",
+      "upstream": "Claude Platform on AWS"
     },
     {
       "turn": 1,
@@ -274,12 +296,17 @@
       },
       "source": "model",
       "thought": "Annihilape outspeeds Incineroar and Close Combat is already super effective on it. Gholdengo is Steel/Ghost, so Fighting moves do nothing to it, and it can switch in safely to threaten a counterattack.",
-      "hidden_reasoning": "Annihilape's attack is at -2, which suggests Defiant isn't the ability here since Parting Shot lowering both attack and special attack would've boosted it instead. So it's likely just taking the stat drop normally, and now I'm thinking about Incineroar's position in this.\n\nWith Incineroar at 88 HP and only switches available, I need to consider Annihilape's strong Close Combat. Gholdengo as Steel/Ghost is actually immune to Fighting-type moves since Ghost nullifies Fighting entirely, making it a safe switch against Close Combat while still threatening back with Thunderbolt or Make It Rain.\n\n",
       "note": "",
       "tokens": 2742,
       "latency_ms": 6585,
       "cost_usd": 0.0005778,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1983,
+      "completion_tokens": 759,
+      "reasoning_tokens": 648,
+      "finish_reason": "stop",
+      "upstream": "Claude Platform on AWS"
     },
     {
       "turn": 2,
@@ -292,7 +319,6 @@
       },
       "source": "model",
       "thought": "65% SWITCH: tinkaton, 22% SWITCH: chandelure, 12% MOVE: closecombat",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1441,
       "latency_ms": 455,
@@ -301,7 +327,12 @@
         "MOVE: closecombat": 0.122868565532782,
         "SWITCH: tinkaton": 0.6523381810190312,
         "SWITCH: chandelure": 0.22479325344818685
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1441,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -314,12 +345,17 @@
       },
       "source": "model",
       "thought": "Annihilape is Fighting/Ghost, so Shadow Ball is super effective and is my strongest option. Gholdengo is likely faster and Annihilape's Attack is already at -2, which blunts Close Combat. Nasty Plot would be riskier with Fighting moves coming in.",
-      "hidden_reasoning": "I'm checking Annihilape's stat changes against possible abilities like Defiant, Inner Focus, or Vital Spirit to figure out whether Intimidate or another stat-drop effect explains the -2 Attack and other drops.\n\nFor the matchup, I'm weighing Gholdengo's move options: Shadow Ball hits Annihilape super effectively since Ghost is weak to Ghost, while Thunderbolt and Make It Rain are neutral. On the other side, Annihilape's Close Combat would be super effective against Gholdengo's Steel typing, but with Attack already lowered to -2, its damage output is weakened, making Nasty Plot a riskier but potentially rewarding alternative.\n\n",
       "note": "",
       "tokens": 3268,
       "latency_ms": 7325,
       "cost_usd": 0.0007364,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2244,
+      "completion_tokens": 1024,
+      "reasoning_tokens": 896,
+      "finish_reason": "stop",
+      "upstream": "Claude Platform on AWS"
     },
     {
       "turn": 3,
@@ -332,7 +368,6 @@
       },
       "source": "model",
       "thought": "81% MOVE: knockoff, 7% SWITCH: annihilape, 6% MOVE: swordsdance",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1695,
       "latency_ms": 455,
@@ -344,7 +379,12 @@
         "MOVE: knockoff": 0.8082086096684233,
         "SWITCH: annihilape": 0.06618937246198393,
         "SWITCH: chandelure": 0.02018557852067496
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1695,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -357,12 +397,17 @@
       },
       "source": "model",
       "thought": "Tinkaton is at 36% (about 63 HP), and Gholdengo's STAB Shadow Ball with Life Orb and 203 SpA should knock it out. Make It Rain would also KO but drops Gholdengo's SpA by 2, which I'd rather avoid. Shadow Ball is the cleaner choice.",
-      "hidden_reasoning": "I'm checking Tinkaton's typing matchups against Gholdengo's moves—Fairy/Steel isn't weak to Ghost, and Electric is neutral against Steel, so neither Shadow Ball nor Thunderbolt hits for super effective damage here.\n\nWith Tinkaton at roughly 63 HP, I'm comparing Shadow Ball's guaranteed STAB damage against Make It Rain's higher base power but SpA-draining drawback. Shadow Ball seems like the safer pick to secure the KO without sacrificing future offensive stats, though Make It Rain's raw power is tempting since it's also STAB.\n\n",
       "note": "",
       "tokens": 3282,
       "latency_ms": 7068,
       "cost_usd": 0.0006782,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2407,
+      "completion_tokens": 875,
+      "reasoning_tokens": 734,
+      "finish_reason": "stop",
+      "upstream": "Claude Platform on AWS"
     },
     {
       "turn": 3,
@@ -375,7 +420,6 @@
       },
       "source": "model",
       "thought": "72% SWITCH: annihilape, 28% SWITCH: chandelure",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1412,
       "latency_ms": 482,
@@ -383,7 +427,12 @@
       "probabilities": {
         "SWITCH: annihilape": 0.7240857805624556,
         "SWITCH: chandelure": 0.27591421943754435
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1412,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -396,7 +445,6 @@
       },
       "source": "model",
       "thought": "90% MOVE: earthquake, 4% MOVE: phantomforce, 4% SWITCH: chandelure",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1696,
       "latency_ms": 489,
@@ -407,7 +455,12 @@
         "MOVE: earthquake": 0.9003990607232077,
         "MOVE: icepunch": 0.0005130185081056948,
         "SWITCH: chandelure": 0.03647617621662328
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1696,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -420,12 +473,17 @@
       },
       "source": "model",
       "thought": "Close Combat does nothing to Steel/Ghost Gholdengo because Ghost types are immune to Fighting, so Gholdengo can attack safely. Shadow Ball is super effective against Annihilape and is likely to take most of its HP, which is the best use of this turn.",
-      "hidden_reasoning": "Gholdengo is at 52/164 HP, and Annihilape is at full health threatening Close Combat. Since Gholdengo is Steel/Ghost, Fighting hits Steel for 2x but Ghost is actually immune to Fighting-type moves entirely, so I need to check whether Close Combat would even connect or how the type interaction actually resolves.\n\nLooking the other way, Gholdengo's Shadow Ball is super effective on Annihilape's Fighting/Ghost typing since Ghost beats Ghost, while Make It Rain and Thunderbolt would only be neutral. Annihilape can't threaten Gholdengo with Close Combat due to the Ghost immunity, so Shadow Ball looks like the strongest option, and I'm weighing whether Gholdengo's speed and special attack investment is enough to knock out Annihilape outright.\n\n",
       "note": "",
       "tokens": 3435,
       "latency_ms": 7281,
       "cost_usd": 0.0007391,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2446,
+      "completion_tokens": 989,
+      "reasoning_tokens": 866,
+      "finish_reason": "stop",
+      "upstream": "Claude Platform on AWS"
     },
     {
       "turn": 4,
@@ -438,12 +496,17 @@
       },
       "source": "model",
       "thought": "Garchomp is at full HP and outspeeds Annihilape (169 vs at most 156). Annihilape's Close Combat and Earthquake are neutral against Garchomp, so it can take a hit and retaliate. Incineroar at 43.6% would be exposed to Close Combat.",
-      "hidden_reasoning": "I'm weighing whether to bring in Garchomp or Incineroar against the active Annihilape, checking matchup details like Close Combat and Earthquake effectiveness against Garchomp's Dragon/Ground typing.\n\nNeither Ground nor Rock hits Annihilape super effectively, and Fighting/Ghost has no real weakness to Garchomp's moves, but Garchomp's speed and health make it the safer switch over staying in. I'll go with Garchomp.\n\n",
       "note": "",
       "tokens": 3166,
       "latency_ms": 6549,
       "cost_usd": 0.0006954,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2219,
+      "completion_tokens": 947,
+      "reasoning_tokens": 819,
+      "finish_reason": "stop",
+      "upstream": "Claude Platform on AWS"
     },
     {
       "turn": 5,
@@ -456,7 +519,6 @@
       },
       "source": "model",
       "thought": "62% SWITCH: chandelure, 38% MOVE: earthquake",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1513,
       "latency_ms": 548,
@@ -464,7 +526,12 @@
       "probabilities": {
         "MOVE: earthquake": 0.3785420961389604,
         "SWITCH: chandelure": 0.6214579038610396
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1513,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -477,12 +544,17 @@
       },
       "source": "model",
       "thought": "Garchomp is faster than Annihilape in every possible speed range, so it moves first. Earthquake is neutral on Annihilape and hits harder than Stone Edge, which is resisted. Mega Evolving now raises Garchomp's Attack and Defense and is the strongest play here.",
-      "hidden_reasoning": "I'm comparing Garchomp and Annihilape's stats and speed, checking that Earthquake hits Annihilape neutrally since Ghost isn't immune to Ground.\n\nStone Edge is only half-effective against Fighting, and Outrage stays neutral against Fighting/Ghost too. I'm running the Earthquake damage math with Garchomp's Attack against Annihilape's Defense range, getting a rough base damage around 68-69 before STAB multiplier.\n\nMega evolution pushes Attack to 170 and Defense to 120. Checking matchups further: Annihilape's Earthquake against Garchomp should be neutral since Ground doesn't hit Dragon types for extra damage, and Garchomp's own Ground typing doesn't grant immunity either.\n\nEarthquake edges out Stone Edge due to better accuracy, so I'll go with Earthquake.\n\n",
       "note": "",
       "tokens": 3967,
       "latency_ms": 9858,
       "cost_usd": 0.0009719,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2529,
+      "completion_tokens": 1438,
+      "reasoning_tokens": 1305,
+      "finish_reason": "stop",
+      "upstream": "Claude Platform on AWS"
     },
     {
       "turn": 5,
@@ -495,14 +567,18 @@
       },
       "source": "model",
       "thought": "100% SWITCH: annihilape",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
       "cost_usd": 0.0,
       "probabilities": {
         "SWITCH: annihilape": 1.0
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 6,
@@ -515,7 +591,6 @@
       },
       "source": "model",
       "thought": "94% MOVE: icepunch, 4% MOVE: closecombat, 1% MOVE: earthquake",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1655,
       "latency_ms": 527,
@@ -525,7 +600,12 @@
         "MOVE: phantomforce": 0.005117654890287354,
         "MOVE: earthquake": 0.007139985839622988,
         "MOVE: icepunch": 0.9442713646200183
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1655,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 6,
@@ -538,12 +618,17 @@
       },
       "source": "model",
       "thought": "Mega Garchomp is faster than Annihilape at any possible speed (158 vs max 156), so it moves first. Earthquake is a neutral 100-power STAB hit with 100% accuracy and no drawback, while Outrage's confusion and Stone Edge's resistance make them worse. Earthquake is the best attack for the likely KO setup.",
-      "hidden_reasoning": "Garchomp outspeeds Annihilape and Earthquake hits neutrally—with 222 Attack against Annihilape's modest Defense, the damage should land in a solid but not necessarily lethal range.\n\nComparing moves, Outrage is also neutral damage-wise but locks Garchomp in and confuses afterward, while Stone Edge is only neutral at best against the Fighting/Ghost typing. Earthquake wins out as the clean, reliable choice with no accuracy issues or drawbacks.\n\n",
       "note": "",
       "tokens": 3005,
       "latency_ms": 5611,
       "cost_usd": 0.0005253,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2443,
+      "completion_tokens": 562,
+      "reasoning_tokens": 415,
+      "finish_reason": "stop",
+      "upstream": "Claude Platform on AWS"
     },
     {
       "turn": 7,
@@ -556,14 +641,18 @@
       },
       "source": "model",
       "thought": "100% MOVE: icepunch",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
       "cost_usd": 0.0,
       "probabilities": {
         "MOVE: icepunch": 1.0
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 7,
@@ -576,12 +665,17 @@
       },
       "source": "model",
       "thought": "Mega Garchomp (158 Speed) moves before Annihilape, which has at most 156 Speed. Annihilape has only 23% HP left (about 45 of roughly 200), and Earthquake is neutral and 100% accurate from a 222 Attack Garchomp, so it should KO before Annihilape acts.",
-      "hidden_reasoning": "Garchomp is faster than Annihilape and Earthquake deals neutral damage to its Fighting/Ghost typing, which should be enough to knock it out given its mega attack stat and the target's low remaining HP.\n\n",
       "note": "",
       "tokens": 2806,
       "latency_ms": 4233,
       "cost_usd": 0.0004362,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2417,
+      "completion_tokens": 389,
+      "reasoning_tokens": 252,
+      "finish_reason": "stop",
+      "upstream": "Claude Platform on AWS"
     },
     {
       "turn": 7,
@@ -594,12 +688,17 @@
       },
       "source": "model",
       "thought": "Only one legal action is available: switching to Incineroar. Garchomp has fainted, so a switch is forced.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2194,
       "latency_ms": 1667,
       "cost_usd": 0.000247,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2125,
+      "completion_tokens": 69,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop",
+      "upstream": "Claude Platform on AWS"
     },
     {
       "turn": 8,
@@ -612,14 +711,18 @@
       },
       "source": "model",
       "thought": "100% MOVE: icepunch",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
       "cost_usd": 0.0,
       "probabilities": {
         "MOVE: icepunch": 1.0
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 8,
@@ -632,12 +735,17 @@
       },
       "source": "model",
       "thought": "Annihilape is faster and can likely KO Incineroar with a 2x Close Combat, so a straight Flare Blitz is risky. Protect blocks this turn's attack, and Flare Blitz next turn should KO the 23% Annihilape.",
-      "hidden_reasoning": "Annihilape is at 23% HP (roughly 47/205) but outspeeds Incineroar, who's at 88 HP. Checking Ice Punch's effectiveness against Incineroar's Fire/Dark typing, since Ice is resisted by Fire but neutral against Dark, so it won't hit particularly hard.\n\nClose Combat is actually super effective here since Fighting is 2x against Dark typing, though Annihilape's attack is lowered from Intimidate. But Fake Out has priority, meaning Incineroar could flinch Annihilape before it even moves.\n\nActually, since Incineroar already acted on turn 7, this isn't its first turn out, so Fake Out should be illegal now even though it's showing on the legal list. If I go with Flare Blitz instead, Incineroar's high attack should be enough to KO Annihilape outright since Fire and Ghost are both neutral—but the question is whether Annihilape moves first and KOs Incineroar with Ice Punch or Close Combat before that happens.\n\nGiven the risk, Protect seems like the safer play here: it blocks whatever Annihilape throws out this turn, and since Annihilape is already down to roughly 23% health, it won't survive a Flare Blitz on the following turn regardless. I'll go with Protect.\n\n",
       "note": "",
       "tokens": 3684,
       "latency_ms": 10432,
       "cost_usd": 0.00095,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2230,
+      "completion_tokens": 1454,
+      "reasoning_tokens": 1342,
+      "finish_reason": "stop",
+      "upstream": "Claude Platform on AWS"
     },
     {
       "turn": 9,
@@ -650,14 +758,18 @@
       },
       "source": "model",
       "thought": "100% MOVE: icepunch",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
       "cost_usd": 0.0,
       "probabilities": {
         "MOVE: icepunch": 1.0
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 9,
@@ -670,12 +782,17 @@
       },
       "source": "model",
       "thought": "Annihilape is faster than Incineroar (99+ vs 80), so Flare Blitz would not move first, and Close Combat or Earthquake could KO Incineroar before it attacks. Protect blocks this turn's hit and keeps Incineroar healthy enough to Flare Blitz the 23% Annihilape next turn.",
-      "hidden_reasoning": "Incineroar is at 88/202 HP while Annihilape is down to about 46 of 200 HP, and its Attack is lowered by one stage. I'm checking whether Annihilape has Defiant, since Parting Shot's Attack/Special Attack drop would actually boost its Attack by two if so, rather than weaken it.\n\nSince Annihilape outspeeds Incineroar, it moves first and its Close Combat is super effective against Incineroar's Dark typing, likely securing a knockout even with the lowered Attack. The key question is whether Incineroar survives that hit long enough to retaliate with Flare Blitz, which would otherwise finish off Annihilape's remaining HP.\n\nGiven that, Protect seems like the safest line—it lets Annihilape dodge a potential Flare Blitz this turn and reassess rather than risk trading blows when Parting Shot has no good switch target with Gholdengo already down. I'll go with Protect.\n\n",
       "note": "",
       "tokens": 3284,
       "latency_ms": 8284,
       "cost_usd": 0.0007968,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2113,
+      "completion_tokens": 1171,
+      "reasoning_tokens": 1032,
+      "finish_reason": "stop",
+      "upstream": "Claude Platform on AWS"
     },
     {
       "turn": 10,
@@ -688,14 +805,18 @@
       },
       "source": "model",
       "thought": "100% MOVE: icepunch",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
       "cost_usd": 0.0,
       "probabilities": {
         "MOVE: icepunch": 1.0
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 10,
@@ -708,12 +829,17 @@
       },
       "source": "model",
       "thought": "Annihilape is faster and sits at 23% HP, so Flare Blitz should KO it if Incineroar survives the incoming hit. Incineroar has taken Ice Punch repeatedly and still has 88 HP. Protect is unreliable now, since a third consecutive use has a much lower success chance.",
-      "hidden_reasoning": "Incineroar sits at 43.6% HP while Annihilape is lower at 23% but outspeeds it, carrying Ice Punch, Close Combat, and Earthquake. Checking matchup math, Flare Blitz hits neutrally against Annihilape's Fighting/Ghost typing since Fire doesn't resist Ghost, and with Incineroar's 183 attack against Annihilape's defense it should do solid damage.\n\nThe key worry is that Annihilape moves first — if it uses Close Combat, that's super effective against Incineroar's Dark typing and could KO at 43.6% HP, though it comes with a defensive drop for Annihilape. So the real question is whether Annihilape risks Close Combat for the kill or plays safer with Ice Punch.\n\nProtect has been used two turns in a row, so a third consecutive Protect would only have a 1/3 success chance, making it unreliable as a stall option now. Parting Shot could preserve Incineroar by switching out, but it's unclear what's left on the bench since Garchomp and Gholdengo have already fainted.\n\nComparing the remaining choices, Flare Blitz looks like the strongest play: with STAB and Incineroar's high Attack, it should nearly guarantee a KO on the weakened Annihilape, the main risk being whether Annihilape's Close Combat (potentially boosted by Defiant after Intimidate) knocks out Incineroar first. Weighing that against the unreliable Protect and the tempo loss from Parting Shot, Flare Blitz seems like the better gamble since Annihilape is likely to attack regardless of what Incineroar does.\n\n",
       "note": "",
       "tokens": 3806,
       "latency_ms": 12419,
       "cost_usd": 0.001069,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2085,
+      "completion_tokens": 1721,
+      "reasoning_tokens": 1588,
+      "finish_reason": "stop",
+      "upstream": "Claude Platform on AWS"
     }
   ]
 }

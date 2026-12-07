@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c4",
   "date": "20261010",
+  "status": "rated",
+  "rules_hash": "3f7806e0dfa6053e55520c665eea4439ac66176636cb0a5347eb3b22c864934b",
+  "tags": [],
   "players": [
     {
       "config_id": "claude_haiku_5_5",
@@ -147,6 +150,7 @@
     "|win|Microsoft-Decision-1",
     "|deinit"
   ],
+  "reasoning_traces": 9,
   "decisions": [
     {
       "turn": 0,
@@ -159,12 +163,16 @@
       },
       "source": "model",
       "thought": "Lead: 52% BRING: dragapult, 36% BRING: garchomp, 5% BRING: gholdengo\nPick 2: 70% BRING: garchomp, 23% BRING: gholdengo, 3% BRING: greninja\nPick 3: 86% BRING: gholdengo, 7% BRING: scizor, 6% BRING: greninja",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 5466,
       "latency_ms": 2724,
       "cost_usd": 0.000229572,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 5466,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 0,
@@ -177,12 +185,17 @@
       },
       "source": "model",
       "thought": "Incineroar leads for Intimidate, Fake Out, and Parting Shot against their physical threats like Garchomp and Scizor. Archaludon's Dracometeor and Electroshot hit the Dragon-types hard. Kingambit adds a strong Dark/Steel physical attacker that can pressure Greninja and Gholdengo.",
-      "hidden_reasoning": "Looking at team preview, I'm sizing up matchups: Incineroar brings intimidate and utility with Fake Out and Parting Shot, while Kingambit's Dark/Steel typing resists Ghost and Dragon, giving it good coverage against Dragapult but leaving it exposed to Fighting, Fire, and Ground attacks.\n\nArchaludon's Steel/Dragon typing could punish Dragapult and Garchomp with strong special attacks like Electro Shot or Draco Meteor, though it's vulnerable to Fire and Ground. I'm leaning toward leading Incineroar with Kingambit and either Archaludon or Gholdengo, weighing Gholdengo's strength against Scizor and Garchomp versus Archaludon's raw power against the opposing Dragons.\n\n",
       "note": "",
       "tokens": 3433,
       "latency_ms": 7281,
       "cost_usd": 0.0007361,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2451,
+      "completion_tokens": 982,
+      "reasoning_tokens": 827,
+      "finish_reason": "stop",
+      "upstream": "Claude Platform on AWS"
     },
     {
       "turn": 1,
@@ -195,7 +208,6 @@
       },
       "source": "model",
       "thought": "33% MOVE: suckerpunch, 25% SWITCH: garchomp, 17% MOVE: shadowball",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1340,
       "latency_ms": 452,
@@ -207,7 +219,12 @@
         "MOVE: uturn": 0.11968050681474819,
         "SWITCH: garchomp": 0.253363665118336,
         "SWITCH: gholdengo": 0.0932072724257085
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1340,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -220,12 +237,17 @@
       },
       "source": "model",
       "thought": "Fake Out does nothing to Dragapult because Ghost is immune to Normal, and Flare Blitz is resisted by Dragon. Parting Shot lowers Dragapult's Attack and Sp. Atk while pivoting Incineroar out safely. That sets up Kingambit or Archaludon to take the next turn.",
-      "hidden_reasoning": "Fake Out won't work since Dragapult's Ghost typing blocks Normal moves entirely, and Flare Blitz is resisted by Dragon. Protect seems wasteful here, so I'm considering Parting Shot to debuff Dragapult's attacking stats while pivoting out to a better matchup.\n\nBringing in Kingambit seems promising since its Dark typing resists Ghost-type attacks, making it a safer switch-in against Dragapult's Ghost moves, while Dragon-type attacks hit it neutrally.\n\nSo I'll go with Parting Shot here to weaken Dragapult's offenses and pivot into Kingambit, which can threaten back with Kowtow Cleave despite being slower.\n\n",
       "note": "",
       "tokens": 3119,
       "latency_ms": 7376,
       "cost_usd": 0.0007323,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2068,
+      "completion_tokens": 1051,
+      "reasoning_tokens": 911,
+      "finish_reason": "stop",
+      "upstream": "Claude Platform on AWS"
     },
     {
       "turn": 1,
@@ -238,12 +260,17 @@
       },
       "source": "model",
       "thought": "Incineroar must leave, and Dragapult is at -2 Attack, which weakens its Sucker Punch. Kingambit resists Dark-type attacks and hits Dragapult's Ghost typing with super-effective Dark moves, so it is the better switch-in.",
-      "hidden_reasoning": "With Incineroar at 202 HP I need to switch out, choosing between Archaludon and Kingambit. Checking Dragapult's typing against Archaludon's Steel/Dragon—Steel resists Dragon, so that matchup looks safer than I first thought.\n\nComparing against Kingambit: its Dark/Steel typing resists Sucker Punch well, and its own Dark-type moves like Kowtow Cleave hit Dragapult's Ghost typing super effectively. With Dragapult's attack already lowered, Kingambit seems like the stronger switch-in here.\n\n",
       "note": "",
       "tokens": 2797,
       "latency_ms": 7220,
       "cost_usd": 0.0006277,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1927,
+      "completion_tokens": 870,
+      "reasoning_tokens": 749,
+      "finish_reason": "stop",
+      "upstream": "Claude Platform on AWS"
     },
     {
       "turn": 2,
@@ -256,7 +283,6 @@
       },
       "source": "model",
       "thought": "62% MOVE: suckerpunch, 29% SWITCH: garchomp, 8% SWITCH: gholdengo",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1373,
       "latency_ms": 441,
@@ -265,7 +291,12 @@
         "MOVE: suckerpunch": 0.6220058969591926,
         "SWITCH: garchomp": 0.29381476381847144,
         "SWITCH: gholdengo": 0.0841793392223359
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1373,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -278,12 +309,17 @@
       },
       "source": "model",
       "thought": "Dragapult is faster, but its Attack is at -2, so its Sucker Punch can't threaten a 177 HP Kingambit. Kowtow Cleave is a super-effective Dark STAB move boosted by Black Glasses, and it doesn't miss, so it should KO or nearly KO Dragapult this turn.",
-      "hidden_reasoning": "I'm weighing Kingambit against Dragapult: Dragapult's stats are lowered, but it's faster and its Dark-type Sucker Punch could matter, while Kingambit's Dark STAB move hits Dragapult's Ghost typing super effectively.\n\nI'm calculating Kowtow Cleave's damage output, factoring in STAB, item boost, and the type advantage against Dragapult's defense and estimated HP range to see if it's close to a KO this turn.\n\nDragapult's sucker punch at -2 attack would be weak and unlikely to KO Kingambit first, so Kowtow Cleave looks like the right call, especially since Dark is super effective against the Ghost typing with Dragon being neutral. I'll go with kowtowcleave.\n\n",
       "note": "",
       "tokens": 3078,
       "latency_ms": 7635,
       "cost_usd": 0.0006818,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2143,
+      "completion_tokens": 935,
+      "reasoning_tokens": 793,
+      "finish_reason": "stop",
+      "upstream": "Claude Platform on AWS"
     },
     {
       "turn": 2,
@@ -296,7 +332,6 @@
       },
       "source": "model",
       "thought": "78% SWITCH: garchomp, 22% SWITCH: gholdengo",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1279,
       "latency_ms": 992,
@@ -304,7 +339,12 @@
       "probabilities": {
         "SWITCH: garchomp": 0.7772998611746911,
         "SWITCH: gholdengo": 0.22270013882530884
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1279,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -317,7 +357,6 @@
       },
       "source": "model",
       "thought": "83% MOVE: earthquake, 5% MOVE: swordsdance, 5% SWITCH: gholdengo",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1563,
       "latency_ms": 438,
@@ -328,7 +367,12 @@
         "MOVE: stealthrock": 0.025157600287994266,
         "MOVE: swordsdance": 0.05325864022761889,
         "SWITCH: gholdengo": 0.047000585036741004
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1563,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -341,12 +385,17 @@
       },
       "source": "model",
       "thought": "Garchomp is faster than Kingambit, so it will hit first, but Earthquake is only neutral-to-Kingambit's typing with Steel taking 2x, and Kingambit has 168 HP to absorb it. Swords Dance risks a big hit for no immediate KO. Kowtow Cleave is a boosted, never-miss Dark attack that does solid damage now.",
-      "hidden_reasoning": "I'm checking Kingambit's attack types against Garchomp's Dragon/Ground typing—Dark Pulse and Iron Head both land neutral against that combination, so no crucial type advantage either way there.\n\nThe real danger is speed and Earthquake: Garchomp outspeeds Kingambit and its Ground-type moves hit Kingambit's Steel typing for double damage, likely dealing 60-80% against Kingambit's 168 HP, while Garchomp's Dragon moves are only resisted by half against Dark/Steel. Kowtow Cleave never misses and with Black Glasses plus a Supreme Overlord boost could still deal solid damage, but Kingambit risks a major hit before it can act if it tries to set up Swords Dance.\n\nSwitching to Incineroar doesn't help much since Ground is neutral against Fire/Dark and Fire is resisted by Dragon anyway. I'll just go with Kowtow Cleave since it's guaranteed to connect and still hits reasonably hard.\n\n",
       "note": "",
       "tokens": 3452,
       "latency_ms": 8642,
       "cost_usd": 0.0008168,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2273,
+      "completion_tokens": 1179,
+      "reasoning_tokens": 1020,
+      "finish_reason": "stop",
+      "upstream": "Claude Platform on AWS"
     },
     {
       "turn": 3,
@@ -359,12 +408,17 @@
       },
       "source": "model",
       "thought": "Kingambit has fainted, so I must switch. Garchomp's Earthquake is super effective on Archaludon (Steel weakness), which would be a bad trade. Incineroar takes Earthquake neutrally and its Intimidate on entry cuts Garchomp's Attack.",
-      "hidden_reasoning": "With Kingambit fainted, I need to pick between Archaludon and Incineroar against Garchomp's Earthquake. Archaludon's Steel typing takes double damage from Ground, while Incineroar is Fire/Dark and takes Earthquake neutrally, making it the safer switch-in.\n\n",
       "note": "",
       "tokens": 2603,
       "latency_ms": 4441,
       "cost_usd": 0.0004567,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2112,
+      "completion_tokens": 491,
+      "reasoning_tokens": 365,
+      "finish_reason": "stop",
+      "upstream": "Claude Platform on AWS"
     },
     {
       "turn": 4,
@@ -377,7 +431,6 @@
       },
       "source": "model",
       "thought": "78% MOVE: earthquake, 8% MOVE: swordsdance, 6% SWITCH: gholdengo",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1566,
       "latency_ms": 927,
@@ -388,7 +441,12 @@
         "MOVE: stealthrock": 0.0302291867900013,
         "MOVE: swordsdance": 0.08217144914035475,
         "SWITCH: gholdengo": 0.06399518893662039
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1566,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -401,12 +459,17 @@
       },
       "source": "model",
       "thought": "Fake Out is illegal because Incineroar has already been on the field, and Flare Blitz is resisted by Garchomp's Dragon typing. Parting Shot drops Garchomp's Attack to -2 and brings in Archaludon, whose Dracometeor hits Garchomp super effectively. That is the best setup.",
-      "hidden_reasoning": "With Incineroar out and Garchomp at 90% with Atk already lowered, Fake Out won't work since it's past the first turn on field. Flare Blitz only does half damage to Garchomp due to its Dragon typing, but Garchomp outspeeds anyway. I'm checking if Earthquake threatens Incineroar - it's Fire/Dark so Ground hits neutrally.\n\nSwitching to Archaludon seems risky since its Steel typing takes double damage from Earthquake despite decent bulk. Parting Shot could drop Garchomp's offenses further before bringing in Archaludon, though that still leaves it exposed to a 2x EQ hit. Protect might just stall while taking recoil from Life Orb, so I'm leaning toward estimating Flare Blitz's resisted damage output against Garchomp's defense stats to see if trading hits is viable.\n\n",
       "note": "",
       "tokens": 3646,
       "latency_ms": 7726,
       "cost_usd": 0.000841,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2455,
+      "completion_tokens": 1191,
+      "reasoning_tokens": 1053,
+      "finish_reason": "stop",
+      "upstream": "Claude Platform on AWS"
     },
     {
       "turn": 4,
@@ -419,12 +482,17 @@
       },
       "source": "model",
       "thought": "Only one legal action is available: switching to Archaludon. Incineroar has fainted, so this is a forced replacement and I should submit it.",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2239,
       "latency_ms": 1417,
       "cost_usd": 0.0002547,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2162,
+      "completion_tokens": 77,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop",
+      "upstream": "Claude Platform on AWS"
     },
     {
       "turn": 5,
@@ -437,7 +505,6 @@
       },
       "source": "model",
       "thought": "67% MOVE: earthquake, 12% MOVE: dracometeor, 8% MOVE: swordsdance",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1710,
       "latency_ms": 1004,
@@ -448,7 +515,12 @@
         "MOVE: stealthrock": 0.04877836921563098,
         "MOVE: swordsdance": 0.08042193487587511,
         "SWITCH: gholdengo": 0.08042193487587511
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1710,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -461,12 +533,17 @@
       },
       "source": "model",
       "thought": "Garchomp is Dragon/Ground, so Electroshot does nothing. Dracometeor is a super-effective STAB hit from Archaludon's 194 Sp. Atk and is the strongest option. Garchomp is faster and threatens big Earthquake damage, so I'm taking the highest-damage play now rather than protecting.",
-      "hidden_reasoning": "Garchomp is sitting at 80% HP, somewhere in the 146-172 range depending on its actual max. Archaludon's Dragon Meteor would hit super effectively here since Archaludon is Steel/Dragon with 194 special attack, giving it STAB against Garchomp's 94-150 special defense range.\n\nElectroshot does nothing since Garchomp is part Ground-type. Flash Cannon is only neutral damage, so Dracometeor is clearly the strongest option despite its accuracy drawback. Garchomp will likely move first with Earthquake, and Steel-types take double damage from Ground moves, so Archaludon needs to make this hit count. I'm going with Dracometeor.\n\n",
       "note": "",
       "tokens": 3035,
       "latency_ms": 5730,
       "cost_usd": 0.0005591,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2396,
+      "completion_tokens": 639,
+      "reasoning_tokens": 496,
+      "finish_reason": "stop",
+      "upstream": "Claude Platform on AWS"
     },
     {
       "turn": 5,
@@ -479,14 +556,18 @@
       },
       "source": "model",
       "thought": "100% SWITCH: gholdengo",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 0,
       "latency_ms": 0,
       "cost_usd": 0.0,
       "probabilities": {
         "SWITCH: gholdengo": 1.0
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 6,
@@ -499,7 +580,6 @@
       },
       "source": "model",
       "thought": "86% MOVE: shadowball, 8% MOVE: recover, 3% MOVE: flashcannon",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1720,
       "latency_ms": 443,
@@ -509,7 +589,12 @@
         "MOVE: ironhead": 0.029346415516237057,
         "MOVE: recover": 0.07977182802819577,
         "MOVE: shadowball": 0.8576279111102869
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1720,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 6,
@@ -522,12 +607,17 @@
       },
       "source": "model",
       "thought": "Archaludon is at 62 HP with Sp. Atk at -2, so its damage is weak and Gholdengo can likely OHKO it. Electroshot is neutral on Gholdengo, hits for 130, and raises Sp. Atk by 1 to recover some damage output. Protect only delays the problem, and Dracometeor would lower Sp. Atk again.",
-      "hidden_reasoning": "With Archaludon down to 62 HP and SpA dropped two stages, I'm checking type matchups against Gholdengo's Steel/Ghost typing to see if Electric is resisted.\n\nActually Steel doesn't resist Electric, so Electroshot would land neutral but Dracometeor and Flash Cannon would be weakened by Gholdengo's Steel resistance. The bigger worry is Gholdengo's bulk and Shadow Ball or Make It Rain potentially finishing off Archaludon given its already low HP.\n\nWeighing the options, since Archaludon lacks recovery and Protect only stalls, I'd lean toward Electroshot since it raises SpA and could hit hard if Archaludon moves first.\n\n",
       "note": "",
       "tokens": 3426,
       "latency_ms": 7622,
       "cost_usd": 0.0007218,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2478,
+      "completion_tokens": 948,
+      "reasoning_tokens": 795,
+      "finish_reason": "stop",
+      "upstream": "Claude Platform on AWS"
     }
   ]
 }

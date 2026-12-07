@@ -4,6 +4,9 @@
   "format": "gen9championsrotomarenabssregmb",
   "version": "c5",
   "date": "20261019",
+  "status": "rated",
+  "rules_hash": "2242ef916d73a99e8ae697fe891ddf632ce90d73a0c13af96ba21618d0dc3a4d",
+  "tags": [],
   "players": [
     {
       "config_id": "glm_5_3",
@@ -38,6 +41,33 @@
   "turns": 8,
   "duration_seconds": 23.95,
   "void_reason": null,
+  "seed": "sodium,7372dc7283bd6287bfdb878f61ca305e",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,7372dc7283bd6287bfdb878f61ca305e\"}",
+    ">player p1 {\"name\":\"GLM 5.3\",\"team\":\"Garchomp||YacheBerry|RoughSkin|SwordsDance,Earthquake,ScaleShot,StoneEdge|Jolly|,32,,,,32||||50|]Dragonite||LumBerry|Multiscale|DragonDance,ExtremeSpeed,Earthquake,DragonClaw|Adamant|,32,,,,32||||50|]Gholdengo||Leftovers|GoodasGold|MakeItRain,ShadowBall,Recover,Protect|Modest|32,,,32,,|N|||50|]Rotom|RotomWash|SitrusBerry|Levitate|HydroPump,VoltSwitch,WillOWisp,Protect|Bold|32,,32,,,|N|||50|]Mimikyu||SpellTag|Disguise|SwordsDance,PlayRough,ShadowSneak,ShadowClaw|Jolly|,32,,,,32||||50|]Toxapex||ShucaBerry|Regenerator|Recover,Toxic,Haze,Surf|Bold|32,,32,,,||||50|\"}",
+    ">player p2 {\"name\":\"Mercury Decide\",\"team\":\"Garchomp||Garchompite|RoughSkin|Earthquake,SwordsDance,DragonClaw,StoneEdge|Adamant|,32,,,2,32||||50|]Dragapult||LifeOrb|Infiltrator|ShadowBall,DracoMeteor,PhantomForce,Uturn|Jolly|,,,32,2,32||||50|]Kingambit||Leftovers|SupremeOverlord|SwordsDance,NightSlash,IronHead,StealthRock|Adamant|32,32,,,2,||||50|]Scizor||Scizorite|Technician|XScissor,SwordsDance,BulletPunch,Defog|Adamant|32,32,,,2,||||50|]Chandelure||Chandelurite|FlashFire|ShadowBall,Flamethrower,WillOWisp,CalmMind|Modest|32,,,32,2,||||50|]Metagross||Metagrossite|ClearBody|MeteorMash,Earthquake,IcePunch,ThunderPunch|Adamant|,32,,,2,32|N|||50|\"}",
+    ">p1 team 3, 2, 5",
+    ">p2 team 2, 1, 6",
+    ">p1 move shadowball",
+    ">p2 move shadowball",
+    ">p2 switch 3",
+    ">p1 switch 2",
+    ">p2 move earthquake mega",
+    ">p1 move dragondance",
+    ">p2 move icepunch",
+    ">p1 move earthquake",
+    ">p2 move icepunch",
+    ">p1 switch 3",
+    ">p1 move shadowsneak",
+    ">p2 switch 2",
+    ">p1 move swordsdance",
+    ">p2 move stoneedge",
+    ">p1 move playrough",
+    ">p2 move earthquake",
+    ">p2 switch 2",
+    ">p1 move shadowsneak",
+    ">p2 move meteormash"
+  ],
   "log": [
     "|init|battle",
     "|gametype|singles",
@@ -153,6 +183,7 @@
     "|",
     "|win|GLM 5.3"
   ],
+  "reasoning_traces": 10,
   "decisions": [
     {
       "turn": 0,
@@ -165,12 +196,16 @@
       },
       "source": "model",
       "thought": "Lead: 40% BRING: dragapult, 19% BRING: metagross, 15% BRING: kingambit\nPick 2: 25% BRING: garchomp, 25% BRING: kingambit, 22% BRING: metagross\nPick 3: 49% BRING: metagross, 21% BRING: kingambit, 16% BRING: scizor",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 5537,
       "latency_ms": 2039,
       "cost_usd": 0.00011074,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 5537,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 0,
@@ -183,12 +218,17 @@
       },
       "source": "model",
       "thought": "Expect opponent to bring Dragapult, Kingambit, and Scizor or Metagross. Gholdengo walls Scizor/Metagross and hits Kingambit with Make It Rain (watch Sucker Punch). Dragonite Multiscale + DD sweeps Metagross/Scizor; Mimikyu checks Dragapult and opposing Garchomp with Play Rough/Shadow Sneak. Avoid Toxapex (passive vs their team).",
-      "hidden_reasoning": "Opponent likely brings Dragapult, Kingambit, Scizor/Metagross. Bring Gholdengo (handles Kingambit? Kingambit hits Gholdengo hard with Kowtow/Sucker... Gholdengo resists but Sucker Punch dark hurts). Dragonite with Multiscale + DD is strong vs Dragapult? Dragapult outspeeds. Mimikyu handles Dragapult and Dragon? Mimikyu beats Dragapult and Garchomp. Bring Gholdengo, Dragonite, Mimikyu? Gholdengo vs Metagross/Scizor good. Mimikyu vs Dragapult/Kingambit risky (Sucker). Dragonite good vs Chandelure? No, ice? Chandelure fire. Dragonite EQ vs Metagross/Scizor good.\n\nBring: gholdengo, dragonite, mimikyu.",
       "note": "",
       "tokens": 2103,
       "latency_ms": 3386,
       "cost_usd": 0.00231484,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1805,
+      "completion_tokens": 298,
+      "reasoning_tokens": 178,
+      "finish_reason": "stop",
+      "upstream": "Decart"
     },
     {
       "turn": 1,
@@ -201,7 +241,6 @@
       },
       "source": "model",
       "thought": "89% MOVE: shadowball, 9% MOVE: phantomforce, 1% SWITCH: metagross",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1908,
       "latency_ms": 539,
@@ -213,7 +252,12 @@
         "MOVE: uturn": 0.00040834729799006344,
         "SWITCH: garchomp": 0.002834492060919367,
         "SWITCH: metagross": 0.011210633571445363
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1908,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 1,
@@ -226,12 +270,17 @@
       },
       "source": "model",
       "thought": "Gholdengo leads vs Dragapult. Shadow Ball is super effective and my best play; Dragapult likely faster and may U-turn or DD. If it's physical DD, Mimikyu (Disguise + Play Rough) is my check. Expect Kingambit later—watch Sucker Punch vs Gholdengo. Lum Berry Dragonite kept healthy for Multiscale.",
-      "hidden_reasoning": "Shadow Ball is super effective vs Dragapult. Dragapult might be Specs or Dragon Dance. Shadow Ball it.",
       "note": "",
       "tokens": 2070,
       "latency_ms": 1240,
       "cost_usd": 0.000319408,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1952,
+      "completion_tokens": 118,
+      "reasoning_tokens": 30,
+      "finish_reason": "stop",
+      "upstream": "Wafer"
     },
     {
       "turn": 1,
@@ -244,7 +293,6 @@
       },
       "source": "model",
       "thought": "71% SWITCH: metagross, 29% SWITCH: garchomp",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 1625,
       "latency_ms": 540,
@@ -252,7 +300,12 @@
       "probabilities": {
         "SWITCH: garchomp": 0.29421496597446145,
         "SWITCH: metagross": 0.7057850340255386
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 1625,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -265,7 +318,6 @@
       },
       "source": "model",
       "thought": "68% MOVE: earthquake [MEGA], 32% MOVE: earthquake, 0% SWITCH: garchomp",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2238,
       "latency_ms": 582,
@@ -280,7 +332,12 @@
         "MOVE: thunderpunch": 0.00018803685656724133,
         "MOVE: thunderpunch [MEGA]": 0.000146443251140853,
         "SWITCH: garchomp": 0.0021519678663699335
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2238,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 2,
@@ -293,12 +350,17 @@
       },
       "source": "model",
       "thought": "Gholdengo at 40/194 vs Metagross; Metagross may be faster and threatens it. Dragonite (Multiscale intact, Lum Berry) resists Metagross's Steel STAB and is immune to EQ; it can DD and retaliate with EQ. Keep Gholdengo healthy for Kingambit (Make It Rain) later. Mimikyu saved as Dragapult/Garchomp check—Dragapult already dead. Expect Kingambit as their third; watch Sucker Punch.",
-      "hidden_reasoning": "Gholdengo at 40/194 vs Metagross. Shadow Ball is super effective but Metagross is bulky special? SpD 99-156, Shadow Ball 80 BP SE. Metagross likely faster (up to 134 vs my 104). Metagross could hit hard physically — Gholdengo Def 115. Risky. Better switch to Dragonite (Multiscale intact) — Metagross can't touch Dragonite well except Ice Punch/Ice coverage? Metagross could have ice punch. Mimikyu: Metagross steel STAP? Metagross Zen Headbutt hits Mimikyu neutral, Meteor Mash resisted? Steel vs Fairy resisted, Psychic neutral. Mimikyu Shadow Claw hits Metagross neutral... weak.\n\nActually Shadow Ball from Gholdengo: 80 BP SE = 160 effective vs Metagross SpD. Gholdengo SpA 203. Likely 2HKO? Metagross HP ~170, SpD ~120 → decent damage. But Metagross may outspeed and KO Gholdengo at 40 HP with anything. Recover only gets to ~137; Metagross EQ/Zen Headbutt could still threaten. Safer: switch Dragonite in, Multiscale absorbs Meteor Mash/EQ (EQ immune). Ice Punch would hurt but Lum Berry cures freeze... Ice Punch isn't status. Dragonite EQ hits Metagross neutral (Steel weak to ground? Steel yes, Psychic neutral → SE). Dragonite can DD and sweep.\n\nSwitch to Dragonite.",
       "note": "",
       "tokens": 2651,
       "latency_ms": 3358,
       "cost_usd": 0.000794825,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2207,
+      "completion_tokens": 444,
+      "reasoning_tokens": 334,
+      "finish_reason": "stop",
+      "upstream": "Wafer"
     },
     {
       "turn": 3,
@@ -311,7 +373,6 @@
       },
       "source": "model",
       "thought": "99% MOVE: icepunch, 0% MOVE: meteormash, 0% SWITCH: garchomp",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2180,
       "latency_ms": 567,
@@ -322,7 +383,12 @@
         "MOVE: icepunch": 0.9923390191806912,
         "MOVE: thunderpunch": 0.0014919215770183563,
         "SWITCH: garchomp": 0.0024597628382466434
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2180,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 3,
@@ -335,12 +401,17 @@
       },
       "source": "model",
       "thought": "Dragonite full HP, Multiscale halves damage; immune to Metagross EQ. Mega Metagross likely faster (Ice Punch 4x→2x after Multiscale hurts). Plan: DD now to outspeed, then EQ repeatedly. Gholdengo low (40/194) — save for Kingambit if possible. Mimikyu at full HP with Disguise as backup vs Metagross/Garchomp. Expect Kingambit third; watch Sucker Punch.",
-      "hidden_reasoning": "Mega Metagross is fast, likely faster than Dragonite (117-178, likely max ~170s). Dragonite at full HP, Multiscale halves damage. Metagross EQ immune vs Dragonite... wait Dragonite immune to EQ. Metagross threats: Zen Headbutt (super effective? Dragon/Flying — Psychic is neutral vs Flying? Psychic vs Flying neutral, vs Dragon neutral → neutral), Ice Punch (SE 4x? Ice vs Dragon 2x, vs Flying 2x → 4x, halved by Multiscale → 2x effective), Meteor Mash resisted? Steel vs Dragon neutral, vs Flying... Steel vs Flying resisted? No, Steel vs Flying neutral... Steel resists? Steel is super effective vs Ice, Rock; not Flying. Neutral.\n\nDragonite can DD. Metagross may Ice Punch. Best: Dragon Dance to outspeed, then EQ spam. Metagross Tough Claws Ice Punch 4x halved by Multiscale ~2x — could hurt but Dragonite bulky. DD now.",
       "note": "",
       "tokens": 2689,
       "latency_ms": 2409,
       "cost_usd": 0.000660379,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2349,
+      "completion_tokens": 340,
+      "reasoning_tokens": 237,
+      "finish_reason": "stop",
+      "upstream": "Wafer"
     },
     {
       "turn": 4,
@@ -353,7 +424,6 @@
       },
       "source": "model",
       "thought": "99% MOVE: icepunch, 1% MOVE: meteormash, 0% MOVE: thunderpunch",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2197,
       "latency_ms": 698,
@@ -364,7 +434,12 @@
         "MOVE: icepunch": 0.9868411112009978,
         "MOVE: thunderpunch": 0.0029506019254527927,
         "SWITCH: garchomp": 0.00244613491235952
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2197,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 4,
@@ -377,12 +452,17 @@
       },
       "source": "model",
       "thought": "Dragonite at 2 HP but +1/+1 and faster than Mega Metagross. Earthquake is super effective and should KO. If Metagross survives, Extreme Speed priority next. Gholdengo (40 HP) saved for Kingambit; Mimikyu full as backup vs Garchomp/Scizor. Expect Kingambit or Scizor as their last.",
-      "hidden_reasoning": "Dragonite at 2 HP, +1/+1, faster than Metagross. EQ is super effective. Metagross full HP — EQ at +1 likely KO? Mega Metagross def 153-222, EQ 100 BP super effective vs Steel. At +1 Atk 306 vs ~170 def... roughly 100*306*... damage ~ 2*100*1.5*306/(25*170)+2 ≈ huge, definitely KO range. Just EQ.",
       "note": "",
       "tokens": 2636,
       "latency_ms": 1641,
       "cost_usd": 0.000471188,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2436,
+      "completion_tokens": 200,
+      "reasoning_tokens": 115,
+      "finish_reason": "stop",
+      "upstream": "Wafer"
     },
     {
       "turn": 4,
@@ -395,12 +475,17 @@
       },
       "source": "model",
       "thought": "Metagross at 3% HP; Mimikyu's Shadow Sneak finishes it. Mimikyu full HP with Disguise intact handles their last (likely Kingambit/Scizor/Garchomp). Gholdengo at 40/194 too weak to switch in; save it only if forced. Watch Kingambit Sucker Punch.",
-      "hidden_reasoning": "Metagross at 3%, one more Pokémon coming. Mimikyu can Shadow Sneak to KO Metagross... but Metagross at 3% — Shadow Sneak KO. Mimikyu is better lead-in; Gholdengo at 20% is frail. Bring Mimikyu.",
       "note": "",
       "tokens": 2442,
       "latency_ms": 1822,
       "cost_usd": 0.000398995,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2285,
+      "completion_tokens": 157,
+      "reasoning_tokens": 82,
+      "finish_reason": "stop",
+      "upstream": "Wafer"
     },
     {
       "turn": 5,
@@ -413,7 +498,6 @@
       },
       "source": "model",
       "thought": "99% SWITCH: garchomp, 1% MOVE: meteormash, 0% MOVE: earthquake",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2322,
       "latency_ms": 683,
@@ -424,7 +508,12 @@
         "MOVE: icepunch": 0.00020168551196657282,
         "MOVE: thunderpunch": 0.00024327916540403736,
         "SWITCH: garchomp": 0.991237489736513
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2322,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 5,
@@ -437,12 +526,17 @@
       },
       "source": "model",
       "thought": "Shadow Sneak finishes 3% Metagross. Mimikyu (Disguise intact, Spell Tag) then faces their last: likely Kingambit (watch Sucker Punch), Scizor, Garchomp, or Chandelure. Gholdengo at 40/194 is a weak fallback. Plan: SD on the incoming switch if safe, or attack; Play Rough for Kingambit/Garchomp, Shadow Claw for Chandelure/Scizor.",
-      "hidden_reasoning": "Shadow Sneak finishes Metagross at 3%.",
       "note": "",
       "tokens": 2613,
       "latency_ms": 1234,
       "cost_usd": 0.000376773,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2483,
+      "completion_tokens": 130,
+      "reasoning_tokens": 33,
+      "finish_reason": "stop",
+      "upstream": "Wafer"
     },
     {
       "turn": 6,
@@ -455,7 +549,6 @@
       },
       "source": "model",
       "thought": "73% MOVE: stoneedge, 19% MOVE: earthquake, 8% MOVE: swordsdance",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2355,
       "latency_ms": 642,
@@ -466,7 +559,12 @@
         "MOVE: dragonclaw": 0.0015103220454551704,
         "MOVE: stoneedge": 0.7349650615871656,
         "SWITCH: metagrossmega": 0.00023161538720594218
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2355,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 6,
@@ -479,12 +577,17 @@
       },
       "source": "model",
       "thought": "Mimikyu Disguise intact — absorbs one hit. Garchomp 78%, likely faster. Plan: Swords Dance now (Disguise blocks their hit), then +2 Play Rough (SE) should KO or nearly; Shadow Sneak priority to finish. Gholdengo (40/194) is last resort vs nothing left after Garchomp — only Metagross at 3% remains, which Shadow Sneak finishes. Watch Rough Skin chip on contact moves.",
-      "hidden_reasoning": "Garchomp at 78%. Mimikyu 142 Atk, Spell Tag boosts Ghost moves. Shadow Claw 70×1.2×1.5 (Garchomp not weak to Ghost) = neutral ~126 BP vs Play Rough 90×2=180 vs Garchomp. Play Rough better but 90% acc. Garchomp could outspeed and hit with Dragon/Ground moves. Play Rough does ~180×42/... roughly 40-50%? Atk 142 vs Def ~103-161. Probably ~45-55%. Two Play Roughs needed. Garchomp may have Scale Shot/Earthquake. Mimikyu has Disguise intact — first hit blocked. So SD then attack? Garchomp damage blocked once. SD boosts Play Rough to kill. But Gholdengo at 20% is weak. Best: Swords Dance now (disguise absorbs a hit), then Play Rough twice. Risk: Garchomp uses SD too or dragon moves. I'll SD.",
       "note": "",
       "tokens": 2909,
       "latency_ms": 4561,
       "cost_usd": 0.000663036,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2580,
+      "completion_tokens": 329,
+      "reasoning_tokens": 222,
+      "finish_reason": "stop",
+      "upstream": "Wafer"
     },
     {
       "turn": 7,
@@ -497,7 +600,6 @@
       },
       "source": "model",
       "thought": "84% MOVE: earthquake, 10% MOVE: swordsdance, 6% MOVE: stoneedge",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2446,
       "latency_ms": 708,
@@ -508,7 +610,12 @@
         "MOVE: dragonclaw": 0.0009218378080890951,
         "MOVE: stoneedge": 0.060710324702446805,
         "SWITCH: metagrossmega": 0.00019322760954375656
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2446,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 7,
@@ -521,12 +628,17 @@
       },
       "source": "model",
       "thought": "Mimikyu at +2 Atk with Spell Tag. Play Rough is super effective on Garchomp and should KO it (or leave it in Shadow Sneak range). If it misses (10%), Garchomp likely KOs with Stone Edge—accept the risk. After Garchomp falls, only 3% Metagross remains; Shadow Sneak finishes it. Gholdengo (40/194) stays back.",
-      "hidden_reasoning": "Play Rough at +2 with Spell Tag should KO or heavily damage Garchomp. 90% accuracy risk; miss = Stone Edge hits. Shadow Sneak +2 also decent but weaker. Play Rough is right.",
       "note": "",
       "tokens": 2832,
       "latency_ms": 1394,
       "cost_usd": 0.000691968,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2680,
+      "completion_tokens": 152,
+      "reasoning_tokens": 61,
+      "finish_reason": "stop",
+      "upstream": "Wafer"
     },
     {
       "turn": 7,
@@ -539,7 +651,6 @@
       },
       "source": "forced",
       "thought": "",
-      "hidden_reasoning": "",
       "note": "Only one legal action: played without asking.",
       "tokens": 0,
       "latency_ms": 0,
@@ -557,7 +668,6 @@
       },
       "source": "model",
       "thought": "96% MOVE: meteormash, 3% MOVE: earthquake, 1% MOVE: icepunch",
-      "hidden_reasoning": "",
       "note": "",
       "tokens": 2518,
       "latency_ms": 593,
@@ -567,7 +677,12 @@
         "MOVE: earthquake": 0.028922265171113584,
         "MOVE: icepunch": 0.009389684749394488,
         "MOVE: thunderpunch": 0.003914202948777075
-      }
+      },
+      "attempts": 1,
+      "prompt_tokens": 2518,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "finish_reason": "decision"
     },
     {
       "turn": 8,
@@ -580,12 +695,17 @@
       },
       "source": "model",
       "thought": "Mimikyu at +2; Metagross-Mega at 3%. Shadow Sneak (priority, super effective) finishes it for the win. Gholdengo stays back.",
-      "hidden_reasoning": "Shadow Sneak finishes 3% Metagross. Win.",
       "note": "",
       "tokens": 2847,
       "latency_ms": 925,
       "cost_usd": 0.000594792,
-      "probabilities": null
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2776,
+      "completion_tokens": 71,
+      "reasoning_tokens": 25,
+      "finish_reason": "stop",
+      "upstream": "Wafer"
     }
   ]
 }
