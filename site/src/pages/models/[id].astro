@@ -4,7 +4,8 @@ import MatchList from '../../components/MatchList.astro';
 import { getCollection, render } from 'astro:content';
 import Rating from '../../components/Rating.astro';
 import DraftedTeam from '../../components/DraftedTeam.astro';
-import { allModels, benches, boardById, boardHref, boardModels, boards, fmtCost, fmtLongDate, fmtPct, isModel, mainBoard, matchEntries, meta, provisionalTitle, quantTitle, roleLabel, servedTitle, type Model } from '../../lib/data';
+import { allModels, benches, boardById, boardHref, boardModels, boards, fmtCost, fmtLongDate, fmtPct, isModel, mainBoard, matchEntries, meta, provisionalTitle, quantTitle, roleLabel, servedTitle, thinkingTagDetail, thinkingTagLabel, type Model } from '../../lib/data';
+import { routes } from '../../lib/routes';
 
 export async function getStaticPaths() {
   return (await allModels()).map((model) => ({ params: { id: model.config_id }, props: { model } }));
@@ -88,6 +89,24 @@ const facts: [string, string][] = [
     <div><dt class="small muted">Rating (95% CI)</dt><dd><Rating model={m} /></dd></div>
     {facts.map(([k, v]) => (<div><dt class="small muted">{k}</dt><dd class="num">{v}</dd></div>))}
   </dl>
+
+  {m.thinking_tag && (
+    <section class="prose small thinking-tag">
+      <h2>Thinking far past the budget</h2>
+      <p>
+        {m.thinking_tag.state === 'tagged' ? <strong>{thinkingTagLabel(m.thinking_tag)}</strong> : <span>Tag: <em>{m.thinking_tag.state}</em>{m.thinking_tag.note && ` (${m.thinking_tag.note})`}</span>}.
+        {' '}{thinkingTagDetail(m.thinking_tag)}. The line is {m.thinking_tag.line_tokens.toLocaleString('en-US')} reasoning
+        tokens per attempt, the same for every model; each attempt counts once and drafts don't count. A published tag: it
+        changes no rating. <a href={routes.methodsFor(m.home_board ?? mainBoard.id)}>The full test</a>.
+      </p>
+      {m.thinking_tag.upstreams.length > 1 && (
+        <p>By upstream: {m.thinking_tag.upstreams.map((u) => `${u.upstream || 'unnamed'} ${u.at_or_over} of ${u.attempts}${u.no_count ? ` (${u.no_count} without a count)` : ''}`).join('; ')}.</p>
+      )}
+      {m.thinking_tag.above_cap.length > 0 && (
+        <p>Above the output cap: {m.thinking_tag.above_cap.map((a, i) => <>{i > 0 && '; '}{a.match_id ? <a href={routes.match(a.match_id)}>{a.reasoning_tokens.toLocaleString('en-US')}</a> : a.reasoning_tokens.toLocaleString('en-US')} ({a.upstream || 'unnamed'}, {a.finish_reason || 'no finish reason'})</>)}.</p>
+      )}
+    </section>
+  )}
 
   {About && (
     <section class="about prose">

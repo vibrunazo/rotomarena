@@ -65,6 +65,10 @@ before game one (rules and draft hashes, commits). `scripts/render_prompt_fixtur
 A version with a `schedule` (c6) plays two ladders: `ladder round-robin` plays it wave by wave (ladder.two_ladders_run,
 schedule.plan_wave): each model's check run (its bot mirrors) first, then its price tier's own-team and mirror games;
 drafts rotate least-used first; every paid and very expensive model outside the three bridges plays exactly its tier's games of each kind (a short model's overflow goes to a free model, else a bridge; `ladder simulate` checks the counts and the run monitor projects the run with the same planner); ratings are two fits (own-team, mirror) and Main, their mean.
+c6's thinking tag (thinking_tag.py; its four numbers are `ruleset.thinking_tag`, frozen, and every page words them from
+there): a share of a model's rated non-forced battle attempts at or over a line of reasoning tokens, judged from a minimum
+of attempts with a count (a missing count is `null`, not 0); attempts over the cap are listed. It is exported with one
+exploratory refit without the tagged models (/methods only) and feeds nothing else.
 
 Or for non-LLM testing, prefer fast baseline agents:
 ```powershell

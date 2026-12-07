@@ -3,7 +3,7 @@
 // version's stored rules (meta.rulesets), its facts (meta.version_facts) and the board's exported figures. Nothing
 // here is typed by hand that the data can say; parts that only some versions have (c6's two ladders, its check run
 // and budget) show only when their data is there.
-import { allModels, boardModels, boards, fmtCost, fmtInt, fmtPct, isModel, matchEntries, meta, type Board } from '../lib/data';
+import { allModels, boardModels, boards, fmtCost, fmtInt, fmtPct, isModel, matchEntries, meta, thinkingTagLabel, type Board } from '../lib/data';
 import { routes } from '../lib/routes';
 
 interface Props { board: Board }
@@ -56,6 +56,14 @@ const funded = board.credit_funded ?? {};
 const prereg = facts.preregistration;
 const drafted = contestants.filter((m) => m.drafts?.length || m.own_minus_mirror);
 const share = (x: number | null | undefined) => (x == null ? '—' : fmtPct(x, 1));
+// c6's thinking tag: the rule's numbers from the stored rules, each model's figures, every attempt above the cap,
+// and the exploratory refit without the tagged models (here only, never on a board)
+const tagRule = rules.thinking_tag as { line_tokens: number; share: number; min_attempts: number; cap_tokens: number } | undefined;
+const tagRows = everyone.filter((m) => m.boards[board.id].thinking_tag).map((m) => ({ m, t: m.boards[board.id].thinking_tag! }));
+const aboveCap = tagRows.flatMap(({ m, t }) => t.above_cap.map((a) => ({ m, ...a })));
+const taggedIds = leaderboard.thinking_tagged ?? [];
+const refitRows = everyone.filter((m) => m.boards[board.id].untagged_refit);
+const elo = (x: number | null | undefined) => (x == null ? '—' : String(Math.round(x)));
 ---
 <section class="prose">
   <p class="lede">
@@ -139,8 +147,9 @@ const share = (x: number | null | undefined) => (x == null ? '—' : fmtPct(x, 1
   As its rated games recorded them (batching from the registry), and as observed in those games; * marks a model whose
   games were played under more than one setting (the most common is shown). Thinking is the tokens per request that
   providers reported, in games played through the API; some providers report none. A budget is sent to every model,
-  but some providers think past it: the output cap is the limit every provider enforces. Cost is at the model's own
-  prices: list price, or without the batch discount.
+  but some providers think past it, and the output cap is the limit nearly every provider enforces (on c5 one did not:
+  Grok 4.7's upstream returned answers with 8,800 to 16,400 reasoning tokens, finish reason stop). Cost is at the
+  model's own prices: list price, or without the batch discount.
 </p>
 <div class="table-scroll">
   <table class="settings">
@@ -164,6 +173,99 @@ const share = (x: number | null | undefined) => (x == null ? '—' : fmtPct(x, 1
     </tbody>
   </table>
 </div>
+
+{tagRule && (
+  <>
+    <h2>Thinking far past the budget</h2>
+    <div class="prose small">
+      <p>
+        A tag, not a gate, fixed with the rules before the first game. A model is tagged when at least
+        {' '}{fmtPct(tagRule.share)} of its rated, non-forced battle attempts report {fmtInt(tagRule.line_tokens)} or more
+        reasoning tokens{rules.thinking_budget ? ` (${(tagRule.line_tokens / rules.thinking_budget).toFixed(1)}× the ${fmtInt(rules.thinking_budget)}-token budget)` : ''},
+        judged once it has {fmtInt(tagRule.min_attempts)} attempts with a reported count. Each attempt counts once with
+        its own tokens: a turn answered on a second try is two attempts, never summed. Draft attempts are not counted.
+        Every model is held to the same reference, those sent an effort instead of a budget included, pooled over the
+        upstreams that served it, with each upstream's figures below.
+      </p>
+      <p>
+        With N attempts, H at or over the line and U without a count: <em>not reported</em> if no attempt has a count
+        (a local server enforces its budget itself and reports none); <em>too few turns</em> below
+        {' '}{fmtInt(tagRule.min_attempts)} attempts with a count; <em>tagged</em> if H/N is {fmtPct(tagRule.share)} or
+        more; <em>not tagged</em> if (H+U)/N is under {fmtPct(tagRule.share)}; otherwise <em>insufficient
+        telemetry</em>. It is a running figure, provisional while the run has games left for the model. It feeds no
+        rating, admission, withdrawal, retry, schedule or cost figure; only the exploratory refit below.
+      </p>
+    </div>
+    <div class="table-scroll">
+      <table class="settings">
+        <thead><tr><th>Model</th><th>State</th><th class="r">H / N</th><th class="r">Share</th><th class="r">No count</th>
+          <th>Asked</th><th>By upstream (H / N)</th></tr></thead>
+        <tbody>
+          {tagRows.map(({ m, t }) => (
+            <tr>
+              <td><a href={routes.model(m.config_id)}>{m.display_name}</a></td>
+              <td title={t.state === 'tagged' ? thinkingTagLabel(t) : undefined}>{t.state}{t.note && <span class="muted small"> ({t.note})</span>}{t.provisional && <span class="muted small"> · provisional</span>}</td>
+              <td class="r num">{fmtInt(t.at_or_over)} / {fmtInt(t.attempts)}</td>
+              <td class="r num">{share(t.share)}</td>
+              <td class="r num">{fmtInt(t.no_count)}</td>
+              <td class="small">{t.asked ?? '—'}</td>
+              <td class="small">{t.upstreams.map((u) => `${u.upstream || 'unnamed'} ${fmtInt(u.at_or_over)}/${fmtInt(u.attempts)}${u.no_count ? ` (${fmtInt(u.no_count)} no count)` : ''}`).join(', ') || '—'}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <h3>Thinking above the output cap</h3>
+    <p class="prose small muted">Every battle attempt that reported more than {fmtInt(tagRule.cap_tokens)} reasoning tokens, the output cap. Listed, not counted against anything.</p>
+    {aboveCap.length ? (
+      <div class="table-scroll">
+        <table class="settings">
+          <thead><tr><th>Model</th><th class="r">Reasoning tokens</th><th>Upstream</th><th>Finish reason</th><th>Game</th></tr></thead>
+          <tbody>
+            {aboveCap.map((a) => (
+              <tr>
+                <td><a href={routes.model(a.m.config_id)}>{a.m.display_name}</a></td>
+                <td class="r num">{fmtInt(a.reasoning_tokens)}</td>
+                <td class="small">{a.upstream || '—'}</td>
+                <td class="small">{a.finish_reason || '—'}</td>
+                <td class="small">{a.match_id ? <a href={routes.match(a.match_id)}>turn {a.turn}</a> : '—'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    ) : <p class="small muted">None.</p>}
+    {taggedIds.length > 0 && (
+      <>
+        <h3>Exploratory: refitted without the tagged models</h3>
+        <p class="prose small muted">
+          Both ladders and Main refitted on the games without {taggedIds.map((id) => everyone.find((m) => m.config_id === id)?.display_name ?? id).join(', ')}.
+          Exploratory and never on a board: leaving models out changes everyone else's opponents, and it is no
+          equal-budget estimate. <code>verify_audit.py</code> recomputes it.
+        </p>
+        <div class="table-scroll">
+          <table class="settings">
+            <thead><tr><th>Model</th><th class="r">Main</th><th class="r">Refit Main</th><th class="r">Refit Own-Team</th><th class="r">Refit Mirror</th></tr></thead>
+            <tbody>
+              {refitRows.map((m) => {
+                const e = m.boards[board.id];
+                return (
+                  <tr>
+                    <td><a href={routes.model(m.config_id)}>{m.display_name}</a></td>
+                    <td class="r num">{elo(e.main?.rating)}</td>
+                    <td class="r num">{elo(e.untagged_refit!.main)}</td>
+                    <td class="r num">{elo(e.untagged_refit!.own_team)}</td>
+                    <td class="r num">{elo(e.untagged_refit!.mirror)}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </>
+    )}
+  </>
+)}
 
 {(unrated.length > 0 || withExcluded.length > 0 || retired.length > 0 || withdrawn.length > 0 || never.length > 0) && (
   <>

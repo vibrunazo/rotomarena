@@ -5,7 +5,8 @@ ratings come out of the published games again, fitted by a solver written here (
 
 Reads only the export: outcomes.json, matches/, retracted/, reasoning/, models.json and meta.json. Exits 1 and lists
 what failed if anything doesn't check out. Also reports, without failing: each board refitted with another anchor
-(ranks must not move) and refitted on language models' games alone."""
+(ranks must not move) and refitted on language models' games alone. From c6 it recomputes each model's thinking tag
+from the match files' attempt records and the exploratory refit without the tagged models (failing on a mismatch)."""
 
 from __future__ import annotations
 
@@ -179,6 +180,68 @@ for board in meta["leaderboards"]:
                 check(min(own["ci_low"], mir["ci_low"]) - TOLERANCE <= main["ci_low"]
                       and main["ci_high"] <= max(own["ci_high"], mir["ci_high"]) + TOLERANCE,
                       f"{board['id']} {cid}: Main's interval lies outside its two ladders' intervals")
+
+    # c6's thinking tag, recomputed from the match files: each non-forced battle attempt once, with its own reasoning
+    # tokens (null: no count); then the exploratory refit without the tagged models (the anchor is never left out)
+    tag_rules = next((((meta["rulesets"].get(v) or {}).get("thinking_tag")) for v in reversed(board["versions"])
+                      if (meta["rulesets"].get(v) or {}).get("thinking_tag")), None)
+    if tag_rules:
+        line, share, least = tag_rules["line_tokens"], tag_rules["share"], tag_rules["min_attempts"]
+        counted = {}  # config id -> [N, H, U, above the cap]
+        for row in rows:
+            record_ = files[row["id"]]
+            for p in record_["players"]:
+                if p.get("agent_type") != "direct_llm":
+                    continue
+                c = counted.setdefault(p["config_id"], [0, 0, 0, 0])
+                for d in record_["decisions"]:
+                    if d["role"] != p["role"] or d["source"] == "forced":
+                        continue
+                    for a in d.get("attempt_records", []):
+                        t = a.get("reasoning_tokens")
+                        c[0] += 1
+                        c[1] += t is not None and t >= line
+                        c[2] += t is None
+                        c[3] += t is not None and t > tag_rules["cap_tokens"]
+
+        def tag_state(n, h, u):
+            if n == 0 or n == u:
+                return "not reported"
+            if n - u < least:
+                return "too few turns"
+            return "tagged" if h / n >= share else "not tagged" if (h + u) / n < share else "insufficient telemetry"
+
+        tagged_here = sorted(k for k, (n, h, u, _) in counted.items() if tag_state(n, h, u) == "tagged")
+        check(tagged_here == board.get("thinking_tagged", []),
+              f"{board['id']}: tagged {tagged_here} here, {board.get('thinking_tagged', [])} published")
+        for m in models:
+            entry = m["boards"].get(board["id"]) or {}
+            if m["config_id"] not in counted:
+                continue
+            n, h, u, above = counted[m["config_id"]]
+            tag = entry.get("thinking_tag") or {}
+            check((tag.get("state"), tag.get("attempts"), tag.get("at_or_over"), tag.get("no_count"), len(tag.get("above_cap", [])))
+                  == (tag_state(n, h, u), n, h, u, above),
+                  f"{board['id']} {m['config_id']}: thinking tag {tag.get('state')} ({tag.get('at_or_over')}/{tag.get('attempts')}, "
+                  f"{tag.get('no_count')} without a count) published, {tag_state(n, h, u)} ({h}/{n}, {u}) here")
+        out = set(tagged_here) - {board["anchor"]}
+        if out and two:
+            refit = {k: fit([as_game(r) for r in rows if r.get("match_kind") == k and not {as_game(r)[0], as_game(r)[1]} & out],
+                            board["anchor"], meta["ladder"]["anchor_rating"]) for k in ("own_team", "mirror")}
+            for m in models:
+                published = (m["boards"].get(board["id"]) or {}).get("untagged_refit")
+                cid = m["config_id"]
+                mine_r = {"own_team": refit["own_team"].get(cid), "mirror": refit["mirror"].get(cid)}
+                mine_r["main"] = ((mine_r["own_team"] + mine_r["mirror"]) / 2
+                                  if None not in (mine_r["own_team"], mine_r["mirror"]) else None)
+                if cid in out:
+                    check(published is None, f"{board['id']} {cid}: tagged, yet in the exploratory refit")
+                    continue
+                for k, v in mine_r.items():
+                    pub = (published or {}).get(k)
+                    check((v is None) == (pub is None) and (v is None or abs(v - pub) <= TOLERANCE),
+                          f"{board['id']} {cid}: exploratory refit without the tagged models, {k} published {pub}, here {v}")
+            print(f"{board['id']}: thinking tag on {', '.join(tagged_here)}; exploratory refit without them checked")
 
     # Reported, not failed: another anchor must leave the order alone; and how language models rank among themselves
     order = sorted(ratings, key=ratings.get)

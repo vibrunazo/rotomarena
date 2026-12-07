@@ -192,6 +192,22 @@ class ScheduleConfig(BaseModel):
     provisional_mirror_games: int = Field(default=10, description="Mirror games before a model stops being provisional")
 
 
+class ThinkingTagConfig(BaseModel):
+    """c6's automatic tag for a model that thinks far past the budget (docs/plan-epoch-verified.md, WS 2.3 item 1):
+    tagged when at least `share` of its rated, non-forced battle attempts report `line_tokens` or more reasoning
+    tokens, judged from `min_attempts` attempts with a count. Each attempt counts once with its own tokens; draft
+    attempts are not counted. Separately, every battle attempt reporting more than `cap_tokens` is listed. The tag is
+    published (models.json, /methods) and feeds one exploratory refit; nothing else reads it (thinking_tag.py)."""
+
+    # No defaults: the four numbers are the version's settings (config.yaml), frozen with its rules
+    line_tokens: int = Field(ge=1, description="Reasoning tokens from which an attempt is far past the budget, the "
+                             "same reference for every model")
+    share: float = Field(gt=0, lt=1, description="Share of attempts at or over the line that tags a model")
+    min_attempts: int = Field(ge=1, description="Attempts with a reported count before a model is judged")
+    cap_tokens: int = Field(ge=1, description="Attempts reporting more than this are listed as thinking above the "
+                            "output cap, each with its count, upstream and finish reason")
+
+
 class RulesetConfig(BaseModel):
     """Rules shared by every player of a benchmark version. Recorded in every match; changing them needs a new version.
     `profile` fills in reasoning, max_output_tokens and turn_timeout unless they are set explicitly."""
@@ -326,6 +342,9 @@ class RulesetConfig(BaseModel):
         "effort nearest thinking_budget / max_output_tokens (low 20%, medium 50%, high 80%: OpenRouter's points), "
         "in battles and drafts alike: a draft's 4,096 of 16,384 would otherwise read as a lower effort than a "
         "battle's 4,096 of 8,192. Everyone else gets the budget. Confirmed by the paid scratch measurement")
+    thinking_tag: Optional[ThinkingTagConfig] = Field(
+        default=None, description="c6 onward: the thinking tag's four numbers, frozen with the rules (ThinkingTagConfig). "
+        "Unset: no tag (s1-c5)")
     min_legal_drafts: Optional[int] = Field(
         default=None, ge=1,
         description="Drafts a model needs that are its own legal team (no Pokémon replaced, legal after any item- or "

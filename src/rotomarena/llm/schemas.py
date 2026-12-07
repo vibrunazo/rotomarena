@@ -11,7 +11,9 @@ class LLMUsageMetrics(BaseModel):
 
     prompt_tokens: int = 0
     completion_tokens: int = 0
-    reasoning_tokens: int = 0
+    # Thinking tokens as the provider reported them; None when it reported no count (llama.cpp's servers, some
+    # upstreams), which is not a 0: an API that says 0 counted none (the thinking tag tells the two apart)
+    reasoning_tokens: Optional[int] = None
     cached_tokens: int = 0  # of the prompt, read from the provider's prompt cache (as the provider reports)
     cache_write_tokens: int = 0  # of the prompt, written to the cache (Claude bills them at 1.25x)
     total_tokens: int = 0
@@ -38,7 +40,8 @@ class LLMUsageMetrics(BaseModel):
         return self.model_copy(update={
             "prompt_tokens": self.prompt_tokens + other.prompt_tokens,
             "completion_tokens": self.completion_tokens + other.completion_tokens,
-            "reasoning_tokens": self.reasoning_tokens + other.reasoning_tokens,
+            "reasoning_tokens": (None if self.reasoning_tokens is None and other.reasoning_tokens is None
+                                 else (self.reasoning_tokens or 0) + (other.reasoning_tokens or 0)),
             "cached_tokens": self.cached_tokens + other.cached_tokens,
             "cache_write_tokens": self.cache_write_tokens + other.cache_write_tokens,
             "total_tokens": self.total_tokens + other.total_tokens,

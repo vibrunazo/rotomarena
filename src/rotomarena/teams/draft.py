@@ -404,7 +404,8 @@ def _sha(text: str) -> str:
 def _attempt_record(attempt: int, completion, text: str, reasoning: str, extra: Dict[str, Any]) -> Dict[str, Any]:
     m = completion.metrics
     return {"attempt": attempt, "answer": text, "reasoning": reasoning, "thought": _tag(text, "thought"), **extra,
-            "tokens": m.total_tokens, "prompt_tokens": m.prompt_tokens, "latency_ms": round(m.latency_ms),
+            "tokens": m.total_tokens, "prompt_tokens": m.prompt_tokens, "completion_tokens": m.completion_tokens,
+            "reasoning_tokens": m.reasoning_tokens, "latency_ms": round(m.latency_ms),
             "cost_usd": m.cost_usd,
             "list_cost_usd": m.list_cost_usd, "finish_reason": m.finish_reason, "served_model": m.served_model,
             "upstream": m.upstream, "thinking_sent": m.thinking_sent, "temperature_sent": m.temperature_sent}

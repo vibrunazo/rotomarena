@@ -19,6 +19,7 @@ from rotomarena.costs import estimated_cost_per_game, is_free
 from rotomarena.matchmaker.runner import MatchRunner
 from rotomarena.rating import Rating, TwoLadders, compute_ratings, two_ladders
 from rotomarena.rulesets import current_rules, rules_hash, same_rules, settings_current, stored_rules
+from rotomarena.thinking_tag import tagged, thinking_tags
 from rotomarena.results import (Outcome, autopilot_rate, fault_rate, games_between, games_by_kind, load_matches,
                                 rated_outcomes,
                                 void_culprits, void_reason, withdrawals)
@@ -96,6 +97,11 @@ class LadderState:
     kind_games: Dict[Tuple[frozenset, Optional[str]], int] = field(default_factory=dict)
     ladders: Optional[TwoLadders] = None
     llm_only: Optional[TwoLadders] = None
+    # c6's thinking tag ({config id: its figures}, thinking_tag.py) over the rated games, and the exploratory refit
+    # without the tagged models (None when none is tagged): published on /methods, never on a board. Nothing else
+    # reads either: no rating, schedule or gate
+    thinking_tags: Dict[str, Dict] = field(default_factory=dict)
+    untagged: Optional[TwoLadders] = None
 
     def games(self, a: str, b: str, kind: Optional[str] = None) -> int:
         """Rated games between a and b: of one kind ("own_team", "mirror"), or of every kind."""
@@ -147,19 +153,25 @@ def versions_state(app_cfg: AppConfig, versions: List[str], rate: bool = True,
     superseded = sum(1 for _, status, _ in excluded if status == "excluded_settings")
     outcomes = rated_outcomes(matches, app_cfg.ladder.max_autopilot)
     anchor = anchor or app_cfg.ladder.anchor
-    ladders = llm_only = None
+    ladders = llm_only = untagged = None
+    rated_ids = {o.match_id for o in outcomes}
+    tag_settings = (stored_rules(versions[-1], app_cfg.rulesets_dir) or {}).get("thinking_tag") if versions else None
+    tags = thinking_tags([m for m in matches if m.match_id in rated_ids], tag_settings)
     if rate and any(o.match_kind for o in outcomes):  # c6: two ladders and their mean
         settings = dict(anchor=anchor, anchor_rating=app_cfg.ladder.anchor_rating,
                         bootstrap_samples=app_cfg.ladder.bootstrap_samples)
         ladders = two_ladders(outcomes, **settings)
         llms = {p.config_id for m in matches for p in m.players if p.agent_type == "direct_llm"}
         llm_only = two_ladders([o for o in outcomes if o.p1 in llms and o.p2 in llms], **settings)
+        out = set(tagged(tags)) - {anchor}  # the anchor is never left out: it fixes the scale
+        if out:
+            untagged = two_ladders([o for o in outcomes if o.p1 not in out and o.p2 not in out], **settings)
         ratings = ladders.main
     else:
         ratings = compute_ratings(outcomes, anchor=anchor, anchor_rating=app_cfg.ladder.anchor_rating,
                                   bootstrap_samples=app_cfg.ladder.bootstrap_samples) if rate else {}
     return LadderState(matches, outcomes, ratings, games_between(outcomes), mismatch, superseded, excluded,
-                       list(versions), games_by_kind(outcomes), ladders, llm_only)
+                       list(versions), games_by_kind(outcomes), ladders, llm_only, tags, untagged)
 
 
 def control_opponents(config_id: str, app_cfg: AppConfig, force: bool = False,

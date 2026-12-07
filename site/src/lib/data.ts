@@ -21,7 +21,8 @@ type H2H = { a: string; b: string; games: number; a_wins: number; b_wins: number
 export const headToHeadFor = (board: string): H2H[] => (headToHeadJson as Record<string, H2H[]>)[board] ?? [];
 
 export type Board = { id: string; title: string; description: string; category: string | null; bench: string | null; versions: string[]; anchor: string; archived?: boolean; rated_matches: number; models: number;
-  exclusions?: { config_id: string; why: string }[]; credit_funded?: Record<string, string> };
+  exclusions?: { config_id: string; why: string }[]; credit_funded?: Record<string, string>;
+  thinking_tagged?: string[] };  // c6: the models carrying the thinking tag
 /** The rankings: one per benchmark, each fitted over the rated games of that benchmark's ruleset versions only. */
 export const boards = meta.leaderboards as Board[];
 
@@ -111,6 +112,17 @@ export function roleTitle(role: string, type?: string): string | undefined {
     sparring: 'Plays every new model during placement, so the top of the table has a strong common opponent',
   }[role];
 }
+
+/** c6's thinking tag, as a model's board entry exports it (thinking_tag.py). */
+export type ThinkingTag = NonNullable<Model['thinking_tag']>;
+// The tag's label, in one place (a suggestion, not yet the maintainer's wording): change this line to reword it
+export const thinkingTagLabel = (t: ThinkingTag) =>
+  `Thinks far past the budget: ${fmtPct(t.share ?? 0)} of battle answers used ${fmtInt(t.line_tokens)} or more thinking tokens`;
+/** Its counts, what it was asked for and whether it is final, for a tooltip or a table. */
+export const thinkingTagDetail = (t: ThinkingTag) =>
+  `${fmtInt(t.at_or_over)} of ${fmtInt(t.attempts)} battle attempts` +
+  (t.no_count ? `, ${fmtInt(t.no_count)} without a count` : '') + (t.asked ? `; asked: ${t.asked}` : '') +
+  (t.provisional ? '; provisional: the run has games left for it' : '');
 
 export const provisionalTitle = (games: number) =>
   `Fewer than ${games} rated games: the rating is an early estimate and can still move a lot`;

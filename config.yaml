@@ -187,6 +187,9 @@ rulesets:
     fault_rate_threshold: 0.10
     fault_rate_min_decisions: 40
     check_run_games: 10
+    # a tag, not a gate (thinking_tag.py): `share` of a model's rated non-forced battle attempts at `line_tokens` or more
+    # reasoning tokens, judged from `min_attempts` with a count; attempts over `cap_tokens` are listed
+    thinking_tag: {line_tokens: 6144, share: 0.20, min_attempts: 100, cap_tokens: 8192}
     schedule:
       tier_edge_usd: 0.20
       games_per_set: 3

@@ -16,6 +16,7 @@ from rotomarena.config import MODEL_TYPES, AppConfig, derived_model_key
 from rotomarena.ladder import LadderState, versions_state
 from rotomarena.rulesets import current_rules, stored_rules
 from rotomarena.rating import Rating
+from rotomarena.thinking_tag import tagged
 from rotomarena.results import autopilot_rate, load_matches, player_turns, void_reason, withdrawals
 from rotomarena.telemetry.breadcrumbs import MatchPlayer, MatchTelemetry, TurnBreadcrumb
 from rotomarena.teams.draft import _id, is_champions, load_drafts, team_species
@@ -232,12 +233,12 @@ def realised_thinking(turns: List[TurnBreadcrumb], budget: Optional[int]) -> Opt
     """Thinking tokens per request, as the provider reported them: each try's own count where recorded (from c6),
     else turns answered in one try (a two-try turn's record adds both). None when no request reported any thinking
     (local servers and some providers report none)."""
-    counts = []
+    counts = []  # a request that reported no count (None, from c6) is left out, not read as 0
     for b in turns:
         if b.attempt_metrics:
-            counts += [a.get("reasoning_tokens") or 0 for a in b.attempt_metrics if "reasoning_tokens" in a]
-        elif b.llm_metrics and b.attempts == 1:
-            counts.append(b.llm_metrics.get("reasoning_tokens") or 0)
+            counts += [a["reasoning_tokens"] for a in b.attempt_metrics if a.get("reasoning_tokens") is not None]
+        elif b.llm_metrics and b.attempts == 1 and b.llm_metrics.get("reasoning_tokens") is not None:
+            counts.append(b.llm_metrics["reasoning_tokens"])
     if not counts or not any(counts):
         return None
     return {"requests": len(counts), "median": round(statistics.median(counts)), "p90": round(_quantile(counts, 0.9)),
@@ -541,8 +542,26 @@ def draft_rows(app_cfg: AppConfig, drafts: Dict[str, Dict[str, Any]], version: s
     return rows
 
 
+def games_left(app_cfg: AppConfig, state: LadderState) -> set:
+    """The models a scheduled version's run still has games for (the run monitor's projection: schedule.plan_wave
+    run forward from the games played): their thinking tags are provisional. Empty for a version with no schedule
+    or no longer configured, and for a withdrawn or Not run model (it plays no more)."""
+    version = state.versions[-1] if state.versions else None
+    if version not in app_cfg.rulesets or not app_cfg.rulesets[version].schedule:
+        return set()
+    from rotomarena.gate import load_run
+    from rotomarena.ladder import check_run_cost, round_robin_ids
+    from rotomarena.schedule import projected_plan
+
+    cfg = app_cfg.playing(version)
+    run = load_run(cfg, version)
+    ids = [k for k in cfg.ruleset.schedule.roster or [] if k in round_robin_ids(cfg)]
+    plan = projected_plan(cfg, state, ids, {k: check_run_cost(cfg, state, k) for k in ids}, not_run=run["not_run"])
+    return {x for p in plan if p["planned"] > p["done"] for x in (p["a"], p["b"])}
+
+
 def _board_entry(state: LadderState, config_id: str, app_cfg: AppConfig,
-                 drafts: List[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
+                 drafts: List[Dict[str, Any]], left: frozenset = frozenset()) -> Optional[Dict[str, Any]]:
     """One model's standing and behaviour on one leaderboard, from that board's games only (no figure mixes
     versions): its rating, and the stats of its rated games. None if it has no game there (rated, void or excluded).
     `drafts`: its draft records under the board's versions. The two-ladder ratings of c6 (main, mirror, own_team)
@@ -580,6 +599,9 @@ def _board_entry(state: LadderState, config_id: str, app_cfg: AppConfig,
         "settings": settings,
         # a frozen version (c6) withdrew it: DNF (fault rate), or incomplete (served model changed); None otherwise
         "withdrawn": withdrawn,
+        # c6's thinking tag over its rated games (thinking_tag.py): provisional while the run has games left for it
+        **({"thinking_tag": {**state.thinking_tags[config_id], "provisional": config_id in left}}
+           if config_id in state.thinking_tags else {}),
         **model_stats(config_id, rated, app_cfg.agents.get(config_id), settings.get("thinking_budget")),
     }
 
@@ -616,6 +638,11 @@ def _two_ladders_entry(state: LadderState, config_id: str, rules: Optional[Dict[
         refit = {k: (r.rating if (r := getattr(state.llm_only, k).get(config_id)) else None) for k in ("own_team", "mirror")}
         if any(v is not None for v in refit.values()):
             out["llm_only"] = refit
+    if state.untagged:  # the exploratory refit without the tagged models: /methods only, never a board
+        refit = {k: (r.rating if (r := getattr(state.untagged, k).get(config_id)) else None)
+                 for k in ("own_team", "mirror", "main")}
+        if any(v is not None for v in refit.values()):
+            out["untagged_refit"] = refit
     if config_id in state.ladders.own_minus_mirror:
         point, low, high = state.ladders.own_minus_mirror[config_id]
         out["own_minus_mirror"] = {"value": point, "ci_low": low, "ci_high": high}
@@ -853,8 +880,9 @@ def export_site(app_cfg: AppConfig, out_dir: str | Path) -> Dict[str, int]:
         drafts = _board_drafts(app_cfg, b.versions)
         ids = {p.config_id for m in states[b.id].matches for p in m.players}
         ids |= {p.config_id for m, _, _ in states[b.id].excluded for p in m.players}
+        left = frozenset(games_left(app_cfg, states[b.id])) if states[b.id].thinking_tags else frozenset()
         for cid in ids:
-            entry = _board_entry(states[b.id], cid, app_cfg, drafts.get(cid, []))
+            entry = _board_entry(states[b.id], cid, app_cfg, drafts.get(cid, []), left)
             if entry:
                 entries.setdefault(cid, {})[b.id] = entry
     models = _model_rows(matches + [m for m, _, _ in excluded], boards, entries, main_id, app_cfg)
@@ -931,6 +959,8 @@ def export_site(app_cfg: AppConfig, out_dir: str | Path) -> Dict[str, int]:
         "settings_superseded": sum(per_version[v].superseded for v in all_versions),
         "leaderboards": [{**b.model_dump(), **_board_exclusions(app_cfg, b, entries),
                           "rated_matches": len(states[b.id].outcomes),
+                          # c6: the models carrying the thinking tag, left out of the exploratory refit
+                          **({"thinking_tagged": tagged(states[b.id].thinking_tags)} if states[b.id].thinking_tags else {}),
                           "models": sum(1 for r in states[b.id].ratings.values() if r.games),
                           "median_games_per_pair": _median(states[b.id].pair_games.values())} for b in boards],
         # The bench families (SWE-bench style): each with its leaderboards, the first being its main one

@@ -92,7 +92,9 @@ def test_a_two_ladder_version_end_to_end_through_ladder_export_and_audit(tmp_pat
     from rotomarena.telemetry.breadcrumbs import MatchPlayer, MatchTelemetry, TurnBreadcrumb
 
     rules = {"version": "c6x", "frozen": True, "infra_void_turns": 2, "infra_void_share": 0.10,
-             "team_mode": "draft", "format": "gen9championsrotomarenabssregmb"}
+             "team_mode": "draft", "format": "gen9championsrotomarenabssregmb",
+             # m1 thinks far past the budget (judged here from 50 attempts with a count, not c6's 100)
+             "thinking_tag": {"line_tokens": 6144, "share": 0.2, "min_attempts": 50, "cap_tokens": 8192}}
     (tmp_path / "rulesets").mkdir()
     (tmp_path / "rulesets" / "c6x.json").write_text(json.dumps({"version": "c6x", "rules": rules}), encoding="utf-8")
     types = {"m1": "direct_llm", "m2": "direct_llm", "gpt": "direct_llm", "pokechamp": "pokechamp",
@@ -103,9 +105,15 @@ def test_a_two_ladder_version_end_to_end_through_ladder_export_and_audit(tmp_pat
         n[0] += 1
         players = [MatchPlayer(config_id=x, display_name=x, agent_type=types[x], username=x, role=r,
                                draft_owner=a, draft_index=1) for x, r in ((a, "p1"), (b, "p2"))]
-        crumbs = [TurnBreadcrumb(turn=i + 1, agent_name=a, agent_type=types[a], decision_source=s)
-                  for i, s in enumerate(sources_a)]
-        crumbs += [TurnBreadcrumb(turn=i + 1, agent_name=b, agent_type=types[b]) for i in range(len(sources_a))]
+        def tries(x, i):  # language models' attempts: m1 thinks 7,000 tokens (one attempt over the cap), others 1,500
+            if types[x] != "direct_llm":
+                return []
+            return [{"reasoning_tokens": (9000 if i == 0 and n[0] == 1 else 7000) if x == "m1" else 1500,
+                     "upstream": "Up", "finish_reason": "stop", "thinking_sent": {"reasoning": {"max_tokens": 4096}}}]
+        crumbs = [TurnBreadcrumb(turn=i + 1, agent_name=a, agent_type=types[a], decision_source=s,
+                                 attempt_metrics=tries(a, i)) for i, s in enumerate(sources_a)]
+        crumbs += [TurnBreadcrumb(turn=i + 1, agent_name=b, agent_type=types[b], attempt_metrics=tries(b, i))
+                   for i in range(len(sources_a))]
         m = MatchTelemetry(match_id=f"match_20261210_{n[0]:06d}_{a}_vs_{b}_g1", ruleset=rules, match_kind=kind,
                            players=players, winner=winner, total_turns=10, breadcrumbs=crumbs, tags=list(tags))
         m.save_json(tmp_path / "runs" / m.match_id / "breadcrumbs.json")
@@ -144,5 +152,23 @@ def test_a_two_ladder_version_end_to_end_through_ladder_export_and_audit(tmp_pat
     assert "llm_only" in m1 and (m1["games_own"], m1["games_mirror"]) == (9, 11)
     assert m1["drafts"][0]["draft"] == 1 and "own_minus_mirror" in m1  # WS 2.4's description of its drafts
     assert abs(sum(models[k]["own_minus_mirror"]["value"] for k in ("m1", "m2", "gpt"))) <= 0.2  # centred on the field
+    tag = m1["thinking_tag"]  # the thinking tag, its exploratory refit without m1, and the board's list
+    assert tag["state"] == "tagged" and tag["provisional"] is False and tag["asked"] == "4,096-token budget"
+    assert tag["above_cap"][0]["reasoning_tokens"] == 9000 and models["m2"]["thinking_tag"]["state"] == "not tagged"
+    assert "untagged_refit" not in m1 and models["m2"]["untagged_refit"]["main"] is not None
+    assert "thinking_tag" not in models["pokechamp"]
+    meta = json.loads((data / "meta.json").read_text(encoding="utf-8"))
+    assert meta["leaderboards"][0]["thinking_tagged"] == ["m1"]
     result = _audit(data)
-    assert result.returncode == 0, result.stdout + result.stderr
+    assert result.returncode == 0 and "thinking tag on m1; exploratory refit without them checked" in result.stdout, result.stdout
+    if shutil.which("node") and (SITE / "node_modules" / "astro").exists():  # the site's schemas keep the tag's keys
+        checked = subprocess.run(["node", "scripts/check-data.mts", str(data)], cwd=SITE, capture_output=True, text=True)
+        assert checked.returncode == 0, checked.stdout + checked.stderr
+    rows = json.loads((data / "models.json").read_text(encoding="utf-8"))
+    for row in rows:
+        if row["config_id"] == "m2":
+            row["boards"]["c6x-board"]["untagged_refit"]["main"] += 5  # a refit that doesn't come out of the games
+            row["boards"]["c6x-board"]["thinking_tag"]["at_or_over"] += 1
+    (data / "models.json").write_text(json.dumps(rows), encoding="utf-8")
+    result = _audit(data)
+    assert result.returncode == 1 and "m2: thinking tag" in result.stdout and "exploratory refit" in result.stdout

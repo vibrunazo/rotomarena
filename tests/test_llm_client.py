@@ -133,6 +133,27 @@ async def test_response_without_choices_is_retried(monkeypatch):
     assert create.await_count == 2
 
 
+@pytest.mark.asyncio
+async def test_a_missing_thinking_count_is_not_a_zero(monkeypatch):
+    """The thinking tag tells the two apart: a usage with no count (llama.cpp's) is None, a reported 0 stays 0."""
+    client = LLMClient.from_provider_name("openrouter")
+
+    def answer(details):
+        return SimpleNamespace(
+            choices=[SimpleNamespace(finish_reason="stop", message=SimpleNamespace(content="ok"))],
+            usage=SimpleNamespace(prompt_tokens=10, completion_tokens=5, total_tokens=15,
+                                  completion_tokens_details=details))
+
+    for details, expected in ((None, None), (SimpleNamespace(), None), (SimpleNamespace(reasoning_tokens=None), None),
+                              (SimpleNamespace(reasoning_tokens=0), 0), (SimpleNamespace(reasoning_tokens=7), 7)):
+        monkeypatch.setattr(client._client.chat.completions, "create", AsyncMock(return_value=answer(details)))
+        completion = await client.generate_completion([{"role": "user", "content": "hi"}])
+        assert completion.metrics.reasoning_tokens == expected
+    two = LLMUsageMetrics(reasoning_tokens=None).add(LLMUsageMetrics(reasoning_tokens=None))
+    assert two.reasoning_tokens is None
+    assert LLMUsageMetrics(reasoning_tokens=None).add(LLMUsageMetrics(reasoning_tokens=40)).reasoning_tokens == 40
+
+
 def _status_error(code: int, message: str) -> openai.APIStatusError:
     response = SimpleNamespace(status_code=code, headers={}, request=None)  # all the SDK reads from it
     return openai.APIStatusError(message, response=response, body=None)

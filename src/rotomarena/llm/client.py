@@ -392,7 +392,8 @@ class LLMClient:
         metrics = LLMUsageMetrics(
             prompt_tokens=(usage.prompt_tokens or 0) if usage else 0,
             completion_tokens=(usage.completion_tokens or 0) if usage else 0,
-            reasoning_tokens=(getattr(details, "reasoning_tokens", 0) or 0) if details else 0,
+            # None, not 0, when the response carries no count (llama.cpp reports none; a reported 0 stays 0)
+            reasoning_tokens=getattr(details, "reasoning_tokens", None) if details else None,
             cached_tokens=(getattr(prompt_details, "cached_tokens", 0) or 0) if prompt_details else 0,
             cache_write_tokens=(_extra(prompt_details, "cache_write_tokens") or 0) if prompt_details else 0,
             total_tokens=(usage.total_tokens or 0) if usage else 0,

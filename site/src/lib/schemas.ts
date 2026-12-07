@@ -34,7 +34,7 @@ const attemptRecord = z.object({
   problem: z.string().nullable().optional(), // why it couldn't be played; null when it could
   prompt_tokens: z.number().optional(),
   completion_tokens: z.number().optional(),
-  reasoning_tokens: z.number().optional(),
+  reasoning_tokens: z.number().nullable().optional(), // null: the provider reported no count (not a 0), from c6
   cost_usd: z.number().optional(),
 });
 
@@ -88,6 +88,24 @@ export const matchSchema = z.object({
 });
 
 // A rating from one fit (c6 has two ladders and their mean): present only on boards that have that fit
+// c6's thinking tag (thinking_tag.py): over a model's rated non-forced battle attempts, N attempts, H at or over the
+// line, U with no count; per upstream the same; every attempt above the output cap listed. Provisional while the run
+// has games left for the model
+const tagFigures = { attempts: z.number(), at_or_over: z.number(), no_count: z.number(), share: z.number().nullable() };
+const thinkingTag = z.object({
+  state: z.enum(['not reported', 'too few turns', 'tagged', 'not tagged', 'insufficient telemetry']),
+  line_tokens: z.number(), // the rule's line (c6: 6,144)
+  ...tagFigures,
+  note: z.string().optional(), // a local server: "server-side budget, usage not reported"
+  asked: z.string().nullable(), // what its requests asked for: "4,096-token budget", "medium effort"
+  upstreams: z.array(z.object({ upstream: z.string(), ...tagFigures })),
+  above_cap: z.array(z.object({
+    reasoning_tokens: z.number(), upstream: z.string(), finish_reason: z.string(),
+    match_id: z.string().nullable(), turn: z.number().nullable(),
+  })),
+  provisional: z.boolean(),
+});
+
 const fitRating = z.object({
   rating: z.number().nullable(), ci_low: z.number().nullable(), ci_high: z.number().nullable(), games: z.number(),
   provisional: z.boolean().optional(),
@@ -124,6 +142,9 @@ const boardEntry = z.object({
   games_mirror: z.number().optional(),
   // c6: both ladders refitted on language models' games alone (a check beside the combined fit)
   llm_only: z.object({ own_team: z.number().nullable(), mirror: z.number().nullable() }).optional(),
+  thinking_tag: thinkingTag.optional(), // c6 onward: published beside the rating, feeds no rating
+  // c6: the exploratory refit without the tagged models (/methods only, never on a board)
+  untagged_refit: z.object({ own_team: z.number().nullable(), mirror: z.number().nullable(), main: z.number().nullable() }).optional(),
   // c6, description not a test: Own-Team minus Mirror (centred on the field), each draft's own-team W-L, and the
   // range of its Own-Team rating with each draft's games left out in turn
   own_minus_mirror: z.object({ value: z.number(), ci_low: z.number(), ci_high: z.number() }).optional(),

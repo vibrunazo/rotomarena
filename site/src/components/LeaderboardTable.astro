@@ -2,7 +2,7 @@
 // The main table. Click a column header to sort. Only rated models (language and decision) get a rank; bots are scenery.
 import { routes } from '../lib/routes';
 import Rating from './Rating.astro';
-import { fmtCost, fmtPct, isModel, meta, provisionalTitle, quantTitle, roleLabel, roleTitle, type Model } from '../lib/data';
+import { fmtCost, fmtPct, isModel, meta, provisionalTitle, quantTitle, roleLabel, roleTitle, thinkingTagDetail, thinkingTagLabel, type Model } from '../lib/data';
 
 interface Props { models: Model[]; compact?: boolean; anchor?: string }
 const { models, compact = false, anchor } = Astro.props;
@@ -81,7 +81,9 @@ const tierTitle = (t: { name: string; low: number; high: number | null }) =>
             {m.provisional && <button type="button" class="tag warn" aria-label="provisional"
               data-tip={`provisional: ${provisionalTitle(meta.ladder.provisional_games)}`}>?</button>}
           </td>
-          <td class="r" data-value={m.rating ?? -1}><Rating model={m} /></td>
+          <td class="r" data-value={m.rating ?? -1}><Rating model={m} />{m.thinking_tag?.state === 'tagged' && <button type="button"
+            class="tag" aria-label="thinks far past the budget"
+            data-tip={`${thinkingTagLabel(m.thinking_tag)} (${thinkingTagDetail(m.thinking_tag)}). A published tag: it changes no rating`}>∞</button>}</td>
           {ladders && <td class="r" data-value={m.mirror?.rating ?? -1}><Rating model={m.mirror ?? none} /></td>}
           {ladders && <td class="r" data-value={m.own_team?.rating ?? -1}><Rating model={m.own_team ?? none} /></td>}
           <td class="r num" data-value={m.games}>{ladders ? `${m.games_own ?? 0}/${m.games_mirror ?? 0}` : m.games}</td>
