@@ -381,6 +381,16 @@ class RulesetConfig(BaseModel):
         return self
 
 
+class HoldConfig(BaseModel):
+    """Price tiers held back in a scheduled version (LadderConfig.hold): set by price tier, never by results. A model's
+    tier is its check run's (schedule.tier_of); before its check run, the tier of its estimate here."""
+
+    tiers: List[str] = Field(description="The held tiers, e.g. [\"very expensive\"]")
+    estimates: Dict[str, float] = Field(
+        default_factory=dict, description="{config id: estimated cost per game at list price} for models before their "
+        "check run (an earlier version's cost per game, or its tokens per game at the model's list price)")
+
+
 class LadderConfig(BaseModel):
     """How ratings are computed and how many games placement and top-ups play."""
 
@@ -435,6 +445,12 @@ class LadderConfig(BaseModel):
         description="Ruleset version -> a check run: every model plays at most this many games of the version, all "
         "against its free placement opponents (the anchor and the control bots, who aren't capped by it). A version "
         "starts small; raise or remove it once its first games check out, and the usual caps and pairings take over.",
+    )
+    hold: Dict[str, "HoldConfig"] = Field(
+        default_factory=dict,
+        description="Ruleset version -> price tiers held back (c6: the very expensive tier until the cheaper tiers have "
+        "run cleanly). Outside the frozen rules: setting or lifting it changes no fingerprint. Held models stay in the "
+        "roster and play nothing (no check run, draft or game) until lifted, listed as Not yet run (schedule.held)",
     )
     provisional_games: int = Field(default=16, description="Valid games before a rating stops being provisional")
     max_autopilot: float = Field(

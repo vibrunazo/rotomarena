@@ -173,3 +173,58 @@ def test_the_run_monitor_projects_a_scheduled_run_with_the_same_planner():
     assert all("x" not in (p["a"], p["b"]) for p in plan)
     per = {m: sum(p["planned"] for p in plan if m in (p["a"], p["b"])) for m in ("p1", "p2")}
     assert per == {"p1": 42, "p2": 42}  # 10 bot mirrors, 24 own-team, 8 mirror: its tier's exact count
+
+
+def hold_config(models, bridges, held_tiers=("very expensive",), estimates=None):
+    from rotomarena.config import HoldConfig
+
+    cfg = config(models, bridges=bridges)
+    cfg.ladder.hold = {"c6x": HoldConfig(tiers=list(held_tiers), estimates=estimates or {})}
+    return cfg
+
+
+def test_a_held_tier_plays_nothing_and_everyone_else_plays_exactly_their_tiers_counts():
+    from rotomarena.schedule import _Counts, exact_counts, held, simulate
+
+    paid = [f"p{i}" for i in range(9)]
+    expensive = ["x1", "x2", "x3"]
+    free = ["f1", "f2", "f3", "f4"]
+    models = ["b1", "b2", "b3"] + paid + free + expensive
+    costs = {**{m: 0.05 for m in models}, **{m: 0.30 for m in expensive}, **{m: 0.0 for m in free}}
+    cfg = hold_config(models, ["b1", "b2", "b3"])
+    waiting = held(cfg, models, costs)
+    assert waiting == expensive
+    state = _Counts()
+    plan = simulate(cfg, models, costs, held=waiting, state=state)
+    assert all(sum(plan[x].values()) == 0 for x in expensive)  # no check run, no game
+    playing = [m for m in models if m not in expensive]
+    assert exact_counts(cfg, playing, costs, plan) == []
+    # lifted afterwards, from where the run stopped: each held model plays exactly its tier's games, and no paid
+    # model outside the bridges is pulled past its own
+    lifted = simulate(cfg, models, costs, state=state)
+    assert exact_counts(cfg, models, costs, lifted) == []
+    assert all((lifted[x]["bots"], lifted[x]["own_team"], lifted[x]["mirror"]) == (10, 18, 2) for x in expensive)
+    assert all(lifted[p] == plan[p] for p in paid)
+
+
+def test_a_held_model_is_known_by_its_estimate_before_its_check_run_and_by_its_check_run_after():
+    from rotomarena.schedule import held
+
+    cfg = hold_config(["a", "b", "c"], None, estimates={"a": 0.26, "b": 0.12})
+    assert held(cfg, ["a", "b", "c"], {}) == ["a"]  # c has no estimate: it plays its check run
+    assert held(cfg, ["a", "b", "c"], {"a": 0.15, "b": 0.25, "c": 0.30}) == ["b", "c"]  # the check run decides
+    cfg.ladder.hold = {}
+    assert held(cfg, ["a", "b", "c"], {"b": 0.25}) == []
+
+
+def test_the_gate_passes_over_a_held_model_without_deciding_it(tmp_path):
+    from rotomarena.gate import admit
+
+    models = ["p1", "x1", "p2"]
+    cfg, state = config(models), Games()
+    cfg.ruleset.schedule.roster = models
+    cfg.rulesets_dir = str(tmp_path)
+    checked(state, *models)
+    state.matches = []
+    run = admit(cfg, state, {}, {"p1": 0.05, "x1": 0.30, "p2": 0.05}, log=lambda *_: None, held=["x1"])
+    assert run["admitted"] == ["p1", "p2"] and "x1" not in run["not_run"]

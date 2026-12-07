@@ -6,7 +6,7 @@ import Base from '../layouts/Base.astro';
 import LeaderboardTable from './LeaderboardTable.astro';
 import ForestPlot from './ForestPlot.astro';
 import CostRatingChart from './CostRatingChart.astro';
-import { archivedBoards, benchBoards, benchOf, benches, boardHref, boardModels, boards, fmtDate, fmtInt, headToHeadFor, matchEntries, meta, modelsById, winner, type Board } from '../lib/data';
+import { archivedBoards, benchBoards, benchOf, benches, boardHref, boardModels, boards, fmtDate, fmtInt, headToHeadFor, mainBoard, matchEntries, meta, modelsById, winner, type Board } from '../lib/data';
 
 interface Props { board: Board }
 const { board } = Astro.props;
@@ -76,7 +76,7 @@ const record = (a: string, b: string) => {
     </p>
   )}
 
-  <LeaderboardTable models={models} anchor={anchor?.config_id} />
+  <LeaderboardTable models={models} anchor={anchor?.config_id} methods={board.id === mainBoard.id ? routes.methods : routes.methodsFor(board.id)} />
   {retired.length > 0 && (
     <p class="small muted retired-note">Retired, not shown above:{' '}
       {retired.map((m, i) => <>{i > 0 && ', '}<a href={routes.model(m.config_id)}>{m.display_name}</a></>)}.

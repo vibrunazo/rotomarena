@@ -115,7 +115,9 @@ export function roleTitle(role: string, type?: string): string | undefined {
 
 /** c6's thinking tag, as a model's board entry exports it (thinking_tag.py). */
 export type ThinkingTag = NonNullable<Model['thinking_tag']>;
-// The tag's label, in one place (a suggestion, not yet the maintainer's wording): change this line to reword it
+// The /methods section the board's ∞ marker links to
+export const THINKING_TAG_ANCHOR = 'thinking-tag';
+// The tag's label, in one place (the maintainer's wording, 7 Dec): change this line to reword it
 export const thinkingTagLabel = (t: ThinkingTag) =>
   `Thinks far past the budget: ${fmtPct(t.share ?? 0)} of battle answers used ${fmtInt(t.line_tokens)} or more thinking tokens`;
 /** Its counts, what it was asked for and whether it is final, for a tooltip or a table. */

@@ -172,3 +172,28 @@ def test_a_two_ladder_version_end_to_end_through_ladder_export_and_audit(tmp_pat
     (data / "models.json").write_text(json.dumps(rows), encoding="utf-8")
     result = _audit(data)
     assert result.returncode == 1 and "m2: thinking tag" in result.stdout and "exploratory refit" in result.stdout
+
+
+def test_a_held_model_is_listed_not_yet_run_apart_from_not_run_cost(tmp_path):
+    import json as _json
+    from types import SimpleNamespace
+
+    from rotomarena.config import AgentConfig, AppConfig, HoldConfig, RulesetConfig, ScheduleConfig
+    from rotomarena.export.site import _board_exclusions
+
+    roster = ["p1", "x1", "astra"]
+    cfg = AppConfig(ruleset=RulesetConfig(version="c6x", schedule=ScheduleConfig(roster=roster)))
+    cfg.rulesets["c6x"] = cfg.ruleset
+    for m in roster:
+        cfg.agents[m] = AgentConfig(name=m, type="direct_llm", provider="openrouter", model=f"x/{m}")
+    cfg.rulesets_dir, cfg.drafts_dir = tmp_path, tmp_path / "drafts"
+    rules = {"frozen": True, "team_mode": "draft", "format": "gen9x",
+             "schedule": {"roster": roster, "not_run_before": {"astra": "Not run (cost): $10/$50"}}}
+    (tmp_path / "c6x.json").write_text(_json.dumps({"version": "c6x", "rules": rules}), encoding="utf-8")
+    cfg.ladder.hold = {"c6x": HoldConfig(tiers=["very expensive"], estimates={"x1": 0.30})}
+    board = SimpleNamespace(id="main", versions=["c6x"])
+    why = {x["config_id"]: x["why"] for x in _board_exclusions(cfg, board, {"p1": {"main": {}}})["exclusions"]}
+    assert why["x1"].startswith("Not yet run") and why["astra"].startswith("Not run (cost)") and "p1" not in why
+    cfg.ladder.hold = {}  # lifted: it is no longer listed as waiting
+    why = {x["config_id"]: x["why"] for x in _board_exclusions(cfg, board, {"p1": {"main": {}}})["exclusions"]}
+    assert not why.get("x1", "").startswith("Not yet run")

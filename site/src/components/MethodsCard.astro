@@ -3,7 +3,7 @@
 // version's stored rules (meta.rulesets), its facts (meta.version_facts) and the board's exported figures. Nothing
 // here is typed by hand that the data can say; parts that only some versions have (c6's two ladders, its check run
 // and budget) show only when their data is there.
-import { allModels, boardModels, boards, fmtCost, fmtInt, fmtPct, isModel, matchEntries, meta, thinkingTagLabel, type Board } from '../lib/data';
+import { allModels, boardModels, boards, fmtCost, fmtInt, fmtPct, isModel, matchEntries, meta, THINKING_TAG_ANCHOR, thinkingTagLabel, type Board } from '../lib/data';
 import { routes } from '../lib/routes';
 
 interface Props { board: Board }
@@ -176,7 +176,7 @@ const elo = (x: number | null | undefined) => (x == null ? '—' : String(Math.r
 
 {tagRule && (
   <>
-    <h2>Thinking far past the budget</h2>
+    <h2 id={THINKING_TAG_ANCHOR}>Thinking far past the budget</h2>
     <div class="prose small">
       <p>
         A tag, not a gate, fixed with the rules before the first game. A model is tagged when at least

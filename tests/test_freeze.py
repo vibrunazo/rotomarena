@@ -278,7 +278,7 @@ def test_effort_models_get_the_battle_budgets_effort_in_drafts_too():
     assert claude.thinking(cfg.ruleset)[1] == 4096
 
 
-def test_the_tracked_c6_entry_waits_only_on_the_users_values():
+def test_the_tracked_c6_entry_waits_only_on_the_users_values_and_the_local_measurement():
     from rotomarena.rulesets import freeze_problems
 
     tracked = AppConfig.load(Path(__file__).resolve().parents[1] / "config.yaml")
@@ -286,4 +286,24 @@ def test_the_tracked_c6_entry_waits_only_on_the_users_values():
     cfg = tracked.playing("c6")
     assert cfg.ruleset.frozen
     problems = freeze_problems(cfg)
-    assert problems and all("the user's choice" in p for p in problems)
+    assert problems and all("the user's choice" in p or "local-context" in p for p in problems)
+
+
+def test_setting_or_lifting_a_hold_changes_no_fingerprint():
+    from rotomarena.config import HoldConfig
+    from rotomarena.rulesets import current_rules
+
+    tracked = AppConfig.load(Path(__file__).resolve().parents[1] / "config.yaml")
+    assert tracked.ladder.hold.get("c6")  # c6's very expensive tier is held (7 Dec)
+
+    def rules():  # c6 can't freeze yet (the user's values): its rules as they'd be stored, unfrozen
+        cfg = tracked.playing("c6")
+        cfg.ruleset = cfg.ruleset.model_copy(update={"frozen": False})
+        return current_rules(cfg)
+
+    held_rules = rules()
+    assert "schedule" in held_rules and "hold" not in str(held_rules.get("schedule"))
+    tracked.ladder.hold = {}
+    assert rules() == held_rules
+    tracked.ladder.hold = {"c6": HoldConfig(tiers=["paid", "very expensive"], estimates={"glm_5_3": 0.5})}
+    assert rules() == held_rules

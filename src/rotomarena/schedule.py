@@ -50,10 +50,27 @@ def own_team_target(tier: str, schedule: ScheduleConfig, slow: bool) -> int:
     return counts.own_bridge_games + counts.own_neighbour_sets * schedule.games_per_set
 
 
+def held(app_cfg: AppConfig, contestants: List[str], costs: Dict[str, Optional[float]]) -> List[str]:
+    """The contestants held back (LadderConfig.hold for the version played): those whose tier, by their check run's
+    cost per game or, before it, by the hold's estimate, is a held tier. A model with neither isn't held."""
+    hold = app_cfg.ladder.hold.get(app_cfg.ruleset.version)
+    schedule = app_cfg.ruleset.schedule
+    if not hold or not schedule:
+        return []
+    out = []
+    for x in contestants:
+        cost = costs.get(x) if costs.get(x) is not None else hold.estimates.get(x)
+        if tier_of(cost, schedule) in hold.tiers:
+            out.append(x)
+    return out
+
+
 def plan_wave(app_cfg: AppConfig, state, contestants: List[str], costs: Dict[str, Optional[float]],
-              admitted: Optional[set] = None) -> List[PlannedSet]:
+              admitted: Optional[set] = None, held: frozenset = frozenset()) -> List[PlannedSet]:
     """The next wave of sets: at most one per model (the control bots play any number at once). `admitted`: the models
-    the gate has let past their check run (gate.admit); None lets every model through (tests, s1-c5).
+    the gate has let past their check run (gate.admit); None lets every model through (tests, s1-c5). `held`: models
+    held back (schedule.held): never planned and never anyone's partner, while the games they already played still
+    count toward everyone's totals; lifted, they play exactly their tier's games.
 
     Exact counts: a paid or very expensive model that isn't a bridge plays exactly its tier's games of each kind. It is
     only ever paired while it is short of that kind's count, and its own-team count is kept as its bridge games (one
@@ -100,8 +117,8 @@ def plan_wave(app_cfg: AppConfig, state, contestants: List[str], costs: Dict[str
         return neighbour_games(y) >= counts.own_neighbour_sets * schedule.games_per_set
 
     def in_run(y: str) -> bool:
-        """Admitted, or still in its check run (it may yet be admitted: it is waited for)."""
-        return admitted is None or y in admitted or not checked(y)
+        """Not held, and admitted or still in its check run (it may yet be admitted: it is waited for)."""
+        return y not in held and (admitted is None or y in admitted or not checked(y))
 
     def nearest(x: str, ratings: Dict[str, Rating], pool: List[str], kind: str) -> Optional[str]:
         """The closest-rated opponent in `pool`, fewest games against x first; unrated ones after the rated."""
@@ -126,7 +143,7 @@ def plan_wave(app_cfg: AppConfig, state, contestants: List[str], costs: Dict[str
         return nearest(x, ratings, [y for y in bridges if y in ready and allowed(y)], kind)
 
     for x in contestants:
-        if x in busy:
+        if x in busy or x in held:
             continue
         # 1. The check run: its bot mirrors, PokéChamp first (full-length games)
         missing = [(bot, schedule.bot_mirrors[bot] - games(x, bot, "mirror")) for bot in bots
@@ -141,7 +158,7 @@ def plan_wave(app_cfg: AppConfig, state, contestants: List[str], costs: Dict[str
             continue
         counts = tier_counts(t, schedule)
         slow = x in schedule.slow_models
-        ready = [y for y in contestants if y != x and y not in busy and checked(y)
+        ready = [y for y in contestants if y != x and y not in busy and y not in held and checked(y)
                  and (admitted is None or y in admitted)]
         # 2. Own-team: the free round robin; else one game against each bridge (a bridge: against every other paid
         # and very expensive model), then neighbour sets
@@ -225,10 +242,10 @@ class _Counts:
 
 
 def projected_plan(app_cfg: AppConfig, state, contestants: List[str], costs: Dict[str, Optional[float]],
-                   not_run=()) -> List[Dict]:
+                   not_run=(), held=()) -> List[Dict]:
     """The rest of a run as the run monitor shows it: every (pair, kind) with its games done and planned, from the
     games played so far and plan_wave run to the end (models still in their check run counted as if admitted; Not
-    run models left out). Pairs with games done come first, in the order they were played."""
+    run models left out; held models play nothing). Pairs with games done come first, in the order they were played."""
     ids = [k for k in contestants if k not in not_run]
     bots = [b for b in app_cfg.ruleset.schedule.bot_mirrors if b in app_cfg.agents]
     sim = _Counts()
@@ -238,7 +255,7 @@ def projected_plan(app_cfg: AppConfig, state, contestants: List[str], costs: Dic
     done = dict(sim.counts)
     order: List = list(done)
     for _ in range(10_000):
-        wave = plan_wave(app_cfg, sim, ids, costs)
+        wave = plan_wave(app_cfg, sim, ids, costs, held=frozenset(held))
         if not wave:
             break
         for st in wave:
@@ -257,13 +274,15 @@ def projected_plan(app_cfg: AppConfig, state, contestants: List[str], costs: Dic
     return out
 
 
-def simulate(app_cfg: AppConfig, roster: List[str], costs: Dict[str, Optional[float]]) -> Dict[str, Dict[str, int]]:
+def simulate(app_cfg: AppConfig, roster: List[str], costs: Dict[str, Optional[float]], held=(),
+             state=None) -> Dict[str, Dict[str, int]]:
     """Every model's planned games per kind ({id: {"own_team", "mirror", "bots"}}) when the whole roster plays its
     schedule to the end: plan_wave run on games alone, every model admitted. Games a model plays as another's
-    opponent (a bridge's, say) count, as in a real run."""
-    state = _Counts()
+    opponent (a bridge's, say) count, as in a real run. `held`: models held back (they play nothing); `state`: a
+    simulated state to go on from (a _Counts, e.g. the end of a run with a hold, to see the hold lifted)."""
+    state = state if state is not None else _Counts()
     for _ in range(10_000):
-        wave = plan_wave(app_cfg, state, roster, costs)
+        wave = plan_wave(app_cfg, state, roster, costs, held=frozenset(held))
         if not wave:
             break
         for s in wave:

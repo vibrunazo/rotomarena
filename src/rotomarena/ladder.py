@@ -920,7 +920,7 @@ async def two_ladders_run(app_cfg: AppConfig, log: Callable[[str], None] = print
     round robin's: those with a local model (one GPU), and the rest. A model that becomes unavailable sits out the
     rest of the run (the same command resumes)."""
     from rotomarena.gate import admit, billed, credit_funded, load_run, spend
-    from rotomarena.schedule import plan_wave
+    from rotomarena.schedule import held, plan_wave
 
     resting: set = set()
     funded = credit_funded(app_cfg)
@@ -946,11 +946,13 @@ async def two_ladders_run(app_cfg: AppConfig, log: Callable[[str], None] = print
         contestants = [k for k in roster if k in round_robin_ids(app_cfg, log) and k not in resting
                        and k not in run["not_run"]]
         costs = {k: check_run_cost(app_cfg, state, k) for k in contestants}
-        run = admit(app_cfg, state, drafts, costs, log)
+        waiting = held(app_cfg, contestants, costs)
+        run = admit(app_cfg, state, drafts, costs, log, held=waiting)
         contestants = [k for k in contestants if k not in run["not_run"]]
-        wave = plan_wave(app_cfg, state, contestants, costs, admitted=set(run["admitted"]))
+        wave = plan_wave(app_cfg, state, contestants, costs, admitted=set(run["admitted"]), held=frozenset(waiting))
         if not wave:
-            log("two ladders: no model has games left to play")
+            log("two ladders: no model has games left to play"
+                + (f" (held until the hold is lifted: {', '.join(waiting)})" if waiting else ""))
             return
         wave_no += 1
         log(f"{time.strftime('%Y-%m-%d %H:%M')} wave {wave_no}: {len(wave)} sets")

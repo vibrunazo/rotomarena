@@ -88,9 +88,10 @@ def check_run_done(app_cfg: AppConfig, state, config_id: str) -> bool:
 
 
 def admit(app_cfg: AppConfig, state, drafts: Dict[str, Dict[str, Any]], costs: Dict[str, Optional[float]],
-          log=print) -> Dict[str, Any]:
+          log=print, held=()) -> Dict[str, Any]:
     """Decides, in the roster's order, each model whose check run is done: admitted, or Not run (cost). Stops at the
-    first model still in its check run (a later one can't be admitted ahead of it). Saves and returns the run."""
+    first model still in its check run (a later one can't be admitted ahead of it). A held model (schedule.held) is
+    passed over, undecided, until the hold is lifted. Saves and returns the run."""
     from rotomarena.teams.draft import draft_cost
 
     schedule = app_cfg.ruleset.schedule
@@ -106,7 +107,7 @@ def admit(app_cfg: AppConfig, state, drafts: Dict[str, Dict[str, Any]], costs: D
         return max(target - len(billed(state.matches, cid)), 0) * per_game
 
     for cid in schedule.roster or []:
-        if cid in run["admitted"] or cid in run["not_run"] or cid in gone:
+        if cid in run["admitted"] or cid in run["not_run"] or cid in gone or cid in held:
             continue
         if not check_run_done(app_cfg, state, cid):
             break  # admission keeps the published order

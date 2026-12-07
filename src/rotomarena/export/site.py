@@ -551,12 +551,16 @@ def games_left(app_cfg: AppConfig, state: LadderState) -> set:
         return set()
     from rotomarena.gate import load_run
     from rotomarena.ladder import check_run_cost, round_robin_ids
-    from rotomarena.schedule import projected_plan
+    from rotomarena.schedule import held, projected_plan
 
     cfg = app_cfg.playing(version)
     run = load_run(cfg, version)
     ids = [k for k in cfg.ruleset.schedule.roster or [] if k in round_robin_ids(cfg)]
-    plan = projected_plan(cfg, state, ids, {k: check_run_cost(cfg, state, k) for k in ids}, not_run=run["not_run"])
+    costs = {k: check_run_cost(cfg, state, k) for k in ids}
+    waiting = held(cfg, ids, costs)
+    plan = projected_plan(cfg, state, ids, costs, not_run=run["not_run"], held=waiting)
+    if waiting:  # the run isn't over while a tier is held: once lifted, its models may meet anyone
+        return {k for k in ids if k not in run["not_run"]}
     return {x for p in plan if p["planned"] > p["done"] for x in (p["a"], p["b"])}
 
 
@@ -827,18 +831,25 @@ def _ledger_row(record: Dict[str, Any]) -> Dict[str, Any]:
 
 def _board_exclusions(app_cfg: AppConfig, board: Any, entries: Dict[str, Dict[str, Dict[str, Any]]]) -> Dict[str, Any]:
     """A frozen version's board: the models of its roster that never got a board entry (DNF, no legal team; Not run
-    (cost) before the run) and the credit-funded models with who issued the credits. Nothing on other boards."""
+    (cost) before the run; Not yet run, held by ladder.hold) and the credit-funded models with who issued the credits. Nothing on other boards."""
     rules = stored_rules(board.versions[-1], app_cfg.rulesets_dir) or {}
     if not rules.get("frozen"):
         return {}
+    from rotomarena.schedule import held
     from rotomarena.teams.draft import draft_count
 
     schedule = rules.get("schedule") or {}
     drafts = _board_drafts(app_cfg, board.versions)
     least = rules.get("min_legal_drafts")
     never = [{"config_id": cid, "why": why} for cid, why in (schedule.get("not_run_before") or {}).items()]
+    hold = app_cfg.ladder.hold.get(board.versions[-1])
+    waiting = set(held(app_cfg.playing(board.versions[-1]), schedule.get("roster") or [], {})) if hold else set()
     for cid in schedule.get("roster") or []:
         if board.id in entries.get(cid, {}):
+            continue
+        if cid in waiting:
+            never.append({"config_id": cid, "why": f"Not yet run: the {' and '.join(hold.tiers)} tier is held until the "
+                          "cheaper tiers have run cleanly"})
             continue
         records = drafts.get(cid) or []
         if least and (not records or draft_count(records[0]) < least):
