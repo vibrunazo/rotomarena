@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import datetime
+import hashlib
 import json
 import re
 import statistics
@@ -15,7 +16,7 @@ from rotomarena.config import MODEL_TYPES, AppConfig, derived_model_key
 from rotomarena.ladder import LadderState, versions_state
 from rotomarena.rulesets import current_rules, stored_rules
 from rotomarena.rating import Rating
-from rotomarena.results import autopilot_rate, load_matches, player_turns, void_reason
+from rotomarena.results import autopilot_rate, load_matches, player_turns, void_reason, withdrawals
 from rotomarena.telemetry.breadcrumbs import MatchPlayer, MatchTelemetry, TurnBreadcrumb
 from rotomarena.teams.draft import _id, is_champions, load_drafts, team_species
 from rotomarena.teams.loader import parse_smogon_team
@@ -59,25 +60,44 @@ def _thought(crumb: TurnBreadcrumb) -> str:
     return crumb.reasoning if crumb.decision_source == "model" and crumb.agent_type in MODEL_TYPES else ""
 
 
+# What a turn's own record and each of its tries export, when recorded (older games recorded less: what they lack
+# is left out, never filled in)
+_TURN_METRICS = ("prompt_tokens", "completion_tokens", "reasoning_tokens", "finish_reason", "upstream", "served_model")
+_ATTEMPT_FIELDS = ("finish_reason", "upstream", "served_model", "thinking_sent", "temperature_sent", "problem",
+                   "prompt_tokens", "completion_tokens", "reasoning_tokens", "cost_usd")
+
+
 def _turn_entries(match: MatchTelemetry) -> List[Dict[str, Any]]:
     roles = {p.username: p.role for p in match.players}
     entries = []
     for crumb in match.breadcrumbs:
         metrics = crumb.llm_metrics or {}
-        entries.append({
+        entry = {
             "turn": crumb.turn,
             "role": roles.get(crumb.agent_name, "?"),
             "action": parse_choice(crumb.chosen_action),
             "source": crumb.decision_source,
             "thought": _thought(crumb),
-            "hidden_reasoning": crumb.hidden_reasoning,
             "note": crumb.reasoning if crumb.decision_source != "model" else "",
             "tokens": metrics.get("total_tokens", 0),
             "latency_ms": round(metrics.get("latency_ms", 0.0)),
             "cost_usd": metrics.get("cost_usd", 0.0),
             "probabilities": crumb.probabilities,
-        })
+        }
+        if crumb.llm_metrics:
+            entry["attempts"] = crumb.attempts
+            entry.update({k: metrics[k] for k in _TURN_METRICS if metrics.get(k) not in (None, "")})
+        if crumb.attempt_metrics:
+            entry["attempt_records"] = [{k: a[k] for k in _ATTEMPT_FIELDS if k in a} for a in crumb.attempt_metrics]
+        entries.append(entry)
     return entries
+
+
+def reasoning_traces(match: MatchTelemetry) -> Dict[str, str]:
+    """The hidden reasoning traces of a match, by decision number (the position in its record's `decisions`). They
+    are most of what a game's record weighs (173 of 240 MB in c5), so they go to a file of their own beside the
+    record (reasoning/<match id>.json), read by the match's page alone: the site's build can't hold them all at once."""
+    return {str(i): b.hidden_reasoning for i, b in enumerate(match.breadcrumbs) if b.hidden_reasoning}
 
 
 def _user_id(name: str) -> str:
@@ -100,11 +120,15 @@ def public_log(lines: List[str]) -> List[str]:
     return kept
 
 
-def _raw_log(runs_dir: Path, match_id: str) -> List[str]:
+def _battle_log(runs_dir: Path, match_id: str) -> Dict[str, Any]:
+    """The saved battle_log.json ({} when the game kept none)."""
     path = runs_dir / match_id / "battle_log.json"
-    if not path.exists():
-        return []
-    return public_log(flatten_logs(json.loads(path.read_text(encoding="utf-8")).get("raw_logs", [])))
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+
+
+def rules_hash(rules: Dict[str, Any]) -> str:
+    """A recorded ruleset's id: sha256 of its JSON with sorted keys (the rules themselves are in rulesets.json)."""
+    return hashlib.sha256(json.dumps(rules, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()
 
 
 def model_key(player: MatchPlayer, app_cfg: AppConfig) -> Optional[str]:
@@ -115,9 +139,28 @@ def model_key(player: MatchPlayer, app_cfg: AppConfig) -> Optional[str]:
     return derived_model_key(player.agent_type, player.provider, player.model)
 
 
-def match_record(match: MatchTelemetry, runs_dir: Path, app_cfg: AppConfig) -> Dict[str, Any]:
+# Player fields first recorded in c6: a game from before has none, and its record leaves them out (absent, not null)
+_FROM_C6 = ("draft_owner", "draft_index", "team_hash")
+
+
+def _sent(match: MatchTelemetry, player: MatchPlayer) -> Dict[str, Any]:
+    """What this player's requests sent, from its first recorded try (every try of a game is sent alike): the
+    thinking fields and the temperature. {} for a game from before c6, or a player that calls no model."""
+    for b in player_turns(match, player.role):
+        for a in b.attempt_metrics:
+            if "thinking_sent" in a:
+                return {"thinking_sent": a["thinking_sent"], "temperature_sent": a.get("temperature_sent")}
+    return {}
+
+
+def match_record(match: MatchTelemetry, runs_dir: Path, app_cfg: AppConfig, status: str = "rated",
+                 reason: Optional[str] = None) -> Dict[str, Any]:
+    """A game's public record. `status`: rated, void (`reason` says why; void_reason too), excluded_rules or
+    excluded_settings (left out of the ratings, `reason` says why), or retracted (the v0 pilot)."""
     winner_role = next((p.role for p in match.players if p.username == match.winner), None)
-    max_autopilot = app_cfg.ladder.max_autopilot
+    if status == "rated":
+        reason = void_reason(match, app_cfg.ladder.max_autopilot)
+        status = "void" if reason else "rated"
 
     def shown(p: MatchPlayer) -> str:
         # the name it has now (Random AI became Chimps at the Zoo), not the one it played under
@@ -126,24 +169,41 @@ def match_record(match: MatchTelemetry, runs_dir: Path, app_cfg: AppConfig) -> D
 
     # the replay shows display names, not Showdown usernames with their lane numbers ("Opus 5.5 2")
     names = shown_names({p.username: shown(p) for p in match.players})
-    return {
+    battle_log = _battle_log(runs_dir, match.match_id)
+    record = {
         "id": match.match_id,
         "game": GAME,
         "format": match.format,
         "version": match.ruleset.get("version"),
         "date": match.match_id.split("_")[1] if match.match_id.count("_") > 1 else "",
+        "status": status,
+        **({"reason": reason} if reason else {}),
+        "rules_hash": rules_hash(match.ruleset),
+        "tags": match.tags,
+        **({"match_kind": match.match_kind} if match.match_kind else {}),
         "players": [
-            {**p.model_dump(), "model_key": model_key(p, app_cfg), "autopilot_rate": round(autopilot_rate(match, p.role), 3),
+            {**{k: v for k, v in p.model_dump().items() if v is not None or k not in _FROM_C6},
+             **_sent(match, p),
+             "model_key": model_key(p, app_cfg), "autopilot_rate": round(autopilot_rate(match, p.role), 3),
              "display_name": shown(p), "replay_name": names.get(p.username, p.username)}
             for p in match.players
         ],
         "winner_role": winner_role,
         "turns": match.total_turns,
         "duration_seconds": match.duration_seconds,
-        "void_reason": void_reason(match, max_autopilot),
-        "log": rename_players(_raw_log(runs_dir, match.match_id), names),
+        # every game not rated says why here, so a page that skips games with a void_reason skips excluded ones too
+        # (a retracted pilot game: why it would have been void, if it would, as before)
+        "void_reason": (void_reason(match, app_cfg.ladder.max_autopilot) if status == "retracted"
+                        else reason if status != "rated" else None),
+        # played in the simulator: its seed and every player input replay the game exactly (with the drafts and the
+        # repo at the recorded rules); games on the chat server have neither
+        **{k: (battle_log.get("metadata") or {})[k] for k in ("seed", "input_log") if (battle_log.get("metadata") or {}).get(k)},
+        "log": rename_players(public_log(flatten_logs(battle_log.get("raw_logs", []))), names),
+        # how many decisions have a hidden reasoning trace, kept in reasoning/<match id>.json (0: no such file)
+        "reasoning_traces": len(reasoning_traces(match)),
         "decisions": _turn_entries(match),
     }
+    return record
 
 
 def _median(values: Iterable[float]) -> Optional[float]:
@@ -151,25 +211,86 @@ def _median(values: Iterable[float]) -> Optional[float]:
     return statistics.median(values) if values else None
 
 
-def model_stats(config_id: str, matches: List[MatchTelemetry]) -> Dict[str, Any]:
-    """Behaviour across every match a model played in the exported versions, rated or not."""
+# Why a default move was played: the model's own failure, or the infrastructure's
+MODEL_ERRORS = ("invalid", "parse_error", "length")
+INFRA_ERRORS = ("api_error", "timeout", "error")
+
+
+def _paid_turn(metrics: Dict[str, Any], registry: Any) -> bool:
+    """A turn that counts toward a model's cost: not one played on a free endpoint before the model moved off it
+    (Gemma 4 31B played its first games on ':free')."""
+    model = metrics.get("model") or ""
+    return not (model.endswith(":free") and registry is not None and not (registry.model or "").endswith(":free"))
+
+
+def _quantile(values: List[float], q: float) -> float:
+    ordered = sorted(values)
+    return ordered[min(len(ordered) - 1, max(0, int(round(q * (len(ordered) - 1)))))]
+
+
+def realised_thinking(turns: List[TurnBreadcrumb], budget: Optional[int]) -> Optional[Dict[str, Any]]:
+    """Thinking tokens per request, as the provider reported them: each try's own count where recorded (from c6),
+    else turns answered in one try (a two-try turn's record adds both). None when no request reported any thinking
+    (local servers and some providers report none)."""
+    counts = []
+    for b in turns:
+        if b.attempt_metrics:
+            counts += [a.get("reasoning_tokens") or 0 for a in b.attempt_metrics if "reasoning_tokens" in a]
+        elif b.llm_metrics and b.attempts == 1:
+            counts.append(b.llm_metrics.get("reasoning_tokens") or 0)
+    if not counts or not any(counts):
+        return None
+    return {"requests": len(counts), "median": round(statistics.median(counts)), "p90": round(_quantile(counts, 0.9)),
+            "at_or_over_budget": round(sum(1 for c in counts if c >= budget) / len(counts), 3) if budget else None}
+
+
+def model_stats(config_id: str, matches: List[MatchTelemetry], registry: Any = None,
+                thinking_budget: Optional[int] = None) -> Dict[str, Any]:
+    """Behaviour across these matches (a leaderboard's rated games): rates, tokens, cost, style. Cost and tokens
+    leave out games relayed through a chat app (no API bill, no token counts) and free-endpoint turns of a model
+    that has since moved to a paid one; batched games count at what they cost, and are counted (batched_games).
+    Three costs per game: as billed (what was spent), billed without the batch discount (direct games only), and at
+    list prices (games recorded from c6). Each is None when no game was priced that way (a bot is never priced)."""
     turns: List[TurnBreadcrumb] = []
-    # cost and tokens: not from games relayed through a chat app (no API bill) nor batched (half price), so a model's
-    # cost per game and price tier stay what calling it directly costs
-    priced_turns: List[TurnBreadcrumb] = []
-    tera_turns, mega_turns, played, priced, formats = [], [], 0, 0, set()
+    api_turns: List[TurnBreadcrumb] = []  # its turns answered through an API (not relayed by hand)
+    metrics: List[Dict[str, Any]] = []  # every request's usage (tokens)
+    paid: List[float] = []  # cost of each priced game
+    direct: List[float] = []  # cost of each priced game played without the batch discount
+    listed: List[float] = []  # each priced game at the model's list prices (recorded from c6, every request priced)
+    tera_turns, mega_turns, played, batched, formats = [], [], 0, 0, set()
+    provider = model = quantization = None
+    upstreams: Counter = Counter()
     for m in matches:
         for p in m.players:
             if p.config_id != config_id:
                 continue
             played += 1
-            relayed = any(t.startswith(("relay:", "batch:")) and t.endswith(f":{config_id}") for t in m.tags)
-            if not relayed:
-                priced += 1
-                priced_turns.extend(player_turns(m, p.role))
+            provider, model = p.provider, p.model  # the latest game's (matches are in date order)
+            quantization = (p.quantization if p.provider == "local"
+                            else "provider-served" if p.agent_type in MODEL_TYPES else None)
             formats.add("mega" if is_champions(m.format) else "tera")  # Champions has Mega Evolution, not Tera
             mine = player_turns(m, p.role)
             turns.extend(mine)
+            relayed = any(t.startswith("relay:") and t.endswith(f":{config_id}") for t in m.tags)
+            if not relayed:
+                api_turns.extend(mine)
+            used = [b.llm_metrics for b in mine if b.llm_metrics]
+            if used and not relayed:
+                metrics.extend(used)
+                priced = [x for x in used if _paid_turn(x, registry)]
+                if priced:  # a game played wholly on a free endpoint it has since left doesn't price the model
+                    cost = sum(x.get("cost_usd", 0.0) for x in priced)
+                    is_batched = f"batch:{config_id}" in m.tags
+                    batched += is_batched
+                    paid.append(cost)
+                    if not is_batched:
+                        direct.append(cost)
+                    if all(x.get("list_cost_usd") is not None for x in priced):
+                        listed.append(sum(x["list_cost_usd"] for x in priced))
+            for b in mine:
+                for a in (b.attempt_metrics or ([b.llm_metrics] if b.llm_metrics else [])):
+                    if a.get("upstream"):
+                        upstreams[a["upstream"]] += 1
             tera = next((b.turn for b in mine if parse_choice(b.chosen_action)["tera"]), None)
             if tera is not None:
                 tera_turns.append(tera)
@@ -181,21 +302,36 @@ def model_stats(config_id: str, matches: List[MatchTelemetry]) -> Dict[str, Any]
     choices = [parse_choice(b.chosen_action) for b in turns if b.decision_source == "model"]
     moves = Counter(c["target"] for c in choices if c["kind"] == "move")
     thoughts = [t for t in (_thought(b) for b in turns) if t.strip()]
-    metrics = [b.llm_metrics for b in priced_turns if b.llm_metrics]
     hallucinations = Counter(
         m.group(1) for b in turns if b.decision_source == "invalid" and (m := _PROPOSED.search(b.reasoning))
     )
     n = len(turns) or 1
+    asked = [b for b in turns if b.decision_source != "forced"]  # turns with a choice to make
+    decision_model = any(p.agent_type == "decision" for m in matches for p in m.players if p.config_id == config_id)
+    total_up = sum(upstreams.values())
     return {
         "matches_played": played,
         "turns": len(turns),
-        "autopilot_rate": round((len(turns) - sources.get("model", 0) - sources.get("forced", 0))
-                                / max(n - sources.get("forced", 0), 1), 3),
+        "provider": provider,
+        "model": model,
+        "quantization": quantization,
+        "upstreams": [{"name": k, "share": round(v / total_up, 3)} for k, v in upstreams.most_common()],
+        "autopilot_rate": round(sum(1 for b in asked if b.decision_source != "model") / max(len(asked), 1), 3),
+        "model_error_rate": round(sum(sources.get(k, 0) for k in MODEL_ERRORS) / max(len(asked), 1), 3),
+        "infra_error_rate": round(sum(sources.get(k, 0) for k in INFRA_ERRORS) / max(len(asked), 1), 3),
+        "second_try_rate": round(sum(1 for b in asked if b.attempts >= 2) / max(len(asked), 1), 3),
         "decision_sources": dict(sources),
         "hallucinated_move_rate": round(sources.get("invalid", 0) / n, 3),
-        "tokens_per_turn": round(statistics.mean(x.get("completion_tokens", 0) for x in metrics)) if metrics else None,
-        "cost_usd": round(sum(x.get("cost_usd", 0.0) for x in metrics), 4),
-        "cost_per_game_usd": round(sum(x.get("cost_usd", 0.0) for x in metrics) / priced, 4) if priced else 0.0,
+        # completion tokens (thinking included) per request; a decision model writes none: no figure
+        "tokens_per_turn": (round(statistics.mean(x.get("completion_tokens", 0) for x in metrics))
+                            if metrics and not decision_model else None),
+        "cost_usd": round(sum(paid), 4) if paid else None,
+        "cost_per_game_usd": round(sum(paid) / len(paid), 4) if paid else None,
+        "direct_cost_per_game_usd": round(sum(direct) / len(direct), 4) if direct else None,
+        # at list prices (from c6): what the price tier reads, since a model batched in every game has no direct game
+        "list_cost_per_game_usd": round(sum(listed) / len(listed), 4) if listed else None,
+        "batched_games": batched,
+        "thinking": realised_thinking([b for b in api_turns if b.decision_source != "forced"], thinking_budget),
         "switch_rate": round(sum(1 for c in choices if c["kind"] == "switch") / (len(choices) or 1), 3),
         "signature_move": moves.most_common(1)[0][0] if moves else None,
         "most_used_pokemon": Counter(b.active_pokemon for b in turns).most_common(1)[0][0] if turns else None,
@@ -214,8 +350,10 @@ def _pearson(xs: List[float], ys: List[float]) -> Optional[float]:
     return round(statistics.correlation(xs, ys), 3)
 
 
-def findings(models: List[Dict[str, Any]], all_matches: List[MatchTelemetry]) -> List[Dict[str, Any]]:
-    """Superlatives with real numbers. The site's copy decides how to phrase them; `show` hides empty ones."""
+def findings(models: List[Dict[str, Any]], retracted: List[MatchTelemetry]) -> List[Dict[str, Any]]:
+    """Superlatives with real numbers, from the main board's figures (`models`). The site's copy decides how to
+    phrase them; `show` hides empty ones. Zero-token wins are the retracted pilot's (v0) alone: that finding is the
+    reason it was retracted."""
     llms = [m for m in models if m["type"] in MODEL_TYPES]
     ranked = sorted((m for m in models if m["rating"] is not None and m["role"] != "anchor"),
                     key=lambda m: m["rating"], reverse=True)
@@ -244,7 +382,7 @@ def findings(models: List[Dict[str, Any]], all_matches: List[MatchTelemetry]) ->
 
     zero_token_wins = [
         {"config_id": p.config_id, "match_id": m.match_id, "version": m.ruleset.get("version")}
-        for m in all_matches for p in m.players
+        for m in retracted for p in m.players
         if p.username == m.winner and p.agent_type in MODEL_TYPES and autopilot_rate(m, p.role) == 1.0
     ]
     out.append({"id": "zero-token-wins", "show": bool(zero_token_wins), "wins": zero_token_wins})
@@ -303,8 +441,19 @@ def fallbacks(draft: Dict[str, Any]) -> set:
 
 
 def _bench_main(boards, bench: str) -> Optional[str]:
-    """A bench's main leaderboard: its first benchmark."""
-    return next((b.id for b in boards if b.kind == "benchmark" and b.bench == bench), None)
+    """A bench's main leaderboard: its first current board (None when every board is archived)."""
+    return next((b.id for b in boards if b.bench == bench and not b.archived), None)
+
+
+def _bench_boards(boards, bench: str) -> List[Any]:
+    """A bench's current boards, or every board of it when all are archived."""
+    mine = [b for b in boards if b.bench == bench]
+    return [b for b in mine if not b.archived] or mine
+
+
+def _bench_first(boards, bench: str) -> Optional[str]:
+    """A bench's first board, archived or not: whose drafts the teams page shows for it."""
+    return next((b.id for b in boards if b.bench == bench), None)
 
 
 # Natures: the stat each raises and lowers by 10% (the five neutral ones change nothing)
@@ -392,16 +541,149 @@ def draft_rows(app_cfg: AppConfig, drafts: Dict[str, Dict[str, Any]], version: s
     return rows
 
 
-def _board_rating(state: LadderState, config_id: str, app_cfg: AppConfig) -> Optional[Dict[str, Any]]:
-    """One model's standing on one leaderboard, or None if it has no rated game there."""
-    rating: Optional[Rating] = state.ratings.get(config_id)
-    if not rating or not rating.games:
+def _board_entry(state: LadderState, config_id: str, app_cfg: AppConfig,
+                 drafts: List[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
+    """One model's standing and behaviour on one leaderboard, from that board's games only (no figure mixes
+    versions): its rating, and the stats of its rated games. None if it has no game there (rated, void or excluded).
+    `drafts`: its draft records under the board's versions. The two-ladder ratings of c6 (main, mirror, own_team)
+    are added by their fits; boards without them have none of those keys."""
+    mine = [m for m in state.matches if any(p.config_id == config_id for p in m.players)]
+    excluded = sum(1 for m, _, _ in state.excluded if any(p.config_id == config_id for p in m.players))
+    if not mine and not excluded:
         return None
+    rated_ids = {o.match_id for o in state.outcomes}
+    rated = [m for m in mine if m.match_id in rated_ids]
+    rating: Rating = state.ratings.get(config_id) or Rating(config_id, None, None, None, 0, 0, 0, 0)
+    games = rating.games
+    every = [d for record in drafts for d in [record] + list(record.get("more") or [])]
+    settings = requested_settings(app_cfg, state.versions[-1] if state.versions else "", config_id, rated)
+    version_rules = stored_rules(state.versions[-1], app_cfg.rulesets_dir) if state.versions else None
+    withdrawn = None
+    if (version_rules or {}).get("frozen"):  # c6: why it plays no more, if it doesn't
+        from rotomarena.gate import load_run
+        from rotomarena.teams.draft import draft_count
+
+        least = version_rules.get("min_legal_drafts")
+        withdrawn = (withdrawals(state.matches + [m for m, _, _ in state.excluded], version_rules).get(config_id)
+                     or load_run(app_cfg, state.versions[-1])["not_run"].get(config_id)
+                     or (f"DNF (no legal team): {draft_count(drafts[0])} of its drafts are its own legal team, "
+                         f"fewer than {least}" if least and drafts and draft_count(drafts[0]) < least else None))
     return {
-        "rating": rating.rating, "ci_low": rating.ci_low, "ci_high": rating.ci_high, "games": rating.games,
+        "rating": rating.rating, "ci_low": rating.ci_low, "ci_high": rating.ci_high, "games": games,
         "wins": rating.wins, "losses": rating.losses, "draws": rating.draws,
-        "win_rate": round((rating.wins + 0.5 * rating.draws) / rating.games, 3),
-        "provisional": rating.games < app_cfg.ladder.provisional_games,
+        "win_rate": round((rating.wins + 0.5 * rating.draws) / games, 3) if games else 0.0,
+        "provisional": games < app_cfg.ladder.provisional_games,
+        **_two_ladders_entry(state, config_id, version_rules),
+        "void_games": len(mine) - len(rated),
+        "excluded_count": excluded,
+        "repaired_draft_share": round(sum(1 for d in every if d.get("repaired")) / len(every), 3) if every else None,
+        "settings": settings,
+        # a frozen version (c6) withdrew it: DNF (fault rate), or incomplete (served model changed); None otherwise
+        "withdrawn": withdrawn,
+        **model_stats(config_id, rated, app_cfg.agents.get(config_id), settings.get("thinking_budget")),
+    }
+
+
+def _fit(rating: Optional[Rating], provisional_games: int) -> Optional[Dict[str, Any]]:
+    if rating is None or not rating.games:
+        return None
+    return {"rating": rating.rating, "ci_low": rating.ci_low, "ci_high": rating.ci_high, "games": rating.games,
+            "provisional": rating.games < provisional_games}
+
+
+def _two_ladders_entry(state: LadderState, config_id: str, rules: Optional[Dict[str, Any]]) -> Dict[str, Any]:
+    """c6's figures on a board with two ladders: Main (the mean; the rating and interval fields above are Main's),
+    Mirror and Own-Team, each with its games and its provisional flag (a model is provisional while either kind is
+    short of its schedule's threshold), and the same two refitted on language models' games alone. A control bot
+    has Mirror only. Nothing on other boards."""
+    if not state.ladders:
+        return {}
+    schedule = (rules or {}).get("schedule") or {}
+    own_min, mirror_min = schedule.get("provisional_own_games", 12), schedule.get("provisional_mirror_games", 10)
+    own = _fit(state.ladders.own_team.get(config_id), own_min)
+    mirror = _fit(state.ladders.mirror.get(config_id), mirror_min)
+    main = state.ladders.main.get(config_id)
+    out: Dict[str, Any] = {"games_own": own["games"] if own else 0, "games_mirror": mirror["games"] if mirror else 0}
+    if mirror:
+        out["mirror"] = mirror
+    if own:
+        out["own_team"] = own
+    if main is not None and main.rating is not None:
+        out["main"] = {"rating": main.rating, "ci_low": main.ci_low, "ci_high": main.ci_high, "games": main.games,
+                       "provisional": bool((own or {}).get("provisional", True) or (mirror or {}).get("provisional", True))}
+        out["provisional"] = out["main"]["provisional"]
+    if state.llm_only:
+        refit = {k: (r.rating if (r := getattr(state.llm_only, k).get(config_id)) else None) for k in ("own_team", "mirror")}
+        if any(v is not None for v in refit.values()):
+            out["llm_only"] = refit
+    if config_id in state.ladders.own_minus_mirror:
+        point, low, high = state.ladders.own_minus_mirror[config_id]
+        out["own_minus_mirror"] = {"value": point, "ci_low": low, "ci_high": high}
+    out.update(_draft_report(state, config_id))
+    return out
+
+
+def _draft_report(state: LadderState, config_id: str) -> Dict[str, Any]:
+    """WS 2.4's description of a model's drafts on a two-ladder board: each draft's own-team W-L, and the range of
+    its Own-Team rating when each draft's games are left out in turn. At a few games a draft these describe; they
+    are not a stability test."""
+    from rotomarena.rating import compute_ratings
+
+    rated = {o.match_id: o for o in state.outcomes if o.match_kind == "own_team"}
+    record: Dict[int, List[int]] = {}
+    played: Dict[int, set] = {}
+    for m in state.matches:
+        o = rated.get(m.match_id)
+        me = next((p for p in m.players if p.config_id == config_id), None)
+        if o is None or me is None or me.draft_index is None or me.draft_owner != config_id:
+            continue
+        score = o.score_p1 if me.role == "p1" else 1.0 - o.score_p1
+        wld = record.setdefault(me.draft_index, [0, 0, 0])
+        wld[0 if score == 1.0 else 1 if score == 0.0 else 2] += 1
+        played.setdefault(me.draft_index, set()).add(m.match_id)
+    if not record:
+        return {}
+    anchor = next((k for k, r in state.ladders.own_team.items() if r.rating is not None and r.ci_low == r.ci_high), None)
+    left_out = []
+    for index, ids in played.items():
+        if anchor is None:
+            break
+        refit = compute_ratings([o for o in rated.values() if o.match_id not in ids], anchor,
+                                state.ladders.own_team[anchor].rating, bootstrap_samples=1).get(config_id)
+        if refit and refit.rating is not None:
+            left_out.append(refit.rating)
+    return {"drafts": [{"draft": i, "wins": w, "losses": l, "draws": d} for i, (w, l, d) in sorted(record.items())],
+            **({"leave_one_draft_out": [min(left_out), max(left_out)]} if left_out else {})}
+
+
+def requested_settings(app_cfg: AppConfig, version: str, config_id: str,
+                       games: List[MatchTelemetry]) -> Dict[str, Any]:
+    """What this model's requests were set to, from the rules its rated games recorded (each game records the
+    version's rules and every per-model entry in force when it was played; the stored version file kept only some
+    per-model entries before c6): the most common setting, and `varied` when its games recorded more than one. The
+    batch flag is the registry's. Falls back to the stored rules for a model with no rated game."""
+    stored = stored_rules(version, app_cfg.rulesets_dir) or (app_cfg.rulesets[version].model_dump() if version in app_cfg.rulesets else {})
+    recorded = [m.ruleset for m in games] or [stored]
+
+    def setting(get) -> Tuple[Any, bool]:
+        values = Counter(json.dumps(get(r), sort_keys=True) for r in recorded)
+        return json.loads(values.most_common(1)[0][0]), len(values) > 1
+
+    budget, b_varied = setting(lambda r: r.get("thinking_budget"))
+    exception, e_varied = setting(lambda r: (r.get("thinking_exceptions") or {}).get(config_id))
+    reasoning, r_varied = setting(lambda r: r.get("reasoning"))
+    routing, p_varied = setting(lambda r: (r.get("provider_routing") or {}).get(config_id))
+    registry = app_cfg.agents.get(config_id)
+    return {
+        "thinking_budget": exception if isinstance(exception, int) else budget,
+        "thinking_exception": exception,  # an effort level ("high") or a budget, set for this model alone
+        "max_output_tokens": stored.get("max_output_tokens"),
+        "reasoning": reasoning,
+        "provider_routing": routing,
+        "batch": bool(registry and registry.batch.get(version)),
+        # its games recorded more than one thinking or routing setting (c5's 13 Oct amendment, an exception set
+        # partway): the most common is shown, and its games say which each was played under
+        "varied": b_varied or e_varied or r_varied or p_varied,
     }
 
 
@@ -421,16 +703,25 @@ def _head_to_head(state: LadderState) -> List[Dict[str, Any]]:
     return sorted(rows.values(), key=lambda r: (r["a"], r["b"]))
 
 
-def _model_rows(state: LadderState, app_cfg: AppConfig) -> List[Dict[str, Any]]:
-    identities = {}
-    for m in state.matches:
+# Top-level fields of models.json: the model's home board's (BOARD_FIELDS); `boards` holds every board's
+_IDENTITY = ("config_id", "display_name", "type", "weights", "retired", "params_b", "released", "role", "model_key")
+
+
+def _model_rows(matches: List[MatchTelemetry], boards: List[Any], entries: Dict[str, Dict[str, Dict[str, Any]]],
+                main_id: str, app_cfg: AppConfig) -> List[Dict[str, Any]]:
+    """A row per model that played a game in an exported version. Its top-level figures are those of one board, its
+    home board (`home_board`): the main benchmark's current board if it played there, else the first board it has
+    games on, current boards before archived ones. Never a union of versions."""
+    identities: Dict[str, MatchPlayer] = {}
+    for m in matches:
         for p in m.players:
             identities[p.config_id] = p
+    order = [main_id] + [b.id for b in boards if not b.archived and b.id != main_id] + [b.id for b in boards if b.archived]
     rows = []
     for config_id, identity in sorted(identities.items()):
-        rating: Rating = state.ratings.get(config_id) or Rating(config_id, None, None, None, 0, 0, 0, 0)
         registry = app_cfg.agents.get(config_id)
-        games = rating.games
+        mine = entries.get(config_id, {})
+        home = next((b for b in order if mine.get(b) and mine[b]["games"]), next((b for b in order if mine.get(b)), None))
         rows.append({
             "config_id": config_id,
             "display_name": registry.display_name if registry and registry.display_name else identity.display_name,
@@ -441,20 +732,10 @@ def _model_rows(state: LadderState, app_cfg: AppConfig) -> List[Dict[str, Any]]:
             "params_b": registry.params_b if registry else None,
             "released": registry.released if registry else None,
             "role": registry.role if registry else "contestant",
-            "provider": identity.provider,
-            "model": identity.model,
             "model_key": model_key(identity, app_cfg),
-            "quantization": identity.quantization,
-            "rating": rating.rating,
-            "ci_low": rating.ci_low,
-            "ci_high": rating.ci_high,
-            "provisional": games < app_cfg.ladder.provisional_games,
-            "games": games,
-            "wins": rating.wins,
-            "losses": rating.losses,
-            "draws": rating.draws,
-            "win_rate": round((rating.wins + 0.5 * rating.draws) / games, 3) if games else 0.0,
-            **model_stats(config_id, state.matches),
+            "home_board": home,
+            **(mine.get(home) or {}),
+            "boards": mine,
         })
     return rows
 
@@ -494,83 +775,190 @@ def _write_json(path: Path, data: Any) -> None:
     path.write_text(json.dumps(scrub(data), indent=2, ensure_ascii=False), encoding="utf-8")
 
 
+def _board_drafts(app_cfg: AppConfig, versions: List[str]) -> Dict[str, List[Dict[str, Any]]]:
+    """{config id: its draft records} under these versions (drafted-team versions only)."""
+    out: Dict[str, List[Dict[str, Any]]] = {}
+    for version in versions:
+        rules = stored_rules(version, app_cfg.rulesets_dir) or (app_cfg.rulesets[version].model_dump() if version in app_cfg.rulesets else {})
+        if rules.get("team_mode") == "draft":
+            for cid, record in load_drafts(app_cfg.drafts_dir, version=version, fmt=rules.get("format", "gen9ou")).items():
+                out.setdefault(cid, []).append(record)
+    return out
+
+
+def _ledger_row(record: Dict[str, Any]) -> Dict[str, Any]:
+    """A match's line in outcomes.json: who played, how it ended, whether it is rated and why not."""
+    players = [{k: p[k] for k in ("role", "config_id", "draft_owner", "draft_index", "team_hash") if k in p}
+               for p in record["players"]]
+    return {
+        "id": record["id"], "version": record["version"], "match_kind": record.get("match_kind"),
+        "players": players, "winner_role": record["winner_role"], "status": record["status"],
+        "reason": record.get("reason"), "tags": record.get("tags", []), "seed": record.get("seed"),
+        "draft_indices": {p["role"]: p["draft_index"] for p in players if "draft_index" in p},
+    }
+
+
+def _board_exclusions(app_cfg: AppConfig, board: Any, entries: Dict[str, Dict[str, Dict[str, Any]]]) -> Dict[str, Any]:
+    """A frozen version's board: the models of its roster that never got a board entry (DNF, no legal team; Not run
+    (cost) before the run) and the credit-funded models with who issued the credits. Nothing on other boards."""
+    rules = stored_rules(board.versions[-1], app_cfg.rulesets_dir) or {}
+    if not rules.get("frozen"):
+        return {}
+    from rotomarena.teams.draft import draft_count
+
+    schedule = rules.get("schedule") or {}
+    drafts = _board_drafts(app_cfg, board.versions)
+    least = rules.get("min_legal_drafts")
+    never = [{"config_id": cid, "why": why} for cid, why in (schedule.get("not_run_before") or {}).items()]
+    for cid in schedule.get("roster") or []:
+        if board.id in entries.get(cid, {}):
+            continue
+        records = drafts.get(cid) or []
+        if least and (not records or draft_count(records[0]) < least):
+            never.append({"config_id": cid, "why": f"DNF (no legal team): fewer than {least} of its drafts are its own "
+                          "legal team"})
+    return {"exclusions": never, "credit_funded": schedule.get("credit_funded") or {}}
+
+
+def _version_facts(version: str, matches: List[MatchTelemetry], runs_dir: Path, rulesets_dir: Path) -> Dict[str, Any]:
+    seeded = sum(1 for m in matches if (_battle_log(runs_dir, m.match_id).get("metadata") or {}).get("seed"))
+    path = Path(rulesets_dir) / f"{version}.json"
+    record = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    prereg = Path(rulesets_dir) / f"{version}.preregistration.json"
+    return {"engine": ("simulator" if seeded == len(matches) else "server" if not seeded else "mixed") if matches else None,
+            "registered_at": record.get("registered_at"), "amendments": record.get("amendments", []),
+            # what a frozen version published before its first game (ladder preregister)
+            "preregistration": json.loads(prereg.read_text(encoding="utf-8")) if prereg.exists() else None}
+
+
 def export_site(app_cfg: AppConfig, out_dir: str | Path) -> Dict[str, int]:
-    """Writes meta, models, head-to-head, findings and per-match files. Returns counts for the CLI."""
+    """Writes meta, models, head-to-head, findings, the outcomes ledger and per-match files. Returns counts for the
+    CLI. Every game of every exported version gets a match file, rated, void or excluded, and none is ever deleted:
+    a file whose game is no longer exported (it shouldn't happen) is reported, not removed."""
     out = Path(out_dir)
     runs_dir = Path(app_cfg.telemetry.output_dir)
     boards = app_cfg.boards()
     states = {b.id: versions_state(app_cfg, b.versions, anchor=b.anchor) for b in boards}
-    # every version any board shows, rated together: model stats, match pages and findings come from this
-    all_versions = list(dict.fromkeys(s for b in boards for s in b.versions))
-    state = states[boards[0].id] if set(boards[0].versions) == set(all_versions) else versions_state(app_cfg, all_versions)
+    all_versions = list(dict.fromkeys(v for b in boards for v in b.versions))
+    # each version once (a version on two boards is still one set of games), counted and listed, not rated
+    per_version = {v: versions_state(app_cfg, [v], rate=False) for v in all_versions}
+    matches = [m for v in all_versions for m in per_version[v].matches]
+    excluded = [x for v in all_versions for x in per_version[v].excluded]
     retracted = load_matches(runs_dir, RETRACTED_SEASON)
-    models = _model_rows(state, app_cfg)
-    # Price tiers, by cost per game in the main benchmark (the first bench's current board)
+
+    # The main board: the first bench's current board (price tiers and the home page's figures come from it)
     main_id = next((b.id for bench in app_cfg.benches for b in boards if b.bench == bench.id and not b.archived), boards[0].id)
-    main_cost = {row["config_id"]: model_stats(row["config_id"], states[main_id].matches)["cost_per_game_usd"]
-                 for row in models}
-    tiers = price_tiers(app_cfg, main_cost)
+    entries: Dict[str, Dict[str, Dict[str, Any]]] = {}
+    for b in boards:
+        drafts = _board_drafts(app_cfg, b.versions)
+        ids = {p.config_id for m in states[b.id].matches for p in m.players}
+        ids |= {p.config_id for m, _, _ in states[b.id].excluded for p in m.players}
+        for cid in ids:
+            entry = _board_entry(states[b.id], cid, app_cfg, drafts.get(cid, []))
+            if entry:
+                entries.setdefault(cid, {})[b.id] = entry
+    models = _model_rows(matches + [m for m, _, _ in excluded], boards, entries, main_id, app_cfg)
+    # Price tiers, by cost per game in the main benchmark at the model's own prices: list price (from c6), else what
+    # its games cost without the batch discount (c5 and before), else as billed
+    def own_price(stats: Dict[str, Any]) -> Optional[float]:
+        for k in ("list_cost_per_game_usd", "direct_cost_per_game_usd", "cost_per_game_usd"):
+            if stats.get(k) is not None:
+                return stats[k]
+        return None
+
+    main_cost = {row["config_id"]: own_price(row["boards"].get(main_id) or {}) for row in models}
+    tiers = price_tiers(app_cfg, {k: v or 0.0 for k, v in main_cost.items()})
     for row in models:
-        row["tier_cost_usd"] = main_cost[row["config_id"]] or row["cost_per_game_usd"]
-        row["price_tier"] = tier_of(row["tier_cost_usd"], tiers) if row["type"] in MODEL_TYPES else None
-    for row in models:  # each model's standing on every board; top-level rating fields are the main board's
-        row["boards"] = {b.id: r for b in boards if (r := _board_rating(states[b.id], row["config_id"], app_cfg))}
-        main = row["boards"].get(boards[0].id)
-        row.update({k: (main or {}).get(k) for k in ("rating", "ci_low", "ci_high")})
+        own = own_price(row)
+        row["tier_cost_usd"] = main_cost[row["config_id"]] if main_cost[row["config_id"]] is not None else own
+        row["price_tier"] = (tier_of(row["tier_cost_usd"], tiers)
+                             if row["type"] in MODEL_TYPES and row["tier_cost_usd"] is not None else None)
 
-    for sub in ("matches", "retracted"):
-        for stale in (out / sub).glob("*.json"):
-            stale.unlink()
-
-    for m in state.matches:
-        _write_json(out / "matches" / f"{m.match_id}.json", match_record(m, runs_dir, app_cfg))
-    for m in retracted:
-        _write_json(out / "retracted" / f"{m.match_id}.json", match_record(m, runs_dir, app_cfg))
+    written = set()
+    records = []
+    for m in matches:
+        records.append(match_record(m, runs_dir, app_cfg))
+    for m, status, reason in excluded:
+        records.append(match_record(m, runs_dir, app_cfg, status=status, reason=reason))
+    for r in records:
+        _write_json(out / "matches" / f"{r['id']}.json", r)
+        written.add(("matches", r["id"]))
+    retracted_records = [match_record(m, runs_dir, app_cfg, status="retracted",
+                                      reason="the v0 pilot, retracted: see the retracted page") for m in retracted]
+    for r in retracted_records:
+        _write_json(out / "retracted" / f"{r['id']}.json", r)
+        written.add(("retracted", r["id"]))
+    for m in matches + [m for m, _, _ in excluded] + retracted:
+        traces = reasoning_traces(m)
+        if traces:
+            _write_json(out / "reasoning" / f"{m.match_id}.json", traces)
+        written.add(("reasoning", m.match_id))
+    orphans = [f"{sub}/{f.name}" for sub in ("matches", "retracted", "reasoning")
+               for f in sorted((out / sub).glob("*.json")) if (sub, f.stem) not in written]
+    _write_json(out / "outcomes.json", [_ledger_row(r) for r in records + retracted_records])
+    _write_json(out / "rulesets.json", {rules_hash(m.ruleset): m.ruleset
+                                        for m in matches + [m for m, _, _ in excluded] + retracted})
 
     _write_json(out / "models.json", models)
     # Each bench's teams: the drafts of its main board's own-teams versions
     drafts = []
     for board in boards:
-        if board.kind != "benchmark" or not board.bench or board.id != _bench_main(boards, board.bench):
+        if not board.bench or board.id != _bench_first(boards, board.bench):
             continue
         for version in board.versions:
-            rules = stored_rules(version) or (app_cfg.rulesets[version].model_dump() if version in app_cfg.rulesets else {})
+            rules = stored_rules(version, app_cfg.rulesets_dir) or (app_cfg.rulesets[version].model_dump() if version in app_cfg.rulesets else {})
             if rules.get("team_mode") == "draft":
                 fmt = rules.get("format", "gen9ou")
-                drafts += draft_rows(app_cfg, load_drafts(version=version, fmt=fmt), version, fmt, board.bench)
+                drafts += draft_rows(app_cfg, load_drafts(app_cfg.drafts_dir, version=version, fmt=fmt), version, fmt, board.bench)
     _write_json(out / "drafts.json", drafts)
     reference = REFERENCE_TEAMS  # credited community teams: tests, fixed-team benchmarks and the meta score
     _write_json(out / "reference_teams.json", json.loads(reference.read_text(encoding="utf-8")) if reference.exists() else {"teams": []})
     _write_json(out / "head_to_head.json", {b.id: _head_to_head(states[b.id]) for b in boards})
-    _write_json(out / "findings.json", findings(models, state.matches + retracted))
+    # Findings: the main board's figures
+    main_rows = [{**row, **row["boards"][main_id]} for row in models if main_id in row["boards"]]
+    _write_json(out / "findings.json", findings(main_rows, retracted))
+    rated = sum(len(per_version[v].outcomes) for v in all_versions)
     _write_json(out / "meta.json", {
         "generated_at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
         "game": GAME,
-        "formats": sorted({m.format for m in state.matches}),
+        "formats": sorted({m.format for m in matches}),
         "version": app_cfg.ruleset.version,
         "versions": all_versions,
         # stored rules, or for a version still waiting for its first game the rules it will be played under
-        "rulesets": {v: stored_rules(v) or (current_rules(app_cfg.playing(v)) if v in app_cfg.rulesets else None)
+        "rulesets": {v: stored_rules(v, app_cfg.rulesets_dir) or (current_rules(app_cfg.playing(v)) if v in app_cfg.rulesets else None)
                      for v in all_versions},
-        "rules_mismatch": state.rules_mismatch,
-        "leaderboards": [{**b.model_dump(), "rated_matches": len(states[b.id].outcomes),
-                          "models": sum(1 for r in states[b.id].ratings.values() if r.games)} for b in boards],
+        "rules_mismatch": sum(per_version[v].rules_mismatch for v in all_versions),
+        "settings_superseded": sum(per_version[v].superseded for v in all_versions),
+        "leaderboards": [{**b.model_dump(), **_board_exclusions(app_cfg, b, entries),
+                          "rated_matches": len(states[b.id].outcomes),
+                          "models": sum(1 for r in states[b.id].ratings.values() if r.games),
+                          "median_games_per_pair": _median(states[b.id].pair_games.values())} for b in boards],
         # The bench families (SWE-bench style): each with its leaderboards, the first being its main one
         "benches": [{**bench.model_dump(), "boards": [b.id for b in boards if b.bench == bench.id],
                      "main": _bench_main(boards, bench.id),
-                     "rated_matches": sum(len(states[b.id].outcomes) for b in boards if b.bench == bench.id),
-                     "models": len({k for b in boards if b.bench == bench.id
+                     # every board of it archived: shown on the archive page only
+                     "archived": bool([b for b in boards if b.bench == bench.id])
+                                 and all(b.archived for b in boards if b.bench == bench.id),
+                     # its current boards' games (all of them when the whole bench is archived)
+                     "rated_matches": sum(len(states[b.id].outcomes) for b in _bench_boards(boards, bench.id)),
+                     "models": len({k for b in _bench_boards(boards, bench.id)
                                     for k, r in states[b.id].ratings.items() if r.games})}
                     for bench in app_cfg.benches],
+        "main_board": main_id,
+        # per version: where its games were played (simulator games record a seed), when its rules were stored,
+        # and the amendments recorded in data/rulesets/<version>.json
+        "version_facts": {v: _version_facts(v, per_version[v].matches + [m for m, _, _ in per_version[v].excluded],
+                                            runs_dir, app_cfg.rulesets_dir) for v in all_versions},
         "ruleset": app_cfg.ruleset.model_dump(),
         "ladder": app_cfg.ladder.model_dump(),
         "price_tiers": tiers,
-        "matches": len(state.matches),
-        "rated_matches": len(state.outcomes),
-        "void_matches": state.void_count,
+        "matches": len(matches),
+        "rated_matches": rated,
+        "void_matches": len(matches) - rated,
+        "excluded_matches": len(excluded),
         "retracted_matches": len(retracted),
-        "turns": sum(len(m.breadcrumbs) for m in state.matches),
-        "tokens": sum((b.llm_metrics or {}).get("total_tokens", 0) for m in state.matches for b in m.breadcrumbs),
+        "turns": sum(len(m.breadcrumbs) for m in matches),
+        "tokens": sum((b.llm_metrics or {}).get("total_tokens", 0) for m in matches for b in m.breadcrumbs),
     })
-    return {"models": len(models), "matches": len(state.matches), "rated": len(state.outcomes),
-            "void": state.void_count, "retracted": len(retracted)}
+    return {"models": len(models), "matches": len(matches), "rated": rated, "void": len(matches) - rated,
+            "excluded": len(excluded), "retracted": len(retracted), "orphans": len(orphans), "orphan_files": orphans}

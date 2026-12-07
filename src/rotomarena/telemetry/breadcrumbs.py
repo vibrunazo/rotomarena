@@ -11,7 +11,12 @@ from pydantic import BaseModel, Field
 
 # Who actually picked the move: the agent itself, or the fallback after a failure.
 # "forced": only one action was legal, played without asking (battle state 3); not the model's, not autopilot either
-DecisionSource = Literal["model", "timeout", "api_error", "parse_error", "invalid", "error", "forced"]
+# "length": the answer ran into the output cap (finish_reason "length") and couldn't be played (from c6; before, such a
+# turn was recorded as parse_error or invalid)
+DecisionSource = Literal["model", "timeout", "api_error", "parse_error", "invalid", "length", "error", "forced"]
+# Own-team: each side plays a team it drafted. Mirror: both sides hold the same six, and are told so. None: a match
+# recorded before c6 (not recorded then), or a format without drafts
+MatchKind = Literal["own_team", "mirror"]
 
 
 class PlayerIdentity(BaseModel):
@@ -33,6 +38,12 @@ class MatchPlayer(PlayerIdentity):
     username: str
     role: str  # "p1" or "p2", as assigned by Showdown
     team: str = ""
+    # The drafted team it played: whose draft (a mirror's bot, or the opponent in a model-against-model mirror,
+    # plays someone else's), which of the owner's drafts (1-based), and a hash of the team as sent to Showdown
+    # (teams.loader.team_hash). None when not recorded (before c6) or not a drafted team.
+    draft_owner: Optional[str] = None
+    draft_index: Optional[int] = None
+    team_hash: Optional[str] = None
 
 
 class TurnBreadcrumb(BaseModel):
@@ -60,6 +71,10 @@ class TurnBreadcrumb(BaseModel):
     # The model's visible answer as written, tags and all (its last try): format slips show here, such as Opus 5.5's
     # thought without its <thought> tags, which the parser still reads
     answer: str = ""
+    # Each try's own record (llm_metrics adds them up): its LLMUsageMetrics fields (finish_reason, upstream,
+    # served_model, thinking_sent, temperature_sent, tokens, cost) and `problem`, why it couldn't be played (None
+    # when it could). Empty before c6 and for players that don't call a model.
+    attempt_metrics: List[Dict[str, Any]] = Field(default_factory=list)
     timestamp: str = ""
 
 
@@ -69,6 +84,7 @@ class MatchTelemetry(BaseModel):
     match_id: str
     format: str = "gen9ou"
     ruleset: Dict[str, Any] = Field(default_factory=dict)
+    match_kind: Optional[MatchKind] = None
     players: List[MatchPlayer] = Field(default_factory=list)
     winner: Optional[str] = None
     total_turns: int = 0
@@ -139,12 +155,14 @@ class BreadcrumbsRecorder:
         winner: Optional[str],
         total_turns: int,
         duration_sec: float,
+        match_kind: Optional[MatchKind] = None,
     ) -> MatchTelemetry:
         """Produce finalized MatchTelemetry object."""
         return MatchTelemetry(
             match_id=self.match_id,
             format=self.format_str,
             ruleset=self.ruleset,
+            match_kind=match_kind,
             players=sorted(players, key=lambda p: p.role),
             winner=winner,
             total_turns=total_turns,

@@ -9,6 +9,11 @@
 //   rejected ability, item, Tera Type, nature or EV spread by the first legal ability, Leftovers, its own type,
 //   a neutral nature, or the even spread.
 // - Missing slots are filled with fallback Pokémon, so the team always has six.
+// - First holder: the species and items of the sets already valid as they are are reserved before any filler is chosen,
+//   so a repair never takes the item or species a later valid set holds (each set's own reservation doesn't count
+//   against it). The seed (the model and its draft number) picks the fallbacks, so a model's drafts differ.
+// Prints {team, changes, problems, replaced, fixes}: replaced counts Pokémon replaced or slots filled (such a draft
+// is not the model's own team), fixes the item-, move- and stat-level changes.
 // Pokémon Champions formats use their own numbers: level 50, Stat Points (at most 32 in a stat, 66 in all, so the
 // even spread is 11 each), Champions Random Battles sets (levels 44-60; the middle is 51-53), no Tera Type, and
 // Item Clause: a repeated item becomes the first plain item no teammate holds.
@@ -32,23 +37,28 @@ const PLAIN_ITEMS = ['Leftovers', 'Sitrus Berry', 'Lum Berry', 'Shell Bell', 'Qu
   'Mental Herb', 'Scope Lens', 'Focus Band', 'Shed Shell', 'Wide Lens']
   .filter((i) => dex.items.get(i).exists && !dex.items.get(i).isNonstandard);
 const usedItems = new Set();
-// The item a repaired Pokémon gets: Leftovers, or under Item Clause the first plain item no teammate holds yet
-const plainItem = () => (champions ? PLAIN_ITEMS.find((i) => !usedItems.has(i)) : 'Leftovers');
+const reservedItems = new Map();  // item name -> the slot of the first valid set holding it
+const reservedSpecies = new Map();  // base species -> the slot of the first valid set of it
+const itemTaken = (item, slot) => usedItems.has(item) || (reservedItems.has(item) && reservedItems.get(item) !== slot);
+const speciesTaken = (base, slot) => used.has(base) || (reservedSpecies.has(base) && reservedSpecies.get(base) !== slot);
+// The item a repaired Pokémon gets: Leftovers, or under Item Clause the first plain item no teammate holds or keeps
+const plainItem = (slot) => (champions ? PLAIN_ITEMS.find((i) => !itemTaken(i, slot)) : 'Leftovers');
 const IVS = {hp: 31, atk: 31, def: 31, spa: 31, spd: 31, spe: 31};
-const problemsOf = (set) => validator.validateSet(set, {}) || [];
+// validateSet changes the set it is given (it fills in and converts fields): every check runs on a copy
+const problemsOf = (set) => validator.validateSet(JSON.parse(JSON.stringify(set)), {}) || [];
 const hash = (text) => [...text].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
 
-function fallbackSet(usedSpecies, slot) {
+function fallbackSet(slot) {
   const pool = Object.entries(randomSets)
     .filter(([, data]) => data.level >= MIDDLE_LOW && data.level <= MIDDLE_HIGH)
     .map(([id, data]) => [dex.species.get(id), data.sets[0]])
-    .filter(([species]) => species.exists && !usedSpecies.has(species.baseSpecies))
+    .filter(([species]) => species.exists && !speciesTaken(species.baseSpecies, slot))
     .sort((a, b) => a[0].name.localeCompare(b[0].name));
   const start = hash(`${seed}:${slot}`) % pool.length;
   for (let i = 0; i < pool.length; i++) {
     const [species, rset] = pool[(start + i) % pool.length];
     const set = {
-      name: species.name, species: species.name, item: plainItem(), ability: rset.abilities[0],
+      name: species.name, species: species.name, item: plainItem(slot), ability: rset.abilities[0],
       moves: rset.movepool.slice(0, 4), nature: 'Serious', gender: '', level: LEVEL, evs: {...EVEN_EVS}, ivs: {...IVS},
       ...(champions ? {} : {teraType: (rset.teraTypes || species.types)[0]}),
     };
@@ -57,7 +67,7 @@ function fallbackSet(usedSpecies, slot) {
   throw new Error('no legal fallback Pokémon');
 }
 
-function fixSet(set) {
+function fixSet(set, slot) {
   const species = dex.species.get(set.species);
   set.level = LEVEL;
   set.ivs = {...IVS, ...(set.ivs || {})};
@@ -76,8 +86,8 @@ function fixSet(set) {
     const legal = abilities.find((a) => { set.ability = a; return !has('ability'); });
     note(`ability replaced by ${legal}`); set.ability = legal;
   }
-  if (has("'s item") || has('item') && !dex.items.get(set.item).exists || champions && usedItems.has(dex.items.get(set.item).name)) {
-    const item = plainItem();
+  if (has("'s item") || has('item') && !dex.items.get(set.item).exists || champions && itemTaken(dex.items.get(set.item).name, slot)) {
+    const item = plainItem(slot);
     note(`item ${set.item} replaced by ${item}`); set.item = item;
   }
   if (has('Terastal') || has('Tera Type')) { note(`Tera Type replaced by ${species.types[0]}`); set.teraType = species.types[0]; }
@@ -105,24 +115,35 @@ function toId(text) { return (text || '').toLowerCase().replace(/[^a-z0-9]/g, ''
 
 let sets = [];
 try { sets = Teams.import(fs.readFileSync(0, 'utf8')) || []; } catch (e) { sets = []; }
+sets = sets.slice(0, 6);
 const team = [];
 const used = new Set();
-for (const set of sets.slice(0, 6)) {
+sets.forEach((set, slot) => {  // first holders: sets valid as they are keep their species and item
   const species = dex.species.get(set.species);
-  const legalSpecies = species.exists && !used.has(species.baseSpecies) &&
+  if (!species.exists || problemsOf(set).length || reservedSpecies.has(species.baseSpecies)) return;
+  if (champions && set.item && reservedItems.has(dex.items.get(set.item).name)) return;
+  reservedSpecies.set(species.baseSpecies, slot);
+  if (set.item) reservedItems.set(dex.items.get(set.item).name, slot);
+});
+let replaced = 0;
+for (const [slot, set] of sets.entries()) {
+  const species = dex.species.get(set.species);
+  const legalSpecies = species.exists && !speciesTaken(species.baseSpecies, slot) &&
     !problemsOf({...set, ability: Object.values(species.abilities)[0], moves: [], item: '', evs: {...EVEN_EVS}})
       .some((p) => /is tagged .+ which is banned|does not exist|is unreleased|not obtainable/.test(p));
   if (!legalSpecies) {
-    const fallback = fallbackSet(used, team.length);
+    const fallback = fallbackSet(slot);
     changes.push(`${set.species || 'An unreadable Pokémon'} replaced by ${fallback.species} (` +
-      (species.exists ? (used.has(species.baseSpecies) ? 'a second one of the same species' : 'not legal in the format') : 'not a Pokémon') + ')');
+      (species.exists ? (speciesTaken(species.baseSpecies, slot) ? 'a second one of the same species' : 'not legal in the format') : 'not a Pokémon') + ')');
     team.push(fallback);
+    replaced++;
   } else {
-    let fixed = fixSet(set);
+    let fixed = fixSet(set, slot);
     if (problemsOf(fixed).length) {
-      const fallback = fallbackSet(used, team.length);
+      const fallback = fallbackSet(slot);
       changes.push(`${species.name} replaced by ${fallback.species} (could not be made legal: ${problemsOf(fixed)[0]})`);
       fixed = fallback;
+      replaced++;
     }
     team.push(fixed);
   }
@@ -130,9 +151,11 @@ for (const set of sets.slice(0, 6)) {
   usedItems.add(dex.items.get(team[team.length - 1].item).name);
 }
 while (team.length < 6) {
-  const fallback = fallbackSet(used, team.length);
+  const fallback = fallbackSet(team.length);
   changes.push(`empty slot filled with ${fallback.species}`);
   team.push(fallback); used.add(dex.species.get(fallback.species).baseSpecies); usedItems.add(fallback.item);
+  replaced++;
 }
 const remaining = validator.validateTeam(team) || [];
-process.stdout.write(JSON.stringify({team: Teams.export(team).trim(), changes, problems: remaining}));
+process.stdout.write(JSON.stringify({team: Teams.export(team).trim(), changes, problems: remaining, replaced,
+  fixes: changes.length - replaced}));

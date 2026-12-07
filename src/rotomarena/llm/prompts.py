@@ -6,7 +6,7 @@ import json
 import re
 from functools import lru_cache
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 from poke_env.battle import Battle, Move, Pokemon
 
 # Showdown's tooltip texts (scripts/dump_dex_text.js), quoted by battle state 2
@@ -49,28 +49,99 @@ def _boosted(value: float, stage: int) -> int:
     return int(value * ((2 + stage) / 2 if stage >= 0 else 2 / (2 - stage)))
 
 
-def speed_line(battle: Battle) -> str:
-    """Who moves first: our active's speed against the opposing one's possible range, both after boosts and
-    paralysis (and reversed under Trick Room). Priority moves go first regardless, as each move's line says."""
+# Speed changes Showdown shows a player once they are known: a doubling ability in its weather or terrain, Choice
+# Scarf, Tailwind on that side. An opponent's item or ability counts only once revealed (or in a mirror, where its
+# sets are the player's own); our own are always known.
+_WEATHER_ABILITIES = {"swiftswim": ("raindance", "primordialsea"), "chlorophyll": ("sunnyday", "desolateland"),
+                      "sandrush": ("sandstorm",), "slushrush": ("snow", "snowscape", "hail")}
+
+
+def _known(value: Optional[str]) -> str:
+    """An item or ability id, or "" while it is unknown (poke-env's unknown_item) or absent."""
+    return "" if not value or value == "unknown_item" else re.sub(r"[^a-z0-9]", "", value.lower())
+
+
+def _speed_factors(battle: Battle, mon: Pokemon, ours: bool, sets: Optional[Pokemon]) -> List[Tuple[str, float]]:
+    """(why, multiplier) for each known speed change of `mon`. `sets`: the same species on our team, standing in for
+    an opponent's set in a mirror."""
+    source = sets if (sets is not None and not ours) else mon
+    item, ability = _known(source.item), _known(source.ability)
+    weather = {w.name.lower() for w in (battle.weather or {})}
+    fields = {f.name.lower() for f in (battle.fields or {})}
+    side = battle.side_conditions if ours else battle.opponent_side_conditions
+    factors = []
+    if item == "choicescarf":
+        factors.append(("Choice Scarf", 1.5))
+    if ability in _WEATHER_ABILITIES and weather & set(_WEATHER_ABILITIES[ability]):
+        factors.append((f"{source.ability} in the weather", 2.0))
+    if ability == "surgesurfer" and any("electric" in f for f in fields):
+        factors.append(("Surge Surfer on Electric Terrain", 2.0))
+    if any(c.name == "TAILWIND" for c in (side or {})):
+        factors.append(("Tailwind", 2.0))
+    return factors
+
+
+def speed_line(battle: Battle, mirror: bool = False) -> str:
+    """Who moves first: our active's speed against the opposing one's possible range, both after boosts, paralysis
+    and the speed changes known to the player (Choice Scarf, weather and terrain abilities, Tailwind), reversed under
+    Trick Room; and, when ours can Mega Evolve this turn, its speed as a Mega (it Mega Evolves before moving).
+    Priority moves go first regardless, as each move's line says. `mirror`: both sides hold the same six, so the
+    opponent's items and abilities are known from our own team."""
     mine, theirs = battle.active_pokemon, battle.opponent_active_pokemon
     if not mine or not theirs or mine.fainted or theirs.fainted or not mine.stats or not mine.stats.get("spe"):
         return ""  # nothing to race (a forced switch after a faint)
+    twin = next((m for m in battle.team.values() if m.species == theirs.species), None) if mirror else None
 
-    def adjust(value: float, mon: Pokemon) -> int:
-        value = _boosted(value, mon.boosts.get("spe", 0))
-        return value // 2 if mon.status and mon.status.name == "PAR" else value
+    def adjust(value: float, mon: Pokemon, factors: List[Tuple[str, float]]) -> int:
+        for _, f in factors:
+            value *= f
+        value = _boosted(int(value), mon.boosts.get("spe", 0))
+        paralysed = mon.status and mon.status.name == "PAR"
+        return value // 2 if paralysed else value
 
-    me = adjust(mine.stats["spe"], mine)
-    low, high = (adjust(v, theirs) for v in stat_range(theirs, "spe"))
+    my_factors = _speed_factors(battle, mine, True, None)
+    their_factors = _speed_factors(battle, theirs, False, twin)
+    me = adjust(mine.stats["spe"], mine, my_factors)
+    exact = twin is not None and twin.stats and twin.stats.get("spe")  # a mirror: its set is ours, its Speed known
+    low, high = (adjust(v, theirs, their_factors) for v in ((twin.stats["spe"],) * 2 if exact else stat_range(theirs, "spe")))
     trick_room = any("trick" in f.name.lower() for f in (battle.fields or {}))
-    if me > high:
-        verdict = "you move first" if not trick_room else "it moves first (Trick Room)"
-    elif me < low:
-        verdict = "it moves first" if not trick_room else "you move first (Trick Room)"
-    else:
-        verdict = "either could move first, depending on its investment"
-    return (f"Speed: your {mine.species} {me} vs opposing {theirs.species} {low}-{high} (possible range): {verdict}, "
-            f"unless a move has priority.")
+
+    def verdict(speed: int) -> str:
+        if speed > high:
+            return "you move first" if not trick_room else "it moves first (Trick Room)"
+        if speed < low:
+            return "it moves first" if not trick_room else "you move first (Trick Room)"
+        return "either could move first, depending on its investment"
+
+    note = lambda factors: f" ({', '.join(why for why, _ in factors)})" if factors else ""
+    theirs_text = (f"{low} (the same set as yours" if exact else f"{low}-{high} (possible range")
+    line = (f"Speed: your {mine.species} {me}{note(my_factors)} vs opposing {theirs.species} {theirs_text}"
+            f"{', ' + ', '.join(why for why, _ in their_factors) if their_factors else ''}): {verdict(me)}")
+    mega = _mega_speed(battle, mine)
+    if mega is not None:
+        fast = adjust(mega[1], mine, my_factors)
+        line += f"; if you Mega Evolve, {mega[0]} about {fast}: {verdict(fast)}"
+    return line + ", unless a move has priority."
+
+
+def _mega_speed(battle: Battle, mon: Pokemon) -> Optional[Tuple[str, float]]:
+    """(the Mega's name, its Speed) when `mon` can Mega Evolve this turn: its Speed stat with the Mega's base Speed in
+    place of its own (the same investment and level; the nature taken as neutral, hence "about")."""
+    if not getattr(battle, "can_mega_evolve", False):
+        return None
+    from poke_env.data import GenData
+
+    dex = GenData.from_gen(9).pokedex
+    entry = dex.get(re.sub(r"[^a-z0-9]", "", mon.species.lower())) or {}
+    formes = [f for f in entry.get("otherFormes") or [] if "mega" in f.lower()]
+    stone = _known(mon.item)
+    for forme in formes:
+        data = dex.get(re.sub(r"[^a-z0-9]", "", forme.lower())) or {}
+        if stone and re.sub(r"[^a-z0-9]", "", (data.get("requiredItem") or "").lower()) != stone:
+            continue
+        delta = ((data.get("baseStats") or {}).get("spe", 0) - (mon.base_stats or {}).get("spe", 0))
+        return forme, mon.stats["spe"] + delta * 2 * (mon.level or 100) / 100
+    return None
 
 
 def move_priority(move: Move) -> int:
@@ -382,24 +453,41 @@ def unseen_line(preview: List[str], seen: set, pick: Optional[int] = None) -> st
             f"{'is' if still == 1 else 'are'} still to come in, from: {', '.join(unseen)}")
 
 
-def mirror_note(opponent: Optional[str]) -> List[str]:
-    """Against a control bot, which borrows its opponent's team, the player is told so (battle state 3): it would
-    otherwise spend turns scouting sets it already knows (13 Oct: DeepSeek V4 Pro sacked a Pokémon to see a move)."""
-    if not opponent:
+def mirror_note(mirror: Optional[Dict[str, str]], pick: Optional[int] = None) -> List[str]:
+    """In a mirror game both sides hold the same six and the player is told so (battle state 3): it would otherwise
+    spend turns scouting sets it already knows (13 Oct: DeepSeek V4 Pro sacked a Pokémon to see a move). Two texts:
+    against a control bot, which plays a copy of the player's own draft, and against another model, holding the
+    player's draft or the opponent's. Neither names the opponent; a model is never called a bot. `mirror`:
+    {"opponent": "bot" or "model", "draft": "yours" or "theirs"} (agents.base.BaseBenchmarkPlayer.mirror)."""
+    if not mirror:
         return []
-    return [f"Your opponent is {opponent}, a scripted control bot, not a language model. Its six are an exact copy of "
-            f"your team: the same Pokémon, items, abilities, moves and stat spreads. It brings its own choice of them."]
+    brings = f"its own choice of {pick}" if pick else "its own choice of them"
+    whose = "your own draft" if mirror.get("draft") == "yours" else "your opponent's draft"
+    if mirror.get("opponent") == "bot":
+        return [f"Your opponent is a scripted bot, not a language model. Both sides hold the same six Pokémon, "
+                f"{whose}: the same items, abilities, moves and stat spreads, so you know every set it can bring "
+                f"(listed below). It brings {brings}."]
+    return [f"Your opponent is another player holding the same six Pokémon as you, {whose}: the same items, "
+            f"abilities, moves and stat spreads, so each of you knows every set the other can bring (listed below). "
+            f"Each brings {brings}."]
+
+
+def shared_sets(battle: Battle, mirror: Optional[Dict[str, str]]) -> List[str]:
+    """In a mirror, all six sets both sides hold, as built: the opponent may bring any of them."""
+    if not mirror:
+        return []
+    return ["The six both sides hold (as built):"] + [_own_set_line(mon) for mon in battle.team.values()]
 
 
 def format_battle_state(battle: Battle, brought: Optional[List[str]] = None, pick: Optional[int] = None,
                         state: int = 1, notes: Optional[Dict[int, str]] = None, notes_shown: int = 3,
-                        mirror_of: Optional[str] = None) -> str:
+                        mirror: Optional[Dict[str, str]] = None) -> str:
     """Serializes the battle for the prompt. Sections that rarely change (the benches) come first and the
     turn-specific ones last, so a local server can reuse more of its prompt cache from the previous turn.
     `state` is the ruleset's battle_state version (2: what Showdown's interface shows, see RulesetConfig; 3: the
     same, ordered for prompt caching, with the whole battle log and the player's notes, see format_battle_state_3)."""
     if state >= 3:
-        return format_battle_state_3(battle, brought, pick, notes or {}, notes_shown, mirror_of)
+        return format_battle_state_3(battle, brought, pick, notes or {}, notes_shown, mirror)
     fmt = battle.format or "gen9ou"
     champions = state >= 2 and dex_mod(fmt) == "champions"
     lines = ["#### YOUR BENCH:"]
@@ -450,8 +538,9 @@ def format_battle_state(battle: Battle, brought: Optional[List[str]] = None, pic
         lines.append(f"Opponent Mega Evolved: {'Yes' if getattr(battle, 'opponent_used_mega_evolve', False) else 'No'}")
     else:
         lines.append(f"Opponent terastallized: {'Yes' if getattr(battle, 'opponent_used_tera', False) else 'No'}")
-    if state >= 2 and speed_line(battle):
-        lines.append(speed_line(battle))
+    speed = speed_line(battle) if state >= 2 else ""
+    if speed:
+        lines.append(speed)
 
     lines.append("\n#### LEGAL ACTIONS THIS TURN:")
     legal_actions = []
@@ -508,7 +597,7 @@ def _own_now_line(mon: Pokemon, fmt: str, is_active: bool) -> str:
 
 
 def format_battle_state_3(battle: Battle, brought: Optional[List[str]], pick: Optional[int],
-                          notes: Dict[int, str], notes_shown: int = 3, mirror_of: Optional[str] = None) -> str:
+                          notes: Dict[int, str], notes_shown: int = 3, mirror: Optional[Dict[str, str]] = None) -> str:
     """Battle state 3 (c5): what Showdown's interface shows a player (as state 2), ordered so that each turn's prompt
     begins with the previous turn's, which lets providers' prompt caches reuse it: first what never changes (your
     Pokémon as built, the opponent's team preview), then what only grows (the whole battle log), then the player's
@@ -522,7 +611,8 @@ def format_battle_state_3(battle: Battle, brought: Optional[List[str]], pick: Op
     lines = ["#### YOUR POKÉMON IN THIS BATTLE (as built):"]
     lines.extend(_own_set_line(mon) for mon in mine)
     lines.append("\n#### OPPONENT'S TEAM AT TEAM PREVIEW:")
-    lines.extend(mirror_note(mirror_of))
+    lines.extend(mirror_note(mirror, pick))
+    lines.extend(shared_sets(battle, mirror))
     for mon in getattr(battle, "teampreview_opponent_team", None) or []:
         types = "/".join(t.name.title() for t in mon.types if t)
         ranges = ", ".join(f"{STAT_NAMES[k]} {'-'.join(map(str, stat_range(mon, k)))}" for k in STATS)
@@ -569,8 +659,9 @@ def format_battle_state_3(battle: Battle, brought: Optional[List[str]], pick: Op
     lines.append(f"Opponent side hazards / conditions: {', '.join(opp_side) if opp_side else 'None'}")
     if champions:
         lines.append(f"Opponent Mega Evolved: {'Yes' if getattr(battle, 'opponent_used_mega_evolve', False) else 'No'}")
-    if speed_line(battle):
-        lines.append(speed_line(battle))
+    speed = speed_line(battle, mirror=bool(mirror))  # in a mirror the opponent's sets are the player's own
+    if speed:
+        lines.append(speed)
 
     lines.append("\n#### LEGAL ACTIONS THIS TURN:")
     actions = []
@@ -588,7 +679,7 @@ def format_battle_state_3(battle: Battle, brought: Optional[List[str]], pick: Op
 
 
 def format_team_preview(battle: Battle, pick: Optional[int] = None, state: int = 1,
-                        mirror_of: Optional[str] = None) -> str:
+                        mirror: Optional[Dict[str, str]] = None) -> str:
     """Team preview: both teams before the battle; the player picks its lead, or, in a bring-N format, the N
     Pokémon it brings in order (the first leads)."""
     choosing = pick is not None and pick < len(battle.team)
@@ -605,7 +696,7 @@ def format_team_preview(battle: Battle, pick: Optional[int] = None, state: int =
     lines.extend(format_pokemon_summary(mon, False, False, state, fmt) for mon in battle.team.values())
     lines.append("\n#### OPPONENT'S TEAM:")
     if state >= 3:
-        lines.extend(mirror_note(mirror_of))
+        lines.extend(mirror_note(mirror, pick))
     for mon in getattr(battle, "teampreview_opponent_team", None) or []:
         types = "/".join(t.name.title() for t in mon.types if t)
         if state >= 2:

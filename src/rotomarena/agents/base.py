@@ -59,7 +59,9 @@ class BaseBenchmarkPlayer(Player):
         self.brought: Dict[str, List[str]] = {}  # battle tag -> the species it brought (bring-N formats)
         self.answer_attempts = answer_attempts  # tries per decision (ruleset.answer_attempts)
         self.battle_state = battle_state  # which battle state the player reads (ruleset.battle_state)
-        self.mirror_of: Optional[str] = None  # a control bot's name, when it plays a copy of this player's team
+        # in a mirror game, {"opponent": "bot" or "model", "draft": "yours" or "theirs"}: set by the runner for each
+        # game (whose draft both sides hold can change from game to game), None otherwise
+        self.mirror: Optional[Dict[str, str]] = None
         self.match_tags: List[str] = []  # copied into each game it plays (MatchTelemetry.tags), e.g. a relayed model's
         self.notes_shown = notes_shown  # battle state 3: its latest notes each turn shows (ruleset.notes_shown)
         self.notes: Dict[str, Dict[int, str]] = {}  # battle tag -> {turn: the notes it wrote then} (state 3)
@@ -67,6 +69,9 @@ class BaseBenchmarkPlayer(Player):
             config_id=player_name, display_name=player_name, agent_type=agent_type
         )
         self.breadcrumbs_recorder = breadcrumbs_recorder
+
+    def start_match(self, match_id: str) -> None:
+        """Called before each game with its match id (a player whose choices are random seeds them from it)."""
 
     def set_recorder(self, recorder: BreadcrumbsRecorder) -> None:
         """Attach a telemetry breadcrumb recorder."""
@@ -93,6 +98,7 @@ class BaseBenchmarkPlayer(Player):
         attempts: int = 1,
         first_try: str = "",
         answer: str = "",
+        attempt_metrics: Optional[List[Dict[str, Any]]] = None,
     ) -> None:
         """Records a structured breadcrumb entry for this turn."""
         if not self.breadcrumbs_recorder:
@@ -133,6 +139,7 @@ class BaseBenchmarkPlayer(Player):
             attempts=attempts,
             first_try=first_try,
             answer=answer,
+            attempt_metrics=attempt_metrics or [],
             timestamp=datetime.datetime.now().isoformat(),
         )
         self.breadcrumbs_recorder.record_turn(crumb, battle.battle_tag)

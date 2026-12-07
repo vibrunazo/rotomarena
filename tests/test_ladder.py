@@ -134,17 +134,27 @@ def test_export_site_writes_the_season_and_the_archive(tmp_path):
     app_cfg.agents["qwen"] = AgentConfig(name="qwen", type="direct_llm", provider="local", model="qwen3.8-27b",
                                          model_key="qwen/qwen3.8-27b")
 
+    (tmp_path / "data" / "matches").mkdir(parents=True)
+    (tmp_path / "data" / "matches" / "match_gone.json").write_text("{}", encoding="utf-8")  # no game made it
     counts = export_site(app_cfg, tmp_path / "data")
-    assert counts == {"models": 3, "matches": 4, "rated": 3, "void": 1, "retracted": 1}
+    assert counts == {"models": 3, "matches": 4, "rated": 3, "void": 1, "excluded": 0, "retracted": 1,
+                      "orphans": 1, "orphan_files": ["matches/match_gone.json"]}
+    assert (tmp_path / "data" / "matches" / "match_gone.json").exists()  # reported, never deleted
 
     data = tmp_path / "data"
     models = {m["config_id"]: m for m in json.loads((data / "models.json").read_text(encoding="utf-8"))}
     assert models["heuristic"]["rating"] == 1500.0
     assert models["qwen"]["games"] == 2 and models["qwen"]["signature_move"] == "earthquake"
-    assert models["granite"]["autopilot_rate"] > 0
+    # stats come from rated games only: granite's one rated game was answered; its void game is counted apart
+    assert models["granite"]["autopilot_rate"] == 0 and models["granite"]["void_games"] == 1
+    ledger = {r["id"]: r for r in json.loads((data / "outcomes.json").read_text(encoding="utf-8"))}
+    assert len(ledger) == 5 and ledger["match_20261006_100300_a_vs_b_g4"]["status"] == "void"
+    assert ledger["match_20260830_120000_old_g1"]["status"] == "retracted"
+    assert sum(r["status"] == "rated" for r in ledger.values()) == 3
     findings = {f["id"]: f for f in json.loads((data / "findings.json").read_text(encoding="utf-8"))}
-    # granite won a void match without answering once; muse_spark did it in the archive
-    assert {w["config_id"] for w in findings["zero-token-wins"]["wins"]} == {"granite", "muse_spark"}
+    # muse_spark won a pilot game without answering once (granite did too, in a void game of a current version,
+    # which the finding leaves out: it is about the retracted pilot)
+    assert {w["config_id"] for w in findings["zero-token-wins"]["wins"]} == {"muse_spark"}
     void = json.loads((data / "matches" / "match_20261006_100300_a_vs_b_g4.json").read_text(encoding="utf-8"))
     assert "autopilot" in void["void_reason"]
     assert "sk-live" not in (data / "retracted" / "match_20260830_120000_old_g1.json").read_text(encoding="utf-8")
@@ -233,22 +243,6 @@ def test_local_model_port_sets_the_endpoint():
     assert agent.llm_client.config.base_url == "http://127.0.0.1:8080/v1"
 
 
-def test_control_games_only_for_models_under_the_cost_limit(monkeypatch):
-    from rotomarena import ladder
-
-    app = AppConfig(agents={
-        "random_ai": AgentConfig(name="random_ai", type="random", role="control"),
-        "local": AgentConfig(name="local", type="direct_llm", provider="local", model="bonsai"),
-        "pricey": AgentConfig(name="pricey", type="direct_llm", provider="openrouter", model="lab/frontier"),
-    })
-    monkeypatch.setattr(ladder, "estimated_cost_per_game", lambda cfg, app_cfg: 0.0 if cfg.name == "local" else 3.5)
-    quiet = lambda msg: None
-    assert ladder.control_opponents("local", app, log=quiet) == ["random_ai"]
-    assert ladder.control_opponents("pricey", app, log=quiet) == []
-    assert ladder.control_opponents("pricey", app, force=True, log=quiet) == ["random_ai"]
-    assert ladder.control_opponents("random_ai", app, log=quiet) == []
-
-
 def test_public_log_keeps_the_battle_and_drops_the_room():
     log = [
         "|j|☆Bonsai 2 27B",
@@ -334,15 +328,16 @@ def test_own_teams_keep_each_players_team_and_alternate_sides():
     calls = []
     runner = MatchRunner()
 
-    async def fake_battle(challenger, opponent, team_names, game):
-        calls.append((challenger.agent_name, team_names))
+    async def fake_battle(challenger, opponent, teams, game, match_kind=None):
+        calls.append((challenger.agent_name, tuple(t.name for t in teams)))
+        assert match_kind == "own_team"
 
     runner.run_single_battle = fake_battle
     team = lambda n: SimpleNamespace(name=n, to_showdown_packed=lambda: n)
     a = SimpleNamespace(agent_name="A", update_team=lambda t: None)
     b = SimpleNamespace(agent_name="B", update_team=lambda t: None)
     for g in range(4):
-        asyncio.run(runner.run_game(a, b, team("A's team"), team("B's team"), g, own_teams=True))
+        asyncio.run(runner.run_game(a, b, team("A's team"), team("B's team"), g, own_teams=True, match_kind="own_team"))
     assert [c[0] for c in calls] == ["A", "B", "A", "B"]
     assert all(dict(zip((c[0], "A" if c[0] == "B" else "B"), c[1]))["A"] == "A's team" for c in calls)
 
@@ -389,19 +384,6 @@ def test_capped_models_stop_at_their_game_limit(tmp_path):
     hand.voided = "played before a prompt fix"  # voided by hand: our decision, not the model's games
     hand.save_json(runs / hand.match_id / "breadcrumbs.json")
     assert games_played(app_cfg, "haiku") == 2
-
-
-def test_the_control_bot_borrows_its_opponents_own_team(monkeypatch):
-    from rotomarena import ladder
-    from rotomarena.config import RulesetConfig
-
-    monkeypatch.setattr(ladder, "own_team", lambda agent, cfg, game=0: f"{agent.name}'s team")
-    app_cfg = AppConfig(ruleset=RulesetConfig(team_mode="draft"))
-    chimps = AgentConfig(name="random_ai", type="random", role="control")
-    model, other = AgentConfig(name="m", type="direct_llm"), AgentConfig(name="o", type="direct_llm")
-    assert ladder.set_teams(chimps, model, app_cfg) == ("m's team", "m's team")
-    assert ladder.set_teams(model, chimps, app_cfg) == ("m's team", "m's team")
-    assert ladder.set_teams(model, other, app_cfg) == ("m's team", "o's team")
 
 
 def test_a_cap_exempt_pair_plays_past_the_game_cap(tmp_path):
@@ -636,3 +618,77 @@ def test_several_drafts_are_played_in_turn():
     assert [playable_team(record, g) for g in range(4)] == ["first", "second", "third", "first"]
     assert draft_count(record) == 3 and abs(draft_cost(record) - 0.03) < 1e-9
     assert playable_team({"team": "only"}, 5) == "only"  # one draft: every game
+
+
+def test_an_exported_match_leaves_out_fields_its_game_did_not_record(tmp_path):
+    from rotomarena.export.site import match_record
+
+    old = MatchTelemetry(match_id="match_20261001_120000_A_vs_B_g1", players=[
+        MatchPlayer(config_id="a", display_name="A", agent_type="random", username="A", role="p1"),
+        MatchPlayer(config_id="b", display_name="B", agent_type="random", username="B", role="p2",
+                    draft_owner="b", draft_index=2, team_hash="f" * 64)])
+    players = match_record(old, tmp_path, AppConfig())["players"]
+    assert not {"draft_owner", "draft_index", "team_hash"} & set(players[0])  # absent, not null
+    assert (players[1]["draft_owner"], players[1]["draft_index"]) == ("b", 2)
+    assert "provider" in players[0]  # fields every game recorded keep their nulls, as before
+
+
+def test_board_stats_price_batched_games_and_never_price_a_bot():
+    from rotomarena.export.site import model_stats
+
+    bot = make_match("m1", "chimps", "m", "m")
+    for b in bot.breadcrumbs:
+        b.llm_metrics = None if b.agent_name == "Chimps" else {"completion_tokens": 100, "cost_usd": 0.01}
+    batched = make_match("m2", "m", "chimps", "m")
+    batched.tags = ["batch:m"]
+    for b in batched.breadcrumbs:
+        b.llm_metrics = None if b.agent_name == "Chimps" else {"completion_tokens": 300, "cost_usd": 0.005}
+    assert model_stats("chimps", [bot, batched])["cost_per_game_usd"] is None  # no figure, not "free"
+    m = model_stats("m", [bot, batched])
+    assert m["tokens_per_turn"] == 200  # batched turns count
+    assert m["cost_per_game_usd"] == 0.03 and m["direct_cost_per_game_usd"] == 0.04 and m["batched_games"] == 1
+    assert m["quantization"] == "provider-served" or m["quantization"] is None
+
+
+def test_a_simulator_game_exports_its_seed_and_input_log(tmp_path):
+    from rotomarena.export.site import match_record
+
+    m = make_match("match_20261001_120000_A_vs_B_g1", "a", "b", "a")
+    (tmp_path / m.match_id).mkdir()
+    (tmp_path / m.match_id / "battle_log.json").write_text(json.dumps({"match_id": m.match_id, "metadata": {
+        "seed": "sodium,abc", "input_log": [">start {}", ">p1 move 1"]}, "raw_logs": []}), encoding="utf-8")
+    record = match_record(m, tmp_path, AppConfig())
+    assert record["seed"] == "sodium,abc" and record["input_log"] == [">start {}", ">p1 move 1"]
+    assert "seed" not in match_record(make_match("match_x_g1", "a", "b", "a"), tmp_path, AppConfig())  # none kept
+
+
+def test_games_on_a_free_endpoint_a_model_has_left_do_not_price_it():
+    from rotomarena.export.site import model_stats
+
+    free, paid = make_match("m1", "g", "x", "g"), make_match("m2", "g", "x", "g")
+    for game, model, cost in ((free, "google/gemma-4-31b-it:free", 0.0), (paid, "google/gemma-4-31b-it", 0.02)):
+        for b in game.breadcrumbs:
+            b.llm_metrics = {"model": model, "cost_usd": cost / 4, "completion_tokens": 10}
+    registry = AgentConfig(name="g", type="direct_llm", provider="openrouter", model="google/gemma-4-31b-it")
+    assert model_stats("g", [free, paid], registry)["cost_per_game_usd"] == 0.02  # not (0 + 0.02) / 2
+
+
+def test_a_model_batched_in_every_game_is_tiered_at_list_price():
+    from rotomarena.export.site import model_stats
+
+    games = [make_match(f"m{i}", "claude", "x", "claude") for i in range(2)]
+    for g in games:
+        g.tags = ["batch:claude"]
+        for b in g.breadcrumbs:
+            b.llm_metrics = {"cost_usd": 0.0375, "list_cost_usd": 0.075, "completion_tokens": 10}
+    m = model_stats("claude", games)
+    assert m["cost_per_game_usd"] == 0.15 and m["list_cost_per_game_usd"] == 0.3  # billed, and at its own prices
+    assert m["direct_cost_per_game_usd"] is None
+
+
+def test_every_model_meets_every_control_bot_whatever_it_costs():
+    from rotomarena.ladder import control_opponents
+
+    agents = {"chimps": AgentConfig(name="chimps", type="random", role="control"),
+              "dear": AgentConfig(name="dear", type="direct_llm", provider="openrouter", model="x/very-dear")}
+    assert control_opponents("dear", AppConfig(agents=agents)) == ["chimps"]

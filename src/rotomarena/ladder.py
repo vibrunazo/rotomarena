@@ -4,25 +4,28 @@ from __future__ import annotations
 
 import asyncio
 import contextlib
+import hashlib
 import os
 import threading
 import time
 from pathlib import Path
-from dataclasses import dataclass
-from typing import Callable, Dict, List, Optional, Tuple
+from dataclasses import dataclass, field
+from typing import Any, Callable, Dict, List, Optional, Tuple
 
 from rotomarena.agents.factory import create_players
 from rotomarena import local_servers
 from rotomarena.config import AgentConfig, AppConfig
 from rotomarena.costs import estimated_cost_per_game, is_free
 from rotomarena.matchmaker.runner import MatchRunner
-from rotomarena.rating import Rating, compute_ratings
-from rotomarena.rulesets import current_rules, same_rules, settings_current, stored_rules
-from rotomarena.results import Outcome, autopilot_rate, games_between, load_matches, rated_outcomes, void_reason
-from rotomarena.teams.draft import load_drafts, playable_team
+from rotomarena.rating import Rating, TwoLadders, compute_ratings, two_ladders
+from rotomarena.rulesets import current_rules, rules_hash, same_rules, settings_current, stored_rules
+from rotomarena.results import (Outcome, autopilot_rate, fault_rate, games_between, games_by_kind, load_matches,
+                                rated_outcomes,
+                                void_culprits, void_reason, withdrawals)
+from rotomarena.teams.draft import draft_count, load_drafts, playable_drafts, playable_team
 from rotomarena.teams.loader import Team, parse_smogon_team
 from rotomarena.teams.presets import load_preset_team
-from rotomarena.telemetry.breadcrumbs import MatchTelemetry
+from rotomarena.telemetry.breadcrumbs import MatchPlayer, MatchTelemetry
 
 
 class RunHalted(RuntimeError):
@@ -85,9 +88,20 @@ class LadderState:
     pair_games: Dict[frozenset, int]
     rules_mismatch: int = 0  # games left out because their recorded rules differ from their version's
     superseded: int = 0  # games left out because a player's per-model rules changed since (replayed under the new)
+    # the games left out, each with its status ("excluded_rules" or "excluded_settings") and why: published, not rated
+    excluded: List[Tuple[MatchTelemetry, str, str]] = field(default_factory=list)
+    versions: List[str] = field(default_factory=list)  # the ruleset versions these games are of
+    # c6's two ladders: rated games per (pair, kind), the two fits with Main (`ratings` is then Main), and the same
+    # refitted on language models' games alone (a check published beside them). None/empty before c6
+    kind_games: Dict[Tuple[frozenset, Optional[str]], int] = field(default_factory=dict)
+    ladders: Optional[TwoLadders] = None
+    llm_only: Optional[TwoLadders] = None
 
-    def games(self, a: str, b: str) -> int:
-        return self.pair_games.get(frozenset((a, b)), 0)
+    def games(self, a: str, b: str, kind: Optional[str] = None) -> int:
+        """Rated games between a and b: of one kind ("own_team", "mirror"), or of every kind."""
+        if kind is None:
+            return self.pair_games.get(frozenset((a, b)), 0)
+        return self.kind_games.get((frozenset((a, b)), kind), 0)
 
     @property
     def void_count(self) -> int:
@@ -105,39 +119,54 @@ def versions_state(app_cfg: AppConfig, versions: List[str], rate: bool = True,
     """Every match of these ruleset versions, rated together (a leaderboard). A game whose recorded rules differ
     from its version's stored rules is left out and counted. rate=False skips the ratings (and their bootstrap,
     seconds of CPU) for callers that only count games."""
-    matches, mismatch, superseded = [], 0, 0
+    matches, excluded = [], []
     for version in versions:
-        stored = stored_rules(version)
+        stored = stored_rules(version, app_cfg.rulesets_dir)
         for m in load_matches(app_cfg.telemetry.output_dir, version):
             if stored is not None and not same_rules(m.ruleset, stored):
-                mismatch += 1
+                excluded.append((m, "excluded_rules", f"its recorded rules differ from version {version}'s stored rules"))
+            elif (stored or {}).get("frozen") and any(t.startswith("relay:") for t in m.tags):
+                # from c6 a game answered by hand through a chat app is an exhibition, never rated
+                excluded.append((m, "excluded_rules", "relayed by hand through a chat app: an exhibition, not rated"))
             elif not settings_current(m, app_cfg):
-                superseded += 1
+                excluded.append((m, "excluded_settings", "a player's per-model settings (thinking exception, provider "
+                                 "routing or agent version) have changed since: its games under the old ones are replayed"))
             else:
                 matches.append(m)
+        if (stored or {}).get("frozen"):  # c6: a DNF or not-run model's games are published, unrated
+            from rotomarena.gate import load_run, unrated_models
+
+            out = unrated_models(stored, [m for m in matches if m.ruleset.get("version") == version],
+                                 load_run(app_cfg, version))
+            for m in [m for m in matches if m.ruleset.get("version") == version
+                      and any(p.config_id in out for p in m.players)]:
+                matches.remove(m)
+                why = next(out[p.config_id] for p in m.players if p.config_id in out)
+                excluded.append((m, "excluded_withdrawn", why))
+    mismatch = sum(1 for _, status, _ in excluded if status == "excluded_rules")
+    superseded = sum(1 for _, status, _ in excluded if status == "excluded_settings")
     outcomes = rated_outcomes(matches, app_cfg.ladder.max_autopilot)
-    ratings = compute_ratings(
-        outcomes,
-        anchor=anchor or app_cfg.ladder.anchor,
-        anchor_rating=app_cfg.ladder.anchor_rating,
-        bootstrap_samples=app_cfg.ladder.bootstrap_samples,
-    ) if rate else {}
-    return LadderState(matches, outcomes, ratings, games_between(outcomes), mismatch, superseded)
+    anchor = anchor or app_cfg.ladder.anchor
+    ladders = llm_only = None
+    if rate and any(o.match_kind for o in outcomes):  # c6: two ladders and their mean
+        settings = dict(anchor=anchor, anchor_rating=app_cfg.ladder.anchor_rating,
+                        bootstrap_samples=app_cfg.ladder.bootstrap_samples)
+        ladders = two_ladders(outcomes, **settings)
+        llms = {p.config_id for m in matches for p in m.players if p.agent_type == "direct_llm"}
+        llm_only = two_ladders([o for o in outcomes if o.p1 in llms and o.p2 in llms], **settings)
+        ratings = ladders.main
+    else:
+        ratings = compute_ratings(outcomes, anchor=anchor, anchor_rating=app_cfg.ladder.anchor_rating,
+                                  bootstrap_samples=app_cfg.ladder.bootstrap_samples) if rate else {}
+    return LadderState(matches, outcomes, ratings, games_between(outcomes), mismatch, superseded, excluded,
+                       list(versions), games_by_kind(outcomes), ladders, llm_only)
 
 
 def control_opponents(config_id: str, app_cfg: AppConfig, force: bool = False,
                       log: Callable[[str], None] = print) -> List[str]:
-    """Control bots (Random AI) a model meets first, unless it is estimated to be too expensive per game."""
-    controls = [k for k, a in app_cfg.agents.items() if a.role == "control" and k != config_id]
-    if not controls or force:
-        return controls
-    cost = estimated_cost_per_game(app_cfg.agents[config_id], app_cfg)
-    limit = app_cfg.ladder.control_max_cost_per_game_usd
-    if cost is None or cost > limit:
-        shown = "unknown" if cost is None else f"${cost:.2f}"
-        log(f"Skipping control games: estimated {shown} per game is over ${limit:.2f} (--with-control to play them)")
-        return []
-    return controls
+    """The control bots a model meets first: every active one, whatever the model costs (c6: every contestant plays
+    the three bots; a cost-based exception would leave the dearest models off the one scale the bots are on)."""
+    return [k for k, a in app_cfg.agents.items() if a.role == "control" and a.active and k != config_id]
 
 
 def fixed_placement_opponents(config_id: str, agents: Dict[str, AgentConfig]) -> List[str]:
@@ -209,7 +238,8 @@ def check_halt(label: str, players: List, new_matches: List[MatchTelemetry], max
     last = new_matches[-2:]
     reasons = [void_reason(m, max_autopilot) for m in last]
     if len(reasons) == 2 and all(reasons):
-        failing = [{p.config_id for p in m.players if autopilot_rate(m, p.role) > max_autopilot} for m in last]
+        # who voided them, by each game's own rule (from c6: infrastructure failures, not autopilot)
+        failing = [set(void_culprits(m, max_autopilot)) for m in last]
         culprits = sorted(failing[0] & failing[1])
         if culprits:
             raise ModelUnavailable(f"{label}: two void games in a row ({reasons[-1]})", culprits)
@@ -266,30 +296,113 @@ def games_left(app_cfg: AppConfig, agent: AgentConfig) -> int:
     return max(cap - games_played(app_cfg, agent.name), 0) if cap is not None else 10**9
 
 
-def own_team(agent: AgentConfig, app_cfg: AppConfig, game: int = 0) -> Team:
-    """The team a model built itself (draft mode) under this ruleset version: its legal team, or the repaired one.
-    With several drafts (ruleset.drafts), game `game` of a set takes them in turn."""
-    record = load_drafts(version=app_cfg.ruleset.version, fmt=app_cfg.ruleset.format).get(agent.name)
-    text = playable_team(record, game) if record else None
-    if not text:
+def _drafts_of(agent: AgentConfig, app_cfg: AppConfig) -> List[Tuple[int, Dict]]:
+    """[(draft index, draft record)] a model may play under the version (its playable drafts); raises if it has none,
+    or (frozen versions) if they were made under other rules than the version's stored ones."""
+    record = load_drafts(app_cfg.drafts_dir, version=app_cfg.ruleset.version, fmt=app_cfg.ruleset.format).get(agent.name)
+    drafts = playable_drafts(record) if record else []
+    if not drafts:
         raise ValueError(f"{agent.name} has no team of its own yet: run `rotomarena teams draft {agent.name}`")
-    return parse_smogon_team(text, name=f"{agent.display_name or agent.name}'s team")
+    if app_cfg.ruleset.frozen:  # a frozen version plays only drafts made under its stored rules
+        stored = stored_rules(app_cfg.ruleset.version, app_cfg.rulesets_dir)
+        if any(d.get("rules_hash") != rules_hash(stored or {}) for d in drafts):
+            raise ValueError(f"{agent.name}'s drafts were made under other rules than {app_cfg.ruleset.version}'s "
+                             f"stored ones: it can't play them")
+    every = [record] + list(record.get("more") or [])
+    return [(d.get("draft_index") or next(i for i, x in enumerate(every, 1) if x is d), d) for d in drafts]
 
 
-def set_teams(agent_a: AgentConfig, agent_b: AgentConfig, app_cfg: AppConfig, game: int = 0) -> Tuple[Team, Team]:
-    """The two teams of a set. Draft mode: each model's own team, except that a control bot (which can't build one)
-    plays its opponent's, so only the play differs between them. Fixed mode: the ruleset's two teams."""
+def opponent_group(app_cfg: AppConfig, config_id: str) -> str:
+    """Whom a draft was played against, for rotation: PokéChamp, the two other bots together, or a model."""
+    agent = app_cfg.agents.get(config_id)
+    if agent and agent.type == "pokechamp":
+        return "pokechamp"
+    return "other bots" if agent and agent.role == "control" else "models"
+
+
+def _digest(*parts: Any) -> str:
+    """A tie-break that is the same in every process (Python's hash() of a string isn't)."""
+    return hashlib.sha256("|".join(map(str, parts)).encode("utf-8")).hexdigest()
+
+
+def plan_drafts(app_cfg: AppConfig, owner: str, opponent: str, kind: str, games: List[int],
+                matches: Optional[List[MatchTelemetry]] = None) -> Dict[int, int]:
+    """{game: draft index}: which of `owner`'s drafts each of these games of a set plays. Least used first: its uses
+    in games of this kind against the same opponent group (so PokéChamp's six mirrors cover all six drafts, and Max
+    Damage and Chimps together cover four different ones), then its uses in games of this kind, then a digest of
+    (model, opponent, kind, game, draft). Planned for the whole set at once, counting each game as it is assigned:
+    a set's games start together in parallel lanes."""
+    drafts = [i for i, _ in _drafts_of(app_cfg.agents[owner], app_cfg)]
+    group = opponent_group(app_cfg, opponent)
+    vs_group, of_kind = {i: 0 for i in drafts}, {i: 0 for i in drafts}
+    for m in matches if matches is not None else load_matches(app_cfg.telemetry.output_dir, app_cfg.ruleset.version):
+        if m.match_kind != kind:
+            continue
+        played = {p.draft_index for p in m.players if p.draft_owner == owner and p.draft_index in of_kind}
+        other = next((p.config_id for p in m.players if p.config_id != owner), None)
+        for i in played:  # a mirror's two sides hold the same draft: one use
+            of_kind[i] += 1
+            if other is not None and opponent_group(app_cfg, other) == group:
+                vs_group[i] += 1
+    out = {}
+    for game in games:
+        pick = min(drafts, key=lambda i: (vs_group[i], of_kind[i], _digest(owner, opponent, kind, game, i)))
+        out[game] = pick
+        vs_group[pick] += 1
+        of_kind[pick] += 1
+    return out
+
+
+def mirror_owner(a: str, b: str, game: int) -> str:
+    """Whose draft a model-against-model mirror game plays: each side's in turn, starting from a digest of the pair,
+    so the owner doesn't follow the side (sides alternate with the game number too)."""
+    first = int(_digest(*sorted((a, b))), 16) % 2
+    return sorted((a, b))[(game + first) % 2]
+
+
+def _team(agent: AgentConfig, app_cfg: AppConfig, index: int) -> Team:
+    draft = dict(_drafts_of(agent, app_cfg))[index]
+    team = parse_smogon_team(draft["team"], name=f"{agent.display_name or agent.name}'s team")
+    team.draft_owner, team.draft_index = agent.name, index
+    return team
+
+
+def plan_teams(agent_a: AgentConfig, agent_b: AgentConfig, app_cfg: AppConfig, games: List[int],
+               kind: Optional[str]) -> Dict[int, Tuple[Optional[Team], Optional[Team]]]:
+    """{game: (A's team, B's team)} for these games of a set. Draft mode: an own-team game gives each model one of
+    its own drafts; a mirror gives both sides one draft, a model's against a control bot (which can't build one),
+    and in a model-against-model mirror each side's in turn (mirror_owner). Drafts rotate (plan_drafts). Fixed
+    mode: the ruleset's two teams; random formats deal them."""
     if app_cfg.ruleset.team_mode == "random":
-        return None, None  # the format deals every player a random team
+        return {g: (None, None) for g in games}
     if app_cfg.ruleset.team_mode != "draft":
-        return tuple(load_preset_team(t) for t in app_cfg.ruleset.teams)
-    if agent_a.role == "control":
-        team = own_team(agent_b, app_cfg, game)
-        return team, team
-    if agent_b.role == "control":
-        team = own_team(agent_a, app_cfg, game)
-        return team, team
-    return own_team(agent_a, app_cfg, game), own_team(agent_b, app_cfg, game)
+        fixed = tuple(load_preset_team(t) for t in app_cfg.ruleset.teams)
+        return {g: fixed for g in games}
+    a, b = agent_a.name, agent_b.name
+    matches = load_matches(app_cfg.telemetry.output_dir, app_cfg.ruleset.version)
+    if kind == "own_team":
+        mine, theirs = (plan_drafts(app_cfg, a, b, kind, games, matches), plan_drafts(app_cfg, b, a, kind, games, matches))
+        return {g: (_team(agent_a, app_cfg, mine[g]), _team(agent_b, app_cfg, theirs[g])) for g in games}
+    if "control" in (agent_a.role, agent_b.role):
+        owner = agent_b if agent_a.role == "control" else agent_a
+        other = a if owner is agent_b else b
+        plan = plan_drafts(app_cfg, owner.name, other, "mirror", games, matches)
+        return {g: (_team(owner, app_cfg, plan[g]),) * 2 for g in games}
+    out = {}
+    for g in games:
+        owner = agent_a if mirror_owner(a, b, g) == a else agent_b
+        other = b if owner is agent_a else a
+        index = plan_drafts(app_cfg, owner.name, other, "mirror", [g], matches)[g]
+        out[g] = (_team(owner, app_cfg, index),) * 2
+        matches = matches + [_planned(owner.name, other, index)]  # counted for the next game of the set
+    return out
+
+
+def _planned(owner: str, other: str, index: int) -> MatchTelemetry:
+    """A stand-in for a mirror game planned but not played yet, for plan_drafts' counts."""
+    players = [MatchPlayer(config_id=x, display_name=x, agent_type="", username=x, role=r, draft_owner=owner,
+                           draft_index=index) for x, r in ((owner, "p1"), (other, "p2"))]
+    return MatchTelemetry(match_id="planned", match_kind="mirror", players=players)
 
 
 def round_robin_ids(app_cfg: AppConfig, log: Callable[[str], None] = lambda msg: None) -> List[str]:
@@ -297,9 +410,19 @@ def round_robin_ids(app_cfg: AppConfig, log: Callable[[str], None] = lambda msg:
     yet, say its provider was down, joins later), and the active control bots, which borrow their opponent's."""
     ids = [k for k, a in app_cfg.agents.items() if a.is_model and a.active]
     if app_cfg.ruleset.team_mode == "draft":
-        drafts = load_drafts(version=app_cfg.ruleset.version, fmt=app_cfg.ruleset.format)
+        drafts = load_drafts(app_cfg.drafts_dir, version=app_cfg.ruleset.version, fmt=app_cfg.ruleset.format)
         for k in [k for k in ids if not playable_team(drafts.get(k) or {})]:
             log(f"{k} sits out: no team of its own under {app_cfg.ruleset.version} yet (rotomarena teams draft {k})")
+            ids.remove(k)
+        stored = stored_rules(app_cfg.ruleset.version, app_cfg.rulesets_dir) or {}
+        for k, why in withdrawals(load_matches(app_cfg.telemetry.output_dir, app_cfg.ruleset.version), stored).items():
+            if k in ids:
+                log(f"{k} sits out: {why}")
+                ids.remove(k)
+        least = app_cfg.ruleset.min_legal_drafts
+        for k in [k for k in ids if least and draft_count(drafts[k]) < least]:
+            log(f"{k} sits out: DNF (no legal team): {draft_count(drafts[k])} of its drafts are its own legal team, "
+                f"fewer than {least}")
             ids.remove(k)
     return ids + [k for k, a in app_cfg.agents.items() if a.role == "control" and a.active]
 
@@ -605,7 +728,8 @@ def rounds(first_game: int, n_games: int, parallel: int) -> List[List[int]]:
     return [games[i:i + parallel] for i in range(0, len(games), parallel)]
 
 
-async def play_set(id_a: str, id_b: str, app_cfg: AppConfig, already_played: int, games: Optional[int] = None) -> int:
+async def play_set(id_a: str, id_b: str, app_cfg: AppConfig, already_played: int, games: Optional[int] = None,
+                   match_kind: Optional[str] = None) -> int:
     """Plays the rest of a set between two registry entries; returns how many games were played.
     Up to ladder.parallel_games games run at once, each by its own pair of players (a lane). Between rounds the
     run checks for halts and restarts crashed local servers, as it did between games when they ran one by one."""
@@ -626,6 +750,10 @@ async def play_set(id_a: str, id_b: str, app_cfg: AppConfig, already_played: int
     lanes = [create_players(agent_a, agent_b, app_cfg, lane=a, lane_b=b) for a, b in lane_numbers]
     players = [p for lane in lanes for p in lane]
     own = app_cfg.ruleset.team_mode == "draft"
+    # drafted teams: the kind the schedule asks for; without one (s1-c5), a pair with a control bot plays mirrors
+    # (it borrows its opponent's team) and every other pair its own teams
+    kind = (match_kind or ("mirror" if "control" in (agent_a.role, agent_b.role) else "own_team")) if own else None
+    teams = plan_teams(agent_a, agent_b, app_cfg, list(range(already_played, already_played + remaining)), kind)
 
     runner = MatchRunner(telemetry_config=app_cfg.telemetry, rules=current_rules(app_cfg))
     played_before = len(_pair_matches(app_cfg, id_a, id_b))
@@ -642,8 +770,8 @@ async def play_set(id_a: str, id_b: str, app_cfg: AppConfig, already_played: int
             try:
                 async with asyncio.TaskGroup() as group:  # one failed game cancels the round; the set resumes later
                     # each game its teams: with several drafts per model, game g plays draft g (in turn)
-                    games = [group.create_task(runner.run_game(player_a, player_b, *set_teams(agent_a, agent_b, app_cfg, game),
-                                                               game, own_teams=own))
+                    games = [group.create_task(runner.run_game(player_a, player_b, *teams[game], game, own_teams=own,
+                                                               match_kind=kind))
                              for (player_a, player_b), game in zip(lanes, round_games)]
                     # a batched model's turn waits for its batch (Google's took over 20 minutes, 15 Oct): its window
                     stall = (26 * 60 if any(a.batch.get(app_cfg.ruleset.version) for a in (agent_a, agent_b))
@@ -734,11 +862,15 @@ async def relay_sets(app_cfg: AppConfig, config_id: str, games: int, opponents: 
     from rotomarena.llm import relay
 
     relay.relayed.add(config_id)
+    # exhibition games: written under <runs>/exhibitions/, which the ladder never reads (load_matches looks one level
+    # down), so a game answered by hand through a chat app is never rated (c5's relayed games, in runs/, stay as c5
+    # rated them)
+    order = opponents or relay_opponents(app_cfg, config_id, version_state(app_cfg))  # from the ladder's own games
+    app_cfg = app_cfg.model_copy(deep=True)
+    app_cfg.telemetry.output_dir = Path(app_cfg.telemetry.output_dir) / "exhibitions"
     app_cfg.ladder.parallel_games = 1
     app_cfg.ladder.stall_minutes = 7 * 24 * 60
     app_cfg.local_llm.manage = False  # leaves the round robin's local servers alone
-    state = version_state(app_cfg)
-    order = opponents or relay_opponents(app_cfg, config_id, state)
     played = 0
     for opponent in order:
         if played >= games:
@@ -748,3 +880,94 @@ async def relay_sets(app_cfg: AppConfig, config_id: str, games: int, opponents: 
         log(f"relay: {config_id} vs {opponent}, {size} game(s)")
         played += await play_set(config_id, opponent, app_cfg, 0, games=size)
     return played
+
+
+def check_run_cost(app_cfg: AppConfig, state: LadderState, config_id: str) -> Optional[float]:
+    """A model's cost per game in its check run (its bot mirrors), at list price where recorded, else as billed;
+    0 for a local model or a free endpoint; None before its check run has a game."""
+    agent = app_cfg.agents[config_id]
+    if agent.provider == "local" or (agent.model or "").endswith(":free"):
+        return 0.0
+    bots = set((app_cfg.ruleset.schedule.bot_mirrors if app_cfg.ruleset.schedule else {}))
+    per_game = []
+    for m in state.matches:
+        if m.match_kind != "mirror" or not {p.config_id for p in m.players} & bots:
+            continue
+        me = next((p for p in m.players if p.config_id == config_id), None)
+        if me is None:
+            continue
+        used = [b.llm_metrics for b in m.breadcrumbs if b.agent_name == me.username and b.llm_metrics]
+        listed = [u.get("list_cost_usd") for u in used]
+        per_game.append(sum(listed) if used and None not in listed else sum(u.get("cost_usd", 0.0) for u in used))
+    return sum(per_game) / len(per_game) if per_game else None
+
+
+async def two_ladders_run(app_cfg: AppConfig, log: Callable[[str], None] = print) -> None:
+    """c6's run (ruleset.schedule): wave after wave of the sets schedule.plan_wave asks for, each wave planned from
+    the ratings the last one left, until no model has games left to play. A wave's sets play in two streams, as the
+    round robin's: those with a local model (one GPU), and the rest. A model that becomes unavailable sits out the
+    rest of the run (the same command resumes)."""
+    from rotomarena.gate import admit, billed, credit_funded, load_run, spend
+    from rotomarena.schedule import plan_wave
+
+    resting: set = set()
+    funded = credit_funded(app_cfg)
+    drafts = load_drafts(app_cfg.drafts_dir, version=app_cfg.ruleset.version, fmt=app_cfg.ruleset.format)
+
+    def set_cost(state: LadderState, s) -> float:
+        """What a set is expected to cost the maintainer: each paying player's billed cost per game so far (its
+        estimate before its first game) times the set's games."""
+        total = 0.0
+        for x in (s.a, s.b):
+            agent = app_cfg.agents[x]
+            if x in funded or not agent.is_model:
+                continue
+            games = billed(state.matches, x)
+            per_game = sum(games) / len(games) if games else (estimated_cost_per_game(agent, app_cfg) or 0.0)
+            total += per_game * s.games
+        return total
+    wave_no = 0
+    while True:
+        state = version_state(app_cfg)
+        run = load_run(app_cfg)
+        roster = app_cfg.ruleset.schedule.roster or []
+        contestants = [k for k in roster if k in round_robin_ids(app_cfg, log) and k not in resting
+                       and k not in run["not_run"]]
+        costs = {k: check_run_cost(app_cfg, state, k) for k in contestants}
+        run = admit(app_cfg, state, drafts, costs, log)
+        contestants = [k for k in contestants if k not in run["not_run"]]
+        wave = plan_wave(app_cfg, state, contestants, costs, admitted=set(run["admitted"]))
+        if not wave:
+            log("two ladders: no model has games left to play")
+            return
+        wave_no += 1
+        log(f"{time.strftime('%Y-%m-%d %H:%M')} wave {wave_no}: {len(wave)} sets")
+        gpu = [s for s in wave if local_servers.local_agents([app_cfg.agents[s.a], app_cfg.agents[s.b]])]
+        api = [s for s in wave if s not in gpu]
+
+        async def stream(sets) -> None:
+            for s in sets:
+                if {s.a, s.b} & resting:
+                    continue
+                now = version_state(app_cfg, rate=False)
+                spent = spend(app_cfg, now.matches, drafts, load_run(app_cfg))
+                if spent + set_cost(now, s) > app_cfg.ruleset.schedule.cap_usd:
+                    raise RunHalted(f"the cap: ${spent:.2f} spent, and {s.a} vs {s.b} would bring it past "
+                                    f"${app_cfg.ruleset.schedule.cap_usd:.2f}")
+                done = now.games(s.a, s.b, s.kind)
+                log(f"  {s.why}: {s.a} vs {s.b}, {s.kind}, {s.games} game(s)")
+                try:
+                    await play_set(s.a, s.b, app_cfg, done, games=done + s.games, match_kind=s.kind)
+                except ModelUnavailable as e:
+                    resting.update(e.config_ids)
+                    log(f"  {', '.join(e.config_ids)} sit(s) out the rest of this run: {str(e)[:200]}")
+                except local_servers.ServerStartFailed as e:
+                    resting.update(x.name for x in local_servers.local_agents([app_cfg.agents[s.a], app_cfg.agents[s.b]]))
+                    log(f"  a local server didn't start: {str(e)[:200]}")
+
+        try:
+            async with asyncio.TaskGroup() as group:
+                group.create_task(stream(gpu))
+                group.create_task(stream(api))
+        except ExceptionGroup as failed:
+            raise failed.exceptions[0] from failed

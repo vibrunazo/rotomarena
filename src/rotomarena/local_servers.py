@@ -9,7 +9,7 @@ import subprocess
 import sys
 from contextlib import contextmanager
 from pathlib import Path
-from typing import Callable, Dict, Iterator, List, Optional, Tuple
+from typing import Any, Callable, Dict, Iterator, List, Optional, Tuple
 
 from rotomarena.config import AgentConfig, AppConfig
 
@@ -146,22 +146,32 @@ def forget(port: int) -> None:
         _loaded = None
 
 
-def _serve_args(app_cfg: AppConfig, model: str, port: int) -> List[str]:
-    """`gen llm serve` arguments for an arena server under the ruleset being played. One slot per game it plays at
-    once: ladder.parallel_games, or fewer when the model has its own max_parallel_games (each slot's context costs
-    GPU memory: Ornith 35B with four slots of 12,288 tokens spilled out of VRAM and fell to 0.4 tok/s, 12 Oct)."""
-    agent = next((a for a in app_cfg.agents.values() if a.port == port and a.provider == "local"), None)
+def serve_settings(app_cfg: AppConfig, agent: Optional[AgentConfig]) -> Dict[str, Any]:
+    """How an arena server is started under the ruleset being played (frozen with a c6 version's rules): context per
+    slot, slots, and the thinking setting. One slot per game it plays at once: ladder.parallel_games, or fewer when
+    the model has its own max_parallel_games (each slot's context costs GPU memory: Ornith 35B with four slots of
+    12,288 tokens spilled out of VRAM and fell to 0.4 tok/s, 12 Oct). Thinking on (each request asks for it): at the
+    budget llama.cpp tells the model to stop thinking, leaving the rest of the cap for the answer."""
     slots = app_cfg.ladder.parallel_games
     if agent and agent.max_parallel_games:
         slots = min(slots, agent.max_parallel_games)
-    args = ["serve", "--model", model, "--port", str(port),
-            "--ctx", str(app_cfg.local_llm.ctx), "--slots", str(slots)]
+    ctx = app_cfg.ruleset.local_ctx or app_cfg.local_llm.ctx  # c6: measured (ladder local-context)
+    if app_cfg.local_llm.ctx_total:  # slots cut to fit the GPU
+        slots = max(1, min(slots, app_cfg.local_llm.ctx_total // ctx))
+    settings: Dict[str, Any] = {"ctx": ctx, "slots": slots}
     if app_cfg.ruleset.reasoning == "off":
-        return args + ["--reasoning", "off"]
-    # Thinking on (each request asks for it); at half the output cap llama.cpp tells the model to stop
-    # thinking, which leaves the other half for the answer instead of cutting it off.
+        return {**settings, "reasoning": "off"}
     budget = app_cfg.ruleset.thinking_budget or app_cfg.ruleset.max_output_tokens // 2
-    return args + ["--reasoning", "auto", "--reasoning-budget", str(budget)]
+    return {**settings, "reasoning": "auto", "reasoning_budget": budget}
+
+
+def _serve_args(app_cfg: AppConfig, model: str, port: int) -> List[str]:
+    """`gen llm serve` arguments for an arena server under the ruleset being played (serve_settings)."""
+    agent = next((a for a in app_cfg.agents.values() if a.port == port and a.provider == "local"), None)
+    s = serve_settings(app_cfg, agent)
+    args = ["serve", "--model", model, "--port", str(port), "--ctx", str(s["ctx"]), "--slots", str(s["slots"]),
+            "--reasoning", s["reasoning"]]
+    return args + (["--reasoning-budget", str(s["reasoning_budget"])] if "reasoning_budget" in s else [])
 
 
 def stop(app_cfg: AppConfig, port: int) -> None:

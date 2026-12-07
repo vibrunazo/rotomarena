@@ -5,6 +5,7 @@ questions: which action this turn, which Pokémon, item or move."""
 from __future__ import annotations
 
 import asyncio
+import hashlib
 import json
 import math
 import os
@@ -44,7 +45,10 @@ class Usage:
     input_tokens: int = 0
     cost_usd: float = 0.0
     latency_ms: float = 0.0
-    model: str = ""
+    model: str = ""  # the model id requested
+    served_model: str = ""  # the model id the answer names
+    # Each request's own record (a decision whose question was chunked takes two): the breadcrumb's attempt_metrics
+    records: List[Dict[str, Any]] = field(default_factory=list)
 
     def add(self, other: "Usage") -> None:
         self.requests += other.requests
@@ -52,11 +56,13 @@ class Usage:
         self.cost_usd += other.cost_usd
         self.latency_ms += other.latency_ms
         self.model = other.model or self.model
+        self.served_model = other.served_model or self.served_model
+        self.records += other.records
 
     def metrics(self, provider: str) -> LLMUsageMetrics:
         return LLMUsageMetrics(prompt_tokens=self.input_tokens, total_tokens=self.input_tokens,
                                latency_ms=self.latency_ms, finish_reason="decision", cost_usd=self.cost_usd,
-                               model=self.model, provider=provider)
+                               model=self.model, served_model=self.served_model, provider=provider)
 
 
 @dataclass
@@ -149,15 +155,26 @@ class DecisionClient:
                     log.write(json.dumps({"model": self.model, "state": state, "questions": questions,
                                           "answers": data["answers"]}, ensure_ascii=False) + "\n")
             usage = data.get("usage") or {}
-            return data["answers"], Usage(requests=1, input_tokens=int(usage.get("input_tokens") or 0),
-                                          cost_usd=float(usage.get("cost") or 0.0),
-                                          latency_ms=(time.perf_counter() - start) * 1000,
-                                          model=data.get("model") or self.model)
+            used = Usage(requests=1, input_tokens=int(usage.get("input_tokens") or 0),
+                         cost_usd=float(usage.get("cost") or 0.0), latency_ms=(time.perf_counter() - start) * 1000,
+                         model=self.model, served_model=str(data.get("model") or ""))
+            used.records = [{"prompt_tokens": used.input_tokens, "cost_usd": used.cost_usd,
+                             "latency_ms": used.latency_ms, "finish_reason": "decision", "model": self.model,
+                             "served_model": used.served_model, "upstream": str(data.get("provider") or ""),
+                             "provider": self.provider_name, "problem": None}]
+            return data["answers"], used
 
-    async def choose(self, state: Any, questions: Dict[str, Question]) -> Tuple[Dict[str, Choice], Usage]:
+    async def choose(self, state: Any, questions: Dict[str, Question],
+                     shuffle: Optional[str] = None) -> Tuple[Dict[str, Choice], Usage]:
         """Answers every question (independent of each other) in one request, or two when a question has more
         than max_options options: its chunks are asked side by side, then a final among the chunks' picks.
-        A question with one option has nothing to decide (and OpenAI's endpoint refuses it): it is answered here."""
+        A question with one option has nothing to decide (and OpenAI's endpoint refuses it): it is answered here.
+        `shuffle`: a seed; each question's options are put in an order fixed by it (a hash of the seed, the question
+        and the option) before chunking, so which options share a chunk doesn't follow the list's alphabet."""
+        if shuffle is not None:
+            questions = {name: Question(q.instructions, dict(sorted(
+                q.options.items(), key=lambda kv: hashlib.sha256(f"{shuffle}:{name}:{kv[0]}".encode()).hexdigest())))
+                for name, q in questions.items()}
         out: Dict[str, Choice] = {name: Choice(next(iter(q.options)), {next(iter(q.options)): 1.0}, 1.0)
                                   for name, q in questions.items() if len(q.options) == 1}
         plans = {name: _Plan(q, _chunks(q.options, self.max_options)) for name, q in questions.items() if name not in out}

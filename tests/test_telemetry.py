@@ -125,3 +125,27 @@ def test_a_decision_models_probabilities_are_kept_and_written_live(tmp_path):
                                         timestamp="t", probabilities=probs), "battle-gen9ou-9")
     assert recorder.breadcrumbs[0].probabilities == probs
     assert json.loads((tmp_path / "battle-gen9ou-9.jsonl").read_text())["probabilities"] == probs
+
+
+def test_matches_recorded_before_c6_load_with_the_new_fields_absent():
+    """match_kind, the draft fields and the per-attempt record were not recorded before c6: they load as absent, not
+    as a guessed value."""
+    from rotomarena.telemetry.breadcrumbs import MatchTelemetry
+
+    old = {"match_id": "m", "players": [{"config_id": "a", "display_name": "A", "agent_type": "direct_llm",
+                                         "username": "A", "role": "p1", "team": "A's team"}],
+           "breadcrumbs": [{"turn": 1, "agent_name": "A", "agent_type": "direct_llm", "attempts": 2}]}
+    m = MatchTelemetry.model_validate(old)
+    assert m.match_kind is None
+    assert (m.players[0].draft_owner, m.players[0].draft_index, m.players[0].team_hash) == (None, None, None)
+    assert m.breadcrumbs[0].attempt_metrics == []
+
+
+def test_team_hash_is_stable_and_follows_the_team():
+    from rotomarena.teams.loader import parse_smogon_team, team_hash
+
+    text = "Garchomp @ Choice Scarf\nAbility: Rough Skin\nEVs: 32 Atk / 2 Def / 32 Spe\nJolly Nature\n- Earthquake\n"
+    a, b = parse_smogon_team(text), parse_smogon_team(text, name="another name")
+    assert team_hash(a) == team_hash(b) and len(team_hash(a)) == 64  # the name isn't part of what Showdown gets
+    assert team_hash(parse_smogon_team(text.replace("Earthquake", "Outrage"))) != team_hash(a)
+    assert team_hash(None) is None

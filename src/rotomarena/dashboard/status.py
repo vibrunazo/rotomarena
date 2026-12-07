@@ -170,16 +170,8 @@ def _turn_seconds(matches) -> Dict[str, float]:
     return {k: statistics.median(v) for k, v in per.items() if v}
 
 
-def status(app_cfg: AppConfig) -> Dict[str, Any]:
-    now = datetime.datetime.now()
-    version = app_cfg.ruleset.version
-    state = version_state(app_cfg, rate=False)  # counts only: the page polls this
-    matches = state.matches
-    paid = load_matches(app_cfg.telemetry.output_dir, version)  # spending counts retired (superseded) games too
-    max_autopilot = app_cfg.ladder.max_autopilot
-
-    # The schedule, exactly as round_robin builds it
-    drafts = load_drafts(version=version, fmt=app_cfg.ruleset.format)
+def _round_robin_plan(app_cfg: AppConfig, state):
+    """The round robin's schedule, exactly as round_robin builds it (s1-c5)."""
     ids = round_robin_ids(app_cfg)
     sitting_out = [k for k, a in app_cfg.agents.items() if a.is_model and a.active and k not in ids]
     # ratings without their bootstrap (the page polls this): enough to rank whom a capped model meets
@@ -200,6 +192,37 @@ def status(app_cfg: AppConfig) -> Dict[str, Any]:
         plan.append({"index": i, "a": a, "b": b, "done": done, "planned": planned,
                      "skipped": planned < target and more < need})
 
+    return plan, ids, sitting_out
+
+
+def _two_ladders_plan(app_cfg: AppConfig, state):
+    """A scheduled version's run (ladder.two_ladders_run): its contestants in roster order and every (pair, kind)'s
+    games done and planned, from schedule.plan_wave run forward; a Not run (cost) model sits out."""
+    from rotomarena.gate import load_run
+    from rotomarena.ladder import check_run_cost
+    from rotomarena.schedule import projected_plan
+
+    run = load_run(app_cfg)
+    ids = [k for k in app_cfg.ruleset.schedule.roster or [] if k in round_robin_ids(app_cfg)]
+    costs = {k: check_run_cost(app_cfg, state, k) for k in ids}
+    plan = projected_plan(app_cfg, state, ids, costs, not_run=run.get("not_run", {}))
+    sitting_out = [k for k, a in app_cfg.agents.items() if a.is_model and a.active and k not in ids] + list(run.get("not_run", {}))
+    return plan, [k for k in ids if k not in run.get("not_run", {})], sitting_out
+
+
+def status(app_cfg: AppConfig) -> Dict[str, Any]:
+    now = datetime.datetime.now()
+    version = app_cfg.ruleset.version
+    state = version_state(app_cfg, rate=False)  # counts only: the page polls this
+    matches = state.matches
+    paid = load_matches(app_cfg.telemetry.output_dir, version)  # spending counts retired (superseded) games too
+    max_autopilot = app_cfg.ladder.max_autopilot
+
+    drafts = load_drafts(app_cfg.drafts_dir, version=version, fmt=app_cfg.ruleset.format)
+    if app_cfg.ruleset.schedule:  # c6: the two ladders' waves, projected to the end with the run's own planner
+        plan, ids, sitting_out = _two_ladders_plan(app_cfg, state)
+    else:
+        plan, ids, sitting_out = _round_robin_plan(app_cfg, state)
     # Time left, as a range: each remaining pair's games at its models' measured seconds per turn, for a short,
     # typical and long game (the 25th, 50th and 75th percentile of game lengths so far)
     secs = _turn_seconds(matches)

@@ -54,4 +54,18 @@ const STAT = {atk: 'Atk', def: 'Def', spa: 'SpA', spd: 'SpD', spe: 'Spe'};
 const natures = dex.natures.all().map((n) => ({name: n.name, plus: STAT[n.plus] || null, minus: STAT[n.minus] || null}));
 const types = dex.types.names();  // Stellar included
 
-process.stdout.write(JSON.stringify({format: format.name, id: format.id, species: legal, base, clauses, banned, items, natures, types}));
+// The items any Pokémon may hold (held_items: no Mega Stone, nothing locked to certain species), and which legal
+// species can Mega Evolve, by which stone and into what (megas): the drafting prompt's step 1 marks them.
+const itemObjects = dex.items.all().filter((i) => !i.isNonstandard && !banned.items.includes(i.name));
+const heldItems = itemObjects.filter((i) => !i.megaStone && !(i.itemUser || []).length).map((i) => i.name).sort();
+const megas = {};
+for (const stone of itemObjects.filter((i) => i.megaStone)) {
+  for (const [from, forme] of Object.entries(stone.megaStone)) {
+    const mega = dex.species.get(forme);
+    if (!legal.includes(from) || !mega.exists) continue;
+    (megas[from] = megas[from] || []).push({forme: mega.name, stone: stone.name, types: mega.types});
+  }
+}
+
+process.stdout.write(JSON.stringify({format: format.name, id: format.id, species: legal, base, clauses, banned, items,
+  held_items: heldItems, megas, natures, types}));

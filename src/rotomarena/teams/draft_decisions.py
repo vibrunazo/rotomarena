@@ -10,16 +10,20 @@ the team; a rejected one is rebuilt with the problems added to the state, and af
 from __future__ import annotations
 
 import datetime
+import hashlib
+import random
 from typing import Any, Dict, List, Optional
 
 from rotomarena.config import AgentConfig, AppConfig
 from rotomarena.llm.decisions import Choice, DecisionClient, Question, Usage
 from rotomarena.teams.draft import (
-    ATTEMPTS, DraftUnavailable, PROMPT_VERSION, format_rules, is_champions, repair_team, species_options, system_prompt,
-    validate_team,
+    ATTEMPTS, DraftUnavailable, PROMPT_VERSION, finish, format_rules, is_champions, repair_team, species_options,
+    system_prompt, validate_team,
 )
 
-DECISION_DRAFT_VERSION = "decision-draft-1"
+# decision-draft-2 (c6): Champions' build rules in what they read, each species offered its own items and Mega Stones
+# only, options shuffled before chunking, and the drafts' sampling setting (ruleset.decision_draft_sampling)
+DECISION_DRAFT_VERSION = "decision-draft-2"
 EV_SPREADS = {
     "252 Atk / 4 SpD / 252 Spe": "Fast physical attacker.",
     "252 SpA / 4 SpD / 252 Spe": "Fast special attacker.",
@@ -68,16 +72,34 @@ def set_text(s: Dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
+def drawn(choice: Choice, rng: random.Random, sample: bool, temperature: float) -> str:
+    """The option a draft takes: the model's own pick, or (sampling) one drawn from its probabilities, each raised to
+    1/temperature and renormalised. Options the model gave no probability can't be drawn."""
+    if not sample or not choice.probabilities:
+        return choice.choice
+    keys = [k for k, v in choice.probabilities.items() if v > 0]
+    if not keys:
+        return choice.choice
+    weights = [choice.probabilities[k] ** (1 / temperature) for k in keys]
+    return rng.choices(keys, weights=weights)[0]
+
+
 async def draft_team_by_decisions(agent: AgentConfig, app_cfg: AppConfig, attempts: int = ATTEMPTS,
-                                  log=print) -> Dict[str, Any]:
-    """The same record as draft_team (picks, attempts, legal, team, repairs), built from Choice answers."""
+                                  log=print, draft_index: int = 1) -> Dict[str, Any]:
+    """The same record as draft_team (picks, attempts, legal, team, repairs), built from Choice answers. With
+    ruleset.decision_draft_sampling, draws are seeded by the model and `draft_index`, so a draft can be redone."""
     rules = format_rules(app_cfg)
     client = DecisionClient.for_agent(agent, app_cfg)
+    mode = app_cfg.ruleset.decision_draft_sampling or "argmax"
+    temperature = app_cfg.ruleset.decision_draft_temperature or 1.0
+    seed = f"{agent.name}:{draft_index}"
+    rng = random.Random(int(hashlib.sha256(seed.encode()).hexdigest(), 16))
     record: Dict[str, Any] = {
         "config_id": agent.name, "model": client.model, "provider": client.provider_name,
         "model_key": agent.canonical_model_key(), "quantization": agent.quantization,
         "format": rules["id"], "prompt_version": PROMPT_VERSION, "decision_version": DECISION_DRAFT_VERSION,
-        "ruleset_version": app_cfg.ruleset.version,
+        "ruleset_version": app_cfg.ruleset.version, "draft_index": draft_index,
+        "sampling": {"mode": mode, "temperature": temperature},
         "drafted_at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
         "picks": {"attempts": [], "legal": False, "species": [], "repairs": []},
         "attempts": [], "legal": False, "team": None, "thought": None, "repaired": False, "repairs": [],
@@ -85,13 +107,13 @@ async def draft_team_by_decisions(agent: AgentConfig, app_cfg: AppConfig, attemp
 
     async def ask(state: str, questions: Dict[str, Question], usage: Usage) -> Dict[str, Choice]:
         try:
-            answers, used = await client.choose(state, questions)
+            answers, used = await client.choose(state, questions, shuffle=seed)
         except Exception as e:
             raise DraftUnavailable(f"provider error: {str(e)[:300]}") from e
         usage.add(used)
         return answers
 
-    rules_text = system_prompt(rules, with_species=False, version=app_cfg.ruleset.draft_prompts or 1)
+    rules_text = system_prompt(rules, with_species=False)  # the format's rules, Champions' build rules included
     champions = is_champions(rules["id"])
 
     # Stage 1: six picks, one at a time; Species Clause is kept by leaving taken species out of the options
@@ -102,7 +124,7 @@ async def draft_team_by_decisions(agent: AgentConfig, app_cfg: AppConfig, attemp
         state = rules_text.replace("(you have already picked yours)", "(the options of this question)") + \
             f"\n\nYour team so far: {', '.join(picks) or 'nobody yet'}."
         choice = (await ask(state, {"pick": Question(PICK_INSTRUCTIONS.format(n=n), options)}, usage))["pick"]
-        picks.append(choice.choice)
+        picks.append(drawn(choice, rng, mode in ("sample", "species_sample"), temperature))
         notes.append(f"Pick {n}: {choice.summary()}")
     record["picks"]["attempts"].append(_attempt(1, usage, "\n".join(notes), {"pokemon": picks, "problems": []}))
     record["picks"].update(legal=True, species=picks)
@@ -131,7 +153,7 @@ async def draft_team_by_decisions(agent: AgentConfig, app_cfg: AppConfig, attemp
                                     {a: a for a in o.get("abilities", [])}),
                 # Item Clause (Champions): an item a teammate already holds isn't offered, as taken species aren't
                 "item": Question(SET_INSTRUCTIONS.format(species=species, what="held item"),
-                                 {i: i for i in rules["items"] if not (champions and i in {t.get("item") for t in sets})}),
+                                 {i: i for i in own_items(o) if not (champions and i in {t.get("item") for t in sets})}),
                 # Champions has no Terastallization: no Tera Type to choose
                 **({} if champions else {"tera": Question(SET_INSTRUCTIONS.format(species=species, what="Tera Type"),
                                                           {t: t for t in rules["types"]})}),
@@ -140,7 +162,7 @@ async def draft_team_by_decisions(agent: AgentConfig, app_cfg: AppConfig, attemp
                                     for n in rules["natures"]}),
                 "evs": Question(SET_INSTRUCTIONS.format(species=species, what="EV spread"), dict(spreads_for(rules["id"]))),
             }, usage)
-            current.update({k: answers[k].choice for k in answers})
+            current.update({k: drawn(answers[k], rng, mode == "sample", temperature) for k in answers})
             notes += [f"{species} {k}: {answers[k].summary()}" for k in answers]
             for n in range(1, 5):
                 left = {m: m for m in o.get("moves", []) if m not in current["moves"]}
@@ -148,7 +170,7 @@ async def draft_team_by_decisions(agent: AgentConfig, app_cfg: AppConfig, attemp
                     break
                 move = (await ask(state(), {"move": Question(MOVE_INSTRUCTIONS.format(species=species, n=n), left)},
                                   usage))["move"]
-                current["moves"].append(move.choice)
+                current["moves"].append(drawn(move, rng, mode == "sample", temperature))
                 notes.append(f"{species} move {n}: {move.summary()}")
             sets.append(current)
         team = "\n\n".join(set_text(s) for s in sets)
@@ -159,12 +181,18 @@ async def draft_team_by_decisions(agent: AgentConfig, app_cfg: AppConfig, attemp
             record["team"] = team
             break
     if record["team"] is None:
-        fixed = repair_team(app_cfg, team + "\n", seed=agent.name)
-        record.update(team=fixed["team"], repairs=fixed["changes"])
+        fixed = repair_team(app_cfg, team + "\n", seed=seed)
+        record.update(team=fixed["team"], repairs=fixed["changes"], repaired_pokemon=fixed["replaced"],
+                      repair_fixes=fixed["fixes"], still_illegal=fixed["problems"])
         log(f"  sets repaired with {len(fixed['changes'])} change(s)")
-    record["repaired"] = bool(record["repairs"])
-    record["legal"] = not record["repaired"]
+    finish(record)
     return record
+
+
+def own_items(options: Dict[str, Any]) -> List[str]:
+    """The items a species is offered: what any Pokémon may hold, items only it may hold, and its own Mega Stones
+    (species_options.js: no other species' stone, nothing locked to another species)."""
+    return list(options.get("items", [])) + [m["stone"] for m in options.get("megas", [])]
 
 
 def _attempt(attempt: int, usage: Usage, answer: str, extra: Dict[str, Any]) -> Dict[str, Any]:

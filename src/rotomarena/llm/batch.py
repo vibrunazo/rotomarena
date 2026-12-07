@@ -23,8 +23,9 @@ from openai.types.chat import ChatCompletion
 from rotomarena.llm import pricing
 
 BATCHES_URL = "https://openrouter.ai/api/v1/batches"
-# touched while a batch is pending, so the round robin's watchdog (ladder.watchdog) sees a waiting run, not a dead one
-HEARTBEAT = Path(__file__).resolve().parents[3] / "runs" / "live" / "heartbeat"
+# touched while a batch is pending, so the round robin's watchdog (ladder.watchdog) sees a waiting run, not a dead
+# one: <telemetry.output_dir>/live/heartbeat, where the watchdog looks (a scratch config's runs have their own)
+DEFAULT_HEARTBEAT = Path("runs") / "live" / "heartbeat"
 TERMINAL = {"completed", "failed", "expired", "cancelled"}
 _ids = itertools.count(1)
 
@@ -33,11 +34,19 @@ class BatchFailed(RuntimeError):
     """A batched request came back with an error (or its batch failed): the turn falls back like an API error."""
 
 
+def drops_temperature(model: str, reasoning: Optional[Dict[str, Any]]) -> bool:
+    """Whether a batched request goes without its temperature: Claude thinks only at temperature 1; a direct request
+    ignores the temperature, a batched one drops the thinking instead (12 Oct: Sonnet at 0.7 thought 0 tokens batched
+    in 1 try; without it 9 of 10 thought)."""
+    return model.startswith("anthropic/") and (reasoning or {}).get("enabled", True)
+
+
 class BatchQueue:
     """Collects requests per (model, provider pinning) and sends them as batches."""
 
     def __init__(self, api_key: str, flush_seconds: float = 15.0, max_requests: int = 500,
-                 poll_seconds: float = 30.0, log: Callable[[str], None] = print):
+                 poll_seconds: float = 30.0, log: Callable[[str], None] = print, heartbeat: Path = DEFAULT_HEARTBEAT):
+        self.heartbeat = Path(heartbeat)
         self.api_key = api_key
         self.flush_seconds = flush_seconds  # how long the first request waits for others to join its batch
         self.max_requests = max_requests
@@ -52,9 +61,7 @@ class BatchQueue:
         body.update(create_kwargs.get("extra_body") or {})
         model = body.pop("model")
         provider = body.pop("provider", None)
-        if model.startswith("anthropic/") and (body.get("reasoning") or {}).get("enabled", True):
-            # Claude thinks only at temperature 1: a direct request ignores the temperature, a batched one drops the
-            # thinking instead (12 Oct: Sonnet at 0.7 thought 0 tokens batched in 1 try; without it 9 of 10 thought)
+        if drops_temperature(model, body.get("reasoning")):
             body.pop("temperature", None)
         key = (model, json.dumps(provider, sort_keys=True) if provider else "")
         future: asyncio.Future = asyncio.get_running_loop().create_future()
@@ -106,8 +113,8 @@ class BatchQueue:
             while True:
                 await asyncio.sleep(wait)
                 try:
-                    HEARTBEAT.parent.mkdir(parents=True, exist_ok=True)
-                    HEARTBEAT.touch()
+                    self.heartbeat.parent.mkdir(parents=True, exist_ok=True)
+                    self.heartbeat.touch()
                 except OSError:
                     pass
                 async with session.get(f"{BATCHES_URL}/{batch_id}", headers=headers) as r:
@@ -129,8 +136,8 @@ class BatchQueue:
         for item in results:
             body = (item.get("response") or {}).get("body") or {}
             u = body.get("usage") or {}
-            shares[item.get("custom_id")] = (pricing.estimate(f"{model}:batch", u.get("prompt_tokens") or 0,
-                                                              u.get("completion_tokens") or 0) or 0.0)
+            shares[item.get("custom_id")] = (pricing.list_cost(f"{model}:batch", u.get("prompt_tokens") or 0,
+                                                               u.get("completion_tokens") or 0) or 0.0)
         if total and not sum(shares.values()) and shares:  # batch prices unknown: an even split
             shares = {cid: 1.0 for cid in shares}
         scale = (total / sum(shares.values())) if total and sum(shares.values()) else 1.0
@@ -159,9 +166,10 @@ class BatchQueue:
 _queue: Optional[BatchQueue] = None
 
 
-def shared_queue(api_key: str) -> BatchQueue:
-    """One queue for the whole process, so every game's requests for a model share its batches."""
+def shared_queue(api_key: str, output_dir: Path = Path("runs")) -> BatchQueue:
+    """One queue for the whole process, so every game's requests for a model share its batches. Its heartbeat goes
+    to <output_dir>/live (telemetry.output_dir)."""
     global _queue
     if _queue is None:
-        _queue = BatchQueue(api_key)
+        _queue = BatchQueue(api_key, heartbeat=Path(output_dir) / "live" / "heartbeat")
     return _queue

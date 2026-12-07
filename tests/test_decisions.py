@@ -90,3 +90,16 @@ def test_a_local_decision_model_loads_its_server_before_asking(monkeypatch):
     client = DecisionClient.for_agent(agent, AppConfig())
     asyncio.run(client._post({}, {"move": {"options": {"a": "x"}}}))
     assert asked == [[8090]]  # loaded first, then asked
+
+
+def test_a_decision_records_the_model_asked_for_the_one_served_and_each_request():
+    from rotomarena.llm.decisions import Usage
+
+    a = Usage(requests=1, input_tokens=100, model="vendor/decider", served_model="vendor/decider-2026-11",
+              records=[{"served_model": "vendor/decider-2026-11", "problem": None}])
+    b = Usage(requests=1, input_tokens=50, model="vendor/decider", served_model="vendor/decider-2026-11",
+              records=[{"served_model": "vendor/decider-2026-11", "problem": None}])
+    a.add(b)
+    m = a.metrics("openrouter")
+    assert m.model == "vendor/decider" and m.served_model == "vendor/decider-2026-11" and m.prompt_tokens == 150
+    assert len(a.records) == 2  # a chunked question's two requests, each its own record

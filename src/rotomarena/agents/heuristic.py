@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from types import SimpleNamespace
 from typing import Dict, Optional
 from poke_env.battle import Battle
 from poke_env.player import BattleOrder
@@ -11,7 +12,9 @@ from rotomarena.search.simulator import estimate_damage_fraction, simulate_turn_
 
 
 class MaxDamagePlayer(BaseBenchmarkPlayer):
-    """Simple baseline player that always selects the highest calculated damage move."""
+    """Simple baseline player that always selects the highest calculated damage move, Mega Evolving whenever it can
+    (Champions), and at team preview brings its hardest hitters (highest base Attack or Special Attack, team order on
+    a tie), the hardest leading: the same choices every game, nothing random."""
 
     def __init__(
         self,
@@ -57,13 +60,31 @@ class MaxDamagePlayer(BaseBenchmarkPlayer):
                         best_move = move
                         should_tera = True
 
-        order = self.create_order(best_move, terastallize=should_tera)
+        mega = bool(getattr(battle, "can_mega_evolve", False))
+        order = self.create_order(best_move, terastallize=should_tera, mega=mega)
         self.record_turn_telemetry(
             battle=battle,
             chosen_order=order,
-            reasoning=f"MaxDamage selected '{best_move.id}' (Estimated damage: {max_dmg*100:.1f}% HP, Tera: {should_tera})",
+            reasoning=f"MaxDamage selected '{best_move.id}' (Estimated damage: {max_dmg*100:.1f}% HP, Tera: {should_tera}"
+                      f"{', Mega Evolving' if mega else ''})",
         )
         return order
+
+    def teampreview(self, battle: Battle) -> str:
+        """Its hardest hitters, the hardest leading (team order on a tie): deterministic, unlike poke-env's random
+        default."""
+        members = list(battle.team.values())
+        hit = lambda m: max((m.base_stats or {}).get("atk", 0), (m.base_stats or {}).get("spa", 0))
+        order = sorted(range(len(members)), key=lambda i: (-hit(members[i]), i))
+        message = self.bring_order(battle, order)
+        picked = [members[int(c) - 1].species for c in message.split()[1]]
+        bring_n = self.pick and self.pick < len(members)
+        self.record_turn_telemetry(
+            battle=battle,
+            chosen_order=SimpleNamespace(message=f"{message} bring={','.join(picked)}" if bring_n
+                                         else f"{message} lead={picked[0]}"),
+            reasoning="Its hardest hitters by base Attack or Special Attack.")
+        return message
 
 
 class HeuristicPlayer(BaseBenchmarkPlayer):

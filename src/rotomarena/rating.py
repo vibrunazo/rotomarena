@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
-from typing import Dict, List, Optional, Sequence, Set
+from dataclasses import dataclass, field
+from typing import Dict, List, Optional, Sequence, Set, Tuple
 
 import numpy as np
 
@@ -73,8 +73,11 @@ def compute_ratings(
     bootstrap_samples: int = 1000,
     prior_draws: float = 1.0,
     seed: int = 0,
+    samples_out: Optional[Dict[str, np.ndarray]] = None,
 ) -> Dict[str, Rating]:
-    """Ratings for everyone who played. Rating differences follow Elo: +400 means 10:1 expected odds."""
+    """Ratings for everyone who played. Rating differences follow Elo: +400 means 10:1 expected odds.
+    `samples_out`: filled with each ranked player's bootstrap replicates (Elo), replicate i of every player from the
+    same simulated season, so a figure built from two fits (c6's Main) can take its interval per replicate."""
     players = sorted({o.p1 for o in outcomes} | {o.p2 for o in outcomes})
     record = {pid: [0, 0, 0] for pid in players}  # wins, losses, draws
     for o in outcomes:
@@ -118,8 +121,61 @@ def compute_ratings(
         simulated = (rng.random(len(rated)) < win_prob).astype(float)
         samples[s] = to_elo(_fit_strengths(len(ranked_ids), a, b, simulated, prior_draws))
     low, high = np.percentile(samples, [2.5, 97.5], axis=0)
+    if samples_out is not None:
+        samples_out.update({pid: samples[:, i] for pid, i in index.items()})
 
     for pid, i in index.items():
         r = ratings[pid]
         r.rating, r.ci_low, r.ci_high = round(float(point[i]), 1), round(float(low[i]), 1), round(float(high[i]), 1)
     return ratings
+
+
+@dataclass
+class TwoLadders:
+    """c6's ratings: two independent fits, own-team games and mirror games, both anchored to the same player at the
+    same rating so their mean is on one scale. Main is that mean, for players rated on both (the control bots play
+    mirrors only: no Own-Team rating, no Main); its interval comes from the mean of each bootstrap replicate pair."""
+
+    own_team: Dict[str, Rating]
+    mirror: Dict[str, Rating]
+    main: Dict[str, Rating]
+    # Own-Team minus Mirror, centred on the field's mean (the mean over models on both ladders), with its interval
+    # per replicate: (point, low, high). Description, not a test: at c6's counts it separates only the extremes
+    own_minus_mirror: Dict[str, Tuple[float, float, float]] = field(default_factory=dict)
+
+
+def two_ladders(outcomes: List[Outcome], anchor: str, anchor_rating: float = 1500.0, bootstrap_samples: int = 1000,
+                prior_draws: float = 1.0) -> TwoLadders:
+    """The two fits and Main. Not one joint fit: with a free draft term per model it gives the same numbers as these
+    two (checked on synthetic games, within 0.0001 Elo), and two fits are simpler to check."""
+    kinds = {}
+    samples = {}
+    for kind in ("own_team", "mirror"):
+        samples[kind] = {}
+        kinds[kind] = compute_ratings([o for o in outcomes if o.match_kind == kind], anchor, anchor_rating,
+                                      bootstrap_samples, prior_draws, samples_out=samples[kind])
+    main = {}
+    for pid in set(kinds["own_team"]) | set(kinds["mirror"]):
+        own, mirror = kinds["own_team"].get(pid), kinds["mirror"].get(pid)
+        games = (own.games if own else 0) + (mirror.games if mirror else 0)
+        wins = (own.wins if own else 0) + (mirror.wins if mirror else 0)
+        losses = (own.losses if own else 0) + (mirror.losses if mirror else 0)
+        draws = (own.draws if own else 0) + (mirror.draws if mirror else 0)
+        if own and mirror and own.rating is not None and mirror.rating is not None:
+            per_replicate = (samples["own_team"][pid] + samples["mirror"][pid]) / 2
+            low, high = np.percentile(per_replicate, [2.5, 97.5])
+            main[pid] = Rating(pid, round((own.rating + mirror.rating) / 2, 1), round(float(low), 1),
+                               round(float(high), 1), games, wins, losses, draws)
+        else:  # a bot, or a model not yet on both ladders: no Main
+            main[pid] = Rating(pid, None, None, None, games, wins, losses, draws)
+    both = [pid for pid, r in main.items() if r.rating is not None]
+    diff = {}
+    if both:
+        point = {pid: kinds["own_team"][pid].rating - kinds["mirror"][pid].rating for pid in both}
+        centre = sum(point.values()) / len(both)
+        per_replicate = {pid: samples["own_team"][pid] - samples["mirror"][pid] for pid in both}
+        field_mean = np.mean([per_replicate[pid] for pid in both], axis=0)
+        for pid in both:
+            low, high = np.percentile(per_replicate[pid] - field_mean, [2.5, 97.5])
+            diff[pid] = (round(point[pid] - centre, 1), round(float(low), 1), round(float(high), 1))
+    return TwoLadders(kinds["own_team"], kinds["mirror"], main, diff)

@@ -26,7 +26,7 @@ def test_requests_share_a_batch_and_get_their_own_answers(monkeypatch):
                             for r in payload["requests"]][:2]}  # the third goes unanswered
 
     monkeypatch.setattr(BatchQueue, "_run", run)
-    monkeypatch.setattr(batch_mod.pricing, "estimate", lambda model, p, c: p * 1e-6 + c * 5e-6)
+    monkeypatch.setattr(batch_mod.pricing, "list_cost", lambda model, p, c, *rest: p * 1e-6 + c * 5e-6)
     queue = BatchQueue("key", flush_seconds=0.01)
 
     async def ask(text):

@@ -1,0 +1,175 @@
+"""c6's schedule (schedule.plan_wave): the check run first, then each tier's game counts per kind."""
+
+from types import SimpleNamespace
+
+from rotomarena.config import AgentConfig, AppConfig, RulesetConfig, ScheduleConfig
+from rotomarena.schedule import plan_wave, tier_of
+
+
+class Games:
+    """A fake ladder state: rated games per (pair, kind)."""
+
+    def __init__(self):
+        self.counts = {}
+        self.ladders = None
+
+    def add(self, a, b, kind, n):
+        key = (frozenset((a, b)), kind)
+        self.counts[key] = self.counts.get(key, 0) + n
+
+    def games(self, a, b, kind=None):
+        return self.counts.get((frozenset((a, b)), kind), 0)
+
+
+def config(models, bridges=None):
+    cfg = AppConfig(ruleset=RulesetConfig(version="c6x", schedule=ScheduleConfig(bridges=bridges)))
+    for m in models:
+        cfg.agents[m] = AgentConfig(name=m, type="direct_llm", provider="openrouter", model=f"x/{m}")
+    for bot, kind in (("pokechamp", "pokechamp"), ("max_damage", "max_damage"), ("random_ai", "random")):
+        cfg.agents[bot] = AgentConfig(name=bot, type=kind, role="control")
+    return cfg
+
+
+def checked(state, *models):
+    for m in models:
+        for bot, n in {"pokechamp": 6, "max_damage": 2, "random_ai": 2}.items():
+            state.add(m, bot, "mirror", n)
+
+
+def play(cfg, state, models, costs, waves=200):
+    """Plays every planned set in full, wave after wave, until nothing is left; returns how many waves it took."""
+    for n in range(waves):
+        wave = plan_wave(cfg, state, models, costs)
+        if not wave:
+            return n
+        for s in wave:
+            state.add(s.a, s.b, s.kind, s.games)
+    raise AssertionError("the schedule never ended")
+
+
+def test_the_tier_is_the_check_runs_list_price_per_game():
+    schedule = ScheduleConfig()
+    assert [tier_of(c, schedule) for c in (None, 0.0, 0.05, 0.2, 0.4)] == [None, "free", "paid", "very expensive", "very expensive"]
+
+
+def test_the_check_run_comes_first_pokechamp_first_whatever_the_model_costs():
+    cfg, state = config(["a"]), Games()
+    wave = plan_wave(cfg, state, ["a"], {"a": 9.99})
+    assert [(s.b, s.kind, s.games, s.why) for s in wave] == [("pokechamp", "mirror", 3, "check run")]
+    play(cfg, state, ["a"], {"a": None})  # its cost isn't known until the check run: only the check run plays
+    assert [state.games("a", b, "mirror") for b in ("pokechamp", "max_damage", "random_ai")] == [6, 2, 2]
+
+
+def test_a_paid_model_plays_its_bridges_then_neighbours_to_42_games():
+    models = ["a", "b1", "b2", "b3", "n1", "n2", "n3", "n4"]
+    cfg, state = config(models, bridges=["b1", "b2", "b3"]), Games()
+    checked(state, *models)
+    costs = {m: 0.05 for m in models}
+    first = plan_wave(cfg, state, ["a"] + models[1:], costs)
+    assert first[0].why == "bridge" and first[0].games == 1
+    play(cfg, state, models, costs)
+    own = sum(state.games("a", y, "own_team") for y in models if y != "a")
+    mirror = sum(state.games("a", y, "mirror") for y in models if y != "a")
+    assert [state.games("a", b, "own_team") for b in ("b1", "b2", "b3")] == [1, 1, 1]
+    assert (own, mirror) == (24, 8)  # 3 bridges + 7 sets of 3; 4 pairs of two; plus 10 bot mirrors: 42
+
+
+def test_a_very_expensive_model_plays_30():
+    models = ["x", "b1", "b2", "b3", "n1"]
+    cfg, state = config(models, bridges=["b1", "b2", "b3"]), Games()
+    checked(state, *models)
+    costs = {m: 0.05 for m in models}
+    costs["x"] = 0.30
+    while (wave := [s for s in plan_wave(cfg, state, models, costs) if s.a == "x"]):
+        for s in wave:
+            state.add(s.a, s.b, s.kind, s.games)
+    own = sum(state.games("x", y, "own_team") for y in models if y != "x")
+    mirror = sum(state.games("x", y, "mirror") for y in models if y != "x")
+    assert (own, mirror) == (18, 2)  # 3 bridges + 5 sets of 3; one pair of two; plus its 10 bot mirrors: 30
+
+
+def test_the_free_tier_plays_a_round_robin_at_three_a_pair():
+    models = ["f1", "f2", "f3"]
+    cfg, state = config(models), Games()
+    checked(state, *models)
+    play(cfg, state, models, {m: 0.0 for m in models})
+    assert all(state.games(a, b, "own_team") == 3 for a, b in (("f1", "f2"), ("f1", "f3"), ("f2", "f3")))
+
+
+def test_a_wave_gives_each_model_one_set_at_most():
+    models = ["a", "b", "c", "d"]
+    cfg, state = config(models), Games()
+    checked(state, *models)
+    wave = plan_wave(cfg, state, models, {m: 0.05 for m in models})
+    seen = [x for s in wave for x in (s.a, s.b)]
+    assert len(seen) == len(set(seen))
+
+
+def test_a_very_expensive_model_isnt_pulled_past_its_games_as_anyones_neighbour():
+    models = ["x", "b1", "b2", "b3"] + [f"n{i}" for i in range(8)]
+    cfg, state = config(models, bridges=["b1", "b2", "b3"]), Games()
+    checked(state, *models)
+    costs = {m: 0.05 for m in models}
+    costs["x"] = 0.30
+    play(cfg, state, models, costs)
+    own = sum(state.games("x", y, "own_team") for y in models if y != "x")
+    mirror = sum(state.games("x", y, "mirror") for y in models if y != "x")
+    assert (own, mirror) == (18, 2)  # exactly: never pulled past its count as anyone's neighbour
+    for m in models[4:]:  # every paid model that isn't a bridge: exactly 24 and 8
+        assert (sum(state.games(m, y, "own_team") for y in models if y != m),
+                sum(state.games(m, y, "mirror") for y in models if y != m)) == (24, 8)
+    for b in ("b1", "b2", "b3"):  # a bridge: one game against every other paid model, no neighbour sets of its
+        # own; with no free model in the run it takes the overflow (here 8 x 7 + 5 sets: one set is left over)
+        assert all(state.games(b, y, "own_team") >= 1 for y in models if y != b)
+
+
+def test_a_short_partner_busy_this_wave_is_waited_for_not_replaced_by_a_full_one():
+    models = ["a", "b", "c", "d", "f"]
+    cfg, state = config(models), Games()
+    checked(state, *models)
+    costs = {**{m: 0.05 for m in "abcd"}, "f": 0.0}
+    state.add("a", "f", "own_team", 21)  # a has all its neighbour games; b, c and d none
+    wave = plan_wave(cfg, state, ["c", "b", "d", "a", "f"], costs)
+    own = [(s.a, s.b) for s in wave if s.kind == "own_team"]
+    assert own == [("c", "b")]  # d's short partners are busy: it waits (a mirror pair meanwhile), a isn't pulled
+
+
+def test_a_model_left_short_overflows_onto_a_free_model_never_a_full_paid_one():
+    models = ["a", "b", "f"]
+    cfg, state = config(models), Games()
+    checked(state, *models)
+    costs = {"a": 0.05, "b": 0.05, "f": 0.0}
+    state.add("b", "f", "own_team", 21)  # b is full
+    state.add("a", "f", "own_team", 18)  # a needs one more set, and no short partner is left
+    wave = [s for s in plan_wave(cfg, state, ["a", "b", "f"], costs) if s.kind == "own_team"]
+    assert [(s.a, s.b, s.games) for s in wave] == [("a", "f", 3)]
+
+
+def test_the_simulated_roster_holds_every_fixed_count():
+    from rotomarena.schedule import exact_counts, simulate
+
+    paid = [f"p{i}" for i in range(13)]
+    expensive = ["x1", "x2", "x3"]
+    free = ["f1", "f2", "f3", "f4", "f5"]
+    models = ["b1", "b2", "b3"] + paid + expensive + free
+    cfg = config(models, bridges=["b1", "b2", "b3"])
+    costs = {**{m: 0.05 for m in models}, **{m: 0.30 for m in expensive}, **{m: 0.0 for m in free}}
+    plan = simulate(cfg, models, costs)
+    assert exact_counts(cfg, models, costs, plan) == []
+    assert all(plan[b]["own_team"] == len(paid) + len(expensive) + 2 for b in ("b1", "b2", "b3"))  # bridge duty
+    for odd in (paid[:12], paid[:11]):  # an odd or even number of open slots: still exact
+        roster = ["b1", "b2", "b3"] + odd + expensive + free
+        assert exact_counts(cfg, roster, costs, simulate(cfg, roster, costs)) == []
+
+
+def test_the_run_monitor_projects_a_scheduled_run_with_the_same_planner():
+    from rotomarena.schedule import projected_plan
+
+    models = ["b1", "b2", "b3", "p1", "p2", "x", "f1", "f2"]
+    cfg, state = config(models, bridges=["b1", "b2", "b3"]), Games()
+    state.kind_games = {}
+    costs = {**{m: 0.05 for m in models}, "x": 0.30, "f1": 0.0, "f2": 0.0}
+    plan = projected_plan(cfg, state, models, costs, not_run={"x": "Not run (cost)"})
+    assert all("x" not in (p["a"], p["b"]) for p in plan)
+    per = {m: sum(p["planned"] for p in plan if m in (p["a"], p["b"])) for m in ("p1", "p2")}
+    assert per == {"p1": 42, "p2": 42}  # 10 bot mirrors, 24 own-team, 8 mirror: its tier's exact count

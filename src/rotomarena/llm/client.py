@@ -16,7 +16,7 @@ from openai import AsyncOpenAI
 
 from rotomarena import local_servers
 from rotomarena.config import ProviderConfig, provider_presets
-from rotomarena.llm import pricing
+from rotomarena.llm import batch, pricing
 from rotomarena.llm.prompts import SYSTEM_PROMPT_DIRECT_COT, USER_PROMPT_DIRECT_COT_TEMPLATE
 from rotomarena.llm.schemas import ActionDecision, LLMUsageMetrics
 
@@ -279,6 +279,14 @@ class LLMClient:
             return {"extra_body": {"chat_template_kwargs": template_kwargs}}
         return {} if reasoning == "off" else {"reasoning_effort": reasoning}
 
+    def thinking_fields(self, reasoning: str, thinking_budget: Optional[int] = None) -> Dict[str, Any]:
+        """The thinking fields a request to this provider sends for this setting, as they go out (a token budget,
+        an effort, a chat template's switches; {} for none): recorded with every request, and frozen per model with
+        a c6 version's rules (rulesets.per_model_settings)."""
+        kwargs = self._reasoning_kwargs(reasoning, thinking_budget)
+        extra = kwargs.get("extra_body") or {}
+        return {k: v for k, v in {**extra, **kwargs}.items() if k in ("reasoning", "chat_template_kwargs", "reasoning_effort")}
+
     async def generate_completion(
         self,
         messages: List[Dict[str, str]],
@@ -301,6 +309,12 @@ class LLMClient:
         }
         if max_tokens:
             create_kwargs["max_tokens"] = max_tokens
+        # What this request asks for, recorded with its answer: the thinking fields and the temperature as sent
+        extra = create_kwargs.get("extra_body") or {}
+        thinking_sent = self.thinking_fields(reasoning, thinking_budget)
+        temperature_sent: Optional[float] = create_kwargs["temperature"]
+        if self.relay is not None or (self.batch is not None and batch.drops_temperature(target_model, extra.get("reasoning"))):
+            temperature_sent = None
 
         last_err: Optional[Exception] = None
         attempt = 0  # server and connection failures; rate limits have their own budget
@@ -366,9 +380,15 @@ class LLMClient:
             cost = upstream or cost
         prompt_tokens = (usage.prompt_tokens or 0) if usage else 0
         completion_tokens = (usage.completion_tokens or 0) if usage else 0
-        estimated = None
-        if not cost and self.provider_name == "openrouter" and (prompt_tokens or completion_tokens):
-            estimated = await asyncio.to_thread(pricing.estimate, target_model, prompt_tokens, completion_tokens)
+        cached = ((getattr(prompt_details, "cached_tokens", 0) or 0) if prompt_details else 0)
+        written = ((_extra(prompt_details, "cache_write_tokens") or 0) if prompt_details else 0)
+        # What the request costs at the model's list prices (the batch discount aside): the price tier reads it,
+        # since a model batched in every game has no game billed at its own price; the budget reads the bill
+        listed = None
+        if self.provider_name == "openrouter" and self.relay is None and (prompt_tokens or completion_tokens):
+            listed = await asyncio.to_thread(pricing.list_cost, target_model, prompt_tokens, completion_tokens,
+                                             cached, written)
+        estimated = listed if not cost else None  # no cost reported: the list price stands in, marked estimated
         metrics = LLMUsageMetrics(
             prompt_tokens=(usage.prompt_tokens or 0) if usage else 0,
             completion_tokens=(usage.completion_tokens or 0) if usage else 0,
@@ -380,9 +400,13 @@ class LLMClient:
             finish_reason=choice.finish_reason or "",
             cost_usd=float(cost) if cost else (estimated or 0.0),
             cost_estimated=estimated is not None,
+            list_cost_usd=listed,
             model=target_model,
+            served_model=str(getattr(response, "model", "") or ""),
             provider=self.provider_name,
             upstream=str(_extra(response, "provider") or ""),
+            thinking_sent=thinking_sent,
+            temperature_sent=temperature_sent,
         )
         # Hidden thinking, when the provider returns it: llama.cpp and DeepSeek use reasoning_content,
         # OpenRouter uses reasoning. Some providers (OpenAI) return none, others a summary.

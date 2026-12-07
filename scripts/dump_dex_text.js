@@ -14,7 +14,10 @@ const text = {
   items: require(path.join(root, 'data/text/items')).ItemsText,
 };
 const dex = Dex.mod(mod);
-const out = {mod, moves: {}, abilities: {}, items: {}};
+// the Showdown commit these texts come from: a frozen version (c6) refuses texts dumped from another one
+const commit = require('child_process').execSync('git rev-parse HEAD', {cwd: path.resolve('server/pokemon-showdown')})
+  .toString().trim();
+const out = {mod, showdown_commit: commit, moves: {}, abilities: {}, items: {}};
 const describe = (entry, base) => entry.shortDesc || entry.desc || (base && (base.shortDesc || base.desc)) || '';
 for (const m of dex.moves.all()) {
   const desc = describe(m, text.moves[m.id]);

@@ -42,6 +42,11 @@ class ServerConfig(BaseModel):
         default=Path("server/pokemon-showdown"),
         description="Path to Pokémon Showdown repository",
     )
+    showdown_commit: Optional[str] = Field(
+        default=None,
+        description="The Pokémon Showdown commit setup installs (fetched at that commit, not the newest); every version's "
+        "rules record the commit installed and a hash of any local changes to it",
+    )
     engine: str = Field(
         default="server",
         description="Where games are played: 'simulator' (Showdown's simulator directly, no logins or server; "
@@ -120,6 +125,71 @@ RULESET_PROFILES = {
     "ladder": {"reasoning": "medium", "max_output_tokens": 4096, "turn_timeout": 7200.0},
     "concise": {"reasoning": "off", "max_output_tokens": 1024, "turn_timeout": 900.0},
 }
+
+
+# OpenRouter's points for an effort's share of the output cap (its reasoning docs): what a budget reads as
+EFFORT_SHARES = {"low": 0.2, "medium": 0.5, "high": 0.8}
+
+
+def effort_for(share: float) -> str:
+    """The effort whose share of the cap is nearest (4,096 of 8,192: medium)."""
+    return min(EFFORT_SHARES, key=lambda e: abs(EFFORT_SHARES[e] - share))
+
+
+class TierCounts(BaseModel):
+    """A price tier's games per model: own-team bridge games and neighbour sets, mirror pairs against models (each
+    pair two games, one on each side's draft). Bot mirrors are the same for every tier (ScheduleConfig.bot_mirrors)."""
+
+    own_bridge_games: int = 0
+    own_neighbour_sets: int = 0
+    mirror_model_pairs: int = 0
+
+
+class ScheduleConfig(BaseModel):
+    """c6's schedule: fixed game counts per kind, by price tier (docs/plan-epoch-verified.md, WS 2.2 item 4). A model's
+    tier comes from its check run's cost per game at list price (its bot mirrors), by tier_edge_usd, and isn't changed
+    by hand afterwards; a free model (local, or a free endpoint) is in the free tier."""
+
+    tier_edge_usd: float = Field(default=0.20, description="Cost per game at list price from which a model is very expensive")
+    games_per_set: int = Field(default=3, description="Games of a set (a neighbour set, a bot mirror set)")
+    bot_mirrors: Dict[str, int] = Field(
+        default_factory=lambda: {"pokechamp": 6, "max_damage": 2, "random_ai": 2},
+        description="Mirror games every contestant plays against each control bot, whatever it costs: its check run")
+    free_round_robin_games: int = Field(default=3, description="Free tier: own-team games per pair of its round robin")
+    slow_models: List[str] = Field(
+        default_factory=list, description="Free models paired by neighbours instead of the round robin (slow local ones)")
+    bridges: Optional[List[str]] = Field(
+        default=None, description="The three models every paid and very expensive model plays one own-team game "
+        "against, on three different drafts: the user's choice, published in the version's rules; none may be a free "
+        "endpoint for a batched model. A bridge plays one own-team game against every other paid and very expensive "
+        "model and no neighbour sets, and with the free models takes the overflow when a model is short and no short "
+        "partner is left (schedule.plan_wave): theirs are the only paid counts that aren't fixed, and the cost gate "
+        "projects a bridge's games from the simulated plan. Unset: not chosen yet (freezing refuses)")
+    free: TierCounts = Field(default_factory=lambda: TierCounts(own_neighbour_sets=8, mirror_model_pairs=4),
+                             description="Free tier: the round robin, slow models own_neighbour_sets instead; 4 pairs")
+    paid: TierCounts = Field(default_factory=lambda: TierCounts(own_bridge_games=3, own_neighbour_sets=7,
+                                                                mirror_model_pairs=4),
+                             description="Under tier_edge_usd: 3 + 7x3 = 24 own-team, 10 + 8 = 18 mirror: 42")
+    very_expensive: TierCounts = Field(default_factory=lambda: TierCounts(own_bridge_games=3, own_neighbour_sets=5,
+                                                                     mirror_model_pairs=1),
+                                  description="tier_edge_usd or more: 3 + 5x3 = 18 own-team, 10 + 2 = 12 mirror: 30")
+    roster: Optional[List[str]] = Field(
+        default=None, description="The models of the run, in their published admission order: a model whose "
+        "projected cost doesn't fit what is left of the cap when its turn comes is Not run (cost); no admitted model "
+        "is cut short. The user's choice. Unset: not chosen yet (freezing refuses)")
+    credit_funded: Optional[Dict[str, str]] = Field(
+        default=None, description="{config id: who issued the credits} for models paid by API credits the "
+        "maintainer holds: outside the cap and the per-entrant ceiling, disclosed on /methods, otherwise like every "
+        "model (same harness, thinking rule, fault-rate gate; game count by its list-price tier). The user's choice; "
+        "{} for none. Unset: not decided (freezing refuses)")
+    not_run_before: Dict[str, str] = Field(
+        default_factory=dict, description="{config id: why}: models left out for cost before the run (e.g. GPT-6 Astra "
+        "at $10/$50), listed as Not run (cost) so their absence isn't read as failure")
+    cap_usd: float = Field(default=60.0, description="The maintainer's own spend for the version: games, drafts, probes")
+    per_entrant_usd: float = Field(default=10.0, description="At most this projected for one model (its tier's games "
+                                   "at its check run's billed cost per game, plus its drafts)")
+    provisional_own_games: int = Field(default=12, description="Own-team games before a model stops being provisional")
+    provisional_mirror_games: int = Field(default=10, description="Mirror games before a model stops being provisional")
 
 
 class RulesetConfig(BaseModel):
@@ -204,8 +274,75 @@ class RulesetConfig(BaseModel):
     )
     draft_prompts: Optional[int] = Field(
         default=None, ge=1, le=2,
-        description="Version of the drafting prompts. 2 (c5): Champions' rules line says singles outright (c4's said "
-        "only 'bring 3 of your 6', and Sonnet 5.5 built for doubles). Unset: 1",
+        description="What c4 and c5 recorded about their drafting prompts (2: Champions' rules line said singles "
+        "outright). Unused from c6: the prompts are the code's (draft.PROMPT_VERSION, in the draft fingerprint)",
+    )
+    frozen: Optional[bool] = Field(
+        default=None,
+        description="c6 onward: the version's rules are frozen whole, per-model rules included (each model's thinking "
+        "exception, provider routing, batching and local server settings): a game counts only if it recorded exactly "
+        "the stored rules, a changed setting is refused (it needs a new version) and no amendment is taken. Unset: the "
+        "rules of s1-c5 (a game is judged on the rules it recorded; per-model rules changed game by game)",
+    )
+    infra_void_turns: Optional[int] = Field(
+        default=None, ge=1,
+        description="c6 onward: only infrastructure failures void a game. A side voids it when at least this many of "
+        "its turns failed for the infrastructure (api_error, timeout, error) and they are over infra_void_share of its "
+        "non-forced decisions; turns a model spoils itself (invalid, unreadable, cut off) are its play and the game "
+        "is rated. Unset: the version voids on ladder.max_autopilot (s1-c5)",
+    )
+    infra_void_share: Optional[float] = Field(
+        default=None, gt=0, lt=1, description="See infra_void_turns (c6: 0.10)",
+    )
+    fault_rate_threshold: Optional[float] = Field(
+        default=None, gt=0, lt=1,
+        description="c6 onward: a model whose non-forced decisions end in a default move (after its second try) more "
+        "often than this is withdrawn, DNF (fault rate), once it has fault_rate_min_decisions of them. Unset: none",
+    )
+    fault_rate_min_decisions: Optional[int] = Field(
+        default=None, ge=1, description="See fault_rate_threshold (c6: 40, about four games)",
+    )
+    schedule: Optional[ScheduleConfig] = Field(
+        default=None, description="c6 onward: the two ladders' schedule, by price tier. Unset: s1-c5's round robin",
+    )
+    check_run_games: Optional[int] = Field(
+        default=None, ge=1,
+        description="c6 onward: a model's first games, its check run (c6: its ten bot mirrors). Its served models are "
+        "judged against what they were there: the (upstream, served model) pairs of these games are the reference, "
+        "and a later pair outside them stops the model (results.served_model_change). Unset: no check run",
+    )
+    local_ctx: Optional[int] = Field(
+        default=None, ge=1024,
+        description="c6: context per slot of a local model's server in battles: the longest battle prompt measured "
+        "plus max_output_tokens (ladder local-context). Unset: local_llm.ctx")
+    local_draft_ctx: Optional[int] = Field(
+        default=None, ge=1024,
+        description="c6: the same for drafts: the draft prompt plus draft_max_output_tokens (local_llm.ctx's 16,384 "
+        "can't hold a 16,384-token draft answer). Unset: local_ctx")
+    effort_models: Optional[List[str]] = Field(
+        default=None,
+        description="c6: model id prefixes whose APIs take a reasoning effort rather than a token budget (on c5 "
+        "OpenRouter read GPT-6's and Gemini's budget as an effort by its share of the cap). Such a model is sent the "
+        "effort nearest thinking_budget / max_output_tokens (low 20%, medium 50%, high 80%: OpenRouter's points), "
+        "in battles and drafts alike: a draft's 4,096 of 16,384 would otherwise read as a lower effort than a "
+        "battle's 4,096 of 8,192. Everyone else gets the budget. Confirmed by the paid scratch measurement")
+    min_legal_drafts: Optional[int] = Field(
+        default=None, ge=1,
+        description="Drafts a model needs that are its own legal team (no Pokémon replaced, legal after any item- or "
+        "move-level repair); with fewer it is DNF (no legal team) and sits out. Unset: no minimum (c5 and before, "
+        "where repaired drafts were played)",
+    )
+    decision_draft_sampling: Optional[Literal["argmax", "sample", "species_sample"]] = Field(
+        default=None,
+        description="How a decision model's drafts use its answers: argmax (its top choice everywhere; its drafts can "
+        "come out the same), sample (every choice drawn from its probabilities), species_sample (the six picks "
+        "drawn, the sets argmax). Draws are seeded by the model and draft number. Decided by a scratch test before c6. "
+        "Unset: argmax",
+    )
+    decision_draft_temperature: Optional[float] = Field(
+        default=None, gt=0,
+        description="Temperature of those draws: probabilities raised to 1/T and renormalised (below 1: nearer argmax). "
+        "Unset: 1",
     )
     notes_shown: Optional[int] = Field(
         default=None, ge=0,
@@ -286,9 +423,6 @@ class LadderConfig(BaseModel):
     )
     bootstrap_samples: int = Field(default=1000)
     control_games: int = Field(default=3, description="Games against each control bot at the start of placement")
-    control_max_cost_per_game_usd: float = Field(
-        default=2.0, description="Models estimated to cost more per game skip the control games unless forced"
-    )
 
 
 def derived_model_key(agent_type: str, provider: Optional[str], model: Optional[str]) -> Optional[str]:
@@ -404,12 +538,17 @@ class AgentConfig(BaseModel):
         return None if self.max_games is None else self.max_games + self.extra_games.get(version, 0)
 
     def thinking(self, ruleset: "RulesetConfig") -> Tuple[Optional[str], Optional[int]]:
-        """(reasoning level, thinking budget) this model is asked for: the ruleset's, unless it has an exception."""
+        """(reasoning level, thinking budget) this model is asked for: the ruleset's, unless it has an exception (s1-c5;
+        a frozen version takes none). A model whose API takes an effort (ruleset.effort_models) is sent the effort
+        nearest the battle budget's share of the battle cap, in battles and drafts alike."""
         exception = ruleset.thinking_exceptions.get(self.name)
         if isinstance(exception, int):
             return ruleset.reasoning, exception
         if exception is not None:
             return exception, None
+        if (ruleset.effort_models and ruleset.thinking_budget and ruleset.max_output_tokens
+                and any((self.model or "").startswith(prefix) for prefix in ruleset.effort_models)):
+            return effort_for(ruleset.thinking_budget / ruleset.max_output_tokens), None
         return ruleset.reasoning, ruleset.thinking_budget
 
     @property
@@ -430,6 +569,9 @@ class LocalLLMConfig(BaseModel):
     )
     ctx: int = Field(default=8192, description="Context per slot for arena servers (a turn needs about 3k tokens); "
                      "servers get one slot per parallel game (ladder.parallel_games)")
+    ctx_total: Optional[int] = Field(
+        default=None, description="All slots' context together that one server may hold (GPU memory): parallel slots "
+        "are cut so slots x context fits. Unset: no cut")
     vram_budget_gb: float = Field(
         default=12.5,
         description="Two local models stay loaded together when their files add up to at most this, or when the "
@@ -466,12 +608,12 @@ class BenchmarkConfig(BaseModel):
     id: str
     title: str
     bench: str = ""
-    category: str = Field(description="Group of benchmarks, e.g. Pokémon; categories get their own aggregate board")
+    category: str = Field(description="Group of benchmarks, e.g. Pokémon (a label: no board pools a category)")
     description: str = ""
     versions: List[str]
     archived: bool = Field(
         default=False, description="A superseded version: kept on the site's archive page, left out of the bench's "
-        "pages, its leaderboard tabs and the Overall and category boards",
+        "pages and its leaderboard tabs",
     )
     hidden: bool = Field(
         default=False, description="Not on the site yet (a version's check run): played and rated, never exported",
@@ -494,13 +636,12 @@ class PriceTier(BaseModel):
 
 
 class LeaderboardConfig(BaseModel):
-    """A ranking: Bradley-Terry ratings fitted over the rated games of some ruleset versions. Games are played once;
-    boards are views over them (Overall, a category, one benchmark), recomputed on every export."""
+    """A ranking: Bradley-Terry ratings fitted over the rated games of one benchmark's ruleset versions, recomputed
+    on every export."""
 
     id: str
     title: str
     description: str = ""
-    kind: Literal["overall", "category", "benchmark"] = "benchmark"
     category: Optional[str] = None
     bench: Optional[str] = None
     versions: List[str]
@@ -524,31 +665,28 @@ class AppConfig(BaseSettings):
     agents: Dict[str, AgentConfig] = Field(default_factory=dict)
     local_llm: LocalLLMConfig = Field(default_factory=LocalLLMConfig)
     telemetry: TelemetryConfig = Field(default_factory=TelemetryConfig)
+    drafts_dir: Path = Field(
+        default=Path("data/drafts"),
+        description="Where the models' drafts are kept (<format>/<version>/<config id>.json); a scratch config points "
+        "elsewhere, so a test draft never lands in data/drafts",
+    )
+    rulesets_dir: Path = Field(
+        default=Path("data/rulesets"),
+        description="Where each version's rules are stored on its first run (a scratch config points elsewhere, so a "
+        "test version leaves nothing in data/rulesets)",
+    )
     benchmarks: List[BenchmarkConfig] = Field(
         default_factory=list, description="The benchmarks the site ranks; empty = just the current ruleset version",
     )
 
     def boards(self) -> List[LeaderboardConfig]:
-        """Overall (every benchmark) first, then one board per category if there is more than one, then one per
-        benchmark."""
+        """One leaderboard per benchmark, in the config's order. Each rates a single format under its own versions'
+        rules: no board pools formats or versions played under different rules (Epoch's benchmark consistency)."""
         benchmarks = self.benchmarks or [BenchmarkConfig(id=self.ruleset.version, title=self.ruleset.version,
                                                          category="Pokémon", versions=[self.ruleset.version])]
-        benchmarks = [b for b in benchmarks if not b.hidden]
-        current = [b for b in benchmarks if not b.archived]  # Overall and categories: the versions played now
-        boards = [LeaderboardConfig(id="overall", title="Overall", kind="overall", anchor=self.ladder.anchor,
-                                    description="Every rated game in every current benchmark: how good each model is overall.",
-                                    versions=[v for b in current for v in b.versions])]
-        categories = list(dict.fromkeys(b.category for b in current))
-        if len(categories) > 1:
-            boards += [LeaderboardConfig(id=c.lower().replace(" ", "-"), title=c, kind="category", category=c,
-                                         anchor=self.ladder.anchor,
-                                         description=f"Every current {c} benchmark together.",
-                                         versions=[v for b in current if b.category == c for v in b.versions])
-                       for c in categories]
-        boards += [LeaderboardConfig(id=b.id, title=b.title, kind="benchmark", category=b.category, bench=b.bench or None,
-                                     description=b.description, versions=b.versions, archived=b.archived,
-                                     anchor=b.anchor or self.ladder.anchor) for b in benchmarks]
-        return boards
+        return [LeaderboardConfig(id=b.id, title=b.title, category=b.category, bench=b.bench or None,
+                                  description=b.description, versions=b.versions, archived=b.archived,
+                                  anchor=b.anchor or self.ladder.anchor) for b in benchmarks if not b.hidden]
 
     def anchor_for(self, version: Optional[str] = None) -> str:
         """The anchor of the benchmark that lists this version (default: the version being played)."""

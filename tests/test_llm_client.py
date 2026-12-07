@@ -308,3 +308,62 @@ def test_an_untagged_thought_before_the_decision_is_still_the_thought():
     decision = parse_decision("Earthquake is super effective here.\n\n<decision>\nMOVE: earthquake [MEGA]\n</decision>")
     assert decision.reasoning == "Earthquake is super effective here."
     assert decision.target == "earthquake" and decision.mega_evolve
+
+
+@pytest.mark.asyncio
+async def test_each_request_records_what_was_sent_and_what_was_served(monkeypatch):
+    """The per-attempt record: the model the response names (not the slug asked for), the thinking fields and
+    temperature as sent, the upstream."""
+    client = LLMClient.from_provider_name("openrouter")
+    served = SimpleNamespace(
+        model="deepseek/deepseek-v4-pro-20261101", provider="DeepInfra",
+        choices=[SimpleNamespace(finish_reason="stop", message=SimpleNamespace(content="<decision>MOVE: surf</decision>"))],
+        usage=SimpleNamespace(prompt_tokens=10, completion_tokens=5, total_tokens=15, cost=0.001),
+    )
+    monkeypatch.setattr(client._client.chat.completions, "create", AsyncMock(return_value=served))
+    completion = await client.generate_completion([{"role": "user", "content": "hi"}], model="deepseek/deepseek-v4-pro",
+                                                  temperature=0.2, reasoning="medium", thinking_budget=4096)
+    m = completion.metrics
+    assert m.model == "deepseek/deepseek-v4-pro" and m.served_model == "deepseek/deepseek-v4-pro-20261101"
+    assert m.upstream == "DeepInfra"
+    assert m.thinking_sent == {"reasoning": {"max_tokens": 4096}} and m.temperature_sent == 0.2
+
+
+@pytest.mark.asyncio
+async def test_a_batched_claude_turn_records_that_no_temperature_was_sent():
+    client = LLMClient.from_provider_name("openrouter")
+    sent = {}
+
+    class Batch:
+        async def submit(self, kwargs):
+            sent.update(kwargs)
+            return SimpleNamespace(model="anthropic/claude-opus-5.5", choices=[SimpleNamespace(
+                finish_reason="stop", message=SimpleNamespace(content="ok"))], usage=None)
+
+    client.batch = Batch()
+    completion = await client.generate_completion([{"role": "user", "content": "hi"}], model="anthropic/claude-opus-5.5",
+                                                  temperature=0.2, reasoning="medium", thinking_budget=4096)
+    assert completion.metrics.temperature_sent is None  # the batch queue drops it for Claude's thinking
+
+
+def test_old_metrics_load_without_the_new_fields():
+    m = LLMUsageMetrics.model_validate({"prompt_tokens": 5, "finish_reason": "stop", "model": "x"})
+    assert m.served_model == "" and m.thinking_sent == {} and m.temperature_sent is None
+
+
+@pytest.mark.asyncio
+async def test_each_request_is_priced_at_list_price_beside_its_bill(monkeypatch):
+    """A batched request is billed at a discount; its list price is recorded too (cache reads at their own rate)."""
+    from rotomarena.llm import pricing
+
+    monkeypatch.setattr(pricing, "_prices", {"openai/gpt-6.1-sol": {"prompt": 2e-6, "completion": 1e-5,
+                                                                    "input_cache_read": 1e-7}})
+    client = LLMClient.from_provider_name("openrouter")
+    served = SimpleNamespace(model="openai/gpt-6.1-sol", choices=[SimpleNamespace(
+        finish_reason="stop", message=SimpleNamespace(content="ok"))], usage=SimpleNamespace(
+        prompt_tokens=1000, completion_tokens=100, total_tokens=1100, cost=0.0015,
+        prompt_tokens_details=SimpleNamespace(cached_tokens=600)))
+    monkeypatch.setattr(client._client.chat.completions, "create", AsyncMock(return_value=served))
+    m = (await client.generate_completion([{"role": "user", "content": "hi"}], model="openai/gpt-6.1-sol")).metrics
+    assert m.cost_usd == 0.0015  # the bill, as reported
+    assert abs(m.list_cost_usd - (400 * 2e-6 + 600 * 1e-7 + 100 * 1e-5)) < 1e-12 and not m.cost_estimated

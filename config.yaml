@@ -10,6 +10,8 @@ server:
   no_security: true
   auto_start: true
   engine: "simulator"   # from c5: games in Showdown's simulator, no chat server (AGENTS.md)
+  # The Showdown commit installed (7 Dec, for c6): setup fetches this one; data/dex/ was dumped from it
+  showdown_commit: "bb179fbf8449e3c31632bd56f671ffb4404fa6e7"
 
 # Rules shared by every player of a version. They are recorded in every match; changing any of them needs a new
 # version id.
@@ -155,6 +157,48 @@ rulesets:
       claude_fable_5_1: ["Anthropic"]
     agent_versions:
       pokechamp: 4   # 12 Oct: damaging moves listed first (ties mean attacking); Sucker Punch fails against status moves
+  # c6 (docs/plan-epoch-verified.md): frozen whole on its first draft, two ladders (own-team and mirror) and Main,
+  # every team a model's own, three control bots in mirrors, a check run as the gate, a $60 cap. Not played yet:
+  # play: stays c5 and there is no benchmarks: entry until launch. The values that are the user's are unset
+  # (schedule.roster, bridges, credit_funded, decision_draft_sampling; local_ctx after the local 20-turn game), and
+  # freezing refuses to run until they are set (rulesets.freeze_problems).
+  c6:
+    format: "gen9championsrotomarenabssregmb"
+    team_mode: "draft"
+    pick: 3
+    profile: "ladder"
+    reasoning: "medium"
+    frozen: true
+    # one thinking rule for every model: a 4,096-token budget in an 8,192 cap, drafts the same setting in 16,384;
+    # effort-based APIs get the effort nearest 4,096/8,192 (medium) in both (a proposal the paid measurement checks)
+    thinking_budget: 4096
+    max_output_tokens: 8192
+    draft_max_output_tokens: 16384
+    effort_models: ["openai/", "google/"]
+    answer_attempts: 2
+    battle_state: 3
+    notes_shown: 3
+    drafts: 6
+    min_legal_drafts: 3
+    # what counts: only infrastructure voids (2 failed turns and over 10% of a side's decisions); DNF past 10% of
+    # decisions ending in a default move, judged from 40 decisions; the check run is a model's first 10 games
+    infra_void_turns: 2
+    infra_void_share: 0.10
+    fault_rate_threshold: 0.10
+    fault_rate_min_decisions: 40
+    check_run_games: 10
+    schedule:
+      tier_edge_usd: 0.20
+      games_per_set: 3
+      bot_mirrors: {pokechamp: 6, max_damage: 2, random_ai: 2}
+      free_round_robin_games: 3
+      slow_models: ["bonsai_2_27b", "ornith_1_5_35b_a3b"]
+      cap_usd: 60
+      per_entrant_usd: 10
+      # proposals (not in the plan): slow local models' neighbour sets, the provisional thresholds
+      free: {own_neighbour_sets: 8, mirror_model_pairs: 4}
+      provisional_own_games: 12
+      provisional_mirror_games: 10
 
 # The benchmark families the site presents like SWE-bench's: each has its own page and leaderboard tab.
 # The site's price tiers, by cost per game in the main benchmark: a fixed edge, or a reference model (the edge
@@ -187,14 +231,16 @@ benches:
 
 # The benchmarks the site ranks. Each lists the ruleset versions whose games count; a version id names exact rules,
 # stored in data/rulesets/<version>.json on its first run (change a rule and the next run demands a new version).
-# Boards are generated: Overall (every benchmark), one per category once there are several, and one per benchmark.
+# Each benchmark is one leaderboard; no board pools benchmarks or versions. A bench whose boards are all archived is
+# shown on the archive page only.
 benchmarks:
   - id: "gen9ou-own-teams"
     title: "Gen 9 OU · own teams"
     bench: "rotom-gen9-bench"
     category: "Pokémon"
-    description: "Each model plays the Gen 9 OverUsed team it built itself: six Pokémon from the legal list, then their sets from their legal abilities and moves."
+    description: "Each model played the Gen 9 OverUsed team it built itself: six Pokémon from the legal list, then their sets from their legal abilities and moves. Archived: no longer played since RotomArena moved to Pokémon Champions (c1 onward)."
     versions: ["s4"]
+    archived: true   # 7 Dec: no s4 game since the Champions versions began
   - id: "gen9ou-fixed-teams"
     title: "Gen 9 OU · fixed teams"
     bench: "rotom-gen9-bench"
@@ -598,6 +644,33 @@ agents:
     extra_games: {c5: 18}
     pairing: {c5: "neighbours"}
     weights: "closed"
+  # Registered 7 Dec for c6's roster (the user's choice), with OpenRouter's list prices then; not active, in no
+  # roster yet. Gemini 4 Hydrogen $1.50/$7.50 per million tokens (cached input $0.075), Gemini 4 Neon $3/$15 ($0.15),
+  # GPT-6.2 Sol $2/$10 ($0.10); each has a :batch endpoint at half price (c6 batches only Anthropic and OpenAI)
+  gemini_4_hydrogen:
+    active: false
+    type: "direct_llm"
+    display_name: "Gemini 4 Hydrogen"
+    provider: "openrouter"
+    model: "google/gemini-4-hydrogen"
+    released: "2026-11-12"
+    weights: "closed"
+  gemini_4_neon:
+    active: false
+    type: "direct_llm"
+    display_name: "Gemini 4 Neon"
+    provider: "openrouter"
+    model: "google/gemini-4-neon"
+    released: "2026-11-18"
+    weights: "closed"
+  gpt_6_2_sol:
+    active: false
+    type: "direct_llm"
+    display_name: "GPT-6.2 Sol"
+    provider: "openrouter"
+    model: "openai/gpt-6.2-sol"
+    released: "2026-11-17"
+    weights: "closed"
   solar_pro_4:
     type: "direct_llm"
     display_name: "Solar Pro 4"
@@ -906,6 +979,14 @@ agents:
     type: "random"
     display_name: "Chimps at the Zoo"
     battle_name: "Zoo Chimps"
+    role: "control"
+
+  # c6's third control bot: the move it estimates does the most damage, Mega Evolving whenever it can; brings its
+  # hardest hitters (agents/heuristic.py). Plays mirror games only, like the other two
+  max_damage:
+    type: "max_damage"
+    display_name: "Max Damage"
+    battle_name: "Max Damage"
     role: "control"
 
   # Test bot (not an anchor; only rated if it plays)

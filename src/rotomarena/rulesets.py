@@ -1,10 +1,15 @@
 """Benchmark versions: the exact rules a set of games was played under.
 
-A benchmark (say "Gen 9 OU, own teams") has versions; each version id (ruleset.version) names one exact set of rules:
-the ruleset settings, the battle format, a fingerprint of the battle prompt and, for drafted teams, of the draft
-prompt. The first run of a version stores its rules in data/rulesets/<version>.json; later runs refuse to start if
-the configuration no longer matches (change a rule, and you start a new version), and the export only rates games
-whose recorded rules match their version's.
+A benchmark (say "Champions BSS, own teams") has versions; each version id (ruleset.version) names one exact set of
+rules: the ruleset settings, the battle format, fingerprints of the prompts and, from c6, of all the code that writes
+prompt text, the Showdown commit and engine, the scoring settings and every per-model setting. The first run of a
+version stores its rules in <rulesets_dir>/<version>.json; later runs refuse to start if the configuration no longer
+matches (change a rule, and you start a new version), and the export only rates games whose recorded rules match.
+
+Two regimes. s1 to c5: a game matches if every rule it recorded agrees with the stored ones (older games recorded
+fewer rules), and per-model rules are judged game by game (settings_current). From c6 (ruleset.frozen) the rules are
+frozen whole: a game counts only if it recorded exactly the stored rules, per-model ones included, nothing can be
+changed or amended, and a changed setting needs a new version.
 """
 
 from __future__ import annotations
@@ -12,13 +17,22 @@ from __future__ import annotations
 import datetime
 import hashlib
 import json
+import subprocess
 from pathlib import Path
-from typing import Any, Dict, Optional
+from typing import Any, Dict, List, Optional
 
 from rotomarena.config import AppConfig
+from rotomarena.llm.client import LLMClient
 from rotomarena.llm.prompts import DEX_DIR, dex_mod, system_prompt_for, user_template_for
 
-RULESETS_DIR = Path("data/rulesets")
+RULESETS_DIR = Path("data/rulesets")  # the default; AppConfig.rulesets_dir is the one used
+_PACKAGE = Path(__file__).resolve().parent
+# The code that writes what a model reads, in battles and drafts: any change to it is a change of rules (c6). The
+# battle state and its notes (prompts), the retry messages (agents), the draft prompts, diagnostics and options
+# (teams) and the three Showdown helpers that list what is legal and repair a team.
+PROMPT_CODE = ["llm/prompts.py", "agents/direct_llm.py", "agents/decision.py", "llm/decisions.py", "teams/draft.py",
+               "teams/draft_decisions.py", "teams/format_rules.js", "teams/species_options.js",
+               "teams/repair_team.js"]
 
 
 class RulesChanged(RuntimeError):
@@ -27,6 +41,111 @@ class RulesChanged(RuntimeError):
 
 def _sha(*texts: str) -> str:
     return hashlib.sha256("\n".join(texts).encode("utf-8")).hexdigest()[:12]
+
+
+def prompt_code_hash() -> str:
+    """sha256 of the prompt-writing code (PROMPT_CODE), line endings normalised."""
+    digest = hashlib.sha256()
+    for name in PROMPT_CODE:
+        digest.update(name.encode("utf-8") + b"\0")
+        digest.update((_PACKAGE / name).read_bytes().replace(b"\r\n", b"\n"))
+    return digest.hexdigest()
+
+
+def showdown_install(server_dir: Path) -> Dict[str, Optional[str]]:
+    """The Showdown commit installed, and a hash of any local changes to it (None: none, or no git checkout)."""
+    def git(*args: str) -> Optional[str]:
+        try:
+            return subprocess.run(["git", *args], cwd=server_dir, capture_output=True, text=True,
+                                  encoding="utf-8", check=True).stdout
+        except Exception:
+            return None
+    commit = (git("rev-parse", "HEAD") or "").strip() or None
+    diff = git("diff", "HEAD") if commit else None
+    return {"showdown_commit": commit, "showdown_changes": hashlib.sha256(diff.encode("utf-8")).hexdigest()
+            if diff else None}
+
+
+# Each control bot's code, hashed into a frozen version's per-model rules: a bot that plays differently is a new version
+BOT_CODE = {"pokechamp": ["agents/pokechamp.py", "search/minimax.py", "search/simulator.py", "search/heuristics.py",
+                          "search/opponent_model.py"],
+            "max_damage": ["agents/heuristic.py", "search/simulator.py"],
+            "random": ["agents/random.py"]}
+
+
+def _code_hash(files) -> str:
+    digest = hashlib.sha256()
+    for name in ["agents/base.py", *files]:
+        digest.update(name.encode("utf-8") + b"\0" + (_PACKAGE / name).read_bytes().replace(b"\r\n", b"\n"))
+    return digest.hexdigest()
+
+
+def per_model_settings(app_cfg: AppConfig) -> Dict[str, Dict[str, Any]]:
+    """Every active model's own settings under the version being played (frozen with the version from c6): its
+    thinking exception and provider routing, whether it is batched, and a local model's server settings."""
+    from rotomarena import local_servers
+
+    rules = app_cfg.ruleset
+    out = {}
+    for cid, agent in app_cfg.agents.items():
+        if agent.active and agent.role == "control" and agent.type in BOT_CODE:
+            out[cid] = {"type": agent.type, "code": _code_hash(BOT_CODE[agent.type])}
+            continue
+        if not agent.active or agent.type not in ("direct_llm", "decision"):
+            continue
+        entry: Dict[str, Any] = {"model": agent.model, "provider": agent.provider}
+        if cid in rules.thinking_exceptions:
+            entry["thinking_exception"] = rules.thinking_exceptions[cid]
+        if cid in rules.provider_routing:
+            entry["provider_routing"] = rules.provider_routing[cid]
+        if agent.batch.get(rules.version):
+            entry["batch"] = True
+        if agent.provider == "local" and agent.port:
+            entry["local_server"] = local_servers.serve_settings(app_cfg, agent)
+        if agent.type == "direct_llm":  # what its battle and draft requests send, by the provider's own mapping
+            reasoning, budget = agent.thinking(rules)
+            client = LLMClient.from_provider_name(agent.provider or "openrouter", providers=app_cfg.providers,
+                                                  model_override=agent.model)
+            sent = client.thinking_fields(reasoning or "off", budget)
+            entry["battle_request"] = {"thinking": sent, "max_tokens": rules.max_output_tokens,
+                                       "temperature": agent.temperature}
+            entry["draft_request"] = {"thinking": sent, "max_tokens": rules.draft_max_output_tokens or rules.max_output_tokens,
+                                      "temperature": agent.temperature}
+        out[cid] = entry
+    return out
+
+
+BATCH_PROVIDERS = ("anthropic/", "openai/")  # the providers whose batch API is a verified 50% discount
+
+
+def freeze_problems(app_cfg: AppConfig) -> List[str]:
+    """Why a frozen version (c6 onward) can't be frozen yet: one thinking rule for every model (a budget, no
+    exception set by hand, so no provider default either), batching only where it is a verified discount, and every
+    value that is the user's to choose set (the roster and its order, the bridges, the credit-funded models, the
+    decision models' draft sampling)."""
+    rules, problems = app_cfg.ruleset, []
+    if rules.thinking_exceptions:
+        problems.append(f"a thinking exception set by hand ({', '.join(rules.thinking_exceptions)}): one rule for every model")
+    if not rules.thinking_budget:
+        problems.append("no thinking_budget: every model is sent one (no provider-default thinking)")
+    batched = [k for k, a in app_cfg.agents.items() if a.batch.get(rules.version)
+               and not (a.model or "").startswith(BATCH_PROVIDERS)]
+    if batched:
+        problems.append(f"batched but not Anthropic or OpenAI: {', '.join(batched)}")
+    schedule = rules.schedule
+    if schedule is None:
+        problems.append("no schedule")
+    else:
+        for name in ("roster", "bridges", "credit_funded"):
+            if getattr(schedule, name) is None:
+                problems.append(f"schedule.{name} isn't set (the user's choice)")
+        local = [k for k in schedule.roster or [] if k in app_cfg.agents and app_cfg.agents[k].provider == "local"]
+        if local and not rules.local_ctx:
+            problems.append("local models in the roster and no local_ctx: measure it first (ladder local-context on a "
+                            "local 20-turn game)")
+    if rules.decision_draft_sampling is None:
+        problems.append("decision_draft_sampling isn't set (the user's choice, after the scratch test)")
+    return problems
 
 
 def current_rules(app_cfg: AppConfig) -> Dict[str, Any]:
@@ -43,24 +162,57 @@ def current_rules(app_cfg: AppConfig) -> Dict[str, Any]:
     rules["decision_prompt"] = _sha(decision.TURN_INSTRUCTIONS, decision.LEAD_INSTRUCTIONS)
     if app_cfg.ruleset.team_mode == "draft":
         from rotomarena.teams import draft, draft_decisions  # imported here: drafting imports the agent factory
-        p = draft.prompts_for(app_cfg.ruleset.format, app_cfg.ruleset.draft_prompts or 1)  # Champions' rewritten
+        p = draft.prompts_for(app_cfg.ruleset.format)
         rules["draft_prompt"] = _sha(p["system"], p["pick"], p["build"], p["retry_pick"], p["retry_build"],
                                      draft.PROMPT_VERSION, str(draft.ATTEMPTS))
         rules["control_team"] = "opponent's"  # a control bot (Chimps at the Zoo) borrows its opponent's own team
         rules["decision_draft_prompt"] = _sha(
             draft_decisions.PICK_INSTRUCTIONS, draft_decisions.SET_INSTRUCTIONS, draft_decisions.MOVE_INSTRUCTIONS,
             json.dumps(draft_decisions.spreads_for(app_cfg.ruleset.format)), draft_decisions.DECISION_DRAFT_VERSION)
+    if app_cfg.ruleset.frozen:
+        problems = freeze_problems(app_cfg)
+        if problems:
+            raise RulesChanged(f"version {app_cfg.ruleset.version!r} can't be frozen yet: " + "; ".join(problems))
+        # the format as Showdown resolves it (clauses, bans, legal species, items, Megas): RotomArena's own copy of
+        # Champions (server/custom_formats.js) and Showdown's data alike
+        from rotomarena.teams.draft import format_rules
+        rules["format_rules"] = hashlib.sha256(json.dumps(format_rules(app_cfg), sort_keys=True).encode("utf-8")).hexdigest()
+        rules.update(showdown_install(Path(app_cfg.server.server_dir)))
+        dex = (json.loads((DEX_DIR / f"{dex_mod(app_cfg.ruleset.format)}.json").read_text(encoding="utf-8"))
+               if (app_cfg.ruleset.battle_state or 1) >= 2 else None)  # the texts the battle state quotes
+        if dex is not None and dex.get("showdown_commit") != rules["showdown_commit"]:
+            raise RulesChanged(f"data/dex/ was dumped from Showdown {dex.get('showdown_commit')}, but "
+                               f"{rules['showdown_commit']} is installed: dump it again (scripts/dump_dex_text.js)")
+        rules["engine"] = app_cfg.server.engine
+        rules["prompt_code"] = prompt_code_hash()
+        rules["price_tiers"] = [t.model_dump() for t in app_cfg.price_tiers]
+        rules["per_model"] = per_model_settings(app_cfg)
     return rules
 
 
+def rules_hash(rules: Dict[str, Any]) -> str:
+    """sha256 of a version's rules (its stored file's "rules", keys sorted): what a draft records it was made under
+    and what is published before a frozen version's first game."""
+    return hashlib.sha256(json.dumps(rules, sort_keys=True).encode("utf-8")).hexdigest()
+
+
+def rules_file(version: str, rulesets_dir: Path = RULESETS_DIR) -> Path:
+    return Path(rulesets_dir) / f"{version}.json"
+
+
+def stored_record(version: str, rulesets_dir: Path = RULESETS_DIR) -> Optional[Dict[str, Any]]:
+    path = rules_file(version, rulesets_dir)
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+
+
 def stored_rules(version: str, rulesets_dir: Path = RULESETS_DIR) -> Optional[Dict[str, Any]]:
-    path = rulesets_dir / f"{version}.json"
-    return json.loads(path.read_text(encoding="utf-8"))["rules"] if path.exists() else None
+    record = stored_record(version, rulesets_dir)
+    return record["rules"] if record else None
 
 
-# Rules about one model (its thinking exception, its provider routing). A version's rules leave them out: a game
-# counts while each of its players' entries are still the ones configured (settings_current), so changing one model's
-# entry retires and replays only that model's games, not the whole version.
+# Rules about one model (its thinking exception, its provider routing). Before c6 a version's rules left them out:
+# a game counted while each of its players' entries were still the ones configured (settings_current), so changing
+# one model's entry retired and replayed only that model's games. From c6 they are frozen with the version.
 PER_MODEL_RULES = ("thinking_exceptions", "provider_routing", "agent_versions")
 
 
@@ -74,7 +226,10 @@ def model_rules(rules: Dict[str, Any], config_id: str) -> Dict[str, Any]:
 
 
 def settings_current(match: Any, app_cfg: AppConfig) -> bool:
-    """Whether every player of this game played under the per-model rules its version configures now."""
+    """Whether every player of this game played under the per-model rules its version configures now (s1-c5; a
+    frozen version's per-model rules can't change, so its games always are)."""
+    if (match.ruleset or {}).get("frozen"):
+        return True
     ruleset = app_cfg.rulesets.get((match.ruleset or {}).get("version", ""))
     if ruleset is None:
         return True  # a version no longer configured: nothing to compare with
@@ -82,18 +237,25 @@ def settings_current(match: Any, app_cfg: AppConfig) -> bool:
     return all(model_rules(match.ruleset or {}, p.config_id) == model_rules(now, p.config_id) for p in match.players)
 
 
-def register(app_cfg: AppConfig, rulesets_dir: Path = RULESETS_DIR) -> Dict[str, Any]:
-    """Stores this version's rules on its first run; raises RulesChanged if they no longer match."""
+def register(app_cfg: AppConfig, rulesets_dir: Optional[Path] = None) -> Dict[str, Any]:
+    """Stores this version's rules on its first run; raises RulesChanged if they no longer match. A frozen version
+    (c6 onward) is compared whole, per-model rules included, and refuses a stored file that carries amendments."""
+    rulesets_dir = Path(rulesets_dir or app_cfg.rulesets_dir)
     rules = current_rules(app_cfg)
     version = app_cfg.ruleset.version
-    stored = stored_rules(version, rulesets_dir)
-    if stored is None:
-        path = rulesets_dir / f"{version}.json"
+    record = stored_record(version, rulesets_dir)
+    if record is None:
+        path = rules_file(version, rulesets_dir)
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps({"version": version, "registered_at": datetime.datetime.now(datetime.timezone.utc)
                                     .isoformat(timespec="seconds"), "rules": rules}, indent=2) + "\n", encoding="utf-8")
         return rules
-    stored, rules = _version_rules(stored), _version_rules(rules)  # per-model rules change game by game
+    stored = record["rules"]
+    if stored.get("frozen"):
+        if record.get("amendments"):
+            raise RulesChanged(f"version {version!r} is frozen and takes no amendment: a rule change is a new version")
+    else:
+        stored, rules = _version_rules(stored), _version_rules(rules)  # per-model rules change game by game
     changed = sorted(k for k in set(stored) | set(rules) if stored.get(k) != rules.get(k))
     if changed:
         raise RulesChanged(f"the rules of version {version!r} changed ({', '.join(changed)}): give the new rules a new "
@@ -102,6 +264,49 @@ def register(app_cfg: AppConfig, rulesets_dir: Path = RULESETS_DIR) -> Dict[str,
 
 
 def same_rules(recorded: Dict[str, Any], stored: Dict[str, Any]) -> bool:
-    """A game matches its version if every rule it recorded agrees (games from before a rule was recorded, such as
-    the prompt fingerprints, are judged on what they did record)."""
+    """Whether a game was played under its version's stored rules. Frozen versions (c6 onward): exactly the stored
+    rules, every key. s1-c5: every rule the game recorded agrees (games from before a rule was recorded, such as the
+    prompt fingerprints, are judged on what they did record), per-model rules aside."""
+    if stored.get("frozen"):
+        return recorded == stored
     return all(stored.get(k) == v for k, v in recorded.items() if k in stored and k not in PER_MODEL_RULES)
+
+
+def _file_sha(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+
+
+def preregistration(app_cfg: AppConfig) -> Dict[str, Any]:
+    """What is published before a frozen version's first game: the hash of its stored rules file and of its rules,
+    the repo commit, the Showdown commit, and for every model each draft: the hash of its team as Showdown receives
+    it, the hash of its draft record, the rules it was made under, and whether it is played. Run after the drafts and
+    before game one; it refuses a version that isn't frozen or has no stored rules."""
+    from rotomarena.teams.draft import playable_drafts
+    from rotomarena.teams.loader import parse_smogon_team, team_hash
+
+    version = app_cfg.ruleset.version
+    path = rules_file(version, app_cfg.rulesets_dir)
+    stored = stored_rules(version, app_cfg.rulesets_dir)
+    if not stored or not stored.get("frozen"):
+        raise RulesChanged(f"version {version!r} has no stored frozen rules: register it first (ruleset.frozen)")
+    try:
+        commit = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
+        dirty = bool(subprocess.run(["git", "status", "--porcelain", "--untracked-files=no"], capture_output=True,
+                                    text=True, check=True).stdout.strip())
+    except Exception:
+        commit, dirty = None, None
+    drafts_dir = Path(app_cfg.drafts_dir) / app_cfg.ruleset.format / version
+    models = {}
+    for record_path in sorted(drafts_dir.glob("*.json")):
+        record = json.loads(record_path.read_text(encoding="utf-8"))
+        playable = {id(d) for d in playable_drafts(record)}
+        models[record_path.stem] = {
+            "record_sha256": _file_sha(record_path),
+            "drafts": [{"draft_index": d.get("draft_index") or i, "team_hash": team_hash(parse_smogon_team(d["team"]))
+                        if d.get("team") else None, "rules_hash": d.get("rules_hash"), "played": id(d) in playable,
+                        "options_hash": d.get("options_hash")}
+                       for i, d in enumerate([record] + list(record.get("more") or []), 1)],
+        }
+    return {"version": version, "rules_file_sha256": _file_sha(path), "rules_hash": rules_hash(stored),
+            "repo_commit": commit, "repo_uncommitted_changes": dirty, "showdown_commit": stored.get("showdown_commit"),
+            "prompt_code": stored.get("prompt_code"), "models": models}

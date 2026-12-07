@@ -140,6 +140,7 @@ def teams_draft(
 ):
     """Each model builds its own Gen 9 OU team from the format's rules; Showdown's validator referees.
     Saves every attempt to data/drafts/<format>/<config id>.json."""
+    from rotomarena.rulesets import rules_hash, stored_rules
     from rotomarena.teams.draft import DraftUnavailable, draft_team, load_drafts, save_draft
     from rotomarena.teams.draft_decisions import draft_team_by_decisions
 
@@ -158,6 +159,10 @@ def teams_draft(
                           "using them. Draft local models when it is idle.[/bold red]")
             raise typer.Exit(1)
 
+    _register_rules(app_cfg)  # a draft is made under the version's rules: stored on the first, checked after
+    if app_cfg.ruleset.local_draft_ctx:  # a local model drafts with the draft's context (its server is restarted)
+        app_cfg = app_cfg.model_copy(update={"ruleset": app_cfg.ruleset.model_copy(
+            update={"local_ctx": app_cfg.ruleset.local_draft_ctx})})
     count = app_cfg.ruleset.drafts or 1  # independent drafts per model (c5: 3)
 
     async def _run():
@@ -171,18 +176,23 @@ def teams_draft(
                     if count > 1:
                         console.print(f"  draft {n + 1} of {count}")
                     if agent.type == "decision":
-                        records.append(await draft_team_by_decisions(agent, app_cfg, attempts=attempts, log=console.print))
+                        records.append(await draft_team_by_decisions(agent, app_cfg, attempts=attempts, log=console.print,
+                                                                     draft_index=n + 1))
                     else:
-                        earlier = load_drafts(version=app_cfg.ruleset.version, fmt=app_cfg.ruleset.format).get(agent.name) if keep_picks else None
+                        earlier = load_drafts(app_cfg.drafts_dir, version=app_cfg.ruleset.version, fmt=app_cfg.ruleset.format).get(agent.name) if keep_picks else None
                         records.append(await draft_team(agent, app_cfg, attempts=attempts, log=console.print,
-                                                        keep_picks=earlier["picks"] if earlier else None))
+                                                        keep_picks=earlier["picks"] if earlier else None,
+                                                        draft_index=n + 1))
             except DraftUnavailable as e:  # all or none: a model's teams are drafted together
                 console.print(f"  [red]no draft kept[/red] ({e}); run it again when the provider is back")
                 continue
+            stored = stored_rules(app_cfg.ruleset.version, app_cfg.rulesets_dir)
+            for r in records:  # the rules each draft was made under (a frozen version plays no draft made under others)
+                r["rules_hash"] = rules_hash(stored) if stored else None
             record = records[0]
             if len(records) > 1:
                 record["more"] = records[1:]  # its other drafts: its games take them in turn
-            path = save_draft(record)
+            path = save_draft(record, app_cfg.drafts_dir)
             verdict = "[green]legal[/green]" if record["legal"] else f"[yellow]repaired ({len(record['repairs'])} changes)[/yellow]"
             console.print(f"  {verdict} after {len(record['attempts'])} attempt(s) -> {path}")
 
@@ -418,31 +428,41 @@ def run_battle(
     config_file: str = typer.Option("config.yaml", "--config", "-c", help="Config file with the agents registry"),
     join: bool = typer.Option(False, "--join", help="Play on the Showdown server a running ladder has up, starting and "
                               "stopping nothing (bots and API models only: local servers belong to the run)"),
+    out: str = typer.Option("./runs_scratch", "--out", help="Where the games are saved: never the ladder's runs, so a "
+                            "test game can't be rated with a version's games"),
 ):
     """Run a 1v1 battle series between two agents (a test game: under the version being played, so point --config at
     a scratch config with its own ruleset version and output folder). Own-teams versions play the players' drafted
     teams, and a player without one (a bot) borrows its opponent's, as in the ladder."""
-    from rotomarena.ladder import own_team
+    from rotomarena.ladder import _drafts_of, _team, plan_drafts, plan_teams
     from rotomarena.teams.draft import validate_team
 
     app_cfg = AppConfig.load(config_file)
+    app_cfg.telemetry.output_dir = Path(out)
     p1_cfg = _agent_config(app_cfg, p1, p1_provider or provider, p1_model or model)
     p2_cfg = _agent_config(app_cfg, p2, p2_provider or provider, p2_model or model)
     own = app_cfg.ruleset.team_mode == "draft"
     first_team = second_team = None  # random mode: the format deals the teams
+    kind = None  # own-team or mirror: drafted teams only
     if own:
-        teams = {}
+        drafted = []
         for cfg in (p1_cfg, p2_cfg):
             try:
-                teams[cfg.name] = own_team(cfg, app_cfg)
+                _drafts_of(cfg, app_cfg)
+                drafted.append(cfg)
             except ValueError:
                 pass
-        if not teams:
+        if not drafted:
             console.print(f"[bold red]{app_cfg.ruleset.version} plays own teams, and neither player has one: "
                           f"rotomarena teams draft <config id>[/bold red]")
             raise typer.Exit(1)
-        first_team = teams.get(p1_cfg.name) or teams[p2_cfg.name]
-        second_team = teams.get(p2_cfg.name) or teams[p1_cfg.name]
+        if len(drafted) == 2:  # each its own team, by the ladder's rotation
+            kind = "own_team"
+            first_team, second_team = plan_teams(p1_cfg, p2_cfg, app_cfg, [0], kind)[0]
+        else:  # a player without a draft holds the other's six: a mirror, and both are told so
+            kind, owner = "mirror", drafted[0]
+            other = p2_cfg if owner is p1_cfg else p1_cfg
+            first_team = second_team = _team(owner, app_cfg, plan_drafts(app_cfg, owner.name, other.name, kind, [0])[0])
     elif app_cfg.ruleset.team_mode != "random":
         first_team, second_team = load_preset_team(team1), load_preset_team(team2)
         # Showdown refuses a team the format doesn't allow and the game never starts: say so instead of waiting
@@ -470,7 +490,7 @@ def run_battle(
             series_res = await runner.run_series(
                 player_1, player_2, first_team, second_team, n_games=games,
                 before_game=(lambda: local_servers.prepare([p1_cfg, p2_cfg], app_cfg, log=console.print)) if local else None,
-                own_teams=own,
+                own_teams=own, match_kind=kind,
             )
 
             console.print("\n[bold green]=== Series Finished ===[/bold green]")
@@ -653,8 +673,9 @@ def ladder_round_robin(
     version: Optional[str] = typer.Option(None, "--version", help="Ruleset version to play (default: play in the config)"),
 ):
     """Every language model plays every other one, pair by pair in balanced rounds (a pair's games run at once),
-    so a run stopped early still covers every model evenly. Resumes where it stopped."""
-    from rotomarena.ladder import RunHalted, round_robin, watchdog
+    so a run stopped early still covers every model evenly. A version with a schedule (c6) plays its two ladders
+    instead, wave by wave (ladder.two_ladders_run). Resumes where it stopped."""
+    from rotomarena.ladder import RunHalted, round_robin, two_ladders_run, watchdog
 
     app_cfg = AppConfig.load(config_file).playing(version)
     _register_rules(app_cfg)
@@ -662,7 +683,10 @@ def ladder_round_robin(
 
     async def _run():
         async with engine.battles(app_cfg):
-            await round_robin(app_cfg, games_per_pair, log=console.print)
+            if app_cfg.ruleset.schedule:
+                await two_ladders_run(app_cfg, log=console.print)
+            else:
+                await round_robin(app_cfg, games_per_pair, log=console.print)
 
     try:
         with local_servers.session(app_cfg):
@@ -698,6 +722,152 @@ def ladder_relay(
         asyncio.run(_run())
     except RunHalted as e:
         _report_halt(e, app_cfg)
+
+
+@ladder_app.command("preregister")
+def ladder_preregister(
+    out: Optional[str] = typer.Option(None, "--out", "-o", help="The JSON file to write (default: beside the version's "
+                                      "rules, <rulesets_dir>/<version>.preregistration.json, which the export publishes)"),
+    config_file: str = typer.Option("config.yaml", "--config", "-c", help="Config file"),
+    version: Optional[str] = typer.Option(None, "--version", help="Ruleset version (default: play in the config)"),
+):
+    """What a frozen version publishes before its first game: the hashes of its rules file and every draft, the repo
+    and Showdown commits (rulesets.preregistration)."""
+    import json as _json
+    from rotomarena.rulesets import preregistration
+
+    app_cfg = AppConfig.load(config_file).playing(version)
+    try:
+        record = preregistration(app_cfg)
+    except RulesChanged as e:
+        console.print(f"[bold red]{e}[/bold red]")
+        raise typer.Exit(1)
+    out = out or str(Path(app_cfg.rulesets_dir) / f"{app_cfg.ruleset.version}.preregistration.json")
+    Path(out).parent.mkdir(parents=True, exist_ok=True)
+    Path(out).write_text(_json.dumps(record, indent=2) + "\n", encoding="utf-8")
+    drafts = sum(len(m["drafts"]) for m in record["models"].values())
+    console.print(f"{record['version']}: rules {record['rules_hash'][:12]}, {len(record['models'])} models, {drafts} drafts, "
+                  f"commit {(record['repo_commit'] or '?')[:12]}" + (" [yellow](uncommitted changes)[/yellow]"
+                                                                      if record["repo_uncommitted_changes"] else "")
+                  + f" -> {out}")
+
+
+@ladder_app.command("local-context")
+def ladder_local_context(
+    runs: str = typer.Option(..., "--runs", help="A folder of recorded games (match_*/breadcrumbs.json)"),
+    drafts: Optional[str] = typer.Option(None, "--drafts", help="A folder of draft records (<id>.json)"),
+    config_file: str = typer.Option("config.yaml", "--config", "-c", help="Config file"),
+    version: Optional[str] = typer.Option(None, "--version", help="Ruleset version (default: play in the config)"),
+):
+    """The local servers' context per slot for a version: the longest prompt measured plus the output cap, for battles
+    and for drafts, rounded up to 1,024 (set them as ruleset.local_ctx and local_draft_ctx)."""
+    import json as _json
+    from rotomarena.results import load_matches
+
+    app_cfg = AppConfig.load(config_file).playing(version)
+    rules = app_cfg.ruleset
+    battle = max((a.get("prompt_tokens") or 0 for m in load_matches(runs) for b in m.breadcrumbs
+                  for a in (b.attempt_metrics or ([b.llm_metrics] if b.llm_metrics else []))), default=0)
+    draft = 0
+    for path in (Path(drafts).rglob("*.json") if drafts else []):
+        top = _json.loads(path.read_text(encoding="utf-8"))
+        for d in [top] + list(top.get("more") or []):
+            for a in d.get("picks", {}).get("attempts", []) + d.get("attempts", []):
+                draft = max(draft, a.get("prompt_tokens") or 0)
+    up = lambda n: -(-n // 1024) * 1024
+    console.print(f"longest battle prompt {battle:,} + cap {rules.max_output_tokens:,} -> local_ctx "
+                  f"{up(battle + rules.max_output_tokens):,}")
+    if draft:
+        cap = rules.draft_max_output_tokens or rules.max_output_tokens
+        console.print(f"longest draft prompt {draft:,} + cap {cap:,} -> local_draft_ctx {up(draft + cap):,}")
+
+
+@ladder_app.command("simulate")
+def ladder_simulate(
+    roster: Optional[str] = typer.Option(None, "--roster", help="Comma-separated config ids in admission order "
+                                         "(default: every model rated on the --costs-from version, best first)"),
+    costs_from: str = typer.Option("c5", "--costs-from", help="The version whose games give each model's cost per game"),
+    bridges: Optional[str] = typer.Option(None, "--bridges", help="Comma-separated: the three bridges"),
+    credit: Optional[str] = typer.Option(None, "--credit", help="Comma-separated id:issuer, e.g. claude_opus_5_5:Anthropic"),
+    drafts: int = typer.Option(6, "--drafts", help="Drafts per model"),
+    config_file: str = typer.Option("config.yaml", "--config", "-c", help="Config file"),
+):
+    """The pre-run cost and wall-clock table for a roster under c6's schedule: each model's tier (by its cost per game
+    at list price in an earlier version), planned games per kind (the real planner, run to the end), projected cost
+    (games at the billed cost per game, plus drafts), the total against the cap, who is Not run (cost), and the local
+    stream's hours. An estimate: c6's prompts and thinking differ from the earlier version's."""
+    import statistics
+    from rotomarena.config import ScheduleConfig
+    from rotomarena.export.site import model_stats
+    from rotomarena.ladder import versions_state
+    from rotomarena.schedule import exact_counts, simulate, tier_of
+    from rotomarena.teams.draft import load_drafts
+
+    app_cfg = AppConfig.load(config_file)
+    state = versions_state(app_cfg, [costs_from])
+    rated_ids = {o.p1 for o in state.outcomes} | {o.p2 for o in state.outcomes}
+    ids = roster.split(",") if roster else sorted(
+        (k for k in rated_ids if k in app_cfg.agents and app_cfg.agents[k].is_model and app_cfg.agents[k].active and state.ratings.get(k)
+         and state.ratings[k].rating is not None), key=lambda k: -state.ratings[k].rating)
+    funded = dict(x.split(":", 1) for x in credit.split(",")) if credit else {}
+    c6 = next((r.schedule for v, r in reversed(list(app_cfg.rulesets.items())) if r.schedule), None) or ScheduleConfig()
+    schedule = c6.model_copy(update={"roster": ids, "bridges": bridges.split(",") if bridges else None,
+                                     "credit_funded": funded})
+    app_cfg.ruleset = app_cfg.ruleset.model_copy(update={"schedule": schedule})
+    for bot in schedule.bot_mirrors:
+        if bot not in app_cfg.agents:
+            app_cfg.agents[bot] = AgentConfig(name=bot, type="max_damage", role="control")
+    rated = [m for m in state.matches if m.match_id in {o.match_id for o in state.outcomes}]
+    fmt = app_cfg.rulesets[costs_from].format if costs_from in app_cfg.rulesets else app_cfg.ruleset.format
+    old_drafts = load_drafts(app_cfg.drafts_dir, version=costs_from, fmt=fmt)
+    rows, list_cost, billed_cost = [], {}, {}
+    for k in ids:
+        agent = app_cfg.agents[k]
+        stats = model_stats(k, rated, agent)
+        free = agent.provider == "local" or (agent.model or "").endswith(":free")
+        list_cost[k] = 0.0 if free else (stats["direct_cost_per_game_usd"] or stats["cost_per_game_usd"])
+        billed_cost[k] = 0.0 if free else (stats["cost_per_game_usd"] or 0.0)
+    plan = simulate(app_cfg, ids, list_cost)
+    spent, left = 0.0, schedule.cap_usd
+    table = Table(title=f"c6 schedule simulated on {costs_from}'s costs (cap ${schedule.cap_usd:.0f}, "
+                        f"${schedule.per_entrant_usd:.0f} per entrant)")
+    for col in ("#", "Model", "Tier", "$/game list", "$/game billed", "Bots", "Own", "Mirror", "Games", "Projected",
+                "Running total", "Admitted"):
+        table.add_column(col, justify="right" if col not in ("Model", "Tier", "Admitted") else "left")
+    local_seconds = 0.0
+    for i, k in enumerate(ids, 1):
+        p = plan[k]
+        games = p["bots"] + p["own_team"] + p["mirror"]
+        record = old_drafts.get(k) or {}
+        every = [record] + list(record.get("more") or []) if record else []
+        per_draft = (sum(a.get("cost_usd") or 0 for d in every for a in d.get("picks", {}).get("attempts", []) + d.get("attempts", []))
+                     / len(every)) if every else 0.0
+        projected = games * (billed_cost[k] or 0.0) + drafts * per_draft
+        tier = tier_of(list_cost[k], schedule) or "?"
+        if k in funded:
+            verdict = f"credits ({funded[k]})"
+        elif projected > schedule.per_entrant_usd or projected > left:
+            verdict = "Not run (cost)"
+        else:
+            verdict = "yes"
+            spent += projected
+            left -= projected
+        if app_cfg.agents[k].provider == "local":
+            durations = [m.duration_seconds for m in rated if any(x.config_id == k for x in m.players)]
+            local_seconds += games * (statistics.median(durations) if durations else 0)
+        table.add_row(str(i), k, tier, f"{list_cost[k] or 0:.4f}", f"{billed_cost[k] or 0:.4f}", str(p["bots"]),
+                      str(p["own_team"]), str(p["mirror"]), str(games), f"${projected:.2f}", f"${spent:.2f}", verdict)
+    console.print(table)
+    console.print(f"Maintainer's spend if every admitted model plays its schedule: ${spent:.2f} of ${schedule.cap_usd:.2f}. "
+                  f"Local stream: about {local_seconds / 3600:.0f} h of games, at {costs_from}'s median game length "
+                  f"per local model, one game at a time (parallel lanes shorten it).")
+    problems = exact_counts(app_cfg, ids, list_cost, plan)
+    for line in problems:
+        console.print(f"[red]counts: {line}[/red]")
+    if problems:
+        raise typer.Exit(code=1)
+    console.print("Counts: every paid and very expensive model outside the bridges plays exactly its tier's games of "
+                  "each kind; every free model at least its own.")
 
 
 @ladder_app.command("fill")
@@ -748,8 +918,12 @@ def export_site_command(
     counts = export_site(AppConfig.load(config_file), out)
     console.print(
         f"[bold green]Exported[/bold green] {counts['models']} models, {counts['matches']} matches "
-        f"({counts['rated']} rated, {counts['void']} void) and {counts['retracted']} retracted matches to [cyan]{out}[/cyan]"
+        f"({counts['rated']} rated, {counts['void']} void), {counts['excluded']} excluded and {counts['retracted']} "
+        f"retracted matches to [cyan]{out}[/cyan]"
     )
+    if counts["orphans"]:  # kept: match records are never deleted, but a file no game produced needs a look
+        console.print(f"[bold yellow]{counts['orphans']} match file(s) in {out} belong to no exported game (kept):"
+                      f"[/bold yellow] " + ", ".join(counts["orphan_files"][:10]))
 
 
 if __name__ == "__main__":

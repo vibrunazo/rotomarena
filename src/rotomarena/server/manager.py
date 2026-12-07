@@ -9,7 +9,7 @@ import subprocess
 import sys
 import time
 from pathlib import Path
-from typing import AsyncIterator, Dict, Optional, Tuple
+from typing import AsyncIterator, Dict, List, Optional, Tuple
 from contextlib import asynccontextmanager
 
 import websockets
@@ -135,15 +135,9 @@ class ShowdownServerManager:
             shutil.rmtree(self.server_dir, ignore_errors=True)
 
         if not self.server_dir.exists():
-            repo_url = "https://github.com/smogon/pokemon-showdown.git"
             try:
-                subprocess.run(
-                    ["git", "clone", "--depth", "1", repo_url, str(self.server_dir)],
-                    check=True,
-                    capture_output=True,
-                    text=True,
-                    env=env,
-                )
+                for args in clone_commands(self.server_dir, self.config.showdown_commit):
+                    subprocess.run(args, check=True, capture_output=True, text=True, env=env)
             except subprocess.CalledProcessError as e:
                 return False, f"Failed to clone Pokémon Showdown: {e.stderr}"
 
@@ -384,6 +378,24 @@ def _alive(pid: int) -> bool:
         return True
     except OSError:
         return False
+
+
+SHOWDOWN_REPO = "https://github.com/smogon/pokemon-showdown.git"
+SHOWDOWN_PATCH = Path(__file__).with_name("showdown.patch")
+
+
+def clone_commands(server_dir: Path, commit: Optional[str]) -> List[List[str]]:
+    """The git commands that install Showdown: at the pinned commit when there is one (fetched by its id, so an older
+    commit than the newest can be had; a plain `clone --depth 1` gets only the newest), else the newest."""
+    target = str(server_dir)
+    if not commit:
+        return [["git", "clone", "--depth", "1", SHOWDOWN_REPO, target]]
+    return [["git", "init", target], ["git", "-C", target, "remote", "add", "origin", SHOWDOWN_REPO],
+            ["git", "-C", target, "fetch", "--depth", "1", "origin", commit],
+            ["git", "-C", target, "checkout", "--detach", commit],
+            # RotomArena's two changes to the chat server (hidden child windows; guests' rank), so a clean install
+            # reproduces the change hash a version's rules record (rulesets.showdown_install)
+            ["git", "-C", target, "apply", str(SHOWDOWN_PATCH)]]
 
 
 def install_custom_formats(server_dir: Path) -> None:

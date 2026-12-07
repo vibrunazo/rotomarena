@@ -5,7 +5,7 @@ from __future__ import annotations
 import asyncio
 import re
 from types import SimpleNamespace
-from typing import Callable, List, Optional, Tuple
+from typing import Any, Callable, Dict, List, Optional, Tuple
 
 from poke_env.battle import Battle
 from poke_env.player import BattleOrder
@@ -17,6 +17,8 @@ from rotomarena.llm.schemas import ActionDecision
 
 # What a model hears when its answer can't be played and it has another try (ruleset.answer_attempts)
 MAX_ANSWER = 6000  # characters of the visible answer kept in the breadcrumbs (its end, where the decision is)
+
+_FAILURE_LABEL = {"parse_error": "PARSE ERROR", "length": "CUT OFF", "invalid": "INVALID"}
 
 RETRY_PROMPT = ("Your answer could not be played: {problem}. Answer again for the same turn: a short <thought>, then "
                 "a <decision> holding exactly one action from LEGAL ACTIONS THIS TURN, written as it is listed.")
@@ -80,15 +82,21 @@ class DirectLLMPlayer(BaseBenchmarkPlayer):
             raise
 
     async def _decide(self, state: str, play: Callable[[ActionDecision], Tuple[Optional[str], str, object]],
-                      retry_prompt: str = RETRY_PROMPT):
+                      retry_prompt: str = RETRY_PROMPT, tries: Optional[List[Dict[str, Any]]] = None):
         """Asks up to answer_attempts times. `play(decision)` -> (problem or None, decision source, result).
-        Returns (decision, result, source, problem, metrics of every try, tries, first_try)."""
+        Returns (decision, result, source, problem, metrics of every try, tries, first_try). Each try's own record is
+        appended to `tries` as it comes back, so a later try that fails with an API error leaves the earlier ones.
+        An answer that can't be played and ran into the output cap is a "length" turn, whatever else was wrong."""
         decision, metrics, retry, first_try = None, None, None, ""
+        tries = tries if tries is not None else []
         for attempt in range(1, self.answer_attempts + 1):
             decision = await self._ask(state, retry)
             if decision.metrics:
                 metrics = decision.metrics if metrics is None else metrics.add(decision.metrics)
             problem, source, result = play(decision)
+            if problem is not None and decision.metrics and decision.metrics.finish_reason == "length":
+                source = "length"
+            tries.append({**(decision.metrics.model_dump() if decision.metrics else {}), "problem": problem})
             if problem is None or attempt == self.answer_attempts:
                 return decision, result, source, problem, metrics, attempt, first_try
             first_try = first_try or f"{problem}\n{(decision.raw_response or '')[-1500:]}"
@@ -124,9 +132,10 @@ class DirectLLMPlayer(BaseBenchmarkPlayer):
                                            reasoning="Only one legal action: played without asking.")
                 return only
         state = format_battle_state(battle, self.brought.get(battle.battle_tag), self.pick, self.battle_state,
-                                    self.notes.get(battle.battle_tag), self.notes_shown, self.mirror_of)
+                                    self.notes.get(battle.battle_tag), self.notes_shown, self.mirror)
+        tries: List[Dict[str, Any]] = []
         try:
-            decision, order, source, problem, metrics, attempts, first_try = await self._decide(state, play)
+            decision, order, source, problem, metrics, attempts, first_try = await self._decide(state, play, tries=tries)
         except Exception as e:
             fallback_order = self.choose_default_order(battle)
             self.record_turn_telemetry(
@@ -134,16 +143,19 @@ class DirectLLMPlayer(BaseBenchmarkPlayer):
                 chosen_order=fallback_order,
                 reasoning=f"[API ERROR] {e}. Default move played.",
                 decision_source="api_error",
+                attempt_metrics=tries,
             )
             return fallback_order
 
         llm_metrics = metrics.model_dump() if metrics else None
         self.remember(battle, decision)
-        retried = dict(attempts=attempts, first_try=first_try, answer=(decision.raw_response or "")[-MAX_ANSWER:])
+        retried = dict(attempts=attempts, first_try=first_try, answer=(decision.raw_response or "")[-MAX_ANSWER:],
+                       attempt_metrics=tries)
         if order is None:
             fallback_order = self.choose_default_order(battle)
-            if source == "parse_error":
-                reasoning = (f"[PARSE ERROR] {problem}. Default move played.\n"
+            if source in ("parse_error", "length"):
+                label = "CUT OFF" if source == "length" else "PARSE ERROR"
+                reasoning = (f"[{label}] {problem}. Default move played.\n"
                              f"Raw answer:\n{decision.raw_response[-2000:]}")
             else:
                 reasoning = f"[INVALID] {problem}. Default move played.\nOriginal reasoning:\n{decision.reasoning}"
@@ -193,17 +205,18 @@ class DirectLLMPlayer(BaseBenchmarkPlayer):
                 return f"'{decision.action_type}: {decision.target}' is not a legal lead", "invalid", None
             return None, "model", match
 
-        lead, source, note, decision, metrics, retried = 0, "model", "", None, None, {}
+        lead, source, note, decision, metrics, tries = 0, "model", "", None, None, []
+        retried: Dict[str, Any] = {"attempt_metrics": tries}
         try:
             decision, match, source, problem, metrics, attempts, first_try = await asyncio.wait_for(
-                self._decide(format_team_preview(battle, state=self.battle_state, mirror_of=self.mirror_of), play,
+                self._decide(format_team_preview(battle, state=self.battle_state, mirror=self.mirror), play,
                              "Your answer could not be used: {problem}. Answer again: a short <thought>, then "
-                             "<decision>LEAD: one species from YOUR TEAM</decision>."),
+                             "<decision>LEAD: one species from YOUR TEAM</decision>.", tries=tries),
                 timeout=self.turn_timeout)
             self.remember(battle, decision)
-            retried = dict(attempts=attempts, first_try=first_try, answer=(decision.raw_response or "")[-MAX_ANSWER:])
+            retried.update(attempts=attempts, first_try=first_try, answer=(decision.raw_response or "")[-MAX_ANSWER:])
             if match is None:
-                note = f"[{'PARSE ERROR' if source == 'parse_error' else 'INVALID'}] {problem}."
+                note = f"[{_FAILURE_LABEL.get(source, 'INVALID')}] {problem}."
             else:
                 lead = match
         except asyncio.TimeoutError:
@@ -224,15 +237,19 @@ class DirectLLMPlayer(BaseBenchmarkPlayer):
         return message
 
     async def bring_preview(self, battle: Battle, members: list) -> str:
-        """Bring N of the team: the model answers BRING: a, b, c (the first leads). Names it gets wrong or misses
-        are filled from the team's order, and the turn is recorded as invalid; no usable answer brings the first N."""
+        """Bring N of the team: the model answers <decision>BRING: a, b, c</decision> (the first leads), read
+        strictly: a complete <decision> block (a cut-off answer has none) naming N different Pokémon of its team. An
+        answer that isn't, after its tries, brings the first N, recorded as the default it is; no partial pick is
+        filled in from the team's order."""
 
         def play(decision: ActionDecision):
-            text = decision.raw_response or ""
-            block = re.search(r"<decision>(.*?)(?:</decision>|$)", text, re.S | re.I)
-            line = re.search(r"BRING\s*:\s*(.+)", block.group(1) if block else text, re.I)
+            text = re.sub(r"<(thought|notes)>.*?</\1>", "", decision.raw_response or "", flags=re.S | re.I)
+            block = re.search(r"<decision>(.*?)</decision>", text, re.S | re.I)
+            if not block:
+                return "missing <decision>...</decision> block", "parse_error", []
+            line = re.search(r"BRING\s*:\s*(.+)", block.group(1), re.I)
             if not line:
-                return "No BRING: line", "parse_error", []
+                return "No BRING: line in <decision>", "parse_error", []
             ids = {to_id(m.species): i for i, m in enumerate(members)}
             chosen: List[int] = []
             for name in [n.strip(" *.`") for n in re.split(r"[,/]", line.group(1)) if n.strip(" *.`")]:
@@ -241,23 +258,24 @@ class DirectLLMPlayer(BaseBenchmarkPlayer):
                     chosen.append(i)
             if len(chosen) < self.pick:
                 return (f"'BRING: {line.group(1).strip()}' names {len(chosen)} of the {self.pick} Pokémon from YOUR "
-                        f"TEAM it must bring", "invalid", chosen)
+                        f"TEAM it must bring", "invalid", [])
             return None, "model", chosen
 
-        chosen, source, note, decision, metrics, retried = [], "model", "", None, None, {}
+        chosen, source, note, decision, metrics, tries = [], "model", "", None, None, []
+        retried: Dict[str, Any] = {"attempt_metrics": tries}
         try:
             decision, chosen, source, problem, metrics, attempts, first_try = await asyncio.wait_for(
-                self._decide(format_team_preview(battle, self.pick, self.battle_state, self.mirror_of), play,
+                self._decide(format_team_preview(battle, self.pick, self.battle_state, self.mirror), play,
                              "Your answer could not be used: {problem}. Answer again: a short <thought>, then "
                              f"<decision>BRING: {self.pick} different species from YOUR TEAM, comma-separated, the "
-                             "leader first</decision>."),
+                             "leader first</decision>.", tries=tries),
                 timeout=self.turn_timeout)
             self.remember(battle, decision)
-            retried = dict(attempts=attempts, first_try=first_try, answer=(decision.raw_response or "")[-MAX_ANSWER:])
-            if source == "parse_error":
-                note = f"[PARSE ERROR] {problem}."
+            retried.update(attempts=attempts, first_try=first_try, answer=(decision.raw_response or "")[-MAX_ANSWER:])
+            if source in ("parse_error", "length"):
+                note = f"[{_FAILURE_LABEL[source]}] {problem}."
             elif source == "invalid":
-                note = f"[INVALID] {problem}; the rest come from the team's order."
+                note = f"[INVALID] {problem}."
         except asyncio.TimeoutError:
             source, note = "timeout", f"[TIMEOUT] No team chosen within {self.turn_timeout:.0f}s."
         except Exception as e:

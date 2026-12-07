@@ -29,7 +29,10 @@ version's exact rules (ruleset, format, prompt fingerprints) are stored in `data
 run; ladder commands refuse to play if the configuration no longer matches, so a rule change needs a new
 `ruleset.version` (per-model rules, `thinking_exceptions` and `provider_routing`, are the exception: changing one
 model's entry retires only that model's games, which the round robin replays). Each benchmark has its own `anchor`
-(default `ladder.anchor`, Bonsai; Champions: GPT-OSS 20B). The export only rates games whose recorded rules match. Boards: Overall, categories, benchmarks.
+(default `ladder.anchor`, Bonsai; Champions: GPT-OSS 20B). The export only rates games whose recorded rules match. Boards: one per benchmark (no Overall, no category boards);
+every game is exported with its status in `site/src/data/outcomes.json` (rated, void, excluded, retracted), reasoning
+traces in `site/src/data/reasoning/`; `uv run python scripts/verify_audit.py` must exit 0 after an export, and
+`cd site && pnpm run check:data` checks no exported key is dropped by the site's schemas.
 
 Game data for videos and analysis: `runs/<match>/` has `breadcrumbs.json` (every decision: thought, action,
 timing, tokens, cost; decision models also `probabilities` for every option), `battle_log.json` and `replay.html`;
@@ -44,14 +47,24 @@ While a run plays, don't start another battle or ladder command: it would need t
 
 Ladder commands (see README): `ladder status`, `ladder place <config id>`, `ladder fill --budget N`, `export-site`,
 `ladder relay <config id> --games N` (a model answered by hand through its chat app: each turn's prompt waits on the
-run monitor's Relay panel; games tagged `relay:<app>:<model>`, rated, left out of cost figures).
+run monitor's Relay panel; games tagged `relay:<app>:<model>`, left out of cost figures). Relay games are exhibitions:
+they are written to `runs/exhibitions/`, which the ladder never reads, and a frozen version (c6) never rates a
+relay-tagged game; c5's relay games, in `runs/`, stay as c5 rated them.
 A version's first games are its smoke test: `ladder.ceiling: {<version>: N}` caps every model at N games against free
 opponents (anchor, PokéChamp, chimps) until lifted, so paid tests count. Games voided by hand (`voided` in a match's
 breadcrumbs.json, with the reason) aren't rated and don't use up caps; `tags` mark games to retire later (e.g.
 `superseded:medium-effort:<model>`, played before c5's 4,096-token budget). A rule change mid-version can be recorded
 as an amendment in data/rulesets/<version>.json instead of a new version when the affected games are tagged.
-For ladder tests, point `--config` at a scratch config with its own `ruleset.version` and `telemetry.output_dir`
-so test games never land in a real benchmark.
+For ladder tests, point `--config` at a scratch config with its own `ruleset.version`, `telemetry.output_dir`,
+`rulesets_dir` and `drafts_dir`, so test games, drafts and rules files never land in a real benchmark (`battle` saves
+to `./runs_scratch` unless `--out` says otherwise). From c6 a version can be `frozen`: its rules (prompt-writing code,
+Showdown commit, scoring settings, every per-model setting) are stored whole on the first draft or game, nothing can
+change or be amended (a change is a new version), and `ladder preregister --out <file>` writes what is published
+before game one (rules and draft hashes, commits). `scripts/render_prompt_fixtures.py` writes the rendered prompts;
+`scripts/replay_draft_answers.py <version>` replays recorded draft answers through today's answer reading offline.
+A version with a `schedule` (c6) plays two ladders: `ladder round-robin` plays it wave by wave (ladder.two_ladders_run,
+schedule.plan_wave): each model's check run (its bot mirrors) first, then its price tier's own-team and mirror games;
+drafts rotate least-used first; every paid and very expensive model outside the three bridges plays exactly its tier's games of each kind (a short model's overflow goes to a free model, else a bridge; `ladder simulate` checks the counts and the run monitor projects the run with the same planner); ratings are two fits (own-team, mirror) and Main, their mean.
 
 Or for non-LLM testing, prefer fast baseline agents:
 ```powershell

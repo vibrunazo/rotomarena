@@ -79,7 +79,7 @@ class DecisionPlayer(BaseBenchmarkPlayer):
             return only
         try:
             choice, usage = await self._ask(format_battle_state(battle, self.brought.get(battle.battle_tag), self.pick,
-                                                                self.battle_state, mirror_of=self.mirror_of),
+                                                                self.battle_state, mirror=self.mirror),
                                             TURN_INSTRUCTIONS,
                                             {k: _describe(k, t, tera) for k, (t, tera) in options.items()})
         except Exception as e:
@@ -91,7 +91,7 @@ class DecisionPlayer(BaseBenchmarkPlayer):
         order = self.create_order(target, terastallize=special == "tera", mega=special == "mega")
         self.record_turn_telemetry(battle=battle, chosen_order=order, reasoning=choice.summary(),
                                    llm_metrics=usage.metrics(self.client.provider_name).model_dump(),
-                                   probabilities=choice.probabilities)
+                                   probabilities=choice.probabilities, attempt_metrics=usage.records)
         return order
 
     async def teampreview(self, battle: Battle) -> str:
@@ -101,7 +101,7 @@ class DecisionPlayer(BaseBenchmarkPlayer):
         lead, source, note, choice, usage = 0, "model", "", None, None
         try:
             choice, usage = await asyncio.wait_for(self._ask(
-                format_team_preview(battle, state=self.battle_state, mirror_of=self.mirror_of), LEAD_INSTRUCTIONS,
+                format_team_preview(battle, state=self.battle_state, mirror=self.mirror), LEAD_INSTRUCTIONS,
                 {f"LEAD: {m.species}": f"Lead with {m.species}." for m in members}), timeout=self.turn_timeout)
             lead = next(i for i, m in enumerate(members) if f"LEAD: {m.species}" == choice.choice)
         except asyncio.TimeoutError:
@@ -116,13 +116,14 @@ class DecisionPlayer(BaseBenchmarkPlayer):
             decision_source=source,
             llm_metrics=usage.metrics(self.client.provider_name).model_dump() if usage else None,
             probabilities=choice.probabilities if choice else None,
+            attempt_metrics=usage.records if usage else None,
         )
         return message
 
     async def bring_preview(self, battle: Battle, members: list) -> str:
         """Bring N of the team, one Choice question per slot: the leader, then each one after it from those left."""
         chosen, notes, usage, source, note = [], [], Usage(), "model", ""
-        state = format_team_preview(battle, self.pick, self.battle_state, self.mirror_of)
+        state = format_team_preview(battle, self.pick, self.battle_state, self.mirror)
         try:
             for slot in range(self.pick):
                 left = {f"BRING: {m.species}": f"Bring {m.species}." for i, m in enumerate(members) if i not in chosen}
@@ -144,5 +145,6 @@ class DecisionPlayer(BaseBenchmarkPlayer):
             reasoning="\n".join(notes) if source == "model" else f"{note} Bringing {', '.join(brought)}.",
             decision_source=source,
             llm_metrics=usage.metrics(self.client.provider_name).model_dump() if usage.requests else None,
+            attempt_metrics=usage.records,
         )
         return message

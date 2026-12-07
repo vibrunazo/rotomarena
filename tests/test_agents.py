@@ -265,3 +265,42 @@ async def test_a_decision_model_is_not_asked_when_only_recharge_is_legal():
     client.choose.assert_not_called()
     assert recorder.breadcrumbs[-1].decision_source == "forced"
     assert move_priority(Move("recharge", gen=9)) == 0 and move_priority(Move("quickattack", gen=9)) == 1
+
+
+@pytest.mark.asyncio
+async def test_each_try_is_recorded_and_a_cut_off_failure_is_a_length_turn():
+    cut = ActionDecision(parse_error="answer cut off at the 8192-token budget (missing <decision>...</decision> block)",
+                         raw_response="<thought>Long", metrics=LLMUsageMetrics(
+                             completion_tokens=8192, finish_reason="length", upstream="A", served_model="m-1"))
+    player, recorder = _llm_player(side_effect=[cut, cut])
+    player.answer_attempts = 2
+    await player._async_choose_move(MockBattle())
+    crumb = recorder.breadcrumbs[-1]
+    assert crumb.decision_source == "length" and crumb.attempts == 2
+    assert [a["finish_reason"] for a in crumb.attempt_metrics] == ["length", "length"]
+    assert all(a["problem"].startswith("answer cut off") and a["served_model"] == "m-1" for a in crumb.attempt_metrics)
+
+
+@pytest.mark.asyncio
+async def test_a_second_try_that_succeeds_keeps_the_first_tries_record():
+    bad = ActionDecision(action_type="MOVE", target="fly", raw_response="<decision>MOVE: fly</decision>",
+                         metrics=LLMUsageMetrics(finish_reason="stop", upstream="A"))
+    good = ActionDecision(action_type="MOVE", target="earthquake", raw_response="<decision>MOVE: earthquake</decision>",
+                          metrics=LLMUsageMetrics(finish_reason="stop", upstream="B"))
+    player, recorder = _llm_player(side_effect=[bad, good])
+    player.answer_attempts = 2
+    await player._async_choose_move(MockBattle())
+    crumb = recorder.breadcrumbs[-1]
+    assert crumb.decision_source == "model"
+    assert [(a["upstream"], a["problem"] is None) for a in crumb.attempt_metrics] == [("A", False), ("B", True)]
+
+
+@pytest.mark.asyncio
+async def test_an_api_error_on_the_second_try_keeps_the_first_tries_record():
+    bad = ActionDecision(action_type="MOVE", target="fly", raw_response="<decision>MOVE: fly</decision>",
+                         metrics=LLMUsageMetrics(finish_reason="stop", upstream="A"))
+    player, recorder = _llm_player(side_effect=[bad, RuntimeError("upstream 502")])
+    player.answer_attempts = 2
+    await player._async_choose_move(MockBattle())
+    crumb = recorder.breadcrumbs[-1]
+    assert crumb.decision_source == "api_error" and [a["upstream"] for a in crumb.attempt_metrics] == ["A"]

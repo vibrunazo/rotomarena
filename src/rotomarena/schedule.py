@@ -1,0 +1,277 @@
+"""c6's schedule: who plays whom next, in waves, from the games played so far (docs/plan-epoch-verified.md, WS 2.2).
+
+Every contestant first plays its check run: its mirror games against the three control bots (ScheduleConfig.
+bot_mirrors), whatever it costs. Its price tier then comes from the check run's cost per game at list price, and
+sets its game counts per kind (ScheduleConfig.free / paid / very_expensive):
+- own-team games: the free tier a round robin among itself (free_round_robin_games a pair; slow models by
+  neighbours instead), the paid tiers one game against each bridge, then neighbour sets (the closest-rated on the
+  own-team ladder it has played least);
+- mirror games against models, in pairs of two (one on each side's draft): the closest-rated on the mirror ladder.
+A wave gives each model at most one set; the plan is made again after every wave, from the new ratings. Counts are
+totals: games a model played as someone else's opponent count toward its own.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from typing import Dict, List, Optional
+
+from rotomarena.config import AppConfig, ScheduleConfig, TierCounts
+from rotomarena.rating import Rating
+
+
+@dataclass
+class PlannedSet:
+    a: str  # the model whose schedule asks for the set
+    b: str
+    kind: str  # "own_team" or "mirror"
+    games: int  # games to add
+    why: str  # "check run", "bridge", "round robin", "own-team neighbours", "mirror neighbours"
+
+
+def tier_of(cost_per_game: Optional[float], schedule: ScheduleConfig) -> Optional[str]:
+    """free, paid or very expensive, from the check run's cost per game at list price; None while it isn't known."""
+    if cost_per_game is None:
+        return None
+    if cost_per_game == 0:
+        return "free"
+    return "very expensive" if cost_per_game >= schedule.tier_edge_usd else "paid"
+
+
+def tier_counts(tier: str, schedule: ScheduleConfig) -> TierCounts:
+    return getattr(schedule, tier.replace(" ", "_"))
+
+
+def own_team_target(tier: str, schedule: ScheduleConfig, slow: bool) -> int:
+    """A model's own-team games outside the free round robin: bridges plus neighbour sets."""
+    counts = tier_counts(tier, schedule)
+    if tier == "free" and not slow:
+        return 0  # the round robin decides
+    return counts.own_bridge_games + counts.own_neighbour_sets * schedule.games_per_set
+
+
+def plan_wave(app_cfg: AppConfig, state, contestants: List[str], costs: Dict[str, Optional[float]],
+              admitted: Optional[set] = None) -> List[PlannedSet]:
+    """The next wave of sets: at most one per model (the control bots play any number at once). `admitted`: the models
+    the gate has let past their check run (gate.admit); None lets every model through (tests, s1-c5).
+
+    Exact counts: a paid or very expensive model that isn't a bridge plays exactly its tier's games of each kind. It is
+    only ever paired while it is short of that kind's count, and its own-team count is kept as its bridge games (one
+    against each bridge) plus its neighbour games, so a set never lands on a bridge game still to come. When a model
+    is short and no short partner is left in the run, the overflow goes to a free model (its counts are "at least";
+    it costs nothing), and to a bridge only when no free model can take it. A short partner who is busy this wave is waited for, never
+    replaced by a full one. The bridges play one own-team game against every other paid and very expensive model,
+    no neighbour sets of their own, and take the overflow: theirs are the only paid counts that aren't fixed
+    (ScheduleConfig.bridges)."""
+    schedule = app_cfg.ruleset.schedule
+    bots = [b for b in schedule.bot_mirrors if b in app_cfg.agents]
+    bridges = [b for b in (schedule.bridges or []) if b in contestants]
+    games = state.games
+    busy: set = set()
+    wave: List[PlannedSet] = []
+    ladders = state.ladders
+    own_r: Dict[str, Rating] = ladders.own_team if ladders else {}
+    mirror_r: Dict[str, Rating] = ladders.mirror if ladders else {}
+
+    def tier(y: str) -> Optional[str]:
+        return tier_of(costs.get(y), schedule)
+
+    def checked(x: str) -> bool:
+        return all(games(x, bot, "mirror") >= schedule.bot_mirrors[bot] for bot in bots)
+
+    def kind_games(x: str, kind: str, among: List[str]) -> int:
+        return sum(games(x, y, kind) for y in among if y != x)
+
+    def neighbour_games(y: str) -> int:
+        """Own-team games past its bridge games: one game against each bridge is a bridge game, the rest count."""
+        return kind_games(y, "own_team", contestants) - sum(min(games(y, b, "own_team"), 1) for b in bridges if b != y)
+
+    def full(y: str, kind: str) -> bool:
+        """Whether y has its tier's count of this kind (counts are totals: games as someone's opponent count)."""
+        t = tier(y)
+        if t is None:
+            return False
+        counts = tier_counts(t, schedule)
+        if kind == "mirror":
+            return kind_games(y, "mirror", contestants) >= counts.mirror_model_pairs * 2
+        if t == "free" and y not in schedule.slow_models:
+            return all(games(y, z, "own_team") >= schedule.free_round_robin_games for z in contestants
+                       if z != y and tier(z) == "free" and z not in schedule.slow_models)
+        return neighbour_games(y) >= counts.own_neighbour_sets * schedule.games_per_set
+
+    def in_run(y: str) -> bool:
+        """Admitted, or still in its check run (it may yet be admitted: it is waited for)."""
+        return admitted is None or y in admitted or not checked(y)
+
+    def nearest(x: str, ratings: Dict[str, Rating], pool: List[str], kind: str) -> Optional[str]:
+        """The closest-rated opponent in `pool`, fewest games against x first; unrated ones after the rated."""
+        mine = ratings.get(x)
+        def key(y: str):
+            theirs = ratings.get(y)
+            gap = (abs(theirs.rating - mine.rating) if mine and mine.rating is not None and theirs
+                   and theirs.rating is not None else float("inf"))
+            return (games(x, y, kind), gap, y)
+        return min(pool, key=key) if pool else None
+
+    def partner(x: str, kind: str, ready: List[str], allowed) -> Optional[str]:
+        """A short partner (waited for while busy); else, when none is left in the run, an absorber."""
+        ratings = own_r if kind == "own_team" else mirror_r
+        wanted = [y for y in contestants if y != x and in_run(y) and allowed(y) and not full(y, kind)
+                  and not (kind == "own_team" and y in bridges)]
+        if wanted:
+            return nearest(x, ratings, [y for y in wanted if y in ready], kind)
+        free = [y for y in contestants if y != x and in_run(y) and allowed(y) and tier(y) == "free"]
+        if free:  # a free model takes the overflow (waited for while busy): a bridge only when none can
+            return nearest(x, ratings, [y for y in free if y in ready], kind)
+        return nearest(x, ratings, [y for y in bridges if y in ready and allowed(y)], kind)
+
+    for x in contestants:
+        if x in busy:
+            continue
+        # 1. The check run: its bot mirrors, PokéChamp first (full-length games)
+        missing = [(bot, schedule.bot_mirrors[bot] - games(x, bot, "mirror")) for bot in bots
+                   if games(x, bot, "mirror") < schedule.bot_mirrors[bot]]
+        if missing:
+            bot, left = missing[0]
+            wave.append(PlannedSet(x, bot, "mirror", min(left, schedule.games_per_set), "check run"))
+            busy.add(x)
+            continue
+        t = tier(x)
+        if t is None or (admitted is not None and x not in admitted):
+            continue
+        counts = tier_counts(t, schedule)
+        slow = x in schedule.slow_models
+        ready = [y for y in contestants if y != x and y not in busy and checked(y)
+                 and (admitted is None or y in admitted)]
+        # 2. Own-team: the free round robin; else one game against each bridge (a bridge: against every other paid
+        # and very expensive model), then neighbour sets
+        if t == "free" and not slow:
+            peers = [y for y in ready if tier(y) == "free" and y not in schedule.slow_models
+                     and games(x, y, "own_team") < schedule.free_round_robin_games]
+            if peers:
+                y = nearest(x, own_r, peers, "own_team")
+                wave.append(PlannedSet(x, y, "own_team", schedule.free_round_robin_games - games(x, y, "own_team"),
+                                       "round robin"))
+                busy |= {x, y}
+                continue
+        elif x in bridges:
+            duty = [y for y in ready if tier(y) not in (None, "free") and games(x, y, "own_team") < 1]
+            if duty:
+                y = nearest(x, own_r, duty, "own_team")
+                wave.append(PlannedSet(y, x, "own_team", 1, "bridge"))
+                busy |= {x, y}
+                continue
+        else:
+            ready_bridges = [b for b in bridges if t != "free" and b in ready and games(x, b, "own_team") < 1]
+            if ready_bridges:
+                wave.append(PlannedSet(x, ready_bridges[0], "own_team", 1, "bridge"))
+                busy |= {x, ready_bridges[0]}
+                continue
+            if neighbour_games(x) < counts.own_neighbour_sets * schedule.games_per_set:
+                y = partner(x, "own_team", ready, lambda y: True)
+                if y:
+                    wave.append(PlannedSet(x, y, "own_team", schedule.games_per_set, "own-team neighbours"))
+                    busy |= {x, y}
+                    continue
+        # 3. Mirror pairs against models: two games each, one on each side's draft, one pair per opponent
+        if kind_games(x, "mirror", contestants) < counts.mirror_model_pairs * 2:
+            y = partner(x, "mirror", ready, lambda y: games(x, y, "mirror") == 0)
+            if y:
+                wave.append(PlannedSet(x, y, "mirror", 2, "mirror neighbours"))
+                busy |= {x, y}
+    return wave
+
+
+def exact_counts(app_cfg: AppConfig, roster: List[str], costs: Dict[str, Optional[float]],
+                 plan: Dict[str, Dict[str, int]]) -> List[str]:
+    """What breaks the fixed counts in a simulated plan: every paid and very expensive model outside the bridges at
+    exactly its tier's games of each kind, every free one at least its own; empty when the plan holds."""
+    schedule = app_cfg.ruleset.schedule
+    bots = sum(n for b, n in schedule.bot_mirrors.items() if b in app_cfg.agents)
+    problems = []
+    for x in roster:
+        t = tier_of(costs.get(x), schedule)
+        counts = tier_counts(t, schedule)
+        p = plan[x]
+        mirror_want = counts.mirror_model_pairs * 2
+        if p["bots"] != bots:
+            problems.append(f"{x}: {p['bots']} bot mirrors, not {bots}")
+        if t == "free":
+            if p["mirror"] < mirror_want:
+                problems.append(f"{x}: {p['mirror']} mirror games against models, short of {mirror_want}")
+            continue
+        if x in (schedule.bridges or []):
+            continue
+        own_want = own_team_target(t, schedule, False)
+        if (p["own_team"], p["mirror"]) != (own_want, mirror_want):
+            problems.append(f"{x} ({t}): {p['own_team']} own-team and {p['mirror']} mirror games, "
+                            f"not {own_want} and {mirror_want}")
+    return problems
+
+
+class _Counts:
+    """A ladder state for simulation: games per (pair, kind), no ratings (neighbours by fewest games)."""
+
+    def __init__(self):
+        self.counts: Dict = {}
+        self.ladders = None
+
+    def games(self, a, b, kind=None):
+        return self.counts.get((frozenset((a, b)), kind), 0)
+
+    def add(self, a, b, kind, n):
+        key = (frozenset((a, b)), kind)
+        self.counts[key] = self.counts.get(key, 0) + n
+
+
+def projected_plan(app_cfg: AppConfig, state, contestants: List[str], costs: Dict[str, Optional[float]],
+                   not_run=()) -> List[Dict]:
+    """The rest of a run as the run monitor shows it: every (pair, kind) with its games done and planned, from the
+    games played so far and plan_wave run to the end (models still in their check run counted as if admitted; Not
+    run models left out). Pairs with games done come first, in the order they were played."""
+    ids = [k for k in contestants if k not in not_run]
+    bots = [b for b in app_cfg.ruleset.schedule.bot_mirrors if b in app_cfg.agents]
+    sim = _Counts()
+    for (pair, kind), n in getattr(state, "kind_games", {}).items():
+        if kind:
+            sim.counts[(pair, kind)] = n
+    done = dict(sim.counts)
+    order: List = list(done)
+    for _ in range(10_000):
+        wave = plan_wave(app_cfg, sim, ids, costs)
+        if not wave:
+            break
+        for st in wave:
+            key = (frozenset((st.a, st.b)), st.kind)
+            if key not in order:
+                order.append(key)
+            sim.add(st.a, st.b, st.kind, st.games)
+    out = []
+    for key in order:
+        pair, kind = key
+        if not set(pair) & set(ids) or not set(pair) <= set(ids) | set(bots):
+            continue
+        a, b = sorted(pair, key=lambda x: (x in bots, ids.index(x) if x in ids else 0))
+        out.append({"index": len(out) + 1, "a": a, "b": b, "kind": kind, "done": done.get(key, 0),
+                    "planned": sim.counts.get(key, 0), "skipped": False})
+    return out
+
+
+def simulate(app_cfg: AppConfig, roster: List[str], costs: Dict[str, Optional[float]]) -> Dict[str, Dict[str, int]]:
+    """Every model's planned games per kind ({id: {"own_team", "mirror", "bots"}}) when the whole roster plays its
+    schedule to the end: plan_wave run on games alone, every model admitted. Games a model plays as another's
+    opponent (a bridge's, say) count, as in a real run."""
+    state = _Counts()
+    for _ in range(10_000):
+        wave = plan_wave(app_cfg, state, roster, costs)
+        if not wave:
+            break
+        for s in wave:
+            state.add(s.a, s.b, s.kind, s.games)
+    bots = [b for b in app_cfg.ruleset.schedule.bot_mirrors if b in app_cfg.agents]
+    out = {}
+    for x in roster:
+        out[x] = {"bots": sum(state.games(x, b, "mirror") for b in bots),
+                  "own_team": sum(state.games(x, y, "own_team") for y in roster if y != x),
+                  "mirror": sum(state.games(x, y, "mirror") for y in roster if y != x)}
+    return out

@@ -19,7 +19,7 @@ for path in sorted(runs.glob("match_*/breadcrumbs.json")):
         tokens = (m.get("prompt_tokens") or 0, m.get("completion_tokens") or 0)
         if m.get("provider") != "openrouter" or m.get("cost_usd") or not any(tokens):
             continue
-        cost = pricing.estimate(m.get("model", ""), *tokens)
+        cost = pricing.list_cost(m.get("model", ""), *tokens)
         if cost is None:
             continue
         m["cost_usd"], m["cost_estimated"] = cost, True

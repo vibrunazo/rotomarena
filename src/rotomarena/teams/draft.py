@@ -16,6 +16,7 @@ an upgrade.
 from __future__ import annotations
 
 import datetime
+import hashlib
 import json
 import re
 import subprocess
@@ -26,7 +27,8 @@ from rotomarena.agents.factory import llm_client_for
 from rotomarena.config import AgentConfig, AppConfig
 from rotomarena.llm.client import recover_answer
 
-PROMPT_VERSION = "draft-3"  # draft-2: retries carried every failed answer and overflowed local context
+PROMPT_VERSION = "draft-4"  # draft-4 (c6): Champions prompts of their own; draft-2: retries carried every failed answer
+EMPTY_RETRIES = 2  # an empty reply that ended normally ("stop") is asked again this often, using no attempt
 ATTEMPTS = 5  # per stage
 DRAFTS_DIR = Path("data/drafts")
 _RULES_SCRIPT = Path(__file__).with_name("format_rules.js")
@@ -127,61 +129,134 @@ def repair_team(app_cfg: AppConfig, team_text: str, seed: str, fmt: Optional[str
 
 
 # Pokémon Champions formats (Showdown's champions mods) build teams differently from Gen 9 OU: level 50, bring 3 of
-# the 6, Stat Points instead of EVs, Item Clause, Mega Evolution instead of Terastallization. The Gen 9 OU prompts
-# are rewritten for them where they state OU's numbers.
-CHAMPIONS_TEXT = [
-    ("- Exactly 6 Pokémon, all level 100.",
-     "- Exactly 6 Pokémon, all level 50. At team preview you bring 3 of your 6 to each battle and choose which."),
-    ("Each Pokémon needs an item, one of its abilities above, a Tera Type (any type), EVs (at most 252 in one stat and 510 "
-     "in total), a nature, and up to 4 of its moves above.",
-     "Each Pokémon needs an item (no two may hold the same item; a Pokémon holding its own Mega Stone can Mega Evolve once "
-     "per battle), one of its abilities above, Stat Points written on the EVs line (at most 32 in one stat and 66 in "
-     "total), a nature, and up to 4 of its moves above. There is no Terastallization. Champions has far fewer items "
-     "than other games: an item must come from this list (any other is illegal): {items}."),
-    ("Tera Type: Type\nEVs: 252 Atk / 4 SpD / 252 Spe", "EVs: 32 Atk / 2 SpD / 32 Spe"),
-]
+# the 6, Stat Points instead of EVs, Item Clause and a short item list, Mega Evolution instead of Terastallization.
+# Their prompts are written for them (c6, draft-4): step 1 already states every build rule and marks which legal
+# Pokémon can Mega Evolve, so a model doesn't pick a team for rules it learns only in step 2 (c5's step 1 said none
+# of this, and some models picked no Mega at all, "Megas aren't in Gen 9 anyway").
+CHAMPIONS_SYSTEM_PROMPT = """You are building a team for competitive Pokémon battles on Pokémon Showdown, in the format \
+{format}. You will play this team yourself in rated battles against other models' teams, and other players (models, \
+and three scripted bots) will also play a copy of it in mirror games, where both sides hold this same team and every \
+set is known. You build it in two steps: first you pick six Pokémon, then you get the abilities, items and moves each \
+of them can have and build their sets.
+
+RULES OF THE FORMAT
+- Singles: one Pokémon on the field per side. Exactly 6 Pokémon, all level 50; at team preview you bring 3 of your 6 to \
+each battle and choose which.
+- Mega Evolution instead of Terastallization: a Pokémon holding its own Mega Stone can Mega Evolve, one Mega Evolution \
+per battle. There is no Terastallization.
+- Stat Points instead of EVs: at most 32 in one stat and 66 in total.
+{clauses}
+- Banned abilities: {abilities}
+- Banned moves: {moves}
+- Items any Pokémon may hold (no two of your Pokémon may hold the same item; any other item is illegal): {held_items}
+- Mega Stones: a Pokémon marked [Mega] in the legal list can hold the stone named there; you equip it in step 2.
+
+LEGAL POKÉMON (any other Pokémon is banned)
+{species}"""
+
+CHAMPIONS_PICK_PROMPT = """Step 1: pick your six Pokémon from the legal list. Pick base species names only (for example \
+Lucario, not Mega Lucario); a Mega Stone is equipped in step 2.
+
+ANSWER FORMAT
+<thought>2-4 sentences: what the team is built to do.</thought>
+<pokemon>
+One Pokémon per line, six lines, names exactly as in the legal list.
+</pokemon>"""
+
+CHAMPIONS_BUILD_PROMPT = """Step 2: build the sets. Here is what each of your six Pokémon can have in this format:
+
+{options}
+
+CHAMPIONS STAT POINTS
+Stat Points go on the EVs line. One Stat Point is one point of the stat, not a quarter of one as an EV is: at most 32 \
+in one stat and 66 in all. For example: EVs: 32 Atk / 2 Def / 32 Spe, or EVs: 32 HP / 2 Atk / 32 SpD.
+
+NATURES (write the name followed by "Nature", for example Jolly Nature): {natures}
+
+Each Pokémon needs a held item (no two may hold the same item; a Pokémon's own Mega Stone, listed above, is its item), \
+one of its abilities above, Stat Points, a nature, and up to 4 of its moves above. Use exactly these six Pokémon.
+
+ANSWER FORMAT
+<thought>2-4 sentences: how the sets serve the team's plan.</thought>
+<team>
+All six Pokémon inside this one <team> block, in Showdown's export format, with a blank line between Pokémon, like \
+these two:
+
+First Pokémon @ Its Mega Stone
+Ability: Ability Name
+EVs: 32 Atk / 2 Def / 32 Spe
+Jolly Nature
+- Move One
+- Move Two
+- Move Three
+- Move Four
+
+Second Pokémon @ Held Item
+Ability: Ability Name
+EVs: 32 HP / 2 Def / 32 SpD
+Calm Nature
+- Move One
+- Move Two
+- Move Three
+- Move Four
+</team>"""
 
 
 def is_champions(fmt: str) -> bool:
     return fmt.startswith("gen9champions")
 
 
-# Version 2 (c5) of Champions' first rules line: singles said outright. c4's only said "bring 3 of your 6", and
-# "Regulation M-B" also names Champions' doubles rules: Sonnet 5.5 built for doubles (Protect x4, Fake Out, Rock
-# Slide, Tailwind), Haiku 5.5 too (Rage Powder), others partly.
-CHAMPIONS_SINGLES = ("- Singles: one Pokémon on the field per side. Exactly 6 Pokémon, all level 50; at team preview you "
-                     "bring 3 of your 6 to each battle and choose which.")
-
-
-def prompts_for(fmt: str, version: int = 1) -> Dict[str, str]:
-    """The drafting prompts for a format: Gen 9 OU's as written, rewritten for Champions formats (`version`: the
-    ruleset's draft_prompts)."""
-    prompts = {"system": DRAFT_SYSTEM_PROMPT, "pick": PICK_PROMPT, "build": BUILD_PROMPT,
-               "retry_pick": RETRY_PICK, "retry_build": RETRY_BUILD}
+def prompts_for(fmt: str) -> Dict[str, str]:
+    """The drafting prompts for a format: Gen 9 OU's, or Champions' own (draft-4)."""
     if is_champions(fmt):
-        replacements = list(CHAMPIONS_TEXT)
-        if version >= 2:
-            replacements[0] = (replacements[0][0], CHAMPIONS_SINGLES)
-        for old, new in replacements:
-            hits = [k for k, v in prompts.items() if old in v]
-            assert len(hits) == 1, f"Champions text no longer matches the prompts: {old[:40]}"
-            prompts[hits[0]] = prompts[hits[0]].replace(old, new)
-    return prompts
+        return {"system": CHAMPIONS_SYSTEM_PROMPT, "pick": CHAMPIONS_PICK_PROMPT, "build": CHAMPIONS_BUILD_PROMPT,
+                "retry_pick": RETRY_PICK, "retry_build": RETRY_BUILD}
+    return {"system": DRAFT_SYSTEM_PROMPT, "pick": PICK_PROMPT, "build": BUILD_PROMPT,
+            "retry_pick": RETRY_PICK, "retry_build": RETRY_BUILD}
 
 
-def system_prompt(rules: Dict[str, Any], with_species: bool = True, version: int = 1) -> str:
+def _species_line(name: str, rules: Dict[str, Any]) -> str:
+    """A legal Pokémon, marked with the Mega Evolutions its own stone gives it (Champions)."""
+    megas = (rules.get("megas") or {}).get(name) or []
+    return name + "".join(f" [Mega: {m['stone']} -> {m['forme']}, {'/'.join(m['types'])}]" for m in megas)
+
+
+def system_prompt(rules: Dict[str, Any], with_species: bool = True) -> str:
     clause_lines = "\n".join(f"- {c.split(': ', 1)[0]}: {c.split(': ', 1)[1].replace('&eacute;', 'é')}" for c in rules["clauses"])
     banned = rules["banned"]
-    return prompts_for(rules["id"], version)["system"].format(
+    champions = is_champions(rules["id"])
+    listed = (("\n".join(_species_line(s, rules) for s in rules["species"]) if champions else ", ".join(rules["species"]))
+              if with_species else "(you have already picked yours)")
+    return prompts_for(rules["id"])["system"].format(
         format=rules["format"], clauses=clause_lines, abilities=", ".join(banned["abilities"]) or "none",
         moves=", ".join(banned["moves"]) or "none", items=", ".join(banned["items"]) or "none",
-        species=", ".join(rules["species"]) if with_species else "(you have already picked yours)",
+        held_items=", ".join(rules.get("held_items", [])), species=listed,
     )
 
 
-def options_text(options: Dict[str, Any]) -> str:
-    return "\n\n".join(f"{o['name']} ({'/'.join(o['types'])})\nAbilities: {', '.join(o['abilities'])}\n"
-                       f"Moves: {', '.join(o['moves'])}" for o in options.values() if o)
+_STATS = ("hp", "atk", "def", "spa", "spd", "spe")
+_STAT_LABELS = {"hp": "HP", "atk": "Atk", "def": "Def", "spa": "SpA", "spd": "SpD", "spe": "Spe"}
+
+
+def options_text(options: Dict[str, Any], held_items: Optional[List[str]] = None) -> str:
+    """What each picked Pokémon may have: abilities, moves, and in Champions its Mega Evolutions (stone, types, base
+    stats, ability) and any item only it may hold (Pikachu's Light Ball). `held_items`: the items anyone may hold."""
+    blocks = []
+    for o in options.values():
+        if not o:
+            continue
+        lines = [f"{o['name']} ({'/'.join(o['types'])})", f"Abilities: {', '.join(o['abilities'])}"]
+        for mega in o.get("megas", []):
+            stats = "/".join(str(mega["baseStats"][k]) for k in _STATS)
+            lines.append(f"Mega Evolution: holding {mega['stone']}, it becomes {mega['forme']} ({'/'.join(mega['types'])}; "
+                         f"base stats {stats} HP/Atk/Def/SpA/SpD/Spe; ability {mega['ability']})")
+        if held_items is not None:
+            own = [i for i in o.get("items", []) if i not in held_items]
+            if own:
+                lines.append(f"Items only it may hold: {', '.join(own)}")
+        lines.append(f"Moves: {', '.join(o['moves'])}")
+        blocks.append("\n".join(lines))
+    return "\n\n".join(blocks)
 
 
 def _tag(text: str, name: str) -> Optional[str]:
@@ -227,42 +302,163 @@ def team_species(team_text: str) -> List[str]:
         return []
 
 
+# Reading a team answer. Two lossless normalisations and no others (each attempt that needed one records
+# normalised: true and its raw team): a blank line before every "Name @ Item" header that runs on from the set before,
+# and a bare nature word read as "<word> Nature". Diagnostics name the format slips and the Champions rules a team
+# broke, ahead of Showdown's own messages (some of which mislead: an item Champions lacks "does not exist in Gen 9").
+_THOUGHT = re.compile(r"<thought>.*?</thought>", re.S | re.I)
+_TEAM = re.compile(r"<team>(.*?)</team>", re.S | re.I)
+_HEADER = re.compile(r"^(?!\s*-)(?!\s*(?:Ability|EVs|IVs|Level|Tera Type|Shiny|Happiness|Gigantamax)\s*:)[^:\n]+ @ \S")
+_EVS_LINE = re.compile(r"^\s*EVs\s*:(.*)$", re.I | re.M)
+_SET_ITEM = re.compile(r"^(.+?)'s item (.+?) does not exist")
+
+
+def extract_team(answer: str) -> Tuple[Optional[str], int]:
+    """(the team block, how many complete <team> blocks there were): the thought is removed first (a model that
+    writes the format's tags in its thought doesn't fool the reader), and of several blocks the last is taken."""
+    blocks = _TEAM.findall(_THOUGHT.sub("", answer or ""))
+    return (blocks[-1].strip() if blocks else None), len(blocks)
+
+
+def normalise_team(team: str, natures: List[str]) -> Tuple[str, Dict[str, List[str]]]:
+    """(the team with the two lossless normalisations, {what was done: the lines it was done to})."""
+    by_word = {n.lower(): n for n in natures}
+    lines, done = [], {"blank_line": [], "nature": []}
+    for line in team.replace("\r\n", "\n").split("\n"):
+        word = line.strip()
+        if word.lower() in by_word:  # "Jolly" -> "Jolly Nature"
+            line = f"{by_word[word.lower()]} Nature"
+            done["nature"].append(word)
+        if _HEADER.match(line) and lines and lines[-1].strip():  # a set that runs on from the one before
+            lines.append("")
+            done["blank_line"].append(line.split("@")[0].strip())
+        lines.append(line)
+    return "\n".join(lines), {k: v for k, v in done.items() if v}
+
+
+def stat_point_problems(team: str) -> List[str]:
+    """Champions' Stat Points broken on an EVs line: more than 32 in a stat or 66 in all."""
+    from rotomarena.teams.loader import parse_smogon_team
+    problems = []
+    try:
+        members = parse_smogon_team(team).members
+    except Exception:
+        return []
+    for m in members:
+        over = [f"{v} in {_STAT_LABELS.get(k, k)}" for k, v in m.evs.items() if v > 32]
+        total = sum(m.evs.values())
+        if over or total > 66:
+            problems.append(f"{m.species} has " + ", ".join(over + ([f"{total} in total"] if total > 66 else [])) +
+                            ": Stat Points are at most 32 in one stat and 66 in all (one Stat Point is one point of "
+                            "the stat, not a quarter of one as an EV is).")
+    return problems
+
+
+def diagnose(team: str, blocks: int, done: Dict[str, List[str]], showdown: List[str], rules: Dict[str, Any],
+             options: Dict[str, Any]) -> List[str]:
+    """The problems to send back, diagnostics first: (a) several <team> blocks, (b) sets run together, (c) bare nature
+    words, (d) Stat Points over the limits (Showdown's own Stat Point and EV lines are then left out), (e) each
+    rejected item named for what it is; then Showdown's remaining messages."""
+    out = []
+    if blocks > 1:
+        out.append(f"Your answer had {blocks} <team> blocks; only the last was read. Put all six Pokémon in one block.")
+    if done.get("blank_line"):
+        out.append("Some sets ran together without a blank line between them (before " +
+                   ", ".join(done["blank_line"]) + "); put a blank line between Pokémon.")
+    if done.get("nature"):
+        out.append("Write a nature as its name followed by \"Nature\" (\"Jolly Nature\"), not the name alone (" +
+                   ", ".join(done["nature"]) + ").")
+    stat_points = stat_point_problems(team) if is_champions(rules["id"]) else []
+    out += stat_points
+    held = set(rules.get("held_items") or [])
+    for line in showdown:
+        if stat_points and ("Stat Point" in line or " EVs" in line):
+            continue
+        m = _SET_ITEM.match(line)
+        if m and is_champions(rules["id"]):
+            holder, item = m.group(1).strip(), m.group(2).strip()
+            own = (options.get(holder) or next((o for o in options.values() if o and o.get("name") == holder), None) or {})
+            stones = [g["stone"] for g in own.get("megas", [])]
+            if any(item == g["stone"] for o in options.values() if o for g in o.get("megas", [])) or item.endswith("ite"):
+                out.append(f"{item} is not {holder}'s Mega Stone" + (f" (its own: {', '.join(stones)})." if stones else
+                           f"; {holder} has no Mega Evolution in this format."))
+            else:
+                out.append(f"{item} is not an item in Pokémon Champions: {holder} must hold one of the format's items "
+                           f"(listed in the rules)" + (f" or its own Mega Stone ({', '.join(stones)})" if stones else "") + ".")
+            continue
+        out.append(line)
+    return out
+
+
+def _git_commit() -> Optional[str]:
+    try:
+        return subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
+    except Exception:
+        return None
+
+
+def _sha(text: str) -> str:
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
 def _attempt_record(attempt: int, completion, text: str, reasoning: str, extra: Dict[str, Any]) -> Dict[str, Any]:
+    m = completion.metrics
     return {"attempt": attempt, "answer": text, "reasoning": reasoning, "thought": _tag(text, "thought"), **extra,
-            "tokens": completion.metrics.total_tokens, "latency_ms": round(completion.metrics.latency_ms),
-            "cost_usd": completion.metrics.cost_usd, "finish_reason": completion.metrics.finish_reason}
+            "tokens": m.total_tokens, "prompt_tokens": m.prompt_tokens, "latency_ms": round(m.latency_ms),
+            "cost_usd": m.cost_usd,
+            "list_cost_usd": m.list_cost_usd, "finish_reason": m.finish_reason, "served_model": m.served_model,
+            "upstream": m.upstream, "thinking_sent": m.thinking_sent, "temperature_sent": m.temperature_sent}
 
 
 class DraftUnavailable(RuntimeError):
     """The provider failed: no draft is kept, since a repaired team would charge the model for an outage."""
 
 
+def _least_broken(attempts: List[Dict[str, Any]], key: str) -> Optional[Dict[str, Any]]:
+    """The attempt with the fewest problems among those that gave an answer to judge (a cut-off or empty reply never
+    wins), the earliest on a tie."""
+    judged = [a for a in attempts if a.get(key)]
+    return min(judged, key=lambda a: len(a.get("problems") or [])) if judged else None
+
+
 async def draft_team(agent: AgentConfig, app_cfg: AppConfig, attempts: int = ATTEMPTS,
-                     log=print, keep_picks: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
-    """Asks one model for its six picks, then for their sets, feeding back the problems at each stage. Each request
-    carries the stage's prompt and only the latest rejected answer, so retries fit a local model's context window
-    (8,192 tokens per game); stage 2 leaves out the legal list, which only stage 1 needs."""
+                     log=print, keep_picks: Optional[Dict[str, Any]] = None, draft_index: int = 1) -> Dict[str, Any]:
+    """Asks one model for its six picks, then for their sets, feeding back the problems at each stage. Each retry
+    carries the stage's prompt and the least broken answer so far (with its problems), so retries fit a local
+    model's context window; stage 2 leaves out the legal list, which only stage 1 needs. A reply cut off at the cap
+    is retried at the same settings; an empty one that ended normally is asked again up to EMPTY_RETRIES times
+    without using an attempt (each recorded). `draft_index` (1-based) seeds the repair's fallback choices."""
     rules = format_rules(app_cfg)
     client = llm_client_for(agent, app_cfg)
+    commit = _git_commit()
     record: Dict[str, Any] = {
         "config_id": agent.name, "model": client.default_model, "provider": client.provider_name,
         "model_key": agent.canonical_model_key(), "quantization": agent.quantization,
         "format": rules["id"], "prompt_version": PROMPT_VERSION, "ruleset_version": app_cfg.ruleset.version,
+        "draft_index": draft_index, "repo_commit": commit,
         "drafted_at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
-        "picks": {"attempts": [], "legal": False, "species": [], "repairs": []},
-        "attempts": [], "legal": False, "team": None, "thought": None, "repaired": False, "repairs": [],
+        "picks": {"attempts": [], "legal": False, "species": [], "repairs": [], "empty_retries": []},
+        "attempts": [], "empty_retries": [], "legal": False, "team": None, "thought": None, "repaired": False,
+        "repairs": [], "normalised": False,
     }
+    prompts = prompts_for(rules["id"])
 
-    async def ask(messages: List[Dict[str, str]], attempt: int, marker: str):
+    async def ask(messages: List[Dict[str, str]], attempt: int, marker: str, empties: List[Dict[str, Any]]):
         """(completion, answer, reasoning); raises DraftUnavailable when the provider fails."""
-        try:
-            completion = await client.generate_completion(
-                messages, max_tokens=app_cfg.ruleset.draft_max_output_tokens or app_cfg.ruleset.max_output_tokens,
-                reasoning=agent.thinking(app_cfg.ruleset)[0],
-                thinking_budget=agent.thinking(app_cfg.ruleset)[1])
-        except Exception as e:
-            raise DraftUnavailable(f"provider error at attempt {attempt}: {str(e)[:300]}") from e
-        return (completion, *recover_answer(completion.text, completion.reasoning, marker))
+        for retry_empty in range(EMPTY_RETRIES + 1):
+            try:
+                completion = await client.generate_completion(
+                    messages, max_tokens=app_cfg.ruleset.draft_max_output_tokens or app_cfg.ruleset.max_output_tokens,
+                    reasoning=agent.thinking(app_cfg.ruleset)[0],
+                    thinking_budget=agent.thinking(app_cfg.ruleset)[1])
+            except Exception as e:
+                raise DraftUnavailable(f"provider error at attempt {attempt}: {str(e)[:300]}") from e
+            answer, reasoning = recover_answer(completion.text, completion.reasoning, marker)
+            if answer.strip() or completion.metrics.finish_reason != "stop" or retry_empty == EMPTY_RETRIES:
+                return completion, answer, reasoning
+            empties.append(_attempt_record(attempt, completion, answer, reasoning, {"empty_retry": retry_empty + 1}))
+            log(f"  empty reply (stop); asking again ({retry_empty + 1} of {EMPTY_RETRIES})")
+        raise AssertionError("unreachable")
 
     def retry(answer: str, template: str, problems: List[str]) -> List[Dict[str, str]]:
         # an answer cut off while thinking is empty: some providers (Mistral) refuse an empty assistant message
@@ -271,10 +467,9 @@ async def draft_team(agent: AgentConfig, app_cfg: AppConfig, attempts: int = ATT
 
     # Stage 1: six Pokémon from the legal list. `keep_picks` (an earlier draft's picks stage) skips it, for redoing
     # only the sets when the harness, not the model, spoiled them
-    version = app_cfg.ruleset.draft_prompts or 1
-    prompts = prompts_for(rules["id"], version)
-    base = [{"role": "system", "content": system_prompt(rules, version=version)},
-            {"role": "user", "content": prompts["pick"]}]
+    system = system_prompt(rules)
+    base = [{"role": "system", "content": system}, {"role": "user", "content": prompts["pick"]}]
+    record["picks"]["prompt_hash"] = _sha(system + prompts["pick"])
     picks: List[str] = []
     plan: Optional[str] = None
     last: List[Dict[str, str]] = []
@@ -284,37 +479,55 @@ async def draft_team(agent: AgentConfig, app_cfg: AppConfig, attempts: int = ATT
         plan = next((a.get("thought") for a in reversed(keep_picks["attempts"]) if a.get("thought")), None)
         log(f"  picks kept from the earlier draft: {', '.join(picks)}")
     for attempt in range(1, attempts + 1 if not keep_picks else 1):
-        completion, answer, reasoning = await ask(base + last, attempt, "<pokemon>")
-        picks, problems = check_picks(_tag(answer, "pokemon"), rules, completion.metrics.finish_reason == "length")
+        completion, answer, reasoning = await ask(base + last, attempt, "<pokemon>", record["picks"]["empty_retries"])
+        block = _tag(_THOUGHT.sub("", answer), "pokemon")
+        picks, problems = check_picks(block, rules, completion.metrics.finish_reason == "length")
         record["picks"]["attempts"].append(_attempt_record(attempt, completion, answer, reasoning,
-                                                           {"pokemon": picks, "problems": problems}))
+                                                           {"pokemon": picks, "problems": problems, "block": block is not None}))
         log(f"  picks {attempt}: " + (", ".join(picks) if not problems else f"{len(problems)} problem(s): {problems[0][:100]}"))
         plan = _tag(answer, "thought") or plan
         if not problems:
             record["picks"]["legal"] = True
             break
-        last = retry(answer, prompts["retry_pick"], problems)
-    if not record["picks"]["legal"]:  # keep the legal picks, fill the rest with middling Pokémon
-        stub = "\n\n".join(f"{p}\n- Protect" for p in picks) + "\n"
-        filled = repair_team(app_cfg, stub, seed=agent.name)
+        best = _least_broken(record["picks"]["attempts"], "block") or record["picks"]["attempts"][-1]
+        cut = [] if best is record["picks"]["attempts"][-1] else (
+            ["Your last answer was cut off at the token cap or empty; here is your best one so far."]
+            if completion.metrics.finish_reason == "length" or not answer.strip() else [])
+        last = retry(best["answer"], prompts["retry_pick"], cut + best["problems"])
+    if not record["picks"]["legal"]:  # the least broken picks, the rest filled with middling Pokémon
+        best = _least_broken(record["picks"]["attempts"], "block")
+        kept = best["pokemon"] if best else []
+        stub = "\n\n".join(f"{p}\n- Protect" for p in kept) + "\n"
+        filled = repair_team(app_cfg, stub, seed=f"{agent.name}:{draft_index}")
         picks = team_species(filled["team"])
         record["picks"]["repairs"] = [c for c in filled["changes"] if "replaced by" in c or "filled with" in c]
         log(f"  picks repaired: {', '.join(picks)}")
     record["picks"]["species"] = picks
 
-    # Stage 2: the sets, given each pick's legal abilities and moves, in a fresh conversation without the legal list
+    # Stage 2: the sets, given each pick's legal abilities, items and moves, in a fresh conversation without the list
+    options = species_options(app_cfg, picks)
+    shown = options_text(options, rules.get("held_items") if is_champions(rules["id"]) else None)
     intro = f"Step 1 is done. Your six Pokémon: {', '.join(picks)}." + (f" Your plan: {plan}" if plan else "")
-    base = [{"role": "system", "content": system_prompt(rules, with_species=False, version=version)},
-            {"role": "user", "content": intro + "\n\n" + prompts["build"].format(
-                options=options_text(species_options(app_cfg, picks)), items=", ".join(rules.get("items", [])))}]
+    natures = [n["name"] for n in rules.get("natures", [])]
+    system = system_prompt(rules, with_species=False)
+    user = intro + "\n\n" + prompts["build"].format(options=shown, items=", ".join(rules.get("items", [])),
+                                                    natures=", ".join(natures))
+    base = [{"role": "system", "content": system}, {"role": "user", "content": user}]
+    record["options_hash"] = _sha(shown)  # what the model was told it could use, as given
+    record["prompt_hash"] = _sha(system + user)
     last = []
     for attempt in range(1, attempts + 1):
-        completion, answer, reasoning = await ask(base + last, attempt, "<team>")
-        team = _tag(answer, "team")
-        if team is None:
+        completion, answer, reasoning = await ask(base + last, attempt, "<team>", record["empty_retries"])
+        raw, blocks = extract_team(answer)
+        extra: Dict[str, Any] = {"team": raw, "blocks": blocks}
+        if raw is None:
             problems = ["No <team>...</team> block found" + (" (the answer was cut off at the token budget)."
                                                              if completion.metrics.finish_reason == "length" else ".")]
         else:
+            team, done = normalise_team(raw, natures)
+            if done:
+                extra.update(team=team, raw_team=raw, normalised=True, normalisations=done)
+                record["normalised"] = True
             built = team_species(team)
             strays = [s for s in built if _id(s) not in {_id(p) for p in picks}]
             # Showdown accepts a team of fewer than six, so the six have to be checked here: Ling once closed
@@ -323,33 +536,61 @@ async def draft_team(agent: AgentConfig, app_cfg: AppConfig, attempts: int = ATT
             problems = ([f"{', '.join(strays)} {'is' if len(strays) == 1 else 'are'} not among the six Pokémon you "
                          f"picked ({', '.join(picks)})."] if strays else []) + \
                 ([f"Your <team> block has {len(built)} Pokémon; it needs all six you picked, inside one <team>...</team> "
-                  f"block. Missing: {', '.join(missing)}."] if missing else []) + validate_team(app_cfg, team + "\n")
-        record["attempts"].append(_attempt_record(attempt, completion, answer, reasoning, {"team": team, "problems": problems}))
+                  f"block. Missing: {', '.join(missing)}."] if missing else [])
+            showdown = validate_team(app_cfg, team + "\n")
+            extra["validator"] = showdown
+            # the diagnostics explain a team that failed; a legal last block passes, whatever came before it
+            problems += diagnose(team, blocks, done, showdown, rules, options) if (showdown or problems) else []
+        record["attempts"].append(_attempt_record(attempt, completion, answer, reasoning, {**extra, "problems": problems}))
         log(f"  sets {attempt}: " + ("legal team" if not problems else f"{len(problems)} problem(s): {problems[0][:100]}"))
         if not problems:
-            record.update(team=team, thought=_tag(answer, "thought"))
+            record.update(team=extra["team"], thought=_tag(answer, "thought"))
             break
-        last = retry(answer, prompts["retry_build"], problems)
-    if record["team"] is None:
-        last = next((a.get("team") for a in reversed(record["attempts"]) if a.get("team")), "")
-        fixed = repair_team(app_cfg, (last or "\n\n".join(f"{p}\n- Protect" for p in picks)) + "\n", seed=agent.name)
-        record.update(team=fixed["team"], repairs=fixed["changes"],
-                      thought=next((a.get("thought") for a in reversed(record["attempts"]) if a.get("thought")), None))
+        best = _least_broken(record["attempts"], "team") or record["attempts"][-1]
+        cut = [] if best is record["attempts"][-1] else (
+            ["Your last answer was cut off at the token cap or empty; here is your best team so far."]
+            if completion.metrics.finish_reason == "length" or not answer.strip() else [])
+        last = retry(best["answer"], prompts["retry_build"], cut + best["problems"])
+    if record["team"] is None:  # the least broken team, repaired
+        best = _least_broken(record["attempts"], "team")
+        fixed = repair_team(app_cfg, ((best or {}).get("team") or "\n\n".join(f"{p}\n- Protect" for p in picks)) + "\n",
+                            seed=f"{agent.name}:{draft_index}")
+        record.update(team=fixed["team"], repairs=fixed["changes"], repaired_pokemon=fixed["replaced"],
+                      repair_fixes=fixed["fixes"], still_illegal=fixed["problems"],
+                      thought=(best or {}).get("thought") or next(
+                          (a.get("thought") for a in reversed(record["attempts"]) if a.get("thought")), None))
         log(f"  sets repaired with {len(fixed['changes'])} change(s)" + (f"; still: {fixed['problems']}" if fixed["problems"] else ""))
-    record["repaired"] = not record["picks"]["legal"] or bool(record["repairs"])
-    record["legal"] = not record["repaired"]
+    finish(record)
     return record
 
 
+def finish(record: Dict[str, Any]) -> None:
+    """Whether a draft is played, from what its repair did: a draft with a Pokémon replaced (in its picks or its
+    sets) is not the model's own team and is neither played nor rated; one still illegal after repair is refused;
+    item-, move- and stat-level fixes are allowed and flagged."""
+    replaced = len(record["picks"].get("repairs") or []) + (record.get("repaired_pokemon") or 0)
+    record["repaired"] = not record["picks"]["legal"] or bool(record["repairs"])
+    record["legal"] = not record["repaired"]
+    record["replaced_pokemon"] = replaced
+    record["refused"] = bool(record.get("still_illegal"))
+    record["playable"] = replaced == 0 and not record["refused"]
+
+
+def playable_drafts(record: Dict[str, Any]) -> List[Dict[str, Any]]:
+    """A model's drafts that may be played, in order: every draft but those with a Pokémon replaced or still illegal
+    after repair (`playable` false; drafts made before c6 have no such flag and all count)."""
+    return [r for r in [record] + list(record.get("more") or []) if r.get("playable", True) and r.get("team")]
+
+
 def playable_team(record: Dict[str, Any], index: int = 0) -> Optional[str]:
-    """The team a model plays: its own legal team, or its repaired one. With several drafts (ruleset.drafts), the
-    `index`-th, taken in turn (index modulo the number of drafts)."""
-    records = [record] + list(record.get("more") or [])
-    return records[index % len(records)].get("team")
+    """The team a model plays: with several drafts, the `index`-th of its playable ones, taken in turn."""
+    drafts = playable_drafts(record)
+    return drafts[index % len(drafts)]["team"] if drafts else None
 
 
 def draft_count(record: Dict[str, Any]) -> int:
-    return 1 + len(record.get("more") or [])
+    """How many playable drafts a model has (fewer than ruleset.min_legal_drafts: "DNF (no legal team)")."""
+    return len(playable_drafts(record))
 
 
 def draft_cost(record: Dict[str, Any]) -> float:

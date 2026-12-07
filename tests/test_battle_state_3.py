@@ -46,19 +46,39 @@ def test_an_evasion_or_accuracy_boost_is_named_not_a_crash():
     assert "Atk +2" in line and "Evasion -1" in line and "Accuracy +1" in line
 
 
-def test_against_a_control_bot_the_model_is_told_it_plays_a_copy_of_its_team():
-    from rotomarena.agents.factory import create_players
-    from rotomarena.config import AgentConfig, AppConfig
-
+def test_a_mirror_game_tells_the_player_whose_draft_both_sides_hold_and_shows_all_six():
     battle = MockBattle()
     battle._replay_data = []
     battle.player_role = "p1"
     battle.teampreview_opponent_team = []
-    state = format_battle_state(battle, None, None, 3, {}, mirror_of="PokéChamp")
-    assert "Your opponent is PokéChamp" in state and "exact copy of your team" in state
-    assert "exact copy" not in format_battle_state(battle, None, None, 3, {})  # against another model: nothing
-    agents = {"bot": AgentConfig(name="bot", type="random", role="control", display_name="Chimps"),
-              "llm": AgentConfig(name="llm", type="heuristic")}
-    app = AppConfig(agents=agents)
-    a, b = create_players(agents["llm"], agents["bot"], app)
-    assert a.mirror_of == "Chimps" and b.mirror_of is None
+    bot = format_battle_state(battle, None, 3, 3, {}, mirror={"opponent": "bot", "draft": "yours"})
+    assert "Your opponent is a scripted bot, not a language model" in bot and "your own draft" in bot
+    assert "brings its own choice of 3" in bot and "The six both sides hold (as built):" in bot
+    model = format_battle_state(battle, None, 3, 3, {}, mirror={"opponent": "model", "draft": "theirs"})
+    assert "another player holding the same six Pokémon as you, your opponent's draft" in model
+    import re
+    assert not re.search(r"\bbot\b", model.split("OPPONENT'S TEAM AT TEAM PREVIEW:")[1].split("BATTLE LOG")[0])
+    plain = format_battle_state(battle, None, 3, 3, {})
+    assert "same six" not in plain and "both sides hold" not in plain  # an own-team game: nothing
+
+
+def test_the_runner_marks_a_game_as_a_mirror_only_when_it_is_one():
+    import asyncio
+    from types import SimpleNamespace
+    from rotomarena.matchmaker.runner import MatchRunner
+
+    runner = MatchRunner()
+
+    async def fake_battle(challenger, opponent, teams, game, match_kind=None):
+        return None
+
+    runner.run_single_battle = fake_battle
+    team = SimpleNamespace(name="t", draft_owner="llm", to_showdown_packed=lambda: "t")
+    llm = SimpleNamespace(agent_name="L", identity=SimpleNamespace(config_id="llm", agent_type="direct_llm"),
+                          update_team=lambda t: None, mirror=None)
+    bot = SimpleNamespace(agent_name="B", identity=SimpleNamespace(config_id="bot", agent_type="random"),
+                          update_team=lambda t: None, mirror=None)
+    asyncio.run(runner.run_game(llm, bot, team, team, 0, own_teams=True, match_kind="mirror"))
+    assert llm.mirror == {"opponent": "bot", "draft": "yours"} and bot.mirror == {"opponent": "model", "draft": "theirs"}
+    asyncio.run(runner.run_game(llm, bot, team, team, 0, own_teams=True, match_kind="own_team"))
+    assert llm.mirror is None and bot.mirror is None

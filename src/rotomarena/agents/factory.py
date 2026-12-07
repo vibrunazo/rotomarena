@@ -208,7 +208,8 @@ def llm_client_for(agent_cfg: AgentConfig, app_config: AppConfig) -> LLMClient:
     if agent_cfg.batch.get(app_config.ruleset.version):
         from rotomarena.llm.batch import shared_queue
 
-        client.batch = shared_queue(providers[agent_cfg.provider or "openrouter"].get_api_key())
+        client.batch = shared_queue(providers[agent_cfg.provider or "openrouter"].get_api_key(),
+                                    app_config.telemetry.output_dir)
     from rotomarena.llm import relay
 
     if agent_cfg.name in relay.relayed:  # `ladder relay`: a person answers through the model's chat app
@@ -322,9 +323,5 @@ def create_players(
     same = name_a.lower() == name_b.lower()
     a = create_agent_instance(cfg_a, app_config, player_tag="1" if same else None, lane=lane)
     b = create_agent_instance(cfg_b, app_config, player_tag="2" if same else None, lane=lane if lane_b is None else lane_b)
-    # a control bot plays a copy of its opponent's team (ladder.set_teams): the opponent is told (battle state 3)
-    if cfg_b.role == "control":
-        a.mirror_of = cfg_b.display_name or cfg_b.name
-    if cfg_a.role == "control":
-        b.mirror_of = cfg_a.display_name or cfg_a.name
+    # whether a game is a mirror, and whose draft both sides hold, is set for each game by the runner (run_game)
     return a, b

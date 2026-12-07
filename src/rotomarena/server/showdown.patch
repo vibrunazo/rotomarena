@@ -1,0 +1,44 @@
+diff --git a/lib/process-manager.ts b/lib/process-manager.ts
+index c21cba5..181c351 100644
+--- a/lib/process-manager.ts
++++ b/lib/process-manager.ts
+@@ -114,7 +114,7 @@ export class QueryProcessWrapper<T, U> implements ProcessWrapper {
+ 	file: string;
+ 
+ 	constructor(file: string, messageCallback?: (message: string) => any) {
+-		this.process = child_process.fork(file, [], { cwd: FS.ROOT_PATH });
++		this.process = child_process.fork(file, [], { cwd: FS.ROOT_PATH, windowsHide: true });
+ 		this.taskId = 0;
+ 		this.file = file;
+ 		this.pendingTasks = new Map();
+@@ -233,7 +233,7 @@ export class StreamProcessWrapper implements ProcessWrapper {
+ 	messageCallback?: (message: string) => any;
+ 
+ 	constructor(file: string, messageCallback?: (message: string) => any) {
+-		this.process = child_process.fork(file, [], { cwd: FS.ROOT_PATH });
++		this.process = child_process.fork(file, [], { cwd: FS.ROOT_PATH, windowsHide: true });
+ 		this.messageCallback = messageCallback;
+ 
+ 		this.process.on('message', (message: string) => {
+@@ -371,7 +371,7 @@ export class RawProcessWrapper implements ProcessWrapper, StreamWorker {
+ 			this.process = cluster.fork(env);
+ 			this.workerid = this.process.id;
+ 		} else {
+-			this.process = child_process.fork(file, [], { cwd: FS.ROOT_PATH, env }) as any;
++			this.process = child_process.fork(file, [], { cwd: FS.ROOT_PATH, env, windowsHide: true }) as any;
+ 		}
+ 
+ 		this.process.on('message', (message: string) => {
+diff --git a/server/users.ts b/server/users.ts
+index 45bbb1e..39ce6ef 100644
+--- a/server/users.ts
++++ b/server/users.ts
+@@ -641,7 +641,7 @@ export class User extends Chat.MessageContext {
+ 				this.send(`|nametaken|${name}|You need an authentication token to log in as a trusted user.`);
+ 				return null;
+ 			}
+-			return '1';
++			return '4';
+ 		}
+ 
+ 		if (!token || token.startsWith(';')) {

@@ -22,7 +22,7 @@ An older **Rotom Gen9 Bench** (Gen 9 OU) is archived on the site.
   move's tooltip, the opponent's possible stats, no damage calculator) and its own notes from its last three turns,
   then answers with a short thought and one legal action. Hidden thinking is capped at a 4,096-token budget inside an
   8,192-token turn. An answer that is cut off, unparseable or illegal gets one retry, told what was wrong; after
-  that the default move plays and the turn is counted as a hallucination.
+  that the default move plays and the turn is counted as a fallback (the model's error or the infrastructure's).
 - **Ratings.** A Bradley-Terry fit on the Elo scale, anchored to GPT-OSS 20B at 1500, with bootstrap 95% intervals.
   Games where a side played the default move on most of its turns are void. The site also shows cost per game
   (OpenRouter's billed cost), tokens per turn and a rating-versus-cost chart.
@@ -62,6 +62,7 @@ uv run rotomarena teams draft <config id>        # a model drafts its teams (dat
 uv run rotomarena ladder round-robin              # every model plays every other one; resumable
 uv run rotomarena ladder status                   # ratings of the version being played
 uv run rotomarena export-site --out site/src/data # JSON for the website
+uv run python scripts/verify_audit.py             # recounts and refits everything from the published JSON alone
 ```
 
 `config.yaml` holds everything that decides a game: `rulesets:` (every playable version), `play:` (the one commands
@@ -79,6 +80,9 @@ terminal you might close.
 **Local models.** `provider: "local"` entries talk to an OpenAI-compatible llama.cpp server on the entry's `port`. Our
 setup starts and stops those servers through a personal tool (`local_llm.gen` in `config.yaml`) that isn't public;
 set `local_llm.manage: false` and start a `llama-server` on each port yourself instead.
+`data/local_models.json` (written by `scripts/local_model_manifest.py`) lists each local model's Hugging Face repo, file,
+pinned llama.cpp release and the exact server flags we used; `scripts/serve_local_llamacpp.ps1 -ConfigId <id>
+-LlamaServer <path>` starts one the same way.
 
 ## The website
 
@@ -86,7 +90,12 @@ set `local_llm.manage: false` and start a `llama-server` on each port yourself i
 
 ```bash
 cd site && pnpm install && pnpm run build   # large data: NODE_OPTIONS=--max-old-space-size=6144
+pnpm run check:data                          # every exported key survives the site's schemas
 ```
+
+Every game played is exported, rated, void or excluded, with its reason in `outcomes.json`; hidden reasoning traces
+are in `reasoning/<match id>.json`, beside the match files. Each leaderboard rates one benchmark under its own rules;
+nothing pools them. `/methods/` on the site is each version's benchmark card, generated from its stored rules.
 
 ## Laya RotomArena
 

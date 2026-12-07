@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import re
 from pathlib import Path
 from typing import Any, Dict, List, Optional
@@ -50,6 +51,9 @@ class Team(BaseModel):
     name: str = "Custom Team"
     members: List[PokemonMember] = Field(default_factory=list)
     raw_text: str = ""
+    # A drafted team: the config id that drafted it and which of its drafts it is (1-based); None for preset teams
+    draft_owner: Optional[str] = None
+    draft_index: Optional[int] = None
 
     @property
     def is_valid(self) -> bool:
@@ -150,6 +154,14 @@ class Team(BaseModel):
         return "]".join(packed_mons)
 
 
+def team_hash(team: Optional[Team]) -> Optional[str]:
+    """A stable id of a team as Showdown receives it (sha256 of its packed form), so the games a team played can be
+    found and checked against its draft; None for a dealt (random-format) team."""
+    if team is None:
+        return None
+    return hashlib.sha256(team.to_showdown_packed().encode("utf-8")).hexdigest()
+
+
 def parse_smogon_team(text: str, name: str = "Custom Team") -> Team:
     """Parse a Smogon text export into a Team object."""
     cleaned = text.replace("\r\n", "\n").strip()
@@ -220,7 +232,7 @@ def parse_smogon_team(text: str, name: str = "Custom Team") -> Team:
                     level = int(line.replace("Level:", "").strip())
                 except ValueError:
                     level = 100
-            elif line.endswith("Nature") or "Nature" in line:
+            elif re.fullmatch(r"\s*\w+ Nature\s*", line):  # Showdown reads "Jolly Nature" only ("Nature: Jolly" is no nature)
                 nature = line.split()[0].strip()
             elif line.startswith("EVs:"):
                 ev_str = line.replace("EVs:", "").strip()
