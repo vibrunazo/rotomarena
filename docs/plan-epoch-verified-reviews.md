@@ -611,3 +611,9 @@ past the budget and still finishes.
 the budget"; with the line at 1.5× this session suggests "Thinks far past the budget: N% of battle answers used
 6,144 or more thinking tokens", with "asked: 4,096-token budget" or "asked: medium effort" in the details, which
 answers Sol's point without its wording. The label is site copy and is not frozen.
+
+**The marker (2026-12-07).** The implementing session drew the tag as ∞ in the rating cell. Gemini 4 Neon, asked
+for suggestions at the user's request, preferred Ψ or 💭 (∞ reads as "unlimited"), the label "Extended thinking"
+(also the name of an Anthropic feature, so not taken), and moving the marker off the rating so it doesn't read as
+an asterisk on the score. Asked which marker should sit beside the model name, the user answered: "∞ is good".
+So: ∞, beside the model name, with this session's label, which the user did not change.
