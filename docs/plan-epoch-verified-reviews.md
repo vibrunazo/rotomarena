@@ -533,3 +533,81 @@ the three bridges, which models are credit-funded, the decision-model draft samp
 "Not run (cost)" up front, whether to keep Showdown's two local changes, the submit page's sentence that a maker
 cannot have a result withdrawn, the local context size (needs a local game), the paid scratch measurement, and
 the launch switches (`play:`, the `benchmarks:` entry, archiving `c5`).
+
+## 4. The thinking tag (2026-12-07)
+
+**State: taken on 2026-12-07.** Not a review round: one design question, put to four parties at the user's
+request, then checked by the plan's Antigravity session. The answers are in `tmp/tag-consensus/` (not committed).
+
+**The question.** The user asked whether, instead of any hand-made list of models the budget doesn't work for,
+an automatic test could tag them, and thought a line at 1.25× the budget "probably too low". No review in rounds
+one or two proposed a tag: on budget overruns they offered the gate (2.9, call a) or published numbers.
+
+**Who answered.** This session (Fable); a Claude Opus agent; GPT-6.2 Sol through Hermes ($0.25 over three
+runs); Antigravity conversation `ea1b9ab9`, which belongs to another project and answered from the brief and the
+data alone; and afterwards the plan's own Antigravity session `b8b7d665`, on the signed text. Round one was blind
+(no position, no number and not the user's lean in the brief); round two shared all four answers, the user's lean
+and new bounds; a closing round put one rule text for signature.
+
+**What the data showed first** (this session's tally on `c5`'s rated games, **C**):
+
+- No model's median first-attempt thinking is above the budget, so a median rule tags nobody at any line. The
+  test has to be a share of attempts over a line.
+- Grok 4.7 has six single attempts with 8,798 to 16,441 reasoning tokens and finish reason `stop` (a seventh, 11,404, is in a game played under the
+  earlier medium-effort request): its upstream
+  does not count thinking toward the 8,192 cap. The plan's "the cap is the one limit every provider enforces" was
+  wrong.
+- `c5` stored the sum of a turn's two attempts, so per-attempt shares on `c5` are bounds. `runs/` narrows the
+  lower bound: a first attempt cut off at the cap wrote 8,192 tokens, so its reasoning was at least 8,192 minus
+  the visible text of both attempts together. That proves 29 of MiniMax M3's 31 cut-off first attempts were at
+  6,144 or more, and only 3 of Ling 3.1 Flash's 33 (its visible text is long).
+
+| Model (`c5`) | Attempts | At 5,120+ (1.25×), bounds | At 6,144+ (1.5×), bounds from the sums | At 6,144+, with the cut-off attempts |
+|---|---|---|---|---|
+| Ling 3.1 Flash | 117 | 18% to 48% | 4% to 34% | 7% to 34% |
+| MiniMax M3 | 160 | 21% to 42% | 12% to 33% | 24% to 33% |
+| Grok 4.7 | 72 | 19% to 21% | 14% to 15% | 14% to 15% |
+| DeepSeek V4 Pro | 99 | 6% to 10% | 3% to 6% | 6% |
+| DeepSeek V4.1 Flash | 636 | 5% to 8% | 2% to 5% | not narrowed |
+| Solar Pro 4, Qwen 3.8 Flash, Nemotron 3.5 (held at the budget) | 546 to 1,073 | 0% to 1% | 0% to 1% | not narrowed |
+
+**Where the four ended.**
+
+| Point | Outcome | Who |
+|---|---|---|
+| Is the tag worth having | Yes, as a description fixed before game one; it feeds no rating, admission, withdrawal or schedule | All four, round one |
+| Unit | Attempts, each with its own tokens, never summed | Fable, Opus, Antigravity; Sol held "decisions with any attempt over the line" and gave attempts as second choice |
+| Line and share | 1.25× at 15% signed by all four (Opus as its second choice). 1.5× at 10% acceptable to Opus (first choice), Antigravity and Fable; refused by Sol ("misses repeated material overshoots below 6,144") | Closing round |
+| Minimum sample | 100 attempts (Sol and Antigravity had 60) | Signed |
+| Missing counts | Sol's bounds rule | Signed |
+| Above the cap | Its own fact, any occurrence, no second badge | Signed |
+| Refit without tagged models | One, preregistered, labelled exploratory, off the boards | Signed; Sol's label |
+| Wording | Sol asked for "Frequent thinking above reference", so effort-sent models aren't said to have had a budget | Sol's one change |
+
+The plan's Antigravity session signed with one change, taken: **battle attempts only**, since draft attempts run
+under a 16,384 cap and would trip the above-the-cap note. It also asked that "not reported" be checked before the
+sample, and found no conflict with the consensus of 6 December.
+
+**The user's answer.** "Let's go with tagging models whose 20% of answers go over 1.5x". This pair was not put
+to the parties: the line is Opus's and the share is higher than anyone proposed. On `c5` it tags MiniMax M3 (at
+least 24%) and not Grok 4.7 (14% to 15%, measured), which carries the above-the-cap note instead; Ling 3.1 Flash
+can't be placed (7% to 34%). So the two rules put to the parties tagged the same three `c5` models, and this one
+tags one for certain: mostly the model whose first attempts are cut off at the cap, not the one that thinks
+past the budget and still finishes.
+
+**Where it went in the document**
+
+| What | Where |
+|---|---|
+| The rule: 20% of rated, non-forced battle attempts at 6,144+ reasoning tokens, from 100 attempts; missing counts; running figure; the above-the-cap note; what it feeds | WS 2.3 item 1, a new point after "No gate on realised thinking" |
+| The cap sentence corrected for Grok 4.7 | WS 2.3 item 1 |
+| Each attempt's own token counts | WS 2.1, "Per-attempt record" |
+| The four numbers (6,144, 20%, 100, 8,192) in the frozen scoring settings | WS 2.1, `current_rules()` |
+| The tag's test, counts and coverage on `/methods` | WS 1.2, the `/methods` list |
+| The exploratory refit | WS 1.2, `scripts/verify_audit.py` |
+| One line in the summary of decisions | §1, "Thinking" |
+
+**Settled by this session while folding, for the user to confirm:** the label. The signed text said "Thinks past
+the budget"; with the line at 1.5× this session suggests "Thinks far past the budget: N% of battle answers used
+6,144 or more thinking tokens", with "asked: 4,096-token budget" or "asked: medium effort" in the details, which
+answers Sol's point without its wording. The label is site copy and is not frozen.
