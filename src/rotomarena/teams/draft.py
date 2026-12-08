@@ -430,7 +430,7 @@ async def draft_team(agent: AgentConfig, app_cfg: AppConfig, attempts: int = ATT
     is retried at the same settings; an empty one that ended normally is asked again up to EMPTY_RETRIES times
     without using an attempt (each recorded). `draft_index` (1-based) seeds the repair's fallback choices."""
     rules = format_rules(app_cfg)
-    client = llm_client_for(agent, app_cfg)
+    client = llm_client_for(agent, app_cfg, drafting=True)  # never batched: its steps follow one another
     commit = _git_commit()
     record: Dict[str, Any] = {
         "config_id": agent.name, "model": client.default_model, "provider": client.provider_name,

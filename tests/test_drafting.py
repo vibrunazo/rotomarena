@@ -113,7 +113,7 @@ class Model:
 def _draft(monkeypatch, replies, validate):
     model = Model(replies)
     monkeypatch.setattr(draft, "format_rules", lambda cfg, fmt=None: RULES)
-    monkeypatch.setattr(draft, "llm_client_for", lambda agent, cfg: model)
+    monkeypatch.setattr(draft, "llm_client_for", lambda agent, cfg, drafting=False: model)
     monkeypatch.setattr(draft, "species_options", lambda cfg, names, fmt=None: {n: {"name": n, "types": ["Normal"],
         "abilities": ["Pressure"], "moves": ["Protect"], "items": ["Leftovers"], "megas": []} for n in names})
     monkeypatch.setattr(draft, "validate_team", lambda cfg, text, fmt=None: validate(text))

@@ -597,6 +597,17 @@ tokens; without it they went to four upstreams and read 0 to 64. Adopted: every 
 game carries one session id (each draft its own; batched requests none), recorded as used in each model's frozen
 request and stated on `/methods`. Estimated saving $1 to $2 (**R**), from `c5`'s per-upstream cached shares.
 
+**Found by dumping what the freeze would store (2026-12-08), each fixed before it.** Three roster models
+(GPT-6.2 Sol, Gemini 4 Hydrogen, Gemini 4 Neon) had no stored settings because their registry entries were
+inactive; the freeze now refuses a roster model that is inactive or has none. `c6` had no provider pin for the
+Claude models, so "credit-funded" was only a label: the three are now routed to Anthropic alone, and the freeze
+refuses a credit-funded model that isn't pinned to its funder. The Sols' drafts would have been batched; batching
+is now battles only, and each model's stored draft request says so. Not carried into `c6`: the allow-list of
+hosts that earlier versions gave DeepSeek V4.1 Flash to keep it inside the thinking budget, since `c6` has one
+thinking rule and no per-model exception; the thinking tag reports what that costs it. A second rehearsal on the
+changed code drafted and played its first waves cleanly, with a real OpenRouter model carrying the session id
+(**R**).
+
 ## 4. The thinking tag (2026-12-07)
 
 **State: taken on 2026-12-07.** Not a review round: one design question, put to four parties at the user's

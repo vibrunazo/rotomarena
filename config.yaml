@@ -173,6 +173,13 @@ rulesets:
     thinking_budget: 4096
     max_output_tokens: 8192
     draft_max_output_tokens: 16384
+    # 8 Dec: the credit-funded models are served only through our own Anthropic key (OpenRouter BYOK): any other host
+    # (Bedrock, Vertex) would bill OpenRouter credits, inside the cap. Haiku too (c5 pinned only Sonnet and Opus; all
+    # 1,108 of Haiku's c5 turns were Anthropic's anyway). freeze_problems refuses a credit-funded model not pinned so
+    provider_routing:
+      claude_haiku_5_5: ["Anthropic"]
+      claude_sonnet_5_5: ["Anthropic"]
+      claude_opus_5_5: ["Anthropic"]
     # 7 Dec, paid scratch test (tmp/c6-paid/report.md): by API style. Gemini's upstreams take an effort
     # (reasoning_effort), Gemma's only a token budget, so Gemma gets the budget like other open weights. Drafts stay
     # medium for effort models: the test plan's "roughly doubles" trigger fired for Hydrogen (1,204 battle, 3,140 draft

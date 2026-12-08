@@ -369,3 +369,25 @@ def test_every_roster_model_is_frozen_and_nothing_else_but_the_bots(tmp_path):
     assert any("not in the registry: ghost" in p for p in freeze_problems(cfg))
     cfg.agents["ghost"] = AgentConfig(name="ghost", type="heuristic")  # not a model: nothing to freeze
     assert any("no per-model settings to freeze: ghost" in p for p in freeze_problems(cfg))
+
+
+def test_a_credit_funded_model_must_be_pinned_to_its_funder(tmp_path):
+    from rotomarena.rulesets import freeze_problems, per_model_settings
+    cfg = frozen_cfg(tmp_path)
+    cfg.ruleset.schedule = cfg.ruleset.schedule.model_copy(update={"credit_funded": {"m": "Anthropic"}})
+    assert any("not pinned to its funder" in p for p in freeze_problems(cfg))
+    cfg.ruleset.provider_routing = {"m": ["Anthropic"]}
+    assert not any("pinned" in p for p in freeze_problems(cfg))
+    assert per_model_settings(cfg)["m"]["provider_routing"] == ["Anthropic"]
+
+
+def test_a_batched_model_drafts_directly_and_its_frozen_draft_request_says_so(tmp_path):
+    from rotomarena.agents.factory import llm_client_for
+    from rotomarena.rulesets import per_model_settings
+    cfg = frozen_cfg(tmp_path)
+    cfg.agents["m"] = cfg.agents["m"].model_copy(update={"model": "openai/m", "batch": {"c6x": True}})
+    assert llm_client_for(cfg.agents["m"], cfg).batch is not None  # battles: batched
+    assert llm_client_for(cfg.agents["m"], cfg, drafting=True).batch is None  # drafts: each step answered directly
+    entry = per_model_settings(cfg)["m"]
+    assert entry["battle_request"]["batch"] and entry["battle_request"]["session_id"] is None
+    assert entry["draft_request"]["batch"] is False and entry["draft_request"]["session_id"] == "per draft"

@@ -150,7 +150,7 @@ def test_draft_picks_six_then_builds_their_sets(monkeypatch):
 
     client = SimpleNamespace(default_model="m", provider_name="openrouter", generate_completion=complete)
     monkeypatch.setattr(draft, "format_rules", lambda app_cfg: RULES)
-    monkeypatch.setattr(draft, "llm_client_for", lambda agent, app_cfg: client)
+    monkeypatch.setattr(draft, "llm_client_for", lambda agent, app_cfg, drafting=False: client)
     monkeypatch.setattr(draft, "species_options", lambda app_cfg, names: {n: {"name": n, "types": ["Normal"],
                         "abilities": ["Pressure"], "moves": ["Protect"]} for n in names})
     monkeypatch.setattr(draft, "validate_team", lambda app_cfg, text: [])

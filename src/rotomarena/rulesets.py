@@ -102,8 +102,6 @@ def per_model_settings(app_cfg: AppConfig) -> Dict[str, Dict[str, Any]]:
             entry["thinking_exception"] = rules.thinking_exceptions[cid]
         if cid in rules.provider_routing:
             entry["provider_routing"] = rules.provider_routing[cid]
-        if agent.batch.get(rules.version):
-            entry["batch"] = True
         if agent.provider == "local" and agent.port:
             entry["local_server"] = {**local_servers.serve_settings(app_cfg, agent),
                                      **local_servers.server_build(app_cfg, agent)}
@@ -116,13 +114,15 @@ def per_model_settings(app_cfg: AppConfig) -> Dict[str, Dict[str, Any]]:
             client = LLMClient.from_provider_name(agent.provider or "openrouter", providers=app_cfg.providers,
                                                   model_override=agent.model)
             sent = client.thinking_fields(reasoning or "off", budget)
-            # whether its requests carry a session_id (one upstream per game, or per draft), not the id itself
-            sticky = client.sticky_routing(batched=bool(agent.batch.get(rules.version)))
+            # batched or not, and whether its requests carry a session_id (one upstream per game, or per draft; not
+            # the id itself). Batching is for battles only: drafts go direct (llm_client_for, drafting)
+            batched = bool(agent.batch.get(rules.version))
             entry["battle_request"] = {"thinking": sent, "max_tokens": rules.max_output_tokens,
-                                       "temperature": agent.temperature,
-                                       "session_id": "per game and player" if sticky else None}
+                                       "temperature": agent.temperature, "batch": batched,
+                                       "session_id": "per game and player" if client.sticky_routing(batched) else None}
             entry["draft_request"] = {"thinking": sent, "max_tokens": rules.draft_max_output_tokens or rules.max_output_tokens,
-                                      "temperature": agent.temperature, "session_id": "per draft" if sticky else None}
+                                      "temperature": agent.temperature, "batch": False,
+                                      "session_id": "per draft" if client.sticky_routing(False) else None}
         out[cid] = entry
     return out
 
@@ -155,6 +155,12 @@ def freeze_problems(app_cfg: AppConfig) -> List[str]:
         slow = [b for b in schedule.bridges or [] if b in app_cfg.agents and app_cfg.agents[b].batch.get(rules.version)]
         if slow:
             problems.append(f"a batched bridge ({', '.join(slow)}): bridges play unbatched")
+        # a model on someone's API credits is served only by that provider (OpenRouter BYOK): any other host would
+        # bill OpenRouter credits, inside the cap, while the version says it is outside
+        unpinned = [k for k, funder in (schedule.credit_funded or {}).items()
+                    if (rules.provider_routing or {}).get(k) != [funder]]
+        if unpinned:
+            problems.append(f"credit-funded but not pinned to its funder in provider_routing: {', '.join(unpinned)}")
         # every roster model is in the registry, active (or the run would leave it out) and has its frozen settings
         unknown = [k for k in schedule.roster or [] if k not in app_cfg.agents]
         if unknown:

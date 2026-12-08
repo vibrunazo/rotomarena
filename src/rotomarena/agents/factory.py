@@ -195,8 +195,10 @@ def format_bot_display_name(
     return base[:18].strip()
 
 
-def llm_client_for(agent_cfg: AgentConfig, app_config: AppConfig) -> LLMClient:
-    """The LLM client a registry entry plays (or drafts) with; local models point at their own server's port."""
+def llm_client_for(agent_cfg: AgentConfig, app_config: AppConfig, drafting: bool = False) -> LLMClient:
+    """The LLM client a registry entry plays (or drafts) with; local models point at their own server's port. A
+    batched model plays its battles batched but drafts directly (`drafting`): drafts are made one step after another,
+    and each step would wait on a batch (minutes to hours)."""
     providers = app_config.providers
     if agent_cfg.port:
         local = providers.get(agent_cfg.provider or "openrouter")
@@ -209,7 +211,7 @@ def llm_client_for(agent_cfg: AgentConfig, app_config: AppConfig) -> LLMClient:
         from rotomarena import local_servers
 
         client.context_tokens = local_servers.serve_settings(app_config, agent_cfg)["ctx"]
-    if agent_cfg.batch.get(app_config.ruleset.version):
+    if agent_cfg.batch.get(app_config.ruleset.version) and not drafting:
         from rotomarena.llm.batch import shared_queue
 
         client.batch = shared_queue(providers[agent_cfg.provider or "openrouter"].get_api_key(),
