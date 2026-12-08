@@ -11,7 +11,7 @@ from poke_env.battle import Battle
 from poke_env.player import BattleOrder
 
 from rotomarena.agents.base import BaseBenchmarkPlayer
-from rotomarena.llm.client import LLMClient, ProviderLimitError, to_id
+from rotomarena.llm.client import ContextExceeded, LLMClient, ProviderLimitError, to_id
 from rotomarena.llm.prompts import format_battle_state, format_team_preview, system_prompt_for, user_template_for
 from rotomarena.llm.schemas import ActionDecision
 
@@ -60,7 +60,12 @@ class DirectLLMPlayer(BaseBenchmarkPlayer):
         # Set when the provider stops answering (credits, quota, sustained rate limit); the ladder stops on it.
         self.provider_limit: Optional[ProviderLimitError] = None
 
-    async def _ask(self, battle_state_str: str, retry: Optional[Tuple[str, str]] = None) -> ActionDecision:
+    def session(self, battle: Battle) -> str:
+        """This player's session in this game: every request of it goes to one upstream (LLMClient.sticky_routing)."""
+        return f"{battle.battle_tag}:{self.username}"
+
+    async def _ask(self, battle_state_str: str, retry: Optional[Tuple[str, str]] = None,
+                   session: Optional[str] = None) -> ActionDecision:
         """One decision from the model. After a provider limit, the rest of the game skips the API: every later
         turn would fail the same way, only slower."""
         if self.provider_limit:
@@ -76,13 +81,15 @@ class DirectLLMPlayer(BaseBenchmarkPlayer):
                 system_prompt=system_prompt_for(self.format, self.pick, self.answer_attempts, self.battle_state),
                 retry=retry,
                 user_template=user_template_for(self.battle_state),
+                session_id=session,
             )
         except ProviderLimitError as e:
             self.provider_limit = e
             raise
 
     async def _decide(self, state: str, play: Callable[[ActionDecision], Tuple[Optional[str], str, object]],
-                      retry_prompt: str = RETRY_PROMPT, tries: Optional[List[Dict[str, Any]]] = None):
+                      retry_prompt: str = RETRY_PROMPT, tries: Optional[List[Dict[str, Any]]] = None,
+                      session: Optional[str] = None):
         """Asks up to answer_attempts times. `play(decision)` -> (problem or None, decision source, result).
         Returns (decision, result, source, problem, metrics of every try, tries, first_try). Each try's own record is
         appended to `tries` as it comes back, so a later try that fails with an API error leaves the earlier ones.
@@ -90,9 +97,14 @@ class DirectLLMPlayer(BaseBenchmarkPlayer):
         decision, metrics, retry, first_try = None, None, None, ""
         tries = tries if tries is not None else []
         for attempt in range(1, self.answer_attempts + 1):
-            decision = await self._ask(state, retry)
+            decision = await self._ask(state, retry, session)
             if decision.metrics:
                 metrics = decision.metrics if metrics is None else metrics.add(decision.metrics)
+            if decision.metrics and decision.metrics.finish_reason == "context":  # cut by the server, not the model
+                tries.append({**decision.metrics.model_dump(), "problem": "cut at the end of the server's context"})
+                raise ContextExceeded(f"the answer was cut at the end of the server's context "
+                                      f"({decision.metrics.prompt_tokens} prompt + {decision.metrics.completion_tokens} "
+                                      "written)")
             problem, source, result = play(decision)
             if problem is not None and decision.metrics and decision.metrics.finish_reason == "length":
                 source = "length"
@@ -135,14 +147,16 @@ class DirectLLMPlayer(BaseBenchmarkPlayer):
                                     self.notes.get(battle.battle_tag), self.notes_shown, self.mirror)
         tries: List[Dict[str, Any]] = []
         try:
-            decision, order, source, problem, metrics, attempts, first_try = await self._decide(state, play, tries=tries)
+            decision, order, source, problem, metrics, attempts, first_try = await self._decide(
+                state, play, tries=tries, session=self.session(battle))
         except Exception as e:
             fallback_order = self.choose_default_order(battle)
+            context = isinstance(e, ContextExceeded)
             self.record_turn_telemetry(
                 battle=battle,
                 chosen_order=fallback_order,
-                reasoning=f"[API ERROR] {e}. Default move played.",
-                decision_source="api_error",
+                reasoning=f"[{'CONTEXT' if context else 'API ERROR'}] {e}. Default move played.",
+                decision_source="context" if context else "api_error",
                 attempt_metrics=tries,
             )
             return fallback_order
@@ -211,7 +225,8 @@ class DirectLLMPlayer(BaseBenchmarkPlayer):
             decision, match, source, problem, metrics, attempts, first_try = await asyncio.wait_for(
                 self._decide(format_team_preview(battle, state=self.battle_state, mirror=self.mirror), play,
                              "Your answer could not be used: {problem}. Answer again: a short <thought>, then "
-                             "<decision>LEAD: one species from YOUR TEAM</decision>.", tries=tries),
+                             "<decision>LEAD: one species from YOUR TEAM</decision>.", tries=tries,
+                             session=self.session(battle)),
                 timeout=self.turn_timeout)
             self.remember(battle, decision)
             retried.update(attempts=attempts, first_try=first_try, answer=(decision.raw_response or "")[-MAX_ANSWER:])
@@ -221,6 +236,8 @@ class DirectLLMPlayer(BaseBenchmarkPlayer):
                 lead = match
         except asyncio.TimeoutError:
             source, note = "timeout", f"[TIMEOUT] No lead chosen within {self.turn_timeout:.0f}s."
+        except ContextExceeded as e:
+            source, note = "context", f"[CONTEXT] {e}."
         except Exception as e:
             source, note = "api_error", f"[API ERROR] {e}."
 
@@ -268,7 +285,7 @@ class DirectLLMPlayer(BaseBenchmarkPlayer):
                 self._decide(format_team_preview(battle, self.pick, self.battle_state, self.mirror), play,
                              "Your answer could not be used: {problem}. Answer again: a short <thought>, then "
                              f"<decision>BRING: {self.pick} different species from YOUR TEAM, comma-separated, the "
-                             "leader first</decision>.", tries=tries),
+                             "leader first</decision>.", tries=tries, session=self.session(battle)),
                 timeout=self.turn_timeout)
             self.remember(battle, decision)
             retried.update(attempts=attempts, first_try=first_try, answer=(decision.raw_response or "")[-MAX_ANSWER:])
@@ -278,6 +295,8 @@ class DirectLLMPlayer(BaseBenchmarkPlayer):
                 note = f"[INVALID] {problem}."
         except asyncio.TimeoutError:
             source, note = "timeout", f"[TIMEOUT] No team chosen within {self.turn_timeout:.0f}s."
+        except ContextExceeded as e:
+            source, note = "context", f"[CONTEXT] {e}."
         except Exception as e:
             source, note = "api_error", f"[API ERROR] {e}."
         message = self.bring_order(battle, chosen or [])

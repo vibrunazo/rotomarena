@@ -22,7 +22,10 @@ export const headToHeadFor = (board: string): H2H[] => (headToHeadJson as Record
 
 export type Board = { id: string; title: string; description: string; category: string | null; bench: string | null; versions: string[]; anchor: string; archived?: boolean; rated_matches: number; models: number;
   exclusions?: { config_id: string; why: string }[]; credit_funded?: Record<string, string>;
-  thinking_tagged?: string[] };  // c6: the models carrying the thinking tag
+  thinking_tagged?: string[];  // c6: the models carrying the thinking tag
+  // c6: games void because a request outgrew the context the harness serves a model with, and where that happens
+  void_context_matches?: number;
+  context_limits?: { who: string; room_tokens: number; turn: number | null; from_versions: string[] }[] };
 /** The rankings: one per benchmark, each fitted over the rated games of that benchmark's ruleset versions only. */
 export const boards = meta.leaderboards as Board[];
 

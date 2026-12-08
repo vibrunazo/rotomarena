@@ -26,6 +26,20 @@ class ProviderLimitError(RuntimeError):
     outlasted the backoff. Retrying turn by turn only voids games, so unattended runs stop on it."""
 
 
+class ContextExceeded(RuntimeError):
+    """A request outgrew the context the harness serves the model with (a llama.cpp slot's, Laya's input, a decision
+    model's documented limit): the harness's limit, never the model's fault. The turn is an infrastructure failure
+    (decision source "context"), so a game that outgrows it is void and replayed (WS 2.3)."""
+
+
+CONTEXT_MESSAGES = ("exceed_context_size", "exceeds the available context", "does not fit n_batch")
+
+
+def is_context_error(message: str) -> bool:
+    """llama.cpp's refusal of a prompt larger than its slot (chat and embeddings alike)."""
+    return any(m in (message or "") for m in CONTEXT_MESSAGES)
+
+
 # Backoff for HTTP 429 before giving up: about 6.5 minutes in all.
 _RATE_LIMIT_WAITS = [10, 20, 40, 80, 120, 120]
 
@@ -226,6 +240,9 @@ class LLMClient:
         self.default_model = provider_config.default_model
         self.temperature = provider_config.temperature
         self._port = urlparse(provider_config.base_url).port
+        # The context a local server's slot holds (serve_settings), set by llm_client_for: a reply that stops there
+        # was cut by the harness, not by the model's output cap. None for APIs.
+        self.context_tokens: Optional[int] = None
 
         headers = None
         if provider_config.api_style == "openrouter":
@@ -279,6 +296,14 @@ class LLMClient:
             return {"extra_body": {"chat_template_kwargs": template_kwargs}}
         return {} if reasoning == "off" else {"reasoning_effort": reasoning}
 
+    def sticky_routing(self, batched: Optional[bool] = None) -> bool:
+        """Whether a request carries a session_id: OpenRouter's chat requests, so a game (or a draft) stays on the
+        upstream that served its first turn and reads that upstream's prompt cache (8 Dec probe: Kimi K3 hopped over
+        four hosts in five turns without one, stayed on one and read 2,048 cached tokens from its third turn with one).
+        Not for batched requests (the Batch API doesn't group by session_id) or relayed ones."""
+        batched = self.batch is not None if batched is None else batched
+        return self.config.api_style == "openrouter" and not batched and self.relay is None
+
     def thinking_fields(self, reasoning: str, thinking_budget: Optional[int] = None) -> Dict[str, Any]:
         """The thinking fields a request to this provider sends for this setting, as they go out (a token budget,
         an effort, a chat template's switches; {} for none): recorded with every request, and frozen per model with
@@ -296,8 +321,10 @@ class LLMClient:
         reasoning: str = "off",
         max_retries: int = 3,
         thinking_budget: Optional[int] = None,
+        session_id: Optional[str] = None,
     ) -> Completion:
-        """Calls the chat completions API, retrying server errors and rate limits."""
+        """Calls the chat completions API, retrying server errors and rate limits. `session_id` (a game and player, or
+        a draft) keeps OpenRouter on one upstream for all of its requests (sticky_routing)."""
         target_model = model or self.default_model
         if self.config.api_style == "openrouter" and target_model.startswith("anthropic/"):
             messages = cache_marked(messages)
@@ -309,6 +336,8 @@ class LLMClient:
         }
         if max_tokens:
             create_kwargs["max_tokens"] = max_tokens
+        if session_id and self.sticky_routing():
+            create_kwargs.setdefault("extra_body", {})["session_id"] = session_id[:256]
         # What this request asks for, recorded with its answer: the thinking fields and the temperature as sent
         extra = create_kwargs.get("extra_body") or {}
         thinking_sent = self.thinking_fields(reasoning, thinking_budget)
@@ -349,6 +378,9 @@ class LLMClient:
                 last_err = RuntimeError(f"no choices in response: {error or response}")
                 status, message = _error_code(error), str(error or "")
 
+            if status == 400 and is_context_error(message):
+                raise ContextExceeded(f"{self.provider_name} {target_model}: the prompt outgrew the server's context: "
+                                      f"{message[:300]}") from last_err
             if status == 402 or (status == 429 and _is_quota(message)):
                 raise ProviderLimitError(f"{self.provider_name} {target_model}: HTTP {status}: {message}") from last_err
             if status == 429:
@@ -398,7 +430,10 @@ class LLMClient:
             cache_write_tokens=(_extra(prompt_details, "cache_write_tokens") or 0) if prompt_details else 0,
             total_tokens=(usage.total_tokens or 0) if usage else 0,
             latency_ms=latency,
-            finish_reason=choice.finish_reason or "",
+            # "context": stopped at the end of the server's context with output cap left, so the harness cut it
+            finish_reason=("context" if self.context_tokens and choice.finish_reason == "length"
+                           and prompt_tokens + completion_tokens >= self.context_tokens
+                           and completion_tokens < (max_tokens or float("inf")) else choice.finish_reason or ""),
             cost_usd=float(cost) if cost else (estimated or 0.0),
             cost_estimated=estimated is not None,
             list_cost_usd=listed,
@@ -425,6 +460,7 @@ class LLMClient:
         system_prompt: Optional[str] = None,
         retry: Optional[Tuple[str, str]] = None,
         user_template: str = USER_PROMPT_DIRECT_COT_TEMPLATE,
+        session_id: Optional[str] = None,
     ) -> ActionDecision:
         """Asks for one turn's decision and parses it. API failures raise; bad answers set parse_error.
         `system_prompt` replaces the Gen 9 OU one for another format (prompts.system_prompt_for).
@@ -439,7 +475,7 @@ class LLMClient:
                          {"role": "user", "content": problem}]
         completion = await self.generate_completion(
             messages, model=model, temperature=temperature, max_tokens=max_tokens, reasoning=reasoning,
-            thinking_budget=thinking_budget,
+            thinking_budget=thinking_budget, session_id=session_id,
         )
         metrics = completion.metrics
         if os.environ.get("ROTOMARENA_PROMPT_LOG"):  # opt-in: every turn's messages and answer, for prompt work

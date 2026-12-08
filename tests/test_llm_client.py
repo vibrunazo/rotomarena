@@ -388,3 +388,62 @@ async def test_each_request_is_priced_at_list_price_beside_its_bill(monkeypatch)
     m = (await client.generate_completion([{"role": "user", "content": "hi"}], model="openai/gpt-6.1-sol")).metrics
     assert m.cost_usd == 0.0015  # the bill, as reported
     assert abs(m.list_cost_usd - (400 * 2e-6 + 600 * 1e-7 + 100 * 1e-5)) < 1e-12 and not m.cost_estimated
+
+
+@pytest.mark.asyncio
+async def test_a_prompt_past_the_server_s_context_is_the_harness_s_limit(monkeypatch):
+    """llama.cpp's HTTP 400 for a prompt larger than its slot: ContextExceeded at once, not retried (WS 2.3)."""
+    from rotomarena.llm.client import ContextExceeded
+
+    client = LLMClient.from_provider_name("openrouter")
+    sleep = AsyncMock()
+    monkeypatch.setattr("rotomarena.llm.client.asyncio.sleep", sleep)
+    create = AsyncMock(side_effect=_status_error(400, '{"error":{"code":400,"message":"request (2430 tokens) exceeds the '
+                                                      'available context size (2048 tokens)","type":"exceed_context_size_error"}}'))
+    monkeypatch.setattr(client._client.chat.completions, "create", create)
+    with pytest.raises(ContextExceeded):
+        await client.generate_completion([{"role": "user", "content": "hi"}], max_tokens=512)
+    assert create.await_count == 1 and sleep.await_count == 0
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("context, max_tokens, expected", [
+    (2048, 4096, "context"),  # stopped at the context's end with cap to spare: the server cut it (7 Dec, measured)
+    (2048, 818, "length"),  # the model's own cap, exactly reached
+    (None, 4096, "length"),  # an API: no slot context to judge by
+])
+async def test_a_reply_stopped_at_the_end_of_the_context_is_not_the_model_s_cut(monkeypatch, context, max_tokens, expected):
+    client = LLMClient.from_provider_name("openrouter")
+    client.context_tokens = context
+    answer = SimpleNamespace(choices=[SimpleNamespace(finish_reason="length", message=SimpleNamespace(content="pokemon"))],
+                             usage=SimpleNamespace(prompt_tokens=1230, completion_tokens=818, total_tokens=2048))
+    monkeypatch.setattr(client._client.chat.completions, "create", AsyncMock(return_value=answer))
+    completion = await client.generate_completion([{"role": "user", "content": "hi"}], max_tokens=max_tokens)
+    assert completion.metrics.finish_reason == expected
+
+
+@pytest.mark.asyncio
+async def test_a_session_keeps_a_game_on_one_upstream_except_when_batched(monkeypatch):
+    """8 Dec probe: session_id kept Kimi K3 on one host. Sent with OpenRouter chat requests, alongside a provider
+    allow-list; not with batched requests (the Batch API doesn't group by it) and not to local servers."""
+    answer = SimpleNamespace(choices=[SimpleNamespace(finish_reason="stop", message=SimpleNamespace(content="ok"))],
+                             usage=None)
+    client = LLMClient.from_provider_name("openrouter")
+    client.only_providers = ["DeepInfra"]
+    create = AsyncMock(return_value=answer)
+    monkeypatch.setattr(client._client.chat.completions, "create", create)
+    await client.generate_completion([{"role": "user", "content": "hi"}], session_id="battle-1:Kimi K3")
+    body = create.await_args.kwargs["extra_body"]
+    assert body["session_id"] == "battle-1:Kimi K3" and body["provider"] == {"only": ["DeepInfra"]}
+
+    queued = []
+
+    class Queue:
+        async def submit(self, kwargs):
+            queued.append(kwargs)
+            return answer
+
+    client.batch = Queue()
+    await client.generate_completion([{"role": "user", "content": "hi"}], session_id="battle-1:Kimi K3")
+    assert "session_id" not in queued[0]["extra_body"]
+    assert not LLMClient.from_provider_name("local").sticky_routing()

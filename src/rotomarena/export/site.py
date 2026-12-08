@@ -17,7 +17,9 @@ from rotomarena.ladder import LadderState, versions_state
 from rotomarena.rulesets import current_rules, stored_rules
 from rotomarena.rating import Rating
 from rotomarena.thinking_tag import tagged
-from rotomarena.results import autopilot_rate, load_matches, player_turns, void_reason, withdrawals
+from rotomarena.results import (
+    CONTEXT_VOID, INFRA_SOURCES, MODEL_SOURCES, autopilot_rate, load_matches, player_turns, void_reason, withdrawals,
+)
 from rotomarena.telemetry.breadcrumbs import MatchPlayer, MatchTelemetry, TurnBreadcrumb
 from rotomarena.teams.draft import _id, is_champions, load_drafts, team_species
 from rotomarena.teams.loader import parse_smogon_team
@@ -212,9 +214,6 @@ def _median(values: Iterable[float]) -> Optional[float]:
     return statistics.median(values) if values else None
 
 
-# Why a default move was played: the model's own failure, or the infrastructure's
-MODEL_ERRORS = ("invalid", "parse_error", "length")
-INFRA_ERRORS = ("api_error", "timeout", "error")
 
 
 def _paid_turn(metrics: Dict[str, Any], registry: Any) -> bool:
@@ -318,8 +317,8 @@ def model_stats(config_id: str, matches: List[MatchTelemetry], registry: Any = N
         "quantization": quantization,
         "upstreams": [{"name": k, "share": round(v / total_up, 3)} for k, v in upstreams.most_common()],
         "autopilot_rate": round(sum(1 for b in asked if b.decision_source != "model") / max(len(asked), 1), 3),
-        "model_error_rate": round(sum(sources.get(k, 0) for k in MODEL_ERRORS) / max(len(asked), 1), 3),
-        "infra_error_rate": round(sum(sources.get(k, 0) for k in INFRA_ERRORS) / max(len(asked), 1), 3),
+        "model_error_rate": round(sum(sources.get(k, 0) for k in MODEL_SOURCES) / max(len(asked), 1), 3),
+        "infra_error_rate": round(sum(sources.get(k, 0) for k in INFRA_SOURCES) / max(len(asked), 1), 3),
         "second_try_rate": round(sum(1 for b in asked if b.attempts >= 2) / max(len(asked), 1), 3),
         "decision_sources": dict(sources),
         "hallucinated_move_rate": round(sources.get("invalid", 0) / n, 3),
@@ -829,6 +828,54 @@ def _ledger_row(record: Dict[str, Any]) -> Dict[str, Any]:
     }
 
 
+def _context_limits(app_cfg: AppConfig, board: Any, per_version: Dict[str, Any]) -> Dict[str, Any]:
+    """Where a game outgrows the context the harness serves a model with (WS 2.3: void and replayed, never the model's
+    fault), from the board's stored rules: for local language models the prompt room (local_ctx less the output cap)
+    and for Laya its input (max_len), each with the turn a prompt reaches it at, fitted on first tries' prompt sizes
+    by turn in the board's games, or, before it has any, in the games of a version with the same battle prompt."""
+    version = board.versions[-1]
+    rules = stored_rules(version, app_cfg.rulesets_dir) or {}
+    if not rules.get("frozen") or not rules.get("local_ctx"):
+        return {}
+    laya = ((rules.get("per_model") or {}).get("laya") or {}).get("decision_request") or {}
+    rooms = {"local language models": rules["local_ctx"] - rules["max_output_tokens"]}
+    if laya.get("max_len"):
+        rooms["Laya"] = laya["max_len"]
+
+    def points(versions: List[str], who: str) -> List[Tuple[int, int]]:
+        out = []
+        for v in versions:
+            for m in per_version[v].matches if v in per_version else []:
+                for p in m.players:
+                    agent = app_cfg.agents.get(p.config_id)
+                    if not agent or agent.provider != "local" or (who == "Laya") != (p.config_id == "laya"):
+                        continue
+                    if who != "Laya" and agent.type != "direct_llm":
+                        continue
+                    out += [(b.turn, b.llm_metrics["prompt_tokens"]) for b in m.breadcrumbs
+                            if b.agent_name == p.username and b.decision_source == "model" and b.turn
+                            and (b.attempts or 1) == 1 and (b.llm_metrics or {}).get("prompt_tokens")]
+        return out
+
+    same_prompt = [v for v in per_version if (stored_rules(v, app_cfg.rulesets_dir) or {}).get("battle_prompt")
+                   == rules.get("battle_prompt") and v not in board.versions]
+    limits = []
+    for who, room in rooms.items():
+        data, source = points(board.versions, who), board.versions
+        if len(data) < 20:
+            data, source = points(same_prompt, who), same_prompt
+        turn = None
+        if len(data) >= 20:
+            n = len(data)
+            mx, my = sum(t for t, _ in data) / n, sum(y for _, y in data) / n
+            sxx = sum((t - mx) ** 2 for t, _ in data)
+            slope = sum((t - mx) * (y - my) for t, y in data) / sxx if sxx else 0.0
+            if slope > 0:
+                turn = round(mx + (room - my) / slope)
+        limits.append({"who": who, "room_tokens": room, "turn": turn, "from_versions": source if turn else []})
+    return {"context_limits": limits}
+
+
 def _board_exclusions(app_cfg: AppConfig, board: Any, entries: Dict[str, Dict[str, Dict[str, Any]]]) -> Dict[str, Any]:
     """A frozen version's board: the models of its roster that never got a board entry (DNF, no legal team; Not run
     (cost) before the run; Not yet run, held by ladder.hold) and the credit-funded models with who issued the credits. Nothing on other boards."""
@@ -969,7 +1016,12 @@ def export_site(app_cfg: AppConfig, out_dir: str | Path) -> Dict[str, int]:
         "rules_mismatch": sum(per_version[v].rules_mismatch for v in all_versions),
         "settings_superseded": sum(per_version[v].superseded for v in all_versions),
         "leaderboards": [{**b.model_dump(), **_board_exclusions(app_cfg, b, entries),
+                          **_context_limits(app_cfg, b, per_version),
                           "rated_matches": len(states[b.id].outcomes),
+                          # games void because a request outgrew the context the harness serves a model with
+                          "void_context_matches": sum(1 for r in records if r["status"] == "void"
+                                                      and r.get("version") in b.versions
+                                                      and CONTEXT_VOID in (r.get("reason") or "")),
                           # c6: the models carrying the thinking tag, left out of the exploratory refit
                           **({"thinking_tagged": tagged(states[b.id].thinking_tags)} if states[b.id].thinking_tags else {}),
                           "models": sum(1 for r in states[b.id].ratings.values() if r.games),
@@ -996,6 +1048,9 @@ def export_site(app_cfg: AppConfig, out_dir: str | Path) -> Dict[str, int]:
         "matches": len(matches),
         "rated_matches": rated,
         "void_matches": len(matches) - rated,
+        # of them, void because a request outgrew the context the harness serves a model with (counted apart)
+        "void_context_matches": sum(1 for r in records
+                                    if r["status"] == "void" and CONTEXT_VOID in (r.get("reason") or "")),
         "excluded_matches": len(excluded),
         "retracted_matches": len(retracted),
         "turns": sum(len(m.breadcrumbs) for m in matches),

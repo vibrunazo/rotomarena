@@ -7,7 +7,7 @@ import re
 import os
 import sys
 from pathlib import Path
-from typing import List, Optional
+from typing import Dict, List, Optional
 import typer
 from pydantic import ValidationError
 from rich.console import Console
@@ -862,10 +862,12 @@ def ladder_simulate(
         stats = model_stats(k, rated, agent)
         free = agent.provider == "local" or (agent.model or "").endswith(":free")
         list_cost[k] = 0.0 if free else (stats["direct_cost_per_game_usd"] or stats["cost_per_game_usd"])
-        billed_cost[k] = 0.0 if free else (stats["cost_per_game_usd"] or 0.0)
         if list_cost[k] is None and hold and k in hold.estimates:  # not played on costs_from: the hold's estimate
-            list_cost[k] = billed_cost[k] = hold.estimates[k]
+            list_cost[k] = hold.estimates[k]
             estimated.add(k)
+        # billed as this version plays it, not as costs_from did (c5 batched some games): half the unbatched cost
+        # when the model is batched under this version (OpenRouter's Batch API), the whole of it otherwise
+        billed_cost[k] = None if list_cost[k] is None else list_cost[k] * (0.5 if agent.batch.get(version) else 1.0)
         if list_cost[k] is None and k not in cases:
             console.print(f"[red]{k} has no cost on {costs_from} and no estimate: give it --check-run {k}:low-high[/red]")
             raise typer.Exit(code=1)
@@ -884,7 +886,8 @@ def ladder_simulate(
         """One simulation, the check-run models at their low (0) or high (1) cost: (table, spent, waiting, plan,
         pairs). A check-run model its cost puts in a held tier plays its check run and drafts, then waits."""
         cost = {**list_cost, **{k: c[end] for k, c in cases.items()}}
-        billed = {**billed_cost, **{k: c[end] for k, c in cases.items()}}
+        billed = {**billed_cost, **{k: c[end] * (0.5 if app_cfg.agents[k].batch.get(version) else 1.0)
+                                    for k, c in cases.items()}}
         waiting = [] if lift else held(app_cfg, ids, cost)
         plan = simulate(app_cfg, ids, cost, held=waiting)
         pairs = projected_plan(app_cfg, SimpleNamespace(kind_games={}), ids, cost, held=waiting)
@@ -930,28 +933,51 @@ def ladder_simulate(
         console.print(f"Spend with the check-run models at their high cost: ${high_spent:.2f} of ${schedule.cap_usd:.2f}")
     # Wall-clock: a game lasts as long as its slower player's median game on costs_from (a model that didn't play it:
     # the median API model's); a set with a local model plays on the GPU stream, one game at a time, the rest on the
-    # API stream, which plays a set's games parallel_games at a time. The streams run side by side.
-    median = {}
+    # API stream, which plays a set's games parallel_games at a time. The streams run side by side. A set with a
+    # model batched under this version plays beside them, at once with the other batched sets (two_ladders_run): a
+    # batched model's sets follow one another at its batched game length on costs_from (else every batched game's
+    # median), and the longest such chain is the batched sets' time.
+    def tagged(m, k: str) -> bool:
+        return f"batch:{k}" in m.tags
+
+    median, batched_median = {}, {}
     for k in ids:
-        durations = [m.duration_seconds for m in rated if any(x.config_id == k for x in m.players) and m.duration_seconds]
-        median[k] = statistics.median(durations) if durations else None
+        mine = [m for m in rated if any(x.config_id == k for x in m.players) and m.duration_seconds]
+        direct = [m.duration_seconds for m in mine if not tagged(m, k)]
+        median[k] = statistics.median(direct) if direct else None
+        slow = [m.duration_seconds for m in mine if tagged(m, k)]
+        batched_median[k] = statistics.median(slow) if slow else None
     api_median = statistics.median([v for k, v in median.items() if v and app_cfg.agents[k].provider != "local"] or [0])
+    every_batched = [m.duration_seconds for m in rated if m.duration_seconds and any(t.startswith("batch:") for t in m.tags)]
+    batch_game = statistics.median(every_batched) if every_batched else 0.0
+    is_batched = {k for k in ids if app_cfg.agents[k].batch.get(version)}
     local_seconds = api_seconds = 0.0
+    chains: Dict[str, float] = {}
     lanes = max(app_cfg.ladder.parallel_games, 1)
     for p in pairs:
         n = p["planned"] - p["done"]
         sides = [x for x in (p["a"], p["b"]) if x in ids]
-        per_game = max((median[x] or api_median) for x in sides)
-        if any(app_cfg.agents[x].provider == "local" for x in sides):
-            local_seconds += n * per_game
+        slow = [x for x in sides if x in is_batched]
+        if slow and not any(app_cfg.agents[x].provider == "local" for x in sides):  # beside the streams
+            for x in slow:
+                chains[x] = chains.get(x, 0.0) + math.ceil(n / lanes) * (batched_median[x] or batch_game)
+            continue
+        per_game = max(((batched_median[x] or batch_game) if x in is_batched else (median[x] or api_median))
+                       for x in sides)
+        if any(app_cfg.agents[x].provider == "local" for x in sides):  # a batched player's set too: the GPU waits
+            # a set's games play parallel_games at once; the GPU's turns come one at a time, but a batched player's
+            # wait for its batch overlaps across the set's games
+            local_seconds += (math.ceil(n / lanes) if slow else n) * per_game
         else:
             api_seconds += math.ceil(n / lanes) * per_game
+    batch_seconds = max(chains.values(), default=0.0)
     console.print(f"Maintainer's spend if every admitted model plays its schedule: ${spent:.2f} of ${schedule.cap_usd:.2f}"
                   + (f" (credit-funded, outside it: {', '.join(funded)})" if funded else "") + ". "
                   + (f"Held, not simulated: {', '.join(waiting)}. " if waiting else "")
                   + f"Wall-clock at {costs_from}'s median game lengths: GPU stream about {local_seconds / 3600:.0f} h "
-                  f"(one game at a time), API stream about {api_seconds / 3600:.0f} h ({lanes} games of a set at once); "
-                  "they run side by side.")
+                  f"(one game at a time), API stream about {api_seconds / 3600:.0f} h ({lanes} games of a set at once)"
+                  + (f", batched sets about {batch_seconds / 3600:.0f} h (the longest batched model's sets, one after "
+                     f"another: {', '.join(sorted(is_batched))})" if is_batched else "") + "; they run side by side.")
     problems = exact_counts(app_cfg, [k for k in ids if k not in waiting], cost, plan)
     for line in problems:
         console.print(f"[red]counts: {line}[/red]")

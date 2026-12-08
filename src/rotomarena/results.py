@@ -59,7 +59,10 @@ def autopilot_rate(match: MatchTelemetry, role: str) -> float:
 
 # Why a default move was played: the infrastructure's failures (the request, the provider, the harness) and the
 # model's own (an illegal, unreadable or cut-off answer)
-INFRA_SOURCES = ("api_error", "timeout", "error")
+INFRA_SOURCES = ("api_error", "timeout", "error", "context")
+# "context": the request outgrew the context the harness serves the model with (WS 2.3: never the model's fault). A
+# game voided by such turns is counted apart, so the long games lost to it can be seen
+CONTEXT_VOID = "outgrew the context it is served with"
 MODEL_SOURCES = ("invalid", "parse_error", "length")
 
 
@@ -108,8 +111,12 @@ def void_reason(match: MatchTelemetry, max_autopilot: float) -> Optional[str]:
             continue
         if rules.get("infra_void_turns"):
             failed, asked = infra_failed(match, player.role)
+            context = sum(1 for b in decisions(match, player.role) if b.decision_source == "context")
+            if context >= rules["infra_void_turns"] and context > rules["infra_void_share"] * asked:
+                return (f"{player.config_id}: {CONTEXT_VOID}: {context} of its {asked} decisions came past it (the "
+                        "harness's limit, not the model's)")
             return (f"{player.config_id}: {failed} of its {asked} decisions failed for the infrastructure (API errors, "
-                    f"timeouts, harness errors)")
+                    f"timeouts, harness errors, context)")
         return f"{player.config_id} was on autopilot for {autopilot_rate(match, player.role):.0%} of its turns"
     return None
 

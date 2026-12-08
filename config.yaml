@@ -723,6 +723,9 @@ agents:
     display_name: "GPT-6.2 Sol"
     provider: "openrouter"
     model: "openai/gpt-6.2-sol"
+    # c6 batched: default taken 7 Dec; reversible until the freeze. Only the two Sol models are batched in c6: the
+    # Claude models run on credits (batching saves no cash), GPT-6 Luna Pro would save under $0.50 for 42 slow games
+    batch: {c6: true}
     released: "2026-11-17"
     weights: "closed"
   solar_pro_4:
@@ -804,7 +807,9 @@ agents:
     max_games: 0
     extra_games: {c5: 25}   # 16 Oct: 9 more, batched (it had played 16)
     pairing: {c5: "neighbours"}
-    batch: {c5: true}   # 16 Oct: OpenRouter's Batch API, about half price (tested on Argon and Sol: thinking intact)
+    # c6 batched too: default taken 7 Dec; reversible until the freeze. Only the two Sol models are batched in c6: the
+    # Claude models run on credits (batching saves no cash), GPT-6 Luna Pro would save under $0.50 for 42 slow games
+    batch: {c5: true, c6: true}   # 16 Oct: OpenRouter's Batch API, about half price (tested on Argon and Sol: thinking intact)
     weights: "closed"
   mimo_v2_6_pro:
     type: "direct_llm"

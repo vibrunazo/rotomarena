@@ -13,7 +13,8 @@ from pydantic import BaseModel, Field
 # "forced": only one action was legal, played without asking (battle state 3); not the model's, not autopilot either
 # "length": the answer ran into the output cap (finish_reason "length") and couldn't be played (from c6; before, such a
 # turn was recorded as parse_error or invalid)
-DecisionSource = Literal["model", "timeout", "api_error", "parse_error", "invalid", "length", "error", "forced"]
+DecisionSource = Literal["model", "timeout", "api_error", "parse_error", "invalid", "length", "error", "forced",
+                         "context"]
 # Own-team: each side plays a team it drafted. Mirror: both sides hold the same six, and are told so. None: a match
 # recorded before c6 (not recorded then), or a format without drafts
 MatchKind = Literal["own_team", "mirror"]

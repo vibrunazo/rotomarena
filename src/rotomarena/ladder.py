@@ -966,8 +966,16 @@ async def two_ladders_run(app_cfg: AppConfig, log: Callable[[str], None] = print
             return
         wave_no += 1
         log(f"{time.strftime('%Y-%m-%d %H:%M')} wave {wave_no}: {len(wave)} sets")
+        # A set with a batched player waits minutes to hours a turn on OpenRouter's Batch API (c5: a game's median
+        # 1.5-3 h): each plays on its own, all at once, beside the two streams instead of holding up the API one. A
+        # wave gives a model at most one set, so these sets share no player. One with a local player stays on the GPU
+        # stream: starting its server would stop the one the GPU stream is using (local_servers.prepare).
+        version = app_cfg.ruleset.version
         gpu = [s for s in wave if local_servers.local_agents([app_cfg.agents[s.a], app_cfg.agents[s.b]])]
-        api = [s for s in wave if s not in gpu]
+        batched = [s for s in wave if s not in gpu and any(app_cfg.agents[x].batch.get(version) for x in (s.a, s.b))]
+        api = [s for s in wave if s not in gpu and s not in batched]
+
+        reserved: Dict[int, float] = {}  # sets playing now: their projected cost, not yet in the spend
 
         async def stream(sets) -> None:
             for s in sets:
@@ -975,9 +983,12 @@ async def two_ladders_run(app_cfg: AppConfig, log: Callable[[str], None] = print
                     continue
                 now = version_state(app_cfg, rate=False)
                 spent = spend(app_cfg, now.matches, drafts, load_run(app_cfg))
-                if spent + set_cost(now, s) > app_cfg.ruleset.schedule.cap_usd:
-                    raise RunHalted(f"the cap: ${spent:.2f} spent, and {s.a} vs {s.b} would bring it past "
-                                    f"${app_cfg.ruleset.schedule.cap_usd:.2f}")
+                # checked and reserved with no await between, so sets starting at once can't pass the cap together
+                cost = set_cost(now, s)
+                if spent + sum(reserved.values()) + cost > app_cfg.ruleset.schedule.cap_usd:
+                    raise RunHalted(f"the cap: ${spent:.2f} spent and ${sum(reserved.values()):.2f} playing, and "
+                                    f"{s.a} vs {s.b} would bring it past ${app_cfg.ruleset.schedule.cap_usd:.2f}")
+                reserved[id(s)] = cost
                 done = now.games(s.a, s.b, s.kind)
                 log(f"  {s.why}: {s.a} vs {s.b}, {s.kind}, {s.games} game(s)")
                 try:
@@ -988,10 +999,14 @@ async def two_ladders_run(app_cfg: AppConfig, log: Callable[[str], None] = print
                 except local_servers.ServerStartFailed as e:
                     resting.update(x.name for x in local_servers.local_agents([app_cfg.agents[s.a], app_cfg.agents[s.b]]))
                     log(f"  a local server didn't start: {str(e)[:200]}")
+                finally:
+                    reserved.pop(id(s), None)
 
         try:
             async with asyncio.TaskGroup() as group:
                 group.create_task(stream(gpu))
                 group.create_task(stream(api))
+                for s in batched:
+                    group.create_task(stream([s]))
         except ExceptionGroup as failed:
             raise failed.exceptions[0] from failed

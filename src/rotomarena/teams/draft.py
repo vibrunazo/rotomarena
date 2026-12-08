@@ -451,9 +451,16 @@ async def draft_team(agent: AgentConfig, app_cfg: AppConfig, attempts: int = ATT
                 completion = await client.generate_completion(
                     messages, max_tokens=app_cfg.ruleset.draft_max_output_tokens or app_cfg.ruleset.max_output_tokens,
                     reasoning=agent.thinking(app_cfg.ruleset)[0],
-                    thinking_budget=agent.thinking(app_cfg.ruleset)[1])
-            except Exception as e:
+                    thinking_budget=agent.thinking(app_cfg.ruleset)[1],
+                    # one upstream for the whole draft (LLMClient.sticky_routing)
+                    session_id=f"draft:{app_cfg.ruleset.version}:{agent.name}:{draft_index}")
+            except Exception as e:  # a request past the server's context too: the harness's limit (WS 2.3)
                 raise DraftUnavailable(f"provider error at attempt {attempt}: {str(e)[:300]}") from e
+            if completion.metrics.finish_reason == "context":  # cut by the server's context, not the model's cap:
+                # no draft is kept, as for a provider error, and none counts against the model
+                raise DraftUnavailable(f"attempt {attempt} was cut at the end of the server's context "
+                                       f"({completion.metrics.prompt_tokens} prompt + "
+                                       f"{completion.metrics.completion_tokens} written)")
             answer, reasoning = recover_answer(completion.text, completion.reasoning, marker)
             if answer.strip() or completion.metrics.finish_reason != "stop" or retry_empty == EMPTY_RETRIES:
                 return completion, answer, reasoning

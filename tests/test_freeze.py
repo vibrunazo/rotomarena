@@ -39,6 +39,11 @@ def test_a_frozen_version_records_the_code_showdown_and_every_per_model_setting(
     rules = current_rules(cfg)
     assert rules["frozen"] and len(rules["prompt_code"]) == 64 and rules["per_model"]["m"]["provider_routing"] == ["Pinned"]
     assert rules["per_model"]["m"]["battle_request"]["thinking"] == {"reasoning": {"max_tokens": 4096}}
+    assert rules["per_model"]["m"]["battle_request"]["session_id"] == "per game and player"
+    assert rules["per_model"]["m"]["draft_request"]["session_id"] == "per draft"
+    cfg.agents["m"] = cfg.agents["m"].model_copy(update={"batch": {"c6x": True}})  # batched: no session_id
+    assert rulesets.per_model_settings(cfg)["m"]["battle_request"]["session_id"] is None
+    cfg.agents["m"] = cfg.agents["m"].model_copy(update={"batch": {}})
     assert rules["engine"] == cfg.server.engine and "price_tiers" in rules
     register(cfg)
     assert (tmp_path / "rulesets" / "c6x.json").exists()  # the scratch folder, not data/rulesets
@@ -115,6 +120,17 @@ def test_from_c6_a_spoiled_game_counts_and_only_infrastructure_voids():
     assert "2 of its 10 decisions failed for the infrastructure" in void_reason(game(two, FROZEN), 0.5)
     # an archived version still voids on autopilot, by the rules its games recorded
     assert "autopilot for 60%" in void_reason(game(spoiled, {"version": "c5"}), 0.5)
+
+
+def test_a_game_that_outgrows_a_model_s_context_is_void_and_counted_apart():
+    from rotomarena.results import CONTEXT_VOID
+    long = ["model"] * 70 + ["context"] * 9  # past its context from turn 71: void, never a fault (WS 2.3)
+    reason = void_reason(game(long, FROZEN), 0.5)
+    assert reason and CONTEXT_VOID in reason and "9 of its 79" in reason
+    mixed = ["model"] * 8 + ["api_error", "context"]  # infrastructure, but not the context alone
+    reason = void_reason(game(mixed, FROZEN), 0.5)
+    assert "failed for the infrastructure" in reason and CONTEXT_VOID not in reason
+    assert withdrawals([game(long, FROZEN)], FROZEN).get("a", "").startswith("DNF") is False
 
 
 def test_withdrawals_fault_rate_and_a_changed_served_model():
@@ -327,3 +343,12 @@ def test_a_local_model_s_frozen_entry_records_its_catalog_entry_and_the_launcher
     assert local_servers.server_build(cfg, agent)["launcher"] == built["launcher"]  # line endings don't count
     (tools / "launcher.py").write_bytes(b"-ub 2048\n")
     assert local_servers.server_build(cfg, agent)["launcher"] != built["launcher"]
+
+
+def test_a_batched_bridge_refuses_the_freeze():
+    from rotomarena.rulesets import freeze_problems
+    root = Path(__file__).resolve().parents[1]
+    cfg = AppConfig.load(root / "config.yaml").playing("c6")
+    bridge = cfg.ruleset.schedule.bridges[0]
+    cfg.agents[bridge] = cfg.agents[bridge].model_copy(update={"batch": {"c6": True}})
+    assert any("batched bridge" in p for p in freeze_problems(cfg))

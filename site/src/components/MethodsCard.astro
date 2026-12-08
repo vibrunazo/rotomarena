@@ -64,6 +64,8 @@ const aboveCap = tagRows.flatMap(({ m, t }) => t.above_cap.map((a) => ({ m, ...a
 const taggedIds = leaderboard.thinking_tagged ?? [];
 const refitRows = everyone.filter((m) => m.boards[board.id].untagged_refit);
 const elo = (x: number | null | undefined) => (x == null ? '—' : String(Math.round(x)));
+// c6: whether the stored per-model requests carry a session id (one upstream per game)
+const sticky = Object.values((rules.per_model ?? {}) as Record<string, any>).some((e) => e?.battle_request?.session_id);
 ---
 <section class="prose">
   <p class="lede">
@@ -128,8 +130,22 @@ const elo = (x: number | null | undefined) => (x == null ? '—' : String(Math.r
   <ul>
     <li><strong>Language models</strong> read the state as text and answer with notes and one action. An unusable answer{' '}
       {(rules.answer_attempts ?? 1) > 1 ? 'is sent back once with what was wrong; if the second try fails too, the' : 'means the'}{' '}
-      first legal move is played on its behalf (a fallback). A game is void if either side falls back on more than{' '}
-      {fmtPct(meta.ladder.max_autopilot)} of its turns.</li>
+      first legal move is played on its behalf (a fallback).{' '}
+      {rules.infra_void_turns ? (
+        <>A game is void only for the infrastructure: when a side has at least {fmtInt(rules.infra_void_turns)} decisions
+          that failed for it (a provider error, a timeout, a harness error, or a request past the context the harness serves
+          the model with) and they are over {fmtPct(rules.infra_void_share)} of its decisions. A model's own unusable answers
+          count as its play. A model is never charged for the harness's context limit: a game that outgrows it is void and
+          replayed{leaderboard.void_context_matches != null && <> ({fmtInt(leaderboard.void_context_matches)} so far)</>}.
+          {(leaderboard.context_limits ?? []).map((c) => (
+            <>{' '}For {c.who === 'Laya' ? 'Laya' : c.who}, that is {c.who === 'Laya' ? 'an input' : 'a prompt'} over{' '}
+              {fmtInt(c.room_tokens)} tokens{c.who !== 'Laya' && rules.local_ctx && <> (the {fmtInt(rules.local_ctx)}-token
+              context less the {fmtInt(rules.max_output_tokens)}-token output cap)</>}{c.turn != null
+              ? <>, reached at about turn {fmtInt(c.turn)} (fitted on {c.from_versions.join(', ')}'s games)</> : ''}.</>
+          ))}</>
+      ) : (
+        <>A game is void if either side falls back on more than {fmtPct(meta.ladder.max_autopilot)} of its turns.</>
+      )}</li>
     <li><strong>Decision models</strong> (System-1) see the same state but answer typed questions with a probability for
       every option, through OpenRouter's Decisions API or a local server. A question with more options than the model
       takes at once is split into chunks, and the chunks' picks are asked again. They write no notes, so they keep no memory between turns. Their drafts are built
@@ -150,6 +166,9 @@ const elo = (x: number | null | undefined) => (x == null ? '—' : String(Math.r
   but some providers think past it, and the output cap is the limit nearly every provider enforces (on c5 one did not:
   Grok 4.7's upstream returned answers with 8,800 to 16,400 reasoning tokens, finish reason stop). Cost is at the
   model's own prices: list price, or without the batch discount.
+  {sticky && <>{' '}Every request of a game carries a session id (each draft its own), so OpenRouter keeps the game on the
+    upstream that served its first turn where its routing allows, and that upstream's prompt cache stays warm; batched
+    models go without (the Batch API doesn't group by it). Each game's match file names the upstreams that served it.</>}
 </p>
 <div class="table-scroll">
   <table class="settings">

@@ -304,3 +304,29 @@ async def test_an_api_error_on_the_second_try_keeps_the_first_tries_record():
     await player._async_choose_move(MockBattle())
     crumb = recorder.breadcrumbs[-1]
     assert crumb.decision_source == "api_error" and [a["upstream"] for a in crumb.attempt_metrics] == ["A"]
+
+
+@pytest.mark.asyncio
+async def test_a_turn_past_the_context_is_infrastructure_not_a_fault():
+    """WS 2.3: a model is never charged for the harness's context limit, refused (HTTP 400) or cut at its end."""
+    from rotomarena.llm.client import ContextExceeded
+    from rotomarena.results import INFRA_SOURCES, MODEL_SOURCES
+
+    player, recorder = _llm_player(None, ContextExceeded("the prompt outgrew the server's context"))
+    await player._async_choose_move(MockBattle())
+    cut = ActionDecision(parse_error="missing <decision>...</decision> block", raw_response="thinking",
+                         metrics=LLMUsageMetrics(prompt_tokens=1230, completion_tokens=818, finish_reason="context"))
+    player2, recorder2 = _llm_player(cut)
+    await player2._async_choose_move(MockBattle())
+    assert player2.llm_client.generate_cot_decision.await_count == 1  # no second try: the same prompt would be cut too
+    for crumb in (recorder.breadcrumbs[-1], recorder2.breadcrumbs[-1]):
+        assert crumb.decision_source == "context"
+    assert "context" in INFRA_SOURCES and "context" not in MODEL_SOURCES
+
+
+@pytest.mark.asyncio
+async def test_every_request_of_a_game_carries_the_player_s_session():
+    player, recorder = _llm_player(ActionDecision(action_type="MOVE", target="earthquake"))
+    battle = MockBattle()
+    await player._async_choose_move(battle)
+    assert player.llm_client.generate_cot_decision.await_args.kwargs["session_id"] == f"{battle.battle_tag}:{player.username}"

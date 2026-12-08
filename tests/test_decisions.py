@@ -103,3 +103,66 @@ def test_a_decision_records_the_model_asked_for_the_one_served_and_each_request(
     m = a.metrics("openrouter")
     assert m.model == "vendor/decider" and m.served_model == "vendor/decider-2026-11" and m.prompt_tokens == 150
     assert len(a.records) == 2  # a chunked question's two requests, each its own record
+
+
+def _answering(monkeypatch, data, status=200):
+    async def request(self, body, headers):
+        return data, status
+
+    monkeypatch.setattr(DecisionClient, "_request", request)
+
+
+ANSWER = {"answers": {"move": {"choice": "a", "probabilities": {"a": 1.0}}}}
+
+
+def test_a_state_cut_or_refused_for_its_length_is_the_harness_s_limit(monkeypatch):
+    """WS 2.3: Laya says what it cut (usage.truncated); its server refuses a huge state (413); llama.cpp (Drex) one past
+    its context (400); an API that says nothing is judged by its input against the documented limit."""
+    import pytest
+
+    from rotomarena.llm.client import ContextExceeded
+
+    laya = DecisionClient("http://x", None, "laya", "local", input_limit=8192)
+    cases = [
+        ({**ANSWER, "usage": {"input_tokens": 8192, "state_tokens": 10893, "state_tokens_dropped": 2719, "truncated": True}}, 200, laya),
+        ({"detail": "state too large (51399 > 50000 chars)"}, 413, laya),
+        ({"error": {"message": "request (21000 tokens) exceeds the available context size (20480 tokens)",
+                    "type": "exceed_context_size_error"}}, 400, DecisionClient("http://x", None, "drex-v1.5", "local",
+                                                                              input_limit=20480)),
+        ({**ANSWER, "usage": {"input_tokens": 32768}}, 200, DecisionClient("http://x", "k", "microsoft/decision-1",
+                                                                           input_limit=32768)),
+    ]
+    for data, status, client in cases:
+        _answering(monkeypatch, data, status)
+        with pytest.raises(ContextExceeded):
+            asyncio.run(client._post("state", {"move": {"options": {"a": "x"}}}))
+    # Laya scanning a long head in several windows reads more than max_len, cutting nothing: that is no limit reached
+    _answering(monkeypatch, {**ANSWER, "usage": {"input_tokens": 11158, "state_tokens": 900, "state_tokens_dropped": 0,
+                                                 "truncated": False}})
+    answers, used = asyncio.run(laya._post("state", {"move": {"options": {"a": "x"}}}))
+    assert used.records[0]["problem"] is None and used.records[0]["input_limit"] == 8192
+
+
+def test_a_decision_model_past_its_input_plays_an_infrastructure_turn(monkeypatch):
+    from unittest.mock import MagicMock
+
+    from rotomarena.agents.decision import DecisionPlayer
+    from rotomarena.llm.client import ContextExceeded
+    from rotomarena.telemetry.breadcrumbs import BreadcrumbsRecorder
+    from .mocks import MockBattle
+
+    client = MagicMock(spec=DecisionClient)
+    client.provider_name = "local"
+
+    async def choose(*a, **kw):
+        error = ContextExceeded("laya: the state was cut to fit the model's input")
+        error.records = [{"problem": "the state was cut to fit the model's input", "state_tokens_dropped": 12}]
+        raise error
+
+    client.choose = choose
+    player = DecisionPlayer(client=client, player_name="Laya", start_listening=False)
+    recorder = BreadcrumbsRecorder("m")
+    player.set_recorder(recorder)
+    asyncio.run(player._async_choose_move(MockBattle()))
+    crumb = recorder.breadcrumbs[-1]
+    assert crumb.decision_source == "context" and crumb.attempt_metrics[0]["state_tokens_dropped"] == 12

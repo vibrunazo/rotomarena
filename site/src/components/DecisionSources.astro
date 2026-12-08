@@ -5,10 +5,10 @@ import { boardModels, isModel, mainBoard, matchEntries } from '../lib/data';
 interface Props { caption?: string }
 const { caption } = Astro.props;
 
-const order = ['model', 'invalid', 'parse_error', 'length', 'timeout', 'api_error', 'error'] as const;
+const order = ['model', 'invalid', 'parse_error', 'length', 'timeout', 'api_error', 'context', 'error'] as const;
 const label: Record<string, string> = {
   model: 'The model', invalid: 'Hallucinated move', parse_error: 'Unreadable answer', length: 'Cut off at the cap',
-  timeout: 'Timeout', api_error: 'Provider error', error: 'Other error',
+  timeout: 'Timeout', api_error: 'Provider error', context: 'Past the context served', error: 'Other error',
 };
 const llms = (await boardModels(mainBoard.id)).filter((m) => isModel(m));
 const counts = new Map(llms.map((m) => [m.config_id, Object.fromEntries(order.map((s) => [s, 0])) as Record<string, number>]));
@@ -60,6 +60,7 @@ const used = order.filter((s) => rows.some((r) => r.c[s] > 0));
   .s-parse_error { background: var(--amber); }
   .s-timeout { background: var(--text-faint); }
   .s-api_error { background: var(--text-dim); }
+  .s-context { background: var(--text-dim); }
   .s-error { background: var(--text); }
   .legend { list-style: none; display: flex; flex-wrap: wrap; gap: 0.3rem 1.1rem; padding: 0; margin: 0.8rem 0 0; color: var(--text-dim); }
   .legend li { display: flex; align-items: center; gap: 0.4rem; }

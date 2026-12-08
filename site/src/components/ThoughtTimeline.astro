@@ -13,6 +13,7 @@ const verb: Record<string, string> = { move: 'used', switch: 'switched to', lead
 const tags: Record<string, { label: string; cls: string; title: string }> = {
   timeout: { label: 'autopilot', cls: 'warn', title: 'No answer before the hang guard; default move played' },
   api_error: { label: 'autopilot', cls: 'warn', title: 'The provider returned an error; default move played' },
+  context: { label: 'autopilot', cls: 'warn', title: 'The request outgrew the context the harness serves this model with; default move played (the model is not at fault)' },
   parse_error: { label: 'autopilot', cls: 'warn', title: 'The answer could not be read; default move played' },
   error: { label: 'autopilot', cls: 'warn', title: 'Something else went wrong; default move played' },
   invalid: { label: 'hallucination', cls: 'bad', title: 'Chose an action that was not available; default move played' },

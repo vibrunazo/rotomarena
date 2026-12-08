@@ -228,3 +228,83 @@ def test_the_gate_passes_over_a_held_model_without_deciding_it(tmp_path):
     state.matches = []
     run = admit(cfg, state, {}, {"p1": 0.05, "x1": 0.30, "p2": 0.05}, log=lambda *_: None, held=["x1"])
     assert run["admitted"] == ["p1", "p2"] and "x1" not in run["not_run"]
+
+
+def test_sets_with_a_batched_player_play_at_once_beside_the_streams(monkeypatch):
+    """two_ladders_run: a set with a batched player doesn't hold up the API stream; such sets run concurrently."""
+    import asyncio
+    from types import SimpleNamespace
+
+    from rotomarena import gate, ladder, schedule
+    from rotomarena.config import AgentConfig, AppConfig, ScheduleConfig
+    from rotomarena.schedule import PlannedSet
+
+    cfg = AppConfig()
+    cfg.ruleset.version = "v"
+    cfg.ruleset.schedule = ScheduleConfig(roster=["a", "b", "c", "d"], bridges=[], credit_funded={})
+    cfg.agents = {k: AgentConfig(name=k, type="direct_llm", provider="openrouter", model=f"openai/{k}",
+                                 batch={"v": k in ("a", "c")}) for k in "abcd"}
+    waves = [[PlannedSet("a", "b", "own_team", 1, "x"), PlannedSet("c", "d", "own_team", 1, "x")], []]
+    state = SimpleNamespace(matches=[], games=lambda *a: 0)
+    monkeypatch.setattr(ladder, "version_state", lambda *a, **kw: state)
+    monkeypatch.setattr(ladder, "round_robin_ids", lambda *a, **kw: list("abcd"))
+    monkeypatch.setattr(ladder, "check_run_cost", lambda *a: 0.01)
+    monkeypatch.setattr(ladder, "load_drafts", lambda *a, **kw: {})
+    monkeypatch.setattr(gate, "load_run", lambda *a: {"not_run": [], "admitted": list("abcd")})
+    monkeypatch.setattr(gate, "admit", lambda *a, **kw: {"not_run": [], "admitted": list("abcd")})
+    monkeypatch.setattr(gate, "spend", lambda *a: 0.0)
+    monkeypatch.setattr(gate, "billed", lambda *a: [])
+    monkeypatch.setattr(gate, "credit_funded", lambda *a: {})
+    monkeypatch.setattr(schedule, "held", lambda *a: [])
+    monkeypatch.setattr(schedule, "plan_wave", lambda *a, **kw: waves.pop(0))
+    playing, most = set(), []
+
+    async def play_set(a, b, *args, **kw):
+        playing.add(a)
+        most.append(len(playing))
+        await asyncio.sleep(0.01)
+        playing.discard(a)
+
+    monkeypatch.setattr(ladder, "play_set", play_set)
+    asyncio.run(ladder.two_ladders_run(cfg, log=lambda m: None))
+    assert max(most) == 2  # both batched sets at once, neither waiting on the other
+
+
+def test_sets_playing_at_once_reserve_their_cost_against_the_cap(monkeypatch):
+    import asyncio
+    from types import SimpleNamespace
+
+    import pytest
+
+    from rotomarena import gate, ladder, schedule
+    from rotomarena.config import AgentConfig, AppConfig, ScheduleConfig
+    from rotomarena.schedule import PlannedSet
+
+    cfg = AppConfig()
+    cfg.ruleset.version = "v"
+    cfg.ruleset.schedule = ScheduleConfig(roster=list("abcd"), bridges=[], credit_funded={}, cap_usd=0.3)
+    cfg.agents = {k: AgentConfig(name=k, type="direct_llm", provider="openrouter", model=f"openai/{k}",
+                                 batch={"v": k in ("a", "c")}) for k in "abcd"}
+    waves = [[PlannedSet("a", "b", "own_team", 1, "x"), PlannedSet("c", "d", "own_team", 1, "x")], []]
+    state = SimpleNamespace(matches=[], games=lambda *a: 0)
+    monkeypatch.setattr(ladder, "version_state", lambda *a, **kw: state)
+    monkeypatch.setattr(ladder, "round_robin_ids", lambda *a, **kw: list("abcd"))
+    monkeypatch.setattr(ladder, "check_run_cost", lambda *a: 0.1)
+    monkeypatch.setattr(ladder, "load_drafts", lambda *a, **kw: {})
+    monkeypatch.setattr(gate, "load_run", lambda *a: {"not_run": [], "admitted": list("abcd")})
+    monkeypatch.setattr(gate, "admit", lambda *a, **kw: {"not_run": [], "admitted": list("abcd")})
+    monkeypatch.setattr(gate, "spend", lambda *a: 0.0)
+    monkeypatch.setattr(gate, "billed", lambda *a: [0.1])  # 0.1 a game for each paying side: 0.2 a set
+    monkeypatch.setattr(gate, "credit_funded", lambda *a: {})
+    monkeypatch.setattr(schedule, "held", lambda *a: [])
+    monkeypatch.setattr(schedule, "plan_wave", lambda *a, **kw: waves.pop(0))
+    started = []
+
+    async def play_set(a, b, *args, **kw):
+        started.append(a)
+        await asyncio.sleep(0.01)
+
+    monkeypatch.setattr(ladder, "play_set", play_set)
+    with pytest.raises(ladder.RunHalted, match="the cap"):
+        asyncio.run(ladder.two_ladders_run(cfg, log=lambda m: None))
+    assert len(started) == 1  # the second set saw the first's 0.2 reserved: 0.4 would pass 0.3

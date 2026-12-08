@@ -103,15 +103,22 @@ def per_model_settings(app_cfg: AppConfig) -> Dict[str, Dict[str, Any]]:
         if agent.provider == "local" and agent.port:
             entry["local_server"] = {**local_servers.serve_settings(app_cfg, agent),
                                      **local_servers.server_build(app_cfg, agent)}
+        if agent.type == "decision":  # what it is sent with every question (Laya's input length, where a long game
+            # outgrows it) and how many options it takes at once (more are asked in chunks)
+            entry["decision_request"] = agent.decision_request
+            entry["decision_max_options"] = agent.decision_max_options
         if agent.type == "direct_llm":  # what its battle and draft requests send, by the provider's own mapping
             reasoning, budget = agent.thinking(rules)
             client = LLMClient.from_provider_name(agent.provider or "openrouter", providers=app_cfg.providers,
                                                   model_override=agent.model)
             sent = client.thinking_fields(reasoning or "off", budget)
+            # whether its requests carry a session_id (one upstream per game, or per draft), not the id itself
+            sticky = client.sticky_routing(batched=bool(agent.batch.get(rules.version)))
             entry["battle_request"] = {"thinking": sent, "max_tokens": rules.max_output_tokens,
-                                       "temperature": agent.temperature}
+                                       "temperature": agent.temperature,
+                                       "session_id": "per game and player" if sticky else None}
             entry["draft_request"] = {"thinking": sent, "max_tokens": rules.draft_max_output_tokens or rules.max_output_tokens,
-                                      "temperature": agent.temperature}
+                                      "temperature": agent.temperature, "session_id": "per draft" if sticky else None}
         out[cid] = entry
     return out
 
@@ -140,6 +147,10 @@ def freeze_problems(app_cfg: AppConfig) -> List[str]:
         for name in ("roster", "bridges", "credit_funded"):
             if getattr(schedule, name) is None:
                 problems.append(f"schedule.{name} isn't set (the user's choice)")
+        # every paid model's bridge games would wait on a batched bridge's batches (minutes to hours a turn)
+        slow = [b for b in schedule.bridges or [] if b in app_cfg.agents and app_cfg.agents[b].batch.get(rules.version)]
+        if slow:
+            problems.append(f"a batched bridge ({', '.join(slow)}): bridges play unbatched")
         local = [k for k in schedule.roster or [] if k in app_cfg.agents and app_cfg.agents[k].provider == "local"]
         if local and not rules.local_ctx:
             problems.append("local models in the roster and no local_ctx: measure it first (ladder local-context on a "

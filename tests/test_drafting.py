@@ -170,6 +170,12 @@ def test_a_draft_whose_sets_were_never_written_is_not_played(monkeypatch):
     assert record["replaced_pokemon"] == 6 and not record["playable"]
 
 
+def test_a_draft_answer_cut_by_the_server_s_context_keeps_no_draft(monkeypatch):
+    # WS 2.3: the harness's limit, not the model's: no draft is kept and none counts against the model
+    with pytest.raises(draft.DraftUnavailable, match="server's context"):
+        _draft(monkeypatch, [(PICKS, "stop"), ("<thought>long", "context")], validate=lambda text: [])
+
+
 def test_the_sets_are_not_asked_once_a_pick_was_replaced(monkeypatch):
     bad = "<pokemon>\nMewtwo\n</pokemon>"
     record, model = _draft(monkeypatch, [(bad, "stop")] * 3, validate=lambda text: [])

@@ -17,7 +17,9 @@ import aiohttp
 
 from rotomarena.config import AgentConfig, AppConfig
 from rotomarena import local_servers
-from rotomarena.llm.client import _RATE_LIMIT_WAITS, ProviderLimitError, _is_quota, _local_gate
+from rotomarena.llm.client import (
+    _RATE_LIMIT_WAITS, ContextExceeded, ProviderLimitError, _is_quota, _local_gate, is_context_error,
+)
 from rotomarena.llm.schemas import LLMUsageMetrics
 
 MAX_OPTIONS = 255  # per Choice question
@@ -84,8 +86,13 @@ class DecisionClient:
     POST /v1/systemone (the same request; Drex and Laya serve it)."""
 
     def __init__(self, url: str, api_key: Optional[str], model: str, provider_name: str = "openrouter",
-                 extra: Optional[Dict[str, Any]] = None, max_options: int = MAX_OPTIONS, port: Optional[int] = None):
+                 extra: Optional[Dict[str, Any]] = None, max_options: int = MAX_OPTIONS, port: Optional[int] = None,
+                 input_limit: Optional[int] = None):
         self.url = url
+        # The most input the model takes as the harness serves it (Laya's max_len, a llama.cpp slot's context, the
+        # provider's documented context length): recorded with every decision, and a request reaching it counts as
+        # the harness's limit (ContextExceeded), never as the model's answer. None when unknown.
+        self.input_limit = input_limit
         self.port = port  # a local server's: its requests take the GPU's turn and, when swapping, load it first
         self.api_key = api_key
         self.model = model
@@ -102,8 +109,13 @@ class DecisionClient:
             root = app_cfg.providers[provider].base_url.rstrip("/")
             url = (root[: -len("/api/v1")] if root.endswith("/api/v1") else root) + DECISIONS_PATH
             api_key = app_cfg.providers[provider].get_api_key()
+        if agent.port:
+            limit = (agent.decision_request.get("max_len")  # Laya: it reports what it cut (usage.truncated)
+                     or local_servers.serve_settings(app_cfg, agent)["ctx"])  # Drex on llama.cpp: refuses past it
+        else:
+            limit = documented_input_limit(agent.model or "", app_cfg.providers[provider].base_url)
         return cls(url, api_key, agent.model, provider, agent.decision_request,
-                   agent.decision_max_options or MAX_OPTIONS, port=agent.port)
+                   agent.decision_max_options or MAX_OPTIONS, port=agent.port, input_limit=limit)
 
     async def _request(self, body: Dict[str, Any], headers: Dict[str, str]) -> Tuple[Any, int]:
         async with aiohttp.ClientSession() as session:
@@ -137,6 +149,9 @@ class DecisionClient:
                 await asyncio.sleep(2 * errors)
                 continue
             message = str((data or {}).get("error") or data)[:500] if status != 200 else ""
+            if status == 413 or (status == 400 and is_context_error(message)):  # Laya's server refuses a state over its
+                # size limit (413, "state too large"); llama.cpp (Drex) one past its context (400)
+                raise ContextExceeded(f"{self.model}: the state outgrew the server's context: {message[:300]}")
             if status == 402 or (status == 429 and _is_quota(message)):
                 raise ProviderLimitError(f"{status}: {message}")
             if status == 429:
@@ -158,10 +173,26 @@ class DecisionClient:
             used = Usage(requests=1, input_tokens=int(usage.get("input_tokens") or 0),
                          cost_usd=float(usage.get("cost") or 0.0), latency_ms=(time.perf_counter() - start) * 1000,
                          model=self.model, served_model=str(data.get("model") or ""))
+            # Laya cuts a state past its max_len and says so; an API that says nothing is judged by its input
+            # against the documented limit (a state reaching it may have been cut without a word)
+            truncated = int(usage.get("truncated") or 0)
+            dropped = int(usage.get("state_tokens_dropped") or 0)
+            # (Laya's input_tokens add up the windows it scanned, so its own report is the one that counts)
+            reports = "truncated" in usage or "state_tokens_dropped" in usage
+            at_limit = bool(not reports and self.input_limit and used.input_tokens >= self.input_limit)
+            problem = ("the state was cut to fit the model's input" if truncated or dropped else
+                       "the input reached the model's documented limit" if at_limit else None)
             used.records = [{"prompt_tokens": used.input_tokens, "cost_usd": used.cost_usd,
-                             "latency_ms": used.latency_ms, "finish_reason": "decision", "model": self.model,
-                             "served_model": used.served_model, "upstream": str(data.get("provider") or ""),
-                             "provider": self.provider_name, "problem": None}]
+                             "latency_ms": used.latency_ms, "finish_reason": "context" if problem else "decision",
+                             "model": self.model, "served_model": used.served_model,
+                             "upstream": str(data.get("provider") or ""), "provider": self.provider_name,
+                             "input_limit": self.input_limit, "truncated": truncated, "state_tokens_dropped": dropped,
+                             "problem": problem}]
+            if problem:
+                error = ContextExceeded(f"{self.model}: {problem} ({used.input_tokens} tokens read, limit "
+                                        f"{self.input_limit}, {dropped} dropped)")
+                error.records = used.records
+                raise error
             return data["answers"], used
 
     async def choose(self, state: Any, questions: Dict[str, Question],
@@ -201,6 +232,26 @@ class DecisionClient:
             for name in finals:
                 out[name] = _parse(answers[name], {k: "" for k in finals[name]["criteria"]})
         return out, usage
+
+
+_LIMITS: Dict[str, Optional[int]] = {}
+
+
+def documented_input_limit(model: str, base_url: str) -> Optional[int]:
+    """The smallest context length OpenRouter documents across the model's endpoints (/models/<id>/endpoints),
+    fetched once per process; None when it can't be read."""
+    if model not in _LIMITS:
+        import urllib.request
+
+        try:
+            url = base_url.rstrip("/") + f"/models/{model}/endpoints"
+            with urllib.request.urlopen(url, timeout=20) as r:
+                endpoints = (json.loads(r.read()).get("data") or {}).get("endpoints") or []
+            lengths = [e["context_length"] for e in endpoints if e.get("context_length")]
+            _LIMITS[model] = min(lengths) if lengths else None
+        except Exception:
+            _LIMITS[model] = None
+    return _LIMITS[model]
 
 
 def _chunks(options: Dict[str, str], max_options: int = MAX_OPTIONS) -> List[Dict[str, str]]:

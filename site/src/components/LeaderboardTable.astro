@@ -19,7 +19,7 @@ const none = { rating: null, ci_low: null, ci_high: null };
 const tiers = ((meta as any).price_tiers ?? []) as { name: string; low: number; high: number | null }[];
 // Why its default moves were played: the model's own failures, then the infrastructure's; and the second tries
 const SOURCE_NAMES: [string, string][] = [['invalid', 'illegal move'], ['parse_error', 'unreadable answer'], ['length', 'cut off'],
-  ['api_error', 'API error'], ['timeout', 'timeout'], ['error', 'harness error']];
+  ['api_error', 'API error'], ['timeout', 'timeout'], ['context', 'past the context served'], ['error', 'harness error']];
 const fallbackTitle = (m: Model) => {
   const asked = Object.entries(m.decision_sources).reduce((n, [k, v]) => (k === 'forced' ? n : n + v), 0) || 1;
   const parts = SOURCE_NAMES.filter(([k]) => m.decision_sources[k]).map(([k, label]) => `${label} ${fmtPct(m.decision_sources[k] / asked, 1)}`);

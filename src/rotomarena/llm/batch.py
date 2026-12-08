@@ -34,6 +34,10 @@ class BatchFailed(RuntimeError):
     """A batched request came back with an error (or its batch failed): the turn falls back like an API error."""
 
 
+class _EndpointError(BatchFailed):
+    """The batch endpoint erred twice running: the model's batching is down (BatchQueue's circuit breaker)."""
+
+
 def drops_temperature(model: str, reasoning: Optional[Dict[str, Any]]) -> bool:
     """Whether a batched request goes without its temperature: Claude thinks only at temperature 1; a direct request
     ignores the temperature, a batched one drops the thinking instead (12 Oct: Sonnet at 0.7 thought 0 tokens batched
@@ -42,7 +46,13 @@ def drops_temperature(model: str, reasoning: Optional[Dict[str, Any]]) -> bool:
 
 
 class BatchQueue:
-    """Collects requests per (model, provider pinning) and sends them as batches."""
+    """Collects requests per (model, provider pinning) and sends them as batches.
+
+    A circuit breaker per model: once a batch ends failed, expired or cancelled, or the batch endpoint errs twice
+    running (submitting, or polling one batch), that model's batching is down for the rest of the process: its
+    waiting and later turns fail at once (BatchFailed, an API error to the player), so a game whose batches stopped
+    voids in minutes instead of waiting turn_timeout on every turn, and the run rests the model (two void games in a
+    row). The same command, run again, starts with batching up."""
 
     def __init__(self, api_key: str, flush_seconds: float = 15.0, max_requests: int = 500,
                  poll_seconds: float = 30.0, log: Callable[[str], None] = print, heartbeat: Path = DEFAULT_HEARTBEAT):
@@ -54,12 +64,32 @@ class BatchQueue:
         self.log = log
         self._pending: Dict[Tuple[str, str], List[Tuple[str, Dict[str, Any], asyncio.Future]]] = {}
         self._flushers: Dict[Tuple[str, str], asyncio.Task] = {}
+        self._down: Dict[str, str] = {}  # model: why its batching is down
+        self._waiting: Dict[str, set] = {}  # model: futures of its requests sent and not answered yet
+        self._submit_errors: Dict[str, int] = {}  # model: submit errors in a row
+
+    def _trip(self, model: str, why: str) -> None:
+        """Batching for this model is down: every request of it still waiting fails now."""
+        if model not in self._down:
+            self._down[model] = why
+            self.log(f"batching for {model} is down for this run: {why}")
+        waiting = list(self._waiting.pop(model, set()))
+        for key in [k for k in self._pending if k[0] == model]:
+            waiting += [future for _, _, future in self._pending.pop(key)]
+            flusher = self._flushers.pop(key, None)
+            if flusher:
+                flusher.cancel()
+        for future in waiting:
+            if not future.done():
+                future.set_exception(BatchFailed(f"batching for {model} is down: {why}"))
 
     async def submit(self, create_kwargs: Dict[str, Any]) -> ChatCompletion:
         """One chat completion request (the kwargs a direct call would take), answered when its batch completes."""
         body = {k: v for k, v in create_kwargs.items() if k != "extra_body"}
         body.update(create_kwargs.get("extra_body") or {})
         model = body.pop("model")
+        if model in self._down:
+            raise BatchFailed(f"batching for {model} is down: {self._down[model]}")
         provider = body.pop("provider", None)
         if drops_temperature(model, body.get("reasoning")):
             body.pop("temperature", None)
@@ -90,26 +120,43 @@ class BatchQueue:
         payload["completion_window"] = "24h"
         payload["requests"] = [{"custom_id": cid, "body": body} for cid, body, _ in items]
         futures = {cid: future for cid, _, future in items}
+        self._waiting.setdefault(model, set()).update(futures.values())
         try:
             batch = await self._run(payload)
+            if batch.get("status") != "completed":
+                self._trip(model, f"a batch ended {batch.get('status')}")
             self._resolve(model, batch, futures)
         except Exception as e:  # the whole batch: every waiting turn falls back
+            if isinstance(e, _EndpointError):
+                self._trip(model, str(e))
             for future in futures.values():
                 if not future.done():
                     future.set_exception(BatchFailed(f"batch of {len(items)} for {model}: {e}"))
+        finally:
+            self._waiting.get(model, set()).difference_update(futures.values())
 
     async def _run(self, payload: Dict[str, Any]) -> Dict[str, Any]:
         headers = {"Authorization": f"Bearer {self.api_key}", "Content-Type": "application/json"}
         timeout = aiohttp.ClientTimeout(total=120)
         async with aiohttp.ClientSession(timeout=timeout) as session:
-            async with session.post(BATCHES_URL, data=json.dumps(payload), headers=headers) as r:
-                created = await r.json(content_type=None)
-                if r.status >= 300:
-                    raise BatchFailed(f"submit {r.status}: {str(created)[:400]}")
+            model = payload["model"]
+            try:
+                async with session.post(BATCHES_URL, data=json.dumps(payload), headers=headers) as r:
+                    created = await r.json(content_type=None)
+                    status = r.status
+            except (aiohttp.ClientError, asyncio.TimeoutError) as e:
+                created, status = str(e), 0
+            if status >= 300 or status == 0:
+                self._submit_errors[model] = self._submit_errors.get(model, 0) + 1
+                error = (_EndpointError if self._submit_errors[model] >= 2 else BatchFailed)
+                raise error(f"submit {status or 'connection error'}: {str(created)[:400]}"
+                            + (" (twice running)" if error is _EndpointError else ""))
+            self._submit_errors[model] = 0
             batch_id = created["id"]
             started = time.time()
             self.log(f"batch {batch_id}: {len(payload['requests'])} requests for {payload['model']}")
             wait = self.poll_seconds
+            failed_polls = 0
             while True:
                 await asyncio.sleep(wait)
                 try:
@@ -117,10 +164,18 @@ class BatchQueue:
                     self.heartbeat.touch()
                 except OSError:
                     pass
-                async with session.get(f"{BATCHES_URL}/{batch_id}", headers=headers) as r:
-                    batch = await r.json(content_type=None)
-                if r.status >= 300:
+                try:
+                    async with session.get(f"{BATCHES_URL}/{batch_id}", headers=headers) as r:
+                        batch = await r.json(content_type=None)
+                        status = r.status
+                except (aiohttp.ClientError, asyncio.TimeoutError, ValueError) as e:
+                    batch, status = {"error": str(e)}, 0
+                if status >= 300 or status == 0:
+                    failed_polls += 1
+                    if failed_polls >= 2:
+                        raise _EndpointError(f"polling batch {batch_id} failed twice running: {str(batch)[:300]}")
                     continue  # a failed poll: try again
+                failed_polls = 0
                 if batch.get("status") in TERMINAL:
                     self.log(f"batch {batch_id}: {batch['status']} after {(time.time() - started) / 60:.1f} min")
                     return batch

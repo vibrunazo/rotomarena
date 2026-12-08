@@ -10,7 +10,7 @@ from poke_env.battle import Battle
 from poke_env.player import BattleOrder
 
 from rotomarena.agents.base import BaseBenchmarkPlayer
-from rotomarena.llm.client import ProviderLimitError
+from rotomarena.llm.client import ContextExceeded, ProviderLimitError
 from rotomarena.llm.decisions import Choice, DecisionClient, Question, Usage
 from rotomarena.llm.prompts import format_battle_state, format_team_preview
 
@@ -84,8 +84,11 @@ class DecisionPlayer(BaseBenchmarkPlayer):
                                             {k: _describe(k, t, tera) for k, (t, tera) in options.items()})
         except Exception as e:
             fallback = self.choose_default_order(battle)
+            context = isinstance(e, ContextExceeded)
             self.record_turn_telemetry(battle=battle, chosen_order=fallback,
-                                       reasoning=f"[API ERROR] {e}. Default move played.", decision_source="api_error")
+                                       reasoning=f"[{'CONTEXT' if context else 'API ERROR'}] {e}. Default move played.",
+                                       decision_source="context" if context else "api_error",
+                                       attempt_metrics=getattr(e, "records", None))
             return fallback
         target, special = options[choice.choice]
         order = self.create_order(target, terastallize=special == "tera", mega=special == "mega")
@@ -106,6 +109,8 @@ class DecisionPlayer(BaseBenchmarkPlayer):
             lead = next(i for i, m in enumerate(members) if f"LEAD: {m.species}" == choice.choice)
         except asyncio.TimeoutError:
             source, note = "timeout", f"[TIMEOUT] No lead chosen within {self.turn_timeout:.0f}s."
+        except ContextExceeded as e:
+            source, note = "context", f"[CONTEXT] {e}."
         except Exception as e:
             source, note = "api_error", f"[API ERROR] {e}."
         message = self.bring_order(battle, [lead])
@@ -135,6 +140,8 @@ class DecisionPlayer(BaseBenchmarkPlayer):
                 notes.append(f"{'Lead' if slot == 0 else f'Pick {slot + 1}'}: {choice.summary()}")
         except asyncio.TimeoutError:
             source, note = "timeout", f"[TIMEOUT] No team chosen within {self.turn_timeout:.0f}s."
+        except ContextExceeded as e:
+            source, note = "context", f"[CONTEXT] {e}."
         except Exception as e:
             source, note = "api_error", f"[API ERROR] {e}."
         message = self.bring_order(battle, chosen)

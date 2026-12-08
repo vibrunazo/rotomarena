@@ -205,6 +205,10 @@ def llm_client_for(agent_cfg: AgentConfig, app_config: AppConfig) -> LLMClient:
     client = LLMClient.from_provider_name(agent_cfg.provider or "openrouter", providers=providers,
                                           model_override=agent_cfg.model)
     client.only_providers = app_config.ruleset.provider_routing.get(agent_cfg.name)  # a rule of the version
+    if agent_cfg.provider == "local" and agent_cfg.port:  # its slot's context: a cut there is the harness's
+        from rotomarena import local_servers
+
+        client.context_tokens = local_servers.serve_settings(app_config, agent_cfg)["ctx"]
     if agent_cfg.batch.get(app_config.ruleset.version):
         from rotomarena.llm.batch import shared_queue
 
