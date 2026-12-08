@@ -81,17 +81,21 @@ def _code_hash(files) -> str:
 
 
 def per_model_settings(app_cfg: AppConfig) -> Dict[str, Dict[str, Any]]:
-    """Every active model's own settings under the version being played (frozen with the version from c6): its
-    thinking exception and provider routing, whether it is batched, and a local model's server settings."""
+    """Every model's own settings under the version being played (frozen with the version from c6): its thinking
+    exception and provider routing, whether it is batched, and a local model's server settings. With a schedule (c6)
+    the roster's models, whatever their `active` flag, and the control bots its schedule plays; otherwise every
+    active model and bot."""
     from rotomarena import local_servers
 
     rules = app_cfg.ruleset
+    roster = set(rules.schedule.roster or []) if rules.schedule and rules.schedule.roster else None
+    bots = set(rules.schedule.bot_mirrors) if roster is not None else None
     out = {}
     for cid, agent in app_cfg.agents.items():
-        if agent.active and agent.role == "control" and agent.type in BOT_CODE:
+        if agent.role == "control" and agent.type in BOT_CODE and (cid in bots if bots is not None else agent.active):
             out[cid] = {"type": agent.type, "code": _code_hash(BOT_CODE[agent.type])}
             continue
-        if not agent.active or agent.type not in ("direct_llm", "decision"):
+        if agent.type not in ("direct_llm", "decision") or not (cid in roster if roster is not None else agent.active):
             continue
         entry: Dict[str, Any] = {"model": agent.model, "provider": agent.provider}
         if cid in rules.thinking_exceptions:
@@ -151,6 +155,17 @@ def freeze_problems(app_cfg: AppConfig) -> List[str]:
         slow = [b for b in schedule.bridges or [] if b in app_cfg.agents and app_cfg.agents[b].batch.get(rules.version)]
         if slow:
             problems.append(f"a batched bridge ({', '.join(slow)}): bridges play unbatched")
+        # every roster model is in the registry, active (or the run would leave it out) and has its frozen settings
+        unknown = [k for k in schedule.roster or [] if k not in app_cfg.agents]
+        if unknown:
+            problems.append(f"roster models not in the registry: {', '.join(unknown)}")
+        inactive = [k for k in schedule.roster or [] if k in app_cfg.agents and not app_cfg.agents[k].active]
+        if inactive:
+            problems.append(f"roster models not active (the run would leave them out): {', '.join(inactive)}")
+        covered = per_model_settings(app_cfg) if schedule.roster else {}
+        missing = [k for k in schedule.roster or [] if k in app_cfg.agents and k not in covered]
+        if missing:
+            problems.append(f"roster models with no per-model settings to freeze: {', '.join(missing)}")
         local = [k for k in schedule.roster or [] if k in app_cfg.agents and app_cfg.agents[k].provider == "local"]
         if local and not rules.local_ctx:
             problems.append("local models in the roster and no local_ctx: measure it first (ladder local-context on a "

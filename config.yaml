@@ -702,7 +702,7 @@ agents:
   # roster yet. Gemini 4 Hydrogen $1.50/$7.50 per million tokens (cached input $0.075), Gemini 4 Neon $3/$15 ($0.15),
   # GPT-6.2 Sol $2/$10 ($0.10); each has a :batch endpoint at half price (c6 batches only Anthropic and OpenAI)
   gemini_4_hydrogen:
-    active: false
+    active: true   # 8 Dec: in c6's roster (inactive, it was left out of the frozen per-model rules)
     type: "direct_llm"
     display_name: "Gemini 4 Hydrogen"
     provider: "openrouter"
@@ -710,7 +710,7 @@ agents:
     released: "2026-11-12"
     weights: "closed"
   gemini_4_neon:
-    active: false
+    active: true   # 8 Dec: in c6's roster (inactive, it was left out of the frozen per-model rules)
     type: "direct_llm"
     display_name: "Gemini 4 Neon"
     provider: "openrouter"
@@ -718,7 +718,7 @@ agents:
     released: "2026-11-18"
     weights: "closed"
   gpt_6_2_sol:
-    active: false
+    active: true   # 8 Dec: in c6's roster (inactive, it was left out of the frozen per-model rules)
     type: "direct_llm"
     display_name: "GPT-6.2 Sol"
     provider: "openrouter"
@@ -727,6 +727,18 @@ agents:
     # Claude models run on credits (batching saves no cash), GPT-6 Luna Pro would save under $0.50 for 42 slow games
     batch: {c6: true}
     released: "2026-11-17"
+    weights: "closed"
+  muse_ember_1_1:   # added 8 Dec (user: "add to rotomarena", from an X post): Meta's lightweight execution model, the
+    # successor to Muse Ember (1.0, not registered), listed on OpenRouter 8 Dec 2026 as meta/muse-ember-1.1:free (free,
+    # 1M context, reasoning mandatory, default effort max). No paid endpoint listed yet, no published weights or
+    # parameter count, no Meta announcement found. Registered only: not active, in no roster (c6's roster and
+    # per-model rules are frozen-bound; entering it is the user's call)
+    active: false
+    type: "direct_llm"
+    display_name: "Muse Ember 1.1"
+    provider: "openrouter"
+    model: "meta/muse-ember-1.1:free"
+    released: "2026-12-08"
     weights: "closed"
   solar_pro_4:
     type: "direct_llm"

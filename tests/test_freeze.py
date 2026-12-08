@@ -352,3 +352,20 @@ def test_a_batched_bridge_refuses_the_freeze():
     bridge = cfg.ruleset.schedule.bridges[0]
     cfg.agents[bridge] = cfg.agents[bridge].model_copy(update={"batch": {"c6": True}})
     assert any("batched bridge" in p for p in freeze_problems(cfg))
+
+
+def test_every_roster_model_is_frozen_and_nothing_else_but_the_bots(tmp_path):
+    """8 Dec: three roster models were `active: false` and a freeze would have stored c6 without their settings."""
+    from rotomarena.rulesets import freeze_problems, per_model_settings
+    cfg = frozen_cfg(tmp_path)
+    cfg.agents["other"] = AgentConfig(name="other", type="direct_llm", provider="openrouter", model="x/other")
+    cfg.agents["pokechamp"] = AgentConfig(name="pokechamp", type="pokechamp", role="control")
+    assert set(per_model_settings(cfg)) == {"m", "pokechamp"}  # the roster and the schedule's bots, no one else
+    cfg.agents["m"] = cfg.agents["m"].model_copy(update={"active": False})
+    assert "m" in per_model_settings(cfg)  # frozen whatever the flag says...
+    assert any("not active" in p for p in freeze_problems(cfg))  # ...but the freeze refuses: the run would skip it
+    cfg.agents["m"] = cfg.agents["m"].model_copy(update={"active": True})
+    cfg.ruleset.schedule = cfg.ruleset.schedule.model_copy(update={"roster": ["m", "ghost"]})
+    assert any("not in the registry: ghost" in p for p in freeze_problems(cfg))
+    cfg.agents["ghost"] = AgentConfig(name="ghost", type="heuristic")  # not a model: nothing to freeze
+    assert any("no per-model settings to freeze: ghost" in p for p in freeze_problems(cfg))
