@@ -163,6 +163,30 @@ def test_a_draft_with_a_replaced_pokemon_or_still_illegal_is_not_played():
     assert playable_team({"team": "old", "more": [{"team": "older"}]}, 1) == "older"  # c5 drafts: every one played
 
 
+def test_a_draft_whose_sets_were_never_written_is_not_played(monkeypatch):
+    # every set attempt cut off: repair fills six stubs, which aren't the model's sets (7 Dec)
+    record, model = _draft(monkeypatch, [(PICKS, "stop")] + [("<thought>long", "length")] * 3, validate=lambda text: [])
+    assert len(record["attempts"]) == 3 and record["stub_pokemon"] == 6
+    assert record["replaced_pokemon"] == 6 and not record["playable"]
+
+
+def test_the_sets_are_not_asked_once_a_pick_was_replaced(monkeypatch):
+    bad = "<pokemon>\nMewtwo\n</pokemon>"
+    record, model = _draft(monkeypatch, [(bad, "stop")] * 3, validate=lambda text: [])
+    assert len(model.calls) == 3 and record["attempts"] == [] and "not playable" in record["sets_skipped"]
+    assert record["picks"]["repairs"] and not record["playable"]
+
+
+def test_drafting_stops_once_the_minimum_can_no_longer_be_reached():
+    ok, bad = {"playable": True}, {"playable": False}
+    assert draft.drafts_not_attempted([], 6, 3) is None
+    assert draft.drafts_not_attempted([bad, bad, bad], 6, 3) is None  # three left can still make three
+    assert draft.drafts_not_attempted([bad, bad, ok, bad], 6, 3) is None  # one so far and two left
+    stop = draft.drafts_not_attempted([bad, bad, ok, bad, bad], 6, 3)
+    assert stop["drafts"] == 1 and "4 of its first 5" in stop["why"]
+    assert draft.drafts_not_attempted([bad] * 5, 6, None) is None  # no minimum (c5 and before): all are drafted
+
+
 def test_fewer_legal_drafts_than_the_minimum_is_dnf(monkeypatch):
     from rotomarena import ladder
 
@@ -175,6 +199,12 @@ def test_fewer_legal_drafts_than_the_minimum_is_dnf(monkeypatch):
     monkeypatch.setattr(ladder, "load_drafts", lambda *a, **kw: {"a": three, "b": two})
     said = []
     assert ladder.round_robin_ids(cfg, log=said.append) == ["a"] and "DNF (no legal team)" in said[0]
+    # a drafting stopped early leaves fewer records: the same DNF, so it plays nothing and is nobody's partner
+    stopped = {"team": "t", "playable": False, "more": [{"team": "t", "playable": False}, {"team": "t"},
+                                                        {"team": "t", "playable": False}],
+               "not_attempted": {"drafts": 2, "why": "x"}}
+    monkeypatch.setattr(ladder, "load_drafts", lambda *a, **kw: {"a": three, "b": stopped})
+    assert ladder.round_robin_ids(cfg) == ["a"]
 
 
 def test_decision_drafts_draw_from_their_probabilities_reproducibly():

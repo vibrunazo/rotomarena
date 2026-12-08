@@ -421,10 +421,20 @@ def round_robin_ids(app_cfg: AppConfig, log: Callable[[str], None] = lambda msg:
     """Who plays the round robin: every active model with a team of its own under this version (a model without one
     yet, say its provider was down, joins later), and the active control bots, which borrow their opponent's."""
     ids = [k for k, a in app_cfg.agents.items() if a.is_model and a.active]
+    schedule = app_cfg.ruleset.schedule
+    if schedule and schedule.roster:  # c6: the roster's models only (the rest aren't in the run, nothing to say)
+        ids = [k for k in ids if k in schedule.roster]
     if app_cfg.ruleset.team_mode == "draft":
+        from rotomarena.schedule import held
+
         drafts = load_drafts(app_cfg.drafts_dir, version=app_cfg.ruleset.version, fmt=app_cfg.ruleset.format)
+        least = app_cfg.ruleset.min_legal_drafts
+        waiting = set(held(app_cfg, ids, {}))  # by the hold's estimates: a held model drafts nothing yet
         for k in [k for k in ids if not playable_team(drafts.get(k) or {})]:
-            log(f"{k} sits out: no team of its own under {app_cfg.ruleset.version} yet (rotomarena teams draft {k})")
+            log(f"{k} sits out: " + (
+                "held (ladder.hold), it drafts when the hold is lifted" if k in waiting and k not in drafts else
+                "DNF (no legal team): none of its drafts is its own legal team" if least and k in drafts else
+                f"no team of its own under {app_cfg.ruleset.version} yet (rotomarena teams draft {k})"))
             ids.remove(k)
         stored = stored_rules(app_cfg.ruleset.version, app_cfg.rulesets_dir) or {}
         for k, why in withdrawals(load_matches(app_cfg.telemetry.output_dir, app_cfg.ruleset.version), stored).items():

@@ -101,7 +101,8 @@ def per_model_settings(app_cfg: AppConfig) -> Dict[str, Dict[str, Any]]:
         if agent.batch.get(rules.version):
             entry["batch"] = True
         if agent.provider == "local" and agent.port:
-            entry["local_server"] = local_servers.serve_settings(app_cfg, agent)
+            entry["local_server"] = {**local_servers.serve_settings(app_cfg, agent),
+                                     **local_servers.server_build(app_cfg, agent)}
         if agent.type == "direct_llm":  # what its battle and draft requests send, by the provider's own mapping
             reasoning, budget = agent.thinking(rules)
             client = LLMClient.from_provider_name(agent.provider or "openrouter", providers=app_cfg.providers,

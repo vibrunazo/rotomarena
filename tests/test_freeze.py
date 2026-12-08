@@ -308,3 +308,22 @@ def test_setting_or_lifting_a_hold_changes_no_fingerprint():
     assert rules() == held_rules
     tracked.ladder.hold = {"c6": HoldConfig(tiers=["paid", "very expensive"], estimates={"glm_5_3": 0.5})}
     assert rules() == held_rules
+
+
+def test_a_local_model_s_frozen_entry_records_its_catalog_entry_and_the_launcher(tmp_path):
+    from rotomarena import local_servers
+    from rotomarena.config import AgentConfig
+    tools = tmp_path / "tools" / "llm" / "llamacpp"
+    tools.mkdir(parents=True)
+    (tools / "models.json").write_text('{"drex-v1.5": {"label": "Drex", "file": "drex.gguf", "runtime": "drex", '
+                                       '"decision": true, "size_gb": 9.5}}', encoding="utf-8")
+    (tools / "launcher.py").write_bytes(b"-ub ctx\r\n")
+    cfg = AppConfig()
+    cfg.local_llm.gen = str(tmp_path / "gen.py")
+    agent = AgentConfig(name="drex_v1_5", type="decision", provider="local", model="drex-v1.5", port=8090)
+    built = local_servers.server_build(cfg, agent)
+    assert built["catalog"] == {"file": "drex.gguf", "runtime": "drex", "decision": True}  # label and size left out
+    (tools / "launcher.py").write_bytes(b"-ub ctx\n")
+    assert local_servers.server_build(cfg, agent)["launcher"] == built["launcher"]  # line endings don't count
+    (tools / "launcher.py").write_bytes(b"-ub 2048\n")
+    assert local_servers.server_build(cfg, agent)["launcher"] != built["launcher"]

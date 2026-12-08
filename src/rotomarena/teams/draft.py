@@ -440,7 +440,7 @@ async def draft_team(agent: AgentConfig, app_cfg: AppConfig, attempts: int = ATT
         "drafted_at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
         "picks": {"attempts": [], "legal": False, "species": [], "repairs": [], "empty_retries": []},
         "attempts": [], "empty_retries": [], "legal": False, "team": None, "thought": None, "repaired": False,
-        "repairs": [], "normalised": False,
+        "repairs": [], "normalised": False, "stub_pokemon": 0,
     }
     prompts = prompts_for(rules["id"])
 
@@ -474,6 +474,7 @@ async def draft_team(agent: AgentConfig, app_cfg: AppConfig, attempts: int = ATT
     picks: List[str] = []
     plan: Optional[str] = None
     last: List[Dict[str, str]] = []
+    filled: Optional[Dict[str, Any]] = None
     if keep_picks:
         record["picks"] = json.loads(json.dumps(keep_picks))
         picks = list(keep_picks["species"])
@@ -504,6 +505,12 @@ async def draft_team(agent: AgentConfig, app_cfg: AppConfig, attempts: int = ATT
         record["picks"]["repairs"] = [c for c in filled["changes"] if "replaced by" in c or "filled with" in c]
         log(f"  picks repaired: {', '.join(picks)}")
     record["picks"]["species"] = picks
+    if record["picks"]["repairs"]:  # a Pokémon replaced: the draft can't be played whatever its sets, so none are asked
+        record.update(team=filled["team"] if filled else None,
+                      sets_skipped="its picks had a Pokémon replaced: the draft is not playable")
+        log("  sets skipped: a pick was replaced, so the draft is not playable")
+        finish(record)
+        return record
 
     # Stage 2: the sets, given each pick's legal abilities, items and moves, in a fresh conversation without the list
     options = species_options(app_cfg, picks)
@@ -554,6 +561,9 @@ async def draft_team(agent: AgentConfig, app_cfg: AppConfig, attempts: int = ATT
         last = retry(best["answer"], prompts["retry_build"], cut + best["problems"])
     if record["team"] is None:  # the least broken team, repaired
         best = _least_broken(record["attempts"], "team")
+        # with no team written at all, repair starts from stubs: those Pokémon's sets aren't the model's, so each
+        # counts as replaced and the draft is neither played nor rated
+        record["stub_pokemon"] = 0 if (best or {}).get("team") else len(picks)
         fixed = repair_team(app_cfg, ((best or {}).get("team") or "\n\n".join(f"{p}\n- Protect" for p in picks)) + "\n",
                             seed=f"{agent.name}:{draft_index}")
         record.update(team=fixed["team"], repairs=fixed["changes"], repaired_pokemon=fixed["replaced"],
@@ -567,14 +577,26 @@ async def draft_team(agent: AgentConfig, app_cfg: AppConfig, attempts: int = ATT
 
 def finish(record: Dict[str, Any]) -> None:
     """Whether a draft is played, from what its repair did: a draft with a Pokémon replaced (in its picks or its
-    sets) is not the model's own team and is neither played nor rated; one still illegal after repair is refused;
-    item-, move- and stat-level fixes are allowed and flagged."""
-    replaced = len(record["picks"].get("repairs") or []) + (record.get("repaired_pokemon") or 0)
+    sets, or a set the model never wrote, filled in from a stub) is not the model's own team and is neither played
+    nor rated; one still illegal after repair is refused; item-, move- and stat-level fixes are allowed and flagged."""
+    replaced = (len(record["picks"].get("repairs") or []) + (record.get("repaired_pokemon") or 0)
+                + (record.get("stub_pokemon") or 0))
     record["repaired"] = not record["picks"]["legal"] or bool(record["repairs"])
     record["legal"] = not record["repaired"]
     record["replaced_pokemon"] = replaced
     record["refused"] = bool(record.get("still_illegal"))
     record["playable"] = replaced == 0 and not record["refused"]
+
+
+def drafts_not_attempted(records: List[Dict[str, Any]], count: int, least: Optional[int]) -> Optional[Dict[str, Any]]:
+    """Once a model's drafts so far can no longer reach `least` playable ones in `count` (ruleset.min_legal_drafts),
+    the rest are not attempted: {drafts, why} for its first record; None while it still can."""
+    done = len(records)
+    own = sum(1 for r in records if r.get("playable", True))
+    if not least or own + (count - done) >= least:
+        return None
+    return {"drafts": count - done, "why": f"{done - own} of its first {done} drafts were not its own legal team, so "
+            f"it could no longer reach {least} (ruleset.min_legal_drafts)"}
 
 
 def playable_drafts(record: Dict[str, Any]) -> List[Dict[str, Any]]:

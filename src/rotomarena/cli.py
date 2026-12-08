@@ -141,7 +141,9 @@ def teams_draft(
     """Each model builds its own Gen 9 OU team from the format's rules; Showdown's validator referees.
     Saves every attempt to data/drafts/<format>/<config id>.json."""
     from rotomarena.rulesets import rules_hash, stored_rules
-    from rotomarena.teams.draft import DraftUnavailable, draft_team, load_drafts, save_draft
+    from rotomarena.teams.draft import (
+        DraftUnavailable, draft_count, draft_team, drafts_not_attempted, load_drafts, save_draft,
+    )
     from rotomarena.teams.draft_decisions import draft_team_by_decisions
 
     app_cfg = AppConfig.load(config_file).playing(version)
@@ -180,6 +182,11 @@ def teams_draft(
             records = []
             try:
                 for n in range(count):
+                    stop = drafts_not_attempted(records, count, app_cfg.ruleset.min_legal_drafts)
+                    if stop:  # DNF (no legal team) whatever the rest would bring
+                        records[0]["not_attempted"] = stop
+                        console.print(f"  [yellow]stopped after {n} drafts[/yellow]: {stop['why']}")
+                        break
                     if count > 1:
                         console.print(f"  draft {n + 1} of {count}")
                     if agent.type == "decision":
@@ -200,8 +207,13 @@ def teams_draft(
             if len(records) > 1:
                 record["more"] = records[1:]  # its other drafts: its games take them in turn
             path = save_draft(record, app_cfg.drafts_dir)
-            verdict = "[green]legal[/green]" if record["legal"] else f"[yellow]repaired ({len(record['repairs'])} changes)[/yellow]"
-            console.print(f"  {verdict} after {len(record['attempts'])} attempt(s) -> {path}")
+            if len(records) > 1:  # each draft's own verdict was logged as it was made
+                verdict = f"{draft_count(record)} of {len(records)} drafts its own legal team"
+                verdict = f"[green]{verdict}[/green]" if draft_count(record) == len(records) else f"[yellow]{verdict}[/yellow]"
+            else:
+                verdict = ("[green]legal[/green]" if record["legal"] else f"[yellow]repaired ({len(record['repairs'])} changes)"
+                           "[/yellow]") + f" after {len(record['attempts'])} attempt(s)"
+            console.print(f"  {verdict} -> {path}")
 
     asyncio.run(_run())
     if local and app_cfg.local_llm.manage:
@@ -798,13 +810,19 @@ def ladder_simulate(
     credit: Optional[str] = typer.Option(None, "--credit", help="Comma-separated id:issuer, e.g. claude_opus_5_5:Anthropic"),
     drafts: int = typer.Option(6, "--drafts", help="Drafts per model"),
     lift: bool = typer.Option(False, "--lift", help="Simulate with the version's hold (ladder.hold) lifted"),
+    check_run: Optional[str] = typer.Option(None, "--check-run", help="Comma-separated id:low-high, e.g. "
+                                            "gemini_4_hydrogen:0.19-0.36: a model with no cost and no estimate, whose "
+                                            "check run decides its tier, simulated at both ends (the table: low)"),
+    draft_cost: Optional[str] = typer.Option(None, "--draft-cost", help="Comma-separated id:usd, a measured cost per "
+                                             "draft replacing the earlier version's (or standing in for none)"),
     config_file: str = typer.Option("config.yaml", "--config", "-c", help="Config file"),
 ):
     """The pre-run cost and wall-clock table for a roster under c6's schedule: each model's tier (by its cost per game
-    at list price in an earlier version; a model that didn't play it, by the hold's estimate), planned games per kind
-    (the real planner, run to the end, the held tier left out unless --lift), projected cost (games at the billed cost
-    per game, plus drafts), the total against the cap, who is Not run (cost), and both streams' hours. An estimate:
-    c6's prompts and thinking differ from the earlier version's."""
+    at list price in an earlier version; a model that didn't play it, by the hold's estimate; a model with neither,
+    "check run decides", at --check-run's low and high costs), planned games per kind (the real planner, run to the
+    end, the held tier left out unless --lift), projected cost (games at the billed cost per game, plus drafts), the
+    total against the cap, who is Not run (cost), and both streams' hours. An estimate: c6's prompts and thinking
+    differ from the earlier version's."""
     import math
     import statistics
     from types import SimpleNamespace
@@ -836,6 +854,9 @@ def ladder_simulate(
     old_drafts = load_drafts(app_cfg.drafts_dir, version=costs_from, fmt=fmt)
     rows, list_cost, billed_cost = [], {}, {}
     estimated = set()
+    cases = {k: tuple(float(x) for x in v.split("-")) for k, v in (x.split(":", 1) for x in check_run.split(","))} \
+        if check_run else {}
+    measured_drafts = {k: float(v) for k, v in (x.split(":", 1) for x in draft_cost.split(","))} if draft_cost else {}
     for k in ids:
         agent = app_cfg.agents[k]
         stats = model_stats(k, rated, agent)
@@ -845,37 +866,68 @@ def ladder_simulate(
         if list_cost[k] is None and hold and k in hold.estimates:  # not played on costs_from: the hold's estimate
             list_cost[k] = billed_cost[k] = hold.estimates[k]
             estimated.add(k)
-    waiting = [] if lift else held(app_cfg, ids, list_cost)
-    plan = simulate(app_cfg, ids, list_cost, held=waiting)
-    pairs = projected_plan(app_cfg, SimpleNamespace(kind_games={}), ids, list_cost, held=waiting)
-    spent, left = 0.0, schedule.cap_usd
-    table = Table(title=f"c6 schedule simulated on {costs_from}'s costs (cap ${schedule.cap_usd:.0f}, "
-                        f"${schedule.per_entrant_usd:.0f} per entrant)")
-    for col in ("#", "Model", "Tier", "$/game list", "$/game billed", "Bots", "Own", "Mirror", "Games", "Projected",
-                "Running total", "Admitted"):
-        table.add_column(col, justify="right" if col not in ("Model", "Tier", "Admitted") else "left")
-    for i, k in enumerate(ids, 1):
-        p = plan[k]
-        games = p["bots"] + p["own_team"] + p["mirror"]
+        if list_cost[k] is None and k not in cases:
+            console.print(f"[red]{k} has no cost on {costs_from} and no estimate: give it --check-run {k}:low-high[/red]")
+            raise typer.Exit(code=1)
+
+    def per_draft(k: str) -> float:
+        if k in measured_drafts:
+            return measured_drafts[k]
         record = old_drafts.get(k) or {}
         every = [record] + list(record.get("more") or []) if record else []
-        per_draft = (sum(a.get("cost_usd") or 0 for d in every for a in d.get("picks", {}).get("attempts", []) + d.get("attempts", []))
-                     / len(every)) if every else 0.0
-        projected = 0.0 if k in waiting else games * (billed_cost[k] or 0.0) + drafts * per_draft  # held: no drafts yet
-        tier = (tier_of(list_cost[k], schedule) or "?") + (" (est.)" if k in estimated else "")
-        if k in waiting:
-            verdict = "held (Not yet run)"
-        elif k in funded:
-            verdict = f"credits ({funded[k]})"
-        elif projected > schedule.per_entrant_usd or projected > left:
-            verdict = "Not run (cost)"
-        else:
-            verdict = "yes"
-            spent += projected
-            left -= projected
-        table.add_row(str(i), k, tier, f"{list_cost[k] or 0:.4f}", f"{billed_cost[k] or 0:.4f}", str(p["bots"]),
-                      str(p["own_team"]), str(p["mirror"]), str(games), f"${projected:.2f}", f"${spent:.2f}", verdict)
+        return (sum(a.get("cost_usd") or 0 for d in every for a in d.get("picks", {}).get("attempts", []) + d.get("attempts", []))
+                / len(every)) if every else 0.0
+
+    check_games = sum(schedule.bot_mirrors.values())
+
+    def run(end: int):
+        """One simulation, the check-run models at their low (0) or high (1) cost: (table, spent, waiting, plan,
+        pairs). A check-run model its cost puts in a held tier plays its check run and drafts, then waits."""
+        cost = {**list_cost, **{k: c[end] for k, c in cases.items()}}
+        billed = {**billed_cost, **{k: c[end] for k, c in cases.items()}}
+        waiting = [] if lift else held(app_cfg, ids, cost)
+        plan = simulate(app_cfg, ids, cost, held=waiting)
+        pairs = projected_plan(app_cfg, SimpleNamespace(kind_games={}), ids, cost, held=waiting)
+        spent, left = 0.0, schedule.cap_usd
+        table = Table(title=f"c6 schedule simulated on {costs_from}'s costs (cap ${schedule.cap_usd:.0f}, "
+                            f"${schedule.per_entrant_usd:.0f} per entrant)" + (" — check-run models at their low cost" if cases else ""))
+        for col in ("#", "Model", "Tier", "$/game list", "$/game billed", "Bots", "Own", "Mirror", "Games", "Projected",
+                    "Running total", "Admitted"):
+            table.add_column(col, justify="right" if col not in ("Model", "Tier", "Admitted") else "left")
+        for i, k in enumerate(ids, 1):
+            p = plan[k]
+            games = p["bots"] + p["own_team"] + p["mirror"]
+            if k in waiting and k in cases:  # its check run told: it played that and drafted, then is held
+                games, projected = check_games, check_games * billed[k] + drafts * per_draft(k)
+            else:
+                projected = 0.0 if k in waiting else games * (billed[k] or 0.0) + drafts * per_draft(k)  # held: no drafts yet
+            tier = (tier_of(cost[k], schedule) or "?") + (" (est.)" if k in estimated else "") + \
+                (" (check run decides)" if k in cases else "")
+            if k in waiting:
+                verdict = "held after its check run" if k in cases else "held (Not yet run)"
+                if k in cases:
+                    spent += projected
+                    left -= projected
+            elif k in funded:
+                verdict = f"credits ({funded[k]})"
+            elif projected > schedule.per_entrant_usd or projected > left:
+                verdict = "Not run (cost)"
+            else:
+                verdict = "yes"
+                spent += projected
+                left -= projected
+            table.add_row(str(i), k, tier, f"{cost[k] or 0:.4f}", f"{billed[k] or 0:.4f}", str(p["bots"] if k not in waiting else games),
+                          str(p["own_team"]), str(p["mirror"]), str(games), f"${projected:.2f}", f"${spent:.2f}", verdict)
+        return table, spent, waiting, plan, pairs, cost
+
+    table, spent, waiting, plan, pairs, cost = run(0)
     console.print(table)
+    if cases:
+        _, high_spent, high_waiting, _, _, high_cost = run(1)
+        for k, (low, high) in cases.items():
+            console.print(f"{k}: check run decides; at ${low:.2f} a game {tier_of(low, schedule)}, at ${high:.2f} "
+                          f"{tier_of(high, schedule)}" + (" (held after its check run)" if k in high_waiting else ""))
+        console.print(f"Spend with the check-run models at their high cost: ${high_spent:.2f} of ${schedule.cap_usd:.2f}")
     # Wall-clock: a game lasts as long as its slower player's median game on costs_from (a model that didn't play it:
     # the median API model's); a set with a local model plays on the GPU stream, one game at a time, the rest on the
     # API stream, which plays a set's games parallel_games at a time. The streams run side by side.
@@ -900,7 +952,7 @@ def ladder_simulate(
                   + f"Wall-clock at {costs_from}'s median game lengths: GPU stream about {local_seconds / 3600:.0f} h "
                   f"(one game at a time), API stream about {api_seconds / 3600:.0f} h ({lanes} games of a set at once); "
                   "they run side by side.")
-    problems = exact_counts(app_cfg, [k for k in ids if k not in waiting], list_cost, plan)
+    problems = exact_counts(app_cfg, [k for k in ids if k not in waiting], cost, plan)
     for line in problems:
         console.print(f"[red]counts: {line}[/red]")
     if problems:

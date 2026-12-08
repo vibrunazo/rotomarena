@@ -173,7 +173,11 @@ rulesets:
     thinking_budget: 4096
     max_output_tokens: 8192
     draft_max_output_tokens: 16384
-    effort_models: ["openai/", "google/"]
+    # 7 Dec, paid scratch test (tmp/c6-paid/report.md): by API style. Gemini's upstreams take an effort
+    # (reasoning_effort), Gemma's only a token budget, so Gemma gets the budget like other open weights. Drafts stay
+    # medium for effort models: the test plan's "roughly doubles" trigger fired for Hydrogen (1,204 battle, 3,140 draft
+    # median) and was not followed, because budget-sent families rose as much in drafts (DeepSeek, Kimi): the task, not the cap
+    effort_models: ["openai/", "google/gemini"]
     answer_attempts: 2
     battle_state: 3
     notes_shown: 3
@@ -204,9 +208,10 @@ rulesets:
       bot_mirrors: {pokechamp: 6, max_damage: 2, random_ai: 2}
       free_round_robin_games: 3
       slow_models: ["bonsai_2_27b", "ornith_1_5_35b_a3b"]
-      # proposed 7 Dec, awaiting the user's confirmation: cheap paid models (none a free endpoint) with no answer
-      # failures to speak of on c5, spread across its ratings (1819, 1754, 1658)
-      bridges: [mimo_v2_6_flash, muse_spark_1_3, glm_5_3_flash]
+      # default taken 7 Dec; reversible until the freeze: cheap paid models (none a free endpoint) with no answer
+      # failures to speak of on c5, spread across its ratings (1729, 1754, 1658). GPT-6 Luna replaced MiMo V2.6 Flash
+      # (7 Dec): MiMo's draft was cut off at the 16,384 cap in 1 of 2 steps; Luna had no draft cut-off on c5 or here
+      bridges: [gpt_6_luna, muse_spark_1_3, glm_5_3_flash]
       # admission order (7 Dec, the user: cheapest to dearest by c5's list cost per game; Hydrogen, GPT-6.2 Sol and
       # Neon estimated from c5's tokens per game at their list prices). The very expensive tier ($0.20 a game or more)
       # goes last and is held until the user lifts it (Neon estimated $0.17-0.26, so on the held side)
@@ -214,8 +219,9 @@ rulesets:
         # free
         bonsai_2_27b, gpt_oss_20b, nemotron_3_5_super_vl, ornith_1_5_35b_a3b, ling_3_0_tiny, drex_v1_5, minicpm5_2b,
         laya,
-        # paid, cheapest first
-        mercury_decide, pplx_decider_v1_2, microsoft_decision_1, jev_1_13, solar_decide_flash, drex_v2_0,
+        # paid, cheapest first. Mercury Decide left out 7 Dec: gone from OpenRouter (no inception/ model listed; every
+        # call returned 404 "No endpoints found")
+        pplx_decider_v1_2, microsoft_decision_1, jev_1_13, solar_decide_flash, drex_v2_0,
         gpt_6_luna_decisions, clef, glm_5_3_flash, mimo_v2_6_flash, gpt_6_luna, claude_haiku_5_5, muse_spark_1_3,
         solar_pro_4, glm_5_3, qwen3_8_flash, gemma_4_31b, deepseek_v4_1_flash, gpt_6_luna_pro, mimo_v2_6_pro,
         qwen3_8_27b, ling_3_1_flash, beam_1_0, gemini_3_8_flash, kimi_k3, muse_spark_open, claude_sonnet_5_5,
@@ -224,6 +230,8 @@ rulesets:
         gemini_4_argon, qwen3_8_max_prime, gemini_4_neon, muse_wonder, claude_opus_5_5, grok_4_7]
       # default taken 7 Dec; reversible until the freeze: paid by Anthropic's API credits, outside the cap and the
       # per-entrant ceiling, disclosed on /methods
+      # default taken 7 Dec; reversible until the freeze: listed as Not run (cost), so its absence isn't read as failure
+      not_run_before: {gpt_6_astra: "Not run (cost): $10/$50 per million tokens at list price"}
       credit_funded: {claude_haiku_5_5: "Anthropic", claude_sonnet_5_5: "Anthropic", claude_opus_5_5: "Anthropic"}
       cap_usd: 60
       per_entrant_usd: 10
@@ -351,8 +359,11 @@ ladder:
   hold:
     c6:
       tiers: ["very expensive"]
+      # 7 Dec, paid scratch test: GPT-6.2 Sol $0.11 a game (uncached test turns x 23.5, scaled by c5's measured/test
+      # ratio, 0.52-0.58 for Luna, Flash and Gemma). Gemini 4 Hydrogen has none (measured $0.19-0.21, at the edge): its
+      # check run decides its tier
       estimates: {gemini_4_argon: 0.2396, qwen3_8_max_prime: 0.254, gemini_4_neon: 0.26, muse_wonder: 0.263,
-                  claude_opus_5_5: 0.2752, grok_4_7: 0.3034, gemini_4_hydrogen: 0.13, gpt_6_2_sol: 0.08}
+                  claude_opus_5_5: 0.2752, grok_4_7: 0.3034, gpt_6_2_sol: 0.11}
   parallel_games: 4         # games of a set played at once; local servers batch them (GPT-OSS 2.4x, Qwen 1.6x)
   provisional_games: 16     # a full placement
   max_autopilot: 0.5        # a match is void when either side fell back on more than half its turns

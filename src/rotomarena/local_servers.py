@@ -53,6 +53,23 @@ def _catalog(app_cfg: AppConfig) -> Dict[str, Dict]:
     return {k: v for k, v in models.items() if isinstance(v, dict)}
 
 
+def server_build(app_cfg: AppConfig, agent: AgentConfig) -> Dict[str, Any]:
+    """What decides how the Smooth Generator serves this model, frozen with a c6 version's per-model rules: its
+    catalog entry (weights file, runtime, sampling, extra flags; the label, license and size left out) and the
+    generator's launcher, which writes the server's command line (7 Dec: Drex's -ub was set there). The generator's
+    own commit is not used: it changes with every unrelated tool it gains."""
+    import hashlib
+
+    entry = {k: v for k, v in (_catalog(app_cfg).get(agent.model or "") or {}).items()
+             if k not in ("label", "license", "size_gb")}
+    launcher = Path(app_cfg.local_llm.gen).parent / "tools" / "llm" / "llamacpp" / "launcher.py"
+    try:
+        code = hashlib.sha256(launcher.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+    except OSError:
+        code = None
+    return {"catalog": entry, "launcher": code}
+
+
 def catalog_sizes(app_cfg: AppConfig) -> Dict[str, float]:
     """Model file sizes (GB) from the generator's catalog, used to start the smaller model first."""
     return {k: v.get("size_gb", 0.0) for k, v in _catalog(app_cfg).items()}
