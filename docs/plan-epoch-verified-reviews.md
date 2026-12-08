@@ -573,6 +573,30 @@ plan (WS 2.2 item 4): a stub set counts as a replaced Pokémon, the set stage is
 drafting stops once three legal drafts are out of reach. MiMo V2.6 Flash is replaced as a bridge by GPT-6 Luna,
 which had no cut-off draft attempt on `c5` or here.
 
+**The rehearsal (2026-12-07; free players, a scratch frozen version).** Drafts, the freeze record, the check run,
+the gate, both ladders, bridge and overflow games, the hold, a model that fails to draft, the export,
+`verify_audit` and the site build ran end to end: 17 games in 9 waves, none void, no fault (**R**). It found that
+Laya's runtime cut the newest part of a battle state that outgrew its 8,192 positions without the harness
+recording it; a 71-turn game ended at that edge. Settled by this session, since it reverses no choice of the
+user's: a model is never charged for the harness's context limit (plan WS 2.3). Such a turn is the new decision
+source `context`, an infrastructure failure, and a game that outgrows the context is void and replayed.
+
+**Cost (2026-12-07, at the user's request to cut cost without losing quality).** Taken as defaults: the two
+GPT Sol models are batched (half price; about $4.20 of the cap, and a run of about 53 hours where it was 35), the
+Claude models are not (they run on credits, so batching would only slow the run), and a batched model may not be
+a bridge. Found and still to probe: on `c5` the OpenAI and Gemini models had no cached input at all (OpenAI's was
+billed a write surcharge and never read; OpenRouter caches Gemini only at marked breakpoints, and only Claude's
+were marked). Not taken: routing open models to their cheapest hosts, because the cheapest listings are mostly
+lower-precision ones.
+
+The cache probe (2026-12-08; $0.21, 50 single calls on recorded prompts, run by this session at the user's
+request): marking breakpoints did nothing for Gemini 3.8 Flash and Gemini 4 Hydrogen (nothing cached or written
+at 3,400 to 3,850 tokens), and an explicit breakpoint gave GPT-6 Luna no cache reads either, so neither is
+adopted. A `session_id` kept Kimi K3's five turns on one upstream, where the third to fifth read 2,048 cached
+tokens; without it they went to four upstreams and read 0 to 64. Adopted: every OpenRouter chat request of a
+game carries one session id (each draft its own; batched requests none), recorded as used in each model's frozen
+request and stated on `/methods`. Estimated saving $1 to $2 (**R**), from `c5`'s per-upstream cached shares.
+
 ## 4. The thinking tag (2026-12-07)
 
 **State: taken on 2026-12-07.** Not a review round: one design question, put to four parties at the user's
