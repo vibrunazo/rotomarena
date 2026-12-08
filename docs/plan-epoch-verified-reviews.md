@@ -534,6 +534,45 @@ the three bridges, which models are credit-funded, the decision-model draft samp
 cannot have a result withdrawn, the local context size (needs a local game), the paid scratch measurement, and
 the launch switches (`play:`, the `benchmarks:` entry, archiving `c5`).
 
+**Set on 2026-12-07, all reversible until the freeze.** The user: the order is cheapest first and the very
+expensive tier is held "FOR NOW until we ensure everything is fine"; Gemini 4 Hydrogen is added; Gemini 4 Neon
+and GPT-6.2 Sol only if they are not in that tier (estimated: Sol about $0.08 a game, in; Neon $0.17 to $0.26,
+held). That gives 46 models, 40 playing and 6 held, where the plan said 20 to 24; `ladder simulate` on `c5`'s
+costs puts the 40 at about $42 of the $60 cap. Taken as defaults after being put to the user twice without a
+change: the three bridges (MiMo V2.6 Flash, Muse Spark 1.3, GLM 5.3 Flash), the three Claude models as
+credit-funded, decision models drawing their six Pokémon and taking their top choice for sets, the three
+proposals above, and the cap at $60 (at which Neon, Muse Wonder and Grok 4.7 would be "Not run (cost)" even
+with the hold lifted).
+
+**The local context size was not measured the way the plan says.** The plan asks for a local 20-turn game; the
+two scratch games against a bot ended at 10 and 11 turns. The size is taken instead from `c5`'s single-attempt
+records of the same local models, whose battle prompt has the same fingerprint as `c6`'s: the largest prompt is
+9,282 tokens (Bonsai, turn 89), which with the 8,192 cap gives 20,480 with about 3,000 to spare. The draft size
+(24,576) is from six scratch drafts under `c6`'s rules. **R**: the implementing session's report, not rechecked
+here.
+
+**The paid scratch measurement (2026-12-07; $0.78 of OpenRouter credit, single calls on recorded prompts, no games).** The user approved
+it in the implementing session's window ("Yes to all"). **R** throughout: the implementing session's tables in
+`tmp/c6-paid/report.md`.
+
+| Question | Result | What it set |
+|---|---|---|
+| Does "medium" give `openai/` and Gemini the thinking `c5` saw? | Yes: GPT-6 Luna 194 median (c5 255), Gemini 3.8 Flash 660 (696) | `openai/` stays in `effort_models` |
+| Is Gemma an effort model? | No: none of its upstreams takes an effort, only a token budget | The prefix `google/` narrows to `google/gemini`, by API style |
+| Does the bigger draft cap raise an effort model's thinking? | Hydrogen's drafts think 2.6× its battles; Flash's do not | Drafts stay at medium. The test's own trigger ("roughly doubles") fired for Hydrogen and was not followed: families sent a budget rose as much (DeepSeek V4.1 Flash 1,242 to 3,915 and 7,270; Kimi K3 67 to 815 and 7,386), so it is the task, not the cap, and Hydrogen's draft median (3,140) is under the budget |
+| Does a provider outside the list think less in drafts? | None of ten families fell to half its battle median | Nothing joins the list |
+| Decision models' drafts | Six legal and distinct under the default; "top choice" differs by draft only because the options are shuffled per draft index | The default stays |
+| Cost per game of the two new models | The test's uncached-call figure reads about 2× high against `c5`'s measured cost (ratios 0.46 to 0.58 on three models). Calibrated: GPT-6.2 Sol $0.10 to $0.125, Hydrogen $0.17 to $0.21 | Sol plays; Hydrogen's check run decides its tier |
+
+Found on the way: Mercury Decide is gone from OpenRouter and leaves the roster; decision-model servers needed a
+larger micro-batch (fixed in the Smooth Generator); and Ling 3.1 Flash and MiniMax M3 thought to the 16,384 cap
+in both of their two draft calls (Gemma 2 of 4, MiMo V2.6 Flash 1 of 2). On `c5` those four accounted for 26 of
+the 48 cut-off draft attempts and still ended with three legal drafts each. `c6` keeps its rule (identical
+retries; fewer than three legal drafts is "DNF (no legal team)"), with three gaps closed in the code and the
+plan (WS 2.2 item 4): a stub set counts as a replaced Pokémon, the set stage is skipped after replaced picks, and
+drafting stops once three legal drafts are out of reach. MiMo V2.6 Flash is replaced as a bridge by GPT-6 Luna,
+which had no cut-off draft attempt on `c5` or here.
+
 ## 4. The thinking tag (2026-12-07)
 
 **State: taken on 2026-12-07.** Not a review round: one design question, put to four parties at the user's
