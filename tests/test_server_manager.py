@@ -73,3 +73,32 @@ def test_a_late_completion_on_a_finished_windows_future_is_dropped():
         assert future.cancelled()
     finally:
         loop.close()
+
+
+def test_a_local_server_that_fails_to_start_is_tried_once_more(monkeypatch):
+    """9 Dec: Drex 1.5's server died twice in warmup on a transient CUDA error, then started with the same settings."""
+    import pytest
+
+    from rotomarena import local_servers
+    from rotomarena.config import AppConfig
+
+    def gen_with(codes):
+        calls = []
+
+        def gen(cfg, *args):
+            calls.append(args[0])
+            code = codes.pop(0) if args[0] == "serve" else 0
+            return type("R", (), {"returncode": code, "stdout": "CUDA error\n" if code else "", "stderr": ""})()
+        return gen, calls
+
+    monkeypatch.setattr(local_servers, "RETRY_WAIT_SECONDS", 0.0)
+    said = []
+    gen, calls = gen_with([1, 0])
+    monkeypatch.setattr(local_servers, "_gen", gen)
+    local_servers._serve(AppConfig(), "drex-v1.5", 8090, said.append)
+    assert calls == ["serve", "stop", "serve"] and "trying again" in said[0] and "second try" in said[1]
+    gen, calls = gen_with([1, 1])
+    monkeypatch.setattr(local_servers, "_gen", gen)
+    with pytest.raises(local_servers.ServerStartFailed, match="failed twice"):
+        local_servers._serve(AppConfig(), "drex-v1.5", 8090, said.append)
+    assert calls == ["serve", "stop", "serve", "stop"]

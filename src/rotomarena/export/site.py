@@ -892,14 +892,18 @@ def _board_exclusions(app_cfg: AppConfig, board: Any, entries: Dict[str, Dict[st
     hold = app_cfg.ladder.hold.get(board.versions[-1])
     waiting = set(held(app_cfg.playing(board.versions[-1]), schedule.get("roster") or [], {})) if hold else set()
     for cid in schedule.get("roster") or []:
-        if board.id in entries.get(cid, {}):
+        if board.id in entries.get(cid, {}) or cid in (schedule.get("not_run_before") or {}):
             continue
         if cid in waiting:
             never.append({"config_id": cid, "why": f"Not yet run: the {' and '.join(hold.tiers)} tier is held until the "
                           "cheaper tiers have run cleanly"})
             continue
         records = drafts.get(cid) or []
-        if least and (not records or draft_count(records[0]) < least):
+        if not records:  # it never answered: the harness or its provider failed, which is no DNF (9 Dec: Drex 1.5)
+            never.append({"config_id": cid, "why": "Not run: no draft could be made: its server or provider was "
+                          "unavailable"})
+            continue
+        if least and draft_count(records[0]) < least:
             never.append({"config_id": cid, "why": f"DNF (no legal team): fewer than {least} of its drafts are its own "
                           "legal team"})
     return {"exclusions": never, "credit_funded": schedule.get("credit_funded") or {}}

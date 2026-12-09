@@ -294,16 +294,20 @@ def test_effort_models_get_the_battle_budgets_effort_in_drafts_too():
     assert claude.thinking(cfg.ruleset)[1] == 4096
 
 
-def test_the_tracked_c6_entry_has_every_value_set_and_is_not_played_or_stored():
-    from rotomarena.rulesets import freeze_problems
+def test_the_tracked_c6_entry_is_still_the_frozen_c6():
+    """c6 was frozen on 8 Dec by its first draft (data/rulesets/c6.json): the tracked entry, the prompt code, the
+    roster's registry settings and the launcher must still give exactly the stored rules, or every ladder command
+    refuses to play it."""
+    from rotomarena.rulesets import freeze_problems, stored_rules
 
     root = Path(__file__).resolve().parents[1]
     tracked = AppConfig.load(root / "config.yaml")
-    assert tracked.play != "c6"
     cfg = tracked.playing("c6")
-    assert cfg.ruleset.frozen
-    assert freeze_problems(cfg) == []  # 7 Dec: the user's values and the local measurement are in
-    assert not (root / "data" / "rulesets" / "c6.json").exists()  # frozen only by its first draft or game
+    assert cfg.ruleset.frozen and freeze_problems(cfg) == []
+    stored = stored_rules("c6", root / "data" / "rulesets")
+    if stored is None:
+        pytest.skip("data/rulesets/c6.json is not in this checkout")
+    assert same_rules(current_rules(cfg), stored)
 
 
 def test_setting_or_lifting_a_hold_changes_no_fingerprint():

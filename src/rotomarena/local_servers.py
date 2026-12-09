@@ -150,9 +150,7 @@ async def _load(port: int) -> None:
     if _loaded is not None:
         await asyncio.to_thread(_gen, _swap_cfg, "stop", "--port", str(_loaded))
         _loaded = None
-    result = await asyncio.to_thread(_gen, _swap_cfg, *_serve_args(_swap_cfg, _swap[port], port))
-    if result.returncode != 0:
-        raise ServerStartFailed(f"gen llm serve --model {_swap[port]} --port {port} failed:\n{result.stdout}{result.stderr}")
+    await asyncio.to_thread(_serve, _swap_cfg, _swap[port], port)
     _loaded = port
 
 
@@ -180,6 +178,33 @@ def serve_settings(app_cfg: AppConfig, agent: Optional[AgentConfig]) -> Dict[str
         return {**settings, "reasoning": "off"}
     budget = app_cfg.ruleset.thinking_budget or app_cfg.ruleset.max_output_tokens // 2
     return {**settings, "reasoning": "auto", "reasoning_budget": budget}
+
+
+RETRY_WAIT_SECONDS = 30.0
+
+
+def _serve(app_cfg: AppConfig, model: str, port: int, log: Callable[[str], None] = print) -> None:
+    """Starts an arena server, retrying once: a failed start is stopped, waited out RETRY_WAIT_SECONDS and tried
+    again, both tries logged (9 Dec: Drex 1.5's server died twice in warmup with a CUDA error, then started every time
+    with the same settings). ServerStartFailed, with both tries' output, when the second fails too."""
+    import time
+
+    tries = []
+    for attempt in (1, 2):
+        result = _gen(app_cfg, *_serve_args(app_cfg, model, port))
+        if result.returncode == 0:
+            if attempt == 2:
+                log(f"Local server {model} on port {port} started on its second try")
+            return
+        output = f"{result.stdout}{result.stderr}"
+        tries.append(f"try {attempt}:\n{output}")
+        _gen(app_cfg, "stop", "--port", str(port))  # its leftovers
+        if attempt == 1:
+            last = (output.strip().splitlines() or [""])[-1]
+            log(f"Local server {model} on port {port} failed to start ({last[:200]}); trying again in "
+                f"{RETRY_WAIT_SECONDS:.0f} s")
+            time.sleep(RETRY_WAIT_SECONDS)
+    raise ServerStartFailed(f"gen llm serve --model {model} --port {port} failed twice:\n" + "\n".join(tries))
 
 
 def _serve_args(app_cfg: AppConfig, model: str, port: int) -> List[str]:
@@ -238,6 +263,4 @@ def prepare(players: List[AgentConfig], app_cfg: AppConfig, log: Callable[[str],
             continue
         _gen(app_cfg, "stop", "--port", str(port))  # clears a crashed server's leftovers
         log(f"Starting local server {model} on port {port}")
-        result = _gen(app_cfg, *_serve_args(app_cfg, model, port))
-        if result.returncode != 0:
-            raise ServerStartFailed(f"gen llm serve --model {model} --port {port} failed:\n{result.stdout}{result.stderr}")
+        _serve(app_cfg, model, port, log)

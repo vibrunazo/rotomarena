@@ -197,3 +197,30 @@ def test_a_held_model_is_listed_not_yet_run_apart_from_not_run_cost(tmp_path):
     cfg.ladder.hold = {}  # lifted: it is no longer listed as waiting
     why = {x["config_id"]: x["why"] for x in _board_exclusions(cfg, board, {"p1": {"main": {}}})["exclusions"]}
     assert not why.get("x1", "").startswith("Not yet run")
+
+
+def test_a_roster_model_with_no_draft_at_all_is_not_run_for_the_infrastructure_not_dnf(tmp_path, monkeypatch):
+    """9 Dec: Drex 1.5's server didn't start during the drafts. A model with no draft record never answered: the
+    harness or its provider failed, so it is listed as not run, never as DNF (no legal team)."""
+    import json as _json
+    from types import SimpleNamespace
+
+    from rotomarena.config import AgentConfig, AppConfig, RulesetConfig, ScheduleConfig
+    from rotomarena.export import site
+
+    roster = ["drafted", "short", "never"]
+    cfg = AppConfig(ruleset=RulesetConfig(version="c6x", schedule=ScheduleConfig(roster=roster)))
+    cfg.rulesets["c6x"] = cfg.ruleset
+    for m in roster:
+        cfg.agents[m] = AgentConfig(name=m, type="direct_llm", provider="openrouter", model=f"x/{m}")
+    cfg.rulesets_dir, cfg.drafts_dir = tmp_path, tmp_path / "drafts"
+    rules = {"frozen": True, "team_mode": "draft", "format": "gen9x", "min_legal_drafts": 3,
+             "schedule": {"roster": roster}}
+    (tmp_path / "c6x.json").write_text(_json.dumps({"version": "c6x", "rules": rules}), encoding="utf-8")
+    six = {"team": "t", "more": [{"team": "t"}] * 5}
+    two = {"team": "t", "more": [{"team": "t"}, {"team": "t", "playable": False}]}
+    monkeypatch.setattr(site, "_board_drafts", lambda c, versions: {"drafted": [six], "short": [two]})
+    board = SimpleNamespace(id="main", versions=["c6x"])
+    why = {x["config_id"]: x["why"] for x in site._board_exclusions(cfg, board, {})["exclusions"]}
+    assert why["never"] == "Not run: no draft could be made: its server or provider was unavailable"
+    assert why["short"].startswith("DNF (no legal team)") and "drafted" not in why
