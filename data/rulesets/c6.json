@@ -1,0 +1,1342 @@
+{
+  "version": "c6",
+  "registered_at": "2026-12-08T20:50:29+00:00",
+  "rules": {
+    "version": "c6",
+    "profile": "ladder",
+    "reasoning": "medium",
+    "thinking_budget": 4096,
+    "max_output_tokens": 8192,
+    "draft_max_output_tokens": 16384,
+    "turn_timeout": 7200.0,
+    "format": "gen9championsrotomarenabssregmb",
+    "provider_routing": {
+      "claude_haiku_5_5": [
+        "Anthropic"
+      ],
+      "claude_sonnet_5_5": [
+        "Anthropic"
+      ],
+      "claude_opus_5_5": [
+        "Anthropic"
+      ]
+    },
+    "team_mode": "draft",
+    "pick": 3,
+    "answer_attempts": 2,
+    "battle_state": 3,
+    "drafts": 6,
+    "frozen": true,
+    "infra_void_turns": 2,
+    "infra_void_share": 0.1,
+    "fault_rate_threshold": 0.1,
+    "fault_rate_min_decisions": 40,
+    "schedule": {
+      "tier_edge_usd": 0.2,
+      "games_per_set": 3,
+      "bot_mirrors": {
+        "pokechamp": 6,
+        "max_damage": 2,
+        "random_ai": 2
+      },
+      "free_round_robin_games": 3,
+      "slow_models": [
+        "bonsai_2_27b",
+        "ornith_1_5_35b_a3b"
+      ],
+      "bridges": [
+        "gpt_6_luna",
+        "muse_spark_1_3",
+        "glm_5_3_flash"
+      ],
+      "free": {
+        "own_bridge_games": 0,
+        "own_neighbour_sets": 8,
+        "mirror_model_pairs": 4
+      },
+      "paid": {
+        "own_bridge_games": 3,
+        "own_neighbour_sets": 7,
+        "mirror_model_pairs": 4
+      },
+      "very_expensive": {
+        "own_bridge_games": 3,
+        "own_neighbour_sets": 5,
+        "mirror_model_pairs": 1
+      },
+      "roster": [
+        "bonsai_2_27b",
+        "gpt_oss_20b",
+        "nemotron_3_5_super_vl",
+        "ornith_1_5_35b_a3b",
+        "ling_3_0_tiny",
+        "drex_v1_5",
+        "minicpm5_2b",
+        "laya",
+        "pplx_decider_v1_2",
+        "microsoft_decision_1",
+        "jev_1_13",
+        "solar_decide_flash",
+        "drex_v2_0",
+        "gpt_6_luna_decisions",
+        "clef",
+        "glm_5_3_flash",
+        "mimo_v2_6_flash",
+        "gpt_6_luna",
+        "claude_haiku_5_5",
+        "muse_spark_1_3",
+        "solar_pro_4",
+        "glm_5_3",
+        "qwen3_8_flash",
+        "gemma_4_31b",
+        "deepseek_v4_1_flash",
+        "gpt_6_luna_pro",
+        "mimo_v2_6_pro",
+        "qwen3_8_27b",
+        "ling_3_1_flash",
+        "beam_1_0",
+        "gemini_3_8_flash",
+        "kimi_k3",
+        "muse_spark_open",
+        "claude_sonnet_5_5",
+        "gpt_6_2_sol",
+        "gpt_6_1_sol",
+        "minimax_m3",
+        "deepseek_v4_pro",
+        "gemini_4_hydrogen",
+        "gemini_4_argon",
+        "qwen3_8_max_prime",
+        "gemini_4_neon",
+        "muse_wonder",
+        "claude_opus_5_5",
+        "grok_4_7"
+      ],
+      "credit_funded": {
+        "claude_haiku_5_5": "Anthropic",
+        "claude_sonnet_5_5": "Anthropic",
+        "claude_opus_5_5": "Anthropic"
+      },
+      "not_run_before": {
+        "gpt_6_astra": "Not run (cost): $10/$50 per million tokens at list price"
+      },
+      "cap_usd": 60.0,
+      "per_entrant_usd": 10.0,
+      "provisional_own_games": 12,
+      "provisional_mirror_games": 10
+    },
+    "check_run_games": 10,
+    "local_ctx": 20480,
+    "local_draft_ctx": 24576,
+    "effort_models": [
+      "openai/",
+      "google/gemini"
+    ],
+    "thinking_tag": {
+      "line_tokens": 6144,
+      "share": 0.2,
+      "min_attempts": 100,
+      "cap_tokens": 8192
+    },
+    "min_legal_drafts": 3,
+    "decision_draft_sampling": "species_sample",
+    "notes_shown": 3,
+    "teams": [
+      "balance",
+      "hyper_offense"
+    ],
+    "battle_prompt": "8978284d4c8b",
+    "dex_text": "94cddc6d4297",
+    "decision_prompt": "5869c554b249",
+    "draft_prompt": "0120844b1944",
+    "control_team": "opponent's",
+    "decision_draft_prompt": "5ba82fa0031b",
+    "format_rules": "679e9910a56c16f5e317bdbeb86ce90c9829c7b421a3cfde6a04ae03cf814c32",
+    "showdown_commit": "bb179fbf8449e3c31632bd56f671ffb4404fa6e7",
+    "showdown_changes": "c0cf1431cd72031f00f1f2e03e701042914b29833348b4c8fa193ed06810aede",
+    "engine": "simulator",
+    "prompt_code": "2086537db6150b8782ab33383bd4971c31ebdd425b80821e34306083253c9fc2",
+    "price_tiers": [
+      {
+        "name": "free",
+        "under": null,
+        "like": null
+      },
+      {
+        "name": "pocket change",
+        "under": 0.002,
+        "like": null
+      },
+      {
+        "name": "cheap",
+        "under": 0.01,
+        "like": null
+      },
+      {
+        "name": "mid",
+        "under": 0.05,
+        "like": null
+      },
+      {
+        "name": "expensive",
+        "under": 0.2,
+        "like": null
+      },
+      {
+        "name": "very expensive",
+        "under": null,
+        "like": null
+      }
+    ],
+    "per_model": {
+      "pokechamp": {
+        "type": "pokechamp",
+        "code": "e2fb12d4d7251caee2d7433d4b67c633a02658b0671dc7350d0b6373cd2a2f8d"
+      },
+      "nemotron_3_5_super_vl": {
+        "model": "nvidia/nemotron-3.5-super-vl:free",
+        "provider": "openrouter",
+        "battle_request": {
+          "thinking": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "max_tokens": 8192,
+          "temperature": 0.2,
+          "batch": false,
+          "session_id": "per game and player"
+        },
+        "draft_request": {
+          "thinking": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "max_tokens": 16384,
+          "temperature": 0.2,
+          "batch": false,
+          "session_id": "per draft"
+        }
+      },
+      "beam_1_0": {
+        "model": "reflection/beam-1.0-501b-a23b",
+        "provider": "openrouter",
+        "battle_request": {
+          "thinking": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "max_tokens": 8192,
+          "temperature": 0.2,
+          "batch": false,
+          "session_id": "per game and player"
+        },
+        "draft_request": {
+          "thinking": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "max_tokens": 16384,
+          "temperature": 0.2,
+          "batch": false,
+          "session_id": "per draft"
+        }
+      },
+      "gemma_4_31b": {
+        "model": "google/gemma-4-31b-it",
+        "provider": "openrouter",
+        "battle_request": {
+          "thinking": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "max_tokens": 8192,
+          "temperature": 0.2,
+          "batch": false,
+          "session_id": "per game and player"
+        },
+        "draft_request": {
+          "thinking": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "max_tokens": 16384,
+          "temperature": 0.2,
+          "batch": false,
+          "session_id": "per draft"
+        }
+      },
+      "bonsai_2_27b": {
+        "model": "bonsai",
+        "provider": "local",
+        "local_server": {
+          "ctx": 20480,
+          "slots": 1,
+          "reasoning": "auto",
+          "reasoning_budget": 4096,
+          "catalog": {
+            "repo": "prism-ml/Ternary-Bonsai-2-27B-gguf",
+            "file": "Ternary-Bonsai-2-27B-PQ2_0.gguf",
+            "mmproj": "Ternary-Bonsai-2-27B-mmproj-Q8_0.gguf",
+            "runtime": "prism",
+            "ctx": 81920,
+            "slots": 2,
+            "gpu_layers": 99,
+            "cache_type": "q4_0",
+            "sampling": {
+              "temp": 0.7,
+              "top_p": 0.8,
+              "top_k": 20,
+              "min_p": 0.0,
+              "presence_penalty": 1.5,
+              "repeat_penalty": 1.0
+            },
+            "extra_args": [
+              "-b",
+              "4096",
+              "-ub",
+              "2048",
+              "--reasoning",
+              "off",
+              "--context-shift",
+              "--image-min-tokens",
+              "1024"
+            ]
+          },
+          "launcher": "236ff95962ae3010053018a7b6f4b5c7e6c48cefc3c1f8342ce30c89e6aaecfe"
+        },
+        "battle_request": {
+          "thinking": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "max_tokens": 8192,
+          "temperature": 0.2,
+          "batch": false,
+          "session_id": null
+        },
+        "draft_request": {
+          "thinking": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "max_tokens": 16384,
+          "temperature": 0.2,
+          "batch": false,
+          "session_id": null
+        }
+      },
+      "qwen3_8_27b": {
+        "model": "qwen/qwen3.8-27b",
+        "provider": "openrouter",
+        "battle_request": {
+          "thinking": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "max_tokens": 8192,
+          "temperature": 0.2,
+          "batch": false,
+          "session_id": "per game and player"
+        },
+        "draft_request": {
+          "thinking": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "max_tokens": 16384,
+          "temperature": 0.2,
+          "batch": false,
+          "session_id": "per draft"
+        }
+      },
+      "gpt_oss_20b": {
+        "model": "gpt-oss-20b",
+        "provider": "local",
+        "local_server": {
+          "ctx": 20480,
+          "slots": 4,
+          "reasoning": "auto",
+          "reasoning_budget": 4096,
+          "catalog": {
+            "repo": "ggml-org/gpt-oss-20b-GGUF",
+            "file": "gpt-oss-20b-MXFP4.gguf",
+            "runtime": "mainline",
+            "moe": true,
+            "ctx": 16384,
+            "slots": 2
+          },
+          "launcher": "236ff95962ae3010053018a7b6f4b5c7e6c48cefc3c1f8342ce30c89e6aaecfe"
+        },
+        "battle_request": {
+          "thinking": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "max_tokens": 8192,
+          "temperature": 0.2,
+          "batch": false,
+          "session_id": null
+        },
+        "draft_request": {
+          "thinking": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "max_tokens": 16384,
+          "temperature": 0.2,
+          "batch": false,
+          "session_id": null
+        }
+      },
+      "ornith_1_5_35b_a3b": {
+        "model": "ornith-1.5-35b-a3b",
+        "provider": "local",
+        "local_server": {
+          "ctx": 20480,
+          "slots": 2,
+          "reasoning": "auto",
+          "reasoning_budget": 4096,
+          "catalog": {
+            "repo": "ornith-ai/Ornith-1.5-35B-A3B-GGUF",
+            "file": "Ornith-1.5-35B-Q4_K_M.gguf",
+            "runtime": "mainline",
+            "moe": true,
+            "ctx": 16384,
+            "slots": 2
+          },
+          "launcher": "236ff95962ae3010053018a7b6f4b5c7e6c48cefc3c1f8342ce30c89e6aaecfe"
+        },
+        "battle_request": {
+          "thinking": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "max_tokens": 8192,
+          "temperature": 0.2,
+          "batch": false,
+          "session_id": null
+        },
+        "draft_request": {
+          "thinking": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "max_tokens": 16384,
+          "temperature": 0.2,
+          "batch": false,
+          "session_id": null
+        }
+      },
+      "ling_3_0_tiny": {
+        "model": "ling-3.0-tiny",
+        "provider": "local",
+        "local_server": {
+          "ctx": 20480,
+          "slots": 4,
+          "reasoning": "auto",
+          "reasoning_budget": 4096,
+          "catalog": {
+            "repo": "inclusionAI/Ling-3.0-tiny-GGUF",
+            "file": "Ling-3.0-tiny-Q8_0.gguf",
+            "runtime": "mainline",
+            "ctx": 16384,
+            "slots": 2
+          },
+          "launcher": "236ff95962ae3010053018a7b6f4b5c7e6c48cefc3c1f8342ce30c89e6aaecfe"
+        },
+        "battle_request": {
+          "thinking": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "max_tokens": 8192,
+          "temperature": 0.2,
+          "batch": false,
+          "session_id": null
+        },
+        "draft_request": {
+          "thinking": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "max_tokens": 16384,
+          "temperature": 0.2,
+          "batch": false,
+          "session_id": null
+        }
+      },
+      "minicpm5_2b": {
+        "model": "minicpm5-2b",
+        "provider": "local",
+        "local_server": {
+          "ctx": 20480,
+          "slots": 4,
+          "reasoning": "auto",
+          "reasoning_budget": 4096,
+          "catalog": {
+            "repo": "openbmb/MiniCPM5-2B-GGUF",
+            "file": "MiniCPM5-2B-Q8_0.gguf",
+            "runtime": "mainline",
+            "ctx": 16384,
+            "slots": 2
+          },
+          "launcher": "236ff95962ae3010053018a7b6f4b5c7e6c48cefc3c1f8342ce30c89e6aaecfe"
+        },
+        "battle_request": {
+          "thinking": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "max_tokens": 8192,
+          "temperature": 0.2,
+          "batch": false,
+          "session_id": null
+        },
+        "draft_request": {
+          "thinking": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "max_tokens": 16384,
+          "temperature": 0.2,
+          "batch": false,
+          "session_id": null
+        }
+      },
+      "claude_haiku_5_5": {
+        "model": "anthropic/claude-haiku-5.5",
+        "provider": "openrouter",
+        "provider_routing": [
+          "Anthropic"
+        ],
+        "battle_request": {
+          "thinking": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "max_tokens": 8192,
+          "temperature": 0.2,
+          "batch": false,
+          "session_id": "per game and player"
+        },
+        "draft_request": {
+          "thinking": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "max_tokens": 16384,
+          "temperature": 0.2,
+          "batch": false,
+          "session_id": "per draft"
+        }
+      },
+      "claude_sonnet_5_5": {
+        "model": "anthropic/claude-sonnet-5.5",
+        "provider": "openrouter",
+        "provider_routing": [
+          "Anthropic"
+        ],
+        "battle_request": {
+          "thinking": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "max_tokens": 8192,
+          "temperature": 0.2,
+          "batch": false,
+          "session_id": "per game and player"
+        },
+        "draft_request": {
+          "thinking": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "max_tokens": 16384,
+          "temperature": 0.2,
+          "batch": false,
+          "session_id": "per draft"
+        }
+      },
+      "claude_opus_5_5": {
+        "model": "anthropic/claude-opus-5.5",
+        "provider": "openrouter",
+        "provider_routing": [
+          "Anthropic"
+        ],
+        "battle_request": {
+          "thinking": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "max_tokens": 8192,
+          "temperature": 0.2,
+          "batch": false,
+          "session_id": "per game and player"
+        },
+        "draft_request": {
+          "thinking": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "max_tokens": 16384,
+          "temperature": 0.2,
+          "batch": false,
+          "session_id": "per draft"
+        }
+      },
+      "gpt_6_luna": {
+        "model": "openai/gpt-6-luna",
+        "provider": "openrouter",
+        "battle_request": {
+          "thinking": {
+            "reasoning": {
+              "effort": "medium"
+            }
+          },
+          "max_tokens": 8192,
+          "temperature": 0.2,
+          "batch": false,
+          "session_id": "per game and player"
+        },
+        "draft_request": {
+          "thinking": {
+            "reasoning": {
+              "effort": "medium"
+            }
+          },
+          "max_tokens": 16384,
+          "temperature": 0.2,
+          "batch": false,
+          "session_id": "per draft"
+        }
+      },
+      "gpt_6_luna_pro": {
+        "model": "openai/gpt-6-luna-pro",
+        "provider": "openrouter",
+        "battle_request": {
+          "thinking": {
+            "reasoning": {
+              "effort": "medium"
+            }
+          },
+          "max_tokens": 8192,
+          "temperature": 0.2,
+          "batch": false,
+          "session_id": "per game and player"
+        },
+        "draft_request": {
+          "thinking": {
+            "reasoning": {
+              "effort": "medium"
+            }
+          },
+          "max_tokens": 16384,
+          "temperature": 0.2,
+          "batch": false,
+          "session_id": "per draft"
+        }
+      },
+      "mimo_v2_6_flash": {
+        "model": "xiaomi/mimo-v2.6-flash",
+        "provider": "openrouter",
+        "battle_request": {
+          "thinking": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "max_tokens": 8192,
+          "temperature": 0.2,
+          "batch": false,
+          "session_id": "per game and player"
+        },
+        "draft_request": {
+          "thinking": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "max_tokens": 16384,
+          "temperature": 0.2,
+          "batch": false,
+          "session_id": "per draft"
+        }
+      },
+      "glm_5_3_flash": {
+        "model": "z-ai/glm-5.3-flash",
+        "provider": "openrouter",
+        "battle_request": {
+          "thinking": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "max_tokens": 8192,
+          "temperature": 0.2,
+          "batch": false,
+          "session_id": "per game and player"
+        },
+        "draft_request": {
+          "thinking": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "max_tokens": 16384,
+          "temperature": 0.2,
+          "batch": false,
+          "session_id": "per draft"
+        }
+      },
+      "deepseek_v4_1_flash": {
+        "model": "deepseek/deepseek-v4.1-flash",
+        "provider": "openrouter",
+        "battle_request": {
+          "thinking": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "max_tokens": 8192,
+          "temperature": 0.2,
+          "batch": false,
+          "session_id": "per game and player"
+        },
+        "draft_request": {
+          "thinking": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "max_tokens": 16384,
+          "temperature": 0.2,
+          "batch": false,
+          "session_id": "per draft"
+        }
+      },
+      "muse_spark_1_3": {
+        "model": "meta/muse-spark-1.3-contributor",
+        "provider": "openrouter",
+        "battle_request": {
+          "thinking": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "max_tokens": 8192,
+          "temperature": 0.2,
+          "batch": false,
+          "session_id": "per game and player"
+        },
+        "draft_request": {
+          "thinking": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "max_tokens": 16384,
+          "temperature": 0.2,
+          "batch": false,
+          "session_id": "per draft"
+        }
+      },
+      "muse_spark_open": {
+        "model": "meta/muse-spark-open",
+        "provider": "openrouter",
+        "battle_request": {
+          "thinking": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "max_tokens": 8192,
+          "temperature": 0.2,
+          "batch": false,
+          "session_id": "per game and player"
+        },
+        "draft_request": {
+          "thinking": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "max_tokens": 16384,
+          "temperature": 0.2,
+          "batch": false,
+          "session_id": "per draft"
+        }
+      },
+      "ling_3_1_flash": {
+        "model": "inclusionai/ling-3.1-flash",
+        "provider": "openrouter",
+        "battle_request": {
+          "thinking": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "max_tokens": 8192,
+          "temperature": 0.2,
+          "batch": false,
+          "session_id": "per game and player"
+        },
+        "draft_request": {
+          "thinking": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "max_tokens": 16384,
+          "temperature": 0.2,
+          "batch": false,
+          "session_id": "per draft"
+        }
+      },
+      "gemini_3_8_flash": {
+        "model": "google/gemini-3.8-flash",
+        "provider": "openrouter",
+        "battle_request": {
+          "thinking": {
+            "reasoning": {
+              "effort": "medium"
+            }
+          },
+          "max_tokens": 8192,
+          "temperature": 0.2,
+          "batch": false,
+          "session_id": "per game and player"
+        },
+        "draft_request": {
+          "thinking": {
+            "reasoning": {
+              "effort": "medium"
+            }
+          },
+          "max_tokens": 16384,
+          "temperature": 0.2,
+          "batch": false,
+          "session_id": "per draft"
+        }
+      },
+      "gemini_4_argon": {
+        "model": "google/gemini-4-argon",
+        "provider": "openrouter",
+        "battle_request": {
+          "thinking": {
+            "reasoning": {
+              "effort": "medium"
+            }
+          },
+          "max_tokens": 8192,
+          "temperature": 0.2,
+          "batch": false,
+          "session_id": "per game and player"
+        },
+        "draft_request": {
+          "thinking": {
+            "reasoning": {
+              "effort": "medium"
+            }
+          },
+          "max_tokens": 16384,
+          "temperature": 0.2,
+          "batch": false,
+          "session_id": "per draft"
+        }
+      },
+      "gemini_4_hydrogen": {
+        "model": "google/gemini-4-hydrogen",
+        "provider": "openrouter",
+        "battle_request": {
+          "thinking": {
+            "reasoning": {
+              "effort": "medium"
+            }
+          },
+          "max_tokens": 8192,
+          "temperature": 0.2,
+          "batch": false,
+          "session_id": "per game and player"
+        },
+        "draft_request": {
+          "thinking": {
+            "reasoning": {
+              "effort": "medium"
+            }
+          },
+          "max_tokens": 16384,
+          "temperature": 0.2,
+          "batch": false,
+          "session_id": "per draft"
+        }
+      },
+      "gemini_4_neon": {
+        "model": "google/gemini-4-neon",
+        "provider": "openrouter",
+        "battle_request": {
+          "thinking": {
+            "reasoning": {
+              "effort": "medium"
+            }
+          },
+          "max_tokens": 8192,
+          "temperature": 0.2,
+          "batch": false,
+          "session_id": "per game and player"
+        },
+        "draft_request": {
+          "thinking": {
+            "reasoning": {
+              "effort": "medium"
+            }
+          },
+          "max_tokens": 16384,
+          "temperature": 0.2,
+          "batch": false,
+          "session_id": "per draft"
+        }
+      },
+      "gpt_6_2_sol": {
+        "model": "openai/gpt-6.2-sol",
+        "provider": "openrouter",
+        "battle_request": {
+          "thinking": {
+            "reasoning": {
+              "effort": "medium"
+            }
+          },
+          "max_tokens": 8192,
+          "temperature": 0.2,
+          "batch": true,
+          "session_id": null
+        },
+        "draft_request": {
+          "thinking": {
+            "reasoning": {
+              "effort": "medium"
+            }
+          },
+          "max_tokens": 16384,
+          "temperature": 0.2,
+          "batch": false,
+          "session_id": "per draft"
+        }
+      },
+      "solar_pro_4": {
+        "model": "upstage/solar-pro4",
+        "provider": "openrouter",
+        "battle_request": {
+          "thinking": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "max_tokens": 8192,
+          "temperature": 0.2,
+          "batch": false,
+          "session_id": "per game and player"
+        },
+        "draft_request": {
+          "thinking": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "max_tokens": 16384,
+          "temperature": 0.2,
+          "batch": false,
+          "session_id": "per draft"
+        }
+      },
+      "muse_wonder": {
+        "model": "meta/muse-wonder",
+        "provider": "openrouter",
+        "battle_request": {
+          "thinking": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "max_tokens": 8192,
+          "temperature": 0.2,
+          "batch": false,
+          "session_id": "per game and player"
+        },
+        "draft_request": {
+          "thinking": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "max_tokens": 16384,
+          "temperature": 0.2,
+          "batch": false,
+          "session_id": "per draft"
+        }
+      },
+      "glm_5_3": {
+        "model": "z-ai/glm-5.3",
+        "provider": "openrouter",
+        "battle_request": {
+          "thinking": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "max_tokens": 8192,
+          "temperature": 0.2,
+          "batch": false,
+          "session_id": "per game and player"
+        },
+        "draft_request": {
+          "thinking": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "max_tokens": 16384,
+          "temperature": 0.2,
+          "batch": false,
+          "session_id": "per draft"
+        }
+      },
+      "kimi_k3": {
+        "model": "moonshotai/kimi-k3",
+        "provider": "openrouter",
+        "battle_request": {
+          "thinking": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "max_tokens": 8192,
+          "temperature": 0.2,
+          "batch": false,
+          "session_id": "per game and player"
+        },
+        "draft_request": {
+          "thinking": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "max_tokens": 16384,
+          "temperature": 0.2,
+          "batch": false,
+          "session_id": "per draft"
+        }
+      },
+      "gpt_6_1_sol": {
+        "model": "openai/gpt-6.1-sol",
+        "provider": "openrouter",
+        "battle_request": {
+          "thinking": {
+            "reasoning": {
+              "effort": "medium"
+            }
+          },
+          "max_tokens": 8192,
+          "temperature": 0.2,
+          "batch": true,
+          "session_id": null
+        },
+        "draft_request": {
+          "thinking": {
+            "reasoning": {
+              "effort": "medium"
+            }
+          },
+          "max_tokens": 16384,
+          "temperature": 0.2,
+          "batch": false,
+          "session_id": "per draft"
+        }
+      },
+      "mimo_v2_6_pro": {
+        "model": "xiaomi/mimo-v2.6-pro",
+        "provider": "openrouter",
+        "battle_request": {
+          "thinking": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "max_tokens": 8192,
+          "temperature": 0.2,
+          "batch": false,
+          "session_id": "per game and player"
+        },
+        "draft_request": {
+          "thinking": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "max_tokens": 16384,
+          "temperature": 0.2,
+          "batch": false,
+          "session_id": "per draft"
+        }
+      },
+      "minimax_m3": {
+        "model": "minimax/minimax-m3",
+        "provider": "openrouter",
+        "battle_request": {
+          "thinking": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "max_tokens": 8192,
+          "temperature": 0.2,
+          "batch": false,
+          "session_id": "per game and player"
+        },
+        "draft_request": {
+          "thinking": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "max_tokens": 16384,
+          "temperature": 0.2,
+          "batch": false,
+          "session_id": "per draft"
+        }
+      },
+      "grok_4_7": {
+        "model": "x-ai/grok-4.7",
+        "provider": "openrouter",
+        "battle_request": {
+          "thinking": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "max_tokens": 8192,
+          "temperature": 0.2,
+          "batch": false,
+          "session_id": "per game and player"
+        },
+        "draft_request": {
+          "thinking": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "max_tokens": 16384,
+          "temperature": 0.2,
+          "batch": false,
+          "session_id": "per draft"
+        }
+      },
+      "deepseek_v4_pro": {
+        "model": "deepseek/deepseek-v4-pro",
+        "provider": "openrouter",
+        "battle_request": {
+          "thinking": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "max_tokens": 8192,
+          "temperature": 0.2,
+          "batch": false,
+          "session_id": "per game and player"
+        },
+        "draft_request": {
+          "thinking": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "max_tokens": 16384,
+          "temperature": 0.2,
+          "batch": false,
+          "session_id": "per draft"
+        }
+      },
+      "qwen3_8_flash": {
+        "model": "qwen/qwen3.8-flash",
+        "provider": "openrouter",
+        "battle_request": {
+          "thinking": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "max_tokens": 8192,
+          "temperature": 0.2,
+          "batch": false,
+          "session_id": "per game and player"
+        },
+        "draft_request": {
+          "thinking": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "max_tokens": 16384,
+          "temperature": 0.2,
+          "batch": false,
+          "session_id": "per draft"
+        }
+      },
+      "qwen3_8_max_prime": {
+        "model": "qwen/qwen3.8-max-prime",
+        "provider": "openrouter",
+        "battle_request": {
+          "thinking": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "max_tokens": 8192,
+          "temperature": 0.2,
+          "batch": false,
+          "session_id": "per game and player"
+        },
+        "draft_request": {
+          "thinking": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "max_tokens": 16384,
+          "temperature": 0.2,
+          "batch": false,
+          "session_id": "per draft"
+        }
+      },
+      "jev_1_13": {
+        "model": "typesafe/jev-1.13",
+        "provider": "openrouter",
+        "decision_request": {},
+        "decision_max_options": null
+      },
+      "clef": {
+        "model": "cloudflare/clef",
+        "provider": "openrouter",
+        "decision_request": {},
+        "decision_max_options": null
+      },
+      "gpt_6_luna_decisions": {
+        "model": "openai/gpt-6-luna-decisions",
+        "provider": "openrouter",
+        "decision_request": {},
+        "decision_max_options": null
+      },
+      "microsoft_decision_1": {
+        "model": "microsoft/microsoft-decision-1",
+        "provider": "openrouter",
+        "decision_request": {},
+        "decision_max_options": null
+      },
+      "pplx_decider_v1_2": {
+        "model": "perplexity/pplx-decider-v1.2",
+        "provider": "openrouter",
+        "decision_request": {},
+        "decision_max_options": null
+      },
+      "drex_v1_5": {
+        "model": "drex-v1.5",
+        "provider": "local",
+        "local_server": {
+          "ctx": 20480,
+          "slots": 4,
+          "reasoning": "auto",
+          "reasoning_budget": 4096,
+          "catalog": {
+            "repo": "nace-ai/drex-v1.5-Q8_0",
+            "file": "drex-v1.5-Q8_0.gguf",
+            "runtime": "drex",
+            "decision": true,
+            "ctx": 16384,
+            "slots": 2
+          },
+          "launcher": "236ff95962ae3010053018a7b6f4b5c7e6c48cefc3c1f8342ce30c89e6aaecfe"
+        },
+        "decision_request": {},
+        "decision_max_options": null
+      },
+      "laya": {
+        "model": "laya",
+        "provider": "local",
+        "local_server": {
+          "ctx": 20480,
+          "slots": 4,
+          "reasoning": "auto",
+          "reasoning_budget": 4096,
+          "catalog": {
+            "repo": "convaiinnovations/laya",
+            "checkpoint": "multilingual",
+            "runtime": "laya",
+            "decision": true,
+            "ctx": 8192,
+            "slots": 1
+          },
+          "launcher": "236ff95962ae3010053018a7b6f4b5c7e6c48cefc3c1f8342ce30c89e6aaecfe"
+        },
+        "decision_request": {
+          "model": "multilingual",
+          "max_len": 8192,
+          "head_max_len": 1024
+        },
+        "decision_max_options": 24
+      },
+      "solar_decide_flash": {
+        "model": "upstage/solar-decide-flash",
+        "provider": "openrouter",
+        "decision_request": {},
+        "decision_max_options": 26
+      },
+      "drex_v2_0": {
+        "model": "nace-ai/drex-v2.0",
+        "provider": "openrouter",
+        "decision_request": {},
+        "decision_max_options": null
+      },
+      "random_ai": {
+        "type": "random",
+        "code": "a89c0d81eb2bdd378685be1fed0b94479872023a62705f396b7d8c589f5a2856"
+      },
+      "max_damage": {
+        "type": "max_damage",
+        "code": "898855be60461a4e52d1ff59fab200a326d6b787555d089ab6c88f58aa819d67"
+      }
+    }
+  }
+}
