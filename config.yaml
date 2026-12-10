@@ -17,7 +17,7 @@ server:
 # version id.
 # The version the ladder and draft commands play unless given --version. Every version that can be played is under
 # rulesets, by its version id; a version id names exact rules, stored in data/rulesets/<version>.json on its first run.
-play: "c5"
+play: "c6"
 
 rulesets:
   s4:
@@ -308,9 +308,17 @@ benchmarks:
     title: "Champions BSS Reg M-B · own teams"
     bench: "rotom-champ-bench"
     category: "Pokémon"
-    description: "Pokémon Champions singles under Regulation M-B: each model builds six from the regulation's list, with Champions' Stat Points and Mega Stones, and brings three of them to each battle."
-    versions: ["c5"]   # public from 13 Oct (c4 archived below)
-    anchor: "gpt_oss_20b"   # local open weights, plays early and often (Bonsai plays last: c4 had no ratings for hours)
+    description: "Pokémon Champions singles under Regulation M-B: each model builds six from the regulation's list, with Champions' Stat Points and Mega Stones, and brings three of them to each battle. Two ladders, its own teams and mirror games on the same team, and Main, their mean; the rules frozen and published before game one."
+    versions: ["c6"]   # public from 10 Dec (c5 archived below)
+    anchor: "gpt_oss_20b"   # local open weights, plays early and often
+  - id: "champions-bss-own-teams-c5"
+    title: "Champions BSS · own teams (c5)"
+    bench: "rotom-champ-bench"
+    category: "Pokémon"
+    description: "The fifth Champions version (retired 10 Dec): one ladder of own-team games, three drafts per model, a model told when its opponent was a control bot with a copy of its team, and voids on autopilot rather than on infrastructure failures alone."
+    versions: ["c5"]
+    anchor: "gpt_oss_20b"
+    archived: true
   - id: "champions-bss-own-teams-c4"
     title: "Champions BSS · own teams (c4)"
     bench: "rotom-champ-bench"
