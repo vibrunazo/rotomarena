@@ -295,7 +295,11 @@ def pair_target(app_cfg: AppConfig, state: LadderState, a: str, b: str, games_pe
 
 def game_cap(app_cfg: AppConfig, agent: AgentConfig) -> Optional[int]:
     """Its game cap in the version being played (AgentConfig.cap), held under the version's check-run ceiling
-    (ladder.ceiling) unless it is a placement opponent; None: no cap."""
+    (ladder.ceiling) unless it is a placement opponent; None: no cap. A version with a schedule (c6) has none: its
+    schedule sets every model's games and its dollar limits stop the spending (11 Dec: the registry's c5 caps stopped
+    c6's API models at 8 games, or at none)."""
+    if app_cfg.ruleset.schedule:
+        return None
     cap = agent.cap(app_cfg.ruleset.version)
     ceiling = app_cfg.ladder.ceiling.get(app_cfg.ruleset.version)
     if ceiling is None or not agent.is_model or agent.name in placement_opponents(app_cfg):

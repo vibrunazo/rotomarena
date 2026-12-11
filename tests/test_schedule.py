@@ -308,3 +308,16 @@ def test_sets_playing_at_once_reserve_their_cost_against_the_cap(monkeypatch):
     with pytest.raises(ladder.RunHalted, match="the cap"):
         asyncio.run(ladder.two_ladders_run(cfg, log=lambda m: None))
     assert len(started) == 1  # the second set saw the first's 0.2 reserved: 0.4 would pass 0.3
+
+
+def test_no_roster_model_of_the_played_schedule_is_stopped_by_a_registry_game_cap():
+    """11 Dec: c5's per-model caps (max_games 8, or 0) were still read under c6, so its API models stopped at 8
+    games or never played, with nothing in the log. The real registry: a scheduled version has no game cap."""
+    from rotomarena.config import AppConfig
+    from rotomarena.ladder import game_cap
+
+    cfg = AppConfig.load("config.yaml")
+    if not cfg.ruleset.schedule:
+        return
+    capped = [k for k in cfg.ruleset.schedule.roster if game_cap(cfg, cfg.agents[k]) is not None]
+    assert capped == []
