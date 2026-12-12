@@ -1,0 +1,629 @@
+{
+  "id": "match_20261212_130236_Drex v1_5_vs_MiniCPM5 2B_g1",
+  "game": "pokemon",
+  "format": "gen9championsrotomarenabssregmb",
+  "version": "c6",
+  "date": "20261212",
+  "status": "rated",
+  "rules_hash": "c1f106c7e473a197fe5a20d99fb689ae1c05ed17d3327b3d9e1faed79f741406",
+  "tags": [],
+  "match_kind": "own_team",
+  "players": [
+    {
+      "config_id": "drex_v1_5",
+      "display_name": "Drex v1.5",
+      "agent_type": "decision",
+      "provider": "local",
+      "model": "drex-v1.5",
+      "quantization": "Q8_0",
+      "username": "Drex v1.5",
+      "role": "p1",
+      "team": "Drex v1.5's team",
+      "draft_owner": "drex_v1_5",
+      "draft_index": 2,
+      "team_hash": "fb22611d83e168fb62f24c35d66de403c929e667acba3bf86c65f9093e44b0b7",
+      "model_key": "nace-ai/drex-v1.5",
+      "autopilot_rate": 0.0,
+      "replay_name": "Drex v1.5"
+    },
+    {
+      "config_id": "minicpm5_2b",
+      "display_name": "MiniCPM5 2B",
+      "agent_type": "direct_llm",
+      "provider": "local",
+      "model": "minicpm5-2b",
+      "quantization": "Q8_0",
+      "username": "MiniCPM5 2B",
+      "role": "p2",
+      "team": "MiniCPM5 2B's team",
+      "draft_owner": "minicpm5_2b",
+      "draft_index": 4,
+      "team_hash": "1fadc58e9ba62e10897d8eebf63b5ca4067422dfa8884883918f19ba38cfab6a",
+      "thinking_sent": {
+        "chat_template_kwargs": {
+          "enable_thinking": true,
+          "reasoning_effort": "medium"
+        }
+      },
+      "temperature_sent": 0.2,
+      "model_key": "openbmb/minicpm5-2b",
+      "autopilot_rate": 0.0,
+      "replay_name": "MiniCPM5 2B"
+    }
+  ],
+  "winner_role": "p1",
+  "turns": 4,
+  "duration_seconds": 208.8,
+  "void_reason": null,
+  "seed": "sodium,be7b49fb79a3701cda0f4b5e64cef413",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,be7b49fb79a3701cda0f4b5e64cef413\"}",
+    ">player p1 {\"name\":\"Drex v1.5\",\"team\":\"Dragapult||LifeOrb|Infiltrator|DragonDance,HydroPump,Uturn,DragonTail|Jolly|,,,32,2,32||||50|]Garchomp||FocusSash|RoughSkin|Earthquake,StealthRock,Crunch,DragonTail|Jolly|32,32,,,2,||||50|]Dragonite||Leftovers|Multiscale|Earthquake,HydroPump,DragonTail,Roost|Modest|32,32,,,2,||||50|]Quaquaval||ChoiceScarf|Moxie|Uturn,CloseCombat,FlipTurn,KnockOff|Jolly|,32,,,2,32||||50|]Palafin||ShedShell|ZerotoHero|CloseCombat,FlipTurn,AquaTail,HydroPump|Jolly|,32,,,2,32||||50|]Hatterene||ExpertBelt|MagicBounce|TrickRoom,DazzlingGleam,Quash,ExpandingForce|Modest|32,,,32,2,|F|||50|\"}",
+    ">player p2 {\"name\":\"MiniCPM5 2B\",\"team\":\"Rotom||LifeOrb|Levitate|ConfuseRay,DarkPulse,Discharge,Thunderbolt|Jolly|,2,32,,32,|N|||50|]Alakazam||Alakazite|Synchronize|FutureSight,GigaImpact,MagicRoom,Psychic|Brave|,2,,32,32,||||50|]Gengar||Gengarite|CursedBody|PoisonJab,Toxic,DarkPulse,PsychUp|Rash|,2,32,,32,||||50|]Lopunny||Lopunnite|CuteCharm|SwordsDance,HyperVoice,Flail,Thunder|Jolly|,2,,,32,32||||50|]Pikachu||LightBall|Static|Thunderbolt,QuickAttack,ElectricTerrain,VoltSwitch|Jolly|,32,2,,,32||||50|]Charizard||CharizarditeX|Blaze|FireBlast,Outrage,HeatCrash,DragonDance|Calm|,32,2,32,,||||50|\"}",
+    ">p1 team 1, 2, 3",
+    ">p2 team 6, 3, 2",
+    ">p1 move hydropump",
+    ">p2 move outrage mega",
+    ">p1 switch 2",
+    ">p1 move earthquake",
+    ">p2 move outrage",
+    ">p2 switch 2",
+    ">p1 move crunch",
+    ">p2 move poisonjab",
+    ">p2 switch 3",
+    ">p1 move crunch",
+    ">p2 move psychic"
+  ],
+  "log": [
+    "|init|battle",
+    "|gametype|singles",
+    "|player|p1|Drex v1.5||",
+    "|player|p2|MiniCPM5 2B||",
+    "|gen|9",
+    "|tier|[Gen 9 Champions] RotomArena BSS Reg M-B",
+    "|rule|Species Clause: Limit one of each Pokémon",
+    "|rule|Item Clause: Limit 1 of each item",
+    "|clearpoke",
+    "|poke|p1|Dragapult, L50, M|",
+    "|poke|p1|Garchomp, L50, F|",
+    "|poke|p1|Dragonite, L50, M|",
+    "|poke|p1|Quaquaval, L50, F|",
+    "|poke|p1|Palafin, L50, M|",
+    "|poke|p1|Hatterene, L50, F|",
+    "|poke|p2|Rotom, L50|",
+    "|poke|p2|Alakazam, L50, M|",
+    "|poke|p2|Gengar, L50, F|",
+    "|poke|p2|Lopunny, L50, F|",
+    "|poke|p2|Pikachu, L50, F|",
+    "|poke|p2|Charizard, L50, F|",
+    "|teampreview|3",
+    "|",
+    "|teamsize|p1|3",
+    "|teamsize|p2|3",
+    "|start",
+    "|switch|p1a: Dragapult|Dragapult, L50, M|163/163",
+    "|switch|p2a: Charizard|Charizard, L50, F|100/100",
+    "|turn|1",
+    "|",
+    "|detailschange|p2a: Charizard|Charizard-Mega-X, L50, F",
+    "|-mega|p2a: Charizard|Charizard|Charizardite X",
+    "|move|p1a: Dragapult|Hydro Pump|p2a: Charizard",
+    "|-damage|p2a: Charizard|55/100",
+    "|-damage|p1a: Dragapult|147/163|[from] item: Life Orb",
+    "|move|p2a: Charizard|Outrage|p1a: Dragapult",
+    "|-supereffective|p1a: Dragapult|1",
+    "|-damage|p1a: Dragapult|0 fnt",
+    "|faint|p1a: Dragapult",
+    "|",
+    "|upkeep",
+    "|",
+    "|switch|p1a: Garchomp|Garchomp, L50, F|215/215",
+    "|turn|2",
+    "|",
+    "|move|p1a: Garchomp|Earthquake|p2a: Charizard",
+    "|-supereffective|p2a: Charizard|1",
+    "|-damage|p2a: Charizard|0 fnt",
+    "|faint|p2a: Charizard",
+    "|",
+    "|upkeep",
+    "|",
+    "|switch|p2a: Gengar|Gengar, L50, F|100/100",
+    "|turn|3",
+    "|",
+    "|move|p1a: Garchomp|Crunch|p2a: Gengar",
+    "|-supereffective|p2a: Gengar|1",
+    "|-crit|p2a: Gengar",
+    "|-damage|p2a: Gengar|0 fnt",
+    "|faint|p2a: Gengar",
+    "|",
+    "|upkeep",
+    "|",
+    "|switch|p2a: Alakazam|Alakazam, L50, M|100/100",
+    "|turn|4",
+    "|",
+    "|move|p1a: Garchomp|Crunch|p2a: Alakazam",
+    "|-supereffective|p2a: Alakazam|1",
+    "|-damage|p2a: Alakazam|0 fnt",
+    "|faint|p2a: Alakazam",
+    "|",
+    "|win|Drex v1.5"
+  ],
+  "reasoning_traces": 5,
+  "decisions": [
+    {
+      "turn": 0,
+      "role": "p2",
+      "action": {
+        "kind": "bring",
+        "target": "charizard,gengar,alakazam",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Plan: Bring our strongest attackers. Charizard is our best wall, gengar is a great walls Pokémon, and alakazam can handle special attacks. The opponent's dragons and water/fairy will need to be managed.",
+      "note": "",
+      "tokens": 2175,
+      "latency_ms": 5173,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1821,
+      "completion_tokens": 354,
+      "finish_reason": "stop",
+      "served_model": "minicpm5-2b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "minicpm5-2b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 1821,
+          "completion_tokens": 354,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 0,
+      "role": "p1",
+      "action": {
+        "kind": "bring",
+        "target": "dragapult,garchomp,dragonite",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Lead: 39% BRING: dragapult, 28% BRING: garchomp, 12% BRING: dragonite\nPick 2: 33% BRING: garchomp, 28% BRING: dragonite, 22% BRING: hatterene\nPick 3: 37% BRING: dragonite, 31% BRING: hatterene, 25% BRING: quaquaval",
+      "note": "",
+      "tokens": 5367,
+      "latency_ms": 17287,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 5367,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "drex-v1.5",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "",
+          "served_model": "drex-v1.5",
+          "problem": null,
+          "prompt_tokens": 1803,
+          "cost_usd": 0.0
+        },
+        {
+          "finish_reason": "decision",
+          "upstream": "",
+          "served_model": "drex-v1.5",
+          "problem": null,
+          "prompt_tokens": 1787,
+          "cost_usd": 0.0
+        },
+        {
+          "finish_reason": "decision",
+          "upstream": "",
+          "served_model": "drex-v1.5",
+          "problem": null,
+          "prompt_tokens": 1777,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 1,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "hydropump",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "57% MOVE: hydropump, 22% MOVE: dragondance, 6% SWITCH: garchomp",
+      "note": "",
+      "tokens": 1871,
+      "latency_ms": 8319,
+      "cost_usd": 0.0,
+      "probabilities": {
+        "MOVE: dragondance": 0.223,
+        "MOVE: hydropump": 0.5664,
+        "MOVE: uturn": 0.0566,
+        "MOVE: dragontail": 0.0584,
+        "SWITCH: garchomp": 0.0645,
+        "SWITCH: dragonite": 0.0311
+      },
+      "attempts": 1,
+      "prompt_tokens": 1871,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "drex-v1.5",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "",
+          "served_model": "drex-v1.5",
+          "problem": null,
+          "prompt_tokens": 1871,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 1,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "outrage",
+        "tera": false,
+        "mega": true
+      },
+      "source": "model",
+      "thought": "Opponent's Dragapult is a strong threat. Charizard's Mega Outrage is super effective and high power. Use it to damage. Keep gengar and alakazam as backup. Watch for opponent's second turn.",
+      "note": "",
+      "tokens": 3646,
+      "latency_ms": 13552,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2099,
+      "completion_tokens": 1547,
+      "finish_reason": "stop",
+      "served_model": "minicpm5-2b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "minicpm5-2b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2099,
+          "completion_tokens": 1547,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 1,
+      "role": "p1",
+      "action": {
+        "kind": "switch",
+        "target": "Garchomp",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "52% SWITCH: garchomp, 48% SWITCH: dragonite",
+      "note": "",
+      "tokens": 1572,
+      "latency_ms": 9241,
+      "cost_usd": 0.0,
+      "probabilities": {
+        "SWITCH: garchomp": 0.5245,
+        "SWITCH: dragonite": 0.4755
+      },
+      "attempts": 1,
+      "prompt_tokens": 1572,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "drex-v1.5",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "",
+          "served_model": "drex-v1.5",
+          "problem": null,
+          "prompt_tokens": 1572,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "outrage",
+        "tera": false,
+        "mega": false
+      },
+      "source": "forced",
+      "thought": "",
+      "note": "Only one legal action: played without asking.",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 2,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "earthquake",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "40% MOVE: earthquake, 28% MOVE: dragontail, 17% SWITCH: dragonite",
+      "note": "",
+      "tokens": 1883,
+      "latency_ms": 8439,
+      "cost_usd": 0.0,
+      "probabilities": {
+        "MOVE: earthquake": 0.4007,
+        "MOVE: stealthrock": 0.0891,
+        "MOVE: crunch": 0.0525,
+        "MOVE: dragontail": 0.2841,
+        "SWITCH: dragonite": 0.1736
+      },
+      "attempts": 1,
+      "prompt_tokens": 1883,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "drex-v1.5",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "",
+          "served_model": "drex-v1.5",
+          "problem": null,
+          "prompt_tokens": 1883,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "role": "p2",
+      "action": {
+        "kind": "switch",
+        "target": "Gengar",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Plan: Switch gengar to field to prepare against active garchomp. Both Pokémon are alive; gengar's walls ability is useful against ground attackers. Watch for opponent's next move.",
+      "note": "",
+      "tokens": 3054,
+      "latency_ms": 12425,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1980,
+      "completion_tokens": 1074,
+      "finish_reason": "stop",
+      "served_model": "minicpm5-2b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "minicpm5-2b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 1980,
+          "completion_tokens": 1074,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "crunch",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "36% MOVE: crunch, 33% MOVE: earthquake, 14% MOVE: dragontail",
+      "note": "",
+      "tokens": 2035,
+      "latency_ms": 6653,
+      "cost_usd": 0.0,
+      "probabilities": {
+        "MOVE: earthquake": 0.3259,
+        "MOVE: stealthrock": 0.0641,
+        "MOVE: crunch": 0.3553,
+        "MOVE: dragontail": 0.1427,
+        "SWITCH: dragonite": 0.112
+      },
+      "attempts": 1,
+      "prompt_tokens": 2035,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "drex-v1.5",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "",
+          "served_model": "drex-v1.5",
+          "problem": null,
+          "prompt_tokens": 2035,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "poisonjab",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Plan: Poisonjab hits garchomp and poisons it, dealing with a threat. Then switch to Alakazam to use Gigaimpact. Garchomp's roughskin ability will take damage from contact.",
+      "note": "",
+      "tokens": 5590,
+      "latency_ms": 32198,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2231,
+      "completion_tokens": 3359,
+      "finish_reason": "stop",
+      "served_model": "minicpm5-2b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "minicpm5-2b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2231,
+          "completion_tokens": 3359,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "role": "p2",
+      "action": {
+        "kind": "switch",
+        "target": "Alakazam",
+        "tera": false,
+        "mega": false
+      },
+      "source": "forced",
+      "thought": "",
+      "note": "Only one legal action: played without asking.",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 4,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "crunch",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "53% MOVE: crunch, 18% SWITCH: dragonite, 11% MOVE: earthquake",
+      "note": "",
+      "tokens": 2198,
+      "latency_ms": 12895,
+      "cost_usd": 0.0,
+      "probabilities": {
+        "MOVE: earthquake": 0.1149,
+        "MOVE: stealthrock": 0.0668,
+        "MOVE: crunch": 0.5343,
+        "MOVE: dragontail": 0.0994,
+        "SWITCH: dragonite": 0.1847
+      },
+      "attempts": 1,
+      "prompt_tokens": 2198,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "drex-v1.5",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "",
+          "served_model": "drex-v1.5",
+          "problem": null,
+          "prompt_tokens": 2198,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "psychic",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Alakazam is the only active on our side. Opponent has Garchomp. Use psychic to lower Garchomp's SpDef by 1, setting up Gigaimpact next turn. Garchomp's roughskin will take damage from contact, so avoid moving if possible. Watch for opponent's next move.",
+      "note": "",
+      "tokens": 5730,
+      "latency_ms": 32344,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2271,
+      "completion_tokens": 3459,
+      "finish_reason": "stop",
+      "served_model": "minicpm5-2b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "minicpm5-2b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2271,
+          "completion_tokens": 3459,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,952 @@
+{
+  "id": "match_20261212_093859_Drex v2_0_vs_GPT-OSS 20B_g2",
+  "game": "pokemon",
+  "format": "gen9championsrotomarenabssregmb",
+  "version": "c6",
+  "date": "20261212",
+  "status": "rated",
+  "rules_hash": "c1f106c7e473a197fe5a20d99fb689ae1c05ed17d3327b3d9e1faed79f741406",
+  "tags": [],
+  "match_kind": "mirror",
+  "players": [
+    {
+      "config_id": "drex_v2_0",
+      "display_name": "Drex v2.0",
+      "agent_type": "decision",
+      "provider": "openrouter",
+      "model": "nace-ai/drex-v2.0",
+      "quantization": null,
+      "username": "Drex v2.0",
+      "role": "p1",
+      "team": "Drex v2.0's team",
+      "draft_owner": "drex_v2_0",
+      "draft_index": 1,
+      "team_hash": "7a2497b5648920afa569e9d2fe941534b30d64395d7765c87bfcc1833862f149",
+      "model_key": "nace-ai/drex-v2.0",
+      "autopilot_rate": 0.0,
+      "replay_name": "Drex v2.0"
+    },
+    {
+      "config_id": "gpt_oss_20b",
+      "display_name": "GPT-OSS 20B",
+      "agent_type": "direct_llm",
+      "provider": "local",
+      "model": "gpt-oss-20b",
+      "quantization": "MXFP4",
+      "username": "GPT-OSS 20B",
+      "role": "p2",
+      "team": "Drex v2.0's team",
+      "draft_owner": "drex_v2_0",
+      "draft_index": 1,
+      "team_hash": "7a2497b5648920afa569e9d2fe941534b30d64395d7765c87bfcc1833862f149",
+      "thinking_sent": {
+        "chat_template_kwargs": {
+          "enable_thinking": true,
+          "reasoning_effort": "medium"
+        }
+      },
+      "temperature_sent": 0.2,
+      "model_key": "openai/gpt-oss-20b",
+      "autopilot_rate": 0.0,
+      "replay_name": "GPT-OSS 20B"
+    }
+  ],
+  "winner_role": "p1",
+  "turns": 7,
+  "duration_seconds": 146.3,
+  "void_reason": null,
+  "seed": "sodium,34e404cfebfdf746dd86e7a60b2d1d84",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,34e404cfebfdf746dd86e7a60b2d1d84\"}",
+    ">player p1 {\"name\":\"Drex v2.0\",\"team\":\"Rotom||Leftovers|Levitate|Thunderbolt,ThunderWave,VoltSwitch,ShadowBall|Timid|,,,32,2,32|N|||50|]Scizor||Scizorite|Technician|BulletPunch,Uturn,KnockOff,Roost|Adamant|32,32,,,2,||||50|]Excadrill||LifeOrb|MoldBreaker|StealthRock,Earthquake,RapidSpin,SwordsDance|Jolly|,32,,,2,32||||50|]Gliscor||ShucaBerry|PoisonHeal|Facade,IceFang,Rest,Uturn|Jolly|32,32,,,2,||||50|]Starmie||ChoiceScarf|Analytic|IceSpinner,FlipTurn,Scald,Trick|Timid|,,,32,2,32|N|||50|]Chandelure||TwistedSpoon|Infiltrator|ShadowBall,Flamethrower,Taunt,WillOWisp|Timid|,,,32,2,32||||50|\"}",
+    ">player p2 {\"name\":\"GPT-OSS 20B\",\"team\":\"Rotom||Leftovers|Levitate|Thunderbolt,ThunderWave,VoltSwitch,ShadowBall|Timid|,,,32,2,32|N|||50|]Scizor||Scizorite|Technician|BulletPunch,Uturn,KnockOff,Roost|Adamant|32,32,,,2,||||50|]Excadrill||LifeOrb|MoldBreaker|StealthRock,Earthquake,RapidSpin,SwordsDance|Jolly|,32,,,2,32||||50|]Gliscor||ShucaBerry|PoisonHeal|Facade,IceFang,Rest,Uturn|Jolly|32,32,,,2,||||50|]Starmie||ChoiceScarf|Analytic|IceSpinner,FlipTurn,Scald,Trick|Timid|,,,32,2,32|N|||50|]Chandelure||TwistedSpoon|Infiltrator|ShadowBall,Flamethrower,Taunt,WillOWisp|Timid|,,,32,2,32||||50|\"}",
+    ">p1 team 3, 2, 1",
+    ">p2 team 1, 6, 3",
+    ">p1 move stealthrock",
+    ">p2 move thunderbolt",
+    ">p1 move earthquake",
+    ">p2 move thunderbolt",
+    ">p2 switch 3",
+    ">p1 move earthquake",
+    ">p2 move earthquake",
+    ">p1 switch 2",
+    ">p1 move bulletpunch mega",
+    ">p2 move earthquake",
+    ">p1 move knockoff",
+    ">p2 move earthquake",
+    ">p1 switch 3",
+    ">p1 move shadowball",
+    ">p2 switch 2",
+    ">p2 switch 2",
+    ">p1 move shadowball",
+    ">p2 move rapidspin"
+  ],
+  "log": [
+    "|init|battle",
+    "|gametype|singles",
+    "|player|p1|Drex v2.0||",
+    "|player|p2|GPT-OSS 20B||",
+    "|gen|9",
+    "|tier|[Gen 9 Champions] RotomArena BSS Reg M-B",
+    "|rule|Species Clause: Limit one of each Pokémon",
+    "|rule|Item Clause: Limit 1 of each item",
+    "|clearpoke",
+    "|poke|p1|Rotom, L50|",
+    "|poke|p1|Scizor, L50, F|",
+    "|poke|p1|Excadrill, L50, F|",
+    "|poke|p1|Gliscor, L50, F|",
+    "|poke|p1|Starmie, L50|",
+    "|poke|p1|Chandelure, L50, M|",
+    "|poke|p2|Rotom, L50|",
+    "|poke|p2|Scizor, L50, M|",
+    "|poke|p2|Excadrill, L50, F|",
+    "|poke|p2|Gliscor, L50, M|",
+    "|poke|p2|Starmie, L50|",
+    "|poke|p2|Chandelure, L50, F|",
+    "|teampreview|3",
+    "|",
+    "|teamsize|p1|3",
+    "|teamsize|p2|3",
+    "|start",
+    "|switch|p1a: Excadrill|Excadrill, L50, F|185/185",
+    "|switch|p2a: Rotom|Rotom, L50|100/100",
+    "|-ability|p1a: Excadrill|Mold Breaker",
+    "|turn|1",
+    "|",
+    "|move|p2a: Rotom|Thunderbolt|p1a: Excadrill",
+    "|-immune|p1a: Excadrill",
+    "|move|p1a: Excadrill|Stealth Rock|p2a: Rotom",
+    "|-sidestart|p2: GPT-OSS 20B|move: Stealth Rock",
+    "|",
+    "|upkeep",
+    "|turn|2",
+    "|",
+    "|move|p2a: Rotom|Thunderbolt|p1a: Excadrill",
+    "|-immune|p1a: Excadrill",
+    "|move|p1a: Excadrill|Earthquake|p2a: Rotom",
+    "|-supereffective|p2a: Rotom|1",
+    "|-damage|p2a: Rotom|0 fnt",
+    "|faint|p2a: Rotom",
+    "|-damage|p1a: Excadrill|167/185|[from] item: Life Orb",
+    "|",
+    "|upkeep",
+    "|",
+    "|switch|p2a: Excadrill|Excadrill, L50, F|100/100",
+    "|-damage|p2a: Excadrill|97/100|[from] Stealth Rock",
+    "|-ability|p2a: Excadrill|Mold Breaker",
+    "|turn|3",
+    "|",
+    "|move|p2a: Excadrill|Earthquake|p1a: Excadrill",
+    "|-supereffective|p1a: Excadrill|1",
+    "|-damage|p1a: Excadrill|0 fnt",
+    "|faint|p1a: Excadrill",
+    "|-damage|p2a: Excadrill|87/100|[from] item: Life Orb",
+    "|",
+    "|upkeep",
+    "|",
+    "|switch|p1a: Scizor|Scizor, L50, F|177/177",
+    "|turn|4",
+    "|",
+    "|detailschange|p1a: Scizor|Scizor-Mega, L50, F",
+    "|-mega|p1a: Scizor|Scizor|Scizorite",
+    "|move|p1a: Scizor|Bullet Punch|p2a: Excadrill",
+    "|-resisted|p2a: Excadrill|1",
+    "|-damage|p2a: Excadrill|58/100",
+    "|move|p2a: Excadrill|Earthquake|p1a: Scizor",
+    "|-damage|p1a: Scizor|78/177",
+    "|-damage|p2a: Excadrill|48/100|[from] item: Life Orb",
+    "|",
+    "|upkeep",
+    "|turn|5",
+    "|",
+    "|move|p2a: Excadrill|Earthquake|p1a: Scizor",
+    "|-damage|p1a: Scizor|0 fnt",
+    "|faint|p1a: Scizor",
+    "|-damage|p2a: Excadrill|38/100|[from] item: Life Orb",
+    "|",
+    "|upkeep",
+    "|",
+    "|switch|p1a: Rotom|Rotom, L50|125/125",
+    "|turn|6",
+    "|",
+    "|switch|p2a: Chandelure|Chandelure, L50, F|100/100",
+    "|-damage|p2a: Chandelure|75/100|[from] Stealth Rock",
+    "|move|p1a: Rotom|Shadow Ball|p2a: Chandelure",
+    "|-supereffective|p2a: Chandelure|1",
+    "|-damage|p2a: Chandelure|0 fnt",
+    "|faint|p2a: Chandelure",
+    "|",
+    "|upkeep",
+    "|",
+    "|switch|p2a: Excadrill|Excadrill, L50, F|38/100",
+    "|-damage|p2a: Excadrill|36/100|[from] Stealth Rock",
+    "|-ability|p2a: Excadrill|Mold Breaker",
+    "|turn|7",
+    "|",
+    "|move|p1a: Rotom|Shadow Ball|p2a: Excadrill",
+    "|-damage|p2a: Excadrill|0 fnt",
+    "|faint|p2a: Excadrill",
+    "|",
+    "|win|Drex v2.0"
+  ],
+  "reasoning_traces": 9,
+  "decisions": [
+    {
+      "turn": 0,
+      "role": "p1",
+      "action": {
+        "kind": "bring",
+        "target": "excadrill,scizor,rotom",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Lead: 25% BRING: excadrill, 25% BRING: rotom, 17% BRING: chandelure\nPick 2: 24% BRING: scizor, 22% BRING: rotom, 21% BRING: gliscor\nPick 3: 31% BRING: rotom, 30% BRING: gliscor, 21% BRING: chandelure",
+      "note": "",
+      "tokens": 5587,
+      "latency_ms": 2217,
+      "cost_usd": 0.00033522,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 5587,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "nace-ai/drex-v2.0-20261009",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "DeepInfra",
+          "served_model": "nace-ai/drex-v2.0-20261009",
+          "problem": null,
+          "prompt_tokens": 1877,
+          "cost_usd": 0.00011262
+        },
+        {
+          "finish_reason": "decision",
+          "upstream": "DeepInfra",
+          "served_model": "nace-ai/drex-v2.0-20261009",
+          "problem": null,
+          "prompt_tokens": 1860,
+          "cost_usd": 0.0001116
+        },
+        {
+          "finish_reason": "decision",
+          "upstream": "DeepInfra",
+          "served_model": "nace-ai/drex-v2.0-20261009",
+          "problem": null,
+          "prompt_tokens": 1850,
+          "cost_usd": 0.000111
+        }
+      ]
+    },
+    {
+      "turn": 0,
+      "role": "p2",
+      "action": {
+        "kind": "bring",
+        "target": "rotom,chandelure,excadrill",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Bring Rotom, Chandelure, Excadrill to cover all opponent combos. Rotom handles Gliscor/Starmie, Chandelure handles Scizor, Excadrill handles Starmie/Gliscor. Use Voltswitch to switch when needed, set Stealthrock, burn with Flamethrower, and use Earthquake/Thunderbolt for damage.",
+      "note": "",
+      "tokens": 6142,
+      "latency_ms": 47365,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1919,
+      "completion_tokens": 4223,
+      "finish_reason": "stop",
+      "served_model": "gpt-oss-20b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "gpt-oss-20b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 1919,
+          "completion_tokens": 4223,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 1,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "stealthrock",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "53% MOVE: stealthrock, 13% MOVE: earthquake, 12% SWITCH: scizor",
+      "note": "",
+      "tokens": 2553,
+      "latency_ms": 749,
+      "cost_usd": 0.00015318,
+      "probabilities": {
+        "MOVE: stealthrock": 0.5346,
+        "MOVE: earthquake": 0.1319,
+        "MOVE: rapidspin": 0.0431,
+        "MOVE: swordsdance": 0.0705,
+        "SWITCH: scizor": 0.1186,
+        "SWITCH: rotom": 0.1012
+      },
+      "attempts": 1,
+      "prompt_tokens": 2553,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "nace-ai/drex-v2.0-20261009",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "DeepInfra",
+          "served_model": "nace-ai/drex-v2.0-20261009",
+          "problem": null,
+          "prompt_tokens": 2553,
+          "cost_usd": 0.00015318
+        }
+      ]
+    },
+    {
+      "turn": 1,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "thunderbolt",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Plan: Use Thunderbolt to damage Excadrill. Keep Rotom active to maintain speed advantage and use Voltswitch later if needed. Watch for opponent's switch; if they bring Scizor or Gliscor, consider switching to Chandelure or Excadrill next turn. Keep track of Excadrill's HP for future setup.",
+      "note": "",
+      "tokens": 3052,
+      "latency_ms": 5967,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2582,
+      "completion_tokens": 470,
+      "finish_reason": "stop",
+      "served_model": "gpt-oss-20b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "gpt-oss-20b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2582,
+          "completion_tokens": 470,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "earthquake",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "45% MOVE: earthquake, 18% SWITCH: scizor, 17% SWITCH: rotom",
+      "note": "",
+      "tokens": 2605,
+      "latency_ms": 698,
+      "cost_usd": 0.0001563,
+      "probabilities": {
+        "MOVE: stealthrock": 0.0372,
+        "MOVE: earthquake": 0.4529,
+        "MOVE: rapidspin": 0.0626,
+        "MOVE: swordsdance": 0.0912,
+        "SWITCH: scizor": 0.184,
+        "SWITCH: rotom": 0.1721
+      },
+      "attempts": 1,
+      "prompt_tokens": 2605,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "nace-ai/drex-v2.0-20261009",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "DeepInfra",
+          "served_model": "nace-ai/drex-v2.0-20261009",
+          "problem": null,
+          "prompt_tokens": 2605,
+          "cost_usd": 0.0001563
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "thunderbolt",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Keep Rotom active to maintain speed advantage. Use Thunderbolt to damage Excadrill; no other move addresses the Stealth Rock hazard or provides a better threat. Switching would lose speed and delay hazard removal.",
+      "note": "",
+      "tokens": 3271,
+      "latency_ms": 6809,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2707,
+      "completion_tokens": 564,
+      "finish_reason": "stop",
+      "served_model": "gpt-oss-20b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "gpt-oss-20b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2707,
+          "completion_tokens": 564,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "role": "p2",
+      "action": {
+        "kind": "switch",
+        "target": "Excadrill",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Plan: Switch to Excadrill to remove Stealth Rock with Rapid Spin next turn and use Earthquake to damage opponent. This preserves HP and sets up hazard removal. Keep track of opponent’s switch options (Rotom, Scizor, Gliscor, Starmie, Chandelure) for next turn.",
+      "note": "",
+      "tokens": 6852,
+      "latency_ms": 48006,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2649,
+      "completion_tokens": 4203,
+      "finish_reason": "stop",
+      "served_model": "gpt-oss-20b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "gpt-oss-20b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2649,
+          "completion_tokens": 4203,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "earthquake",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "27% MOVE: earthquake, 24% SWITCH: scizor, 22% SWITCH: rotom",
+      "note": "",
+      "tokens": 2820,
+      "latency_ms": 677,
+      "cost_usd": 0.0001692,
+      "probabilities": {
+        "MOVE: stealthrock": 0.0406,
+        "MOVE: earthquake": 0.2722,
+        "MOVE: rapidspin": 0.0971,
+        "MOVE: swordsdance": 0.135,
+        "SWITCH: scizor": 0.2373,
+        "SWITCH: rotom": 0.2178
+      },
+      "attempts": 1,
+      "prompt_tokens": 2820,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "nace-ai/drex-v2.0-20261009",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "DeepInfra",
+          "served_model": "nace-ai/drex-v2.0-20261009",
+          "problem": null,
+          "prompt_tokens": 2820,
+          "cost_usd": 0.0001692
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "earthquake",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Finish opponent Excadrill with Earthquake (Life Orb boosts damage). We’ll survive its Earthquake (~105 dmg) and end the battle. Keep Stealth Rock on our side; if the opponent switches next turn, Rapid Spin will remove it. 16 PP Earthquake left, 64 Rapid Spin, 32 Swordsdance.",
+      "note": "",
+      "tokens": 3850,
+      "latency_ms": 9875,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2913,
+      "completion_tokens": 937,
+      "finish_reason": "stop",
+      "served_model": "gpt-oss-20b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "gpt-oss-20b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2913,
+          "completion_tokens": 937,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "role": "p1",
+      "action": {
+        "kind": "switch",
+        "target": "Scizor",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "54% SWITCH: scizor, 46% SWITCH: rotom",
+      "note": "",
+      "tokens": 2578,
+      "latency_ms": 794,
+      "cost_usd": 0.00015468,
+      "probabilities": {
+        "SWITCH: scizor": 0.5416,
+        "SWITCH: rotom": 0.4584
+      },
+      "attempts": 1,
+      "prompt_tokens": 2578,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "nace-ai/drex-v2.0-20261009",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "DeepInfra",
+          "served_model": "nace-ai/drex-v2.0-20261009",
+          "problem": null,
+          "prompt_tokens": 2578,
+          "cost_usd": 0.00015468
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "bulletpunch",
+        "tera": false,
+        "mega": true
+      },
+      "source": "model",
+      "thought": "18% MOVE: bulletpunch [MEGA], 16% MOVE: bulletpunch, 14% SWITCH: rotom",
+      "note": "",
+      "tokens": 3168,
+      "latency_ms": 771,
+      "cost_usd": 0.00019008,
+      "probabilities": {
+        "MOVE: bulletpunch": 0.1603,
+        "MOVE: bulletpunch [MEGA]": 0.1829,
+        "MOVE: uturn": 0.0652,
+        "MOVE: uturn [MEGA]": 0.0951,
+        "MOVE: knockoff": 0.1174,
+        "MOVE: knockoff [MEGA]": 0.124,
+        "MOVE: roost": 0.0378,
+        "MOVE: roost [MEGA]": 0.0779,
+        "SWITCH: rotom": 0.1394
+      },
+      "attempts": 1,
+      "prompt_tokens": 3168,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "nace-ai/drex-v2.0-20261009",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "DeepInfra",
+          "served_model": "nace-ai/drex-v2.0-20261009",
+          "problem": null,
+          "prompt_tokens": 3168,
+          "cost_usd": 0.00019008
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "earthquake",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Plan: Finish Scizor with Earthquake. Life Orb boosts damage to 130, enough to KO 100 HP Scizor. No hazard removal needed; we can end the battle immediately. Keep track of remaining opponent Pokémon for future turns if needed.",
+      "note": "",
+      "tokens": 3422,
+      "latency_ms": 3543,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3054,
+      "completion_tokens": 368,
+      "finish_reason": "stop",
+      "served_model": "gpt-oss-20b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "gpt-oss-20b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 3054,
+          "completion_tokens": 368,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 5,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "knockoff",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "26% MOVE: knockoff, 26% MOVE: bulletpunch, 19% SWITCH: rotom",
+      "note": "",
+      "tokens": 2986,
+      "latency_ms": 711,
+      "cost_usd": 0.00017916,
+      "probabilities": {
+        "MOVE: bulletpunch": 0.2571,
+        "MOVE: uturn": 0.1466,
+        "MOVE: knockoff": 0.2594,
+        "MOVE: roost": 0.1473,
+        "SWITCH: rotom": 0.1895
+      },
+      "attempts": 1,
+      "prompt_tokens": 2986,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "nace-ai/drex-v2.0-20261009",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "DeepInfra",
+          "served_model": "nace-ai/drex-v2.0-20261009",
+          "problem": null,
+          "prompt_tokens": 2986,
+          "cost_usd": 0.00017916
+        }
+      ]
+    },
+    {
+      "turn": 5,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "earthquake",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Plan: Finish Scizor with Earthquake. Life Orb boosts damage to ~260+, Scizor’s HP ~64‑78, so KO guaranteed. No hazard removal needed; we can end the battle immediately. Keep track of remaining opponent Pokémon for future turns if needed.",
+      "note": "",
+      "tokens": 3657,
+      "latency_ms": 5208,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3084,
+      "completion_tokens": 573,
+      "finish_reason": "stop",
+      "served_model": "gpt-oss-20b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "gpt-oss-20b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 3084,
+          "completion_tokens": 573,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 5,
+      "role": "p1",
+      "action": {
+        "kind": "switch",
+        "target": "Rotom",
+        "tera": false,
+        "mega": false
+      },
+      "source": "forced",
+      "thought": "",
+      "note": "Only one legal action: played without asking.",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 6,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "shadowball",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "84% MOVE: shadowball, 10% MOVE: thunderwave, 4% MOVE: voltswitch",
+      "note": "",
+      "tokens": 2985,
+      "latency_ms": 700,
+      "cost_usd": 0.0001791,
+      "probabilities": {
+        "MOVE: thunderbolt": 0.021,
+        "MOVE: thunderwave": 0.0996,
+        "MOVE: voltswitch": 0.0361,
+        "MOVE: shadowball": 0.8432
+      },
+      "attempts": 1,
+      "prompt_tokens": 2985,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "nace-ai/drex-v2.0-20261009",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "DeepInfra",
+          "served_model": "nace-ai/drex-v2.0-20261009",
+          "problem": null,
+          "prompt_tokens": 2985,
+          "cost_usd": 0.0001791
+        }
+      ]
+    },
+    {
+      "turn": 6,
+      "role": "p2",
+      "action": {
+        "kind": "switch",
+        "target": "Chandelure",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Plan: Switch to Chandelure to gain a move that can damage the active Rotom. Excadrill’s Earthquake is useless against Rotom’s Ground immunity. Keep track of HP (72/185) and Stealth Rock on our side; we can remove it with RapidSpin later if we switch back. Chandelure will allow us to finish Rotom with Shadowball or Flamethrower.",
+      "note": "",
+      "tokens": 4258,
+      "latency_ms": 9267,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3195,
+      "completion_tokens": 1063,
+      "finish_reason": "stop",
+      "served_model": "gpt-oss-20b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "gpt-oss-20b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 3195,
+          "completion_tokens": 1063,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 6,
+      "role": "p2",
+      "action": {
+        "kind": "switch",
+        "target": "Excadrill",
+        "tera": false,
+        "mega": false
+      },
+      "source": "forced",
+      "thought": "",
+      "note": "Only one legal action: played without asking.",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 7,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "shadowball",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "83% MOVE: shadowball, 11% MOVE: thunderwave, 4% MOVE: voltswitch",
+      "note": "",
+      "tokens": 3169,
+      "latency_ms": 824,
+      "cost_usd": 0.00019014,
+      "probabilities": {
+        "MOVE: thunderbolt": 0.0229,
+        "MOVE: thunderwave": 0.1147,
+        "MOVE: voltswitch": 0.0363,
+        "MOVE: shadowball": 0.8261
+      },
+      "attempts": 1,
+      "prompt_tokens": 3169,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "nace-ai/drex-v2.0-20261009",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "DeepInfra",
+          "served_model": "nace-ai/drex-v2.0-20261009",
+          "problem": null,
+          "prompt_tokens": 3169,
+          "cost_usd": 0.00019014
+        }
+      ]
+    },
+    {
+      "turn": 7,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "rapidspin",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Plan: Use RapidSpin to clear Stealth Rock and gain +1 Speed. Rotom is immune to Earthquake, so no damage this turn. SwordsDance could boost Attack, but removing hazards is more useful for future switches. Keep track of HP (67/185) and that Rotom will hit with Shadow Ball next turn.",
+      "note": "",
+      "tokens": 4378,
+      "latency_ms": 9428,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3299,
+      "completion_tokens": 1079,
+      "finish_reason": "stop",
+      "served_model": "gpt-oss-20b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "gpt-oss-20b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 3299,
+          "completion_tokens": 1079,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    }
+  ]
+}

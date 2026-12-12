@@ -1,0 +1,897 @@
+{
+  "id": "match_20261212_025816_Decider V1_2_vs_Ornith 1_5 35B_g2",
+  "game": "pokemon",
+  "format": "gen9championsrotomarenabssregmb",
+  "version": "c6",
+  "date": "20261212",
+  "status": "rated",
+  "rules_hash": "c1f106c7e473a197fe5a20d99fb689ae1c05ed17d3327b3d9e1faed79f741406",
+  "tags": [],
+  "match_kind": "own_team",
+  "players": [
+    {
+      "config_id": "pplx_decider_v1_2",
+      "display_name": "Perplexity Decider V1.2",
+      "agent_type": "decision",
+      "provider": "openrouter",
+      "model": "perplexity/pplx-decider-v1.2",
+      "quantization": null,
+      "username": "Decider V1.2",
+      "role": "p1",
+      "team": "Perplexity Decider V1.2's team",
+      "draft_owner": "pplx_decider_v1_2",
+      "draft_index": 6,
+      "team_hash": "7caedb221c18c6f7d95d3bdf4d51883170547ee015101bc4c8e4065b5ca62638",
+      "model_key": "perplexity/pplx-decider-v1.2",
+      "autopilot_rate": 0.0,
+      "replay_name": "Perplexity Decider V1.2"
+    },
+    {
+      "config_id": "ornith_1_5_35b_a3b",
+      "display_name": "Ornith 1.5 35B",
+      "agent_type": "direct_llm",
+      "provider": "local",
+      "model": "ornith-1.5-35b-a3b",
+      "quantization": "Q4_K_M",
+      "username": "Ornith 1.5 35B",
+      "role": "p2",
+      "team": "Ornith 1.5 35B's team",
+      "draft_owner": "ornith_1_5_35b_a3b",
+      "draft_index": 1,
+      "team_hash": "4f8766f9025e8412b63edcb3a1e66f0dfae7069903e00baa450fb9677b4c21ba",
+      "thinking_sent": {
+        "chat_template_kwargs": {
+          "enable_thinking": true,
+          "reasoning_effort": "medium"
+        }
+      },
+      "temperature_sent": 0.2,
+      "model_key": "ornith-ai/ornith-1.5-35b-a3b",
+      "autopilot_rate": 0.0,
+      "replay_name": "Ornith 1.5 35B"
+    }
+  ],
+  "winner_role": "p1",
+  "turns": 7,
+  "duration_seconds": 603.06,
+  "void_reason": null,
+  "seed": "sodium,bc594a7827c85fbc865176386ea06d27",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,bc594a7827c85fbc865176386ea06d27\"}",
+    ">player p1 {\"name\":\"Decider V1.2\",\"team\":\"Altaria||Altarianite|CloudNine|DragonDance,Outrage,BraveBird,Roost|Timid|,32,,,2,32||||50|]Garchomp||Garchompite|RoughSkin|Earthquake,SwordsDance,StoneEdge,IronHead|Adamant|,32,,,2,32||||50|]Primarina||LifeOrb|LiquidVoice|HydroPump,PlayRough,IceBeam,CalmMind|Modest|,,,32,2,32||||50|]Whimsicott||Leftovers|Prankster|Taunt,LeechSeed,CottonGuard,DazzlingGleam|Timid|32,,2,,,32||||50|]Scizor||Scizorite|Technician|BulletPunch,XScissor,KnockOff,SwordsDance|Adamant|32,32,,,2,||||50|]Toxapex||LightClay|Regenerator|LightScreen,ToxicSpikes,Recover,Haze|Bold|32,,32,,2,||||50|\"}",
+    ">player p2 {\"name\":\"Ornith 1.5 35B\",\"team\":\"Charizard||FocusSash|SolarPower|SunnyDay,FireBlast,Overheat,FocusBlast|Modest|32,,,32,,2||||50|]Blaziken||LifeOrb|SpeedBoost|SwordsDance,HighJumpKick,FlareBlitz,QuickAttack|Adamant|32,32,,,,2||||50|]Rotom|RotomWash|Leftovers|Levitate|VoltSwitch,WillOWisp,HydroPump,Substitute|Calm|32,,,,32,2|N|||50|]Tyranitar||Tyranitarite|SandStream|StealthRock,StoneEdge,Crunch,IcePunch|Adamant|32,32,,,,2||||50|]Scizor||Scizorite|Technician|BulletPunch,XScissor,Roost,Superpower|Adamant|32,32,,,,2||||50|]Swampert||Swampertite|Torrent|Waterfall,Earthquake,IcePunch,Superpower|Adamant|32,32,,,,2||||50|\"}",
+    ">p1 team 2, 3, 5",
+    ">p2 team 3, 1, 2",
+    ">p1 move stoneedge mega",
+    ">p2 move willowisp",
+    ">p1 move stoneedge",
+    ">p2 move voltswitch",
+    ">p1 move stoneedge",
+    ">p2 switch 2",
+    ">p1 move stoneedge",
+    ">p2 switch 3",
+    ">p1 move earthquake",
+    ">p2 move highjumpkick",
+    ">p2 switch 2",
+    ">p1 move stoneedge",
+    ">p2 move hydropump",
+    ">p2 switch 3",
+    ">p1 move stoneedge",
+    ">p2 move focusblast"
+  ],
+  "log": [
+    "|init|battle",
+    "|gametype|singles",
+    "|player|p1|Perplexity Decider V1.2||",
+    "|player|p2|Ornith 1.5 35B||",
+    "|gen|9",
+    "|tier|[Gen 9 Champions] RotomArena BSS Reg M-B",
+    "|rule|Species Clause: Limit one of each Pokémon",
+    "|rule|Item Clause: Limit 1 of each item",
+    "|clearpoke",
+    "|poke|p1|Altaria, L50, F|",
+    "|poke|p1|Garchomp, L50, F|",
+    "|poke|p1|Primarina, L50, F|",
+    "|poke|p1|Whimsicott, L50, M|",
+    "|poke|p1|Scizor, L50, F|",
+    "|poke|p1|Toxapex, L50, M|",
+    "|poke|p2|Charizard, L50, F|",
+    "|poke|p2|Blaziken, L50, F|",
+    "|poke|p2|Rotom-Wash, L50|",
+    "|poke|p2|Tyranitar, L50, M|",
+    "|poke|p2|Scizor, L50, F|",
+    "|poke|p2|Swampert, L50, M|",
+    "|teampreview|3",
+    "|",
+    "|teamsize|p1|3",
+    "|teamsize|p2|3",
+    "|start",
+    "|switch|p1a: Garchomp|Garchomp, L50, F|183/183",
+    "|switch|p2a: Rotom|Rotom-Wash, L50|100/100",
+    "|turn|1",
+    "|",
+    "|detailschange|p1a: Garchomp|Garchomp-Mega, L50, F",
+    "|-mega|p1a: Garchomp|Garchomp|Garchompite",
+    "|move|p1a: Garchomp|Stone Edge|p2a: Rotom",
+    "|-crit|p2a: Rotom",
+    "|-damage|p2a: Rotom|30/100",
+    "|move|p2a: Rotom|Will-O-Wisp|p1a: Garchomp",
+    "|-status|p1a: Garchomp|brn",
+    "|",
+    "|-heal|p2a: Rotom|36/100|[from] item: Leftovers",
+    "|-damage|p1a: Garchomp|172/183 brn|[from] brn",
+    "|upkeep",
+    "|turn|2",
+    "|",
+    "|move|p1a: Garchomp|Stone Edge|p2a: Rotom",
+    "|-damage|p2a: Rotom|13/100",
+    "|move|p2a: Rotom|Volt Switch|p1a: Garchomp",
+    "|-immune|p1a: Garchomp",
+    "|",
+    "|-heal|p2a: Rotom|19/100|[from] item: Leftovers",
+    "|-damage|p1a: Garchomp|161/183 brn|[from] brn",
+    "|upkeep",
+    "|turn|3",
+    "|",
+    "|switch|p2a: Charizard|Charizard, L50, F|100/100",
+    "|move|p1a: Garchomp|Stone Edge|p2a: Charizard",
+    "|-supereffective|p2a: Charizard|2",
+    "|-enditem|p2a: Charizard|Focus Sash",
+    "|-damage|p2a: Charizard|1/100",
+    "|",
+    "|-damage|p1a: Garchomp|150/183 brn|[from] brn",
+    "|upkeep",
+    "|turn|4",
+    "|",
+    "|switch|p2a: Blaziken|Blaziken, L50, F|100/100",
+    "|move|p1a: Garchomp|Stone Edge|p2a: Blaziken",
+    "|-crit|p2a: Blaziken",
+    "|-damage|p2a: Blaziken|58/100",
+    "|",
+    "|-damage|p1a: Garchomp|139/183 brn|[from] brn",
+    "|upkeep",
+    "|turn|5",
+    "|",
+    "|move|p1a: Garchomp|Earthquake|p2a: Blaziken",
+    "|-supereffective|p2a: Blaziken|1",
+    "|-damage|p2a: Blaziken|0 fnt",
+    "|faint|p2a: Blaziken",
+    "|",
+    "|-damage|p1a: Garchomp|128/183 brn|[from] brn",
+    "|upkeep",
+    "|",
+    "|switch|p2a: Rotom|Rotom-Wash, L50|19/100",
+    "|turn|6",
+    "|",
+    "|move|p1a: Garchomp|Stone Edge|p2a: Rotom",
+    "|-damage|p2a: Rotom|0 fnt",
+    "|faint|p2a: Rotom",
+    "|",
+    "|-damage|p1a: Garchomp|117/183 brn|[from] brn",
+    "|upkeep",
+    "|",
+    "|switch|p2a: Charizard|Charizard, L50, F|1/100",
+    "|turn|7",
+    "|",
+    "|move|p1a: Garchomp|Stone Edge|p2a: Charizard",
+    "|-supereffective|p2a: Charizard|2",
+    "|-damage|p2a: Charizard|0 fnt",
+    "|faint|p2a: Charizard",
+    "|",
+    "|win|Perplexity Decider V1.2"
+  ],
+  "reasoning_traces": 9,
+  "decisions": [
+    {
+      "turn": 0,
+      "role": "p1",
+      "action": {
+        "kind": "bring",
+        "target": "garchomp,primarina,scizor",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Lead: 35% BRING: garchomp, 25% BRING: whimsicott, 11% BRING: altaria\nPick 2: 35% BRING: primarina, 20% BRING: scizor, 16% BRING: altaria\nPick 3: 32% BRING: scizor, 26% BRING: toxapex, 22% BRING: altaria",
+      "note": "",
+      "tokens": 5582,
+      "latency_ms": 1095,
+      "cost_usd": 0.00011164000000000001,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 5582,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "perplexity/pplx-decider-v1.2-20261016",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "Perplexity",
+          "served_model": "perplexity/pplx-decider-v1.2-20261016",
+          "problem": null,
+          "prompt_tokens": 1876,
+          "cost_usd": 3.752e-05
+        },
+        {
+          "finish_reason": "decision",
+          "upstream": "Perplexity",
+          "served_model": "perplexity/pplx-decider-v1.2-20261016",
+          "problem": null,
+          "prompt_tokens": 1858,
+          "cost_usd": 3.716e-05
+        },
+        {
+          "finish_reason": "decision",
+          "upstream": "Perplexity",
+          "served_model": "perplexity/pplx-decider-v1.2-20261016",
+          "problem": null,
+          "prompt_tokens": 1848,
+          "cost_usd": 3.696e-05
+        }
+      ]
+    },
+    {
+      "turn": 0,
+      "role": "p2",
+      "action": {
+        "kind": "bring",
+        "target": "rotomwash,charizard,blaziken",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Opponent has Garchomp (fast Ground, my Rotom-Wash is immune to Earthquake), Primarina (special attacker), Whimsicott (Prankster support), Altaria, Scizor, Toxapex. Plan: Rotom-Wash answers Ground/Water/Fairy and burns physical threats; Charizard SolarPower sweeps with Fire Blast after Sunny; Blaziken Speed Boost cleans late. Watch for Whimsicott stun/spread and Toxapex stall — use Fighting moves (Focus Blast/HJK) on it.",
+      "note": "",
+      "tokens": 6386,
+      "latency_ms": 87860,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2130,
+      "completion_tokens": 4256,
+      "finish_reason": "stop",
+      "served_model": "ornith-1.5-35b-a3b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "ornith-1.5-35b-a3b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2130,
+          "completion_tokens": 4256,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 1,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "stoneedge",
+        "tera": false,
+        "mega": true
+      },
+      "source": "model",
+      "thought": "30% MOVE: stoneedge [MEGA], 26% MOVE: stoneedge, 15% MOVE: swordsdance [MEGA]",
+      "note": "",
+      "tokens": 2181,
+      "latency_ms": 882,
+      "cost_usd": 4.362e-05,
+      "probabilities": {
+        "MOVE: earthquake": 0.013876518403809627,
+        "MOVE: earthquake [MEGA]": 0.016272964174973696,
+        "MOVE: swordsdance": 0.08477527723150835,
+        "MOVE: swordsdance [MEGA]": 0.14879077901718032,
+        "MOVE: stoneedge": 0.25922426310037183,
+        "MOVE: stoneedge [MEGA]": 0.3006297068797729,
+        "MOVE: ironhead": 0.03207683160478501,
+        "MOVE: ironhead [MEGA]": 0.029337995424535183,
+        "SWITCH: primarina": 0.08016057888307565,
+        "SWITCH: scizor": 0.03485508527998733
+      },
+      "attempts": 1,
+      "prompt_tokens": 2181,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "perplexity/pplx-decider-v1.2-20261016",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "Perplexity",
+          "served_model": "perplexity/pplx-decider-v1.2-20261016",
+          "problem": null,
+          "prompt_tokens": 2181,
+          "cost_usd": 4.362e-05
+        }
+      ]
+    },
+    {
+      "turn": 1,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "willowisp",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Garchomp leads; Rotom-Wash is immune to its Ground moves (Levitate) and resists Fire Blast. Burn it with Will-O-Wisp to neutralize a physical set, then Volt Switch to Charizard next turn to set up SolarPower. Garchomp's moves are unknown but it can't hurt me much. Watch for a special set (Dragon Pulse).",
+      "note": "",
+      "tokens": 3772,
+      "latency_ms": 30490,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2237,
+      "completion_tokens": 1535,
+      "finish_reason": "stop",
+      "served_model": "ornith-1.5-35b-a3b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "ornith-1.5-35b-a3b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2237,
+          "completion_tokens": 1535,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "stoneedge",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "73% MOVE: stoneedge, 7% MOVE: swordsdance, 6% SWITCH: primarina",
+      "note": "",
+      "tokens": 2064,
+      "latency_ms": 362,
+      "cost_usd": 4.128e-05,
+      "probabilities": {
+        "MOVE: earthquake": 0.046986084548473916,
+        "MOVE: swordsdance": 0.07036891595433807,
+        "MOVE: stoneedge": 0.725924553718772,
+        "MOVE: ironhead": 0.04747051248802344,
+        "SWITCH: primarina": 0.05805560413898011,
+        "SWITCH: scizor": 0.05119432915141255
+      },
+      "attempts": 1,
+      "prompt_tokens": 2064,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "perplexity/pplx-decider-v1.2-20261016",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "Perplexity",
+          "served_model": "perplexity/pplx-decider-v1.2-20261016",
+          "problem": null,
+          "prompt_tokens": 2064,
+          "cost_usd": 4.128e-05
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "voltswitch",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Garchomp is physical (revealed Stone Edge), burned, Sandforce ability. Rotom is low (57/157) and burned. Electric moves do nothing to it (Ground immunity), so I can't chip it with Volt Switch. Best play: Volt Switch into Charizard to set up SolarPower and sweep; Focus Sash survives a super-effective Stone Edge. Save Blaziken as late cleaner.",
+      "note": "",
+      "tokens": 5998,
+      "latency_ms": 71733,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2427,
+      "completion_tokens": 3571,
+      "finish_reason": "stop",
+      "served_model": "ornith-1.5-35b-a3b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "ornith-1.5-35b-a3b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2427,
+          "completion_tokens": 3571,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "stoneedge",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "72% MOVE: stoneedge, 8% MOVE: earthquake, 7% MOVE: swordsdance",
+      "note": "",
+      "tokens": 2164,
+      "latency_ms": 375,
+      "cost_usd": 4.328e-05,
+      "probabilities": {
+        "MOVE: earthquake": 0.07513223897715991,
+        "MOVE: swordsdance": 0.07197450734915989,
+        "MOVE: stoneedge": 0.720344575327942,
+        "MOVE: ironhead": 0.056813802819122745,
+        "SWITCH: primarina": 0.03385370986999141,
+        "SWITCH: scizor": 0.041881165656623975
+      },
+      "attempts": 1,
+      "prompt_tokens": 2164,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "perplexity/pplx-decider-v1.2-20261016",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "Perplexity",
+          "served_model": "perplexity/pplx-decider-v1.2-20261016",
+          "problem": null,
+          "prompt_tokens": 2164,
+          "cost_usd": 4.328e-05
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "role": "p2",
+      "action": {
+        "kind": "switch",
+        "target": "Charizard",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Rotom is dead weight vs Garchomp: burned, 19% HP, Electric immune, can't damage it. Garchomp physical (Stone Edge), burned, Sandforce, speed 100-158. Switch to Charizard (Focus Sash survives a crit Stone Edge) to set Sunny and sweep with SolarPower Fire Blast. Garchomp resists Fire; Focus Blast is the only hit on it. Blaziken stays as late cleaner.",
+      "note": "",
+      "tokens": 3869,
+      "latency_ms": 28616,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2609,
+      "completion_tokens": 1260,
+      "finish_reason": "stop",
+      "served_model": "ornith-1.5-35b-a3b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "ornith-1.5-35b-a3b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2609,
+          "completion_tokens": 1260,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "stoneedge",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "63% MOVE: stoneedge, 11% MOVE: ironhead, 10% MOVE: swordsdance",
+      "note": "",
+      "tokens": 2367,
+      "latency_ms": 403,
+      "cost_usd": 4.734e-05,
+      "probabilities": {
+        "MOVE: earthquake": 0.05274986927804872,
+        "MOVE: swordsdance": 0.09884410486259734,
+        "MOVE: stoneedge": 0.6287202408132362,
+        "MOVE: ironhead": 0.11102223864975894,
+        "SWITCH: primarina": 0.052732038745956465,
+        "SWITCH: scizor": 0.055931507650402286
+      },
+      "attempts": 1,
+      "prompt_tokens": 2367,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "perplexity/pplx-decider-v1.2-20261016",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "Perplexity",
+          "served_model": "perplexity/pplx-decider-v1.2-20261016",
+          "problem": null,
+          "prompt_tokens": 2367,
+          "cost_usd": 4.734e-05
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "role": "p2",
+      "action": {
+        "kind": "switch",
+        "target": "Blaziken",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Charizard is at 1 HP with no Focus Sash — effectively dead. Setting sun would kill it via SolarPower. Garchomp is burned (physical neutralized) and at 81%. Switch to Blaziken: Life Orb High Jump Kick is super effective on Dragon and likely KOs or 2HKOes it, with Speedboost enabling a late sweep. Save Rotom for later.",
+      "note": "",
+      "tokens": 6901,
+      "latency_ms": 85126,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2683,
+      "completion_tokens": 4218,
+      "finish_reason": "stop",
+      "served_model": "ornith-1.5-35b-a3b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "ornith-1.5-35b-a3b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2683,
+          "completion_tokens": 4218,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 5,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "earthquake",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "78% MOVE: earthquake, 9% MOVE: stoneedge, 5% MOVE: swordsdance",
+      "note": "",
+      "tokens": 2505,
+      "latency_ms": 612,
+      "cost_usd": 5.01e-05,
+      "probabilities": {
+        "MOVE: earthquake": 0.7752747996295288,
+        "MOVE: swordsdance": 0.05433677978962331,
+        "MOVE: stoneedge": 0.08774376261274282,
+        "MOVE: ironhead": 0.009636068314790958,
+        "SWITCH: primarina": 0.03644392877829219,
+        "SWITCH: scizor": 0.036564660875021915
+      },
+      "attempts": 1,
+      "prompt_tokens": 2505,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "perplexity/pplx-decider-v1.2-20261016",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "Perplexity",
+          "served_model": "perplexity/pplx-decider-v1.2-20261016",
+          "problem": null,
+          "prompt_tokens": 2505,
+          "cost_usd": 5.01e-05
+        }
+      ]
+    },
+    {
+      "turn": 5,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "highjumpkick",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Blaziken 110/187, Speedboost active, Life Orb. Garchomp burned (physical halved) at 75%, Mega. HJK likely KOs or 2HKOs but 10% miss = lethal (93 dmg). If 2HKO, burned Garchomp's Stone Edge only does ~40-52, Blaziken survives. Speedboost makes Blaziken faster now.",
+      "note": "",
+      "tokens": 6996,
+      "latency_ms": 85051,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2767,
+      "completion_tokens": 4229,
+      "finish_reason": "stop",
+      "served_model": "ornith-1.5-35b-a3b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "ornith-1.5-35b-a3b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2767,
+          "completion_tokens": 4229,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 5,
+      "role": "p2",
+      "action": {
+        "kind": "switch",
+        "target": "Rotom",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Blaziken fainted, Charizard at 1 HP with no Sash — effectively dead. Rotom is my only usable Pokémon. Garchomp is burned (physical neutralized) and I'm immune to Earthquake, but Rotom can't damage it (Electric immune, Hydropump 0.25x). Must stall with Substitute + Leftovers. Garchomp revealed: Stone Edge, Earthquake, Sandforce, Mega.",
+      "note": "",
+      "tokens": 6401,
+      "latency_ms": 75507,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2583,
+      "completion_tokens": 3818,
+      "finish_reason": "stop",
+      "served_model": "ornith-1.5-35b-a3b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "ornith-1.5-35b-a3b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2583,
+          "completion_tokens": 3818,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 6,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "stoneedge",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "75% MOVE: stoneedge, 8% SWITCH: primarina, 6% SWITCH: scizor",
+      "note": "",
+      "tokens": 2567,
+      "latency_ms": 396,
+      "cost_usd": 5.134e-05,
+      "probabilities": {
+        "MOVE: earthquake": 0.028347403528341048,
+        "MOVE: swordsdance": 0.03483119371481433,
+        "MOVE: stoneedge": 0.7507995171295421,
+        "MOVE: ironhead": 0.040780941358375115,
+        "SWITCH: primarina": 0.08058963582599257,
+        "SWITCH: scizor": 0.06465130844293486
+      },
+      "attempts": 1,
+      "prompt_tokens": 2567,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "perplexity/pplx-decider-v1.2-20261016",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "Perplexity",
+          "served_model": "perplexity/pplx-decider-v1.2-20261016",
+          "problem": null,
+          "prompt_tokens": 2567,
+          "cost_usd": 5.134e-05
+        }
+      ]
+    },
+    {
+      "turn": 6,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "hydropump",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Lost battle. Charizard 1% no sash, Blaziken fainted, Rotom at 19%. Garchomp burned but tanky (69% HP), only revealed Stone Edge/Earthquake, Sandforce, Mega. Rotom can't KO it (Hydropump neutral, ~35% dmg, 80% acc). Can't Substitute (HP <25%). Stone Edge (4x vs Rotom) kills Rotom next turn regardless. Only meaningful move is Hydropump to chip it.",
+      "note": "",
+      "tokens": 7038,
+      "latency_ms": 88401,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2793,
+      "completion_tokens": 4245,
+      "finish_reason": "stop",
+      "served_model": "ornith-1.5-35b-a3b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "ornith-1.5-35b-a3b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2793,
+          "completion_tokens": 4245,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 6,
+      "role": "p2",
+      "action": {
+        "kind": "switch",
+        "target": "Charizard",
+        "tera": false,
+        "mega": false
+      },
+      "source": "forced",
+      "thought": "",
+      "note": "Only one legal action: played without asking.",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 7,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "stoneedge",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "81% MOVE: stoneedge, 5% SWITCH: primarina, 4% MOVE: swordsdance",
+      "note": "",
+      "tokens": 2648,
+      "latency_ms": 418,
+      "cost_usd": 5.296e-05,
+      "probabilities": {
+        "MOVE: earthquake": 0.01934800656521908,
+        "MOVE: swordsdance": 0.04382706870061975,
+        "MOVE: stoneedge": 0.8137107619083542,
+        "MOVE: ironhead": 0.042105835638126664,
+        "SWITCH: primarina": 0.049443914277561694,
+        "SWITCH: scizor": 0.03156441291011863
+      },
+      "attempts": 1,
+      "prompt_tokens": 2648,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "perplexity/pplx-decider-v1.2-20261016",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "Perplexity",
+          "served_model": "perplexity/pplx-decider-v1.2-20261016",
+          "problem": null,
+          "prompt_tokens": 2648,
+          "cost_usd": 5.296e-05
+        }
+      ]
+    },
+    {
+      "turn": 7,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "focusblast",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Entire team dead except Charizard at 1 HP (no Sash). Garchomp burned, 63% HP, Mega, Sandforce, only physical moves shown. This battle is lost—Charizard dies next turn to any move (Stone Edge/Earthquake both 2x vs Flying). Focusblast is Fighting = super effective (2x vs Dragon), highest damage output despite 70% acc. Best shot to at least trade.",
+      "note": "",
+      "tokens": 5400,
+      "latency_ms": 50226,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2863,
+      "completion_tokens": 2537,
+      "finish_reason": "stop",
+      "served_model": "ornith-1.5-35b-a3b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "ornith-1.5-35b-a3b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2863,
+          "completion_tokens": 2537,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,880 @@
+{
+  "id": "match_20261211_095940_Drex v1_5_vs_Bonsai 2 27B_g2",
+  "game": "pokemon",
+  "format": "gen9championsrotomarenabssregmb",
+  "version": "c6",
+  "date": "20261211",
+  "status": "rated",
+  "rules_hash": "c1f106c7e473a197fe5a20d99fb689ae1c05ed17d3327b3d9e1faed79f741406",
+  "tags": [],
+  "match_kind": "own_team",
+  "players": [
+    {
+      "config_id": "drex_v1_5",
+      "display_name": "Drex v1.5",
+      "agent_type": "decision",
+      "provider": "local",
+      "model": "drex-v1.5",
+      "quantization": "Q8_0",
+      "username": "Drex v1.5",
+      "role": "p1",
+      "team": "Drex v1.5's team",
+      "draft_owner": "drex_v1_5",
+      "draft_index": 2,
+      "team_hash": "fb22611d83e168fb62f24c35d66de403c929e667acba3bf86c65f9093e44b0b7",
+      "model_key": "nace-ai/drex-v1.5",
+      "autopilot_rate": 0.0,
+      "replay_name": "Drex v1.5"
+    },
+    {
+      "config_id": "bonsai_2_27b",
+      "display_name": "Bonsai 2 27B",
+      "agent_type": "direct_llm",
+      "provider": "local",
+      "model": "bonsai",
+      "quantization": "PQ2_0",
+      "username": "Bonsai 2 27B",
+      "role": "p2",
+      "team": "Bonsai 2 27B's team",
+      "draft_owner": "bonsai_2_27b",
+      "draft_index": 2,
+      "team_hash": "aaec160ea7f9623db59188b6a30e741f067e3e3133c84854ece26a36833ea0b9",
+      "thinking_sent": {
+        "chat_template_kwargs": {
+          "enable_thinking": true,
+          "reasoning_effort": "medium"
+        }
+      },
+      "temperature_sent": 0.2,
+      "model_key": "prism-ml/ternary-bonsai-2-27b",
+      "autopilot_rate": 0.0,
+      "replay_name": "Bonsai 2 27B"
+    }
+  ],
+  "winner_role": "p2",
+  "turns": 7,
+  "duration_seconds": 853.54,
+  "void_reason": null,
+  "seed": "sodium,334214b80b6c028978f43c32a77b5fa6",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,334214b80b6c028978f43c32a77b5fa6\"}",
+    ">player p1 {\"name\":\"Drex v1.5\",\"team\":\"Dragapult||LifeOrb|Infiltrator|DragonDance,HydroPump,Uturn,DragonTail|Jolly|,,,32,2,32||||50|]Garchomp||FocusSash|RoughSkin|Earthquake,StealthRock,Crunch,DragonTail|Jolly|32,32,,,2,||||50|]Dragonite||Leftovers|Multiscale|Earthquake,HydroPump,DragonTail,Roost|Modest|32,32,,,2,||||50|]Quaquaval||ChoiceScarf|Moxie|Uturn,CloseCombat,FlipTurn,KnockOff|Jolly|,32,,,2,32||||50|]Palafin||ShedShell|ZerotoHero|CloseCombat,FlipTurn,AquaTail,HydroPump|Jolly|,32,,,2,32||||50|]Hatterene||ExpertBelt|MagicBounce|TrickRoom,DazzlingGleam,Quash,ExpandingForce|Modest|32,,,32,2,|F|||50|\"}",
+    ">player p2 {\"name\":\"Bonsai 2 27B\",\"team\":\"Garchomp||Garchompite|SandVeil|Earthquake,DragonClaw,StoneEdge,Surf|Jolly|,32,2,,,32||||50|]Starmie||Starminite|Analytic|HydroPump,PsychoCut,RapidSpin,Recover|Calm|32,,,2,32,|N|||50|]Scizor||Scizorite|LightMetal|XScissor,Uturn,KnockOff,Defog|Jolly|,32,2,,,32||||50|]Gengar||Gengarite|CursedBody|NastyPlot,Hex,ShadowBall,SludgeBomb|Naive|,,2,32,,32||||50|]Tyranitar||Tyranitarite|SandStream|Earthquake,StoneEdge,Crunch,DragonDance|Jolly|,32,,,2,32||||50|]Lucario||Lucarionite|InnerFocus|CloseCombat,AuraSphere,ExtremeSpeed,BulletPunch|Naive|,32,,2,,32||||50|\"}",
+    ">p1 team 1, 2, 3",
+    ">p2 team 1, 2, 3",
+    ">p1 move dragondance",
+    ">p2 move dragonclaw",
+    ">p1 switch 3",
+    ">p1 move dragontail",
+    ">p2 move dragonclaw mega",
+    ">p1 move hydropump",
+    ">p2 switch 3",
+    ">p1 move dragontail",
+    ">p2 switch 2",
+    ">p1 switch 2",
+    ">p2 move stoneedge",
+    ">p1 move dragontail",
+    ">p2 move dragonclaw",
+    ">p1 switch 2",
+    ">p1 move dragontail",
+    ">p2 move dragonclaw"
+  ],
+  "log": [
+    "|init|battle",
+    "|gametype|singles",
+    "|player|p1|Drex v1.5||",
+    "|player|p2|Bonsai 2 27B||",
+    "|gen|9",
+    "|tier|[Gen 9 Champions] RotomArena BSS Reg M-B",
+    "|rule|Species Clause: Limit one of each Pokémon",
+    "|rule|Item Clause: Limit 1 of each item",
+    "|clearpoke",
+    "|poke|p1|Dragapult, L50, M|",
+    "|poke|p1|Garchomp, L50, M|",
+    "|poke|p1|Dragonite, L50, F|",
+    "|poke|p1|Quaquaval, L50, F|",
+    "|poke|p1|Palafin, L50, F|",
+    "|poke|p1|Hatterene, L50, F|",
+    "|poke|p2|Garchomp, L50, M|",
+    "|poke|p2|Starmie, L50|",
+    "|poke|p2|Scizor, L50, F|",
+    "|poke|p2|Gengar, L50, F|",
+    "|poke|p2|Tyranitar, L50, F|",
+    "|poke|p2|Lucario, L50, M|",
+    "|teampreview|3",
+    "|",
+    "|teamsize|p1|3",
+    "|teamsize|p2|3",
+    "|start",
+    "|switch|p1a: Dragapult|Dragapult, L50, M|163/163",
+    "|switch|p2a: Garchomp|Garchomp, L50, M|100/100",
+    "|turn|1",
+    "|",
+    "|move|p1a: Dragapult|Dragon Dance|p1a: Dragapult",
+    "|-boost|p1a: Dragapult|atk|1",
+    "|-boost|p1a: Dragapult|spe|1",
+    "|move|p2a: Garchomp|Dragon Claw|p1a: Dragapult",
+    "|-supereffective|p1a: Dragapult|1",
+    "|-damage|p1a: Dragapult|0 fnt",
+    "|faint|p1a: Dragapult",
+    "|",
+    "|upkeep",
+    "|",
+    "|switch|p1a: Dragonite|Dragonite, L50, F|198/198",
+    "|turn|2",
+    "|",
+    "|detailschange|p2a: Garchomp|Garchomp-Mega, L50, M",
+    "|-mega|p2a: Garchomp|Garchomp|Garchompite",
+    "|move|p2a: Garchomp|Dragon Claw|p1a: Dragonite",
+    "|-supereffective|p1a: Dragonite|1",
+    "|-damage|p1a: Dragonite|108/198",
+    "|move|p1a: Dragonite|Dragon Tail|p2a: Garchomp",
+    "|-supereffective|p2a: Garchomp|1",
+    "|-damage|p2a: Garchomp|46/100",
+    "|drag|p2a: Scizor|Scizor, L50, F|100/100",
+    "|",
+    "|-heal|p1a: Dragonite|120/198|[from] item: Leftovers",
+    "|upkeep",
+    "|turn|3",
+    "|",
+    "|switch|p2a: Garchomp|Garchomp-Mega, L50, M|46/100",
+    "|move|p1a: Dragonite|Hydro Pump|p2a: Garchomp|[miss]",
+    "|-miss|p1a: Dragonite|p2a: Garchomp",
+    "|",
+    "|-heal|p1a: Dragonite|132/198|[from] item: Leftovers",
+    "|upkeep",
+    "|turn|4",
+    "|",
+    "|switch|p2a: Starmie|Starmie, L50|100/100",
+    "|move|p1a: Dragonite|Dragon Tail|p2a: Starmie",
+    "|-damage|p2a: Starmie|65/100",
+    "|drag|p2a: Garchomp|Garchomp-Mega, L50, M|46/100",
+    "|",
+    "|-heal|p1a: Dragonite|144/198|[from] item: Leftovers",
+    "|upkeep",
+    "|turn|5",
+    "|",
+    "|switch|p1a: Garchomp|Garchomp, L50, M|215/215",
+    "|move|p2a: Garchomp|Stone Edge|p1a: Garchomp",
+    "|-resisted|p1a: Garchomp|1",
+    "|-damage|p1a: Garchomp|177/215",
+    "|",
+    "|upkeep",
+    "|turn|6",
+    "|",
+    "|move|p2a: Garchomp|Dragon Claw|p1a: Garchomp",
+    "|-supereffective|p1a: Garchomp|1",
+    "|-damage|p1a: Garchomp|0 fnt",
+    "|-damage|p2a: Garchomp|34/100|[from] ability: Rough Skin|[of] p1a: Garchomp",
+    "|faint|p1a: Garchomp",
+    "|",
+    "|upkeep",
+    "|",
+    "|switch|p1a: Dragonite|Dragonite, L50, F|144/198",
+    "|turn|7",
+    "|",
+    "|move|p2a: Garchomp|Dragon Claw|p1a: Dragonite",
+    "|-supereffective|p1a: Dragonite|1",
+    "|-damage|p1a: Dragonite|0 fnt",
+    "|faint|p1a: Dragonite",
+    "|",
+    "|win|Bonsai 2 27B"
+  ],
+  "reasoning_traces": 8,
+  "decisions": [
+    {
+      "turn": 0,
+      "role": "p2",
+      "action": {
+        "kind": "bring",
+        "target": "garchomp,starmie,scizor",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Opponent has 3 Dragon types (Dragapult, Garchomp, Dragonite), Quaquaval, Palafin, Hatterene. I'll bring a balanced trio: Garchomp leads for fast physical pressure (EQ hits Quaquaval 2x, Stone Edge hits Dragonite 2x). Starmie provides special offense (Hydropump 2x Dragonite) and Rapid Spin for hazard control. Scizor gives physical bulk, Knockoff to strip items (especially from Dragapult), Defog, and X-Scissor 2x on Dragonite. Watch for Dragapult's speed - it likely outspeeds all three.",
+      "note": "",
+      "tokens": 5418,
+      "latency_ms": 75907,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2140,
+      "completion_tokens": 3278,
+      "finish_reason": "stop",
+      "served_model": "bonsai",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "bonsai",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2140,
+          "completion_tokens": 3278,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 0,
+      "role": "p1",
+      "action": {
+        "kind": "bring",
+        "target": "dragapult,garchomp,dragonite",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Lead: 42% BRING: dragapult, 25% BRING: garchomp, 12% BRING: dragonite\nPick 2: 33% BRING: garchomp, 32% BRING: dragonite, 17% BRING: hatterene\nPick 3: 38% BRING: dragonite, 29% BRING: quaquaval, 27% BRING: hatterene",
+      "note": "",
+      "tokens": 5427,
+      "latency_ms": 1925,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 5427,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "drex-v1.5",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "",
+          "served_model": "drex-v1.5",
+          "problem": null,
+          "prompt_tokens": 1823,
+          "cost_usd": 0.0
+        },
+        {
+          "finish_reason": "decision",
+          "upstream": "",
+          "served_model": "drex-v1.5",
+          "problem": null,
+          "prompt_tokens": 1807,
+          "cost_usd": 0.0
+        },
+        {
+          "finish_reason": "decision",
+          "upstream": "",
+          "served_model": "drex-v1.5",
+          "problem": null,
+          "prompt_tokens": 1797,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 1,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "dragondance",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "38% MOVE: dragondance, 26% MOVE: dragontail, 13% SWITCH: garchomp",
+      "note": "",
+      "tokens": 1873,
+      "latency_ms": 648,
+      "cost_usd": 0.0,
+      "probabilities": {
+        "MOVE: dragondance": 0.3759,
+        "MOVE: hydropump": 0.1318,
+        "MOVE: uturn": 0.0635,
+        "MOVE: dragontail": 0.2567,
+        "SWITCH: garchomp": 0.134,
+        "SWITCH: dragonite": 0.038
+      },
+      "attempts": 1,
+      "prompt_tokens": 1873,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "drex-v1.5",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "",
+          "served_model": "drex-v1.5",
+          "problem": null,
+          "prompt_tokens": 1873,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 1,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "dragonclaw",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Turn 1: Garchomp vs Dragapult. Dragonclaw is 2x super effective on Dragon/Ghost. My Spe 169 vs their 145-213 - coin flip on turn order. Mega would drop my speed to ~159, making me more likely to go second against a potential Draco Meteor (2x on me). Save Mega for later. Use base Garchomp Dragonclaw for reliable super-effective pressure. Watch their revealed moves and ability next turn.",
+      "note": "",
+      "tokens": 4412,
+      "latency_ms": 46765,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2445,
+      "completion_tokens": 1967,
+      "finish_reason": "stop",
+      "served_model": "bonsai",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "bonsai",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2445,
+          "completion_tokens": 1967,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 1,
+      "role": "p1",
+      "action": {
+        "kind": "switch",
+        "target": "Dragonite",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "54% SWITCH: dragonite, 46% SWITCH: garchomp",
+      "note": "",
+      "tokens": 1614,
+      "latency_ms": 578,
+      "cost_usd": 0.0,
+      "probabilities": {
+        "SWITCH: garchomp": 0.46,
+        "SWITCH: dragonite": 0.54
+      },
+      "attempts": 1,
+      "prompt_tokens": 1614,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "drex-v1.5",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "",
+          "served_model": "drex-v1.5",
+          "problem": null,
+          "prompt_tokens": 1614,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "dragontail",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "46% MOVE: dragontail, 19% MOVE: earthquake, 14% SWITCH: garchomp",
+      "note": "",
+      "tokens": 1899,
+      "latency_ms": 650,
+      "cost_usd": 0.0,
+      "probabilities": {
+        "MOVE: earthquake": 0.1947,
+        "MOVE: hydropump": 0.1242,
+        "MOVE: dragontail": 0.4628,
+        "MOVE: roost": 0.0776,
+        "SWITCH: garchomp": 0.1407
+      },
+      "attempts": 1,
+      "prompt_tokens": 1899,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "drex-v1.5",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "",
+          "served_model": "drex-v1.5",
+          "problem": null,
+          "prompt_tokens": 1899,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "dragonclaw",
+        "tera": false,
+        "mega": true
+      },
+      "source": "model",
+      "thought": "Garchomp vs Dragonite (Spe 90-145, I move first). Dragonite could have Multiscale or Inner Focus. Mega Dragonclaw (STAB + SE) deals ~225 damage - guaranteed KO without Multiscale, ~112 with it. Normal Dragonclaw only ~150, not a guaranteed KO even without Multiscale. Mega now to maximize pressure and potentially end this fight in one hit. Remaining threats: 2 more from garchomp/quaquaval/palafin/hatterene.",
+      "note": "",
+      "tokens": 6086,
+      "latency_ms": 79580,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2712,
+      "completion_tokens": 3374,
+      "finish_reason": "stop",
+      "served_model": "bonsai",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "bonsai",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2712,
+          "completion_tokens": 3374,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "hydropump",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "26% MOVE: hydropump, 26% SWITCH: garchomp, 22% MOVE: earthquake",
+      "note": "",
+      "tokens": 2136,
+      "latency_ms": 739,
+      "cost_usd": 0.0,
+      "probabilities": {
+        "MOVE: earthquake": 0.2241,
+        "MOVE: hydropump": 0.2623,
+        "MOVE: dragontail": 0.122,
+        "MOVE: roost": 0.1366,
+        "SWITCH: garchomp": 0.255
+      },
+      "attempts": 1,
+      "prompt_tokens": 2136,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "drex-v1.5",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "",
+          "served_model": "drex-v1.5",
+          "problem": null,
+          "prompt_tokens": 2136,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "role": "p2",
+      "action": {
+        "kind": "switch",
+        "target": "Garchomp",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Switching to Mega Garchomp to KO Dragonite next turn with Stone Edge (2x SE on Dragon/Flying). Garchomp Spe 158 outspeeds Dragonite max 145, guaranteeing first strike. Risk of free hit from Dragonite is manageable (likely neutral Dragon/Flying STAB, ~30-60 dmg to my 137 Def). Dragonite at 60% with Leftovers - Stone Edge deals 125-194 damage, guaranteed KO. After this, face remaining threats: garchomp/quaquaval/palafin/hatterene (one more to reveal).",
+      "note": "",
+      "tokens": 6712,
+      "latency_ms": 91951,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2816,
+      "completion_tokens": 3896,
+      "finish_reason": "stop",
+      "served_model": "bonsai",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "bonsai",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2816,
+          "completion_tokens": 3896,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "dragontail",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "29% MOVE: dragontail, 25% SWITCH: garchomp, 21% MOVE: hydropump",
+      "note": "",
+      "tokens": 2157,
+      "latency_ms": 742,
+      "cost_usd": 0.0,
+      "probabilities": {
+        "MOVE: earthquake": 0.1554,
+        "MOVE: hydropump": 0.207,
+        "MOVE: dragontail": 0.2882,
+        "MOVE: roost": 0.0993,
+        "SWITCH: garchomp": 0.2501
+      },
+      "attempts": 1,
+      "prompt_tokens": 2157,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "drex-v1.5",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "",
+          "served_model": "drex-v1.5",
+          "problem": null,
+          "prompt_tokens": 2157,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "role": "p2",
+      "action": {
+        "kind": "switch",
+        "target": "Starmie",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Mega Garchomp at 85/183 HP is too fragile - Dragonite's Dragon Tail (SE, ~98 dmg as seen in T2) would KO me if I use Stone Edge and take a free hit. Switching to Starmie: resists Water (Hydro Pump 0.5x), neutral to Dragon. Starmie at full HP survives both revealed moves. After this, Scizor can Knock Off Leftovers from next threat.",
+      "note": "",
+      "tokens": 7132,
+      "latency_ms": 99496,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2898,
+      "completion_tokens": 4234,
+      "finish_reason": "stop",
+      "served_model": "bonsai",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "bonsai",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2898,
+          "completion_tokens": 4234,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 5,
+      "role": "p1",
+      "action": {
+        "kind": "switch",
+        "target": "Garchomp",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "30% SWITCH: garchomp, 25% MOVE: dragontail, 18% MOVE: hydropump",
+      "note": "",
+      "tokens": 2314,
+      "latency_ms": 818,
+      "cost_usd": 0.0,
+      "probabilities": {
+        "MOVE: earthquake": 0.1818,
+        "MOVE: hydropump": 0.1832,
+        "MOVE: dragontail": 0.2502,
+        "MOVE: roost": 0.0854,
+        "SWITCH: garchomp": 0.2994
+      },
+      "attempts": 1,
+      "prompt_tokens": 2314,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "drex-v1.5",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "",
+          "served_model": "drex-v1.5",
+          "problem": null,
+          "prompt_tokens": 2314,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 5,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "stoneedge",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Mega Garchomp at 85/183 HP vs Dragonite at 72% with Leftovers. I move first (Spe 158 vs max 145). Stone Edge (BP 100, SE on Flying) is the best KO attempt - higher power than Dragon Claw. If it misses or doesn't KO, Dragon Tail (~98 dmg) KOs me. Risky but necessary to end this before facing remaining threats. Scizor at full HP ready for Knock Off next.",
+      "note": "",
+      "tokens": 7200,
+      "latency_ms": 99259,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2958,
+      "completion_tokens": 4242,
+      "finish_reason": "stop",
+      "served_model": "bonsai",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "bonsai",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2958,
+          "completion_tokens": 4242,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 6,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "dragontail",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "30% MOVE: dragontail, 23% SWITCH: dragonite, 22% MOVE: earthquake",
+      "note": "",
+      "tokens": 2374,
+      "latency_ms": 838,
+      "cost_usd": 0.0,
+      "probabilities": {
+        "MOVE: earthquake": 0.2219,
+        "MOVE: stealthrock": 0.1094,
+        "MOVE: crunch": 0.1357,
+        "MOVE: dragontail": 0.3027,
+        "SWITCH: dragonite": 0.2304
+      },
+      "attempts": 1,
+      "prompt_tokens": 2374,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "drex-v1.5",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "",
+          "served_model": "drex-v1.5",
+          "problem": null,
+          "prompt_tokens": 2374,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 6,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "dragonclaw",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Mega Garchomp at 85/183 HP vs opposing Garchomp at 82%. Dragon Claw (SE+STAB, BP80) is my best damage option - likely deals ~90-100 dmg, bringing them to ~40-50%. Risk: if they move first with Earthquake (STAB), it could KO me at 85 HP. But I need to chip them down before facing remaining threats. Scizor is vulnerable to SE Earthquake on Steel; Starmie also weak to Ground. Best to press the attack now while I have Mega form and momentum.",
+      "note": "",
+      "tokens": 7331,
+      "latency_ms": 104302,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3066,
+      "completion_tokens": 4265,
+      "finish_reason": "stop",
+      "served_model": "bonsai",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "bonsai",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 3066,
+          "completion_tokens": 4265,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 6,
+      "role": "p1",
+      "action": {
+        "kind": "switch",
+        "target": "Dragonite",
+        "tera": false,
+        "mega": false
+      },
+      "source": "forced",
+      "thought": "",
+      "note": "Only one legal action: played without asking.",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 7,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "dragontail",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "44% MOVE: dragontail, 24% MOVE: hydropump, 22% MOVE: earthquake",
+      "note": "",
+      "tokens": 2391,
+      "latency_ms": 825,
+      "cost_usd": 0.0,
+      "probabilities": {
+        "MOVE: earthquake": 0.2171,
+        "MOVE: hydropump": 0.2362,
+        "MOVE: dragontail": 0.4356,
+        "MOVE: roost": 0.1111
+      },
+      "attempts": 1,
+      "prompt_tokens": 2391,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "drex-v1.5",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "",
+          "served_model": "drex-v1.5",
+          "problem": null,
+          "prompt_tokens": 2391,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 7,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "dragonclaw",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Mega Garchomp at 63/183 HP (34%) vs Dragonite at 72% with Leftovers. I move first. MUST KO this turn or take SE Dragon Tail (~98 dmg) and faint. Dragon Claw (BP80, SE) is the safest KO - in T6 it fainted a full-HP Garchomp from 82%. Stone Edge has higher power but 80% acc risk. Going with Dragon Claw for guaranteed hit. After this, Scizor at full HP can Knock Off Leftovers from next threat.",
+      "note": "",
+      "tokens": 6098,
+      "latency_ms": 70045,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3139,
+      "completion_tokens": 2959,
+      "finish_reason": "stop",
+      "served_model": "bonsai",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "bonsai",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 3139,
+          "completion_tokens": 2959,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    }
+  ]
+}

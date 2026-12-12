@@ -1,0 +1,777 @@
+{
+  "id": "match_20261212_022327_MiMo V2_6 Flash_vs_Bonsai 2 27B_g2",
+  "game": "pokemon",
+  "format": "gen9championsrotomarenabssregmb",
+  "version": "c6",
+  "date": "20261212",
+  "status": "rated",
+  "rules_hash": "c1f106c7e473a197fe5a20d99fb689ae1c05ed17d3327b3d9e1faed79f741406",
+  "tags": [],
+  "match_kind": "own_team",
+  "players": [
+    {
+      "config_id": "mimo_v2_6_flash",
+      "display_name": "MiMo V2.6 Flash",
+      "agent_type": "direct_llm",
+      "provider": "openrouter",
+      "model": "xiaomi/mimo-v2.6-flash",
+      "quantization": null,
+      "username": "MiMo V2.6 Flash",
+      "role": "p1",
+      "team": "MiMo V2.6 Flash's team",
+      "draft_owner": "mimo_v2_6_flash",
+      "draft_index": 2,
+      "team_hash": "9d9381691f7a23354bb6424bdb698c5053bb614b970d7a2fa48ca559c9ebe551",
+      "thinking_sent": {
+        "reasoning": {
+          "max_tokens": 4096
+        }
+      },
+      "temperature_sent": 0.2,
+      "model_key": "xiaomi/mimo-v2.6-flash",
+      "autopilot_rate": 0.0,
+      "replay_name": "MiMo V2.6 Flash"
+    },
+    {
+      "config_id": "bonsai_2_27b",
+      "display_name": "Bonsai 2 27B",
+      "agent_type": "direct_llm",
+      "provider": "local",
+      "model": "bonsai",
+      "quantization": "PQ2_0",
+      "username": "Bonsai 2 27B",
+      "role": "p2",
+      "team": "Bonsai 2 27B's team",
+      "draft_owner": "bonsai_2_27b",
+      "draft_index": 4,
+      "team_hash": "bfb991d6e491ded974d65a96d9e4d9be590db94495a11d878897be1af488224d",
+      "thinking_sent": {
+        "chat_template_kwargs": {
+          "enable_thinking": true,
+          "reasoning_effort": "medium"
+        }
+      },
+      "temperature_sent": 0.2,
+      "model_key": "prism-ml/ternary-bonsai-2-27b",
+      "autopilot_rate": 0.0,
+      "replay_name": "Bonsai 2 27B"
+    }
+  ],
+  "winner_role": "p1",
+  "turns": 5,
+  "duration_seconds": 377.86,
+  "void_reason": null,
+  "seed": "sodium,ffdd1f39ae1d8c731b01984c5d903476",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,ffdd1f39ae1d8c731b01984c5d903476\"}",
+    ">player p1 {\"name\":\"MiMo V2.6 Flash\",\"team\":\"Garchomp||Garchompite|RoughSkin|SwordsDance,Earthquake,DragonClaw,FireFang|Jolly|2,32,,,,32||||50|]Gengar||LifeOrb|CursedBody|ShadowBall,SludgeBomb,FocusBlast,NastyPlot|Timid|2,,,32,,32||||50|]Kingambit||BlackGlasses|SupremeOverlord|KowtowCleave,SuckerPunch,IronHead,SwordsDance|Adamant|32,32,,,2,||||50|]Corviknight||Leftovers|MirrorArmor|BodyPress,IronDefense,BraveBird,Roost|Impish|32,,32,,2,||||50|]Slowking|SlowkingGalar|ColburBerry|Regenerator|SludgeBomb,FutureSight,ChillyReception,Flamethrower|Calm|32,,2,,32,||||50|]Weavile||FocusSash|Pressure|TripleAxel,KnockOff,IceShard,SwordsDance|Jolly|2,32,,,,32||||50|\"}",
+    ">player p2 {\"name\":\"Bonsai 2 27B\",\"team\":\"Garchomp||Garchompite|SandVeil|SwordsDance,Earthquake,StoneEdge,Surf|Jolly|,32,2,,,32||||50|]Scizor||Scizorite|Swarm|BulletPunch,XScissor,KnockOff,Roost|Adamant|,32,2,,,32||||50|]Gengar||Gengarite|CursedBody|NastyPlot,ShadowBall,SludgeBomb,DarkPulse|Naive|,,2,32,,32||||50|]Starmie||Starminite|Analytic|HydroPump,Psychic,IceBeam,Thunderbolt|Naive|,,2,32,,32|N|||50|]Tyranitar||Tyranitarite|SandStream|Earthquake,StoneEdge,IceBeam,DarkPulse|Adamant|,32,2,,,32||||50|]Lucario||Lucarionite|InnerFocus|AuraSphere,CloseCombat,ExtremeSpeed,IcePunch|Naive|,,2,32,,32||||50|\"}",
+    ">p1 team 6, 1, 3",
+    ">p2 team 3, 4, 5",
+    ">p1 move knockoff",
+    ">p2 move sludgebomb mega",
+    ">p2 switch 2",
+    ">p1 move knockoff",
+    ">p2 move hydropump",
+    ">p1 switch 3",
+    ">p1 move kowtowcleave",
+    ">p2 switch 3",
+    ">p1 move ironhead",
+    ">p2 move earthquake",
+    ">p2 switch 3",
+    ">p1 move suckerpunch",
+    ">p2 move psychic"
+  ],
+  "log": [
+    "|init|battle",
+    "|gametype|singles",
+    "|player|p1|MiMo V2.6 Flash||",
+    "|player|p2|Bonsai 2 27B||",
+    "|gen|9",
+    "|tier|[Gen 9 Champions] RotomArena BSS Reg M-B",
+    "|rule|Species Clause: Limit one of each Pokémon",
+    "|rule|Item Clause: Limit 1 of each item",
+    "|clearpoke",
+    "|poke|p1|Garchomp, L50, M|",
+    "|poke|p1|Gengar, L50, F|",
+    "|poke|p1|Kingambit, L50, F|",
+    "|poke|p1|Corviknight, L50, F|",
+    "|poke|p1|Slowking-Galar, L50, F|",
+    "|poke|p1|Weavile, L50, M|",
+    "|poke|p2|Garchomp, L50, F|",
+    "|poke|p2|Scizor, L50, F|",
+    "|poke|p2|Gengar, L50, F|",
+    "|poke|p2|Starmie, L50|",
+    "|poke|p2|Tyranitar, L50, M|",
+    "|poke|p2|Lucario, L50, F|",
+    "|teampreview|3",
+    "|",
+    "|teamsize|p1|3",
+    "|teamsize|p2|3",
+    "|start",
+    "|switch|p1a: Weavile|Weavile, L50, M|147/147",
+    "|switch|p2a: Gengar|Gengar, L50, F|100/100",
+    "|-ability|p1a: Weavile|Pressure",
+    "|turn|1",
+    "|",
+    "|detailschange|p2a: Gengar|Gengar-Mega, L50, F",
+    "|-mega|p2a: Gengar|Gengar|Gengarite",
+    "|move|p2a: Gengar|Sludge Bomb|p1a: Weavile",
+    "|-damage|p1a: Weavile|29/147",
+    "|move|p1a: Weavile|Knock Off|p2a: Gengar",
+    "|-supereffective|p2a: Gengar|1",
+    "|-damage|p2a: Gengar|0 fnt",
+    "|faint|p2a: Gengar",
+    "|",
+    "|upkeep",
+    "|",
+    "|switch|p2a: Starmie|Starmie, L50|100/100",
+    "|turn|2",
+    "|",
+    "|move|p1a: Weavile|Knock Off|p2a: Starmie",
+    "|-supereffective|p2a: Starmie|1",
+    "|-damage|p2a: Starmie|9/100",
+    "|move|p2a: Starmie|Hydro Pump|p1a: Weavile",
+    "|-damage|p1a: Weavile|0 fnt",
+    "|faint|p1a: Weavile",
+    "|",
+    "|upkeep",
+    "|",
+    "|switch|p1a: Kingambit|Kingambit, L50, F|207/207",
+    "|-activate|p1a: Kingambit|ability: Supreme Overlord",
+    "|-start|p1a: Kingambit|fallen1|[silent]",
+    "|turn|3",
+    "|",
+    "|switch|p2a: Tyranitar|Tyranitar, L50, M|100/100",
+    "|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar",
+    "|move|p1a: Kingambit|Kowtow Cleave|p2a: Tyranitar",
+    "|-resisted|p2a: Tyranitar|1",
+    "|-damage|p2a: Tyranitar|70/100",
+    "|",
+    "|-weather|Sandstorm|[upkeep]",
+    "|upkeep",
+    "|turn|4",
+    "|",
+    "|move|p2a: Tyranitar|Earthquake|p1a: Kingambit",
+    "|-supereffective|p1a: Kingambit|1",
+    "|-damage|p1a: Kingambit|81/207",
+    "|move|p1a: Kingambit|Iron Head|p2a: Tyranitar",
+    "|-supereffective|p2a: Tyranitar|1",
+    "|-damage|p2a: Tyranitar|0 fnt",
+    "|faint|p2a: Tyranitar",
+    "|",
+    "|-weather|Sandstorm|[upkeep]",
+    "|upkeep",
+    "|",
+    "|switch|p2a: Starmie|Starmie, L50|9/100",
+    "|turn|5",
+    "|",
+    "|move|p1a: Kingambit|Sucker Punch|p2a: Starmie",
+    "|-supereffective|p2a: Starmie|1",
+    "|-damage|p2a: Starmie|0 fnt",
+    "|faint|p2a: Starmie",
+    "|",
+    "|win|MiMo V2.6 Flash"
+  ],
+  "reasoning_traces": 14,
+  "decisions": [
+    {
+      "turn": 0,
+      "role": "p1",
+      "action": {
+        "kind": "bring",
+        "target": "weavile,garchomp,kingambit",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Plan: Weavile leads (fastest thing in the game, sash survives a hit) to scout and knock off items. Garchomp-mega is the wallbreaker/win con; Kingambit cleans with Sucker Punch and beats their Gengar/Starmie/Lucario. Watch for Tyranitar sand breaking sash and Scizor Bullet Punch vs Weavile.",
+      "note": "",
+      "tokens": 3173,
+      "latency_ms": 4921,
+      "cost_usd": 0.00092019,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2116,
+      "completion_tokens": 1057,
+      "reasoning_tokens": 947,
+      "finish_reason": "stop",
+      "upstream": "Makora",
+      "served_model": "xiaomi/mimo-v2.6-flash",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "Makora",
+          "served_model": "xiaomi/mimo-v2.6-flash",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2116,
+          "completion_tokens": 1057,
+          "reasoning_tokens": 947,
+          "cost_usd": 0.00092019
+        }
+      ]
+    },
+    {
+      "turn": 0,
+      "role": "p2",
+      "action": {
+        "kind": "bring",
+        "target": "gengar,starmie,tyranitar",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Opponent: Garchomp, Gengar, Kingambit, Corviknight, Slowking-Galar, Weavile. I'll bring Gengar (Shadow Ball 2x on Weavile/Kingambit), Starmie (Hydropump 2x on Weavile's Ice typing, fastest at 183 Spe), Tyranitar (Ice Beam 2x on Garchomp, Dark Pulse 2x on Slowking-Galar, Sandstream for wear). This covers their fast threats and physical sweepers.",
+      "note": "",
+      "tokens": 6402,
+      "latency_ms": 98849,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2148,
+      "completion_tokens": 4254,
+      "finish_reason": "stop",
+      "served_model": "bonsai",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "bonsai",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2148,
+          "completion_tokens": 4254,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 1,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "knockoff",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Weavile outspeeds Gengar (194 vs max 178). Knockoff is super effective, 1.5x with item boost — best damage and removes sash/life orb. Gengar can't OHKO Weavile through sash anyway. If it switches, KnockOff still cripples whatever comes in (Scizor/Tyranitar lose items). Weavile's sash is my scout; preserve it where possible. Garchomp-mega is the wincon, Kingambit cleans with Sucker Punch.",
+      "note": "",
+      "tokens": 2704,
+      "latency_ms": 2715,
+      "cost_usd": 0.00071255,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2189,
+      "completion_tokens": 515,
+      "reasoning_tokens": 378,
+      "finish_reason": "stop",
+      "upstream": "Makora",
+      "served_model": "xiaomi/mimo-v2.6-flash",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "Makora",
+          "served_model": "xiaomi/mimo-v2.6-flash",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2189,
+          "completion_tokens": 515,
+          "reasoning_tokens": 378,
+          "cost_usd": 0.00071255
+        }
+      ]
+    },
+    {
+      "turn": 1,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "sludgebomb",
+        "tera": false,
+        "mega": true
+      },
+      "source": "model",
+      "thought": "Gengar leads vs Weavile (Dark/Ice, Pressure). Mega Gengar guarantees speed (~198 vs max 194) and lets me hit first. Sludgebomb is neutral 90 power (lost Poison STAB with Mega), but poison chance + guaranteed priority matters. After this, switch to Starmie or Tyranitar depending on what's revealed. Watch for priority moves from Weavile.",
+      "note": "",
+      "tokens": 4683,
+      "latency_ms": 53565,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2404,
+      "completion_tokens": 2279,
+      "finish_reason": "stop",
+      "served_model": "bonsai",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "bonsai",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2404,
+          "completion_tokens": 2279,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 1,
+      "role": "p2",
+      "action": {
+        "kind": "switch",
+        "target": "Starmie",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Gengar fainted after taking Knock Off from Weavile (now at 19% HP). Switching to Starmie: Hydropump is 2x STAB super effective on Ice typing, will KO Weavile at 19%. Dark moves are not very effective against Psychic, so Knock Off won't threaten Starmie. Analytic helps if Weavile faints. Next threats: Garchomp (Tyranitar's Ice Beam), Kingambit/Corviknight (Starmie's Hydropump).",
+      "note": "",
+      "tokens": 3710,
+      "latency_ms": 36164,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2181,
+      "completion_tokens": 1529,
+      "finish_reason": "stop",
+      "served_model": "bonsai",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "bonsai",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2181,
+          "completion_tokens": 1529,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "knockoff",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Weavile at 29 HP — sash is dead (needs full HP). Starmie max Spe 183 < my 194, so I move first. Knock Off: 65 BP, SE on Starmie, 1.5x item boost — likely OHKO or near it. If Starmie survives it KOs Weavile, but Weavile already removed Mega Gengar; free switch into Garchomp either way. Don't switch yet — get the damage/knockoff value first.",
+      "note": "",
+      "tokens": 3019,
+      "latency_ms": 2053,
+      "cost_usd": 0.00079212,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2561,
+      "completion_tokens": 458,
+      "reasoning_tokens": 324,
+      "finish_reason": "stop",
+      "upstream": "Makora",
+      "served_model": "xiaomi/mimo-v2.6-flash",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "Makora",
+          "served_model": "xiaomi/mimo-v2.6-flash",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2561,
+          "completion_tokens": 458,
+          "reasoning_tokens": 324,
+          "cost_usd": 0.00079212
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "hydropump",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Starmie at full HP faces Weavile at 19%. Hydropump (Water STAB, 2x on Ice) will definitely KO Weavile. Speed is uncertain (183 vs 130-194), but even if Weavile moves first, its Dark/Ice attacks are neutral on Water/Psychic and won't KO Starmie at 135 HP. After the KO, bring in Tyranitar to handle Garchomp (Ice Beam) and Slowking-Galar (Dark Pulse).",
+      "note": "",
+      "tokens": 4430,
+      "latency_ms": 46871,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2445,
+      "completion_tokens": 1985,
+      "finish_reason": "stop",
+      "served_model": "bonsai",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "bonsai",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2445,
+          "completion_tokens": 1985,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "role": "p1",
+      "action": {
+        "kind": "switch",
+        "target": "Kingambit",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Starmie at 9% is likely sacked or switched. Send Kingambit: Black Glasses + Sucker Punch picks off Starmie if it stays, and Kingambit walls Scizor/Tyranitar. Preserves Garchomp (wincon) at full HP for late. Watch Lucario's Close Combat and opponent Garchomp's EQ later. Their 3rd mon is unseen: garchomp, scizor, tyranitar, or lucario.",
+      "note": "",
+      "tokens": 3443,
+      "latency_ms": 6214,
+      "cost_usd": 0.0009045,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2491,
+      "completion_tokens": 952,
+      "reasoning_tokens": 830,
+      "finish_reason": "stop",
+      "upstream": "Makora",
+      "served_model": "xiaomi/mimo-v2.6-flash",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "Makora",
+          "served_model": "xiaomi/mimo-v2.6-flash",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2491,
+          "completion_tokens": 952,
+          "reasoning_tokens": 830,
+          "cost_usd": 0.0009045
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "kowtowcleave",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Starmie at 9% likely attacks or gets sacked. Kowtow Cleave guarantees the KO even if Starmie switches out, whereas Sucker Punch fails on a switch. With 1 ally fainted, Supreme Overlord boosts it 10%. Preserves Sucker Punch PP for their last unseen mon (garchomp/scizor/tyranitar/lucario). Garchomp stays healthy as wincon.",
+      "note": "",
+      "tokens": 3146,
+      "latency_ms": 2026,
+      "cost_usd": 0.00083124,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2722,
+      "completion_tokens": 424,
+      "reasoning_tokens": 310,
+      "finish_reason": "stop",
+      "upstream": "Makora",
+      "served_model": "xiaomi/mimo-v2.6-flash",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "Makora",
+          "served_model": "xiaomi/mimo-v2.6-flash",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2722,
+          "completion_tokens": 424,
+          "reasoning_tokens": 310,
+          "cost_usd": 0.00083124
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "role": "p2",
+      "action": {
+        "kind": "switch",
+        "target": "Tyranitar",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Starmie at 9.6% HP is too fragile to risk a free Kingambit hit. Hydropump won't KO Kingambit (Dark/Steel resists Water). Switching to Tyranitar: Stoneedge is 2x STAB super effective on Steel, will KO Kingambit. Tyranitar's Sandstream helps wear down remaining threats. Next up likely Garchomp or Corviknight - Ice Beam and Earthquake cover both.",
+      "note": "",
+      "tokens": 4342,
+      "latency_ms": 37855,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2793,
+      "completion_tokens": 1549,
+      "finish_reason": "stop",
+      "served_model": "bonsai",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "bonsai",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2793,
+          "completion_tokens": 1549,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "ironhead",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Turn 4: Tyranitar at 70% is weakened. Iron Head is super effective (120 BP effective + 10% Supreme Overlord) and has a 20% flinch chance — best damage and possible KO/flinch. Tyranitar can't OHKO Kingambit: EQ is neutral ~50%, Stone Edge/Crunch are resisted by Steel. Sucker Punch and Kowtow Cleave are both resisted. Preserve Garchomp at full as wincon; Starmie sits at 9% for Sucker Punch cleanup later.",
+      "note": "",
+      "tokens": 3532,
+      "latency_ms": 3667,
+      "cost_usd": 0.00070631,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2849,
+      "completion_tokens": 683,
+      "reasoning_tokens": 542,
+      "finish_reason": "stop",
+      "upstream": "Makora",
+      "served_model": "xiaomi/mimo-v2.6-flash",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "Makora",
+          "served_model": "xiaomi/mimo-v2.6-flash",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2849,
+          "completion_tokens": 683,
+          "reasoning_tokens": 542,
+          "cost_usd": 0.00070631
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "earthquake",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Tyranitar (70% HP) vs Kingambit (100%, Dark/Steel). I move first. Earthquake is super effective and the only non-resisted option - Stoneedge/Icebeam/Darkpulse are all not very effective. Use EQ to deal max damage. Sandstorm wears down opponent's team. Next threats: Garchomp, Corviknight, Slowking-Galar from remaining 3 slots.",
+      "note": "",
+      "tokens": 4607,
+      "latency_ms": 42026,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2850,
+      "completion_tokens": 1757,
+      "finish_reason": "stop",
+      "served_model": "bonsai",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "bonsai",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2850,
+          "completion_tokens": 1757,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "role": "p2",
+      "action": {
+        "kind": "switch",
+        "target": "Starmie",
+        "tera": false,
+        "mega": false
+      },
+      "source": "forced",
+      "thought": "",
+      "note": "Only one legal action: played without asking.",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 5,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "suckerpunch",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Turn 5: Opponent's only remaining Pokémon is Starmie at 9% (Gengar and Tyranitar both fainted). Starmie outspeeds Kingambit and its Hydro Pump would KO my 81 HP Kingambit, so I need priority to move first. Sucker Punch is +1 priority, super effective, boosted by Black Glasses + Supreme Overlord — guaranteed KO. Game over this turn.",
+      "note": "",
+      "tokens": 3448,
+      "latency_ms": 2065,
+      "cost_usd": 0.00067056,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2968,
+      "completion_tokens": 480,
+      "reasoning_tokens": 369,
+      "finish_reason": "stop",
+      "upstream": "Makora",
+      "served_model": "xiaomi/mimo-v2.6-flash",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "Makora",
+          "served_model": "xiaomi/mimo-v2.6-flash",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2968,
+          "completion_tokens": 480,
+          "reasoning_tokens": 369,
+          "cost_usd": 0.00067056
+        }
+      ]
+    },
+    {
+      "turn": 5,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "psychic",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Starmie at 13/135 HP (9.6%) is the last active Pokémon. Gengar-Mega and Tyranitar are fainted. Kingambit at 39% HP will KO Starmie next turn with Kowtow Cleave or Iron Head regardless. Psychic is the only neutral move vs Dark/Steel; all others are halved. Use Psychic to deal max damage, hoping to bring Kingambit very low or KO it before it retaliates. Opponent has 1 more Pokémon left from: garchomp, gengar, corviknight, slowkinggalar.",
+      "note": "",
+      "tokens": 5277,
+      "latency_ms": 56283,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2894,
+      "completion_tokens": 2383,
+      "finish_reason": "stop",
+      "served_model": "bonsai",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "bonsai",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2894,
+          "completion_tokens": 2383,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    }
+  ]
+}

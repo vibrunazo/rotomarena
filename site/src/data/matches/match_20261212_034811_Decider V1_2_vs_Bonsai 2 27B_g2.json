@@ -1,0 +1,613 @@
+{
+  "id": "match_20261212_034811_Decider V1_2_vs_Bonsai 2 27B_g2",
+  "game": "pokemon",
+  "format": "gen9championsrotomarenabssregmb",
+  "version": "c6",
+  "date": "20261212",
+  "status": "rated",
+  "rules_hash": "c1f106c7e473a197fe5a20d99fb689ae1c05ed17d3327b3d9e1faed79f741406",
+  "tags": [],
+  "match_kind": "own_team",
+  "players": [
+    {
+      "config_id": "pplx_decider_v1_2",
+      "display_name": "Perplexity Decider V1.2",
+      "agent_type": "decision",
+      "provider": "openrouter",
+      "model": "perplexity/pplx-decider-v1.2",
+      "quantization": null,
+      "username": "Decider V1.2",
+      "role": "p1",
+      "team": "Perplexity Decider V1.2's team",
+      "draft_owner": "pplx_decider_v1_2",
+      "draft_index": 1,
+      "team_hash": "6e4061498425d8758fd108c827c6e9ef7fa0a33727912569f2738450fcf61a3e",
+      "model_key": "perplexity/pplx-decider-v1.2",
+      "autopilot_rate": 0.0,
+      "replay_name": "Perplexity Decider V1.2"
+    },
+    {
+      "config_id": "bonsai_2_27b",
+      "display_name": "Bonsai 2 27B",
+      "agent_type": "direct_llm",
+      "provider": "local",
+      "model": "bonsai",
+      "quantization": "PQ2_0",
+      "username": "Bonsai 2 27B",
+      "role": "p2",
+      "team": "Bonsai 2 27B's team",
+      "draft_owner": "bonsai_2_27b",
+      "draft_index": 5,
+      "team_hash": "549b6bc0099c8b794361d2cef42dc6c7aa75b27411dea8c0d8a1b990c1dd410d",
+      "thinking_sent": {
+        "chat_template_kwargs": {
+          "enable_thinking": true,
+          "reasoning_effort": "medium"
+        }
+      },
+      "temperature_sent": 0.2,
+      "model_key": "prism-ml/ternary-bonsai-2-27b",
+      "autopilot_rate": 0.0,
+      "replay_name": "Bonsai 2 27B"
+    }
+  ],
+  "winner_role": "p2",
+  "turns": 4,
+  "duration_seconds": 270.83,
+  "void_reason": null,
+  "seed": "sodium,a8e2d4f41035769b7ad3cf8cde7aec9f",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,a8e2d4f41035769b7ad3cf8cde7aec9f\"}",
+    ">player p1 {\"name\":\"Decider V1.2\",\"team\":\"Ceruledge||LifeOrb|FlashFire|BitterBlade,SwordsDance,FlareBlitz,CloseCombat|Adamant|,32,,,2,32||||50|]Quaquaval||FocusSash|Moxie|AquaStep,FlipTurn,CloseCombat,KnockOff|Jolly|,32,,,2,32||||50|]Gholdengo||Leftovers|GoodasGold|FlashCannon,Recover,ShadowBall,Thunderbolt|Modest|,,,32,2,32|N|||50|]Kingambit||ChoiceScarf|SupremeOverlord|NightSlash,FlashCannon,SuckerPunch,KowtowCleave|Adamant|,32,,,2,32||||50|]Gliscor||LightClay|PoisonHeal|Spikes,Earthquake,Uturn,ToxicSpikes|Jolly|32,,17,,17,||||50|]Toxapex||SitrusBerry|Regenerator|Recover,Toxic,BanefulBunker,Haze|Bold|32,,17,,17,||||50|\"}",
+    ">player p2 {\"name\":\"Bonsai 2 27B\",\"team\":\"Garchomp||Garchompite|SandVeil|Earthquake,DracoMeteor,StoneEdge,SwordsDance|Jolly|,32,2,,,32||||50|]Tyranitar||Tyranitarite|SandStream|Earthquake,StoneEdge,DragonDance,StealthRock|Adamant|,32,,,2,32||||50|]Starmie||Starminite|Analytic|HydroPump,RapidSpin,Thunderbolt,Psychic|Timid|,,2,32,,32|N|||50|]Lucario||Lucarionite|InnerFocus|AuraSphere,BulletPunch,CloseCombat,DarkPulse|Jolly|,32,,,2,32||||50|]Gengar||Gengarite|CursedBody|ShadowBall,Hex,NastyPlot,SludgeBomb|Timid|,,2,32,,32||||50|]Skarmory||Skarmorite|Sturdy|Roost,SteelBeam,StealthRock,Taunt|Impish|32,,32,,2,||||50|\"}",
+    ">p1 team 2, 3, 4",
+    ">p2 team 1, 3, 4",
+    ">p1 move aquastep",
+    ">p2 move dracometeor",
+    ">p1 move aquastep",
+    ">p2 move earthquake mega",
+    ">p1 switch 2",
+    ">p1 move flashcannon",
+    ">p2 move earthquake",
+    ">p1 switch 3",
+    ">p1 move kowtowcleave",
+    ">p2 move earthquake"
+  ],
+  "log": [
+    "|init|battle",
+    "|gametype|singles",
+    "|player|p1|Perplexity Decider V1.2||",
+    "|player|p2|Bonsai 2 27B||",
+    "|gen|9",
+    "|tier|[Gen 9 Champions] RotomArena BSS Reg M-B",
+    "|rule|Species Clause: Limit one of each Pokémon",
+    "|rule|Item Clause: Limit 1 of each item",
+    "|clearpoke",
+    "|poke|p1|Ceruledge, L50, M|",
+    "|poke|p1|Quaquaval, L50, F|",
+    "|poke|p1|Gholdengo, L50|",
+    "|poke|p1|Kingambit, L50, M|",
+    "|poke|p1|Gliscor, L50, F|",
+    "|poke|p1|Toxapex, L50, M|",
+    "|poke|p2|Garchomp, L50, M|",
+    "|poke|p2|Tyranitar, L50, F|",
+    "|poke|p2|Starmie, L50|",
+    "|poke|p2|Lucario, L50, M|",
+    "|poke|p2|Gengar, L50, F|",
+    "|poke|p2|Skarmory, L50, M|",
+    "|teampreview|3",
+    "|",
+    "|teamsize|p1|3",
+    "|teamsize|p2|3",
+    "|start",
+    "|switch|p1a: Quaquaval|Quaquaval, L50, F|160/160",
+    "|switch|p2a: Garchomp|Garchomp, L50, M|100/100",
+    "|turn|1",
+    "|",
+    "|move|p2a: Garchomp|Draco Meteor|p1a: Quaquaval",
+    "|-damage|p1a: Quaquaval|84/160",
+    "|-unboost|p2a: Garchomp|spa|2",
+    "|move|p1a: Quaquaval|Aqua Step|p2a: Garchomp",
+    "|-damage|p2a: Garchomp|58/100",
+    "|-boost|p1a: Quaquaval|spe|1",
+    "|",
+    "|upkeep",
+    "|turn|2",
+    "|",
+    "|detailschange|p2a: Garchomp|Garchomp-Mega, L50, M",
+    "|-mega|p2a: Garchomp|Garchomp|Garchompite",
+    "|move|p1a: Quaquaval|Aqua Step|p2a: Garchomp",
+    "|-damage|p2a: Garchomp|25/100",
+    "|-boost|p1a: Quaquaval|spe|1",
+    "|move|p2a: Garchomp|Earthquake|p1a: Quaquaval",
+    "|-crit|p1a: Quaquaval",
+    "|-damage|p1a: Quaquaval|0 fnt",
+    "|faint|p1a: Quaquaval",
+    "|",
+    "|upkeep",
+    "|",
+    "|switch|p1a: Gholdengo|Gholdengo, L50|162/162",
+    "|turn|3",
+    "|",
+    "|move|p2a: Garchomp|Earthquake|p1a: Gholdengo",
+    "|-supereffective|p1a: Gholdengo|1",
+    "|-damage|p1a: Gholdengo|0 fnt",
+    "|faint|p1a: Gholdengo",
+    "|",
+    "|upkeep",
+    "|",
+    "|switch|p1a: Kingambit|Kingambit, L50, M|175/175",
+    "|-activate|p1a: Kingambit|ability: Supreme Overlord",
+    "|-start|p1a: Kingambit|fallen2|[silent]",
+    "|turn|4",
+    "|",
+    "|move|p2a: Garchomp|Earthquake|p1a: Kingambit",
+    "|-supereffective|p1a: Kingambit|1",
+    "|-damage|p1a: Kingambit|0 fnt",
+    "|faint|p1a: Kingambit",
+    "|-end|p1a: Kingambit|fallen2|[silent]",
+    "|",
+    "|win|Bonsai 2 27B"
+  ],
+  "reasoning_traces": 5,
+  "decisions": [
+    {
+      "turn": 0,
+      "role": "p1",
+      "action": {
+        "kind": "bring",
+        "target": "quaquaval,gholdengo,kingambit",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Lead: 26% BRING: quaquaval, 22% BRING: ceruledge, 20% BRING: gliscor\nPick 2: 30% BRING: gholdengo, 27% BRING: ceruledge, 25% BRING: kingambit\nPick 3: 31% BRING: kingambit, 30% BRING: ceruledge, 23% BRING: gliscor",
+      "note": "",
+      "tokens": 5653,
+      "latency_ms": 1078,
+      "cost_usd": 0.00011306,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 5653,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "perplexity/pplx-decider-v1.2-20261016",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "Perplexity",
+          "served_model": "perplexity/pplx-decider-v1.2-20261016",
+          "problem": null,
+          "prompt_tokens": 1900,
+          "cost_usd": 3.8e-05
+        },
+        {
+          "finish_reason": "decision",
+          "upstream": "Perplexity",
+          "served_model": "perplexity/pplx-decider-v1.2-20261016",
+          "problem": null,
+          "prompt_tokens": 1882,
+          "cost_usd": 3.764e-05
+        },
+        {
+          "finish_reason": "decision",
+          "upstream": "Perplexity",
+          "served_model": "perplexity/pplx-decider-v1.2-20261016",
+          "problem": null,
+          "prompt_tokens": 1871,
+          "cost_usd": 3.742e-05
+        }
+      ]
+    },
+    {
+      "turn": 0,
+      "role": "p2",
+      "action": {
+        "kind": "bring",
+        "target": "garchomp,starmie,lucario",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Opponent has physical sweepers (Quaquaval, Kingambit, Ceruledge), special attacker (Gholdengo), and walls (Gliscor, Toxapex). Garchomp leads to break Gliscor with Dragon STAB (2x) and handle physical threats. Starmie's Water resists Ceruledge's Fire, Analytic gives speed edge. Lucario provides Fighting/Steel coverage and Inner Focus reliability.",
+      "note": "",
+      "tokens": 5837,
+      "latency_ms": 85918,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2137,
+      "completion_tokens": 3700,
+      "finish_reason": "stop",
+      "served_model": "bonsai",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "bonsai",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2137,
+          "completion_tokens": 3700,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 1,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "aquastep",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "38% MOVE: aquastep, 23% MOVE: knockoff, 23% MOVE: closecombat",
+      "note": "",
+      "tokens": 1973,
+      "latency_ms": 371,
+      "cost_usd": 3.946e-05,
+      "probabilities": {
+        "MOVE: aquastep": 0.3766981912756714,
+        "MOVE: flipturn": 0.04672351103403513,
+        "MOVE: closecombat": 0.22794404489753478,
+        "MOVE: knockoff": 0.23244515852734673,
+        "SWITCH: gholdengo": 0.0577259679236691,
+        "SWITCH: kingambit": 0.05846312634174294
+      },
+      "attempts": 1,
+      "prompt_tokens": 1973,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "perplexity/pplx-decider-v1.2-20261016",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "Perplexity",
+          "served_model": "perplexity/pplx-decider-v1.2-20261016",
+          "problem": null,
+          "prompt_tokens": 1973,
+          "cost_usd": 3.946e-05
+        }
+      ]
+    },
+    {
+      "turn": 1,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "dracometeor",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Garchomp leads vs Quaquaval (Water/Fighting). Ground and Rock are 0.5x on Water/Fighting; Dragon is neutral. Dracometeor (130 power, neutral) is best option. Save Mega for physical threats (Kingambit/Ceruledge/Gliscor). Starmie has higher SpA but switching gives Quaquaval a free hit. Lucario covers Fighting/Steel later.",
+      "note": "",
+      "tokens": 4769,
+      "latency_ms": 55778,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2397,
+      "completion_tokens": 2372,
+      "finish_reason": "stop",
+      "served_model": "bonsai",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "bonsai",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2397,
+          "completion_tokens": 2372,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "aquastep",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "33% MOVE: aquastep, 31% MOVE: closecombat, 17% MOVE: knockoff",
+      "note": "",
+      "tokens": 2068,
+      "latency_ms": 466,
+      "cost_usd": 4.136e-05,
+      "probabilities": {
+        "MOVE: aquastep": 0.3347578885757186,
+        "MOVE: flipturn": 0.0850183343078744,
+        "MOVE: closecombat": 0.3124249843819921,
+        "MOVE: knockoff": 0.16505032293023345,
+        "SWITCH: gholdengo": 0.054069603695204096,
+        "SWITCH: kingambit": 0.04867886610897742
+      },
+      "attempts": 1,
+      "prompt_tokens": 2068,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "perplexity/pplx-decider-v1.2-20261016",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "Perplexity",
+          "served_model": "perplexity/pplx-decider-v1.2-20261016",
+          "problem": null,
+          "prompt_tokens": 2068,
+          "cost_usd": 4.136e-05
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "earthquake",
+        "tera": false,
+        "mega": true
+      },
+      "source": "model",
+      "thought": "Turn 2: Quaquaval at 52% HP with Spe+1 after Aqua Step. My Garchomp at 58.5%, SpA -2 from Draco Meteor. Best play is Earthquake [MEGA] to KO Quaquaval (neutral Ground, physical) and lock in Mega Garchomp for the rest of the battle. Mega Garchomp handles Gliscor/Kingambit/Ceruledge threats. Save Starmie/Lucario for later switches.",
+      "note": "",
+      "tokens": 3764,
+      "latency_ms": 28723,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2607,
+      "completion_tokens": 1157,
+      "finish_reason": "stop",
+      "served_model": "bonsai",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "bonsai",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2607,
+          "completion_tokens": 1157,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "role": "p1",
+      "action": {
+        "kind": "switch",
+        "target": "Gholdengo",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "54% SWITCH: gholdengo, 46% SWITCH: kingambit",
+      "note": "",
+      "tokens": 1779,
+      "latency_ms": 353,
+      "cost_usd": 3.558e-05,
+      "probabilities": {
+        "SWITCH: gholdengo": 0.5394073673849933,
+        "SWITCH: kingambit": 0.46059263261500677
+      },
+      "attempts": 1,
+      "prompt_tokens": 1779,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "perplexity/pplx-decider-v1.2-20261016",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "Perplexity",
+          "served_model": "perplexity/pplx-decider-v1.2-20261016",
+          "problem": null,
+          "prompt_tokens": 1779,
+          "cost_usd": 3.558e-05
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "flashcannon",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "50% MOVE: flashcannon, 38% MOVE: shadowball, 8% SWITCH: kingambit",
+      "note": "",
+      "tokens": 2082,
+      "latency_ms": 370,
+      "cost_usd": 4.164e-05,
+      "probabilities": {
+        "MOVE: flashcannon": 0.49593808383380306,
+        "MOVE: recover": 0.021785333933914807,
+        "MOVE: shadowball": 0.3822511955284733,
+        "MOVE: thunderbolt": 0.018374427155200553,
+        "SWITCH: kingambit": 0.0816509595486082
+      },
+      "attempts": 1,
+      "prompt_tokens": 2082,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "perplexity/pplx-decider-v1.2-20261016",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "Perplexity",
+          "served_model": "perplexity/pplx-decider-v1.2-20261016",
+          "problem": null,
+          "prompt_tokens": 2082,
+          "cost_usd": 4.164e-05
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "earthquake",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Garchomp Mega at 47/183 HP (25.7%), SpA -2, no more Mega available. Gholdengo (Steel/Ghost) at full HP, GoodasGold. I move first (158 vs 93-149). Earthquake is super effective + STAB on Gholdengo, should KO given the numbers. If it doesn't fully KO, Garchomp likely faints to a return hit. Best play: KO now before taking damage. Save Starmie/Lucario for next threats (Ceruledge/Kingambit/Gliscor/Toxapex).",
+      "note": "",
+      "tokens": 4907,
+      "latency_ms": 52029,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2720,
+      "completion_tokens": 2187,
+      "finish_reason": "stop",
+      "served_model": "bonsai",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "bonsai",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2720,
+          "completion_tokens": 2187,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "role": "p1",
+      "action": {
+        "kind": "switch",
+        "target": "Kingambit",
+        "tera": false,
+        "mega": false
+      },
+      "source": "forced",
+      "thought": "",
+      "note": "Only one legal action: played without asking.",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 4,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "kowtowcleave",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "55% MOVE: kowtowcleave, 28% MOVE: suckerpunch, 10% MOVE: flashcannon",
+      "note": "",
+      "tokens": 2117,
+      "latency_ms": 456,
+      "cost_usd": 4.234e-05,
+      "probabilities": {
+        "MOVE: nightslash": 0.06343403053956582,
+        "MOVE: flashcannon": 0.10193401139259903,
+        "MOVE: suckerpunch": 0.28301667259902374,
+        "MOVE: kowtowcleave": 0.5516152854688113
+      },
+      "attempts": 1,
+      "prompt_tokens": 2117,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "perplexity/pplx-decider-v1.2-20261016",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "Perplexity",
+          "served_model": "perplexity/pplx-decider-v1.2-20261016",
+          "problem": null,
+          "prompt_tokens": 2117,
+          "cost_usd": 4.234e-05
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "earthquake",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Garchomp Mega at 47/183 HP (25.7%), SpA -2, no more Mega. Kingambit (Dark/Steel) full HP, Supreme Overlord active (+20% power from 2 fainted allies). I move first (158 vs 63-112). Earthquake is super effective per game. Switching gives Kingambit a free hit on my low-HP Garchomp. Best to go for the KO now with EQ before it hits back. Save Lucario/Starmie for Ceruledge/Gliscor/Toxapex later.",
+      "note": "",
+      "tokens": 4981,
+      "latency_ms": 48008,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2967,
+      "completion_tokens": 2014,
+      "finish_reason": "stop",
+      "served_model": "bonsai",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "bonsai",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2967,
+          "completion_tokens": 2014,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    }
+  ]
+}

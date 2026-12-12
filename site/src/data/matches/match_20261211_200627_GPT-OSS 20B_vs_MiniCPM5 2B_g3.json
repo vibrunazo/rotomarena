@@ -1,0 +1,908 @@
+{
+  "id": "match_20261211_200627_GPT-OSS 20B_vs_MiniCPM5 2B_g3",
+  "game": "pokemon",
+  "format": "gen9championsrotomarenabssregmb",
+  "version": "c6",
+  "date": "20261211",
+  "status": "rated",
+  "rules_hash": "c1f106c7e473a197fe5a20d99fb689ae1c05ed17d3327b3d9e1faed79f741406",
+  "tags": [],
+  "match_kind": "own_team",
+  "players": [
+    {
+      "config_id": "gpt_oss_20b",
+      "display_name": "GPT-OSS 20B",
+      "agent_type": "direct_llm",
+      "provider": "local",
+      "model": "gpt-oss-20b",
+      "quantization": "MXFP4",
+      "username": "GPT-OSS 20B",
+      "role": "p1",
+      "team": "GPT-OSS 20B's team",
+      "draft_owner": "gpt_oss_20b",
+      "draft_index": 3,
+      "team_hash": "37cf69d9046c7716b3c96132100aa68f4bf89e7cb958321e64cb961fc8b49166",
+      "thinking_sent": {
+        "chat_template_kwargs": {
+          "enable_thinking": true,
+          "reasoning_effort": "medium"
+        }
+      },
+      "temperature_sent": 0.2,
+      "model_key": "openai/gpt-oss-20b",
+      "autopilot_rate": 0.0,
+      "replay_name": "GPT-OSS 20B"
+    },
+    {
+      "config_id": "minicpm5_2b",
+      "display_name": "MiniCPM5 2B",
+      "agent_type": "direct_llm",
+      "provider": "local",
+      "model": "minicpm5-2b",
+      "quantization": "Q8_0",
+      "username": "MiniCPM5 2B",
+      "role": "p2",
+      "team": "MiniCPM5 2B's team",
+      "draft_owner": "minicpm5_2b",
+      "draft_index": 5,
+      "team_hash": "6e54a372c221f8be8f03ef79ec9c38a97fab844d7f810be112b6f9a1ad85ea96",
+      "thinking_sent": {
+        "chat_template_kwargs": {
+          "enable_thinking": true,
+          "reasoning_effort": "medium"
+        }
+      },
+      "temperature_sent": 0.2,
+      "model_key": "openbmb/minicpm5-2b",
+      "autopilot_rate": 0.0,
+      "replay_name": "MiniCPM5 2B"
+    }
+  ],
+  "winner_role": "p1",
+  "turns": 7,
+  "duration_seconds": 1065.86,
+  "void_reason": null,
+  "seed": "sodium,8339104a7e819bfc58fa6b6dd03852d7",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,8339104a7e819bfc58fa6b6dd03852d7\"}",
+    ">player p1 {\"name\":\"GPT-OSS 20B\",\"team\":\"Charizard||CharizarditeX|SolarPower|SolarBeam,Flamethrower,Protect,Roost|Modest|32,,2,32,,||||50|]Gengar||Leftovers|CursedBody|ShadowBall,SludgeBomb,FocusBlast,Trick|Calm|32,,2,32,,||||50|]Steelix||IronBall|RockHead|StealthRock,Earthquake,IronHead,BodySlam|Bold|32,32,2,,,||||50|]Slowbro||ChoiceScarf|Regenerator|Scald,Psychic,CalmMind,SlackOff|Calm|32,,2,32,,||||50|]Rotom|RotomWash|FocusBand|Levitate|VoltSwitch,Thunderbolt,HydroPump,Trick|Modest|32,,2,32,,|N|||50|]Dragapult||FocusSash|ClearBody|Uturn,DragonDarts,QuickAttack,SuckerPunch|Jolly|32,,2,,,32||||50|\"}",
+    ">player p2 {\"name\":\"MiniCPM5 2B\",\"team\":\"Rotom||BigRoot|Levitate|LightScreen,Protect,Substitute,Thunderbolt|Hasty|,32,,,,32|N|||50|]Alcremie||LifeOrb|SweetVeil|HyperBeam,GigaDrain,GigaImpact,Encore|Jolly|,,,32,,32|F|||50|]Gengar||FocusBand|CursedBody|DarkPulse,Hex,PsychUp,PoisonJab|Impish|,,,,32,32||||50|]Lopunny||ChoiceScarf|CuteCharm|HyperBeam,SolarBeam,SwordsDance,Encore|Calm|,,,32,,32||||50|]Pikachu||LightBall|Static|Thunderbolt,VoltSwitch,ThunderWave,QuickAttack|Jolly|,,,32,,32||||50|]Charizard||Charcoal|Blaze|FireBlast,Outrage,DragonDance,HeatCrash|Brave|,32,32,,,||||50|\"}",
+    ">p1 team 2, 3, 5",
+    ">p2 team 6, 2, 3",
+    ">p1 move sludgebomb",
+    ">p2 move dragondance",
+    ">p1 move focusblast",
+    ">p2 move outrage",
+    ">p2 switch 2",
+    ">p1 move sludgebomb",
+    ">p2 switch 3",
+    ">p1 move shadowball",
+    ">p2 switch 3",
+    ">p1 move shadowball",
+    ">p2 move hyperbeam",
+    ">p1 move shadowball",
+    ">p2 switch 3",
+    ">p2 switch 3",
+    ">p1 move sludgebomb",
+    ">p2 move gigadrain"
+  ],
+  "log": [
+    "|init|battle",
+    "|gametype|singles",
+    "|player|p1|GPT-OSS 20B||",
+    "|player|p2|MiniCPM5 2B||",
+    "|gen|9",
+    "|tier|[Gen 9 Champions] RotomArena BSS Reg M-B",
+    "|rule|Species Clause: Limit one of each Pokémon",
+    "|rule|Item Clause: Limit 1 of each item",
+    "|clearpoke",
+    "|poke|p1|Charizard, L50, F|",
+    "|poke|p1|Gengar, L50, F|",
+    "|poke|p1|Steelix, L50, F|",
+    "|poke|p1|Slowbro, L50, M|",
+    "|poke|p1|Rotom-Wash, L50|",
+    "|poke|p1|Dragapult, L50, F|",
+    "|poke|p2|Rotom, L50|",
+    "|poke|p2|Alcremie, L50, F|",
+    "|poke|p2|Gengar, L50, M|",
+    "|poke|p2|Lopunny, L50, M|",
+    "|poke|p2|Pikachu, L50, M|",
+    "|poke|p2|Charizard, L50, M|",
+    "|teampreview|3",
+    "|",
+    "|teamsize|p1|3",
+    "|teamsize|p2|3",
+    "|start",
+    "|switch|p1a: Gengar|Gengar, L50, F|167/167",
+    "|switch|p2a: Charizard|Charizard, L50, M|100/100",
+    "|turn|1",
+    "|",
+    "|move|p1a: Gengar|Sludge Bomb|p2a: Charizard",
+    "|-damage|p2a: Charizard|39/100",
+    "|-status|p2a: Charizard|psn",
+    "|move|p2a: Charizard|Dragon Dance|p2a: Charizard",
+    "|-boost|p2a: Charizard|atk|1",
+    "|-boost|p2a: Charizard|spe|1",
+    "|",
+    "|-damage|p2a: Charizard|26/100 psn|[from] psn",
+    "|upkeep",
+    "|turn|2",
+    "|",
+    "|move|p2a: Charizard|Outrage|p1a: Gengar",
+    "|-damage|p1a: Gengar|30/167",
+    "|move|p1a: Gengar|Focus Blast|p2a: Charizard",
+    "|-resisted|p2a: Charizard|1",
+    "|-damage|p2a: Charizard|0 fnt",
+    "|faint|p2a: Charizard",
+    "|",
+    "|-heal|p1a: Gengar|40/167|[from] item: Leftovers",
+    "|upkeep",
+    "|",
+    "|switch|p2a: Alcremie|Alcremie, L50, F|100/100",
+    "|turn|3",
+    "|",
+    "|switch|p2a: Gengar|Gengar, L50, M|100/100",
+    "|move|p1a: Gengar|Sludge Bomb|p2a: Gengar",
+    "|-resisted|p2a: Gengar|2",
+    "|-damage|p2a: Gengar|85/100",
+    "|-start|p1a: Gengar|Disable|Sludge Bomb|[from] ability: Cursed Body|[of] p2a: Gengar",
+    "|",
+    "|-heal|p1a: Gengar|50/167|[from] item: Leftovers",
+    "|upkeep",
+    "|turn|4",
+    "|",
+    "|switch|p2a: Alcremie|Alcremie, L50, F|100/100",
+    "|move|p1a: Gengar|Shadow Ball|p2a: Alcremie",
+    "|-damage|p2a: Alcremie|55/100",
+    "|",
+    "|-heal|p1a: Gengar|60/167|[from] item: Leftovers",
+    "|upkeep",
+    "|turn|5",
+    "|",
+    "|move|p1a: Gengar|Shadow Ball|p2a: Alcremie",
+    "|-damage|p2a: Alcremie|5/100",
+    "|move|p2a: Alcremie|Hyper Beam|p1a: Gengar",
+    "|-immune|p1a: Gengar",
+    "|",
+    "|-heal|p1a: Gengar|70/167|[from] item: Leftovers",
+    "|upkeep",
+    "|turn|6",
+    "|",
+    "|switch|p2a: Gengar|Gengar, L50, M|85/100",
+    "|move|p1a: Gengar|Shadow Ball|p2a: Gengar",
+    "|-supereffective|p2a: Gengar|1",
+    "|-damage|p2a: Gengar|0 fnt",
+    "|faint|p2a: Gengar",
+    "|",
+    "|-heal|p1a: Gengar|80/167|[from] item: Leftovers",
+    "|-end|p1a: Gengar|Disable",
+    "|upkeep",
+    "|",
+    "|switch|p2a: Alcremie|Alcremie, L50, F|5/100",
+    "|turn|7",
+    "|",
+    "|move|p1a: Gengar|Sludge Bomb|p2a: Alcremie",
+    "|-supereffective|p2a: Alcremie|1",
+    "|-damage|p2a: Alcremie|0 fnt",
+    "|faint|p2a: Alcremie",
+    "|",
+    "|win|GPT-OSS 20B"
+  ],
+  "reasoning_traces": 17,
+  "decisions": [
+    {
+      "turn": 0,
+      "role": "p2",
+      "action": {
+        "kind": "bring",
+        "target": "charizard,alcremie,gengar",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Plan: Bring our strongest three: charizard, alcremie, gengar. They can handle common threats. Rotom can be saved for later.",
+      "note": "",
+      "tokens": 2809,
+      "latency_ms": 11370,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1806,
+      "completion_tokens": 1003,
+      "finish_reason": "stop",
+      "served_model": "minicpm5-2b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "minicpm5-2b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 1806,
+          "completion_tokens": 1003,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 0,
+      "role": "p1",
+      "action": {
+        "kind": "bring",
+        "target": "gengar,steelix,rotomwash",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Plan: Bring Gengar, Steelix, Rotomwash. Gengar will Mega evolve for power, Steelix sets Stealth Rock, Rotomwash pivots. Keep track of opponent's Electric threats.",
+      "note": "",
+      "tokens": 5259,
+      "latency_ms": 83166,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1849,
+      "completion_tokens": 3410,
+      "finish_reason": "stop",
+      "served_model": "gpt-oss-20b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "gpt-oss-20b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 1849,
+          "completion_tokens": 3410,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 1,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "sludgebomb",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Plan: Use Sludgebomb to poison Charizard, setting up damage over time. Keep Gengar on field for speed advantage and future setup.",
+      "note": "",
+      "tokens": 6117,
+      "latency_ms": 107202,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1948,
+      "completion_tokens": 4169,
+      "finish_reason": "stop",
+      "served_model": "gpt-oss-20b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "gpt-oss-20b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 1948,
+          "completion_tokens": 4169,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 1,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "dragondance",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Plan: Use dragondance to boost Attack and Speed, setting up for a strong physical attack. Opponent's Gengar has cursedbody, so avoid being hit by attacks if possible. Charizard is active and can move first.",
+      "note": "",
+      "tokens": 3676,
+      "latency_ms": 19194,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1862,
+      "completion_tokens": 1814,
+      "finish_reason": "stop",
+      "served_model": "minicpm5-2b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "minicpm5-2b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 1862,
+          "completion_tokens": 1814,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "focusblast",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Charizard is at 26% HP and will attack first with a Fire move. Focus Blast (120) will finish it; Shadowball/Sludgebomb won’t. Gengar can survive one Fire attack. No need to switch or use Trick now.",
+      "note": "",
+      "tokens": 3267,
+      "latency_ms": 43317,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2086,
+      "completion_tokens": 1181,
+      "finish_reason": "stop",
+      "served_model": "gpt-oss-20b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "gpt-oss-20b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2086,
+          "completion_tokens": 1181,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "outrage",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Plan: Charizard is poisoned but can still use Outrage to damage Gengar. Gengar's cursedbody gives 30% chance move disabled, but Outrage is 100% accurate. Keep Charizard away from hazards.",
+      "note": "",
+      "tokens": 4863,
+      "latency_ms": 25358,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2030,
+      "completion_tokens": 2833,
+      "finish_reason": "stop",
+      "served_model": "minicpm5-2b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "minicpm5-2b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2030,
+          "completion_tokens": 2833,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "role": "p2",
+      "action": {
+        "kind": "switch",
+        "target": "Alcremie",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "We are at Turn 2 end, Charizard fainted. Our only living Pokemon are Alcremie and Gengar. Opponent's Gengar is at 23% HP. We can only SWITCH out Alcremie or Gengar. Keeping Gengar allows us to use it against the opponent's weak Pokemon. Switching out Alcremie would leave only Gengar, which is fine. But we need an active Pokemon. Since Charizard is dead, we must switch out Gengar to bring Alcremie? No, we can't bring new. Actually, we can only switch out one of our Pokemon. The game likely expects us to switch out Gengar to keep Alcremie as the only option, but we still need an active Pokemon. Perhaps the active Pokemon is the one not fainted and not switched out. If we switch out Gengar, Alcremie becomes the only Pokemon, and it might be active? But it's not. This is a critical state. I think the correct move is to SWITCH: gengar, removing the weaker Gengar to keep Alcremie. But we need to think differently. The opponent's Gengar is at 23% HP, so it's almost dead. Our Gengar can be used to finish it off. So we should keep our Gengar and switch out Alcremie? But switching out Alcremie would leave Gengar as the only Pokemon, which is good. So SWITCH: alcremie.",
+      "note": "",
+      "tokens": 6432,
+      "latency_ms": 38926,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1971,
+      "completion_tokens": 4461,
+      "finish_reason": "stop",
+      "served_model": "minicpm5-2b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "minicpm5-2b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 1971,
+          "completion_tokens": 4461,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "role": "p2",
+      "action": {
+        "kind": "switch",
+        "target": "Gengar",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Plan: Switch out opponent's Gengar at 23% HP to focus on Alcremie. It's weak and likely to be out soon, so removing it reduces pressure.",
+      "note": "",
+      "tokens": 4738,
+      "latency_ms": 41842,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2318,
+      "completion_tokens": 2420,
+      "finish_reason": "stop",
+      "served_model": "minicpm5-2b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "minicpm5-2b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2318,
+          "completion_tokens": 2420,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "sludgebomb",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Plan: Keep Gengar, use Sludgebomb to damage and poison Alcremie. Watch for Fairy moves; if Alcremie threatens, consider switching to Steelix or Rotomwash. Keep track of Alcremie's item for future Trick. Gengar has 40 HP, Leftovers will help. Next turn decide if switch or continue.",
+      "note": "",
+      "tokens": 2893,
+      "latency_ms": 16506,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2285,
+      "completion_tokens": 608,
+      "finish_reason": "stop",
+      "served_model": "gpt-oss-20b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "gpt-oss-20b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2285,
+          "completion_tokens": 608,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "role": "p2",
+      "action": {
+        "kind": "switch",
+        "target": "Alcremie",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Plan: Opponent's Gengar is at 29% HP and weak. We should avoid dealing damage to it. Switching out Alcremie removes a non-active Pokemon from the field, leaving only our active Gengar. This preserves our options for later. No hazards or conditions to consider.",
+      "note": "",
+      "tokens": 6602,
+      "latency_ms": 36102,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2408,
+      "completion_tokens": 4194,
+      "finish_reason": "stop",
+      "served_model": "minicpm5-2b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "minicpm5-2b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2408,
+          "completion_tokens": 4194,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "shadowball",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Plan: Use Shadowball to damage the opposing Gengar (85% HP) and lower its SpD. This sets up for a later finish or a switch to Steelix for Stealth Rock. Keep Gengar on the field; it can survive the next turn and we’ll have a strong move next turn.",
+      "note": "",
+      "tokens": 4105,
+      "latency_ms": 60320,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2401,
+      "completion_tokens": 1704,
+      "finish_reason": "stop",
+      "served_model": "gpt-oss-20b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "gpt-oss-20b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2401,
+          "completion_tokens": 1704,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 5,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "shadowball",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Plan: Finish Alcremie with Shadowball. It’s the strongest move against a Fairy and has a 20% SpD drop. Focus Blast is not very effective. Keep Gengar on the field; it can survive one attack. If Shadowball misses, we’ll still have HP to continue or switch later.",
+      "note": "",
+      "tokens": 3103,
+      "latency_ms": 13306,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2503,
+      "completion_tokens": 600,
+      "finish_reason": "stop",
+      "served_model": "gpt-oss-20b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "gpt-oss-20b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2503,
+          "completion_tokens": 600,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 5,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "hyperbeam",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Plan: Use hyperbeam to damage the low-HP opponent Gengar, preserving both our Pokemon. No hazards. Keeping Gengar allows pressure on opponent's next entry.",
+      "note": "",
+      "tokens": 4729,
+      "latency_ms": 19296,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2489,
+      "completion_tokens": 2240,
+      "finish_reason": "stop",
+      "served_model": "minicpm5-2b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "minicpm5-2b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2489,
+          "completion_tokens": 2240,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 6,
+      "role": "p2",
+      "action": {
+        "kind": "switch",
+        "target": "Gengar",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Plan: Switch out Alcremie at 8 HP to focus on our Gengar. Opponent's Gengar is at 41% HP, so we need to preserve our active Gengar. No hazards. This reduces pressure on Alcremie and keeps our Gengar ready.",
+      "note": "",
+      "tokens": 3335,
+      "latency_ms": 8321,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2410,
+      "completion_tokens": 925,
+      "finish_reason": "stop",
+      "served_model": "minicpm5-2b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "minicpm5-2b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2410,
+          "completion_tokens": 925,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 6,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "shadowball",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Alcremie is at 5% HP, about 8 HP left. Shadow Ball will finish it with 80 power and a 20% chance to lower SpD. Focus Blast is not very effective. Switching would waste a turn and risk Alcremie fainting. No hazards to set up. Finish the fight now.",
+      "note": "",
+      "tokens": 2894,
+      "latency_ms": 7817,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2581,
+      "completion_tokens": 313,
+      "finish_reason": "stop",
+      "served_model": "gpt-oss-20b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "gpt-oss-20b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2581,
+          "completion_tokens": 313,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 6,
+      "role": "p2",
+      "action": {
+        "kind": "switch",
+        "target": "Alcremie",
+        "tera": false,
+        "mega": false
+      },
+      "source": "forced",
+      "thought": "",
+      "note": "Only one legal action: played without asking.",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 7,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "gigadrain",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Plan: Opponent's Gengar is at 47% HP and weak. Hyper Beam is immune, so not effective. Gigadrain has a recovery effect, making it safer. Gigaimpact is not very effective. Encore repeats an immune move. Use Gigadrain to try to bring down the opponent's Gengar. Opponent's Gengar has Cursed Body, so there's a chance the move gets disabled. Our Alcremie is low HP, so we need to survive. We'll hope to win.",
+      "note": "",
+      "tokens": 4617,
+      "latency_ms": 18748,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2498,
+      "completion_tokens": 2119,
+      "finish_reason": "stop",
+      "served_model": "minicpm5-2b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "minicpm5-2b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2498,
+          "completion_tokens": 2119,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 7,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "sludgebomb",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Finish Alcremie with a super‑effective move. Sludgebomb deals 90 damage, guaranteeing a KO. Shadowball also works but is slightly weaker; no need to preserve PP or worry about status. No hazards or switches needed.",
+      "note": "",
+      "tokens": 3038,
+      "latency_ms": 8971,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2687,
+      "completion_tokens": 351,
+      "finish_reason": "stop",
+      "served_model": "gpt-oss-20b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "gpt-oss-20b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2687,
+          "completion_tokens": 351,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    }
+  ]
+}

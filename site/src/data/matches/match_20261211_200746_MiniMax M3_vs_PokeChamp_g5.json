@@ -1,0 +1,696 @@
+{
+  "id": "match_20261211_200746_MiniMax M3_vs_PokeChamp_g5",
+  "game": "pokemon",
+  "format": "gen9championsrotomarenabssregmb",
+  "version": "c6",
+  "date": "20261211",
+  "status": "rated",
+  "rules_hash": "c1f106c7e473a197fe5a20d99fb689ae1c05ed17d3327b3d9e1faed79f741406",
+  "tags": [],
+  "match_kind": "mirror",
+  "players": [
+    {
+      "config_id": "minimax_m3",
+      "display_name": "MiniMax M3",
+      "agent_type": "direct_llm",
+      "provider": "openrouter",
+      "model": "minimax/minimax-m3",
+      "quantization": null,
+      "username": "MiniMax M3",
+      "role": "p1",
+      "team": "MiniMax M3's team",
+      "draft_owner": "minimax_m3",
+      "draft_index": 2,
+      "team_hash": "a9041bc91f7eb4793b93799bfce2809678c93d643b231ae51bd6054dc0ba8689",
+      "thinking_sent": {
+        "reasoning": {
+          "max_tokens": 4096
+        }
+      },
+      "temperature_sent": 0.2,
+      "model_key": "minimax/minimax-m3",
+      "autopilot_rate": 0.0,
+      "replay_name": "MiniMax M3"
+    },
+    {
+      "config_id": "pokechamp",
+      "display_name": "PokéChamp",
+      "agent_type": "pokechamp",
+      "provider": null,
+      "model": null,
+      "quantization": null,
+      "username": "PokeChamp",
+      "role": "p2",
+      "team": "MiniMax M3's team",
+      "draft_owner": "minimax_m3",
+      "draft_index": 2,
+      "team_hash": "a9041bc91f7eb4793b93799bfce2809678c93d643b231ae51bd6054dc0ba8689",
+      "model_key": null,
+      "autopilot_rate": 0.0,
+      "replay_name": "PokéChamp"
+    }
+  ],
+  "winner_role": "p2",
+  "turns": 6,
+  "duration_seconds": 86.53,
+  "void_reason": null,
+  "seed": "sodium,9a4046fbeed0202d2f03871735022b7a",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,9a4046fbeed0202d2f03871735022b7a\"}",
+    ">player p1 {\"name\":\"MiniMax M3\",\"team\":\"Gyarados||Gyaradosite|Intimidate|Waterfall,Crunch,Earthquake,IceFang|Jolly|2,32,,,,32||||50|]Tyranitar||SmoothRock|SandStream|StealthRock,StoneEdge,Crunch,IcePunch|Careful|32,2,,,32,||||50|]Excadrill||LifeOrb|SandRush|Earthquake,IronHead,RapidSpin,RockSlide|Jolly|2,32,,,,32||||50|]Rotom|RotomWash|Leftovers|Levitate|VoltSwitch,HydroPump,WillOWisp,ThunderWave|Modest|32,,2,32,,|N|||50|]Clefable||SitrusBerry|MagicGuard|Moonblast,Moonlight,ThunderWave,CalmMind|Calm|32,2,,,32,||||50|]Garchomp||ChoiceScarf|RoughSkin|Earthquake,DragonClaw,StoneEdge,Crunch|Jolly|2,32,,,,32||||50|\"}",
+    ">player p2 {\"name\":\"PokeChamp\",\"team\":\"Gyarados||Gyaradosite|Intimidate|Waterfall,Crunch,Earthquake,IceFang|Jolly|2,32,,,,32||||50|]Tyranitar||SmoothRock|SandStream|StealthRock,StoneEdge,Crunch,IcePunch|Careful|32,2,,,32,||||50|]Excadrill||LifeOrb|SandRush|Earthquake,IronHead,RapidSpin,RockSlide|Jolly|2,32,,,,32||||50|]Rotom|RotomWash|Leftovers|Levitate|VoltSwitch,HydroPump,WillOWisp,ThunderWave|Modest|32,,2,32,,|N|||50|]Clefable||SitrusBerry|MagicGuard|Moonblast,Moonlight,ThunderWave,CalmMind|Calm|32,2,,,32,||||50|]Garchomp||ChoiceScarf|RoughSkin|Earthquake,DragonClaw,StoneEdge,Crunch|Jolly|2,32,,,,32||||50|\"}",
+    ">p1 team 1, 2, 3",
+    ">p2 team 4, 6, 1",
+    ">p1 move earthquake mega",
+    ">p2 move voltswitch",
+    ">p2 switch 3",
+    ">p1 move crunch",
+    ">p2 move earthquake mega",
+    ">p1 switch 2",
+    ">p2 move waterfall",
+    ">p1 move stoneedge",
+    ">p2 move waterfall",
+    ">p1 switch 3",
+    ">p1 move earthquake",
+    ">p2 move waterfall",
+    ">p1 switch 2",
+    ">p1 move earthquake",
+    ">p2 move waterfall"
+  ],
+  "log": [
+    "|init|battle",
+    "|gametype|singles",
+    "|player|p1|MiniMax M3||",
+    "|player|p2|PokéChamp||",
+    "|gen|9",
+    "|tier|[Gen 9 Champions] RotomArena BSS Reg M-B",
+    "|rule|Species Clause: Limit one of each Pokémon",
+    "|rule|Item Clause: Limit 1 of each item",
+    "|clearpoke",
+    "|poke|p1|Gyarados, L50, M|",
+    "|poke|p1|Tyranitar, L50, F|",
+    "|poke|p1|Excadrill, L50, M|",
+    "|poke|p1|Rotom-Wash, L50|",
+    "|poke|p1|Clefable, L50, M|",
+    "|poke|p1|Garchomp, L50, F|",
+    "|poke|p2|Gyarados, L50, M|",
+    "|poke|p2|Tyranitar, L50, F|",
+    "|poke|p2|Excadrill, L50, M|",
+    "|poke|p2|Rotom-Wash, L50|",
+    "|poke|p2|Clefable, L50, F|",
+    "|poke|p2|Garchomp, L50, M|",
+    "|teampreview|3",
+    "|",
+    "|teamsize|p1|3",
+    "|teamsize|p2|3",
+    "|start",
+    "|switch|p1a: Gyarados|Gyarados, L50, M|172/172",
+    "|switch|p2a: Rotom|Rotom-Wash, L50|100/100",
+    "|-ability|p1a: Gyarados|Intimidate|boost",
+    "|-unboost|p2a: Rotom|atk|1",
+    "|turn|1",
+    "|",
+    "|detailschange|p1a: Gyarados|Gyarados-Mega, L50, M",
+    "|-mega|p1a: Gyarados|Gyarados|Gyaradosite",
+    "|-ability|p1a: Gyarados|Mold Breaker",
+    "|move|p1a: Gyarados|Earthquake|p2a: Rotom",
+    "|-supereffective|p2a: Rotom|1",
+    "|-damage|p2a: Rotom|22/100",
+    "|move|p2a: Rotom|Volt Switch|p1a: Gyarados",
+    "|-supereffective|p1a: Gyarados|1",
+    "|-damage|p1a: Gyarados|74/172",
+    "|",
+    "|switch|p2a: Gyarados|Gyarados, L50, M|100/100|[from] Volt Switch",
+    "|-ability|p2a: Gyarados|Intimidate|boost",
+    "|-unboost|p1a: Gyarados|atk|1",
+    "|",
+    "|upkeep",
+    "|turn|2",
+    "|",
+    "|detailschange|p2a: Gyarados|Gyarados-Mega, L50, M",
+    "|-mega|p2a: Gyarados|Gyarados|Gyaradosite",
+    "|-ability|p2a: Gyarados|Mold Breaker",
+    "|move|p1a: Gyarados|Crunch|p2a: Gyarados",
+    "|-resisted|p2a: Gyarados|1",
+    "|-damage|p2a: Gyarados|84/100",
+    "|move|p2a: Gyarados|Earthquake|p1a: Gyarados",
+    "|-damage|p1a: Gyarados|12/172",
+    "|",
+    "|upkeep",
+    "|turn|3",
+    "|",
+    "|switch|p1a: Tyranitar|Tyranitar, L50, F|207/207",
+    "|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1a: Tyranitar",
+    "|move|p2a: Gyarados|Waterfall|p1a: Tyranitar",
+    "|-supereffective|p1a: Tyranitar|1",
+    "|-damage|p1a: Tyranitar|55/207",
+    "|",
+    "|-weather|Sandstorm|[upkeep]",
+    "|-damage|p2a: Gyarados|79/100|[from] Sandstorm",
+    "|upkeep",
+    "|turn|4",
+    "|",
+    "|move|p2a: Gyarados|Waterfall|p1a: Tyranitar",
+    "|-supereffective|p1a: Tyranitar|1",
+    "|-damage|p1a: Tyranitar|0 fnt",
+    "|faint|p1a: Tyranitar",
+    "|",
+    "|-weather|Sandstorm|[upkeep]",
+    "|-damage|p2a: Gyarados|73/100|[from] Sandstorm",
+    "|upkeep",
+    "|",
+    "|switch|p1a: Excadrill|Excadrill, L50, M|187/187",
+    "|turn|5",
+    "|",
+    "|move|p1a: Excadrill|Earthquake|p2a: Gyarados",
+    "|-damage|p2a: Gyarados|9/100",
+    "|-damage|p1a: Excadrill|169/187|[from] item: Life Orb",
+    "|move|p2a: Gyarados|Waterfall|p1a: Excadrill",
+    "|-supereffective|p1a: Excadrill|1",
+    "|-damage|p1a: Excadrill|0 fnt",
+    "|faint|p1a: Excadrill",
+    "|",
+    "|-weather|Sandstorm|[upkeep]",
+    "|-damage|p2a: Gyarados|3/100|[from] Sandstorm",
+    "|upkeep",
+    "|",
+    "|switch|p1a: Gyarados|Gyarados-Mega, L50, M|12/172",
+    "|-ability|p1a: Gyarados|Mold Breaker",
+    "|turn|6",
+    "|",
+    "|move|p2a: Gyarados|Waterfall|p1a: Gyarados",
+    "|-resisted|p1a: Gyarados|1",
+    "|-damage|p1a: Gyarados|0 fnt",
+    "|faint|p1a: Gyarados",
+    "|",
+    "|win|PokéChamp"
+  ],
+  "reasoning_traces": 8,
+  "decisions": [
+    {
+      "turn": 0,
+      "role": "p2",
+      "action": {
+        "kind": "bring",
+        "target": "rotomwash,garchomp,gyarados",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "",
+      "note": "",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 0,
+      "role": "p1",
+      "action": {
+        "kind": "bring",
+        "target": "gyarados,tyranitar,excadrill",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Sand team core with Mega Gyarados lead. Intimidate on switch-in weakens physical attackers. Tyranitar sets sand for Excadrill's Sand Rush. Covers each other's weaknesses well. If bot leads Gyarados, Intimidates cancel. If bot leads Tyranitar, I still have Excadrill for sand control.",
+      "note": "",
+      "tokens": 3710,
+      "latency_ms": 5221,
+      "cost_usd": 0.0021016,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2000,
+      "completion_tokens": 1710,
+      "reasoning_tokens": 1614,
+      "finish_reason": "stop",
+      "upstream": "CoreWeave",
+      "served_model": "minimax/minimax-m3",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "CoreWeave",
+          "served_model": "minimax/minimax-m3",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2000,
+          "completion_tokens": 1710,
+          "reasoning_tokens": 1614,
+          "cost_usd": 0.0021016
+        }
+      ]
+    },
+    {
+      "turn": 1,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "voltswitch",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "",
+      "note": "",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 1,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "earthquake",
+        "tera": false,
+        "mega": true
+      },
+      "source": "model",
+      "thought": "Lead Gyarados vs Rotom-Wash. Intimidate already dropped its Atk. Rotom-Wash has Levitate so EQ is normally blocked, but Mega Gyarados gets Mold Breaker which ignores Levitate. EQ hits Rotom-Wash super effective (Ground vs Electric) for massive damage. I'm faster (146 > 106) so I move first. If bot switches to Gyarados (immune to Ground), I adapt with Crunch/Waterfall next turn. If bot stays, EQ likely KOs or severely damages.",
+      "note": "",
+      "tokens": 8004,
+      "latency_ms": 11917,
+      "cost_usd": 0.00555028,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2828,
+      "completion_tokens": 5176,
+      "reasoning_tokens": 5045,
+      "finish_reason": "stop",
+      "upstream": "CoreWeave",
+      "served_model": "minimax/minimax-m3",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "CoreWeave",
+          "served_model": "minimax/minimax-m3",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2828,
+          "completion_tokens": 5176,
+          "reasoning_tokens": 5045,
+          "cost_usd": 0.00555028
+        }
+      ]
+    },
+    {
+      "turn": 1,
+      "role": "p2",
+      "action": {
+        "kind": "switch",
+        "target": "Gyarados",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "",
+      "note": "",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 2,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "earthquake",
+        "tera": false,
+        "mega": true
+      },
+      "source": "model",
+      "thought": "",
+      "note": "",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 2,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "crunch",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Bot's Gyarados has Intimidate (defensive pivot). I'm at 43% HP with -1 Atk. Both my switches (Tyranitar, Excadrill) are 4x weak to Waterfall, so switching is risky. Crunch is my best neutral STAB move with 20% Def-lowering chance. If bot is defensive, trade favors me. If bot switches, I damage whoever comes in.",
+      "note": "",
+      "tokens": 9939,
+      "latency_ms": 20596,
+      "cost_usd": 0.00727794,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3006,
+      "completion_tokens": 6933,
+      "reasoning_tokens": 6826,
+      "finish_reason": "stop",
+      "upstream": "CoreWeave",
+      "served_model": "minimax/minimax-m3",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "CoreWeave",
+          "served_model": "minimax/minimax-m3",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 3006,
+          "completion_tokens": 6933,
+          "reasoning_tokens": 6826,
+          "cost_usd": 0.00727794
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "waterfall",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "",
+      "note": "",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 3,
+      "role": "p1",
+      "action": {
+        "kind": "switch",
+        "target": "Tyranitar",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "At 7% HP, staying is suicide. EQ/Crunch won't KO opponent's Gyarados at 84%. Switching to Tyranitar: bulkier than Excadrill, sets sand for Excadrill later, threatens with Crunch (2x on Gyarados). Opponent likely uses Waterfall (4x on Tyranitar) but Tyranitar's 207 HP and solid Def should survive. If opponent switches to Rotom-Wash (22%), I get free Stealth Rock.",
+      "note": "",
+      "tokens": 6820,
+      "latency_ms": 10998,
+      "cost_usd": 0.00389594,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3190,
+      "completion_tokens": 3630,
+      "reasoning_tokens": 3508,
+      "finish_reason": "stop",
+      "upstream": "CoreWeave",
+      "served_model": "minimax/minimax-m3",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "CoreWeave",
+          "served_model": "minimax/minimax-m3",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 3190,
+          "completion_tokens": 3630,
+          "reasoning_tokens": 3508,
+          "cost_usd": 0.00389594
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "waterfall",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "",
+      "note": "",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 4,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "stoneedge",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Tyranitar at 55 HP vs Mega Gyarados at 79%. Stone Edge is 4x SE on Gyarados (Rock/Dark) - should OHKO. 80% accuracy is acceptable risk. If I Stealth Rock, opponent likely Waterfalls me for the KO (2x SE, STAB, ~92% damage). Better to go for the OHKO. If it hits, I can pivot to Excadrill to clean up Rotom-Wash.",
+      "note": "",
+      "tokens": 16752,
+      "latency_ms": 22671,
+      "cost_usd": 0.01036536,
+      "probabilities": null,
+      "attempts": 2,
+      "prompt_tokens": 6600,
+      "completion_tokens": 10152,
+      "reasoning_tokens": 10034,
+      "finish_reason": "stop",
+      "upstream": "CoreWeave",
+      "served_model": "minimax/minimax-m3",
+      "attempt_records": [
+        {
+          "finish_reason": "length",
+          "upstream": "CoreWeave",
+          "served_model": "minimax/minimax-m3",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": "answer cut off at the 8192-token budget (missing <decision>...</decision> block)",
+          "prompt_tokens": 3263,
+          "completion_tokens": 8192,
+          "reasoning_tokens": 8192,
+          "cost_usd": 0.00826921
+        },
+        {
+          "finish_reason": "stop",
+          "upstream": "CoreWeave",
+          "served_model": "minimax/minimax-m3",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 3337,
+          "completion_tokens": 1960,
+          "reasoning_tokens": 1842,
+          "cost_usd": 0.00209615
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "role": "p1",
+      "action": {
+        "kind": "switch",
+        "target": "Excadrill",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Tyranitar fainted. Must switch. Gyarados at 7% HP is near death. Excadrill at 100% with Sand Rush doubles speed in sand (308 effective vs Gyarados' 146), outspeeds and threatens EQ for massive damage on opposing Gyarados. Clear switch.",
+      "note": "",
+      "tokens": 3334,
+      "latency_ms": 1266,
+      "cost_usd": 0.00056243,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3109,
+      "completion_tokens": 225,
+      "reasoning_tokens": 142,
+      "finish_reason": "stop",
+      "upstream": "CoreWeave",
+      "served_model": "minimax/minimax-m3",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "CoreWeave",
+          "served_model": "minimax/minimax-m3",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 3109,
+          "completion_tokens": 225,
+          "reasoning_tokens": 142,
+          "cost_usd": 0.00056243
+        }
+      ]
+    },
+    {
+      "turn": 5,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "waterfall",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "",
+      "note": "",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 5,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "earthquake",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Excadrill outspeeds opposing Mega Gyarados (308 vs 146) in sand. Earthquake is 2x SE on Water/Dark Mega Gyarados, with STAB and Life Orb = effectively ~390 BP. Should OHKO Gyarados at 73% HP. If opponent switches, EQ still hits for neutral STAB. Opposing Gyarados's best counter (Ice Fang) is only 2x SE on Excadrill, manageable. Clear play.",
+      "note": "",
+      "tokens": 5003,
+      "latency_ms": 6441,
+      "cost_usd": 0.00202962,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3294,
+      "completion_tokens": 1709,
+      "reasoning_tokens": 1593,
+      "finish_reason": "stop",
+      "upstream": "CoreWeave",
+      "served_model": "minimax/minimax-m3",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "CoreWeave",
+          "served_model": "minimax/minimax-m3",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 3294,
+          "completion_tokens": 1709,
+          "reasoning_tokens": 1593,
+          "cost_usd": 0.00202962
+        }
+      ]
+    },
+    {
+      "turn": 5,
+      "role": "p1",
+      "action": {
+        "kind": "switch",
+        "target": "Gyarados",
+        "tera": false,
+        "mega": false
+      },
+      "source": "forced",
+      "thought": "",
+      "note": "Only one legal action: played without asking.",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 6,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "waterfall",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "",
+      "note": "",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 6,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "earthquake",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "My Gyarados at 7% is my last Pokémon. Opposing Gyarados at 3% will faint to sandstorm regardless. Earthquake (100 BP STAB, neutral) is the only move that guarantees a KO on opposing Gyarados this turn. Waterfall/Crunch are 0.75x effective and likely won't KO at 3% HP. If opposing Gyarados is faster, Waterfall KOs me and I lose anyway. If slower or they switch, Earthquake removes their Gyarados. Best play to secure the KO.",
+      "note": "",
+      "tokens": 6161,
+      "latency_ms": 7372,
+      "cost_usd": 0.00305589,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3411,
+      "completion_tokens": 2750,
+      "reasoning_tokens": 2617,
+      "finish_reason": "stop",
+      "upstream": "CoreWeave",
+      "served_model": "minimax/minimax-m3",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "CoreWeave",
+          "served_model": "minimax/minimax-m3",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 3411,
+          "completion_tokens": 2750,
+          "reasoning_tokens": 2617,
+          "cost_usd": 0.00305589
+        }
+      ]
+    }
+  ]
+}

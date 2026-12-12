@@ -1,0 +1,943 @@
+{
+  "id": "match_20261211_202934_Drex v1_5_vs_Nemotron 3_5 Super_g2",
+  "game": "pokemon",
+  "format": "gen9championsrotomarenabssregmb",
+  "version": "c6",
+  "date": "20261211",
+  "status": "rated",
+  "rules_hash": "c1f106c7e473a197fe5a20d99fb689ae1c05ed17d3327b3d9e1faed79f741406",
+  "tags": [],
+  "match_kind": "own_team",
+  "players": [
+    {
+      "config_id": "drex_v1_5",
+      "display_name": "Drex v1.5",
+      "agent_type": "decision",
+      "provider": "local",
+      "model": "drex-v1.5",
+      "quantization": "Q8_0",
+      "username": "Drex v1.5",
+      "role": "p1",
+      "team": "Drex v1.5's team",
+      "draft_owner": "drex_v1_5",
+      "draft_index": 3,
+      "team_hash": "ba9e6a49e297da2c4bf1cb459d7a886781435f64b4ca1d2571717501bf14a1db",
+      "model_key": "nace-ai/drex-v1.5",
+      "autopilot_rate": 0.0,
+      "replay_name": "Drex v1.5"
+    },
+    {
+      "config_id": "nemotron_3_5_super_vl",
+      "display_name": "Nemotron 3.5 Super VL",
+      "agent_type": "direct_llm",
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "quantization": null,
+      "username": "Nemotron 3.5 Super",
+      "role": "p2",
+      "team": "Nemotron 3.5 Super VL's team",
+      "draft_owner": "nemotron_3_5_super_vl",
+      "draft_index": 1,
+      "team_hash": "3aacb3abd5cb997f18517b487396c70cc415f983d05127eb4c5241f14e2423b0",
+      "thinking_sent": {
+        "reasoning": {
+          "max_tokens": 4096
+        }
+      },
+      "temperature_sent": 0.2,
+      "model_key": "nvidia/nemotron-3.5-super-vl",
+      "autopilot_rate": 0.0,
+      "replay_name": "Nemotron 3.5 Super VL"
+    }
+  ],
+  "winner_role": "p2",
+  "turns": 7,
+  "duration_seconds": 181.98,
+  "void_reason": null,
+  "seed": "sodium,95e45ed9dfa7097a456ff8c653f40cf0",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,95e45ed9dfa7097a456ff8c653f40cf0\"}",
+    ">player p1 {\"name\":\"Drex v1.5\",\"team\":\"Garchomp||LifeOrb|RoughSkin|Earthquake,StealthRock,DragonPulse,DragonTail|Serious|32,32,,,2,||||50|]Hydreigon||Leftovers|Levitate|StealthRock,Earthquake,DragonTail,Uturn|Naive|32,,,32,2,||||50|]Rotom|RotomWash|FocusSash|Levitate|VoltSwitch,HydroPump,DarkPulse,WillOWisp|Timid|32,,,32,2,|N|||50|]Dragonite||ChoiceScarf|Multiscale|Earthquake,DragonTail,DragonPulse,Roost|Modest|32,,,32,2,||||50|]Absol||Absolite|Justified|WillOWisp,KnockOff,DarkPulse,Protect|Timid|,32,,,2,32||||50|]Barbaracle||HardStone|ToughClaws|Earthquake,StealthRock,StoneEdge,FocusBlast|Jolly|,32,,,2,32||||50|\"}",
+    ">player p2 {\"name\":\"Nemotron 3.5 Super\",\"team\":\"Kangaskhan||Kangaskhanite|EarlyBird|FakeOut,DoubleEdge,SuckerPunch,Earthquake|Jolly|2,32,,,,32|F|||50|]Incineroar||ChopleBerry|Intimidate|FakeOut,FlareBlitz,PartingShot,WillOWisp|Impish|32,,32,,2,||||50|]Gholdengo||FocusSash|GoodasGold|NastyPlot,ShadowBall,FlashCannon,Thunderbolt|Timid|2,,,32,,32|N|||50|]Toxapex||Leftovers|Regenerator|Toxic,Recover,Haze,BanefulBunker|Bold|32,,32,,2,||||50|]Dragapult||LifeOrb|Infiltrator|DragonDarts,ShadowBall,Thunderbolt,Flamethrower|Timid|2,,,32,,32||||50|]Rotom|RotomWash|SitrusBerry|Levitate|VoltSwitch,HydroPump,Thunderbolt,WillOWisp|Bold|32,,32,,2,|N|||50|\"}",
+    ">p1 team 1, 2, 4",
+    ">p2 team 5, 1, 2",
+    ">p1 move dragonpulse",
+    ">p2 move dragondarts",
+    ">p1 switch 2",
+    ">p2 move dragondarts",
+    ">p2 switch 2",
+    ">p1 switch 3",
+    ">p2 move fakeout mega",
+    ">p1 move earthquake",
+    ">p2 move doubleedge",
+    ">p1 move earthquake",
+    ">p2 move doubleedge",
+    ">p1 switch 2",
+    ">p1 move dragontail",
+    ">p2 move doubleedge",
+    ">p1 switch 3",
+    ">p1 move dragontail",
+    ">p2 move doubleedge"
+  ],
+  "log": [
+    "|init|battle",
+    "|gametype|singles",
+    "|player|p1|Drex v1.5||",
+    "|player|p2|Nemotron 3.5 Super VL||",
+    "|gen|9",
+    "|tier|[Gen 9 Champions] RotomArena BSS Reg M-B",
+    "|rule|Species Clause: Limit one of each Pokémon",
+    "|rule|Item Clause: Limit 1 of each item",
+    "|clearpoke",
+    "|poke|p1|Garchomp, L50, M|",
+    "|poke|p1|Hydreigon, L50, F|",
+    "|poke|p1|Rotom-Wash, L50|",
+    "|poke|p1|Dragonite, L50, F|",
+    "|poke|p1|Absol, L50, M|",
+    "|poke|p1|Barbaracle, L50, M|",
+    "|poke|p2|Kangaskhan, L50, F|",
+    "|poke|p2|Incineroar, L50, F|",
+    "|poke|p2|Gholdengo, L50|",
+    "|poke|p2|Toxapex, L50, M|",
+    "|poke|p2|Dragapult, L50, F|",
+    "|poke|p2|Rotom-Wash, L50|",
+    "|teampreview|3",
+    "|",
+    "|teamsize|p1|3",
+    "|teamsize|p2|3",
+    "|start",
+    "|switch|p1a: Garchomp|Garchomp, L50, M|215/215",
+    "|switch|p2a: Dragapult|Dragapult, L50, F|100/100",
+    "|turn|1",
+    "|",
+    "|move|p2a: Dragapult|Dragon Darts|p1a: Garchomp",
+    "|-supereffective|p1a: Garchomp|1",
+    "|-damage|p1a: Garchomp|127/215",
+    "|-anim|p2a: Dragapult|Dragon Darts|p1a: Garchomp",
+    "|-supereffective|p1a: Garchomp|1",
+    "|-damage|p1a: Garchomp|41/215",
+    "|-damage|p2a: Dragapult|90/100|[from] item: Life Orb",
+    "|move|p1a: Garchomp|Dragon Pulse|p2a: Dragapult",
+    "|-supereffective|p2a: Dragapult|1",
+    "|-damage|p2a: Dragapult|1/100",
+    "|-damage|p1a: Garchomp|20/215|[from] item: Life Orb",
+    "|",
+    "|upkeep",
+    "|turn|2",
+    "|",
+    "|switch|p1a: Hydreigon|Hydreigon, L50, F|199/199",
+    "|move|p2a: Dragapult|Dragon Darts|p1a: Hydreigon",
+    "|-supereffective|p1a: Hydreigon|1",
+    "|-damage|p1a: Hydreigon|103/199",
+    "|-anim|p2a: Dragapult|Dragon Darts|p1a: Hydreigon",
+    "|-supereffective|p1a: Hydreigon|1",
+    "|-damage|p1a: Hydreigon|2/199",
+    "|-damage|p2a: Dragapult|0 fnt|[from] item: Life Orb",
+    "|faint|p2a: Dragapult",
+    "|",
+    "|-heal|p1a: Hydreigon|14/199|[from] item: Leftovers",
+    "|upkeep",
+    "|",
+    "|switch|p2a: Kangaskhan|Kangaskhan, L50, F|100/100",
+    "|turn|3",
+    "|",
+    "|switch|p1a: Dragonite|Dragonite, L50, F|198/198",
+    "|detailschange|p2a: Kangaskhan|Kangaskhan-Mega, L50, F",
+    "|-mega|p2a: Kangaskhan|Kangaskhan|Kangaskhanite",
+    "|move|p2a: Kangaskhan|Fake Out|p1a: Dragonite",
+    "|-damage|p1a: Dragonite|177/198",
+    "|-damage|p1a: Dragonite|168/198",
+    "|-hitcount|p1a: Dragonite|2",
+    "|",
+    "|upkeep",
+    "|turn|4",
+    "|",
+    "|move|p2a: Kangaskhan|Double-Edge|p1a: Dragonite",
+    "|-damage|p1a: Dragonite|59/198",
+    "|-damage|p1a: Dragonite|28/198",
+    "|-hitcount|p1a: Dragonite|2",
+    "|-damage|p2a: Kangaskhan|74/100|[from] Recoil",
+    "|move|p1a: Dragonite|Earthquake|p2a: Kangaskhan",
+    "|-damage|p2a: Kangaskhan|50/100g",
+    "|",
+    "|upkeep",
+    "|turn|5",
+    "|",
+    "|move|p2a: Kangaskhan|Double-Edge|p1a: Dragonite",
+    "|-damage|p1a: Dragonite|0 fnt",
+    "|faint|p1a: Dragonite",
+    "|-damage|p2a: Kangaskhan|45/100|[from] Recoil",
+    "|",
+    "|upkeep",
+    "|",
+    "|switch|p1a: Garchomp|Garchomp, L50, M|20/215",
+    "|turn|6",
+    "|",
+    "|move|p2a: Kangaskhan|Double-Edge|p1a: Garchomp",
+    "|-damage|p1a: Garchomp|0 fnt",
+    "|-damage|p2a: Kangaskhan|33/100|[from] ability: Rough Skin|[of] p1a: Garchomp",
+    "|faint|p1a: Garchomp",
+    "|-damage|p2a: Kangaskhan|29/100|[from] Recoil",
+    "|",
+    "|upkeep",
+    "|",
+    "|switch|p1a: Hydreigon|Hydreigon, L50, F|14/199",
+    "|turn|7",
+    "|",
+    "|move|p2a: Kangaskhan|Double-Edge|p1a: Hydreigon",
+    "|-crit|p1a: Hydreigon",
+    "|-damage|p1a: Hydreigon|0 fnt",
+    "|faint|p1a: Hydreigon",
+    "|-damage|p2a: Kangaskhan|26/100|[from] Recoil",
+    "|",
+    "|win|Nemotron 3.5 Super VL"
+  ],
+  "reasoning_traces": 9,
+  "decisions": [
+    {
+      "turn": 0,
+      "role": "p1",
+      "action": {
+        "kind": "bring",
+        "target": "garchomp,hydreigon,dragonite",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Lead: 43% BRING: garchomp, 29% BRING: hydreigon, 8% BRING: rotomwash\nPick 2: 32% BRING: hydreigon, 29% BRING: dragonite, 22% BRING: rotomwash\nPick 3: 40% BRING: dragonite, 31% BRING: rotomwash, 19% BRING: absol",
+      "note": "",
+      "tokens": 5383,
+      "latency_ms": 4929,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 5383,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "drex-v1.5",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "",
+          "served_model": "drex-v1.5",
+          "problem": null,
+          "prompt_tokens": 1809,
+          "cost_usd": 0.0
+        },
+        {
+          "finish_reason": "decision",
+          "upstream": "",
+          "served_model": "drex-v1.5",
+          "problem": null,
+          "prompt_tokens": 1792,
+          "cost_usd": 0.0
+        },
+        {
+          "finish_reason": "decision",
+          "upstream": "",
+          "served_model": "drex-v1.5",
+          "problem": null,
+          "prompt_tokens": 1782,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 0,
+      "role": "p2",
+      "action": {
+        "kind": "bring",
+        "target": "dragapult,kangaskhan,incineroar",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Lead Dragapult: fastest, answers Garchomp/Hydreigon/Dragonite and cleans late. Back with Kangaskhan (Fake Out/speed/mega breaker) and Incineroar (Intimidate/burn/Parting Shot pivot) for Absol/Barbaracle/physical attackers. Avoid Toxapex/Gholdengo/Rotom-W leads.",
+      "note": "",
+      "tokens": 6351,
+      "latency_ms": 31231,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2147,
+      "completion_tokens": 4204,
+      "reasoning_tokens": 4095,
+      "finish_reason": "stop",
+      "upstream": "Nvidia",
+      "served_model": "nvidia/nemotron-3.5-super-vl:free",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "Nvidia",
+          "served_model": "nvidia/nemotron-3.5-super-vl:free",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2147,
+          "completion_tokens": 4204,
+          "reasoning_tokens": 4095,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 1,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "dragonpulse",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "43% MOVE: dragonpulse, 29% MOVE: dragontail, 19% MOVE: stealthrock",
+      "note": "",
+      "tokens": 1879,
+      "latency_ms": 677,
+      "cost_usd": 0.0,
+      "probabilities": {
+        "MOVE: earthquake": 0.0463,
+        "MOVE: stealthrock": 0.1915,
+        "MOVE: dragonpulse": 0.427,
+        "MOVE: dragontail": 0.286,
+        "SWITCH: hydreigon": 0.0255,
+        "SWITCH: dragonite": 0.0237
+      },
+      "attempts": 1,
+      "prompt_tokens": 1879,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "drex-v1.5",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "",
+          "served_model": "drex-v1.5",
+          "problem": null,
+          "prompt_tokens": 1879,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 1,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "dragondarts",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Lead Dragapult (213 Spe) outspeeds Garchomp (109-169). Dragondarts is STAB, super effective, hits twice; use it to pressure/KO before Garchomp moves. Watch Rough Skin contact damage and possible Focus Sash/Yache. Back: Kangaskhan (Mega breaker/Fake Out), Incineroar (Intimidate pivot). Opp still has 2 of: Hydreigon, Rotom-W, Dragonite, Absol, Barbaracle.",
+      "note": "",
+      "tokens": 3020,
+      "latency_ms": 6297,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2291,
+      "completion_tokens": 729,
+      "reasoning_tokens": 597,
+      "finish_reason": "stop",
+      "upstream": "Nvidia",
+      "served_model": "nvidia/nemotron-3.5-super-vl:free",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "Nvidia",
+          "served_model": "nvidia/nemotron-3.5-super-vl:free",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2291,
+          "completion_tokens": 729,
+          "reasoning_tokens": 597,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "role": "p1",
+      "action": {
+        "kind": "switch",
+        "target": "Hydreigon",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "32% SWITCH: hydreigon, 27% SWITCH: dragonite, 20% MOVE: dragontail",
+      "note": "",
+      "tokens": 2043,
+      "latency_ms": 720,
+      "cost_usd": 0.0,
+      "probabilities": {
+        "MOVE: earthquake": 0.0257,
+        "MOVE: stealthrock": 0.042,
+        "MOVE: dragonpulse": 0.1338,
+        "MOVE: dragontail": 0.2046,
+        "SWITCH: hydreigon": 0.3232,
+        "SWITCH: dragonite": 0.2707
+      },
+      "attempts": 1,
+      "prompt_tokens": 2043,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "drex-v1.5",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "",
+          "served_model": "drex-v1.5",
+          "problem": null,
+          "prompt_tokens": 2043,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "dragondarts",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Dragapult at 1 HP; any attack triggers Life Orb recoil and faints it. Garchomp at 9% with Life Orb, only Dragon Pulse revealed. Use Dragon Darts to KO now before it moves. Next: bring Kangaskhan or Incineroar to handle remaining foes (Hydreigon, Rotom-W, Dragonite, Absol, Barbaracle).",
+      "note": "",
+      "tokens": 5821,
+      "latency_ms": 25509,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2563,
+      "completion_tokens": 3258,
+      "reasoning_tokens": 3154,
+      "finish_reason": "stop",
+      "upstream": "Nvidia",
+      "served_model": "nvidia/nemotron-3.5-super-vl:free",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "Nvidia",
+          "served_model": "nvidia/nemotron-3.5-super-vl:free",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2563,
+          "completion_tokens": 3258,
+          "reasoning_tokens": 3154,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "role": "p2",
+      "action": {
+        "kind": "switch",
+        "target": "Kangaskhan",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Dragapult fainted after weakening Garchomp (9%, Life Orb) and Hydreigon (7%, Leftovers). Hydreigon active. Kangaskhan and Incineroar at full HP. Plan: switch Kangaskhan in, Fake Out to KO Hydreigon, then pressure Garchomp/next switch-in with Double-Edge/Earthquake. Save Incineroar for Absol/Barbaracle or as Intimidate pivot. Opponent's last Pokémon unknown (Rotom-W, Dragonite, Absol, or Barbaracle).",
+      "note": "",
+      "tokens": 6425,
+      "latency_ms": 22381,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2545,
+      "completion_tokens": 3880,
+      "reasoning_tokens": 3739,
+      "finish_reason": "stop",
+      "upstream": "Nvidia",
+      "served_model": "nvidia/nemotron-3.5-super-vl:free",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "Nvidia",
+          "served_model": "nvidia/nemotron-3.5-super-vl:free",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2545,
+          "completion_tokens": 3880,
+          "reasoning_tokens": 3739,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "role": "p1",
+      "action": {
+        "kind": "switch",
+        "target": "Dragonite",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "85% SWITCH: dragonite, 6% MOVE: stealthrock, 5% MOVE: dragontail",
+      "note": "",
+      "tokens": 2207,
+      "latency_ms": 1395,
+      "cost_usd": 0.0,
+      "probabilities": {
+        "MOVE: stealthrock": 0.0598,
+        "MOVE: earthquake": 0.0117,
+        "MOVE: dragontail": 0.0459,
+        "MOVE: uturn": 0.0276,
+        "SWITCH: garchomp": 0.0053,
+        "SWITCH: dragonite": 0.8497
+      },
+      "attempts": 1,
+      "prompt_tokens": 2207,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "drex-v1.5",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "",
+          "served_model": "drex-v1.5",
+          "problem": null,
+          "prompt_tokens": 2207,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "fakeout",
+        "tera": false,
+        "mega": true
+      },
+      "source": "model",
+      "thought": "Mega Kangaskhan Fake Out KO's 7% Hydreigon this turn (only Fake Out chance). Then Parental Bond sweeps last unknown (Rotom/Dragonite/Absol/Barbaracle). Save Incineroar for Absol/Barbaracle or Intimidate pivot. Garchomp at 9% can be EQ'd if it switches in.",
+      "note": "",
+      "tokens": 4830,
+      "latency_ms": 15386,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2973,
+      "completion_tokens": 1857,
+      "reasoning_tokens": 1754,
+      "finish_reason": "stop",
+      "upstream": "Nvidia",
+      "served_model": "nvidia/nemotron-3.5-super-vl:free",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "Nvidia",
+          "served_model": "nvidia/nemotron-3.5-super-vl:free",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2973,
+          "completion_tokens": 1857,
+          "reasoning_tokens": 1754,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "earthquake",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "45% MOVE: earthquake, 26% MOVE: dragonpulse, 15% MOVE: roost",
+      "note": "",
+      "tokens": 2255,
+      "latency_ms": 788,
+      "cost_usd": 0.0,
+      "probabilities": {
+        "MOVE: earthquake": 0.4515,
+        "MOVE: dragontail": 0.1284,
+        "MOVE: dragonpulse": 0.2569,
+        "MOVE: roost": 0.1475,
+        "SWITCH: garchomp": 0.0096,
+        "SWITCH: hydreigon": 0.006
+      },
+      "attempts": 1,
+      "prompt_tokens": 2255,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "drex-v1.5",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "",
+          "served_model": "drex-v1.5",
+          "problem": null,
+          "prompt_tokens": 2255,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "doubleedge",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Kangaskhan-Mega active at full HP, already Mega Evolved. Dragonite active at 84% (Multiscale likely broken from Fake Out). Garchomp (9%) and Hydreigon (7%) nearly dead in back. Kangaskhan outspeeds Dragonite. Fake Out already used this turn; Double-Edge is best guaranteed damage. Sucker Punch risks failing on non-attacking move. Earthquake ineffective vs Flying. Switching gives Dragonite free turn.",
+      "note": "",
+      "tokens": 5275,
+      "latency_ms": 38641,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2914,
+      "completion_tokens": 2361,
+      "reasoning_tokens": 2236,
+      "finish_reason": "stop",
+      "upstream": "Nvidia",
+      "served_model": "nvidia/nemotron-3.5-super-vl:free",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "Nvidia",
+          "served_model": "nvidia/nemotron-3.5-super-vl:free",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2914,
+          "completion_tokens": 2361,
+          "reasoning_tokens": 2236,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 5,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "earthquake",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "97% MOVE: earthquake, 2% SWITCH: garchomp, 2% SWITCH: hydreigon",
+      "note": "",
+      "tokens": 2187,
+      "latency_ms": 1345,
+      "cost_usd": 0.0,
+      "probabilities": {
+        "MOVE: earthquake": 0.968,
+        "SWITCH: garchomp": 0.0161,
+        "SWITCH: hydreigon": 0.0159
+      },
+      "attempts": 1,
+      "prompt_tokens": 2187,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "drex-v1.5",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "",
+          "served_model": "drex-v1.5",
+          "problem": null,
+          "prompt_tokens": 2187,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 5,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "doubleedge",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Kangaskhan-Mega is faster and at 92 HP; Dragonite is 14% and slower, so Double-Edge should KO before its Earthquake. Recoil is safe. Expect Garchomp/Hydreigon to switch in next; keep Incineroar for Absol/Barbaracle or Intimidate pivot.",
+      "note": "",
+      "tokens": 5176,
+      "latency_ms": 17825,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3005,
+      "completion_tokens": 2171,
+      "reasoning_tokens": 2077,
+      "finish_reason": "stop",
+      "upstream": "Nvidia",
+      "served_model": "nvidia/nemotron-3.5-super-vl:free",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "Nvidia",
+          "served_model": "nvidia/nemotron-3.5-super-vl:free",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 3005,
+          "completion_tokens": 2171,
+          "reasoning_tokens": 2077,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 5,
+      "role": "p1",
+      "action": {
+        "kind": "switch",
+        "target": "Garchomp",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "56% SWITCH: garchomp, 44% SWITCH: hydreigon",
+      "note": "",
+      "tokens": 2075,
+      "latency_ms": 802,
+      "cost_usd": 0.0,
+      "probabilities": {
+        "SWITCH: garchomp": 0.5646,
+        "SWITCH: hydreigon": 0.4354
+      },
+      "attempts": 1,
+      "prompt_tokens": 2075,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "drex-v1.5",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "",
+          "served_model": "drex-v1.5",
+          "problem": null,
+          "prompt_tokens": 2075,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 6,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "dragontail",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "40% MOVE: dragontail, 34% MOVE: earthquake, 11% MOVE: dragonpulse",
+      "note": "",
+      "tokens": 2373,
+      "latency_ms": 805,
+      "cost_usd": 0.0,
+      "probabilities": {
+        "MOVE: earthquake": 0.3413,
+        "MOVE: stealthrock": 0.0739,
+        "MOVE: dragonpulse": 0.1146,
+        "MOVE: dragontail": 0.3992,
+        "SWITCH: hydreigon": 0.0709
+      },
+      "attempts": 1,
+      "prompt_tokens": 2373,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "drex-v1.5",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "",
+          "served_model": "drex-v1.5",
+          "problem": null,
+          "prompt_tokens": 2373,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 6,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "doubleedge",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Kangaskhan-Mega (83/182) faces Garchomp (9%, Life Orb, Dragon Pulse). Earthquake is Ground-immune vs Garchomp; Sucker Punch may fail. Double-Edge KO's the 9% foe; recoil/Rough Skin tolerable. Hydreigon (7%, Leftovers) is the only remaining foe (Dragonite fainted; opponent brought only Garchomp/Hydreigon/Dragonite). Fake Out won't repeat unless Kangaskhan switches out and back in. Sweep with Kangaskhan.",
+      "note": "",
+      "tokens": 5573,
+      "latency_ms": 18522,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3058,
+      "completion_tokens": 2515,
+      "reasoning_tokens": 2371,
+      "finish_reason": "stop",
+      "upstream": "Nvidia",
+      "served_model": "nvidia/nemotron-3.5-super-vl:free",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "Nvidia",
+          "served_model": "nvidia/nemotron-3.5-super-vl:free",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 3058,
+          "completion_tokens": 2515,
+          "reasoning_tokens": 2371,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 6,
+      "role": "p1",
+      "action": {
+        "kind": "switch",
+        "target": "Hydreigon",
+        "tera": false,
+        "mega": false
+      },
+      "source": "forced",
+      "thought": "",
+      "note": "Only one legal action: played without asking.",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 7,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "dragontail",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "49% MOVE: dragontail, 31% MOVE: uturn, 15% MOVE: stealthrock",
+      "note": "",
+      "tokens": 2414,
+      "latency_ms": 944,
+      "cost_usd": 0.0,
+      "probabilities": {
+        "MOVE: stealthrock": 0.1521,
+        "MOVE: earthquake": 0.0496,
+        "MOVE: dragontail": 0.4851,
+        "MOVE: uturn": 0.3132
+      },
+      "attempts": 1,
+      "prompt_tokens": 2414,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "drex-v1.5",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "",
+          "served_model": "drex-v1.5",
+          "problem": null,
+          "prompt_tokens": 2414,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 7,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "doubleedge",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Opponent's last Pokémon is Hydreigon at 7% HP (Leftovers, Levitate). Kangaskhan-Mega at 54/182, faster (167 vs max 165), already Mega Evolved. Double-Edge will KO before Hydreigon moves and end the battle; recoil irrelevant if we win. Earthquake is useless (Levitate), Sucker Punch is resisted and can fail.",
+      "note": "",
+      "tokens": 3837,
+      "latency_ms": 5332,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3153,
+      "completion_tokens": 684,
+      "reasoning_tokens": 567,
+      "finish_reason": "stop",
+      "upstream": "Nvidia",
+      "served_model": "nvidia/nemotron-3.5-super-vl:free",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "Nvidia",
+          "served_model": "nvidia/nemotron-3.5-super-vl:free",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 3153,
+          "completion_tokens": 684,
+          "reasoning_tokens": 567,
+          "cost_usd": 0.0
+        }
+      ]
+    }
+  ]
+}
