@@ -20,8 +20,9 @@ def game(model, bot, cost, n, sources=("model",) * 10, rules=None):
 
 
 class State:
-    def __init__(self, matches):
+    def __init__(self, matches, excluded=()):
         self.matches = matches
+        self.excluded = list(excluded)  # (match, status, why), as LadderState
 
     def games(self, a, b, kind=None):
         return sum(1 for m in self.matches if {p.config_id for p in m.players} == {a, b} and (kind is None or m.match_kind == kind))
@@ -69,7 +70,7 @@ def test_a_credit_funded_model_skips_the_cost_test_and_is_outside_the_cap(tmp_pa
     cfg, state = setup(tmp_path, ["claude", "a"], {"claude": 0.40, "a": 0.05}, funded={"claude": "Anthropic"}, cap=3.0)
     run = admit(cfg, state, {}, {"claude": 0.40, "a": 0.05}, log=lambda m: None)
     assert run["admitted"] == ["claude", "a"]
-    assert abs(spend(cfg, state.matches, {}, load_run(cfg)) - 10 * 0.05) < 1e-9  # its $4 of games aren't the cap's
+    assert abs(spend(cfg, state, {}, load_run(cfg)) - 10 * 0.05) < 1e-9  # its $4 of games aren't the cap's
 
 
 def test_a_dnf_models_games_are_published_and_left_out_of_the_fit(tmp_path):

@@ -66,11 +66,15 @@ def held(app_cfg: AppConfig, contestants: List[str], costs: Dict[str, Optional[f
 
 
 def plan_wave(app_cfg: AppConfig, state, contestants: List[str], costs: Dict[str, Optional[float]],
-              admitted: Optional[set] = None, held: frozenset = frozenset()) -> List[PlannedSet]:
+              admitted: Optional[set] = None, held: frozenset = frozenset(),
+              playing: frozenset = frozenset()) -> List[PlannedSet]:
     """The next wave of sets: at most one per model (the control bots play any number at once). `admitted`: the models
     the gate has let past their check run (gate.admit); None lets every model through (tests, s1-c5). `held`: models
     held back (schedule.held): never planned and never anyone's partner, while the games they already played still
-    count toward everyone's totals; lifted, they play exactly their tier's games.
+    count toward everyone's totals; lifted, they play exactly their tier's games. `playing`: the players of sets an
+    earlier wave started that are still going (a batched set): busy, as if planned this wave, so they are never
+    planned or chosen, but a short one is still waited for, never replaced; their games count once played (the
+    control bots, never anyone's partner here, may be among them).
 
     Exact counts: a paid or very expensive model that isn't a bridge plays exactly its tier's games of each kind. It is
     only ever paired while it is short of that kind's count, and its own-team count is kept as its bridge games (one
@@ -84,7 +88,12 @@ def plan_wave(app_cfg: AppConfig, state, contestants: List[str], costs: Dict[str
     bots = [b for b in schedule.bot_mirrors if b in app_cfg.agents]
     bridges = [b for b in (schedule.bridges or []) if b in contestants]
     games = state.games
-    busy: set = set()
+    # Whom a model's games are counted against: every model it has rated games with, not only those still in the run
+    # (13 Dec review: a withdrawn or resting opponent's games dropped out of the counts, so ten c6 models were 34 games
+    # short on paper and would have been planned past their tier's counts); the bots' mirrors are counted apart
+    pairs = getattr(state, "kind_games", None) or getattr(state, "counts", None) or {}  # a LadderState, or _Counts
+    counted = sorted(({x for pair, _ in pairs for x in pair} | set(contestants)) - set(bots))
+    busy: set = set(playing)
     wave: List[PlannedSet] = []
     ladders = state.ladders
     own_r: Dict[str, Rating] = ladders.own_team if ladders else {}
@@ -101,7 +110,7 @@ def plan_wave(app_cfg: AppConfig, state, contestants: List[str], costs: Dict[str
 
     def neighbour_games(y: str) -> int:
         """Own-team games past its bridge games: one game against each bridge is a bridge game, the rest count."""
-        return kind_games(y, "own_team", contestants) - sum(min(games(y, b, "own_team"), 1) for b in bridges if b != y)
+        return kind_games(y, "own_team", counted) - sum(min(games(y, b, "own_team"), 1) for b in bridges if b != y)
 
     def full(y: str, kind: str) -> bool:
         """Whether y has its tier's count of this kind (counts are totals: games as someone's opponent count)."""
@@ -110,7 +119,7 @@ def plan_wave(app_cfg: AppConfig, state, contestants: List[str], costs: Dict[str
             return False
         counts = tier_counts(t, schedule)
         if kind == "mirror":
-            return kind_games(y, "mirror", contestants) >= counts.mirror_model_pairs * 2
+            return kind_games(y, "mirror", counted) >= counts.mirror_model_pairs * 2
         if t == "free" and y not in schedule.slow_models:
             return all(games(y, z, "own_team") >= schedule.free_round_robin_games for z in contestants
                        if z != y and tier(z) == "free" and z not in schedule.slow_models)
@@ -191,7 +200,7 @@ def plan_wave(app_cfg: AppConfig, state, contestants: List[str], costs: Dict[str
                     busy |= {x, y}
                     continue
         # 3. Mirror pairs against models: two games each, one on each side's draft, one pair per opponent
-        if kind_games(x, "mirror", contestants) < counts.mirror_model_pairs * 2:
+        if kind_games(x, "mirror", counted) < counts.mirror_model_pairs * 2:
             y = partner(x, "mirror", ready, lambda y: games(x, y, "mirror") == 0)
             if y:
                 wave.append(PlannedSet(x, y, "mirror", 2, "mirror neighbours"))

@@ -193,24 +193,81 @@ def served_model_change(matches: List[MatchTelemetry], config_id: str, pinned: O
     return None
 
 
-def withdrawals(matches: List[MatchTelemetry], rules: Dict) -> Dict[str, str]:
-    """{config id: why} for the models a frozen version (c6 onward) has withdrawn, from its games and stored rules:
-    DNF (fault rate) past fault_rate_threshold once it has fault_rate_min_decisions decisions, and "incomplete:
-    served model changed" (served_model_change, against its pinned providers in the per-model rules). Their games stay
-    published and rated; they play no more. {} before c6."""
+def judged_games(matches: List[MatchTelemetry], config_id: str, check_run: int, least: int) -> Optional[List[MatchTelemetry]]:
+    """A layered version's fault-rate sample (c7): a model's first games, in date order, through its check run and on
+    until they hold `least` decisions with a choice; None while it has fewer. Judged once on these, never again."""
+    mine = sorted((m for m in matches if any(p.config_id == config_id for p in m.players)), key=lambda m: m.match_id)
+    for n in range(check_run, len(mine) + 1):
+        if fault_rate(mine[:n], config_id)[1] >= least:
+            return mine[:n]
+    return None
+
+
+def served_name_change(matches: List[MatchTelemetry], config_id: str, pinned: Optional[List[str]] = None,
+                       check_run: int = 1, accepted: Optional[List[str]] = None) -> Optional[str]:
+    """A layered version's served-model test (c7), or None: the served model names its responses gave in its first
+    `check_run` games (in date order) are the reference, with the names the maintainer ruled the same model
+    (ladder.served_names); a later game with a name outside them, or a response from an upstream outside its pinned
+    providers (provider_routing), pauses the model. Hosts are recorded, not judged: an unpinned model is routed
+    by OpenRouter to any host of its slug."""
+    mine = sorted((m for m in matches if any(p.config_id == config_id for p in m.players)), key=lambda m: m.match_id)
+    reference = set(accepted or [])
+    for n, m in enumerate(mine):
+        role = next(p.role for p in m.players if p.config_id == config_id)
+        tries = [a for b in player_turns(m, role) for a in b.attempt_metrics]
+        names = {a["served_model"] for a in tries if a.get("served_model")}
+        upstreams = {a.get("upstream") for a in tries if a.get("upstream")}
+        outside = sorted(upstreams - set(pinned)) if pinned else []
+        if outside:
+            return f"{m.match_id}: served by {', '.join(outside)}, outside its pinned providers ({', '.join(pinned)})"
+        if n < check_run:
+            reference |= names
+            continue
+        new = sorted(names - reference)
+        if new and reference:
+            return f"{m.match_id}: served as {', '.join(new)}, not among {', '.join(sorted(reference))}"
+    return None
+
+
+def withdrawals(matches: List[MatchTelemetry], rules: Dict, rulings=None) -> Dict[str, str]:
+    """{config id: why} for the models a frozen version (c6 onward) has stopped, from every game of the version and
+    its stored rules. Their games stay published; the export and the ladder decide which stay rated (gate.unrated_models).
+    c6: DNF (fault rate) past fault_rate_threshold once it has fault_rate_min_decisions decisions, judged after
+    every game, and "incomplete: served model changed" (served_model_change, final). A layered version (c7) judges
+    on its rated games only: the fault rate once, on judged_games; a new served model name or an unpinned upstream
+    "paused" (served_name_change) until the maintainer rules (ladder.served_names: `rulings`, a ServedNamesConfig):
+    the name accepted (it plays on) or a change confirmed ("incomplete: served model changed", unrated from that game
+    on). {} before c6."""
     if not (rules or {}).get("frozen"):
         return {}
+    layered = bool(rules.get("layered"))
+    if layered:
+        matches = [m for m in matches if void_reason(m, 1.0) is None]
     out: Dict[str, str] = {}
     threshold, least = rules.get("fault_rate_threshold"), rules.get("fault_rate_min_decisions") or 0
+    check_run = rules.get("check_run_games") or 1
     models = sorted({p.config_id for m in matches for p in m.players if p.agent_type in ("direct_llm", "decision")})
     for cid in models:
-        faults, asked = fault_rate(matches, cid)
+        judged = judged_games(matches, cid, check_run, least) if layered else matches
+        faults, asked = fault_rate(judged or [], cid)
         if threshold and asked and asked >= least and faults / asked > threshold:
             out[cid] = (f"DNF (fault rate): {faults} of its {asked} decisions ended in a default move after its second "
-                        f"try, over the {threshold:.0%} threshold")
+                        f"try, over the {threshold:.0%} threshold"
+                        + (f" (judged once, on its first {len(judged)} games)" if layered else ""))
             continue
         pinned = (((rules.get("per_model") or {}).get(cid) or {}).get("provider_routing"))
-        changed = served_model_change(matches, cid, pinned, rules.get("check_run_games") or 1)
-        if changed:
-            out[cid] = f"incomplete: served model changed ({changed})"
+        if not layered:
+            changed = served_model_change(matches, cid, pinned, check_run)
+            if changed:
+                out[cid] = f"incomplete: served model changed ({changed})"
+            continue
+        if rulings is not None and cid in rulings.changed:
+            ruling = rulings.changed[cid]
+            out[cid] = (f"incomplete: served model changed (from {ruling.match_id}, the maintainer's ruling of "
+                        f"{ruling.date}: {ruling.evidence})")
+            continue
+        paused = served_name_change(matches, cid, pinned, check_run,
+                                    [r.name for r in rulings.accepted.get(cid, [])] if rulings is not None else None)
+        if paused:
+            out[cid] = f"paused: served model changed? ({paused}), until the maintainer rules"
     return out

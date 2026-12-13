@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 import contextlib
 import hashlib
+import itertools
 import os
 import threading
 import time
@@ -18,7 +19,7 @@ from rotomarena.config import AgentConfig, AppConfig
 from rotomarena.costs import estimated_cost_per_game, is_free
 from rotomarena.matchmaker.runner import MatchRunner
 from rotomarena.rating import Rating, TwoLadders, compute_ratings, two_ladders
-from rotomarena.rulesets import current_rules, rules_hash, same_rules, settings_current, stored_rules
+from rotomarena.rulesets import current_rules, draft_rules_hash, same_rules, settings_current, stored_rules
 from rotomarena.thinking_tag import tagged, thinking_tags
 from rotomarena.results import (Outcome, autopilot_rate, fault_rate, games_between, games_by_kind, load_matches,
                                 rated_outcomes,
@@ -129,7 +130,7 @@ def versions_state(app_cfg: AppConfig, versions: List[str], rate: bool = True,
     for version in versions:
         stored = stored_rules(version, app_cfg.rulesets_dir)
         for m in load_matches(app_cfg.telemetry.output_dir, version):
-            if stored is not None and not same_rules(m.ruleset, stored):
+            if stored is not None and not same_rules(m.ruleset, stored, [p.config_id for p in m.players]):
                 excluded.append((m, "excluded_rules", f"its recorded rules differ from version {version}'s stored rules"))
             elif (stored or {}).get("frozen") and any(t.startswith("relay:") for t in m.tags):
                 # from c6 a game answered by hand through a chat app is an exhibition, never rated
@@ -140,15 +141,20 @@ def versions_state(app_cfg: AppConfig, versions: List[str], rate: bool = True,
             else:
                 matches.append(m)
         if (stored or {}).get("frozen"):  # c6: a DNF or not-run model's games are published, unrated
-            from rotomarena.gate import load_run, unrated_models
+            from rotomarena.gate import load_run, rulings, unrated_models
 
             out = unrated_models(stored, [m for m in matches if m.ruleset.get("version") == version],
-                                 load_run(app_cfg, version))
-            for m in [m for m in matches if m.ruleset.get("version") == version
-                      and any(p.config_id in out for p in m.players)]:
+                                 load_run(app_cfg, version), rulings(app_cfg, version))
+
+            def unrated_by(m) -> Optional[str]:
+                """Why this game is unrated, or None: a model's every game, or (c7) its games from a match on."""
+                for p in m.players:
+                    if p.config_id in out and (out[p.config_id][1] is None or m.match_id >= out[p.config_id][1]):
+                        return out[p.config_id][0]
+                return None
+            for m in [m for m in matches if m.ruleset.get("version") == version and unrated_by(m)]:
                 matches.remove(m)
-                why = next(out[p.config_id] for p in m.players if p.config_id in out)
-                excluded.append((m, "excluded_withdrawn", why))
+                excluded.append((m, "excluded_withdrawn", unrated_by(m)))
     mismatch = sum(1 for _, status, _ in excluded if status == "excluded_rules")
     superseded = sum(1 for _, status, _ in excluded if status == "excluded_settings")
     outcomes = rated_outcomes(matches, app_cfg.ladder.max_autopilot)
@@ -321,7 +327,7 @@ def _drafts_of(agent: AgentConfig, app_cfg: AppConfig) -> List[Tuple[int, Dict]]
         raise ValueError(f"{agent.name} has no team of its own yet: run `rotomarena teams draft {agent.name}`")
     if app_cfg.ruleset.frozen:  # a frozen version plays only drafts made under its stored rules
         stored = stored_rules(app_cfg.ruleset.version, app_cfg.rulesets_dir)
-        if any(d.get("rules_hash") != rules_hash(stored or {}) for d in drafts):
+        if any(d.get("rules_hash") != draft_rules_hash(stored or {}, agent.name) for d in drafts):
             raise ValueError(f"{agent.name}'s drafts were made under other rules than {app_cfg.ruleset.version}'s "
                              f"stored ones: it can't play them")
     every = [record] + list(record.get("more") or [])
@@ -441,7 +447,9 @@ def round_robin_ids(app_cfg: AppConfig, log: Callable[[str], None] = lambda msg:
                 f"no team of its own under {app_cfg.ruleset.version} yet (rotomarena teams draft {k})"))
             ids.remove(k)
         stored = stored_rules(app_cfg.ruleset.version, app_cfg.rulesets_dir) or {}
-        for k, why in withdrawals(load_matches(app_cfg.telemetry.output_dir, app_cfg.ruleset.version), stored).items():
+        from rotomarena.gate import rulings
+        for k, why in withdrawals(load_matches(app_cfg.telemetry.output_dir, app_cfg.ruleset.version), stored,
+                                  rulings(app_cfg)).items():
             if k in ids:
                 log(f"{k} sits out: {why}")
                 ids.remove(k)
@@ -931,12 +939,21 @@ def check_run_cost(app_cfg: AppConfig, state: LadderState, config_id: str) -> Op
 async def two_ladders_run(app_cfg: AppConfig, log: Callable[[str], None] = print) -> None:
     """c6's run (ruleset.schedule): wave after wave of the sets schedule.plan_wave asks for, each wave planned from
     the ratings the last one left, until no model has games left to play. A wave's sets play in two streams, as the
-    round robin's: those with a local model (one GPU), and the rest. A model that becomes unavailable sits out the
-    rest of the run (the same command resumes)."""
-    from rotomarena.gate import admit, billed, credit_funded, load_run, spend
+    round robin's: those with a local model (one GPU), and the rest; a set with a batched player and no local one
+    plays on its own beside them and may outlast its wave (carried): the next wave is planned and played without its
+    two players while its projected cost stays reserved against the cap. A model that becomes unavailable sits out
+    the rest of the run (the same command resumes). A halt stops everything at once, carried sets too."""
+    from rotomarena.gate import admit, billed, budget, credit_funded, load_run, rulings, spend, state_rules
     from rotomarena.schedule import held, plan_wave
 
     resting: set = set()
+    # Sets playing now, by a key of their own: their projected cost, not yet in the spend (carried sets across waves)
+    reserved: Dict[int, float] = {}
+    keys = itertools.count()
+    # 11 Dec: the first gpt-6.1-sol batch (3 requests) took 529 minutes, and the wave waited on it: the two streams
+    # finished wave 1 by 13:45 and everything idled until 18:42. Batched sets now carry over into later waves.
+    carried: Dict[asyncio.Task, Any] = {}  # task: its PlannedSet
+    progress = False  # since the last plan: a game played, a model rested, a carried set started or ended
     funded = credit_funded(app_cfg)
     drafts = load_drafts(app_cfg.drafts_dir, version=app_cfg.ruleset.version, fmt=app_cfg.ruleset.format)
 
@@ -952,65 +969,139 @@ async def two_ladders_run(app_cfg: AppConfig, log: Callable[[str], None] = print
             per_game = sum(games) / len(games) if games else (estimated_cost_per_game(agent, app_cfg) or 0.0)
             total += per_game * s.games
         return total
+
+    async def stream(sets) -> None:
+        nonlocal progress
+        for s in sets:
+            if {s.a, s.b} & resting:
+                continue
+            now = version_state(app_cfg, rate=False)
+            spent = spend(app_cfg, now, drafts, load_run(app_cfg))
+            # checked and reserved with no await between, so sets starting at once can't pass the cap together
+            cost = set_cost(now, s)
+            cap, pause = budget(app_cfg)
+            if pause is not None and pause < cap and spent + sum(reserved.values()) + cost > pause:
+                raise RunHalted(f"paused for a look at ${pause:.2f} (ladder.budget): ${spent:.2f} spent and "
+                                f"${sum(reserved.values()):.2f} playing, and {s.a} vs {s.b} would bring it past; "
+                                f"raise pause_at_usd to continue")
+            if spent + sum(reserved.values()) + cost > cap:
+                raise RunHalted(f"the cap: ${spent:.2f} spent and ${sum(reserved.values()):.2f} playing, and "
+                                f"{s.a} vs {s.b} would bring it past ${cap:.2f}")
+            key = next(keys)
+            reserved[key] = cost
+            done = now.games(s.a, s.b, s.kind)
+            log(f"  {s.why}: {s.a} vs {s.b}, {s.kind}, {s.games} game(s)")
+            try:
+                played = await play_set(s.a, s.b, app_cfg, done, games=done + s.games, match_kind=s.kind)
+                if played:
+                    progress = True
+                else:  # 11 Dec: c5's registry caps clipped c6's sets to nothing, and the same sets were planned again
+                    log(f"  {s.a} vs {s.b}: planned {s.games} game(s), played none")
+            except ModelUnavailable as e:
+                resting.update(e.config_ids)
+                progress = True
+                log(f"  {', '.join(e.config_ids)} sit(s) out the rest of this run: {str(e)[:200]}")
+            except local_servers.ServerStartFailed as e:
+                resting.update(x.name for x in local_servers.local_agents([app_cfg.agents[s.a], app_cfg.agents[s.b]]))
+                progress = True
+                log(f"  a local server didn't start: {str(e)[:200]}")
+            finally:
+                reserved.pop(key, None)
+
+    async def until_one_ends(tasks) -> None:
+        """Waits until one of the tasks ends (pass only tasks still running); raises the first failure among those
+        ended (a carried set's included) and forgets the carried sets that ended, so `carried` holds running ones."""
+        nonlocal progress
+        ended, _ = await asyncio.wait(tasks, return_when=asyncio.FIRST_COMPLETED)
+        for t in ended:
+            if not t.cancelled() and t.exception() is not None:
+                raise t.exception()
+        for t in [t for t in carried if t.done()]:
+            s = carried.pop(t)
+            progress = True
+            log(f"  carried set ended: {s.a} vs {s.b}, {s.kind}")
+
     wave_no = 0
-    while True:
-        state = version_state(app_cfg)
-        run = load_run(app_cfg)
-        roster = app_cfg.ruleset.schedule.roster or []
-        contestants = [k for k in roster if k in round_robin_ids(app_cfg, log) and k not in resting
-                       and k not in run["not_run"]]
-        costs = {k: check_run_cost(app_cfg, state, k) for k in contestants}
-        waiting = held(app_cfg, contestants, costs)
-        run = admit(app_cfg, state, drafts, costs, log, held=waiting)
-        contestants = [k for k in contestants if k not in run["not_run"]]
-        wave = plan_wave(app_cfg, state, contestants, costs, admitted=set(run["admitted"]), held=frozenset(waiting))
-        if not wave:
-            log("two ladders: no model has games left to play"
-                + (f" (held until the hold is lifted: {', '.join(waiting)})" if waiting else ""))
-            return
-        wave_no += 1
-        log(f"{time.strftime('%Y-%m-%d %H:%M')} wave {wave_no}: {len(wave)} sets")
-        # A set with a batched player waits minutes to hours a turn on OpenRouter's Batch API (c5: a game's median
-        # 1.5-3 h): each plays on its own, all at once, beside the two streams instead of holding up the API one. A
-        # wave gives a model at most one set, so these sets share no player. One with a local player stays on the GPU
-        # stream: starting its server would stop the one the GPU stream is using (local_servers.prepare).
-        version = app_cfg.ruleset.version
-        gpu = [s for s in wave if local_servers.local_agents([app_cfg.agents[s.a], app_cfg.agents[s.b]])]
-        batched = [s for s in wave if s not in gpu and any(app_cfg.agents[x].batch.get(version) for x in (s.a, s.b))]
-        api = [s for s in wave if s not in gpu and s not in batched]
-
-        reserved: Dict[int, float] = {}  # sets playing now: their projected cost, not yet in the spend
-
-        async def stream(sets) -> None:
-            for s in sets:
-                if {s.a, s.b} & resting:
+    streams: List[asyncio.Task] = []
+    try:
+        while True:
+            state = version_state(app_cfg)
+            run = load_run(app_cfg)
+            roster = app_cfg.ruleset.schedule.roster or []
+            ids = round_robin_ids(app_cfg, log)  # once a wave: it reads every draft and game
+            playable = [k for k in roster if k in ids]
+            contestants = [k for k in playable if k not in resting and k not in run["not_run"]]
+            costs = {k: check_run_cost(app_cfg, state, k) for k in contestants}
+            waiting = held(app_cfg, contestants, costs)
+            # a model sitting out for now is passed over, not waited for (it is asked again next run)
+            run = admit(app_cfg, state, drafts, costs, log, held=set(waiting) | resting, playable=playable)
+            contestants = [k for k in contestants if k not in run["not_run"]]
+            playing = frozenset(x for s in carried.values() for x in (s.a, s.b))
+            wave = plan_wave(app_cfg, state, contestants, costs, admitted=set(run["admitted"]),
+                             held=frozenset(waiting), playing=playing)
+            progress = False
+            if not wave:
+                if carried:  # their players' games may still decide what comes next
+                    log(f"{time.strftime('%Y-%m-%d %H:%M')} two ladders: waiting for {len(carried)} carried set(s): "
+                        + ", ".join(f"{s.a} vs {s.b}" for s in carried.values()))
+                    await until_one_ends(list(carried))
                     continue
-                now = version_state(app_cfg, rate=False)
-                spent = spend(app_cfg, now.matches, drafts, load_run(app_cfg))
-                # checked and reserved with no await between, so sets starting at once can't pass the cap together
-                cost = set_cost(now, s)
-                if spent + sum(reserved.values()) + cost > app_cfg.ruleset.schedule.cap_usd:
-                    raise RunHalted(f"the cap: ${spent:.2f} spent and ${sum(reserved.values()):.2f} playing, and "
-                                    f"{s.a} vs {s.b} would bring it past ${app_cfg.ruleset.schedule.cap_usd:.2f}")
-                reserved[id(s)] = cost
-                done = now.games(s.a, s.b, s.kind)
-                log(f"  {s.why}: {s.a} vs {s.b}, {s.kind}, {s.games} game(s)")
-                try:
-                    await play_set(s.a, s.b, app_cfg, done, games=done + s.games, match_kind=s.kind)
-                except ModelUnavailable as e:
-                    resting.update(e.config_ids)
-                    log(f"  {', '.join(e.config_ids)} sit(s) out the rest of this run: {str(e)[:200]}")
-                except local_servers.ServerStartFailed as e:
-                    resting.update(x.name for x in local_servers.local_agents([app_cfg.agents[s.a], app_cfg.agents[s.b]]))
-                    log(f"  a local server didn't start: {str(e)[:200]}")
-                finally:
-                    reserved.pop(id(s), None)
-
-        try:
-            async with asyncio.TaskGroup() as group:
-                group.create_task(stream(gpu))
-                group.create_task(stream(api))
-                for s in batched:
-                    group.create_task(stream([s]))
-        except ExceptionGroup as failed:
-            raise failed.exceptions[0] from failed
+                # 12 Dec: c6 ended "no model has games left to play" with nine models stopped at their check runs,
+                # and the driver published it as the run's end. A run ends only when every model is decided.
+                gone = withdrawals(load_matches(app_cfg.telemetry.output_dir, app_cfg.ruleset.version),
+                                   state_rules(app_cfg), rulings(app_cfg))
+                undecided = [k for k in playable if k not in run["admitted"] and k not in run["not_run"]
+                             and k not in waiting]
+                paused = [k for k, why in gone.items() if why.startswith("paused")]
+                from rotomarena.gate import check_run_done
+                capped = [k for k in undecided if check_run_done(app_cfg, state, k)]
+                stuck = [k for k in undecided if k not in capped]
+                if undecided or resting or paused:
+                    raise RunHalted("no game left to plan, but not every model is decided: "
+                                    + "; ".join(part for part in (
+                                        f"waiting on the cap (lift ladder.budget's cap_usd) {', '.join(capped)}"
+                                        if capped else "",
+                                        f"undecided {', '.join(stuck)}" if stuck else "",
+                                        f"sitting out {', '.join(sorted(resting))}" if resting else "",
+                                        f"paused for a ruling (ladder.served_names) {', '.join(paused)}" if paused else "")
+                                        if part))
+                log("two ladders: no model has games left to play"
+                    + (f" (held until the hold is lifted: {', '.join(waiting)})" if waiting else ""))
+                return
+            wave_no += 1
+            log(f"{time.strftime('%Y-%m-%d %H:%M')} wave {wave_no}: {len(wave)} sets"
+                + (f" ({len(carried)} carried set(s) still playing)" if carried else ""))
+            # A set with a batched player waits minutes to hours a turn on OpenRouter's Batch API (c5: a game's median
+            # 1.5-3 h): each plays on its own beside the two streams and may outlast the wave. A wave gives a model at
+            # most one set and never plans a carried set's players, so these sets share no player. One with a local
+            # player stays on the GPU stream: starting its server would stop the one the GPU stream is using
+            # (local_servers.prepare).
+            version = app_cfg.ruleset.version
+            gpu = [s for s in wave if local_servers.local_agents([app_cfg.agents[s.a], app_cfg.agents[s.b]])]
+            batched = [s for s in wave if s not in gpu and any(app_cfg.agents[x].batch.get(version) for x in (s.a, s.b))]
+            api = [s for s in wave if s not in gpu and s not in batched]
+            for s in batched:
+                carried[asyncio.create_task(stream([s]))] = s
+                progress = True
+            streams = [asyncio.create_task(stream(gpu)), asyncio.create_task(stream(api))]
+            while not all(t.done() for t in streams):  # the wave ends with its two streams, not its carried sets
+                # only what still plays: an ended stream handed back to asyncio.wait returns at once, every time
+                await until_one_ends([t for t in streams if not t.done()] + list(carried))
+            for t in streams:
+                if t.exception() is not None:
+                    raise t.exception()
+            if not progress:
+                if carried:
+                    await until_one_ends(list(carried))
+                    continue
+                raise RunHalted(f"wave {wave_no} played no game and changed nothing: the schedule would plan the same "
+                                f"sets again ({', '.join(f'{s.a} vs {s.b}' for s in wave)})")
+    finally:  # a halt (or any failure) stops everything at once, the carried sets too, as the wave's task group did
+        pending = [t for t in streams + list(carried) if not t.done()]
+        for t in pending:
+            t.cancel()
+        if pending:
+            await asyncio.gather(*pending, return_exceptions=True)
+        for t in streams + list(carried):  # a second set that halted too: its failure is the same story, read it
+            if t.done() and not t.cancelled():
+                t.exception()

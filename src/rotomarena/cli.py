@@ -140,7 +140,7 @@ def teams_draft(
 ):
     """Each model builds its own Gen 9 OU team from the format's rules; Showdown's validator referees.
     Saves every attempt to data/drafts/<format>/<config id>.json."""
-    from rotomarena.rulesets import rules_hash, stored_rules
+    from rotomarena.rulesets import draft_rules_hash, stored_rules
     from rotomarena.teams.draft import (
         DraftUnavailable, draft_count, draft_team, drafts_not_attempted, load_drafts, save_draft,
     )
@@ -202,7 +202,7 @@ def teams_draft(
                 continue
             stored = stored_rules(app_cfg.ruleset.version, app_cfg.rulesets_dir)
             for r in records:  # the rules each draft was made under (a frozen version plays no draft made under others)
-                r["rules_hash"] = rules_hash(stored) if stored else None
+                r["rules_hash"] = draft_rules_hash(stored, agent.name) if stored else None
             record = records[0]
             if len(records) > 1:
                 record["more"] = records[1:]  # its other drafts: its games take them in turn
@@ -831,7 +831,7 @@ def ladder_simulate(
     from rotomarena.export.site import model_stats
     from rotomarena.ladder import versions_state
     from rotomarena.schedule import exact_counts, held, projected_plan, simulate, tier_of
-    from rotomarena.teams.draft import load_drafts
+    from rotomarena.teams.draft import draft_count, load_drafts
 
     app_cfg = AppConfig.load(config_file)
     state = versions_state(app_cfg, [costs_from])
@@ -849,6 +849,20 @@ def ladder_simulate(
     for bot in schedule.bot_mirrors:
         if bot not in app_cfg.agents:
             app_cfg.agents[bot] = AgentConfig(name=bot, type="max_damage", role="control")
+    # A model DNF for no legal team under this version (fewer playable drafts than min_legal_drafts) is left out, as
+    # the run and its admission leave it out (round_robin_ids): 12 Dec, simulate planned Ling 3.1 Flash's games while
+    # the run's admission waited for its check run, which never came. A model that hasn't drafted (held) stays.
+    version_drafts = load_drafts(app_cfg.drafts_dir, version=version, fmt=app_cfg.ruleset.format)
+    least = app_cfg.ruleset.min_legal_drafts
+    dnf = {k: draft_count(version_drafts[k]) for k in ids
+           if least and k in version_drafts and draft_count(version_drafts[k]) < least}
+    for k, n in dnf.items():
+        console.print(f"[yellow]{k}: DNF (no legal team): {n} of its {version} drafts are its own legal team, fewer "
+                      f"than {least}; left out[/yellow]")
+    if dnf:
+        ids = [k for k in ids if k not in dnf]
+        schedule = schedule.model_copy(update={"roster": ids})
+        app_cfg.ruleset = app_cfg.ruleset.model_copy(update={"schedule": schedule})
     rated = [m for m in state.matches if m.match_id in {o.match_id for o in state.outcomes}]
     fmt = app_cfg.rulesets[costs_from].format if costs_from in app_cfg.rulesets else app_cfg.ruleset.format
     old_drafts = load_drafts(app_cfg.drafts_dir, version=costs_from, fmt=fmt)
@@ -881,6 +895,8 @@ def ladder_simulate(
                 / len(every)) if every else 0.0
 
     check_games = sum(schedule.bot_mirrors.values())
+    from rotomarena.gate import budget
+    cap_usd, _ = budget(app_cfg)  # a layered version's from ladder.budget (c7), c6's frozen schedule.cap_usd
 
     def run(end: int):
         """One simulation, the check-run models at their low (0) or high (1) cost: (table, spent, waiting, plan,
@@ -891,8 +907,8 @@ def ladder_simulate(
         waiting = [] if lift else held(app_cfg, ids, cost)
         plan = simulate(app_cfg, ids, cost, held=waiting)
         pairs = projected_plan(app_cfg, SimpleNamespace(kind_games={}), ids, cost, held=waiting)
-        spent, left = 0.0, schedule.cap_usd
-        table = Table(title=f"c6 schedule simulated on {costs_from}'s costs (cap ${schedule.cap_usd:.0f}, "
+        spent, left = 0.0, cap_usd
+        table = Table(title=f"{version} schedule simulated on {costs_from}'s costs (cap ${cap_usd:.0f}, "
                             f"${schedule.per_entrant_usd:.0f} per entrant)" + (" — check-run models at their low cost" if cases else ""))
         for col in ("#", "Model", "Tier", "$/game list", "$/game billed", "Bots", "Own", "Mirror", "Games", "Projected",
                     "Running total", "Admitted"):
@@ -930,10 +946,10 @@ def ladder_simulate(
         for k, (low, high) in cases.items():
             console.print(f"{k}: check run decides; at ${low:.2f} a game {tier_of(low, schedule)}, at ${high:.2f} "
                           f"{tier_of(high, schedule)}" + (" (held after its check run)" if k in high_waiting else ""))
-        console.print(f"Spend with the check-run models at their high cost: ${high_spent:.2f} of ${schedule.cap_usd:.2f}")
+        console.print(f"Spend with the check-run models at their high cost: ${high_spent:.2f} of ${cap_usd:.2f}")
     # Wall-clock: a game lasts as long as its slower player's median game on costs_from (a model that didn't play it:
-    # the median API model's); a set with a local model plays on the GPU stream, one game at a time, the rest on the
-    # API stream, which plays a set's games parallel_games at a time. The streams run side by side. A set with a
+    # the median API model's, measured as games were played, several at once); a set's games play parallel_games at
+    # a time on either stream, as play_set does, and a local model's max_parallel_games lowers that on the GPU. The streams run side by side. A set with a
     # model batched under this version plays beside them, at once with the other batched sets (two_ladders_run): a
     # batched model's sets follow one another at its batched game length on costs_from (else every batched game's
     # median), and the longest such chain is the batched sets' time.
@@ -965,17 +981,19 @@ def ladder_simulate(
         per_game = max(((batched_median[x] or batch_game) if x in is_batched else (median[x] or api_median))
                        for x in sides)
         if any(app_cfg.agents[x].provider == "local" for x in sides):  # a batched player's set too: the GPU waits
-            # a set's games play parallel_games at once; the GPU's turns come one at a time, but a batched player's
-            # wait for its batch overlaps across the set's games
-            local_seconds += (math.ceil(n / lanes) if slow else n) * per_game
+            # as play_set: parallel_games at once, fewer for a model that batches badly (max_parallel_games); the
+            # medians were measured that way, so a game's length already holds its share of the GPU
+            gpu_lanes = min([lanes] + [app_cfg.agents[x].max_parallel_games for x in sides
+                                       if app_cfg.agents[x].max_parallel_games])
+            local_seconds += math.ceil(n / max(gpu_lanes, 1)) * per_game
         else:
             api_seconds += math.ceil(n / lanes) * per_game
     batch_seconds = max(chains.values(), default=0.0)
-    console.print(f"Maintainer's spend if every admitted model plays its schedule: ${spent:.2f} of ${schedule.cap_usd:.2f}"
+    console.print(f"Maintainer's spend if every admitted model plays its schedule: ${spent:.2f} of ${cap_usd:.2f}"
                   + (f" (credit-funded, outside it: {', '.join(funded)})" if funded else "") + ". "
                   + (f"Held, not simulated: {', '.join(waiting)}. " if waiting else "")
                   + f"Wall-clock at {costs_from}'s median game lengths: GPU stream about {local_seconds / 3600:.0f} h "
-                  f"(one game at a time), API stream about {api_seconds / 3600:.0f} h ({lanes} games of a set at once)"
+                  f"(a set's games {lanes} at once, fewer for a local model's max_parallel_games), API stream about {api_seconds / 3600:.0f} h ({lanes} games of a set at once)"
                   + (f", batched sets about {batch_seconds / 3600:.0f} h (the longest batched model's sets, one after "
                      f"another: {', '.join(sorted(is_batched))})" if is_batched else "") + "; they run side by side.")
     problems = exact_counts(app_cfg, [k for k in ids if k not in waiting], cost, plan)

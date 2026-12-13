@@ -129,6 +129,20 @@ def _battle_log(runs_dir: Path, match_id: str) -> Dict[str, Any]:
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
 
 
+def served_rulings(app_cfg: AppConfig) -> List[Dict[str, Any]]:
+    """Every served-name ruling of every version (ladder.served_names): the model, the ruling (the same model, or a
+    change from a game on), the name or the game, its date and its evidence."""
+    rows = []
+    for version, rulings in sorted(app_cfg.ladder.served_names.items()):
+        for cid, accepted in sorted(rulings.accepted.items()):
+            rows += [{"version": version, "model": cid, "ruling": "same model", "served_name": r.name,
+                      "date": r.date, "evidence": r.evidence} for r in accepted]
+        for cid, r in sorted(rulings.changed.items()):
+            rows.append({"version": version, "model": cid, "ruling": "changed", "from_match": r.match_id,
+                         "date": r.date, "evidence": r.evidence})
+    return rows
+
+
 def rules_hash(rules: Dict[str, Any]) -> str:
     """A recorded ruleset's id: sha256 of its JSON with sorted keys (the rules themselves are in rulesets.json)."""
     return hashlib.sha256(json.dumps(rules, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()
@@ -582,11 +596,12 @@ def _board_entry(state: LadderState, config_id: str, app_cfg: AppConfig,
     version_rules = stored_rules(state.versions[-1], app_cfg.rulesets_dir) if state.versions else None
     withdrawn = None
     if (version_rules or {}).get("frozen"):  # c6: why it plays no more, if it doesn't
-        from rotomarena.gate import load_run
+        from rotomarena.gate import load_run, rulings
         from rotomarena.teams.draft import draft_count
 
         least = version_rules.get("min_legal_drafts")
-        withdrawn = (withdrawals(state.matches + [m for m, _, _ in state.excluded], version_rules).get(config_id)
+        withdrawn = (withdrawals(state.matches + [m for m, _, _ in state.excluded], version_rules,
+                                 rulings(app_cfg, state.versions[-1])).get(config_id)
                      or load_run(app_cfg, state.versions[-1])["not_run"].get(config_id)
                      or (f"DNF (no legal team): {draft_count(drafts[0])} of its drafts are its own legal team, "
                          f"fewer than {least}" if least and drafts and draft_count(drafts[0]) < least else None))
@@ -989,6 +1004,8 @@ def export_site(app_cfg: AppConfig, out_dir: str | Path) -> Dict[str, int]:
     _write_json(out / "rulesets.json", {rules_hash(m.ruleset): m.ruleset
                                         for m in matches + [m for m, _, _ in excluded] + retracted})
 
+    # A layered version's served-name rulings (c7), one row each, so /methods and an auditor needn't read config.yaml
+    _write_json(out / "served_rulings.json", served_rulings(app_cfg))
     _write_json(out / "models.json", models)
     # Each bench's teams: the drafts of its main board's own-teams versions
     drafts = []

@@ -1,4 +1,5 @@
-"""Runs the round robin and publishes the standings to the site (export, commit site/src/data, push) when it ends.
+"""Runs the round robin and publishes the standings to the site (export, commit site/src/data, push) when it ends
+with every model decided (exit 0; a halt or a pause publishes nothing).
 In between, the site is published only on request: the run monitor's Publish button, or `python -m
 rotomarena.dashboard.driver --publish`. Every push is a site build, and builds are what the host's free tier counts
 (17 Oct: a 45-minute timer had used 75% of Netlify's month by the 17th). Started by the run monitor's Start button
@@ -67,7 +68,10 @@ def main() -> None:
             break
         say("round robin stalled (no decision for ladder.stall_minutes); its stuck games will be replayed")
     say(f"round robin exited with {proc.returncode}")
-    publish(final=True)
+    if proc.returncode == 0:
+        publish(final=True)
+    else:  # a halt, a pause or a stuck run is looked at first (12 Dec: c6's stuck end was published as its end)
+        say("not published: the run stopped before its end (see runs/roundrobin.log); publish on request")
     say("done")
     DRIVER_PID.unlink(missing_ok=True)
 

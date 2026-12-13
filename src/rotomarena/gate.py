@@ -15,7 +15,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 
 from rotomarena.config import AppConfig
 from rotomarena.results import withdrawals
@@ -53,16 +53,41 @@ def billed(matches, config_id: str) -> List[float]:
     return out
 
 
-def spend(app_cfg: AppConfig, matches, drafts: Dict[str, Dict[str, Any]], run: Dict[str, Any]) -> float:
-    """The maintainer's own spend under the version: every game's billed cost and every draft's cost for models not
-    paid by credits, and the probes."""
+def version_games(state) -> list:
+    """Every game loaded for the version, rated or not: a game left unrated (a DNF's, a not-run model's, one under
+    other rules) was still paid for, and a withdrawal is judged on every game (12 Dec review: spend and withdrawals
+    read only the rated ones, so an unrated model's games dropped out of the cap)."""
+    return list(state.matches) + [m for m, _, _ in getattr(state, "excluded", ())]
+
+
+def spend(app_cfg: AppConfig, state, drafts: Dict[str, Dict[str, Any]], run: Dict[str, Any]) -> float:
+    """The maintainer's own spend under the version: every game's billed cost (version_games) and every draft's
+    cost for models not paid by credits, and the probes."""
     from rotomarena.teams.draft import draft_cost
 
     funded = credit_funded(app_cfg)
+    matches = version_games(state)
     games = sum(c for cid in {p.config_id for m in matches for p in m.players} if cid not in funded
                 for c in billed(matches, cid))
     return games + sum(draft_cost(d) for cid, d in drafts.items() if cid not in funded) + \
         sum(p.get("usd", 0.0) for p in run["probes"])
+
+
+def budget(app_cfg: AppConfig) -> Tuple[float, Optional[float]]:
+    """(cap, pause point) of the version played: a layered version's from ladder.budget (run settings, liftable);
+    c6's frozen schedule.cap_usd, with no pause."""
+    rules = app_cfg.ruleset
+    if rules.layered:
+        b = app_cfg.ladder.budget.get(rules.version)
+        if b is None:
+            raise ValueError(f"version {rules.version!r} is layered and has no ladder.budget entry")
+        return b.cap_usd, b.pause_at_usd
+    return rules.schedule.cap_usd, None
+
+
+def rulings(app_cfg: AppConfig, version: Optional[str] = None):
+    """The maintainer's rulings on a layered version's paused models (ladder.served_names), or None."""
+    return app_cfg.ladder.served_names.get(version or app_cfg.ruleset.version)
 
 
 def tier_games(tier: str, app_cfg: AppConfig, slow: bool, free_peers: int = 0, config_id: str = "") -> int:
@@ -88,27 +113,37 @@ def check_run_done(app_cfg: AppConfig, state, config_id: str) -> bool:
 
 
 def admit(app_cfg: AppConfig, state, drafts: Dict[str, Dict[str, Any]], costs: Dict[str, Optional[float]],
-          log=print, held=()) -> Dict[str, Any]:
+          log=print, held=(), playable=None) -> Dict[str, Any]:
     """Decides, in the roster's order, each model whose check run is done: admitted, or Not run (cost). Stops at the
-    first model still in its check run (a later one can't be admitted ahead of it). A held model (schedule.held) is
-    passed over, undecided, until the hold is lifted. Saves and returns the run."""
+    first model still in its check run (a later one can't be admitted ahead of it). A held model (schedule.held, or
+    one sitting out for now) is passed over, undecided, until it can play, and so is one outside `playable`
+    (ladder.round_robin_ids: who can play at all; None: everyone), asked again every wave: 12 Dec, Ling 3.1 Flash
+    (DNF, no legal team) could never play its check run, and admission waited for it, so the nine models after it in
+    the roster stopped at their check runs. A layered version (c7) turns a model away only past the per-entrant
+    ceiling: one that doesn't fit what is left of its liftable cap waits, and admission stops there. Saves and
+    returns the run."""
     from rotomarena.teams.draft import draft_cost
 
     schedule = app_cfg.ruleset.schedule
+    layered = bool(app_cfg.ruleset.layered)
+    cap, _ = budget(app_cfg)
     run = load_run(app_cfg)
     funded = credit_funded(app_cfg)
-    spent = spend(app_cfg, state.matches, drafts, run)
-    gone = withdrawals(state.matches, state_rules(app_cfg))
+    spent = spend(app_cfg, state, drafts, run)
+    gone = withdrawals(version_games(state), state_rules(app_cfg), rulings(app_cfg))
 
     def projected_left(cid: str) -> float:
-        per_game = sum(billed(state.matches, cid)) / max(len(billed(state.matches, cid)), 1)
+        """What an admitted model's games still to play are projected to cost (its billed cost per game so far)."""
+        games = billed(state.matches, cid)
         tier = tier_of(costs.get(cid), schedule) or "paid"
         target = tier_games(tier, app_cfg, cid in schedule.slow_models, config_id=cid)
-        return max(target - len(billed(state.matches, cid)), 0) * per_game
+        return max(target - len(games), 0) * (sum(games) / max(len(games), 1))
 
     for cid in schedule.roster or []:
         if cid in run["admitted"] or cid in run["not_run"] or cid in gone or cid in held:
             continue
+        if playable is not None and cid not in playable:
+            continue  # DNF (no legal team) or no team at all: no check run to wait for
         if not check_run_done(app_cfg, state, cid):
             break  # admission keeps the published order
         if cid in funded:
@@ -118,14 +153,21 @@ def admit(app_cfg: AppConfig, state, drafts: Dict[str, Dict[str, Any]], costs: D
         games = billed(state.matches, cid)
         per_game = sum(games) / len(games) if games else 0.0
         tier = tier_of(costs.get(cid), schedule) or "paid"
-        entry = per_game * tier_games(tier, app_cfg, cid in schedule.slow_models, config_id=cid) + draft_cost(drafts.get(cid) or {})
-        reserved = sum(projected_left(a) for a in run["admitted"] if a not in funded)
-        left = schedule.cap_usd - spent - reserved
-        if entry > schedule.per_entrant_usd or (entry - sum(games)) > left:
+        drafted = draft_cost(drafts.get(cid) or {})
+        entry = per_game * tier_games(tier, app_cfg, cid in schedule.slow_models, config_id=cid) + drafted
+        # the spend already holds its games so far and its drafts; a stopped model's games still to play are none
+        reserved = sum(projected_left(a) for a in run["admitted"] if a not in funded and a not in gone)
+        left = cap - spent - reserved
+        to_come = entry - sum(games) - drafted
+        if entry > schedule.per_entrant_usd or (to_come > left and not layered):
             run["not_run"][cid] = (f"Not run (cost): projected ${entry:.2f} for its {tier} tier's games and drafts, "
                                    f"against the ${schedule.per_entrant_usd:.2f} per-entrant ceiling and ${left:.2f} "
-                                   f"left of the ${schedule.cap_usd:.2f} cap")
+                                   f"left of the ${cap:.2f} cap")
             log(f"{cid}: {run['not_run'][cid]}")
+        elif to_come > left:
+            log(f"{cid} waits: ${to_come:.2f} still to play, ${left:.2f} left of the ${cap:.2f} cap (ladder.budget; "
+                f"admission resumes when it is lifted)")
+            break
         else:
             run["admitted"].append(cid)
             log(f"admitted {cid}: projected ${entry:.2f} ({tier} tier)")
@@ -139,9 +181,15 @@ def state_rules(app_cfg: AppConfig) -> Dict[str, Any]:
     return stored_rules(app_cfg.ruleset.version, app_cfg.rulesets_dir) or {}
 
 
-def unrated_models(rules: Dict[str, Any], matches, run: Dict[str, Any]) -> Dict[str, str]:
-    """{config id: why} for models whose games a frozen version publishes unrated: DNF (fault rate) and Not run
-    (cost). A model withdrawn because its served model changed keeps its games rated."""
-    out = {cid: why for cid, why in withdrawals(matches, rules).items() if why.startswith("DNF")}
-    out.update(run.get("not_run", {}))
+def unrated_models(rules: Dict[str, Any], matches, run: Dict[str, Any], rulings=None) -> Dict[str, Tuple[str, Optional[str]]]:
+    """{config id: (why, from match id or None)} for models whose games a frozen version publishes unrated: DNF
+    (fault rate) and Not run (cost), every game; a layered version's confirmed served-model change, from the game
+    the maintainer named on. A model paused, or (c6) withdrawn because its served model changed, keeps them rated."""
+    out: Dict[str, Tuple[str, Optional[str]]] = {}
+    for cid, why in withdrawals(matches, rules, rulings).items():
+        if why.startswith("DNF"):
+            out[cid] = (why, None)
+        elif rules.get("layered") and rulings is not None and cid in rulings.changed:
+            out[cid] = (why, rulings.changed[cid].match_id)
+    out.update({cid: (why, None) for cid, why in run.get("not_run", {}).items()})
     return out

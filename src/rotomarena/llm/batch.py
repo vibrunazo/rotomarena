@@ -157,6 +157,7 @@ class BatchQueue:
             self.log(f"batch {batch_id}: {len(payload['requests'])} requests for {payload['model']}")
             wait = self.poll_seconds
             failed_polls = 0
+            late_hours = 0
             while True:
                 await asyncio.sleep(wait)
                 try:
@@ -179,6 +180,13 @@ class BatchQueue:
                 if batch.get("status") in TERMINAL:
                     self.log(f"batch {batch_id}: {batch['status']} after {(time.time() - started) / 60:.1f} min")
                     return batch
+                # a late batch is waited for (its answer is as valid as any; OpenRouter's 24 h window bounds it), but
+                # said hourly: 11 Dec's first gpt-6.1-sol batch took 529 minutes with nothing in the log
+                hours = int((time.time() - started) // 3600)
+                if hours > late_hours:
+                    late_hours = hours
+                    self.log(f"batch {batch_id}: still {batch.get('status')} after {hours} h "
+                             f"({len(payload['requests'])} requests for {model})")
                 wait = min(wait * 1.5, 60)  # every minute at most: batches took ~8 min (12 Oct), a turn waits on each
 
     def _resolve(self, model: str, batch: Dict[str, Any], futures: Dict[str, asyncio.Future]) -> None:

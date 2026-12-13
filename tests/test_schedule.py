@@ -230,6 +230,52 @@ def test_the_gate_passes_over_a_held_model_without_deciding_it(tmp_path):
     assert run["admitted"] == ["p1", "p2"] and "x1" not in run["not_run"]
 
 
+def test_admission_passes_over_a_model_that_can_never_play(tmp_path):
+    """12 Dec: Ling 3.1 Flash (DNF, no legal team) could never play its check run, admission waited for it in the
+    roster's order, and the nine models after it stopped at their check runs."""
+    from rotomarena.gate import admit
+
+    models = ["p1", "dnf", "p2"]
+    cfg, state = config(models), Games()
+    cfg.ruleset.schedule.roster = models
+    cfg.rulesets_dir = str(tmp_path)
+    checked(state, "p1", "p2")
+    state.matches = []
+    costs = {"p1": 0.05, "p2": 0.05}
+    run = admit(cfg, state, {}, costs, log=lambda *_: None)
+    assert run["admitted"] == ["p1"]  # without `playable`, the old order: p2 waits behind dnf
+    run = admit(cfg, state, {}, costs, log=lambda *_: None, playable=["p1", "p2"])
+    assert run["admitted"] == ["p1", "p2"] and "dnf" not in run["not_run"]
+
+
+def test_on_the_live_run_every_roster_model_past_its_check_run_is_decided(monkeypatch):
+    """The real roster, drafts and games: admission, as the run calls it, leaves no model that finished its check
+    run undecided (neither admitted nor Not run) unless it is held."""
+    from rotomarena import gate
+    from rotomarena.ladder import check_run_cost, round_robin_ids, version_state
+    from rotomarena.schedule import held
+    from rotomarena.teams.draft import load_drafts
+
+    cfg = AppConfig.load("config.yaml")
+    if not cfg.ruleset.schedule:
+        return
+    state = version_state(cfg, rate=False)
+    if not state.matches:
+        return  # no games of the version on this machine
+    monkeypatch.setattr(gate, "save_run", lambda *a, **kw: None)
+    roster = cfg.ruleset.schedule.roster
+    playable = [k for k in roster if k in round_robin_ids(cfg)]
+    run = gate.load_run(cfg)
+    costs = {k: check_run_cost(cfg, state, k) for k in playable if k not in run["not_run"]}
+    waiting = held(cfg, list(costs), costs)
+    drafts = load_drafts(cfg.drafts_dir, version=cfg.ruleset.version, fmt=cfg.ruleset.format)
+    run = gate.admit(cfg, state, drafts, costs, log=lambda *_: None, held=waiting, playable=playable)
+    gone = gate.withdrawals(state.matches, gate.state_rules(cfg))
+    undecided = [k for k in roster if gate.check_run_done(cfg, state, k) and k not in run["admitted"]
+                 and k not in run["not_run"] and k not in gone and k not in waiting]
+    assert undecided == []
+
+
 def test_sets_with_a_batched_player_play_at_once_beside_the_streams(monkeypatch):
     """two_ladders_run: a set with a batched player doesn't hold up the API stream; such sets run concurrently."""
     import asyncio
@@ -256,7 +302,7 @@ def test_sets_with_a_batched_player_play_at_once_beside_the_streams(monkeypatch)
     monkeypatch.setattr(gate, "billed", lambda *a: [])
     monkeypatch.setattr(gate, "credit_funded", lambda *a: {})
     monkeypatch.setattr(schedule, "held", lambda *a: [])
-    monkeypatch.setattr(schedule, "plan_wave", lambda *a, **kw: waves.pop(0))
+    monkeypatch.setattr(schedule, "plan_wave", lambda *a, **kw: waves.pop(0) if waves else [])
     playing, most = set(), []
 
     async def play_set(a, b, *args, **kw):
@@ -264,6 +310,7 @@ def test_sets_with_a_batched_player_play_at_once_beside_the_streams(monkeypatch)
         most.append(len(playing))
         await asyncio.sleep(0.01)
         playing.discard(a)
+        return 1
 
     monkeypatch.setattr(ladder, "play_set", play_set)
     asyncio.run(ladder.two_ladders_run(cfg, log=lambda m: None))
@@ -297,17 +344,168 @@ def test_sets_playing_at_once_reserve_their_cost_against_the_cap(monkeypatch):
     monkeypatch.setattr(gate, "billed", lambda *a: [0.1])  # 0.1 a game for each paying side: 0.2 a set
     monkeypatch.setattr(gate, "credit_funded", lambda *a: {})
     monkeypatch.setattr(schedule, "held", lambda *a: [])
-    monkeypatch.setattr(schedule, "plan_wave", lambda *a, **kw: waves.pop(0))
+    monkeypatch.setattr(schedule, "plan_wave", lambda *a, **kw: waves.pop(0) if waves else [])
     started = []
 
     async def play_set(a, b, *args, **kw):
         started.append(a)
         await asyncio.sleep(0.01)
+        return 1
 
     monkeypatch.setattr(ladder, "play_set", play_set)
     with pytest.raises(ladder.RunHalted, match="the cap"):
         asyncio.run(ladder.two_ladders_run(cfg, log=lambda m: None))
     assert len(started) == 1  # the second set saw the first's 0.2 reserved: 0.4 would pass 0.3
+
+
+def _mock_run(monkeypatch, models, batched, plan):
+    """two_ladders_run with everything but its scheduling mocked: `plan(playing)` gives each wave."""
+    from types import SimpleNamespace
+
+    from rotomarena import gate, ladder, schedule
+    from rotomarena.config import AgentConfig, AppConfig, ScheduleConfig
+
+    cfg = AppConfig()
+    cfg.ruleset.version = "v"
+    cfg.ruleset.schedule = ScheduleConfig(roster=list(models), bridges=[], credit_funded={})
+    cfg.agents = {k: AgentConfig(name=k, type="direct_llm", provider="openrouter", model=f"openai/{k}",
+                                 batch={"v": k in batched}) for k in models}
+    state = SimpleNamespace(matches=[], games=lambda *a: 0)
+    monkeypatch.setattr(ladder, "version_state", lambda *a, **kw: state)
+    monkeypatch.setattr(ladder, "round_robin_ids", lambda *a, **kw: list(models))
+    monkeypatch.setattr(ladder, "check_run_cost", lambda *a: 0.01)
+    monkeypatch.setattr(ladder, "load_drafts", lambda *a, **kw: {})
+    monkeypatch.setattr(gate, "load_run", lambda *a: {"not_run": [], "admitted": list(models)})
+    monkeypatch.setattr(gate, "admit", lambda *a, **kw: {"not_run": [], "admitted": list(models)})
+    monkeypatch.setattr(gate, "spend", lambda *a: 0.0)
+    monkeypatch.setattr(gate, "billed", lambda *a: [])
+    monkeypatch.setattr(gate, "credit_funded", lambda *a: {})
+    monkeypatch.setattr(schedule, "held", lambda *a: [])
+    monkeypatch.setattr(schedule, "plan_wave", lambda *a, playing=frozenset(), **kw: plan(playing))
+    return cfg
+
+
+def test_a_batched_set_carries_over_and_the_next_wave_plays_without_its_players(monkeypatch):
+    """11 Dec: a wave waited 5 hours for one gpt-6.1-sol batch while the two streams idled. Now the next wave is
+    planned while the batched set plays, its players left out, and the run ends only when it ends."""
+    import asyncio
+
+    from rotomarena import ladder
+    from rotomarena.schedule import PlannedSet
+
+    seen, log = [], []
+
+    def plan(playing):
+        seen.append(set(playing))
+        if len(seen) == 1:
+            return [PlannedSet("s", "a", "mirror", 2, "x"), PlannedSet("c", "d", "own_team", 3, "x")]
+        if len(seen) == 2:
+            return [PlannedSet("c", "e", "own_team", 3, "x")]
+        return []
+
+    cfg = _mock_run(monkeypatch, "sacde", {"s"}, plan)
+
+    async def play_set(a, b, *args, **kw):
+        log.append(("start", a, b))
+        await asyncio.sleep(0.2 if a == "s" else 0.01)
+        log.append(("end", a, b))
+        return 1
+
+    monkeypatch.setattr(ladder, "play_set", play_set)
+    asyncio.run(ladder.two_ladders_run(cfg, log=lambda m: None))
+    assert seen[1] == {"s", "a"}  # wave 2 planned with the batched set still playing
+    assert log.index(("start", "c", "e")) < log.index(("end", "s", "a"))  # and played before it ended
+    assert log[-1] == ("end", "s", "a") and seen[-1] == set()  # the run ended only after it, replanned without it
+
+
+def test_a_wave_waits_on_the_stream_still_playing_without_spinning(monkeypatch):
+    """One stream ends hours before the other (here the GPU one, empty, at once): the wave must wait only on what
+    still plays. Handing the ended stream back to asyncio.wait returns at once every time and pegs a core."""
+    import asyncio
+
+    from rotomarena import ladder
+    from rotomarena.schedule import PlannedSet
+
+    waves = [[PlannedSet("a", "b", "own_team", 3, "x")]]
+    cfg = _mock_run(monkeypatch, "ab", set(), lambda playing: waves.pop(0) if waves else [])
+
+    async def play_set(*args, **kw):
+        for _ in range(5):
+            await asyncio.sleep(0.02)
+        return 3
+
+    calls = []
+    real_wait = asyncio.wait
+
+    async def counting_wait(*args, **kw):
+        calls.append(1)
+        return await real_wait(*args, **kw)
+
+    monkeypatch.setattr(ladder, "play_set", play_set)
+    monkeypatch.setattr(asyncio, "wait", counting_wait)
+    asyncio.run(ladder.two_ladders_run(cfg, log=lambda m: None))
+    assert len(calls) <= 3
+
+
+def test_a_wave_that_plays_nothing_halts_the_run_instead_of_repeating(monkeypatch):
+    """11 Dec: c5's registry caps clipped c6's sets to no game, and the same wave was planned again and again."""
+    import asyncio
+
+    import pytest
+
+    from rotomarena import ladder
+    from rotomarena.schedule import PlannedSet
+
+    cfg = _mock_run(monkeypatch, "ab", set(), lambda playing: [PlannedSet("a", "b", "own_team", 3, "x")])
+
+    async def play_set(*args, **kw):
+        return 0
+
+    monkeypatch.setattr(ladder, "play_set", play_set)
+    with pytest.raises(ladder.RunHalted, match="played no game"):
+        asyncio.run(ladder.two_ladders_run(cfg, log=lambda m: None))
+
+
+def test_carried_sets_keep_every_fixed_count_whatever_waves_they_land_in():
+    """The real planner with batched models whose sets take several waves: their players are left out while they
+    play (plan_wave's `playing`), and every count still comes out exact."""
+    from rotomarena.schedule import exact_counts
+
+    paid = [f"p{i}" for i in range(13)]
+    expensive = ["x1", "x2", "x3"]
+    free = ["f1", "f2", "f3", "f4", "f5"]
+    models = ["b1", "b2", "b3"] + paid + expensive + free
+    cfg = config(models, bridges=["b1", "b2", "b3"])
+    costs = {**{m: 0.05 for m in models}, **{m: 0.30 for m in expensive}, **{m: 0.0 for m in free}}
+    slow = {"x1": 5, "p0": 3}  # waves a set of theirs takes to finish
+    state = Games()
+    carried = []  # [waves left, PlannedSet]
+    late = 0
+    for _ in range(2000):
+        playing = frozenset(x for _, s in carried for x in (s.a, s.b))
+        wave = plan_wave(cfg, state, models, costs, playing=playing)
+        assert not {x for s in wave for x in (s.a, s.b)} & (playing - set(cfg.ruleset.schedule.bot_mirrors))
+        if not wave and not carried:
+            break
+        for s in wave:
+            n = max(slow.get(s.a, 0), slow.get(s.b, 0))
+            if n:
+                carried.append([n, s])
+            else:
+                state.add(s.a, s.b, s.kind, s.games)
+        for c in carried:
+            c[0] -= 1
+        for c in [c for c in carried if c[0] <= 0]:
+            carried.remove(c)
+            state.add(c[1].a, c[1].b, c[1].kind, c[1].games)
+            late += 1
+    else:
+        raise AssertionError("the schedule never ended")
+    assert late > 10
+    plan = {x: {"bots": sum(state.games(x, b, "mirror") for b in cfg.ruleset.schedule.bot_mirrors),
+                "own_team": sum(state.games(x, y, "own_team") for y in models if y != x),
+                "mirror": sum(state.games(x, y, "mirror") for y in models if y != x)} for x in models}
+    assert exact_counts(cfg, models, costs, plan) == []
 
 
 def test_no_roster_model_of_the_played_schedule_is_stopped_by_a_registry_game_cap():

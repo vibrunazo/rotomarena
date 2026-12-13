@@ -300,6 +300,16 @@ class RulesetConfig(BaseModel):
         "the stored rules, a changed setting is refused (it needs a new version) and no amendment is taken. Unset: the "
         "rules of s1-c5 (a game is judged on the rules it recorded; per-model rules changed game by game)",
     )
+    layered: Optional[bool] = Field(
+        default=None,
+        description="c7 onward, with frozen: the freeze in layers. The game rules are frozen whole as in c6, with "
+        "the code that reads answers, sends requests, voids, withdraws and rates (rulesets.RULES_CODE) hashed beside "
+        "the prompt code. Each model's own settings are frozen model by model: stored when it first registers, never "
+        "changed, and a model can join later (a game is judged on its own players' entries). The run's roster and "
+        "budget are run settings outside the freeze (ladder.budget), published with each run. The fault rate is "
+        "judged once, when a model's check run ends, and a new served model name pauses a model instead of ending it "
+        "(results.withdrawals). Unset: c6's freeze, whole",
+    )
     infra_void_turns: Optional[int] = Field(
         default=None, ge=1,
         description="c6 onward: only infrastructure failures void a game. A side voids it when at least this many of "
@@ -391,8 +401,51 @@ class HoldConfig(BaseModel):
         "check run (an earlier version's cost per game, or its tokens per game at the model's list price)")
 
 
+class BudgetConfig(BaseModel):
+    """A layered version's money (LadderConfig.budget): run settings outside the frozen rules, published with each
+    run. The cap bounds admission (a model whose projected games don't fit waits, it isn't turned away); the run
+    pauses before a set would take the spend past pause_at_usd, and resumes once it is raised."""
+
+    cap_usd: float = Field(description="What the admitted models' projected games may add up to; liftable")
+    pause_at_usd: float = Field(description="The run pauses here for a look (c7: every $20; raise it to continue)")
+
+
+class NameRuling(BaseModel):
+    """A served model name the maintainer ruled the same model, published with its date and evidence."""
+
+    name: str = Field(description="The served model name accepted")
+    date: str = Field(description="When the ruling was made (YYYY-MM-DD)")
+    evidence: str = Field(description="What it rests on: the provider's listing (OpenRouter's model page, the "
+                          "provider's changelog), never the model's own record in the run")
+
+
+class ChangeRuling(BaseModel):
+    """A served model change the maintainer confirmed, from a game on, published with its date and evidence."""
+
+    match_id: str = Field(description="The first game played by the changed model")
+    date: str = Field(description="When the ruling was made (YYYY-MM-DD)")
+    evidence: str = Field(description="What it rests on: the provider's listing, never the model's own record")
+
+
+class ServedNamesConfig(BaseModel):
+    """The maintainer's rulings on a layered version's paused models (results.withdrawals), each published with its
+    date, the names and the evidence: a served model name accepted as the same model, or a change confirmed from a
+    game on."""
+
+    accepted: Dict[str, List[NameRuling]] = Field(
+        default_factory=dict, description="{config id: names ruled the same model}: the model plays on")
+    changed: Dict[str, ChangeRuling] = Field(
+        default_factory=dict, description="{config id: the ruling}: the model changed from that game on; it is "
+        "incomplete, and its games from that one on are published unrated")
+
+
 class LadderConfig(BaseModel):
     """How ratings are computed and how many games placement and top-ups play."""
+
+    budget: Dict[str, BudgetConfig] = Field(
+        default_factory=dict, description="Ruleset version -> its money, for a layered version (BudgetConfig)")
+    served_names: Dict[str, ServedNamesConfig] = Field(
+        default_factory=dict, description="Ruleset version -> the rulings on its paused models (ServedNamesConfig)")
 
     anchor: str = Field(default="bonsai_2_27b", description="Config id whose rating is fixed")
     stall_minutes: float = Field(

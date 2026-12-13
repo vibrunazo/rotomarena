@@ -33,6 +33,13 @@ _PACKAGE = Path(__file__).resolve().parent
 PROMPT_CODE = ["llm/prompts.py", "agents/direct_llm.py", "agents/decision.py", "llm/decisions.py", "teams/draft.py",
                "teams/draft_decisions.py", "teams/format_rules.js", "teams/species_options.js",
                "teams/repair_team.js"]
+# A layered version (c7) also hashes the code that reads an answer and sends a request (the client, the agent factory,
+# the batch requests) and the code that judges and rates games (voids and withdrawals, the rating fit, the thinking
+# tag): the advisers' finding of 13 Dec that c6 froze how a prompt is written but not how its answer is read or scored
+RULES_CODE = PROMPT_CODE + ["llm/client.py", "llm/batch.py", "agents/factory.py", "results.py", "rating.py",
+                            "thinking_tag.py"]
+# A layered version's run settings: in the configuration, published with each run, outside the frozen rules
+RUN_SETTINGS = ("roster", "cap_usd")
 
 
 class RulesChanged(RuntimeError):
@@ -43,10 +50,10 @@ def _sha(*texts: str) -> str:
     return hashlib.sha256("\n".join(texts).encode("utf-8")).hexdigest()[:12]
 
 
-def prompt_code_hash() -> str:
-    """sha256 of the prompt-writing code (PROMPT_CODE), line endings normalised."""
+def prompt_code_hash(files=PROMPT_CODE) -> str:
+    """sha256 of the prompt-writing code (PROMPT_CODE, or RULES_CODE), line endings normalised."""
     digest = hashlib.sha256()
-    for name in PROMPT_CODE:
+    for name in files:
         digest.update(name.encode("utf-8") + b"\0")
         digest.update((_PACKAGE / name).read_bytes().replace(b"\r\n", b"\n"))
     return digest.hexdigest()
@@ -184,7 +191,10 @@ def freeze_problems(app_cfg: AppConfig) -> List[str]:
 def current_rules(app_cfg: AppConfig) -> Dict[str, Any]:
     """Everything that decides how a game of this version is played, as recorded in every match."""
     # A rule left unset isn't recorded, so a new optional setting doesn't change the rules of earlier versions
-    rules = {**{k: v for k, v in app_cfg.ruleset.model_dump().items() if v is not None and v != {}},
+    dumped = app_cfg.ruleset.model_dump()
+    if app_cfg.ruleset.layered and dumped.get("schedule"):  # the roster and the cap are run settings (c7)
+        dumped["schedule"] = {k: v for k, v in dumped["schedule"].items() if k not in RUN_SETTINGS}
+    rules = {**{k: v for k, v in dumped.items() if v is not None and v != {}},
              # the battle prompt as this format uses it (Gen 9 OU's as written)
              "battle_prompt": _sha(system_prompt_for(app_cfg.ruleset.format, app_cfg.ruleset.pick,
                                                      app_cfg.ruleset.answer_attempts or 1, app_cfg.ruleset.battle_state or 1),
@@ -218,6 +228,8 @@ def current_rules(app_cfg: AppConfig) -> Dict[str, Any]:
                                f"{rules['showdown_commit']} is installed: dump it again (scripts/dump_dex_text.js)")
         rules["engine"] = app_cfg.server.engine
         rules["prompt_code"] = prompt_code_hash()
+        if app_cfg.ruleset.layered:
+            rules["rules_code"] = prompt_code_hash(RULES_CODE)
         rules["price_tiers"] = [t.model_dump() for t in app_cfg.price_tiers]
         rules["per_model"] = per_model_settings(app_cfg)
     return rules
@@ -227,6 +239,18 @@ def rules_hash(rules: Dict[str, Any]) -> str:
     """sha256 of a version's rules (its stored file's "rules", keys sorted): what a draft records it was made under
     and what is published before a frozen version's first game."""
     return hashlib.sha256(json.dumps(rules, sort_keys=True).encode("utf-8")).hexdigest()
+
+
+def model_view(rules: Dict[str, Any], config_id: str) -> Dict[str, Any]:
+    """A layered version's rules as one model is bound by them: the game rules and its own per-model entry."""
+    return {**{k: v for k, v in rules.items() if k != "per_model"},
+            "per_model": {config_id: (rules.get("per_model") or {}).get(config_id)}}
+
+
+def draft_rules_hash(rules: Dict[str, Any], config_id: str) -> str:
+    """What a draft records it was made under: the whole rules' hash (c6), or the model's view of them (layered,
+    so a model joining later changes no earlier model's drafts)."""
+    return rules_hash(model_view(rules, config_id) if rules.get("layered") else rules)
 
 
 def rules_file(version: str, rulesets_dir: Path = RULESETS_DIR) -> Path:
@@ -280,13 +304,20 @@ def register(app_cfg: AppConfig, rulesets_dir: Optional[Path] = None) -> Dict[st
     if record is None:
         path = rules_file(version, rulesets_dir)
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps({"version": version, "registered_at": datetime.datetime.now(datetime.timezone.utc)
-                                    .isoformat(timespec="seconds"), "rules": rules}, indent=2) + "\n", encoding="utf-8")
+        record = {"version": version, "registered_at": datetime.datetime.now(datetime.timezone.utc)
+                  .isoformat(timespec="seconds"), "rules": rules}
+        if app_cfg.ruleset.layered and app_cfg.ruleset.schedule:  # the run setting that may only grow (c7)
+            record["roster"] = list(app_cfg.ruleset.schedule.roster or [])
+        path.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
         return rules
     stored = record["rules"]
     if stored.get("frozen"):
         if record.get("amendments"):
             raise RulesChanged(f"version {version!r} is frozen and takes no amendment: a rule change is a new version")
+        if stored.get("layered"):
+            schedule = app_cfg.ruleset.schedule
+            return _register_layered(record, rules, rules_file(version, rulesets_dir),
+                                     list(schedule.roster or []) if schedule else [])
     else:
         stored, rules = _version_rules(stored), _version_rules(rules)  # per-model rules change game by game
     changed = sorted(k for k in set(stored) | set(rules) if stored.get(k) != rules.get(k))
@@ -296,10 +327,47 @@ def register(app_cfg: AppConfig, rulesets_dir: Optional[Path] = None) -> Dict[st
     return rules
 
 
-def same_rules(recorded: Dict[str, Any], stored: Dict[str, Any]) -> bool:
+def _register_layered(record: Dict[str, Any], rules: Dict[str, Any], path: Path,
+                      roster: Optional[List[str]] = None) -> Dict[str, Any]:
+    """A layered version's check (c7): the game rules exactly as stored; each model's stored entry unchanged; a
+    model with no stored entry joins (its entry stored now, with the date, never to change). The roster, a run
+    setting, only grows: models are added at its end, none removed or moved (the record keeps it)."""
+    stored = record["rules"]
+    kept = record.get("roster")
+    if roster is not None and kept is not None and roster[:len(kept)] != kept:
+        raise RulesChanged(f"the roster of version {record['version']!r} may only grow at its end: it was "
+                           f"{', '.join(kept)}")
+    base = sorted(k for k in set(stored) | set(rules) if k != "per_model" and stored.get(k) != rules.get(k))
+    if base:
+        raise RulesChanged(f"the game rules of version {record['version']!r} changed ({', '.join(base)}): a rule "
+                           f"change is a new version")
+    entries, now = stored.get("per_model") or {}, rules.get("per_model") or {}
+    changed = sorted(k for k in now if k in entries and entries[k] != now[k])
+    if changed:
+        raise RulesChanged(f"per-model settings of version {record['version']!r} changed ({', '.join(changed)}): a "
+                           f"model's settings never change once stored")
+    joining = sorted(k for k in now if k not in entries)
+    if roster is not None and roster != kept:
+        record["roster"] = roster
+        if not joining:
+            path.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
+    if joining:
+        stamp = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
+        stored["per_model"] = {**entries, **{k: now[k] for k in joining}}
+        record["joined"] = {**record.get("joined", {}), **{k: stamp for k in joining}}
+        path.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
+    return stored
+
+
+def same_rules(recorded: Dict[str, Any], stored: Dict[str, Any], players: Optional[List[str]] = None) -> bool:
     """Whether a game was played under its version's stored rules. Frozen versions (c6 onward): exactly the stored
-    rules, every key. s1-c5: every rule the game recorded agrees (games from before a rule was recorded, such as the
-    prompt fingerprints, are judged on what they did record), per-model rules aside."""
+    rules, every key; a layered one (c7) the game rules exactly and its own players' per-model entries. s1-c5: every
+    rule the game recorded agrees (games from before a rule was recorded, such as the prompt fingerprints, are judged
+    on what they did record), per-model rules aside."""
+    if stored.get("layered"):
+        return (players is not None and all(model_view(recorded, p) == model_view(stored, p) for p in players)
+                and {k: v for k, v in recorded.items() if k != "per_model"}
+                == {k: v for k, v in stored.items() if k != "per_model"})
     if stored.get("frozen"):
         return recorded == stored
     return all(stored.get(k) == v for k, v in recorded.items() if k in stored and k not in PER_MODEL_RULES)
@@ -335,11 +403,15 @@ def preregistration(app_cfg: AppConfig) -> Dict[str, Any]:
         playable = {id(d) for d in playable_drafts(record)}
         models[record_path.stem] = {
             "record_sha256": _file_sha(record_path),
+            **({"rules_view_hash": draft_rules_hash(stored, record_path.stem)} if stored.get("layered") else {}),
             "drafts": [{"draft_index": d.get("draft_index") or i, "team_hash": team_hash(parse_smogon_team(d["team"]))
                         if d.get("team") else None, "rules_hash": d.get("rules_hash"), "played": id(d) in playable,
                         "options_hash": d.get("options_hash")}
                        for i, d in enumerate([record] + list(record.get("more") or []), 1)],
         }
+    game_rules = {k: v for k, v in stored.items() if k != "per_model"}
     return {"version": version, "rules_file_sha256": _file_sha(path), "rules_hash": rules_hash(stored),
+            # layered (c7): the game rules apart, which no joining model changes, and each model's view (above)
+            **({"game_rules_hash": rules_hash(game_rules)} if stored.get("layered") else {}),
             "repo_commit": commit, "repo_uncommitted_changes": dirty, "showdown_commit": stored.get("showdown_commit"),
             "prompt_code": stored.get("prompt_code"), "models": models}
