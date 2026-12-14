@@ -57,6 +57,16 @@ Direct source and data inspection (confirmed in Round 1) established why `c5` sh
 
 ---
 
+### 1.4 c6 Ended Early; c7 Replaces It (2026-12-13)
+
+c6 ran from 10 to 12 December 2026 and stopped early on four scheduling faults, none in its frozen rules (the review record, section 5): 716 rated games stand as played and c6 is archived. The user decided on 13 December to fix the faults and start **c7**, pausing at every $20 of spend for a look. Where this plan says c6, c7 keeps it unless listed here:
+
+- **Served model.** A served model name that a model's first ten games didn't give pauses the model until the maintainer rules: the same model, and it plays on, or a different one, and its games from that point on are unrated. Which upstream host served it is recorded and published, not judged; a model pinned to a provider is paused if any other host answers. (c6's code judged the host for every model; WS 2.1's rule did not.)
+- **Fault rate.** Judged once, on a model's first games through its check run and until they hold 40 decisions with a choice.
+- **Freeze in layers.** The game rules are frozen whole; each model's settings are frozen at its first registration; the roster, the cap ($60 to start) and the pause ($20) are run settings. Models are only added at the roster's end, never removed or moved (the code refuses it); adding in price order is a published policy, not enforced. The cap and the pause change how much is played, never the game counts of a paid or very expensive model outside the bridges; a free model's count is a minimum and the bridges take overflow, so theirs depend on who was admitted. A model that doesn't fit the cap holds up every later model in the order until the cap is lifted.
+- **Batching.** Every OpenAI and Anthropic model is batched; a batched set carries over waves and never holds one up.
+- **Run safeguards.** A model that cannot play is passed over in the admission order; a run that ends with models past their check run undecided halts with a message, and only a run that ended is exported and pushed.
+
 ## 2. Two-Phase Architecture Overview
 
 - **Phase 1 — Shared Export, Site, Docs & Archive Hygiene** (prerequisite for `c6`; fixes all Reviewability, cross-version stat bleed, `overall` pooling, stale docs, and auditability defects across the site and prepares `c5` + `s4` for clean archiving).

@@ -691,3 +691,56 @@ for suggestions at the user's request, preferred Ψ or 💭 (∞ reads as "unlim
 (also the name of an Anthropic feature, so not taken), and moving the marker off the rating so it doesn't read as
 an asterisk on the score. Asked which marker should sit beside the model name, the user answered: "∞ is good".
 So: ∞, beside the model name, with this session's label, which the user did not change.
+
+## 5. The c6 run and its end (2026-12-10 to 2026-12-13)
+
+c6 was frozen and preregistered on 8 December (rules hash c1f106c7…, repo commit 148eb362) and started on 10 December
+at 20:15. It ended by itself on 12 December at 18:58 with 716 rated games and 1 void, 28 models ranked, about $18.60
+of games on OpenRouter. It was not finished: four faults in scheduling code, none in the frozen rules, stopped it
+early. The driver exported and pushed the board as "run ended".
+
+**The four faults** (C: each read in the run's log and in source by this session)
+
+| # | What happened | Cause | State |
+|---|---|---|---|
+| 1 | From 02:41 on 11 Dec no API game played; models stopped at 8 games or never played, with nothing in the log | `play_set` still read the registry's c5 game caps (`max_games` 8 or 0) | Fixed in 07a61b8d: a version with a schedule has no registry cap |
+| 2 | The run idled from about 13:45 to 18:42 on 11 Dec | A wave waited for its batched sets; the first GPT-6.1 Sol batch (3 requests) took 529 minutes | Fixed for c7: batched sets carry over waves |
+| 3 | Nine models stopped at their 10 check-run games: Beam 1.0, Gemini 3.8 Flash, Kimi K3, Muse Spark Open, Sonnet 5.5, GPT-6.2 Sol, GPT-6.1 Sol, MiniMax M3, Gemini 4 Hydrogen | Admission keeps roster order and waited for Ling 3.1 Flash, which has no legal team and so never has a check run | Fixed for c7: a model that cannot play is passed over |
+| 4 | Seven models stopped as "incomplete: served model changed", at 12 to 21 games: DeepSeek V4.1 Flash, Gemma 4 31B, GLM 5.3, GLM 5.3 Flash, MiMo V2.6 Flash, Qwen3.8 27B, Qwen3.8 Flash | The code compared (host, served model) for every model; the plan's rule (WS 2.1) judges the host only for a pinned model. The served model name never changed | c7 judges the name only; hosts are recorded |
+
+Why the checks before the run missed them: `ladder simulate` and the monitor's projection loop the planner over game
+counts and pass through neither `play_set` nor `gate.admit`; the pre-run simulation had the two no-legal-team models
+removed from its roster by hand; both rehearsals used a scratch registry without c5's caps and a roster without a DNF
+model or a batched one.
+
+Also seen: Drex 1.5's local server failed its first start nearly every time and started on the retry; one void game
+(Bonsai against Drex 1.5, two of Drex's eleven decisions failed for the infrastructure); of 455 batches the median
+took 7.3 minutes and five took 168 to 529 minutes, mostly the first of a run.
+
+**The user's decision (2026-12-13, given in the implementing session's window):** "Alright fix bugs and start c7. But
+with a $20 budget only for now. We analyse the run and only later decide if there are any outstanding problems or
+whatever to continue". c6 is archived as it stands; its games stay published as played.
+
+**c7 as the implementing session reported the user's decisions** (R: not heard by this session):
+
+- Served model: only a new served model name counts, and it pauses the model until the maintainer rules; hosts are
+  recorded and published, not judged; a pinned model is still checked against its pins.
+- Fresh drafts. GPT-6.3 Astra joins (held with the very expensive tier). Every model that can be batched is batched
+  (OpenAI and Anthropic).
+- The run pauses at every $20 for a look; the cap starts at $60 and can be lifted; models can be added later.
+- Frozen in layers: the game rules whole, each model's settings at its first registration; roster, cap and pause are
+  run settings outside the freeze. The fingerprint also covers request, batch, scoring and rating code.
+- The fault rate is judged once, on a model's first games through its check run.
+
+**Checked before c7's freeze (C):** 297 tests pass; `freeze_problems` is empty; c7's rules differ from c6's stored
+rules only in what is listed above; no bridge is batched. **Settled before the freeze (R, the implementing session's probe and tests of 13 Dec):** a batched Claude Haiku 5.5
+request pinned to Anthropic was accepted, billed to the Anthropic key (is_byok true, OpenRouter cost 0) and returned
+its upstream, served model name and reasoning tokens; GPT-6 Luna Pro the same on OpenRouter's bill; the balance moved
+by $0.0003. A roster model can be added at the end and never removed or moved (the code refuses); a model waiting on
+the cap ends the run as a halt that publishes nothing; drafts count toward the first $20, which a rehearsal puts
+after about 535 games with every playing model past its check run.
+
+**c7 frozen (C):** stored on 2026-12-13 at 23:57 UTC by its first draft, on commit aeacf191 (rules hash 7966126d…,
+46-model roster). This session's diff of the stored `data/rulesets/c7.json` against the pre-freeze dump shows one
+difference, `rules_code`, from the implementing session's later edit to `results.py` (served-name rulings carry a
+date and evidence), which is in that commit; per-model settings are identical.
