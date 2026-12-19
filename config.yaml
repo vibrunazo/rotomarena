@@ -328,7 +328,9 @@ rulesets:
         qwen3_8_27b, ling_3_1_flash, beam_1_0, gemini_3_8_flash, kimi_k3, muse_spark_open, claude_sonnet_5_5,
         gpt_6_2_sol, gpt_6_1_sol, minimax_m3, deepseek_v4_pro, gemini_4_hydrogen,
         # very expensive: held
-        gemini_4_argon, qwen3_8_max_prime, gemini_4_neon, muse_wonder, claude_opus_5_5, grok_4_7, gpt_6_3_astra]
+        gemini_4_argon, qwen3_8_max_prime, gemini_4_neon, muse_wonder, claude_opus_5_5, grok_4_7, gpt_6_3_astra,
+        # joined later (the roster only grows at its end)
+        gemini_decision_2, deepseek_v4_1_flash_1214, muse_glimmer_1_5_30b]
       # default taken 7 Dec; reversible until the freeze: paid by Anthropic's API credits, outside the cap and the
       # per-entrant ceiling, disclosed on /methods
       # default taken 7 Dec; reversible until the freeze: listed as Not run (cost), so its absence isn't read as failure
@@ -488,7 +490,7 @@ ladder:
   # c7, 13 Dec (the user): a $60 cap to start, liftable once the run looks right and more models join; the run pauses
   # every $20 for a look (raise pause_at_usd to go on)
   budget:
-    c7: {cap_usd: 60, pause_at_usd: 20}
+    c7: {cap_usd: 60, pause_at_usd: 40}
   parallel_games: 4         # games of a set played at once; local servers batch them (GPT-OSS 2.4x, Qwen 1.6x)
   provisional_games: 16     # a full placement
   max_autopilot: 0.5        # a match is void when either side fell back on more than half its turns
@@ -638,6 +640,22 @@ agents:
     model_key: "ornith-ai/ornith-1.5-35b-a3b"
     weights: "open"
     params_b: 35.95
+  muse_glimmer_1_5_30b:   # added 18 Dec (the user), the day it launched: joins c7 at the roster's end as a free local
+    # model. Meta's own GGUF (meta-models/Muse-Glimmer-1.5-30B-GGUF, INT4 Q4_K, 15.7 GB) on the generator's newer
+    # llama.cpp pin (b13468: b11457 cannot load its tokenizer). Measured 18 Dec: 19 tok/s alone, 17 each with two
+    # requests at once in two slots of 12,288 tokens (15.3 GB of the card's 16.3 in use)
+    type: "direct_llm"
+    display_name: "Muse Glimmer 1.5 30B"
+    battle_name: "Glimmer 1.5 30B"
+    provider: "local"
+    model: "muse-glimmer-1.5-30b"
+    released: "2026-12-18"
+    port: 8093
+    max_parallel_games: 2
+    quantization: "INT4-Q4_K"
+    model_key: "meta-models/muse-glimmer-1.5-30b"
+    weights: "open"
+    params_b: 29.8
   k2_horizon_36b_a4b:
     active: false            # retired from play on 8 Oct (too slow here); its games still count
     type: "direct_llm"
@@ -767,6 +785,16 @@ agents:
     extra_games: {c3: 55, c4: 67, c5: 52}   # c5: 60 games, half the cheap tier's (13 Oct: the priciest cheap model, ~$0.022 a game)
     weights: "open"
     params_b: 763.2
+  deepseek_v4_1_flash_1214:   # added 16 Dec (the user): joins c7 at the roster's end; its own OpenRouter name, the
+    # plain deepseek-v4.1-flash still serves the 10 Sep model. No batch endpoint (probed 14 Dec: 400)
+    type: "direct_llm"
+    display_name: "DeepSeek V4.1 Flash 1214"
+    battle_name: "DeepSeek 1214"   # 16 characters at most
+    provider: "openrouter"
+    model: "deepseek/deepseek-v4.1-flash-1214"
+    released: "2026-12-14"   # OpenRouter listing date
+    weights: "open"
+    params_b: 763.2   # an update of V4.1 Flash (deepseek-ai/DeepSeek-V4.1-Flash-1214)
   muse_spark_1_3:
     type: "direct_llm"
     display_name: "Muse Spark 1.3"
@@ -1080,6 +1108,16 @@ agents:
     provider: "openrouter"
     model: "openai/gpt-6-luna-decisions"
     released: "2026-10-06"
+    weights: "closed"
+  gemini_decision_2:   # added 16 Dec (the user): joins c7 at the roster's end. Probed 16 Dec: 255 options in one
+    # question answered with a probability each, served as google/gemini-decision-2-20261215; pinned, not the
+    # "latest" alias
+    type: "decision"
+    display_name: "Gemini Decision 2"
+    battle_name: "Gem. Decision 2"   # 16 characters at most
+    provider: "openrouter"
+    model: "google/gemini-decision-2"
+    released: "2026-12-15"  # OpenRouter listing date
     weights: "closed"
   microsoft_decision_1:
     type: "decision"

@@ -5,6 +5,7 @@ on its real drafts: the run must end with every model decided, or halt saying wh
 
 import asyncio
 import itertools
+import re
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -137,5 +138,8 @@ def test_a_c7_run_that_reaches_its_cap_halts_naming_who_waits_and_publishes_noth
     assert not any("no model has games left to play" in line for line in log)
     cfg.ladder.budget["c7"] = BudgetConfig(cap_usd=12, pause_at_usd=1000)  # room to play, not to admit everyone
     decisions, ledger, log, halted = rehearse(monkeypatch, cfg)
-    assert halted and "waiting on the cap" in halted and "jev_1_13" in halted
-    assert any("jev_1_13 waits" in line for line in log) and "jev_1_13" not in decisions["not_run"]
+    # which model waits depends on the roster (it grows at its end); whoever it is, the halt names it, not Not run
+    waiting = [m.group(1) for line in log if (m := re.search(r"\b([a-z0-9_]+) waits\b", line))]
+    assert waiting, "admission never waited on the cap"
+    assert halted and "waiting on the cap" in halted and waiting[0] in halted
+    assert waiting[0] not in decisions["not_run"]
