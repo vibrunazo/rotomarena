@@ -152,6 +152,13 @@ def teams_draft(
     if unknown:
         console.print(f"[bold red]Not in the registry: {', '.join(unknown)}[/bold red]")
         raise typer.Exit(1)
+    if app_cfg.ruleset.frozen and app_cfg.ruleset.schedule and app_cfg.ruleset.schedule.roster is not None:
+        roster_set = set(app_cfg.ruleset.schedule.roster)
+        off_roster = [a.name for a in agents if a.name not in roster_set]
+        if off_roster:
+            console.print(f"[bold red]Not in rulesets.{app_cfg.ruleset.version}.schedule.roster: {', '.join(off_roster)}. "
+                          "Add them to the roster before drafting so their frozen per-model settings are recorded.[/bold red]")
+            raise typer.Exit(1)
     if app_cfg.ruleset.schedule:  # a held tier drafts nothing until the hold is lifted (ladder.hold)
         from rotomarena.schedule import held
 

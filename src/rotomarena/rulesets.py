@@ -38,8 +38,14 @@ PROMPT_CODE = ["llm/prompts.py", "agents/direct_llm.py", "agents/decision.py", "
 # tag): the advisers' finding of 13 Dec that c6 froze how a prompt is written but not how its answer is read or scored
 RULES_CODE = PROMPT_CODE + ["llm/client.py", "llm/batch.py", "agents/factory.py", "results.py", "rating.py",
                             "thinking_tag.py"]
+# A gameplay-only version (c8 onward) keeps batch transport outside frozen rules so polling/transport fixes
+# never force a new version when gameplay is unchanged
+GAMEPLAY_RULES_CODE = [f for f in RULES_CODE if f != "llm/batch.py"]
 # A layered version's run settings: in the configuration, published with each run, outside the frozen rules
 RUN_SETTINGS = ("roster", "cap_usd")
+# A gameplay-only version (c8 onward) keeps all scheduling, pricing, and transport bookkeeping out of frozen rules:
+# provider_routing stays per-model only, never top-level game_rules; schedule, price_tiers and check_run_games stay run settings
+GAMEPLAY_ONLY_OMIT = ("schedule", "provider_routing", "check_run_games")
 
 
 class RulesChanged(RuntimeError):
@@ -95,7 +101,7 @@ def per_model_settings(app_cfg: AppConfig) -> Dict[str, Dict[str, Any]]:
     from rotomarena import local_servers
 
     rules = app_cfg.ruleset
-    roster = set(rules.schedule.roster or []) if rules.schedule and rules.schedule.roster else None
+    roster = set(rules.schedule.roster) if rules.schedule and rules.schedule.roster is not None else None
     bots = set(rules.schedule.bot_mirrors) if roster is not None else None
     out = {}
     for cid, agent in app_cfg.agents.items():
@@ -110,8 +116,10 @@ def per_model_settings(app_cfg: AppConfig) -> Dict[str, Dict[str, Any]]:
         if cid in rules.provider_routing:
             entry["provider_routing"] = rules.provider_routing[cid]
         if agent.provider == "local" and agent.port:
-            entry["local_server"] = {**local_servers.serve_settings(app_cfg, agent),
-                                     **local_servers.server_build(app_cfg, agent)}
+            serve = local_servers.serve_settings(app_cfg, agent)
+            if rules.gameplay_only:  # concurrency (slots) is a run-speed setting, not a gameplay rule
+                serve = {k: v for k, v in serve.items() if k != "slots"}
+            entry["local_server"] = {**serve, **local_servers.server_build(app_cfg, agent)}
         if agent.type == "decision":  # what it is sent with every question (Laya's input length, where a long game
             # outgrows it) and how many options it takes at once (more are asked in chunks)
             entry["decision_request"] = agent.decision_request
@@ -124,12 +132,19 @@ def per_model_settings(app_cfg: AppConfig) -> Dict[str, Dict[str, Any]]:
             # batched or not, and whether its requests carry a session_id (one upstream per game, or per draft; not
             # the id itself). Batching is for battles only: drafts go direct (llm_client_for, drafting)
             batched = bool(agent.batch.get(rules.version))
-            entry["battle_request"] = {"thinking": sent, "max_tokens": rules.max_output_tokens,
-                                       "temperature": agent.temperature, "batch": batched,
-                                       "session_id": "per game and player" if client.sticky_routing(batched) else None}
-            entry["draft_request"] = {"thinking": sent, "max_tokens": rules.draft_max_output_tokens or rules.max_output_tokens,
-                                      "temperature": agent.temperature, "batch": False,
-                                      "session_id": "per draft" if client.sticky_routing(False) else None}
+            if rules.gameplay_only:
+                entry["battle_request"] = {"thinking": sent, "max_tokens": rules.max_output_tokens,
+                                           "temperature": agent.temperature}
+                entry["draft_request"] = {"thinking": sent,
+                                          "max_tokens": rules.draft_max_output_tokens or rules.max_output_tokens,
+                                          "temperature": agent.temperature}
+            else:
+                entry["battle_request"] = {"thinking": sent, "max_tokens": rules.max_output_tokens,
+                                           "temperature": agent.temperature, "batch": batched,
+                                           "session_id": "per game and player" if client.sticky_routing(batched) else None}
+                entry["draft_request"] = {"thinking": sent, "max_tokens": rules.draft_max_output_tokens or rules.max_output_tokens,
+                                          "temperature": agent.temperature, "batch": False,
+                                          "session_id": "per draft" if client.sticky_routing(False) else None}
         out[cid] = entry
     return out
 
@@ -137,52 +152,57 @@ def per_model_settings(app_cfg: AppConfig) -> Dict[str, Dict[str, Any]]:
 BATCH_PROVIDERS = ("anthropic/", "openai/")  # the providers whose batch API is a verified 50% discount
 
 
-def freeze_problems(app_cfg: AppConfig) -> List[str]:
-    """Why a frozen version (c6 onward) can't be frozen yet: one thinking rule for every model (a budget, no
-    exception set by hand, so no provider default either), batching only where it is a verified discount, and every
-    value that is the user's to choose set (the roster and its order, the bridges, the credit-funded models, the
-    decision models' draft sampling)."""
+def run_problems(app_cfg: AppConfig) -> List[str]:
+    """Operational checks on a scheduled run's configuration (separate from gameplay freeze_problems for c8+):
+    batch provider whitelist, roster validity, unbatched bridges, and credit-funded provider pinning."""
     rules, problems = app_cfg.ruleset, []
-    if rules.thinking_exceptions:
-        problems.append(f"a thinking exception set by hand ({', '.join(rules.thinking_exceptions)}): one rule for every model")
-    if not rules.thinking_budget:
-        problems.append("no thinking_budget: every model is sent one (no provider-default thinking)")
     batched = [k for k, a in app_cfg.agents.items() if a.batch.get(rules.version)
                and not (a.model or "").startswith(BATCH_PROVIDERS)]
     if batched:
         problems.append(f"batched but not Anthropic or OpenAI: {', '.join(batched)}")
     schedule = rules.schedule
     if schedule is None:
-        problems.append("no schedule")
-    else:
-        for name in ("roster", "bridges", "credit_funded"):
-            if getattr(schedule, name) is None:
-                problems.append(f"schedule.{name} isn't set (the user's choice)")
-        # every paid model's bridge games would wait on a batched bridge's batches (minutes to hours a turn)
-        slow = [b for b in schedule.bridges or [] if b in app_cfg.agents and app_cfg.agents[b].batch.get(rules.version)]
-        if slow:
-            problems.append(f"a batched bridge ({', '.join(slow)}): bridges play unbatched")
-        # a model on someone's API credits is served only by that provider (OpenRouter BYOK): any other host would
-        # bill OpenRouter credits, inside the cap, while the version says it is outside
-        unpinned = [k for k, funder in (schedule.credit_funded or {}).items()
-                    if (rules.provider_routing or {}).get(k) != [funder]]
-        if unpinned:
-            problems.append(f"credit-funded but not pinned to its funder in provider_routing: {', '.join(unpinned)}")
-        # every roster model is in the registry, active (or the run would leave it out) and has its frozen settings
-        unknown = [k for k in schedule.roster or [] if k not in app_cfg.agents]
-        if unknown:
-            problems.append(f"roster models not in the registry: {', '.join(unknown)}")
-        inactive = [k for k in schedule.roster or [] if k in app_cfg.agents and not app_cfg.agents[k].active]
-        if inactive:
-            problems.append(f"roster models not active (the run would leave them out): {', '.join(inactive)}")
-        covered = per_model_settings(app_cfg) if schedule.roster else {}
-        missing = [k for k in schedule.roster or [] if k in app_cfg.agents and k not in covered]
-        if missing:
-            problems.append(f"roster models with no per-model settings to freeze: {', '.join(missing)}")
-        local = [k for k in schedule.roster or [] if k in app_cfg.agents and app_cfg.agents[k].provider == "local"]
-        if local and not rules.local_ctx:
-            problems.append("local models in the roster and no local_ctx: measure it first (ladder local-context on a "
-                            "local 20-turn game)")
+        return problems + ["no schedule"]
+    for name in ("roster", "bridges", "credit_funded"):
+        if getattr(schedule, name) is None:
+            problems.append(f"schedule.{name} isn't set (the user's choice)")
+    slow = [b for b in schedule.bridges or [] if b in app_cfg.agents and app_cfg.agents[b].batch.get(rules.version)]
+    if slow:
+        problems.append(f"a batched bridge ({', '.join(slow)}): bridges play unbatched")
+    unpinned = [k for k, funder in (schedule.credit_funded or {}).items()
+                if (rules.provider_routing or {}).get(k) != [funder]]
+    if unpinned:
+        problems.append(f"credit-funded but not pinned to its funder in provider_routing: {', '.join(unpinned)}")
+    unknown = [k for k in schedule.roster or [] if k not in app_cfg.agents]
+    if unknown:
+        problems.append(f"roster models not in the registry: {', '.join(unknown)}")
+    inactive = [k for k in schedule.roster or [] if k in app_cfg.agents and not app_cfg.agents[k].active]
+    if inactive:
+        problems.append(f"roster models not active (the run would leave them out): {', '.join(inactive)}")
+    covered = per_model_settings(app_cfg) if schedule.roster else {}
+    missing = [k for k in schedule.roster or [] if k in app_cfg.agents and k not in covered]
+    if missing:
+        problems.append(f"roster models with no per-model settings to freeze: {', '.join(missing)}")
+    return problems
+
+
+def freeze_problems(app_cfg: AppConfig) -> List[str]:
+    """Why a frozen version (c6 onward) can't be frozen yet: one thinking rule for every model (a budget, no
+    exception set by hand, so no provider default either), and every gameplay value set. For c8 (gameplay_only),
+    operational schedule/roster/credit/batch checks live in run_problems()."""
+    rules, problems = app_cfg.ruleset, []
+    if rules.thinking_exceptions:
+        problems.append(f"a thinking exception set by hand ({', '.join(rules.thinking_exceptions)}): one rule for every model")
+    if not rules.thinking_budget:
+        problems.append("no thinking_budget: every model is sent one (no provider-default thinking)")
+    schedule = rules.schedule
+    if not rules.gameplay_only:
+        problems.extend(run_problems(app_cfg))
+    local_ids = (schedule.roster or []) if schedule and schedule.roster is not None else list(app_cfg.agents)
+    local = [k for k in local_ids if k in app_cfg.agents and app_cfg.agents[k].provider == "local"]
+    if local and not rules.local_ctx:
+        problems.append("local models in the roster and no local_ctx: measure it first (ladder local-context on a "
+                        "local 20-turn game)")
     if rules.decision_draft_sampling is None:
         problems.append("decision_draft_sampling isn't set (the user's choice, after the scratch test)")
     return problems
@@ -192,7 +212,12 @@ def current_rules(app_cfg: AppConfig) -> Dict[str, Any]:
     """Everything that decides how a game of this version is played, as recorded in every match."""
     # A rule left unset isn't recorded, so a new optional setting doesn't change the rules of earlier versions
     dumped = app_cfg.ruleset.model_dump()
-    if app_cfg.ruleset.layered and dumped.get("schedule"):  # the roster and the cap are run settings (c7)
+    if app_cfg.ruleset.gameplay_only:
+        for key in GAMEPLAY_ONLY_OMIT:
+            dumped.pop(key, None)
+        if app_cfg.ruleset.team_mode == "draft":
+            dumped.pop("teams", None)
+    elif app_cfg.ruleset.layered and dumped.get("schedule"):  # the roster and the cap are run settings (c7)
         dumped["schedule"] = {k: v for k, v in dumped["schedule"].items() if k not in RUN_SETTINGS}
     rules = {**{k: v for k, v in dumped.items() if v is not None and v != {}},
              # the battle prompt as this format uses it (Gen 9 OU's as written)
@@ -229,8 +254,9 @@ def current_rules(app_cfg: AppConfig) -> Dict[str, Any]:
         rules["engine"] = app_cfg.server.engine
         rules["prompt_code"] = prompt_code_hash()
         if app_cfg.ruleset.layered:
-            rules["rules_code"] = prompt_code_hash(RULES_CODE)
-        rules["price_tiers"] = [t.model_dump() for t in app_cfg.price_tiers]
+            rules["rules_code"] = prompt_code_hash(GAMEPLAY_RULES_CODE if app_cfg.ruleset.gameplay_only else RULES_CODE)
+        if not app_cfg.ruleset.gameplay_only:
+            rules["price_tiers"] = [t.model_dump() for t in app_cfg.price_tiers]
         rules["per_model"] = per_model_settings(app_cfg)
     return rules
 
@@ -306,7 +332,7 @@ def register(app_cfg: AppConfig, rulesets_dir: Optional[Path] = None) -> Dict[st
         path.parent.mkdir(parents=True, exist_ok=True)
         record = {"version": version, "registered_at": datetime.datetime.now(datetime.timezone.utc)
                   .isoformat(timespec="seconds"), "rules": rules}
-        if app_cfg.ruleset.layered and app_cfg.ruleset.schedule:  # the run setting that may only grow (c7)
+        if app_cfg.ruleset.layered and not app_cfg.ruleset.gameplay_only and app_cfg.ruleset.schedule:
             record["roster"] = list(app_cfg.ruleset.schedule.roster or [])
         path.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
         return rules
@@ -316,8 +342,8 @@ def register(app_cfg: AppConfig, rulesets_dir: Optional[Path] = None) -> Dict[st
             raise RulesChanged(f"version {version!r} is frozen and takes no amendment: a rule change is a new version")
         if stored.get("layered"):
             schedule = app_cfg.ruleset.schedule
-            return _register_layered(record, rules, rules_file(version, rulesets_dir),
-                                     list(schedule.roster or []) if schedule else [])
+            roster = None if stored.get("gameplay_only") else (list(schedule.roster or []) if schedule else [])
+            return _register_layered(record, rules, rules_file(version, rulesets_dir), roster)
     else:
         stored, rules = _version_rules(stored), _version_rules(rules)  # per-model rules change game by game
     changed = sorted(k for k in set(stored) | set(rules) if stored.get(k) != rules.get(k))
@@ -365,7 +391,9 @@ def same_rules(recorded: Dict[str, Any], stored: Dict[str, Any], players: Option
     rule the game recorded agrees (games from before a rule was recorded, such as the prompt fingerprints, are judged
     on what they did record), per-model rules aside."""
     if stored.get("layered"):
-        return (players is not None and all(model_view(recorded, p) == model_view(stored, p) for p in players)
+        stored_pm = stored.get("per_model") or {}
+        return (players is not None
+                and all(p in stored_pm and model_view(recorded, p) == model_view(stored, p) for p in players)
                 and {k: v for k, v in recorded.items() if k != "per_model"}
                 == {k: v for k, v in stored.items() if k != "per_model"})
     if stored.get("frozen"):

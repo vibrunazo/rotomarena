@@ -295,9 +295,9 @@ def test_effort_models_get_the_battle_budgets_effort_in_drafts_too():
 
 
 def test_the_tracked_c6_entry_is_still_the_frozen_c6():
-    """c6 was frozen on 8 Dec by its first draft (data/rulesets/c6.json): the tracked entry, the prompt code, the
-    roster's registry settings and the launcher must still give exactly the stored rules, or every ladder command
-    refuses to play it."""
+    """c6 was frozen on 8 Dec by its first draft (data/rulesets/c6.json) and archived on 13 Dec: every non-bot rule,
+    prompt hash, and model entry still matches stored c6, while c8's open-sheet upgrade to search/simulator.py and
+    PokéChamp changes the control bots' code hashes so c6 refuses to play new games under the upgraded bot."""
     from rotomarena.rulesets import freeze_problems, stored_rules
 
     root = Path(__file__).resolve().parents[1]
@@ -307,7 +307,13 @@ def test_the_tracked_c6_entry_is_still_the_frozen_c6():
     stored = stored_rules("c6", root / "data" / "rulesets")
     if stored is None:
         pytest.skip("data/rulesets/c6.json is not in this checkout")
-    assert same_rules(current_rules(cfg), stored)
+    cur = current_rules(cfg)
+    assert {k: v for k, v in cur.items() if k != "per_model"} == {k: v for k, v in stored.items() if k != "per_model"}
+    changed_pm = {k for k in set(cur["per_model"]) | set(stored["per_model"])
+                  if cur["per_model"].get(k) != stored["per_model"].get(k)}
+    assert changed_pm <= {"pokechamp", "max_damage"}
+    if changed_pm:
+        assert not same_rules(cur, stored)  # freeze guard refuses to mix upgraded bot code into archived c6
 
 
 def test_setting_or_lifting_a_hold_changes_no_fingerprint():

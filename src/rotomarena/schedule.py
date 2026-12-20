@@ -50,15 +50,27 @@ def own_team_target(tier: str, schedule: ScheduleConfig, slow: bool) -> int:
     return counts.own_bridge_games + counts.own_neighbour_sets * schedule.games_per_set
 
 
+def target_override(app_cfg: AppConfig, config_id: str, kind: str) -> Optional[int]:
+    """Optional per-model game-count target for `kind` ('own_team' or 'mirror') from ladder.game_targets."""
+    per_ver = (app_cfg.ladder.game_targets or {}).get(app_cfg.ruleset.version) or {}
+    entry = per_ver.get(config_id) or {}
+    val = entry.get(kind)
+    return int(val) if val is not None else None
+
+
 def held(app_cfg: AppConfig, contestants: List[str], costs: Dict[str, Optional[float]]) -> List[str]:
-    """The contestants held back (LadderConfig.hold for the version played): those whose tier, by their check run's
-    cost per game or, before it, by the hold's estimate, is a held tier. A model with neither isn't held."""
+    """The contestants held back (LadderConfig.hold for the version played): those listed in hold.models or whose
+    tier, by their check run's cost per game or, before it, by the hold's estimate, is a held tier."""
     hold = app_cfg.ladder.hold.get(app_cfg.ruleset.version)
     schedule = app_cfg.ruleset.schedule
     if not hold or not schedule:
         return []
+    held_models = set(hold.models or [])
     out = []
     for x in contestants:
+        if x in held_models:
+            out.append(x)
+            continue
         cost = costs.get(x) if costs.get(x) is not None else hold.estimates.get(x)
         if tier_of(cost, schedule) in hold.tiers:
             out.append(x)
@@ -113,7 +125,10 @@ def plan_wave(app_cfg: AppConfig, state, contestants: List[str], costs: Dict[str
         return kind_games(y, "own_team", counted) - sum(min(games(y, b, "own_team"), 1) for b in bridges if b != y)
 
     def full(y: str, kind: str) -> bool:
-        """Whether y has its tier's count of this kind (counts are totals: games as someone's opponent count)."""
+        """Whether y has its tier's (or custom ladder.game_targets) count of this kind (counts are totals)."""
+        override = target_override(app_cfg, y, kind)
+        if override is not None:
+            return kind_games(y, kind, counted) >= override
         t = tier(y)
         if t is None:
             return False
@@ -139,17 +154,40 @@ def plan_wave(app_cfg: AppConfig, state, contestants: List[str], costs: Dict[str
             return (games(x, y, kind), gap, y)
         return min(pool, key=key) if pool else None
 
+    def capped_at_target(y: str, kind: str) -> bool:
+        """True when y has an explicit ladder.game_targets cap and has already reached it."""
+        ov = target_override(app_cfg, y, kind)
+        return ov is not None and kind_games(y, kind, counted) >= ov
+
     def partner(x: str, kind: str, ready: List[str], allowed) -> Optional[str]:
-        """A short partner (waited for while busy); else, when none is left in the run, an absorber."""
+        """A short partner (waited for while busy); else, when none is left in the run, an absorber.
+        In a gameplay-only long-lived version (c8+), once all existing models have finished their initial run
+        (wanted is empty), pair against the rating-nearest ready non-held opponent that isn't capped by an explicit
+        game_targets override — so late-added models face real rating peers instead of only free local models."""
         ratings = own_r if kind == "own_team" else mirror_r
         wanted = [y for y in contestants if y != x and in_run(y) and allowed(y) and not full(y, kind)
                   and not (kind == "own_team" and y in bridges)]
         if wanted:
             return nearest(x, ratings, [y for y in wanted if y in ready], kind)
-        free = [y for y in contestants if y != x and in_run(y) and allowed(y) and tier(y) == "free"]
+        if app_cfg.ruleset.gameplay_only:
+            eligible = [y for y in ready if allowed(y) and not capped_at_target(y, kind)]
+            return nearest(x, ratings, eligible, kind)
+        free = [y for y in contestants if y != x and in_run(y) and allowed(y) and tier(y) == "free"
+                and not capped_at_target(y, kind)]
         if free:  # a free model takes the overflow (waited for while busy): a bridge only when none can
             return nearest(x, ratings, [y for y in free if y in ready], kind)
-        return nearest(x, ratings, [y for y in bridges if y in ready and allowed(y)], kind)
+        br = [y for y in bridges if y in ready and allowed(y) and not capped_at_target(y, kind)]
+        return nearest(x, ratings, br, kind)
+
+    def set_size(x: str, y: str, kind: str, default_n: int) -> int:
+        """Cap a set so neither side with an explicit game_targets override is overshot."""
+        n = default_n
+        for side in (x, y):
+            ov = target_override(app_cfg, side, kind)
+            if ov is not None:
+                rem = max(0, ov - kind_games(side, kind, counted))
+                n = min(n, rem)
+        return n
 
     for x in contestants:
         if x in busy or x in held:
@@ -169,26 +207,46 @@ def plan_wave(app_cfg: AppConfig, state, contestants: List[str], costs: Dict[str
         slow = x in schedule.slow_models
         ready = [y for y in contestants if y != x and y not in busy and y not in held and checked(y)
                  and (admitted is None or y in admitted)]
-        # 2. Own-team: the free round robin; else one game against each bridge (a bridge: against every other paid
-        # and very expensive model), then neighbour sets
-        if t == "free" and not slow:
+        # 2. Own-team: custom override, or the free round robin; else one game against each bridge, then neighbour sets
+        own_override = target_override(app_cfg, x, "own_team")
+        if own_override is not None:
+            ready_bridges = [b for b in bridges if t != "free" and b in ready and games(x, b, "own_team") < 1
+                             and not capped_at_target(b, "own_team")]
+            if ready_bridges and kind_games(x, "own_team", counted) < own_override:
+                wave.append(PlannedSet(x, ready_bridges[0], "own_team", 1, "bridge"))
+                busy |= {x, ready_bridges[0]}
+                continue
+            rem = own_override - kind_games(x, "own_team", counted)
+            if rem > 0:
+                y = partner(x, "own_team", ready, lambda y: True)
+                if y:
+                    n = set_size(x, y, "own_team", min(rem, schedule.games_per_set))
+                    if n > 0:
+                        wave.append(PlannedSet(x, y, "own_team", n, "own-team neighbours"))
+                        busy |= {x, y}
+                        continue
+        elif t == "free" and not slow:
             peers = [y for y in ready if tier(y) == "free" and y not in schedule.slow_models
+                     and not full(y, "own_team")
                      and games(x, y, "own_team") < schedule.free_round_robin_games]
             if peers:
                 y = nearest(x, own_r, peers, "own_team")
-                wave.append(PlannedSet(x, y, "own_team", schedule.free_round_robin_games - games(x, y, "own_team"),
-                                       "round robin"))
-                busy |= {x, y}
-                continue
+                n = set_size(x, y, "own_team", schedule.free_round_robin_games - games(x, y, "own_team"))
+                if n > 0:
+                    wave.append(PlannedSet(x, y, "own_team", n, "round robin"))
+                    busy |= {x, y}
+                    continue
         elif x in bridges:
-            duty = [y for y in ready if tier(y) not in (None, "free") and games(x, y, "own_team") < 1]
+            duty = [y for y in ready if tier(y) not in (None, "free") and not full(y, "own_team")
+                    and games(x, y, "own_team") < 1]
             if duty:
                 y = nearest(x, own_r, duty, "own_team")
                 wave.append(PlannedSet(y, x, "own_team", 1, "bridge"))
                 busy |= {x, y}
                 continue
         else:
-            ready_bridges = [b for b in bridges if t != "free" and b in ready and games(x, b, "own_team") < 1]
+            ready_bridges = [b for b in bridges if t != "free" and b in ready and games(x, b, "own_team") < 1
+                             and not capped_at_target(b, "own_team")]
             if ready_bridges:
                 wave.append(PlannedSet(x, ready_bridges[0], "own_team", 1, "bridge"))
                 busy |= {x, ready_bridges[0]}
@@ -196,15 +254,23 @@ def plan_wave(app_cfg: AppConfig, state, contestants: List[str], costs: Dict[str
             if neighbour_games(x) < counts.own_neighbour_sets * schedule.games_per_set:
                 y = partner(x, "own_team", ready, lambda y: True)
                 if y:
-                    wave.append(PlannedSet(x, y, "own_team", schedule.games_per_set, "own-team neighbours"))
-                    busy |= {x, y}
-                    continue
+                    n = set_size(x, y, "own_team", schedule.games_per_set)
+                    if n > 0:
+                        wave.append(PlannedSet(x, y, "own_team", n, "own-team neighbours"))
+                        busy |= {x, y}
+                        continue
         # 3. Mirror pairs against models: two games each, one on each side's draft, one pair per opponent
-        if kind_games(x, "mirror", counted) < counts.mirror_model_pairs * 2:
+        mirror_override = target_override(app_cfg, x, "mirror")
+        mirror_want = mirror_override if mirror_override is not None else counts.mirror_model_pairs * 2
+        if kind_games(x, "mirror", counted) < mirror_want:
             y = partner(x, "mirror", ready, lambda y: games(x, y, "mirror") == 0)
+            if y is None and (mirror_override is not None or app_cfg.ruleset.gameplay_only):
+                y = partner(x, "mirror", ready, lambda y: True)
             if y:
-                wave.append(PlannedSet(x, y, "mirror", 2, "mirror neighbours"))
-                busy |= {x, y}
+                n = set_size(x, y, "mirror", 2)
+                if n > 0:
+                    wave.append(PlannedSet(x, y, "mirror", n, "mirror neighbours"))
+                    busy |= {x, y}
     return wave
 
 
@@ -219,16 +285,20 @@ def exact_counts(app_cfg: AppConfig, roster: List[str], costs: Dict[str, Optiona
         t = tier_of(costs.get(x), schedule)
         counts = tier_counts(t, schedule)
         p = plan[x]
-        mirror_want = counts.mirror_model_pairs * 2
+        m_ov = target_override(app_cfg, x, "mirror")
+        o_ov = target_override(app_cfg, x, "own_team")
+        mirror_want = m_ov if m_ov is not None else counts.mirror_model_pairs * 2
         if p["bots"] != bots:
             problems.append(f"{x}: {p['bots']} bot mirrors, not {bots}")
         if t == "free":
             if p["mirror"] < mirror_want:
                 problems.append(f"{x}: {p['mirror']} mirror games against models, short of {mirror_want}")
+            if o_ov is not None and p["own_team"] < o_ov:
+                problems.append(f"{x}: {p['own_team']} own-team games, short of {o_ov}")
             continue
-        if x in (schedule.bridges or []):
+        if x in (schedule.bridges or []) and o_ov is None and m_ov is None:
             continue
-        own_want = own_team_target(t, schedule, False)
+        own_want = o_ov if o_ov is not None else own_team_target(t, schedule, False)
         if (p["own_team"], p["mirror"]) != (own_want, mirror_want):
             problems.append(f"{x} ({t}): {p['own_team']} own-team and {p['mirror']} mirror games, "
                             f"not {own_want} and {mirror_want}")

@@ -602,7 +602,8 @@ def _board_entry(state: LadderState, config_id: str, app_cfg: AppConfig,
         least = version_rules.get("min_legal_drafts")
         withdrawn = (withdrawals(state.matches + [m for m, _, _ in state.excluded], version_rules,
                                  rulings(app_cfg, state.versions[-1])).get(config_id)
-                     or load_run(app_cfg, state.versions[-1])["not_run"].get(config_id)
+                     or (None if version_rules.get("gameplay_only")
+                         else load_run(app_cfg, state.versions[-1])["not_run"].get(config_id))
                      or (f"DNF (no legal team): {draft_count(drafts[0])} of its drafts are its own legal team, "
                          f"fewer than {least}" if least and drafts and draft_count(drafts[0]) < least else None))
     return {
@@ -610,7 +611,7 @@ def _board_entry(state: LadderState, config_id: str, app_cfg: AppConfig,
         "wins": rating.wins, "losses": rating.losses, "draws": rating.draws,
         "win_rate": round((rating.wins + 0.5 * rating.draws) / games, 3) if games else 0.0,
         "provisional": games < app_cfg.ladder.provisional_games,
-        **_two_ladders_entry(state, config_id, version_rules),
+        **_two_ladders_entry(state, config_id, version_rules, app_cfg),
         "void_games": len(mine) - len(rated),
         "excluded_count": excluded,
         "repaired_draft_share": round(sum(1 for d in every if d.get("repaired")) / len(every), 3) if every else None,
@@ -631,14 +632,26 @@ def _fit(rating: Optional[Rating], provisional_games: int) -> Optional[Dict[str,
             "provisional": rating.games < provisional_games}
 
 
-def _two_ladders_entry(state: LadderState, config_id: str, rules: Optional[Dict[str, Any]]) -> Dict[str, Any]:
+def _schedule_dict(rules: Optional[Dict[str, Any]], app_cfg: Optional[AppConfig], version: str) -> Dict[str, Any]:
+    """The schedule dict for a version: from stored rules (c6/c7), or from config.yaml when gameplay_only (c8+)."""
+    stored_sched = (rules or {}).get("schedule")
+    if stored_sched:
+        return stored_sched
+    if app_cfg and version in app_cfg.rulesets and app_cfg.rulesets[version].schedule:
+        return app_cfg.rulesets[version].schedule.model_dump()
+    return {}
+
+
+def _two_ladders_entry(state: LadderState, config_id: str, rules: Optional[Dict[str, Any]],
+                       app_cfg: Optional[AppConfig] = None) -> Dict[str, Any]:
     """c6's figures on a board with two ladders: Main (the mean; the rating and interval fields above are Main's),
     Mirror and Own-Team, each with its games and its provisional flag (a model is provisional while either kind is
     short of its schedule's threshold), and the same two refitted on language models' games alone. A control bot
     has Mirror only. Nothing on other boards."""
     if not state.ladders:
         return {}
-    schedule = (rules or {}).get("schedule") or {}
+    version = state.versions[-1] if state.versions else ""
+    schedule = _schedule_dict(rules, app_cfg, version)
     own_min, mirror_min = schedule.get("provisional_own_games", 12), schedule.get("provisional_mirror_games", 10)
     own = _fit(state.ladders.own_team.get(config_id), own_min)
     mirror = _fit(state.ladders.mirror.get(config_id), mirror_min)
@@ -717,15 +730,19 @@ def requested_settings(app_cfg: AppConfig, version: str, config_id: str,
     budget, b_varied = setting(lambda r: r.get("thinking_budget"))
     exception, e_varied = setting(lambda r: (r.get("thinking_exceptions") or {}).get(config_id))
     reasoning, r_varied = setting(lambda r: r.get("reasoning"))
-    routing, p_varied = setting(lambda r: (r.get("provider_routing") or {}).get(config_id))
+    routing, p_varied = setting(
+        lambda r: (r.get("provider_routing") or {}).get(config_id)
+        or ((r.get("per_model") or {}).get(config_id) or {}).get("provider_routing")
+    )
     registry = app_cfg.agents.get(config_id)
+    batched_observed = any(f"batch:{config_id}" in (m.tags or ()) for m in games) if games else bool(registry and registry.batch.get(version))
     return {
         "thinking_budget": exception if isinstance(exception, int) else budget,
         "thinking_exception": exception,  # an effort level ("high") or a budget, set for this model alone
         "max_output_tokens": stored.get("max_output_tokens"),
         "reasoning": reasoning,
         "provider_routing": routing,
-        "batch": bool(registry and registry.batch.get(version)),
+        "batch": batched_observed,
         # its games recorded more than one thinking or routing setting (c5's 13 Oct amendment, an exception set
         # partway): the most common is shown, and its games say which each was played under
         "varied": b_varied or e_varied or r_varied or p_varied,
@@ -900,18 +917,22 @@ def _board_exclusions(app_cfg: AppConfig, board: Any, entries: Dict[str, Dict[st
     from rotomarena.schedule import held
     from rotomarena.teams.draft import draft_count
 
-    schedule = rules.get("schedule") or {}
+    version = board.versions[-1]
+    schedule = _schedule_dict(rules, app_cfg, version)
     drafts = _board_drafts(app_cfg, board.versions)
     least = rules.get("min_legal_drafts")
     never = [{"config_id": cid, "why": why} for cid, why in (schedule.get("not_run_before") or {}).items()]
-    hold = app_cfg.ladder.hold.get(board.versions[-1])
-    waiting = set(held(app_cfg.playing(board.versions[-1]), schedule.get("roster") or [], {})) if hold else set()
+    hold = app_cfg.ladder.hold.get(version)
+    waiting = set(held(app_cfg.playing(version), schedule.get("roster") or [], {})) if hold else set()
     for cid in schedule.get("roster") or []:
         if board.id in entries.get(cid, {}) or cid in (schedule.get("not_run_before") or {}):
             continue
         if cid in waiting:
-            never.append({"config_id": cid, "why": f"Not yet run: the {' and '.join(hold.tiers)} tier is held until the "
-                          "cheaper tiers have run cleanly"})
+            if hold and cid in (hold.models or []):
+                never.append({"config_id": cid, "why": "Not yet run: held back in ladder.hold (cost or availability)"})
+            else:
+                never.append({"config_id": cid, "why": f"Not yet run: the {' and '.join(hold.tiers)} tier is held until the "
+                              "cheaper tiers have run cleanly"})
             continue
         records = drafts.get(cid) or []
         if not records:  # it never answered: the harness or its provider failed, which is no DNF (9 Dec: Drex 1.5)
@@ -929,10 +950,15 @@ def _version_facts(version: str, matches: List[MatchTelemetry], runs_dir: Path, 
     path = Path(rulesets_dir) / f"{version}.json"
     record = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
     prereg = Path(rulesets_dir) / f"{version}.preregistration.json"
-    return {"engine": ("simulator" if seeded == len(matches) else "server" if not seeded else "mixed") if matches else None,
-            "registered_at": record.get("registered_at"), "amendments": record.get("amendments", []),
-            # what a frozen version published before its first game (ladder preregister)
-            "preregistration": json.loads(prereg.read_text(encoding="utf-8")) if prereg.exists() else None}
+    run_path = Path(rulesets_dir) / f"{version}.run.json"
+    run_data = json.loads(run_path.read_text(encoding="utf-8")) if run_path.exists() else {}
+    out = {"engine": ("simulator" if seeded == len(matches) else "server" if not seeded else "mixed") if matches else None,
+           "registered_at": record.get("registered_at"), "amendments": record.get("amendments", []),
+           # what a frozen version published before its first game (ladder preregister)
+           "preregistration": json.loads(prereg.read_text(encoding="utf-8")) if prereg.exists() else None}
+    if run_data.get("run_changes"):
+        out["run_changes"] = run_data["run_changes"]
+    return out
 
 
 def export_site(app_cfg: AppConfig, out_dir: str | Path) -> Dict[str, int]:

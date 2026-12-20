@@ -23,7 +23,10 @@ const standings = await Promise.all(liveBenches.map(async (bench) => {
     clear: mirrored.filter((m) => m.mirror!.ci_low != null && pc.ci_high != null && m.mirror!.ci_low > pc.ci_high).length,
     point: mirrored.filter((m) => m.mirror!.rating! > pc.rating!).length, of: mirrored.length,
   } : null;
-  return { bench, models: all.slice(0, 5), above, contestants: contestants.length, calc, mirror };
+  const board = boards.find((x) => x.id === bench.main);
+  const ver = board?.versions[board.versions.length - 1];
+  const symMirror = Boolean(ver && (meta.rulesets as Record<string, any>)[ver]?.pokechamp_mirror_sheet);
+  return { bench, models: all.slice(0, 5), above, contestants: contestants.length, calc, mirror, symMirror };
 }));
 const stats = [
   [fmtInt(meta.rated_matches), 'rated matches'],
@@ -58,15 +61,17 @@ const stats = [
   </dl>
 
   <h2>Current standings</h2>
-  {standings.map(({ bench, models, above, contestants, calc, mirror }) => (
+  {standings.map(({ bench, models, above, contestants, calc, mirror, symMirror }) => (
     <section class="standing">
       <h3><a href={routes.bench(bench.id)}>{bench.title}</a></h3>
       <p class="small muted">{bench.tagline}</p>
       {mirror && calc && (
         <p class="calc"><strong class="num">{mirror.clear} of {mirror.of}</strong> models have a Mirror rating whose
           interval clears <a href={`/models/${calc.config_id}/`}>{calc.display_name}</a>'s ({mirror.point} rate above it
-          on point ratings). In those games the model is told the bot's sets; the bot plays from the moves it has
-          seen.</p>
+          on point ratings).{' '}
+          {symMirror
+            ? 'In those games both sides hold the exact same six sets and both see the shared team sheet.'
+            : "In those games the model is told the bot's sets; the bot plays from the moves it has seen."}</p>
       )}
       {!mirror && above !== null && calc && (
         <p class="calc"><strong class="num">{above} of {contestants}</strong> models rate above <a href={`/models/${calc.config_id}/`}>{calc.display_name}</a>,

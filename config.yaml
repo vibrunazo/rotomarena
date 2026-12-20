@@ -17,7 +17,7 @@ server:
 # version id.
 # The version the ladder and draft commands play unless given --version. Every version that can be played is under
 # rulesets, by its version id; a version id names exact rules, stored in data/rulesets/<version>.json on its first run.
-play: "c7"
+play: "c8"
 
 rulesets:
   s4:
@@ -343,6 +343,74 @@ rulesets:
       provisional_own_games: 12
       provisional_mirror_games: 10
 
+  # c8 (19 Dec, the user): long-lived Champions BSS Reg M-B ruleset. Gameplay-only freeze (RulesetConfig.gameplay_only):
+  # frozen rules cover ONLY how games and drafts are played and scored — schedule, game counts, price tiers, roster,
+  # check-run length, batch transport, top-level provider_routing, and unused fixed teams all sit outside frozen rules.
+  # Fault-rate DNF is judged once as soon as a model reaches 40 non-forced decisions; PokéChamp sees the shared team
+  # sheet in mirrors (symmetric with LLMs).
+  c8:
+    format: "gen9championsrotomarenabssregmb"
+    team_mode: "draft"
+    pick: 3
+    profile: "ladder"
+    reasoning: "medium"
+    frozen: true
+    layered: true
+    gameplay_only: true
+    pokechamp_mirror_sheet: true
+    thinking_budget: 4096
+    max_output_tokens: 8192
+    draft_max_output_tokens: 16384
+    provider_routing:
+      claude_haiku_5_5: ["Anthropic"]
+      claude_sonnet_5_5: ["Anthropic"]
+      claude_opus_5_5: ["Anthropic"]
+    effort_models: ["openai/", "google/gemini"]
+    answer_attempts: 2
+    battle_state: 3
+    notes_shown: 3
+    drafts: 6
+    min_legal_drafts: 3
+    decision_draft_sampling: "species_sample"
+    local_ctx: 20480
+    local_draft_ctx: 24576
+    infra_void_turns: 2
+    infra_void_share: 0.10
+    fault_rate_threshold: 0.10
+    fault_rate_min_decisions: 40
+    served_reference_games: 10
+    thinking_tag: {line_tokens: 6144, share: 0.20, min_attempts: 100, cap_tokens: 8192}
+    # Run settings (NOT part of frozen rules in c8 — freely adjustable for cost, speed, and availability):
+    schedule:
+      tier_edge_usd: 0.20
+      games_per_set: 3
+      bot_mirrors: {pokechamp: 6, max_damage: 2, random_ai: 2}
+      free_round_robin_games: 3
+      slow_models: ["bonsai_2_27b", "ornith_1_5_35b_a3b", "muse_glimmer_1_5_30b"]
+      bridges: [gpt_6_luna, muse_spark_1_3, glm_5_3_flash]
+      roster: [
+        # free
+        bonsai_2_27b, gpt_oss_20b, nemotron_3_5_super_vl, ornith_1_5_35b_a3b, ling_3_0_tiny, drex_v1_5, minicpm5_2b,
+        laya, muse_glimmer_1_5_30b,
+        # paid, cheapest first (drex_v2_0 gone from OpenRouter 404; ling_3_1_flash & deepseek_v4_pro left out after c7)
+        pplx_decider_v1_2, microsoft_decision_1, jev_1_13, solar_decide_flash, gemini_decision_2,
+        gpt_6_luna_decisions, clef, glm_5_3_flash, mimo_v2_6_flash, gpt_6_luna, claude_haiku_5_5, muse_spark_1_3,
+        solar_pro_4, glm_5_3, qwen3_8_flash, gemma_4_31b, deepseek_v4_1_flash, deepseek_v4_1_flash_1214,
+        gpt_6_luna_pro, mimo_v2_6_pro, qwen3_8_27b, beam_1_0, gemini_3_8_flash, kimi_k3, muse_spark_open,
+        claude_sonnet_5_5, gpt_6_2_sol, gpt_6_1_sol, minimax_m3, gemini_4_hydrogen,
+        # very expensive: held by default in ladder.hold.c8
+        gemini_4_argon, qwen3_8_max_prime, gemini_4_neon, muse_wonder, claude_opus_5_5, grok_4_7, gpt_6_3_astra]
+      not_run_before:
+        gpt_6_astra: "Not run (cost): $10/$50 per million tokens at list price"
+        drex_v2_0: "Not run (unavailable): removed from OpenRouter (404, no endpoints)"
+        ling_3_1_flash: "Not run (prior DNF): 0 legal drafts in c7"
+        deepseek_v4_pro: "Not run (superseded / prior faults): 37% length cutoffs in c7; superseded by DeepSeek V4.1 Flash"
+      credit_funded: {claude_haiku_5_5: "Anthropic", claude_sonnet_5_5: "Anthropic", claude_opus_5_5: "Anthropic"}
+      per_entrant_usd: 10
+      free: {own_neighbour_sets: 8, mirror_model_pairs: 4}
+      provisional_own_games: 12
+      provisional_mirror_games: 10
+
 # The benchmark families the site presents like SWE-bench's: each has its own page and leaderboard tab.
 # The site's price tiers, by cost per game in the main benchmark: a fixed edge, or a reference model (the edge
 # between two reference tiers is halfway, geometrically, between their models' costs; a tier whose model hasn't
@@ -403,9 +471,17 @@ benchmarks:
     title: "Champions BSS Reg M-B · own teams"
     bench: "rotom-champ-bench"
     category: "Pokémon"
-    description: "Pokémon Champions singles under Regulation M-B: each model builds six from the regulation's list, with Champions' Stat Points and Mega Stones, and brings three of them to each battle. Two ladders, its own teams and mirror games on the same team, and Main, their mean; the rules frozen and published before game one."
-    versions: ["c7"]   # 13 Dec: c7 (c6 archived below)
+    description: "Pokémon Champions singles under Regulation M-B: each model builds six from the regulation's list, with Champions' Stat Points and Mega Stones, and brings three of them to each battle. Two ladders, its own teams and symmetric mirror games on the same team, and Main, their mean; gameplay rules frozen and published before game one."
+    versions: ["c8"]   # 19 Dec: c8 (c7 archived below)
     anchor: "gpt_oss_20b"   # local open weights, plays early and often
+  - id: "champions-bss-own-teams-c7"
+    title: "Champions BSS · own teams (c7)"
+    bench: "rotom-champ-bench"
+    category: "Pokémon"
+    description: "c7 (14-15 Dec 2026): 715 rated games paused at $20, zero harness faults; superseded by c8 so scheduling, game counts and pricing sit outside the frozen game rules and PokéChamp sees the shared mirror team sheet."
+    versions: ["c7"]
+    anchor: "gpt_oss_20b"
+    archived: true
   - id: "champions-bss-own-teams-c6"
     title: "Champions BSS · own teams (c6)"
     bench: "rotom-champ-bench"
@@ -458,7 +534,7 @@ ladder:
   anchor_rating: 1500
   # Slow local models (about 25 s a turn): their pairs play after every other pair, the anchor's included, so the
   # quick games fill the rankings first. Ratings appear once the anchor has played.
-  play_last: ["bonsai_2_27b", "ornith_1_5_35b_a3b"]
+  play_last: ["bonsai_2_27b", "ornith_1_5_35b_a3b", "muse_glimmer_1_5_30b"]
   # Played even past a paid model's game cap (the games still count toward it): GPT-6 Luna writing its answers
   # against GPT-6 Luna answering with probabilities, the same model family both ways (added 9 Oct, about $0.03)
   cap_exempt_pairs:
@@ -486,11 +562,20 @@ ladder:
       tiers: ["very expensive"]
       estimates: {gemini_4_argon: 0.2396, qwen3_8_max_prime: 0.254, gemini_4_neon: 0.26, muse_wonder: 0.263,
                   claude_opus_5_5: 0.2752, grok_4_7: 0.3034, gpt_6_2_sol: 0.11, gpt_6_3_astra: 0.44}
+    c8:   # hold very expensive tier by default; add specific config ids to `models: [...]` to pause by cost/availability
+      tiers: ["very expensive"]
+      models: []
+      estimates: {gemini_4_argon: 0.2396, qwen3_8_max_prime: 0.254, gemini_4_neon: 0.26, muse_wonder: 0.263,
+                  claude_opus_5_5: 0.2752, grok_4_7: 0.3034, gpt_6_2_sol: 0.11, gpt_6_3_astra: 0.44}
   # A layered version's money: run settings outside its frozen rules, published with each run (BudgetConfig).
   # c7, 13 Dec (the user): a $60 cap to start, liftable once the run looks right and more models join; the run pauses
   # every $20 for a look (raise pause_at_usd to go on)
   budget:
     c7: {cap_usd: 60, pause_at_usd: 40}
+    c8: {cap_usd: 60, pause_at_usd: 10}
+  # Optional per-model game-count targets (outside frozen rules in c8), e.g. to play more games on a temporarily free
+  # model or cap an expensive one: {c8: {some_model: {own_team: 40, mirror: 16}}}
+  game_targets: {}
   parallel_games: 4         # games of a set played at once; local servers batch them (GPT-OSS 2.4x, Qwen 1.6x)
   provisional_games: 16     # a full placement
   max_autopilot: 0.5        # a match is void when either side fell back on more than half its turns
@@ -699,7 +784,7 @@ agents:
     display_name: "Claude Haiku 5.5"
     provider: "openrouter"
     model: "anthropic/claude-haiku-5.5"
-    batch: {c7: true}   # 13 Dec (the user): c7 batches every model whose batches are a verified discount
+    batch: {c7: true, c8: true}   # 13 Dec (the user): c7 batches every model whose batches are a verified discount
     released: "2026-10-07"
     max_games: 8
     extra_games: {c3: 55, c4: 67, c5: 112}
@@ -718,7 +803,7 @@ agents:
     max_games: 0
     extra_games: {c4: 15, c5: 30}   # c5: placement (anchor, PokéChamp, chimps), then neighbours (13 Oct: 18; 16 Oct: 30, batched, on the plan's rotating Claude credits)
     pairing: {c5: "neighbours"}
-    batch: {c5: true, c7: true}   # 16 Oct: OpenRouter's Batch API, about half price (tested on Argon and Sol: thinking intact)
+    batch: {c5: true, c7: true, c8: true}   # 16 Oct: OpenRouter's Batch API, about half price (tested on Argon and Sol: thinking intact)
     opponents: {c4: ["gemini_3_8_flash", "gpt_6_luna_pro", "gpt_6_luna", "claude_opus_5_5", "gpt_oss_20b"]}
     weights: "closed"
   claude_opus_5_5:
@@ -731,7 +816,7 @@ agents:
     max_games: 0
     extra_games: {c4: 15, c5: 30}   # c5: placement (anchor, PokéChamp, chimps), then neighbours (13 Oct: 18; 16 Oct: 30, batched, on the plan's rotating Claude credits)
     pairing: {c5: "neighbours"}
-    batch: {c5: true, c7: true}   # 16 Oct: OpenRouter's Batch API, about half price (tested on Argon and Sol: thinking intact)
+    batch: {c5: true, c7: true, c8: true}   # 16 Oct: OpenRouter's Batch API, about half price (tested on Argon and Sol: thinking intact)
     opponents: {c4: ["gemini_3_8_flash", "gpt_6_luna_pro", "gpt_6_luna", "claude_sonnet_5_5", "gpt_oss_20b"]}
     weights: "closed"
   gpt_6_luna:
@@ -748,7 +833,7 @@ agents:
     display_name: "GPT-6 Luna Pro"
     provider: "openrouter"
     model: "openai/gpt-6-luna-pro"
-    batch: {c7: true}   # 13 Dec (the user): c7 batches every model whose batches are a verified discount
+    batch: {c7: true}   # unbatched in c8 (batched averaged 4.3h/game in c7; direct is ~$0.02/game and batch is unfrozen in c8)
     released: "2026-09-22"
     max_games: 8
     extra_games: {c3: 55, c4: 67, c5: 13}   # c5: 21 games, the mid price tier (12 Oct): placement 9, then 4 sets of neighbours
@@ -880,7 +965,7 @@ agents:
     model: "openai/gpt-6.2-sol"
     # c6 batched: default taken 7 Dec; reversible until the freeze. Only the two Sol models are batched in c6: the
     # Claude models run on credits (batching saves no cash), GPT-6 Luna Pro would save under $0.50 for 42 slow games
-    batch: {c6: true, c7: true}
+    batch: {c6: true, c7: true, c8: true}
     released: "2026-11-17"
     weights: "closed"
   muse_ember_1_1:   # added 8 Dec (user: "add to rotomarena", from an X post): Meta's lightweight execution model, the
@@ -976,7 +1061,7 @@ agents:
     pairing: {c5: "neighbours"}
     # c6 batched too: default taken 7 Dec; reversible until the freeze. Only the two Sol models are batched in c6: the
     # Claude models run on credits (batching saves no cash), GPT-6 Luna Pro would save under $0.50 for 42 slow games
-    batch: {c5: true, c6: true, c7: true}   # 16 Oct: OpenRouter's Batch API, about half price (tested on Argon and Sol: thinking intact)
+    batch: {c5: true, c6: true, c7: true, c8: true}   # 16 Oct: OpenRouter's Batch API, about half price (tested on Argon and Sol: thinking intact)
     weights: "closed"
   mimo_v2_6_pro:
     type: "direct_llm"
@@ -1065,7 +1150,7 @@ agents:
     weights: "closed"
   gpt_6_3_astra:  # 13 Dec (the user): in c7's roster, batched
     active: true
-    batch: {c7: true}
+    batch: {c7: true, c8: true}
     type: "direct_llm"
     display_name: "GPT-6.3 Astra"
     provider: "openrouter"

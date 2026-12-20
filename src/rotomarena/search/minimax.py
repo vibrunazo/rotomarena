@@ -9,7 +9,7 @@ from pydantic import BaseModel, Field
 from poke_env.battle import Battle, MoveCategory
 from poke_env.player import BattleOrder, DefaultBattleOrder, SingleBattleOrder
 from rotomarena.search.heuristics import evaluate_battle_state
-from rotomarena.search.opponent_model import sample_opponent_actions
+from rotomarena.search.opponent_model import TeamSheetEntry, sample_opponent_actions
 from rotomarena.search.simulator import simulate_turn_outcome
 
 
@@ -42,7 +42,9 @@ class PokeChampSearchEngine:
         }
         self.top_k_opp = top_k_opp
 
-    async def search(self, battle: Battle, just_switched: bool = False) -> Tuple[BattleOrder, SearchTreeTelemetry]:
+    async def search(self, battle: Battle, just_switched: bool = False,
+                     open_sheet: bool = False,
+                     mirror_sheet: Optional[List[TeamSheetEntry]] = None) -> Tuple[BattleOrder, SearchTreeTelemetry]:
         """Picks the action whose worst simulated outcome is best (alpha-beta pruned). Ties go to the first listed:
         moves come before switches, so equally bad options mean attacking."""
         start_time = time.perf_counter()
@@ -71,7 +73,8 @@ class PokeChampSearchEngine:
         best_order: Optional[BattleOrder] = None
         best_label = ""
         alpha = -float("inf")
-        opp_actions = sample_opponent_actions(battle, top_k=self.top_k_opp)
+        opp_actions = sample_opponent_actions(battle, top_k=self.top_k_opp, open_sheet=open_sheet,
+                                              mirror_sheet=mirror_sheet)
 
         for act_type, act_obj, is_tera, label in player_actions:
             worst_opp_score = float("inf")
@@ -88,6 +91,8 @@ class PokeChampSearchEngine:
                     opp_action_target=opp_tgt,
                     weights=self.evaluation_weights,
                     just_switched=just_switched,
+                    open_sheet=open_sheet,
+                    mirror_sheet=mirror_sheet,
                 )
                 worst_opp_score = min(worst_opp_score, sim_score)
                 if worst_opp_score <= alpha:

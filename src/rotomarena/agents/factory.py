@@ -293,7 +293,11 @@ def create_agent_instance(
     if agent_cfg.type == "decision":
         return DecisionPlayer(client=decision_client, **common)
     if agent_cfg.type == "pokechamp":
-        return PokeChampPlayer(evaluation_weights=agent_cfg.evaluation_weights, **common)
+        return PokeChampPlayer(
+            evaluation_weights=agent_cfg.evaluation_weights,
+            mirror_open_sheet=bool(app_config.ruleset.pokechamp_mirror_sheet),
+            **common,
+        )
     if agent_cfg.type == "max_damage":
         return MaxDamagePlayer(**common)
     if agent_cfg.type == "heuristic":

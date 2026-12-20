@@ -245,10 +245,12 @@ def withdrawals(matches: List[MatchTelemetry], rules: Dict, rulings=None) -> Dic
         matches = [m for m in matches if void_reason(m, 1.0) is None]
     out: Dict[str, str] = {}
     threshold, least = rules.get("fault_rate_threshold"), rules.get("fault_rate_min_decisions") or 0
-    check_run = rules.get("check_run_games") or 1
+    gameplay_only = bool(rules.get("gameplay_only"))
+    check_run = rules.get("served_reference_games") or rules.get("check_run_games") or (10 if gameplay_only else 1)
+    fault_min_games = 1 if gameplay_only else check_run
     models = sorted({p.config_id for m in matches for p in m.players if p.agent_type in ("direct_llm", "decision")})
     for cid in models:
-        judged = judged_games(matches, cid, check_run, least) if layered else matches
+        judged = judged_games(matches, cid, fault_min_games, least) if layered else matches
         faults, asked = fault_rate(judged or [], cid)
         if threshold and asked and asked >= least and faults / asked > threshold:
             out[cid] = (f"DNF (fault rate): {faults} of its {asked} decisions ended in a default move after its second "

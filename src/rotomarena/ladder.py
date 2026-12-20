@@ -944,7 +944,13 @@ async def two_ladders_run(app_cfg: AppConfig, log: Callable[[str], None] = print
     two players while its projected cost stays reserved against the cap. A model that becomes unavailable sits out
     the rest of the run (the same command resumes). A halt stops everything at once, carried sets too."""
     from rotomarena.gate import admit, billed, budget, credit_funded, load_run, rulings, spend, state_rules
+    from rotomarena.rulesets import RulesChanged, run_problems
     from rotomarena.schedule import held, plan_wave
+
+    if app_cfg.ruleset.gameplay_only:
+        rp = run_problems(app_cfg)
+        if rp:
+            raise RulesChanged(f"version {app_cfg.ruleset.version!r} run configuration problems: " + "; ".join(rp))
 
     resting: set = set()
     # Sets playing now, by a key of their own: their projected cost, not yet in the spend (carried sets across waves)
@@ -980,11 +986,11 @@ async def two_ladders_run(app_cfg: AppConfig, log: Callable[[str], None] = print
             # checked and reserved with no await between, so sets starting at once can't pass the cap together
             cost = set_cost(now, s)
             cap, pause = budget(app_cfg)
-            if pause is not None and pause < cap and spent + sum(reserved.values()) + cost > pause:
+            if cost > 0 and pause is not None and pause < cap and spent + sum(reserved.values()) + cost > pause:
                 raise RunHalted(f"paused for a look at ${pause:.2f} (ladder.budget): ${spent:.2f} spent and "
                                 f"${sum(reserved.values()):.2f} playing, and {s.a} vs {s.b} would bring it past; "
                                 f"raise pause_at_usd to continue")
-            if spent + sum(reserved.values()) + cost > cap:
+            if cost > 0 and spent + sum(reserved.values()) + cost > cap:
                 raise RunHalted(f"the cap: ${spent:.2f} spent and ${sum(reserved.values()):.2f} playing, and "
                                 f"{s.a} vs {s.b} would bring it past ${cap:.2f}")
             key = next(keys)
@@ -1050,8 +1056,9 @@ async def two_ladders_run(app_cfg: AppConfig, log: Callable[[str], None] = print
                 # and the driver published it as the run's end. A run ends only when every model is decided.
                 gone = withdrawals(load_matches(app_cfg.telemetry.output_dir, app_cfg.ruleset.version),
                                    state_rules(app_cfg), rulings(app_cfg))
+                cost_paused = set(run.get("cost_paused") or [])
                 undecided = [k for k in playable if k not in run["admitted"] and k not in run["not_run"]
-                             and k not in waiting]
+                             and k not in waiting and k not in cost_paused]
                 paused = [k for k, why in gone.items() if why.startswith("paused")]
                 from rotomarena.gate import check_run_done
                 capped = [k for k in undecided if check_run_done(app_cfg, state, k)]
@@ -1065,8 +1072,13 @@ async def two_ladders_run(app_cfg: AppConfig, log: Callable[[str], None] = print
                                         f"sitting out {', '.join(sorted(resting))}" if resting else "",
                                         f"paused for a ruling (ladder.served_names) {', '.join(paused)}" if paused else "")
                                         if part))
+                notes = []
+                if waiting:
+                    notes.append(f"held until the hold is lifted: {', '.join(waiting)}")
+                if cost_paused:
+                    notes.append(f"paused on per_entrant_usd (played games stay rated): {', '.join(sorted(cost_paused))}")
                 log("two ladders: no model has games left to play"
-                    + (f" (held until the hold is lifted: {', '.join(waiting)})" if waiting else ""))
+                    + (f" ({'; '.join(notes)})" if notes else ""))
                 return
             wave_no += 1
             log(f"{time.strftime('%Y-%m-%d %H:%M')} wave {wave_no}: {len(wave)} sets"

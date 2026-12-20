@@ -6,6 +6,7 @@ from typing import Dict, List, Optional
 from poke_env.battle import Battle, Move, MoveCategory, Pokemon, SideCondition, Status
 from rotomarena.llm.prompts import move_priority
 from rotomarena.search.heuristics import evaluate_battle_state, get_type_effectiveness
+from rotomarena.search.opponent_model import TeamSheetEntry, known_opponent
 
 
 DEFAULT_SWITCH_COST = 0.1  # sweep vs MaxDamage, 40 games per value: 0 -> 43% wins, 0.1 -> 66% (best for both bots)
@@ -115,10 +116,10 @@ def estimate_typed_attack(attack_type: str, attacker: Pokemon, defender: Pokemon
 
 
 def estimate_best_hit(attacker: Pokemon, defender: Pokemon) -> float:
-    """The attacker's strongest hit: its known damaging moves, else an 80 BP attack of each of its types."""
-    known = [estimate_damage_fraction(m, attacker, defender) for m in attacker.moves.values()]
-    if any(known):
-        return max(known)
+    """The attacker's strongest hit: its known moves (even if all deal 0 against an immunity or status set),
+    else an 80 BP attack of each of its types when no moves are known yet."""
+    if attacker.moves:
+        return max((estimate_damage_fraction(m, attacker, defender) for m in attacker.moves.values()), default=0.0)
     return max((estimate_typed_attack(t, attacker, defender) for t in _type_names(attacker)), default=0.0)
 
 
@@ -138,10 +139,10 @@ _NEEDS_AN_ATTACK = {"suckerpunch", "thunderclap"}
 
 
 def _opponent_attack(battle: Battle, opp_action_type: str, opp_action_target: str, target: Pokemon,
-                     attacking: bool = True) -> float:
+                     attacking: bool = True, opp: Optional[Pokemon] = None) -> float:
     """Damage the opponent's sampled action deals to `target` (0 when the opponent switches). `attacking`: whether
     we use a damaging move this turn (Sucker Punch fails otherwise)."""
-    opp = battle.opponent_active_pokemon
+    opp = opp if opp is not None else battle.opponent_active_pokemon
     if opp_action_type == "SWITCH":
         return 0.0
     if not attacking and opp_action_target in _NEEDS_AN_ATTACK:
@@ -260,15 +261,21 @@ def simulate_turn_outcome(
     opp_action_target: str,
     weights: Optional[Dict[str, float]] = None,
     just_switched: bool = False,
+    open_sheet: bool = False,
+    mirror_sheet: Optional[List[TeamSheetEntry]] = None,
 ) -> float:
     """
     Simulates a 1-turn transition between player action and opponent action,
     returning the estimated resulting state score. `just_switched`: our active Pokémon came in by our own switch
-    last turn, so switching it straight back out costs more (the ping-pong brake).
+    last turn, so switching it straight back out costs more (the ping-pong brake). `open_sheet`: symmetric mirror
+    match where the opponent's full set is known from our own team sheet.
     """
     base_eval = evaluate_battle_state(battle, weights)
     active = battle.active_pokemon
-    opp = battle.opponent_active_pokemon
+    opp = (
+        known_opponent(battle.opponent_active_pokemon, battle.team.values(), sheet=mirror_sheet)
+        if open_sheet else battle.opponent_active_pokemon
+    )
     if not active or not opp:
         return base_eval
 
@@ -277,7 +284,7 @@ def simulate_turn_outcome(
         switch_in = next((m for m in battle.available_switches if m.species == player_action_target), None)
         if switch_in is None:
             return base_eval
-        incoming = _opponent_attack(battle, opp_action_type, opp_action_target, switch_in, attacking=False)
+        incoming = _opponent_attack(battle, opp_action_type, opp_action_target, switch_in, attacking=False, opp=opp)
         hazards = entry_hazard_damage(battle, switch_in)
         threat_next_turn = estimate_best_hit(switch_in, opp)
         # switch_cost: the tempo a switch gives away; without it the bots switched on half their turns
@@ -292,7 +299,7 @@ def simulate_turn_outcome(
                                   or (outspeeds and threat_next_turn >= opp.current_hp_fraction))
         if holds:
             delta = 0.4 * (0.5 * threat_next_turn - incoming - hazards) - switch_cost
-            if _opponent_attack(battle, opp_action_type, opp_action_target, active) >= active.current_hp_fraction:
+            if _opponent_attack(battle, opp_action_type, opp_action_target, active, opp=opp) >= active.current_hp_fraction:
                 delta += 0.2  # staying in would have cost the active Pokémon
         else:
             delta = -0.5 - switch_cost
@@ -309,7 +316,7 @@ def simulate_turn_outcome(
     if opp_action_type == "SWITCH":
         player_dmg *= 0.5  # the hit lands on a switch-in, likely one that resists it
     opp_dmg = _opponent_attack(battle, opp_action_type, opp_action_target, active,
-                               attacking=player_move.category != MoveCategory.STATUS)
+                               attacking=player_move.category != MoveCategory.STATUS, opp=opp)
 
     opp_move = opp.moves.get(opp_action_target) if opp_action_type == "MOVE" else None
     priority = move_priority(player_move) - (move_priority(opp_move) if opp_move else 0)

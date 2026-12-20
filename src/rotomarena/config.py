@@ -310,6 +310,23 @@ class RulesetConfig(BaseModel):
         "judged once, when a model's check run ends, and a new served model name pauses a model instead of ending it "
         "(results.withdrawals). Unset: c6's freeze, whole",
     )
+    gameplay_only: Optional[bool] = Field(
+        default=None,
+        description="c8 onward, with frozen and layered: frozen rules cover only how each game and draft is played "
+        "and scored. Schedule, game counts, price tiers, roster, check-run length, batching transport, top-level "
+        "provider_routing, and unused fixed teams are run settings outside the freeze. Fault rate is judged once as "
+        "soon as a model reaches fault_rate_min_decisions non-forced decisions, without waiting for game 10.",
+    )
+    pokechamp_mirror_sheet: Optional[bool] = Field(
+        default=None,
+        description="c8 onward: in mirror matches PokéChamp uses the shared team sheet (exact opponent moves, "
+        "abilities and stats from turn 1), matching the open-team-sheet information given to LLMs.",
+    )
+    served_reference_games: Optional[int] = Field(
+        default=None, ge=1,
+        description="c8 onward: how many initial games establish a model's reference served model names for "
+        "served_name_change, decoupled from schedule.bot_mirrors.",
+    )
     infra_void_turns: Optional[int] = Field(
         default=None, ge=1,
         description="c6 onward: only infrastructure failures void a game. A side voids it when at least this many of "
@@ -392,10 +409,12 @@ class RulesetConfig(BaseModel):
 
 
 class HoldConfig(BaseModel):
-    """Price tiers held back in a scheduled version (LadderConfig.hold): set by price tier, never by results. A model's
-    tier is its check run's (schedule.tier_of); before its check run, the tier of its estimate here."""
+    """Price tiers or specific models held back in a scheduled version (LadderConfig.hold): set by price, cost, or
+    availability — never by win/loss results. A model's tier is its check run's (schedule.tier_of); before its check
+    run, the tier of its estimate here."""
 
-    tiers: List[str] = Field(description="The held tiers, e.g. [\"very expensive\"]")
+    tiers: List[str] = Field(default_factory=list, description="The held tiers, e.g. [\"very expensive\"]")
+    models: List[str] = Field(default_factory=list, description="Specific config ids held back (paused by cost or availability)")
     estimates: Dict[str, float] = Field(
         default_factory=dict, description="{config id: estimated cost per game at list price} for models before their "
         "check run (an earlier version's cost per game, or its tokens per game at the model's list price)")
@@ -444,6 +463,23 @@ class LadderConfig(BaseModel):
 
     budget: Dict[str, BudgetConfig] = Field(
         default_factory=dict, description="Ruleset version -> its money, for a layered version (BudgetConfig)")
+    game_targets: Dict[str, Dict[str, Dict[str, int]]] = Field(
+        default_factory=dict,
+        description="Ruleset version -> {config_id: {'own_team': N, 'mirror': M}} optional per-model game-count "
+        "targets (outside frozen rules) to play extra games on temporarily free models or cap expensive ones")
+
+    @model_validator(mode="after")
+    def _validate_game_targets(self) -> "LadderConfig":
+        for ver, per_model in (self.game_targets or {}).items():
+            for cid, kinds in per_model.items():
+                for kind, count in kinds.items():
+                    if kind not in ("own_team", "mirror"):
+                        raise ValueError(f"ladder.game_targets[{ver!r}][{cid!r}]: unknown kind {kind!r} (expected 'own_team' or 'mirror')")
+                    if count < 0:
+                        raise ValueError(f"ladder.game_targets[{ver!r}][{cid!r}][{kind!r}]: count must be >= 0, got {count}")
+                    if kind == "mirror" and count % 2 != 0:
+                        raise ValueError(f"ladder.game_targets[{ver!r}][{cid!r}]['mirror']: must be even (paired drafts), got {count}")
+        return self
     served_names: Dict[str, ServedNamesConfig] = Field(
         default_factory=dict, description="Ruleset version -> the rulings on its paused models (ServedNamesConfig)")
 

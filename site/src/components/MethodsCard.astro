@@ -39,6 +39,9 @@ const LABELS: Record<string, string> = {
   control_team: 'Control bots play', battle_prompt: 'Battle prompt (sha256, first 12)', dex_text: 'Showdown texts (sha256)',
   decision_prompt: 'Decision-model prompt (sha256)', draft_prompt: 'Draft prompt (sha256)',
   decision_draft_prompt: 'Decision-model draft prompt (sha256)',
+  gameplay_only: 'Gameplay-only freeze (schedule outside rules)',
+  pokechamp_mirror_sheet: 'PokéChamp sees shared mirror team sheet',
+  served_reference_games: 'Served-model reference window (games)',
 };
 const PER_MODEL = ['thinking_exceptions', 'provider_routing', 'agent_versions'];
 const ruleRows = Object.entries(rules).filter(([k, v]) => k !== 'version' && !PER_MODEL.includes(k) && v !== null && typeof v !== 'object')
@@ -64,8 +67,9 @@ const aboveCap = tagRows.flatMap(({ m, t }) => t.above_cap.map((a) => ({ m, ...a
 const taggedIds = leaderboard.thinking_tagged ?? [];
 const refitRows = everyone.filter((m) => m.boards[board.id].untagged_refit);
 const elo = (x: number | null | undefined) => (x == null ? '—' : String(Math.round(x)));
-// c6: whether the stored per-model requests carry a session id (one upstream per game)
-const sticky = Object.values((rules.per_model ?? {}) as Record<string, any>).some((e) => e?.battle_request?.session_id);
+// c6+: whether direct OpenRouter requests carry a session id (stored per-model in c6/c7; always enabled for frozen
+// gameplay_only versions like c8+ where session_id is omitted from the frozen rules payload)
+const sticky = Boolean(rules.gameplay_only) || Object.values((rules.per_model ?? {}) as Record<string, any>).some((e) => e?.battle_request?.session_id);
 ---
 <section class="prose">
   <p class="lede">
@@ -123,6 +127,15 @@ const sticky = Object.values((rules.per_model ?? {}) as Record<string, any>).som
     A game ends when a side has no Pokémon left, or in a tie at Showdown's turn limit (turn 1000); a tie counts half a
     win each. Ranks don't depend on the anchor: it only fixes where the scale sits.
   </p>
+  {rules.gameplay_only && (
+    <p>
+      <strong>Game counts and stopping policy:</strong> Frozen rules cover only how each game and draft is played and
+      scored. Scheduling, game counts, price tiers and holds sit outside the frozen rules and vary by cost, speed and
+      availability — games are never stopped based on win/loss results, and all valid non-void games by active models
+      stay rated with 95% confidence intervals shown (cost caps only pause future games and never unrate played ones;
+      changes to run settings are logged in <code>{version}.run.json</code>).
+    </p>
+  )}
 </div>
 
 <h2>Players and scaffolds</h2>
@@ -152,7 +165,10 @@ const sticky = Object.values((rules.per_model ?? {}) as Record<string, any>).som
       the same way, one question at a time: six picks, then each set's ability, item (Item Clause enforced by leaving
       taken items out), nature, spread from a short list of presets, and moves.</li>
     <li><strong>Control bots</strong> play a copy of their opponent's team, so only the play differs: Chimps at the Zoo
-      picks a legal action uniformly at random; PokéChamp searches one turn ahead from what has been revealed, after
+      picks a legal action uniformly at random; PokéChamp searches one turn ahead{' '}
+      {rules.pokechamp_mirror_sheet
+        ? 'using the shared team sheet in mirrors (matching what language models see)'
+        : 'from what has been revealed'}, after
       Karten, Nguyen and Jin's design. The bots never play each other.</li>
   </ul>
   <p>This is a mix of model-specific and common scaffolds: every language model gets the same prompt and harness; decision models and bots get the interfaces they can use.</p>
@@ -160,7 +176,7 @@ const sticky = Object.values((rules.per_model ?? {}) as Record<string, any>).som
 
 <h2>Settings and thinking, per model</h2>
 <p class="prose small muted">
-  As its rated games recorded them (batching from the registry), and as observed in those games; * marks a model whose
+  As its rated games recorded them (batching from observed match tags), and as observed in those games; * marks a model whose
   games were played under more than one setting (the most common is shown). Thinking is the tokens per request that
   providers reported, in games played through the API; some providers report none. A budget is sent to every model,
   but some providers think past it, and the output cap is the limit nearly every provider enforces (on c5 one did not:
@@ -336,7 +352,7 @@ const sticky = Object.values((rules.per_model ?? {}) as Record<string, any>).som
   <>
     <h2>Published before the first game</h2>
     <div class="prose small">
-      <p>Rules hash <code>{prereg.rules_hash}</code>; rules file <code>{prereg.rules_file_sha256}</code>; code
+      <p>{prereg.game_rules_hash && <>Game rules hash <code>{prereg.game_rules_hash}</code> (invariant as models join);{' '}</>}Rules hash <code>{prereg.rules_hash}</code>; rules file <code>{prereg.rules_file_sha256}</code>; code
         <code>{prereg.repo_commit}</code>{prereg.repo_uncommitted_changes ? ' (with uncommitted changes)' : ''}; Pokémon
         Showdown <code>{prereg.showdown_commit}</code>. Every draft's team hash is in
         <code>data/rulesets/{version}.preregistration.json</code>.</p>

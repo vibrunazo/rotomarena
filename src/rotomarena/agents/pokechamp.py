@@ -7,12 +7,13 @@ from __future__ import annotations
 
 import statistics
 from types import SimpleNamespace
-from typing import Dict, Optional
+from typing import Dict, List, Optional
 from poke_env.battle import Battle
 from poke_env.player import BattleOrder
 
 from rotomarena.agents.base import BaseBenchmarkPlayer
 from rotomarena.search.minimax import PokeChampSearchEngine
+from rotomarena.search.opponent_model import TeamSheetEntry, snapshot_team_sheet
 from rotomarena.search.simulator import estimate_best_hit
 
 
@@ -28,6 +29,7 @@ class PokeChampPlayer(BaseBenchmarkPlayer):
         evaluation_weights: Optional[Dict[str, float]] = None,
         battle_format: str = "gen9ou",
         team: Optional[str] = None,
+        mirror_open_sheet: bool = False,
         **kwargs,
     ):
         super().__init__(
@@ -38,14 +40,26 @@ class PokeChampPlayer(BaseBenchmarkPlayer):
             **kwargs,
         )
         self.search_engine = PokeChampSearchEngine(evaluation_weights=evaluation_weights)
+        self.mirror_open_sheet = mirror_open_sheet
+        self.mirror_sheets: Dict[str, List[TeamSheetEntry]] = {}  # battle tag -> immutable initial 6-set snapshot
         self.switched_on: Dict[str, int] = {}  # battle tag -> the turn of its last voluntary switch
+
+    def _sheet_for(self, battle: Battle) -> Optional[List[TeamSheetEntry]]:
+        if not (self.mirror and self.mirror_open_sheet):
+            return None
+        tag = battle.battle_tag
+        if tag not in self.mirror_sheets and battle.team:
+            self.mirror_sheets[tag] = snapshot_team_sheet(battle.team.values())
+        return self.mirror_sheets.get(tag)
 
     def teampreview(self, battle: Battle) -> str:
         """Brings the Pokémon with the best matchups against the opponent's whole team (the damage each would deal
         minus what it would take, averaged over their six), a Mega Stone holder slightly preferred; the best one
         leads. Formats where all six play only choose the lead, the same way."""
+        self._sheet_for(battle)  # snapshot the initial 6 sets before any battle mutations occur
         members = list(battle.team.values())
-        opponents = list(getattr(battle, "teampreview_opponent_team", None) or [])
+        opponents = (list(battle.team.values()) if self.mirror and self.mirror_open_sheet
+                     else list(getattr(battle, "teampreview_opponent_team", None) or []))
 
         def score(mon) -> float:
             if not opponents:
@@ -72,8 +86,13 @@ class PokeChampPlayer(BaseBenchmarkPlayer):
     async def _async_choose_move(self, battle: Battle) -> BattleOrder:
         """Runs the search and records its telemetry."""
         voluntary = bool(battle.active_pokemon and not battle.active_pokemon.fainted)
+        sheet = self._sheet_for(battle)
         order, telemetry = await self.search_engine.search(
-            battle, just_switched=self.switched_on.get(battle.battle_tag) == battle.turn - 1)
+            battle,
+            just_switched=self.switched_on.get(battle.battle_tag) == battle.turn - 1,
+            open_sheet=bool(self.mirror and self.mirror_open_sheet),
+            mirror_sheet=sheet,
+        )
         if voluntary and telemetry.best_action.startswith("SWITCH"):
             self.switched_on[battle.battle_tag] = battle.turn
 
