@@ -311,7 +311,8 @@ def test_the_tracked_c6_entry_is_still_the_frozen_c6():
     assert {k: v for k, v in cur.items() if k != "per_model"} == {k: v for k, v in stored.items() if k != "per_model"}
     changed_pm = {k for k in set(cur["per_model"]) | set(stored["per_model"])
                   if cur["per_model"].get(k) != stored["per_model"].get(k)}
-    assert changed_pm <= {"pokechamp", "max_damage"}
+    # pokechamp/max_damage: c8 open-sheet upgrade; muse_spark_1_3: OpenRouter retired -contributor slug (20 Dec)
+    assert changed_pm <= {"pokechamp", "max_damage", "muse_spark_1_3"}
     if changed_pm:
         assert not same_rules(cur, stored)  # freeze guard refuses to mix upgraded bot code into archived c6
 
