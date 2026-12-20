@@ -424,3 +424,57 @@ def test_tracked_c8_config_is_ready_and_clean():
     assert c7_board.archived is True and c7_board.versions == ["c7"]
     main_board = next(b for b in cfg.benchmarks if b.id == "champions-bss-own-teams")
     assert main_board.archived is False and main_board.versions == ["c8"]
+
+
+def test_estimated_cost_uses_hold_estimates_batch_discount_and_realistic_bss_tokens(monkeypatch):
+    from rotomarena import costs
+
+    monkeypatch.setattr(costs, "openrouter_prices", lambda: {
+        "openai/gpt-6.2-sol": {"prompt": 2e-6, "completion": 10e-6},
+        "openai/gpt-6.1-sol": {"prompt": 2e-6, "completion": 10e-6},
+        "meta/muse-spark-1.3": {"prompt": 1.25e-6, "completion": 4.25e-6},
+    })
+    cfg = AppConfig.load(ROOT / "config.yaml")
+    # Uses hold.estimates (0.11) x 0.5 batch discount = $0.055/game (not $1.13!)
+    assert costs.estimated_cost_per_game(cfg.agents["gpt_6_2_sol"], cfg) == pytest.approx(0.055)
+    # Unestimated batched BSS model: 15 * (2200*2e-6 + 800*10e-6) * 0.5 = $0.093/game
+    assert costs.estimated_cost_per_game(cfg.agents["gpt_6_1_sol"], cfg) == pytest.approx(0.093)
+    # Unestimated direct BSS model: 15 * (2200*1.25e-6 + 800*4.25e-6) = $0.09225/game
+    assert costs.estimated_cost_per_game(cfg.agents["muse_spark_1_3"], cfg) == pytest.approx(0.09225)
+
+
+def test_budget_pause_drains_inflight_carried_sets_before_halting(monkeypatch):
+    import asyncio
+    from rotomarena import gate, ladder
+    from rotomarena.schedule import PlannedSet
+    from tests.test_schedule import _mock_run
+
+    cfg = _mock_run(monkeypatch, "abc", {"a"}, lambda playing: (
+        [] if playing else [
+            PlannedSet("a", "b", "own_team", 3, "batched"),
+            PlannedSet("c", "b", "own_team", 3, "api"),
+        ]
+    ))
+    cfg.ruleset.layered = True
+    cfg.ruleset.gameplay_only = True
+    cfg.ladder.budget[cfg.ruleset.version] = BudgetConfig(cap_usd=60, pause_at_usd=10)
+    # First set (carried batch 'a vs b') costs $0.30 (fits under $10 from $9.60); second set ('c vs b') costs $0.30 -> trips pause!
+    monkeypatch.setattr(gate, "spend", lambda *a: 9.60)
+    monkeypatch.setattr(gate, "billed", lambda matches, cid: [0.05])
+    carried_finished = False
+    api_started = False
+
+    async def fake_play(a, b, app_cfg, start, games, match_kind="own_team"):
+        nonlocal carried_finished, api_started
+        if a == "a":
+            await asyncio.sleep(0.05)  # stays in flight while 'c vs b' hits pause_at_usd
+            carried_finished = True
+            return 3
+        api_started = True
+        return 3
+
+    monkeypatch.setattr(ladder, "play_set", fake_play)
+    with pytest.raises(ladder.RunHalted, match="paused for a look at \\$10.00"):
+        asyncio.run(ladder.two_ladders_run(cfg, log=lambda m: None))
+    assert carried_finished is True  # in-flight batch finished cleanly instead of being cancelled
+    assert api_started is False  # over-budget set was never started

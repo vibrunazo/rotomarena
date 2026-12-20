@@ -960,6 +960,7 @@ async def two_ladders_run(app_cfg: AppConfig, log: Callable[[str], None] = print
     # finished wave 1 by 13:45 and everything idled until 18:42. Batched sets now carry over into later waves.
     carried: Dict[asyncio.Task, Any] = {}  # task: its PlannedSet
     progress = False  # since the last plan: a game played, a model rested, a carried set started or ended
+    halt_reason: Optional[str] = None  # budget pause/cap hit: stop starting new sets and drain in-flight sets cleanly
     funded = credit_funded(app_cfg)
     drafts = load_drafts(app_cfg.drafts_dir, version=app_cfg.ruleset.version, fmt=app_cfg.ruleset.format)
 
@@ -977,8 +978,10 @@ async def two_ladders_run(app_cfg: AppConfig, log: Callable[[str], None] = print
         return total
 
     async def stream(sets) -> None:
-        nonlocal progress
+        nonlocal progress, halt_reason
         for s in sets:
+            if halt_reason is not None:
+                return
             if {s.a, s.b} & resting:
                 continue
             now = version_state(app_cfg, rate=False)
@@ -987,12 +990,18 @@ async def two_ladders_run(app_cfg: AppConfig, log: Callable[[str], None] = print
             cost = set_cost(now, s)
             cap, pause = budget(app_cfg)
             if cost > 0 and pause is not None and pause < cap and spent + sum(reserved.values()) + cost > pause:
-                raise RunHalted(f"paused for a look at ${pause:.2f} (ladder.budget): ${spent:.2f} spent and "
-                                f"${sum(reserved.values()):.2f} playing, and {s.a} vs {s.b} would bring it past; "
-                                f"raise pause_at_usd to continue")
+                halt_reason = (f"paused for a look at ${pause:.2f} (ladder.budget): ${spent:.2f} spent and "
+                               f"${sum(reserved.values()):.2f} playing, and {s.a} vs {s.b} would bring it past; "
+                               f"raise pause_at_usd to continue")
+                if reserved:
+                    log(f"  budget pause reached; letting {len(reserved)} in-flight set(s) finish before halting")
+                return
             if cost > 0 and spent + sum(reserved.values()) + cost > cap:
-                raise RunHalted(f"the cap: ${spent:.2f} spent and ${sum(reserved.values()):.2f} playing, and "
-                                f"{s.a} vs {s.b} would bring it past ${cap:.2f}")
+                halt_reason = (f"the cap: ${spent:.2f} spent and ${sum(reserved.values()):.2f} playing, and "
+                               f"{s.a} vs {s.b} would bring it past ${cap:.2f}")
+                if reserved:
+                    log(f"  budget cap reached; letting {len(reserved)} in-flight set(s) finish before halting")
+                return
             key = next(keys)
             reserved[key] = cost
             done = now.games(s.a, s.b, s.kind)
@@ -1102,6 +1111,12 @@ async def two_ladders_run(app_cfg: AppConfig, log: Callable[[str], None] = print
             for t in streams:
                 if t.exception() is not None:
                     raise t.exception()
+            if halt_reason is not None:
+                while carried:
+                    log(f"{time.strftime('%Y-%m-%d %H:%M')} pausing: waiting for {len(carried)} carried set(s) to finish: "
+                        + ", ".join(f"{s.a} vs {s.b}" for s in carried.values()))
+                    await until_one_ends(list(carried))
+                raise RunHalted(halt_reason)
             if not progress:
                 if carried:
                     await until_one_ends(list(carried))

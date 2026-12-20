@@ -9,10 +9,13 @@ from typing import Dict, Optional
 
 from rotomarena.config import AgentConfig, AppConfig
 
-# A game is about 25 decisions; each sends about 2.2k prompt tokens. Completions are assumed to use half
-# of the per-turn cap (medium reasoning rarely uses all of it).
+# Typical per-game token usage by format: Champions BSS (pick=3) averages ~15 non-forced decisions and ~800
+# completion tokens per turn; full 6v6 averages ~25 decisions. Decision models write only a few tokens.
 DECISIONS_PER_GAME = 25
+BSS_DECISIONS_PER_GAME = 15
 PROMPT_TOKENS_PER_DECISION = 2200
+BSS_COMPLETION_TOKENS = 800
+FULL_COMPLETION_TOKENS = 1200
 
 
 @lru_cache(maxsize=1)
@@ -35,6 +38,11 @@ def estimated_cost_per_game(cfg: AgentConfig, app_cfg: AppConfig) -> Optional[fl
     """Dollars per game for one player, or None when the price is unknown (treated as expensive)."""
     if is_free(cfg):
         return 0.0
+    version = app_cfg.ruleset.version
+    batch_factor = 0.5 if cfg.batch.get(version) else 1.0
+    hold = app_cfg.ladder.hold.get(version)
+    if hold and cfg.name in hold.estimates:
+        return hold.estimates[cfg.name] * batch_factor
     if cfg.provider != "openrouter":
         return None
     try:
@@ -43,5 +51,12 @@ def estimated_cost_per_game(cfg: AgentConfig, app_cfg: AppConfig) -> Optional[fl
         return None
     if price is None:
         return None
-    completion = app_cfg.ruleset.max_output_tokens / 2
-    return DECISIONS_PER_GAME * (PROMPT_TOKENS_PER_DECISION * price["prompt"] + completion * price["completion"])
+    bss = app_cfg.ruleset.pick == 3
+    decisions = BSS_DECISIONS_PER_GAME if bss else DECISIONS_PER_GAME
+    if cfg.type == "decision":
+        completion = 10.0
+    else:
+        cap = app_cfg.ruleset.thinking_budget or app_cfg.ruleset.max_output_tokens
+        typical = BSS_COMPLETION_TOKENS if bss else FULL_COMPLETION_TOKENS
+        completion = min(cap / 2, typical)
+    return decisions * (PROMPT_TOKENS_PER_DECISION * price["prompt"] + completion * price["completion"]) * batch_factor
