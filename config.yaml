@@ -396,8 +396,9 @@ rulesets:
         pplx_decider_v1_2, microsoft_decision_1, jev_1_13, solar_decide_flash, gemini_decision_2,
         gpt_6_luna_decisions, clef, muse_ember_1_1, glm_5_3_flash, mimo_v2_6_flash, gpt_6_luna, claude_haiku_5_5,
         muse_spark_1_3, solar_pro_4, glm_5_3, qwen3_8_flash, gemma_4_31b, deepseek_v4_1_flash,
-        deepseek_v4_1_flash_1214, gpt_6_luna_pro, mimo_v2_6_pro, qwen3_8_27b, beam_1_0, gemini_3_8_flash, kimi_k3,
-        muse_spark_open, claude_sonnet_5_5, gpt_6_2_sol, gpt_6_1_sol, minimax_m3, gemini_helium, gemini_4_hydrogen,
+        deepseek_v4_1_flash_1214, gpt_6_luna_pro, mimo_v2_6_pro, qwen3_8_27b, amazon_ergo_1_0, beam_1_0,
+        gemini_3_8_flash, kimi_k3, muse_spark_open, claude_sonnet_5_5, gpt_6_2_sol, gpt_6_1_sol, minimax_m3,
+        gemini_helium, gemini_4_hydrogen,
         # very expensive: held by default in ladder.hold.c8
         gemini_4_argon, qwen3_8_max_prime, gemini_4_neon, muse_wonder, claude_opus_5_5, grok_4_7, gpt_6_3_astra]
       not_run_before:
@@ -1079,6 +1080,16 @@ agents:
     pairing: {c5: "neighbours"}
     weights: "open"
     params_b: 1024.2
+  amazon_ergo_1_0:   # added 21 Dec (user): Amazon FMR's 1.1T/55B-active MoE (~626 GB MXFP4, too large to run locally); batched ($0.50/$1.50)
+    active: true
+    type: "direct_llm"
+    display_name: "Amazon Ergo"
+    provider: "openrouter"
+    model: "amazon/ergo-1.0"
+    batch: {c8: true}
+    released: "2026-12-01"
+    weights: "open"
+    params_b: 1100.0
   minimax_m3:
     type: "direct_llm"
     display_name: "MiniMax M3"
