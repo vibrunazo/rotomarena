@@ -149,7 +149,7 @@ def per_model_settings(app_cfg: AppConfig) -> Dict[str, Dict[str, Any]]:
     return out
 
 
-BATCH_PROVIDERS = ("anthropic/", "openai/")  # the providers whose batch API is a verified 50% discount
+BATCH_PROVIDERS = ("anthropic/", "openai/", "google/")  # the providers whose batch API is a verified 50% discount
 
 
 def run_problems(app_cfg: AppConfig) -> List[str]:
@@ -159,7 +159,7 @@ def run_problems(app_cfg: AppConfig) -> List[str]:
     batched = [k for k, a in app_cfg.agents.items() if a.batch.get(rules.version)
                and not (a.model or "").startswith(BATCH_PROVIDERS)]
     if batched:
-        problems.append(f"batched but not Anthropic or OpenAI: {', '.join(batched)}")
+        problems.append(f"batched but not Anthropic, OpenAI or Google: {', '.join(batched)}")
     schedule = rules.schedule
     if schedule is None:
         return problems + ["no schedule"]
