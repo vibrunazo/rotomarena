@@ -365,6 +365,7 @@ rulesets:
       claude_haiku_5_5: ["Anthropic"]
       claude_sonnet_5_5: ["Anthropic"]
       claude_opus_5_5: ["Anthropic"]
+      claude_opus_5_6: ["Anthropic"]
     effort_models: ["openai/", "google/gemini"]
     answer_attempts: 2
     battle_state: 3
@@ -400,14 +401,14 @@ rulesets:
         deepseek_v4_1_flash_1214, gpt_6_luna_pro, mimo_v2_6_pro, qwen3_8_27b, amazon_ergo_1_0, beam_1_0,
         gemini_3_8_flash, kimi_k3, muse_spark_open, claude_sonnet_5_5, gpt_6_2_sol, gpt_6_1_sol, minimax_m3,
         gemini_helium, gemini_4_hydrogen,
-        # very expensive: held by default in ladder.hold.c8
-        gemini_4_argon, qwen3_8_max_prime, gemini_4_neon, muse_wonder, claude_opus_5_5, grok_4_7, gpt_6_3_astra]
+        # very expensive (gemini_4_argon removed 22 Dec: deprecated, superseded by gemini_4_neon)
+        qwen3_8_max_prime, gemini_4_neon, muse_wonder, claude_opus_5_5, claude_opus_5_6, grok_4_7, gpt_6_3_astra]
       not_run_before:
         gpt_6_astra: "Not run (cost): $10/$50 per million tokens at list price"
         drex_v2_0: "Not run (unavailable): removed from OpenRouter (404, no endpoints)"
         ling_3_1_flash: "Not run (prior DNF): 0 legal drafts in c7"
         deepseek_v4_pro: "Not run (superseded / prior faults): 37% length cutoffs in c7; superseded by DeepSeek V4.1 Flash"
-      credit_funded: {claude_haiku_5_5: "Anthropic", claude_sonnet_5_5: "Anthropic", claude_opus_5_5: "Anthropic"}
+      credit_funded: {claude_haiku_5_5: "Anthropic", claude_sonnet_5_5: "Anthropic", claude_opus_5_5: "Anthropic", claude_opus_5_6: "Anthropic"}
       per_entrant_usd: 10
       free: {own_neighbour_sets: 8, mirror_model_pairs: 4}
       provisional_own_games: 12
@@ -565,9 +566,9 @@ ladder:
       estimates: {gemini_4_argon: 0.2396, qwen3_8_max_prime: 0.254, gemini_4_neon: 0.26, muse_wonder: 0.263,
                   claude_opus_5_5: 0.2752, grok_4_7: 0.3034, gpt_6_2_sol: 0.11, gpt_6_3_astra: 0.44}
     c8:   # 22 Dec (user): lifted very expensive hold to test the waters with small game_targets below;
-          # gemini_4_argon retired/held (deprecated, superseded by gemini_4_neon)
+          # gemini_4_argon removed from c8 roster (deprecated, superseded by gemini_4_neon)
       tiers: []
-      models: ["gemini_4_argon"]
+      models: []
       estimates: {gemini_4_argon: 0.2396, qwen3_8_max_prime: 0.254, gemini_4_neon: 0.26, muse_wonder: 0.263,
                   claude_opus_5_5: 0.2752, grok_4_7: 0.3034, gpt_6_2_sol: 0.11, gpt_6_3_astra: 0.44}
   # A layered version's money: run settings outside its frozen rules, published with each run (BudgetConfig).
@@ -584,6 +585,7 @@ ladder:
     c8:
       claude_sonnet_5_5: {own_team: 6, mirror: 2}
       claude_opus_5_5: {own_team: 6, mirror: 2}
+      claude_opus_5_6: {own_team: 6, mirror: 2}
       amazon_ergo_1_0: {own_team: 6, mirror: 2}
       gemini_4_neon: {own_team: 6, mirror: 2}
       gpt_6_3_astra: {own_team: 6, mirror: 2}
@@ -832,6 +834,16 @@ agents:
     pairing: {c5: "neighbours"}
     batch: {c5: true, c7: true, c8: true}   # 16 Oct: OpenRouter's Batch API, about half price (tested on Argon and Sol: thinking intact)
     opponents: {c4: ["gemini_3_8_flash", "gpt_6_luna_pro", "gpt_6_luna", "claude_sonnet_5_5", "gpt_oss_20b"]}
+    weights: "closed"
+  claude_opus_5_6:   # added 22 Dec (user): Anthropic BYOK credits, batched ($2/$10)
+    active: true
+    type: "direct_llm"
+    display_name: "Claude Opus 5.6"
+    battle_name: "Opus 5.6"
+    provider: "openrouter"
+    model: "anthropic/claude-opus-5.6"
+    released: "2026-12-21"
+    batch: {c8: true}
     weights: "closed"
   gpt_6_luna:
     type: "direct_llm"
