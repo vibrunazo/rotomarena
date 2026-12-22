@@ -387,7 +387,8 @@ rulesets:
       bot_mirrors: {pokechamp: 6, max_damage: 2, random_ai: 2}
       free_round_robin_games: 3
       slow_models: ["bonsai_2_27b", "ornith_1_5_35b_a3b", "muse_glimmer_1_5_30b"]
-      bridges: [gpt_6_luna, muse_spark_1_3, glm_5_3_flash]
+      # 22 Dec: replaced muse_spark_1_3 ($0.19/g after -contributor retired) with mimo_v2_6_flash ($0.012/g)
+      bridges: [gpt_6_luna, mimo_v2_6_flash, glm_5_3_flash]
       roster: [
         # free
         bonsai_2_27b, gpt_oss_20b, nemotron_3_5_super_vl, ornith_1_5_35b_a3b, ling_3_0_tiny, drex_v1_5, minicpm5_2b,
@@ -563,8 +564,8 @@ ladder:
       tiers: ["very expensive"]
       estimates: {gemini_4_argon: 0.2396, qwen3_8_max_prime: 0.254, gemini_4_neon: 0.26, muse_wonder: 0.263,
                   claude_opus_5_5: 0.2752, grok_4_7: 0.3034, gpt_6_2_sol: 0.11, gpt_6_3_astra: 0.44}
-    c8:   # hold very expensive tier by default; add specific config ids to `models: [...]` to pause by cost/availability
-      tiers: ["very expensive"]
+    c8:   # 22 Dec (user): lifted very expensive hold to test the waters with small game_targets below
+      tiers: []
       models: []
       estimates: {gemini_4_argon: 0.2396, qwen3_8_max_prime: 0.254, gemini_4_neon: 0.26, muse_wonder: 0.263,
                   claude_opus_5_5: 0.2752, grok_4_7: 0.3034, gpt_6_2_sol: 0.11, gpt_6_3_astra: 0.44}
@@ -573,10 +574,22 @@ ladder:
   # every $20 for a look (raise pause_at_usd to go on)
   budget:
     c7: {cap_usd: 60, pause_at_usd: 40}
-    c8: {cap_usd: 60, pause_at_usd: 20}
+    c8: {cap_usd: 60, pause_at_usd: 40}
   # Optional per-model game-count targets (outside frozen rules in c8), e.g. to play more games on a temporarily free
   # model or cap an expensive one: {c8: {some_model: {own_team: 40, mirror: 16}}}
-  game_targets: {}
+  # 22 Dec (user): small initial sample (10 bot mirrors + 6 own-team + 2 model mirror = 18 games) for newly unheld
+  # expensive models to test the waters; liftable anytime without touching frozen rules.
+  game_targets:
+    c8:
+      claude_sonnet_5_5: {own_team: 6, mirror: 2}
+      claude_opus_5_5: {own_team: 6, mirror: 2}
+      amazon_ergo_1_0: {own_team: 6, mirror: 2}
+      gemini_4_argon: {own_team: 6, mirror: 2}
+      gemini_4_neon: {own_team: 6, mirror: 2}
+      gpt_6_3_astra: {own_team: 6, mirror: 2}
+      qwen3_8_max_prime: {own_team: 6, mirror: 2}
+      muse_wonder: {own_team: 6, mirror: 2}
+      grok_4_7: {own_team: 6, mirror: 2}
   parallel_games: 4         # games of a set played at once; local servers batch them (GPT-OSS 2.4x, Qwen 1.6x)
   provisional_games: 16     # a full placement
   max_autopilot: 0.5        # a match is void when either side fell back on more than half its turns
@@ -919,6 +932,7 @@ agents:
     display_name: "Gemini 3.8 Flash"
     provider: "openrouter"
     model: "google/gemini-3.8-flash"
+    batch: {c8: true}   # 22 Dec: Google batch 50% off ($0.38/$1.88) and fast (5-11 min on Helium)
     released: "2026-09-02"
     max_games: 8
     extra_games: {c3: 55, c4: 67, c5: 22}   # c5: 30 games: 21 in the mid tier, then 9 more batched (16 Oct)
@@ -931,6 +945,7 @@ agents:
     display_name: "Gemini 4 Argon"
     provider: "openrouter"
     model: "google/gemini-4-argon"
+    batch: {c8: true}   # 22 Dec: Google batch 50% off ($2/$10) and fast (5-11 min on Helium)
     released: "2026-10-13"
     max_games: 0
     # 18 Oct: no more API games (its 18 played stand). Google's batches took about a day each (Gemini 3.8 Flash's set
@@ -948,6 +963,7 @@ agents:
     display_name: "Gemini 4 Hydrogen"
     provider: "openrouter"
     model: "google/gemini-4-hydrogen"
+    batch: {c8: true}   # 22 Dec: Google batch 50% off ($0.75/$3.75) and fast (5-11 min on Helium)
     released: "2026-11-12"
     weights: "closed"
   gemini_helium:   # added 21 Dec (user): Google's Gemini Helium ($1.50/$7.50 direct; $0.75/$3.75 batched)
@@ -965,6 +981,7 @@ agents:
     display_name: "Gemini 4 Neon"
     provider: "openrouter"
     model: "google/gemini-4-neon"
+    batch: {c8: true}   # 22 Dec: Google batch 50% off ($1.50/$7.50) and fast (5-11 min on Helium)
     released: "2026-11-18"
     weights: "closed"
   gpt_6_2_sol:
