@@ -25,6 +25,8 @@
   .thought { margin: 4px 0 0; white-space: pre-wrap; font-size: 0.92rem; }
   .flag { color: #ffb547; font-size: 0.8rem; }
   #nothoughts { color: var(--dim); font-size: 0.9rem; }
+  #unmute { display: none; margin-left: auto; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--cyan); background: rgba(62, 230, 255, 0.12); color: var(--cyan); font: 600 0.82rem/1.3 inherit; cursor: pointer; }
+  #unmute:hover { background: rgba(62, 230, 255, 0.24); }
   .battle .picon.brought { border-radius: 50%; box-shadow: 0 0 0 2px #f6c945; opacity: 1 !important; }
 </style>
 </head>
@@ -33,6 +35,7 @@
   <a href="../">← Run monitor</a>
   <b>__TITLE__</b>
   <span id="live">Connecting…</span>
+  <button id="unmute" type="button">🔊 Enable music</button>
 </div>
 <div class="replay-scroll">
   <div class="wrapper replay-wrapper">
@@ -152,8 +155,42 @@
 
   whenReady(function (battle) {
     pinDark();
+    // Keep live mode on while the battle is ongoing: otherwise replay-embed.js calls prematureEnd() ("This replay
+    // ends here.") as soon as it catches up to the current turn, which pauses playback and permanently kills BGM.
+    battle.isReplay = false;
     battle.seekTurn(Infinity);  // jump to the current turn, then play what arrives
     battle.play();
+    if (battle.scene && battle.scene.updateBgm) battle.scene.updateBgm();
+
+    // Browsers block autoplay before a user gesture, and Showdown's BattleBGM sets isActuallyPlaying = true before
+    // audio.play() rejects, so it never retries. Unlock BGM on the first click/tap/key or via the top-bar button.
+    var unmuteBtn = document.getElementById('unmute');
+    function syncMusicPrompt() {
+      var bs = window.BattleSound;
+      var bgm = bs && bs.currentBgm && bs.currentBgm();
+      var blocked = !battle.ended && !battle.paused && bs && !bs.muted && bgm && (!bgm.sound || bgm.sound.paused);
+      unmuteBtn.style.display = blocked ? 'inline-block' : 'none';
+    }
+    function unlockBgm() {
+      var bs = window.BattleSound;
+      if (!bs || bs.muted || battle.ended || battle.paused) { syncMusicPrompt(); return; }
+      if (battle.scene && battle.scene.updateBgm) battle.scene.updateBgm();
+      var bgm = bs.currentBgm && bs.currentBgm();
+      if (bgm && (!bgm.sound || bgm.sound.paused)) {
+        bgm.isActuallyPlaying = false;
+        bgm.actuallyResume();
+        if (bgm.sound) {
+          var p = bgm.sound.play();
+          if (p && p.then) p.then(syncMusicPrompt, syncMusicPrompt);
+        }
+      }
+      setTimeout(syncMusicPrompt, 200);
+    }
+    unmuteBtn.addEventListener('click', unlockBgm);
+    document.addEventListener('pointerdown', unlockBgm);
+    document.addEventListener('keydown', unlockBgm);
+    setTimeout(syncMusicPrompt, 600);
+
     var ended = false;
     async function poll() {
       try {
@@ -170,6 +207,7 @@
           window.markBrought(picks);
         }
         ended = d.ended;
+        syncMusicPrompt();
         live.textContent = (ended ? 'Battle over' : '● Live') + ' · turn ' + (battle.turn || 0) + ' · ' + new Date().toLocaleTimeString();
       } catch (e) {
         live.textContent = 'Lost the monitor; retrying…';
