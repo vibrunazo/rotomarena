@@ -1,0 +1,953 @@
+{
+  "id": "match_20261214_120622_GPT-OSS 20B_vs_Drex v1_5_g1",
+  "game": "pokemon",
+  "format": "gen9championsrotomarenabssregmb",
+  "version": "c7",
+  "date": "20261214",
+  "status": "rated",
+  "rules_hash": "7966126d79df1be1090b8bdc3a131563eb9f80440bdadb86e965d099b29e701c",
+  "tags": [],
+  "match_kind": "own_team",
+  "players": [
+    {
+      "config_id": "gpt_oss_20b",
+      "display_name": "GPT-OSS 20B",
+      "agent_type": "direct_llm",
+      "provider": "local",
+      "model": "gpt-oss-20b",
+      "quantization": "MXFP4",
+      "username": "GPT-OSS 20B",
+      "role": "p1",
+      "team": "GPT-OSS 20B's team",
+      "draft_owner": "gpt_oss_20b",
+      "draft_index": 6,
+      "team_hash": "2142aa91a1771f97150e19914ce4d3df7fc9efe327c9e121a8502fab5f449789",
+      "thinking_sent": {
+        "chat_template_kwargs": {
+          "enable_thinking": true,
+          "reasoning_effort": "medium"
+        }
+      },
+      "temperature_sent": 0.2,
+      "model_key": "openai/gpt-oss-20b",
+      "autopilot_rate": 0.0,
+      "replay_name": "GPT-OSS 20B"
+    },
+    {
+      "config_id": "drex_v1_5",
+      "display_name": "Drex v1.5",
+      "agent_type": "decision",
+      "provider": "local",
+      "model": "drex-v1.5",
+      "quantization": "Q8_0",
+      "username": "Drex v1.5",
+      "role": "p2",
+      "team": "Drex v1.5's team",
+      "draft_owner": "drex_v1_5",
+      "draft_index": 4,
+      "team_hash": "8bf7d795d15cc97be1d657600d0988415087721c9d8aa032a4bf6df37775ee44",
+      "model_key": "nace-ai/drex-v1.5",
+      "autopilot_rate": 0.0,
+      "replay_name": "Drex v1.5"
+    }
+  ],
+  "winner_role": "p1",
+  "turns": 8,
+  "duration_seconds": 1619.69,
+  "void_reason": null,
+  "seed": "sodium,b9f2049f57ade83d0702443779dfa9f6",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,b9f2049f57ade83d0702443779dfa9f6\"}",
+    ">player p1 {\"name\":\"GPT-OSS 20B\",\"team\":\"Venusaur||Venusaurite|Chlorophyll|GigaDrain,SludgeBomb,EarthPower,SolarBeam|Bold|32,,2,,32,||||50|]Charizard||CharizarditeX|Blaze|FlareBlitz,DragonPulse,SolarBeam,Roost|Jolly|,32,2,,,32||||50|]Gengar||Gengarite|CursedBody|ShadowBall,SludgeBomb,FocusBlast,Thunderbolt|Quiet|32,,2,,32,||||50|]Gyarados||Gyaradosite|Intimidate|Waterfall,Crunch,DragonDance,Earthquake|Adamant|,32,2,,,32||||50|]Alakazam||Alakazite|MagicGuard|Psychic,FocusBlast,EnergyBall,FirePunch|Quiet|32,,2,,32,||||50|]Dragonite||Leftovers|Multiscale|DragonDance,Outrage,FirePunch,Earthquake|Jolly|,32,2,,,32||||50|\"}",
+    ">player p2 {\"name\":\"Drex v1.5\",\"team\":\"Overqwil||FocusSash|Intimidate|ToxicSpikes,AquaTail,Crunch,ShadowBall|Adamant|32,32,,,2,||||50|]Milotic||Leftovers|MarvelScale|AquaTail,HydroPump,Recover,DragonTail|Serious|32,32,,,2,||||50|]Gyarados||Gyaradosite|Intimidate|Earthquake,AquaTail,Crunch,DragonTail|Adamant|32,32,,,2,||||50|]Quaquaval||LifeOrb|Moxie|Liquidation,HydroPump,CloseCombat,Uturn|Adamant|32,32,,,2,||||50|]Palafin||TwistedSpoon|ZerotoHero|Liquidation,CloseCombat,AquaTail,BulkUp|Adamant|32,32,,,2,||||50|]Kommo-o||BlackBelt|Bulletproof|Earthquake,CloseCombat,BulkUp,DragonTail|Adamant|32,32,,,2,||||50|\"}",
+    ">p1 team 4, 6, 3",
+    ">p2 team 6, 2, 1",
+    ">p1 move waterfall mega",
+    ">p2 move bulkup",
+    ">p1 move dragondance",
+    ">p2 move closecombat",
+    ">p1 switch 2",
+    ">p1 move dragondance",
+    ">p2 move dragontail",
+    ">p1 move outrage",
+    ">p2 move dragontail",
+    ">p2 switch 3",
+    ">p1 move outrage",
+    ">p2 move crunch",
+    ">p1 move outrage",
+    ">p2 move crunch",
+    ">p2 switch 2",
+    ">p1 move outrage",
+    ">p2 move dragontail",
+    ">p1 move outrage",
+    ">p2 move dragontail"
+  ],
+  "log": [
+    "|init|battle",
+    "|gametype|singles",
+    "|player|p1|GPT-OSS 20B||",
+    "|player|p2|Drex v1.5||",
+    "|gen|9",
+    "|tier|[Gen 9 Champions] RotomArena BSS Reg M-B",
+    "|rule|Species Clause: Limit one of each Pokémon",
+    "|rule|Item Clause: Limit 1 of each item",
+    "|clearpoke",
+    "|poke|p1|Venusaur, L50, F|",
+    "|poke|p1|Charizard, L50, M|",
+    "|poke|p1|Gengar, L50, F|",
+    "|poke|p1|Gyarados, L50, M|",
+    "|poke|p1|Alakazam, L50, F|",
+    "|poke|p1|Dragonite, L50, F|",
+    "|poke|p2|Overqwil, L50, M|",
+    "|poke|p2|Milotic, L50, M|",
+    "|poke|p2|Gyarados, L50, M|",
+    "|poke|p2|Quaquaval, L50, F|",
+    "|poke|p2|Palafin, L50, M|",
+    "|poke|p2|Kommo-o, L50, F|",
+    "|teampreview|3",
+    "|",
+    "|teamsize|p1|3",
+    "|teamsize|p2|3",
+    "|start",
+    "|switch|p1a: Gyarados|Gyarados, L50, M|170/170",
+    "|switch|p2a: Kommo-o|Kommo-o, L50, F|100/100",
+    "|-ability|p1a: Gyarados|Intimidate|boost",
+    "|-unboost|p2a: Kommo-o|atk|1",
+    "|turn|1",
+    "|",
+    "|detailschange|p1a: Gyarados|Gyarados-Mega, L50, M",
+    "|-mega|p1a: Gyarados|Gyarados|Gyaradosite",
+    "|-ability|p1a: Gyarados|Mold Breaker",
+    "|move|p1a: Gyarados|Waterfall|p2a: Kommo-o",
+    "|-resisted|p2a: Kommo-o|1",
+    "|-damage|p2a: Kommo-o|78/100",
+    "|move|p2a: Kommo-o|Bulk Up|p2a: Kommo-o",
+    "|-boost|p2a: Kommo-o|atk|1",
+    "|-boost|p2a: Kommo-o|def|1",
+    "|",
+    "|upkeep",
+    "|turn|2",
+    "|",
+    "|move|p1a: Gyarados|Dragon Dance|p1a: Gyarados",
+    "|-boost|p1a: Gyarados|atk|1",
+    "|-boost|p1a: Gyarados|spe|1",
+    "|move|p2a: Kommo-o|Close Combat|p1a: Gyarados",
+    "|-supereffective|p1a: Gyarados|1",
+    "|-damage|p1a: Gyarados|0 fnt",
+    "|-unboost|p2a: Kommo-o|def|1",
+    "|-unboost|p2a: Kommo-o|spd|1",
+    "|faint|p1a: Gyarados",
+    "|",
+    "|upkeep",
+    "|",
+    "|switch|p1a: Dragonite|Dragonite, L50, F|166/166",
+    "|turn|3",
+    "|",
+    "|move|p1a: Dragonite|Dragon Dance|p1a: Dragonite",
+    "|-boost|p1a: Dragonite|atk|1",
+    "|-boost|p1a: Dragonite|spe|1",
+    "|move|p2a: Kommo-o|Dragon Tail|p1a: Dragonite|[miss]",
+    "|-miss|p2a: Kommo-o|p1a: Dragonite",
+    "|",
+    "|upkeep",
+    "|turn|4",
+    "|",
+    "|move|p1a: Dragonite|Outrage|p2a: Kommo-o",
+    "|-supereffective|p2a: Kommo-o|1",
+    "|-damage|p2a: Kommo-o|0 fnt",
+    "|faint|p2a: Kommo-o",
+    "|",
+    "|upkeep",
+    "|",
+    "|switch|p2a: Overqwil|Overqwil, L50, M|100/100",
+    "|-ability|p2a: Overqwil|Intimidate|boost",
+    "|-unboost|p1a: Dragonite|atk|1",
+    "|turn|5",
+    "|",
+    "|move|p1a: Dragonite|Outrage|p2a: Overqwil|[from] lockedmove",
+    "|-damage|p2a: Overqwil|42/100",
+    "|-start|p1a: Dragonite|confusion|[fatigue]",
+    "|move|p2a: Overqwil|Crunch|p1a: Dragonite",
+    "|-damage|p1a: Dragonite|130/166",
+    "|",
+    "|-heal|p1a: Dragonite|140/166|[from] item: Leftovers",
+    "|upkeep",
+    "|turn|6",
+    "|",
+    "|-activate|p1a: Dragonite|confusion",
+    "|move|p1a: Dragonite|Outrage|p2a: Overqwil",
+    "|-damage|p2a: Overqwil|0 fnt",
+    "|faint|p2a: Overqwil",
+    "|",
+    "|-heal|p1a: Dragonite|150/166|[from] item: Leftovers",
+    "|upkeep",
+    "|",
+    "|switch|p2a: Milotic|Milotic, L50, M|100/100",
+    "|turn|7",
+    "|",
+    "|-activate|p1a: Dragonite|confusion",
+    "|move|p1a: Dragonite|Outrage|p2a: Milotic|[from] lockedmove",
+    "|-damage|p2a: Milotic|35/100",
+    "|move|p2a: Milotic|Dragon Tail|p1a: Dragonite|[miss]",
+    "|-miss|p2a: Milotic|p1a: Dragonite",
+    "|",
+    "|-heal|p1a: Dragonite|160/166|[from] item: Leftovers",
+    "|-heal|p2a: Milotic|41/100|[from] item: Leftovers",
+    "|upkeep",
+    "|turn|8",
+    "|",
+    "|-activate|p1a: Dragonite|confusion",
+    "|move|p1a: Dragonite|Outrage|p2a: Milotic|[from] lockedmove",
+    "|-damage|p2a: Milotic|0 fnt",
+    "|faint|p2a: Milotic",
+    "|",
+    "|win|GPT-OSS 20B"
+  ],
+  "reasoning_traces": 7,
+  "decisions": [
+    {
+      "turn": 0,
+      "role": "p1",
+      "action": {
+        "kind": "bring",
+        "target": "gyarados,dragonite,gengar",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Plan: Gyarados for water, Dragonite for dragon, Gengar for coverage. Keep track of opponent's moves. Use Mega Gyarados if needed. Avoid Alakazam due to overqwil. Keep Gengar for poison/dark. Watch for water moves.",
+      "note": "",
+      "tokens": 4147,
+      "latency_ms": 62423,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1868,
+      "completion_tokens": 2279,
+      "finish_reason": "stop",
+      "served_model": "gpt-oss-20b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "gpt-oss-20b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 1868,
+          "completion_tokens": 2279,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 0,
+      "role": "p2",
+      "action": {
+        "kind": "bring",
+        "target": "kommoo,milotic,overqwil",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Lead: 25% BRING: kommoo, 24% BRING: overqwil, 21% BRING: milotic\nPick 2: 39% BRING: milotic, 27% BRING: gyarados, 14% BRING: quaquaval\nPick 3: 34% BRING: overqwil, 29% BRING: gyarados, 21% BRING: quaquaval",
+      "note": "",
+      "tokens": 5416,
+      "latency_ms": 66760,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 5416,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "drex-v1.5",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "",
+          "served_model": "drex-v1.5",
+          "problem": null,
+          "prompt_tokens": 1819,
+          "cost_usd": 0.0
+        },
+        {
+          "finish_reason": "decision",
+          "upstream": "",
+          "served_model": "drex-v1.5",
+          "problem": null,
+          "prompt_tokens": 1803,
+          "cost_usd": 0.0
+        },
+        {
+          "finish_reason": "decision",
+          "upstream": "",
+          "served_model": "drex-v1.5",
+          "problem": null,
+          "prompt_tokens": 1794,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 1,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "waterfall",
+        "tera": false,
+        "mega": true
+      },
+      "source": "model",
+      "thought": "Plan: Mega Gyarados to hit Kommo‑o with powerful Water or Dark moves. Kommo‑o’s Attack is lowered by Intimidate, so a strong hit is likely to KO. Use Water-type to avoid Kommo‑o’s Fighting resistance. Keep Gyarados active; switch only if Kommo‑o survives or a better target appears.",
+      "note": "",
+      "tokens": 6347,
+      "latency_ms": 114388,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2135,
+      "completion_tokens": 4212,
+      "finish_reason": "stop",
+      "served_model": "gpt-oss-20b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "gpt-oss-20b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2135,
+          "completion_tokens": 4212,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 1,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "bulkup",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "41% MOVE: bulkup, 23% MOVE: earthquake, 18% MOVE: dragontail",
+      "note": "",
+      "tokens": 1859,
+      "latency_ms": 23787,
+      "cost_usd": 0.0,
+      "probabilities": {
+        "MOVE: earthquake": 0.234,
+        "MOVE: closecombat": 0.046,
+        "MOVE: bulkup": 0.4063,
+        "MOVE: dragontail": 0.1838,
+        "SWITCH: milotic": 0.0512,
+        "SWITCH: overqwil": 0.0786
+      },
+      "attempts": 1,
+      "prompt_tokens": 1859,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "drex-v1.5",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "",
+          "served_model": "drex-v1.5",
+          "problem": null,
+          "prompt_tokens": 1859,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "dragondance",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Plan: Use Dragondance to boost Attack and Speed on Mega Gyarados. Kommo‑o’s Bulk Up makes it hard to KO in one hit, so we set up for a stronger Earthquake next turn. Keep Gyarados active; switch only if Kommo‑o survives or a better target appears. Watch for future switch‑ins (overqwil, milotic, gyarados, quaquaval, palafin).",
+      "note": "",
+      "tokens": 4682,
+      "latency_ms": 65903,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2170,
+      "completion_tokens": 2512,
+      "finish_reason": "stop",
+      "served_model": "gpt-oss-20b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "gpt-oss-20b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2170,
+          "completion_tokens": 2512,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "closecombat",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "48% MOVE: closecombat, 16% MOVE: earthquake, 16% MOVE: bulkup",
+      "note": "",
+      "tokens": 1951,
+      "latency_ms": 27050,
+      "cost_usd": 0.0,
+      "probabilities": {
+        "MOVE: earthquake": 0.1624,
+        "MOVE: closecombat": 0.475,
+        "MOVE: bulkup": 0.1603,
+        "MOVE: dragontail": 0.101,
+        "SWITCH: milotic": 0.0447,
+        "SWITCH: overqwil": 0.0566
+      },
+      "attempts": 1,
+      "prompt_tokens": 1951,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "drex-v1.5",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "",
+          "served_model": "drex-v1.5",
+          "problem": null,
+          "prompt_tokens": 1951,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "role": "p1",
+      "action": {
+        "kind": "switch",
+        "target": "Dragonite",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Plan: Switch to Dragonite to set up Dragondance and threaten Kommo‑o with Earthquake. Gengar is backup for coverage if Kommo‑o switches or if Dragonite is KOed. Keep track of Kommo‑o’s bulk; if it survives, use Dragondance next turn.",
+      "note": "",
+      "tokens": 6356,
+      "latency_ms": 165044,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2156,
+      "completion_tokens": 4200,
+      "finish_reason": "stop",
+      "served_model": "gpt-oss-20b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "gpt-oss-20b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2156,
+          "completion_tokens": 4200,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "dragondance",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Plan: Use Dragondance to boost Attack and Speed, then Outrage next turn to KO Kommoo. Keep Dragonite’s multiscale active; it halves damage from Kommoo’s Close Combat. No hazards or items to worry about. Kommoo’s Speed likely lower than Dragonite’s boosted Speed, so we’ll move first.",
+      "note": "",
+      "tokens": 3017,
+      "latency_ms": 37502,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2320,
+      "completion_tokens": 697,
+      "finish_reason": "stop",
+      "served_model": "gpt-oss-20b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "gpt-oss-20b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2320,
+          "completion_tokens": 697,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "dragontail",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "65% MOVE: dragontail, 12% MOVE: earthquake, 7% SWITCH: overqwil",
+      "note": "",
+      "tokens": 2197,
+      "latency_ms": 11005,
+      "cost_usd": 0.0,
+      "probabilities": {
+        "MOVE: earthquake": 0.1201,
+        "MOVE: closecombat": 0.0413,
+        "MOVE: bulkup": 0.0625,
+        "MOVE: dragontail": 0.6457,
+        "SWITCH: milotic": 0.0626,
+        "SWITCH: overqwil": 0.0677
+      },
+      "attempts": 1,
+      "prompt_tokens": 2197,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "drex-v1.5",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "",
+          "served_model": "drex-v1.5",
+          "problem": null,
+          "prompt_tokens": 2197,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "dragontail",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "43% MOVE: dragontail, 15% MOVE: earthquake, 13% SWITCH: overqwil",
+      "note": "",
+      "tokens": 2268,
+      "latency_ms": 22175,
+      "cost_usd": 0.0,
+      "probabilities": {
+        "MOVE: earthquake": 0.1535,
+        "MOVE: closecombat": 0.0765,
+        "MOVE: bulkup": 0.1001,
+        "MOVE: dragontail": 0.4264,
+        "SWITCH: milotic": 0.1118,
+        "SWITCH: overqwil": 0.1317
+      },
+      "attempts": 1,
+      "prompt_tokens": 2268,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "drex-v1.5",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "",
+          "served_model": "drex-v1.5",
+          "problem": null,
+          "prompt_tokens": 2268,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "outrage",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Plan: Use Outrage to try to KO Kommoo this turn. Multiscale halves damage, but with Attack +1 and Speed +1 from last Dragondance, damage should reach ~132. If Kommoo survives, use Dragondance next turn to boost Attack again and finish it off with another Outrage. Keep Dragonite’s multiscale active; no hazards to worry about.",
+      "note": "",
+      "tokens": 3425,
+      "latency_ms": 33774,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2399,
+      "completion_tokens": 1026,
+      "finish_reason": "stop",
+      "served_model": "gpt-oss-20b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "gpt-oss-20b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2399,
+          "completion_tokens": 1026,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "role": "p2",
+      "action": {
+        "kind": "switch",
+        "target": "Overqwil",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "55% SWITCH: overqwil, 45% SWITCH: milotic",
+      "note": "",
+      "tokens": 1980,
+      "latency_ms": 10961,
+      "cost_usd": 0.0,
+      "probabilities": {
+        "SWITCH: milotic": 0.4474,
+        "SWITCH: overqwil": 0.5526
+      },
+      "attempts": 1,
+      "prompt_tokens": 1980,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "drex-v1.5",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "",
+          "served_model": "drex-v1.5",
+          "problem": null,
+          "prompt_tokens": 1980,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 5,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "outrage",
+        "tera": false,
+        "mega": false
+      },
+      "source": "forced",
+      "thought": "",
+      "note": "Only one legal action: played without asking.",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 5,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "crunch",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "44% MOVE: crunch, 28% SWITCH: milotic, 18% MOVE: shadowball",
+      "note": "",
+      "tokens": 2297,
+      "latency_ms": 38950,
+      "cost_usd": 0.0,
+      "probabilities": {
+        "MOVE: toxicspikes": 0.0516,
+        "MOVE: aquatail": 0.05,
+        "MOVE: crunch": 0.4377,
+        "MOVE: shadowball": 0.1828,
+        "SWITCH: milotic": 0.2779
+      },
+      "attempts": 1,
+      "prompt_tokens": 2297,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "drex-v1.5",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "",
+          "served_model": "drex-v1.5",
+          "problem": null,
+          "prompt_tokens": 2297,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 6,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "crunch",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "42% MOVE: crunch, 34% SWITCH: milotic, 15% MOVE: shadowball",
+      "note": "",
+      "tokens": 2393,
+      "latency_ms": 25899,
+      "cost_usd": 0.0,
+      "probabilities": {
+        "MOVE: toxicspikes": 0.0636,
+        "MOVE: aquatail": 0.0358,
+        "MOVE: crunch": 0.4172,
+        "MOVE: shadowball": 0.1476,
+        "SWITCH: milotic": 0.3358
+      },
+      "attempts": 1,
+      "prompt_tokens": 2393,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "drex-v1.5",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "",
+          "served_model": "drex-v1.5",
+          "problem": null,
+          "prompt_tokens": 2393,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 6,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "outrage",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Plan: Finish Overqwil with Outrage now. Dragonite’s multiscale is inactive (140/166 HP), so we must KO it before it can use Crunch again. Outrage will do ~107 damage, KOing Overqwil. After that, anticipate the next opponent (likely Milotic, Gyarados, Quaquaval, or Palafin) and keep Dragonite’s boosted Attack and Speed for the next turn. Keep Gengar ready for coverage if a switch occurs.",
+      "note": "",
+      "tokens": 3583,
+      "latency_ms": 33526,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2572,
+      "completion_tokens": 1011,
+      "finish_reason": "stop",
+      "served_model": "gpt-oss-20b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "gpt-oss-20b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2572,
+          "completion_tokens": 1011,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 6,
+      "role": "p2",
+      "action": {
+        "kind": "switch",
+        "target": "Milotic",
+        "tera": false,
+        "mega": false
+      },
+      "source": "forced",
+      "thought": "",
+      "note": "Only one legal action: played without asking.",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 7,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "outrage",
+        "tera": false,
+        "mega": false
+      },
+      "source": "forced",
+      "thought": "",
+      "note": "Only one legal action: played without asking.",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 7,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "dragontail",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "90% MOVE: dragontail, 6% MOVE: recover, 2% MOVE: hydropump",
+      "note": "",
+      "tokens": 2414,
+      "latency_ms": 18901,
+      "cost_usd": 0.0,
+      "probabilities": {
+        "MOVE: aquatail": 0.0146,
+        "MOVE: hydropump": 0.0233,
+        "MOVE: recover": 0.0584,
+        "MOVE: dragontail": 0.9037
+      },
+      "attempts": 1,
+      "prompt_tokens": 2414,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "drex-v1.5",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "",
+          "served_model": "drex-v1.5",
+          "problem": null,
+          "prompt_tokens": 2414,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 8,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "outrage",
+        "tera": false,
+        "mega": false
+      },
+      "source": "forced",
+      "thought": "",
+      "note": "Only one legal action: played without asking.",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 8,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "dragontail",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "78% MOVE: dragontail, 15% MOVE: recover, 4% MOVE: hydropump",
+      "note": "",
+      "tokens": 2505,
+      "latency_ms": 15549,
+      "cost_usd": 0.0,
+      "probabilities": {
+        "MOVE: aquatail": 0.0228,
+        "MOVE: hydropump": 0.045,
+        "MOVE: recover": 0.148,
+        "MOVE: dragontail": 0.7842
+      },
+      "attempts": 1,
+      "prompt_tokens": 2505,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "drex-v1.5",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "",
+          "served_model": "drex-v1.5",
+          "problem": null,
+          "prompt_tokens": 2505,
+          "cost_usd": 0.0
+        }
+      ]
+    }
+  ]
+}

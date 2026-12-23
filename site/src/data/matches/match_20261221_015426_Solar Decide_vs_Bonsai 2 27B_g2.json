@@ -1,0 +1,474 @@
+{
+  "id": "match_20261221_015426_Solar Decide_vs_Bonsai 2 27B_g2",
+  "game": "pokemon",
+  "format": "gen9championsrotomarenabssregmb",
+  "version": "c8",
+  "date": "20261221",
+  "status": "void",
+  "reason": "solar_decide_flash: 6 of its 6 decisions failed for the infrastructure (API errors, timeouts, harness errors, context)",
+  "rules_hash": "9ae2340794b9224002a5a0eda1de0fb97585f8ee316880d76ddacced95e3feb3",
+  "tags": [],
+  "match_kind": "own_team",
+  "players": [
+    {
+      "config_id": "solar_decide_flash",
+      "display_name": "Solar Decide Flash",
+      "agent_type": "decision",
+      "provider": "openrouter",
+      "model": "upstage/solar-decide-flash",
+      "quantization": null,
+      "username": "Solar Decide",
+      "role": "p1",
+      "team": "Solar Decide Flash's team",
+      "draft_owner": "solar_decide_flash",
+      "draft_index": 6,
+      "team_hash": "b75dd44817da5dba1a07ea8aed1e71049a196c4dd1c26e53a2e624b589d1c08e",
+      "model_key": "upstage/solar-decide-flash",
+      "autopilot_rate": 1.0,
+      "replay_name": "Solar Decide Flash"
+    },
+    {
+      "config_id": "bonsai_2_27b",
+      "display_name": "Bonsai 2 27B",
+      "agent_type": "direct_llm",
+      "provider": "local",
+      "model": "bonsai",
+      "quantization": "PQ2_0",
+      "username": "Bonsai 2 27B",
+      "role": "p2",
+      "team": "Bonsai 2 27B's team",
+      "draft_owner": "bonsai_2_27b",
+      "draft_index": 5,
+      "team_hash": "96deceedf3eb102ef57a626a8901e2b98fc5f29171708f8a677bdfb5b8fd68b3",
+      "thinking_sent": {
+        "chat_template_kwargs": {
+          "enable_thinking": true,
+          "reasoning_effort": "medium"
+        }
+      },
+      "temperature_sent": 0.2,
+      "model_key": "prism-ml/ternary-bonsai-2-27b",
+      "autopilot_rate": 0.0,
+      "replay_name": "Bonsai 2 27B"
+    }
+  ],
+  "winner_role": "p2",
+  "turns": 4,
+  "duration_seconds": 261.71,
+  "void_reason": "solar_decide_flash: 6 of its 6 decisions failed for the infrastructure (API errors, timeouts, harness errors, context)",
+  "seed": "sodium,1ea29dbf7e760901600ea4c015d69aa7",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,1ea29dbf7e760901600ea4c015d69aa7\"}",
+    ">player p1 {\"name\":\"Solar Decide\",\"team\":\"Kingambit||ExpertBelt|SupremeOverlord|KowtowCleave,FocusBlast,StealthRock,FoulPlay|Brave|32,32,,,2,||||50|]Gholdengo||Leftovers|GoodasGold|FlashCannon,NastyPlot,PowerGem,Recover|Modest|,,,32,2,32|N|||50|]Archaludon||MetalCoat|Sturdy|FlashCannon,StealthRock,DracoMeteor,StoneEdge|Brave|32,,2,,,32||||50|]Gliscor||FocusBand|PoisonHeal|KnockOff,RockSlide,Earthquake,Acrobatics|Jolly|32,,2,,,32||||50|]Rotom|RotomFan|LifeOrb|Levitate|Thunderbolt,Discharge,VoltSwitch,StoredPower|Timid|,,,32,2,32|N|||50|]Volcarona||OccaBerry|FlameBody|BugBuzz,QuiverDance,MysticalFire,FlareBlitz|Timid|,,,32,2,32||||50|\"}",
+    ">player p2 {\"name\":\"Bonsai 2 27B\",\"team\":\"Garchomp||Garchompite|SandVeil|Earthquake,DragonClaw,StoneEdge,SwordsDance|Jolly|2,32,,,,32||||50|]Starmie||Starminite|Analytic|HydroPump,Psychic,Thunderbolt,RapidSpin|Timid|2,,,32,,32|N|||50|]Scizor||Scizorite|Technician|Acrobatics,KnockOff,Uturn,Roost|Adamant|2,32,,,,32||||50|]Tyranitar||Tyranitarite|SandStream|Earthquake,DragonClaw,FocusBlast,StealthRock|Adamant|,32,32,,2,||||50|]Gengar||Gengarite|CursedBody|ShadowBall,SludgeBomb,NastyPlot,DarkPulse|Timid|2,,,32,,32||||50|]Lucario||Lucarionite|InnerFocus|AuraSphere,CloseCombat,DarkPulse,FlashCannon|Jolly|2,32,,,,32||||50|\"}",
+    ">p1 team 1, 2, 3",
+    ">p2 team 1, 2, 3",
+    ">p1 move kowtowcleave",
+    ">p2 move earthquake mega",
+    ">p1 switch 2",
+    ">p1 move flashcannon",
+    ">p2 move earthquake",
+    ">p1 switch 3",
+    ">p1 move flashcannon",
+    ">p2 move earthquake",
+    ">p1 move flashcannon",
+    ">p2 move earthquake"
+  ],
+  "log": [
+    "|init|battle",
+    "|gametype|singles",
+    "|player|p1|Solar Decide Flash||",
+    "|player|p2|Bonsai 2 27B||",
+    "|gen|9",
+    "|tier|[Gen 9 Champions] RotomArena BSS Reg M-B",
+    "|rule|Species Clause: Limit one of each Pokémon",
+    "|rule|Item Clause: Limit 1 of each item",
+    "|clearpoke",
+    "|poke|p1|Kingambit, L50, F|",
+    "|poke|p1|Gholdengo, L50|",
+    "|poke|p1|Archaludon, L50, M|",
+    "|poke|p1|Gliscor, L50, M|",
+    "|poke|p1|Rotom-Fan, L50|",
+    "|poke|p1|Volcarona, L50, F|",
+    "|poke|p2|Garchomp, L50, M|",
+    "|poke|p2|Starmie, L50|",
+    "|poke|p2|Scizor, L50, M|",
+    "|poke|p2|Tyranitar, L50, M|",
+    "|poke|p2|Gengar, L50, M|",
+    "|poke|p2|Lucario, L50, M|",
+    "|teampreview|3",
+    "|",
+    "|teamsize|p1|3",
+    "|teamsize|p2|3",
+    "|start",
+    "|switch|p1a: Kingambit|Kingambit, L50, F|207/207",
+    "|switch|p2a: Garchomp|Garchomp, L50, M|100/100",
+    "|turn|1",
+    "|",
+    "|detailschange|p2a: Garchomp|Garchomp-Mega, L50, M",
+    "|-mega|p2a: Garchomp|Garchomp|Garchompite",
+    "|move|p2a: Garchomp|Earthquake|p1a: Kingambit",
+    "|-supereffective|p1a: Kingambit|1",
+    "|-damage|p1a: Kingambit|0 fnt",
+    "|faint|p1a: Kingambit",
+    "|-end|p1a: Kingambit|fallenundefined|[silent]",
+    "|",
+    "|upkeep",
+    "|",
+    "|switch|p1a: Gholdengo|Gholdengo, L50|162/162",
+    "|turn|2",
+    "|",
+    "|move|p2a: Garchomp|Earthquake|p1a: Gholdengo",
+    "|-supereffective|p1a: Gholdengo|1",
+    "|-damage|p1a: Gholdengo|0 fnt",
+    "|faint|p1a: Gholdengo",
+    "|",
+    "|upkeep",
+    "|",
+    "|switch|p1a: Archaludon|Archaludon, L50, M|197/197",
+    "|turn|3",
+    "|",
+    "|move|p2a: Garchomp|Earthquake|p1a: Archaludon",
+    "|-supereffective|p1a: Archaludon|1",
+    "|-damage|p1a: Archaludon|29/197",
+    "|move|p1a: Archaludon|Flash Cannon|p2a: Garchomp",
+    "|-damage|p2a: Garchomp|57/100",
+    "|",
+    "|upkeep",
+    "|turn|4",
+    "|",
+    "|move|p2a: Garchomp|Earthquake|p1a: Archaludon",
+    "|-supereffective|p1a: Archaludon|1",
+    "|-damage|p1a: Archaludon|0 fnt",
+    "|faint|p1a: Archaludon",
+    "|",
+    "|win|Bonsai 2 27B"
+  ],
+  "reasoning_traces": 5,
+  "decisions": [
+    {
+      "turn": 0,
+      "role": "p1",
+      "action": {
+        "kind": "bring",
+        "target": "kingambit,gholdengo,archaludon",
+        "tera": false,
+        "mega": false
+      },
+      "source": "api_error",
+      "thought": "",
+      "note": "[API ERROR] decision request failed after 3 attempts: Cannot connect to host openrouter.ai:443 ssl:default [getaddrinfo failed]. Bringing kingambit, gholdengo, archaludon.",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 0,
+      "role": "p2",
+      "action": {
+        "kind": "bring",
+        "target": "garchomp,starmie,scizor",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Opponent has 3 Steel types (Kingambit, Gholdengo, Archaludon) plus Gliscor, Rotom-Fan, Volcarona. My plan: Garchomp leads with Earthquake/Dragon Claw to pressure Kingambit and Archaludon. Starmie's Hydropump is super effective against 5 of their 6 (all Steel/Fire/Ground). Scizor pivots with U-turn/Knockoff, resists their Steel moves. Watch for Gholdengo's Good As Gold (immune to Electric) - use Hydropump not Thunderbolt on it.",
+      "note": "",
+      "tokens": 6154,
+      "latency_ms": 92616,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2149,
+      "completion_tokens": 4005,
+      "finish_reason": "stop",
+      "served_model": "bonsai",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "bonsai",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2149,
+          "completion_tokens": 4005,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 1,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "kowtowcleave",
+        "tera": false,
+        "mega": false
+      },
+      "source": "api_error",
+      "thought": "",
+      "note": "[API ERROR] decision request failed after 3 attempts: Cannot connect to host openrouter.ai:443 ssl:default [getaddrinfo failed]. Default move played.",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 1,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "earthquake",
+        "tera": false,
+        "mega": true
+      },
+      "source": "model",
+      "thought": "Turn 1: Garchomp leads vs Kingambit (Dark/Steel). Garchomp outspeeds it (169 vs 63-112). Earthquake is super effective per game. Mega Evolving boosts Attack significantly for a harder hit. Plan: KO or heavily damage Kingambit, then pivot to Starmie/Scizor as needed. Watch for Supreme Overlord if allies faint later.",
+      "note": "",
+      "tokens": 3879,
+      "latency_ms": 34316,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2449,
+      "completion_tokens": 1430,
+      "finish_reason": "stop",
+      "served_model": "bonsai",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "bonsai",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2449,
+          "completion_tokens": 1430,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 1,
+      "role": "p1",
+      "action": {
+        "kind": "switch",
+        "target": "Gholdengo",
+        "tera": false,
+        "mega": false
+      },
+      "source": "api_error",
+      "thought": "",
+      "note": "[API ERROR] decision request failed after 3 attempts: Cannot connect to host openrouter.ai:443 ssl:default [getaddrinfo failed]. Default move played.",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 2,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "flashcannon",
+        "tera": false,
+        "mega": false
+      },
+      "source": "api_error",
+      "thought": "",
+      "note": "[API ERROR] decision request failed after 3 attempts: Cannot connect to host openrouter.ai:443 ssl:default [getaddrinfo failed]. Default move played.",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 2,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "earthquake",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Garchomp KOs Kingambit, now facing Gholdengo (Steel/Ghost, Good As Gold). Garchomp outspeeds it (158 vs 93-149). Earthquake is super effective per game and should KO or heavily damage Gholdengo. After this, opponent brings in one of: Archaludon, Gliscor, Rotom-Fan, Volcarona. Starmie's Hydropump covers most threats; Scizor resists Steel. Watch for Good As Gold immunity to status moves on Gholdengo.",
+      "note": "",
+      "tokens": 4446,
+      "latency_ms": 46095,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2504,
+      "completion_tokens": 1942,
+      "finish_reason": "stop",
+      "served_model": "bonsai",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "bonsai",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2504,
+          "completion_tokens": 1942,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "role": "p1",
+      "action": {
+        "kind": "switch",
+        "target": "Archaludon",
+        "tera": false,
+        "mega": false
+      },
+      "source": "forced",
+      "thought": "",
+      "note": "Only one legal action: played without asking.",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 3,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "flashcannon",
+        "tera": false,
+        "mega": false
+      },
+      "source": "api_error",
+      "thought": "",
+      "note": "[API ERROR] decision request failed after 3 attempts: Cannot connect to host openrouter.ai:443 ssl:default [getaddrinfo failed]. Default move played.",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 3,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "earthquake",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Mega Garchomp vs Archaludon (Steel/Dragon). Earthquake is super effective per game and STAB. Even if Archaludon has Sturdy/Stamina, EQ deals big damage. If it survives, follow up next turn or switch to Scizor for pivot. Watch for possible Steel-type moves from Archaludon - Garchomp resists them. No hazards on either side.",
+      "note": "",
+      "tokens": 5092,
+      "latency_ms": 54066,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2809,
+      "completion_tokens": 2283,
+      "finish_reason": "stop",
+      "served_model": "bonsai",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "bonsai",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2809,
+          "completion_tokens": 2283,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "flashcannon",
+        "tera": false,
+        "mega": false
+      },
+      "source": "api_error",
+      "thought": "",
+      "note": "[API ERROR] decision request failed after 3 attempts: Cannot connect to host openrouter.ai:443 ssl:default [getaddrinfo failed]. Default move played.",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 4,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "earthquake",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Mega Garchomp at 107/185 HP facing Archaludon at 14% HP. Earthquake (super effective) will definitely KO it — even worst-case Def gives ~72 damage vs ~23-27 HP remaining. After the KO, expect Gliscor, Rotom-Fan, or Volcarona to come in. Starmie and Scizor are fresh for cleanup. Garchomp takes a Flash Cannon hit each turn it stays out, so pivot after this if needed.",
+      "note": "",
+      "tokens": 4005,
+      "latency_ms": 28562,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2838,
+      "completion_tokens": 1167,
+      "finish_reason": "stop",
+      "served_model": "bonsai",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "bonsai",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2838,
+          "completion_tokens": 1167,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    }
+  ]
+}

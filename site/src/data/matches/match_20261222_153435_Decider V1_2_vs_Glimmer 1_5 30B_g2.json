@@ -1,0 +1,710 @@
+{
+  "id": "match_20261222_153435_Decider V1_2_vs_Glimmer 1_5 30B_g2",
+  "game": "pokemon",
+  "format": "gen9championsrotomarenabssregmb",
+  "version": "c8",
+  "date": "20261222",
+  "status": "rated",
+  "rules_hash": "5dbeee56174cf434938904f52bba0662305ebeb3a1c88ce2785e49fe057462a7",
+  "tags": [],
+  "match_kind": "mirror",
+  "players": [
+    {
+      "config_id": "pplx_decider_v1_2",
+      "display_name": "Perplexity Decider V1.2",
+      "agent_type": "decision",
+      "provider": "openrouter",
+      "model": "perplexity/pplx-decider-v1.2",
+      "quantization": null,
+      "username": "Decider V1.2",
+      "role": "p1",
+      "team": "Muse Glimmer 1.5 30B's team",
+      "draft_owner": "muse_glimmer_1_5_30b",
+      "draft_index": 6,
+      "team_hash": "078c033df94b4598732235ad9f8f119c6f6176503d010b26f250a5918a1b3087",
+      "model_key": "perplexity/pplx-decider-v1.2",
+      "autopilot_rate": 0.0,
+      "replay_name": "Perplexity Decider V1.2"
+    },
+    {
+      "config_id": "muse_glimmer_1_5_30b",
+      "display_name": "Muse Glimmer 1.5 30B",
+      "agent_type": "direct_llm",
+      "provider": "local",
+      "model": "muse-glimmer-1.5-30b",
+      "quantization": "INT4-Q4_K",
+      "username": "Glimmer 1.5 30B",
+      "role": "p2",
+      "team": "Muse Glimmer 1.5 30B's team",
+      "draft_owner": "muse_glimmer_1_5_30b",
+      "draft_index": 6,
+      "team_hash": "078c033df94b4598732235ad9f8f119c6f6176503d010b26f250a5918a1b3087",
+      "thinking_sent": {
+        "chat_template_kwargs": {
+          "enable_thinking": true,
+          "reasoning_effort": "medium"
+        }
+      },
+      "temperature_sent": 0.2,
+      "model_key": "meta-models/muse-glimmer-1.5-30b",
+      "autopilot_rate": 0.0,
+      "replay_name": "Muse Glimmer 1.5 30B"
+    }
+  ],
+  "winner_role": "p1",
+  "turns": 5,
+  "duration_seconds": 1145.57,
+  "void_reason": null,
+  "seed": "sodium,f9e6456acd07523b36abed6a31bce458",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,f9e6456acd07523b36abed6a31bce458\"}",
+    ">player p1 {\"name\":\"Decider V1.2\",\"team\":\"Venusaur||Venusaurite|Overgrow|SleepPowder,SludgeBomb,GigaDrain,Synthesis|Modest|32,,,32,2,||||50|]Garchomp||Garchompite|SandVeil|SwordsDance,Earthquake,Outrage,FireBlast|Adamant|2,32,,,,32||||50|]Dragapult||LifeOrb|CursedBody|DragonDance,PhantomForce,DragonClaw,Uturn|Jolly|2,32,,,,32||||50|]Kingambit||BlackBelt|SupremeOverlord|SwordsDance,KowtowCleave,IronHead,SuckerPunch|Adamant|32,32,2,,,||||50|]Corviknight||Leftovers|MirrorArmor|IronDefense,BodyPress,Roost,Uturn|Impish|32,,32,,2,||||50|]Lucario||Lucarionite|InnerFocus|CloseCombat,AuraSphere,ExtremeSpeed,IcePunch|Naive|,32,,32,,2||||50|\"}",
+    ">player p2 {\"name\":\"Glimmer 1.5 30B\",\"team\":\"Venusaur||Venusaurite|Overgrow|SleepPowder,SludgeBomb,GigaDrain,Synthesis|Modest|32,,,32,2,||||50|]Garchomp||Garchompite|SandVeil|SwordsDance,Earthquake,Outrage,FireBlast|Adamant|2,32,,,,32||||50|]Dragapult||LifeOrb|CursedBody|DragonDance,PhantomForce,DragonClaw,Uturn|Jolly|2,32,,,,32||||50|]Kingambit||BlackBelt|SupremeOverlord|SwordsDance,KowtowCleave,IronHead,SuckerPunch|Adamant|32,32,2,,,||||50|]Corviknight||Leftovers|MirrorArmor|IronDefense,BodyPress,Roost,Uturn|Impish|32,,32,,2,||||50|]Lucario||Lucarionite|InnerFocus|CloseCombat,AuraSphere,ExtremeSpeed,IcePunch|Naive|,32,,32,,2||||50|\"}",
+    ">p1 team 3, 2, 4",
+    ">p2 team 1, 2, 3",
+    ">p1 move dragondance",
+    ">p2 move sleeppowder",
+    ">p1 move dragonclaw",
+    ">p2 move sleeppowder mega",
+    ">p1 move dragonclaw",
+    ">p2 switch 2",
+    ">p2 switch 2",
+    ">p1 move dragonclaw",
+    ">p2 move sleeppowder",
+    ">p2 switch 3",
+    ">p1 move dragonclaw",
+    ">p2 move phantomforce"
+  ],
+  "log": [
+    "|init|battle",
+    "|gametype|singles",
+    "|player|p1|Perplexity Decider V1.2||",
+    "|player|p2|Muse Glimmer 1.5 30B||",
+    "|gen|9",
+    "|tier|[Gen 9 Champions] RotomArena BSS Reg M-B",
+    "|rule|Species Clause: Limit one of each Pokémon",
+    "|rule|Item Clause: Limit 1 of each item",
+    "|clearpoke",
+    "|poke|p1|Venusaur, L50, F|",
+    "|poke|p1|Garchomp, L50, F|",
+    "|poke|p1|Dragapult, L50, M|",
+    "|poke|p1|Kingambit, L50, M|",
+    "|poke|p1|Corviknight, L50, M|",
+    "|poke|p1|Lucario, L50, F|",
+    "|poke|p2|Venusaur, L50, M|",
+    "|poke|p2|Garchomp, L50, F|",
+    "|poke|p2|Dragapult, L50, M|",
+    "|poke|p2|Kingambit, L50, F|",
+    "|poke|p2|Corviknight, L50, M|",
+    "|poke|p2|Lucario, L50, M|",
+    "|teampreview|3",
+    "|",
+    "|teamsize|p1|3",
+    "|teamsize|p2|3",
+    "|start",
+    "|switch|p1a: Dragapult|Dragapult, L50, M|165/165",
+    "|switch|p2a: Venusaur|Venusaur, L50, M|100/100",
+    "|turn|1",
+    "|",
+    "|move|p1a: Dragapult|Dragon Dance|p1a: Dragapult",
+    "|-boost|p1a: Dragapult|atk|1",
+    "|-boost|p1a: Dragapult|spe|1",
+    "|move|p2a: Venusaur|Sleep Powder|p1a: Dragapult|[miss]",
+    "|-miss|p2a: Venusaur|p1a: Dragapult",
+    "|",
+    "|upkeep",
+    "|turn|2",
+    "|",
+    "|detailschange|p2a: Venusaur|Venusaur-Mega, L50, M",
+    "|-mega|p2a: Venusaur|Venusaur|Venusaurite",
+    "|move|p1a: Dragapult|Dragon Claw|p2a: Venusaur",
+    "|-damage|p2a: Venusaur|42/100",
+    "|-damage|p1a: Dragapult|149/165|[from] item: Life Orb",
+    "|move|p2a: Venusaur|Sleep Powder|p1a: Dragapult|[miss]",
+    "|-miss|p2a: Venusaur|p1a: Dragapult",
+    "|",
+    "|upkeep",
+    "|turn|3",
+    "|",
+    "|switch|p2a: Garchomp|Garchomp, L50, F|100/100",
+    "|move|p1a: Dragapult|Dragon Claw|p2a: Garchomp",
+    "|-supereffective|p2a: Garchomp|1",
+    "|-damage|p2a: Garchomp|0 fnt",
+    "|faint|p2a: Garchomp",
+    "|-damage|p1a: Dragapult|133/165|[from] item: Life Orb",
+    "|",
+    "|upkeep",
+    "|",
+    "|switch|p2a: Venusaur|Venusaur-Mega, L50, M|42/100",
+    "|turn|4",
+    "|",
+    "|move|p1a: Dragapult|Dragon Claw|p2a: Venusaur",
+    "|-damage|p2a: Venusaur|0 fnt",
+    "|faint|p2a: Venusaur",
+    "|-damage|p1a: Dragapult|117/165|[from] item: Life Orb",
+    "|",
+    "|upkeep",
+    "|",
+    "|switch|p2a: Dragapult|Dragapult, L50, M|100/100",
+    "|turn|5",
+    "|",
+    "|move|p1a: Dragapult|Dragon Claw|p2a: Dragapult",
+    "|-supereffective|p2a: Dragapult|1",
+    "|-damage|p2a: Dragapult|0 fnt",
+    "|-start|p1a: Dragapult|Disable|Dragon Claw|[from] ability: Cursed Body|[of] p2a: Dragapult",
+    "|faint|p2a: Dragapult",
+    "|-damage|p1a: Dragapult|101/165|[from] item: Life Orb",
+    "|",
+    "|win|Perplexity Decider V1.2"
+  ],
+  "reasoning_traces": 7,
+  "decisions": [
+    {
+      "turn": 0,
+      "role": "p1",
+      "action": {
+        "kind": "bring",
+        "target": "dragapult,garchomp,kingambit",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Lead: 40% BRING: dragapult, 25% BRING: garchomp, 11% BRING: kingambit\nPick 2: 43% BRING: garchomp, 24% BRING: kingambit, 14% BRING: corviknight\nPick 3: 48% BRING: kingambit, 21% BRING: corviknight, 16% BRING: lucario",
+      "note": "",
+      "tokens": 5814,
+      "latency_ms": 1117,
+      "cost_usd": 0.00011628,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 5814,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "perplexity/pplx-decider-v1.2-20261016",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "Perplexity",
+          "served_model": "perplexity/pplx-decider-v1.2-20261016",
+          "problem": null,
+          "prompt_tokens": 1953,
+          "cost_usd": 3.906e-05
+        },
+        {
+          "finish_reason": "decision",
+          "upstream": "Perplexity",
+          "served_model": "perplexity/pplx-decider-v1.2-20261016",
+          "problem": null,
+          "prompt_tokens": 1936,
+          "cost_usd": 3.872e-05
+        },
+        {
+          "finish_reason": "decision",
+          "upstream": "Perplexity",
+          "served_model": "perplexity/pplx-decider-v1.2-20261016",
+          "problem": null,
+          "prompt_tokens": 1925,
+          "cost_usd": 3.85e-05
+        }
+      ]
+    },
+    {
+      "turn": 0,
+      "role": "p2",
+      "action": {
+        "kind": "bring",
+        "target": "venusaur,garchomp,dragapult",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Mirror pool, all physical/special sweepers known. Lead Venusaur for Sleep Powder, then Mega Garchomp and Dragapult as fast breakers/cleaners. Garchomp Fire Blast hits Venusaur/Corviknight, Dragapult outspeeds all. Watch for opponent Venusaur sleep, Lucario Close Combat, Kingambit Sucker Punch.",
+      "note": "",
+      "tokens": 3173,
+      "latency_ms": 171568,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2016,
+      "completion_tokens": 1157,
+      "finish_reason": "stop",
+      "served_model": "muse-glimmer-1.5-30b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "muse-glimmer-1.5-30b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2016,
+          "completion_tokens": 1157,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 1,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "dragondance",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "33% MOVE: dragondance, 21% MOVE: dragonclaw, 18% MOVE: phantomforce",
+      "note": "",
+      "tokens": 2675,
+      "latency_ms": 392,
+      "cost_usd": 5.35e-05,
+      "probabilities": {
+        "MOVE: dragondance": 0.3323149186490506,
+        "MOVE: phantomforce": 0.1845956299926378,
+        "MOVE: dragonclaw": 0.2146744831875963,
+        "MOVE: uturn": 0.12105343874517627,
+        "SWITCH: garchomp": 0.09525241259136308,
+        "SWITCH: kingambit": 0.05210911683417599
+      },
+      "attempts": 1,
+      "prompt_tokens": 2675,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "perplexity/pplx-decider-v1.2-20261016",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "Perplexity",
+          "served_model": "perplexity/pplx-decider-v1.2-20261016",
+          "problem": null,
+          "prompt_tokens": 2675,
+          "cost_usd": 5.35e-05
+        }
+      ]
+    },
+    {
+      "turn": 1,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "sleeppowder",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Lead Venusaur vs Dragapult. Sleep Powder first to shut down fastest threat; save Mega for later damage. If miss, Dragapult may Dragon Dance or attack. Then consider Mega Garchomp / Dragapult breakers. Watch opponent's other 2 picks.",
+      "note": "",
+      "tokens": 3065,
+      "latency_ms": 48178,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2852,
+      "completion_tokens": 213,
+      "finish_reason": "stop",
+      "served_model": "muse-glimmer-1.5-30b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "muse-glimmer-1.5-30b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2852,
+          "completion_tokens": 213,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "dragonclaw",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "28% MOVE: dragonclaw, 27% MOVE: dragondance, 19% MOVE: phantomforce",
+      "note": "",
+      "tokens": 2746,
+      "latency_ms": 425,
+      "cost_usd": 5.492e-05,
+      "probabilities": {
+        "MOVE: dragondance": 0.2724016588399957,
+        "MOVE: phantomforce": 0.19109636833896662,
+        "MOVE: dragonclaw": 0.2809438359577195,
+        "MOVE: uturn": 0.1210798120522748,
+        "SWITCH: garchomp": 0.08820432633985117,
+        "SWITCH: kingambit": 0.046273998471192145
+      },
+      "attempts": 1,
+      "prompt_tokens": 2746,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "perplexity/pplx-decider-v1.2-20261016",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "Perplexity",
+          "served_model": "perplexity/pplx-decider-v1.2-20261016",
+          "problem": null,
+          "prompt_tokens": 2746,
+          "cost_usd": 5.492e-05
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "sleeppowder",
+        "tera": false,
+        "mega": true
+      },
+      "source": "model",
+      "thought": "Turn 1: Venusaur missed Sleep Powder vs Dragapult, which Dragon Danced (+1 Atk/Spe). Turn 2: Retry Sleep Powder, Mega-evolving Venusaur for better bulk/SpA if it hits or takes a hit. Dragapult boosted and faster than all my mons; Garchomp immune issue (Earthquake vs Ghost) and slower. Save Garchomp/Dragapult for later break/clean. Watch opponent's other 2 picks.",
+      "note": "",
+      "tokens": 3584,
+      "latency_ms": 108799,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2980,
+      "completion_tokens": 604,
+      "finish_reason": "stop",
+      "served_model": "muse-glimmer-1.5-30b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "muse-glimmer-1.5-30b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2980,
+          "completion_tokens": 604,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "dragonclaw",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "60% MOVE: dragonclaw, 13% MOVE: uturn, 11% MOVE: dragondance",
+      "note": "",
+      "tokens": 2790,
+      "latency_ms": 384,
+      "cost_usd": 5.58e-05,
+      "probabilities": {
+        "MOVE: dragondance": 0.10509425446050429,
+        "MOVE: phantomforce": 0.0803665531255951,
+        "MOVE: dragonclaw": 0.599940815276495,
+        "MOVE: uturn": 0.12869855284160073,
+        "SWITCH: garchomp": 0.05579964960029259,
+        "SWITCH: kingambit": 0.030100174695512277
+      },
+      "attempts": 1,
+      "prompt_tokens": 2790,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "perplexity/pplx-decider-v1.2-20261016",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "Perplexity",
+          "served_model": "perplexity/pplx-decider-v1.2-20261016",
+          "problem": null,
+          "prompt_tokens": 2790,
+          "cost_usd": 5.58e-05
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "role": "p2",
+      "action": {
+        "kind": "switch",
+        "target": "Garchomp",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Turn 2: Venusaur Mega missed Sleep Powder twice vs +1/+1 Dragapult (Life Orb). Dragon Claw did 107 dmg, next hit likely KOs Venusaur. Switch to Garchomp to preserve Venusaur for slower targets; Garchomp immune to Earthquake, can tank Dragon Claw then Swords Dance / Outrage. Dragapult outspeeds all boosted. Watch opponent's other 2 picks.",
+      "note": "",
+      "tokens": 3660,
+      "latency_ms": 122663,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3047,
+      "completion_tokens": 613,
+      "finish_reason": "stop",
+      "served_model": "muse-glimmer-1.5-30b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "muse-glimmer-1.5-30b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 3047,
+          "completion_tokens": 613,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "role": "p2",
+      "action": {
+        "kind": "switch",
+        "target": "Venusaur",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Garchomp died to +1 Life Orb Dragon Claw. Venusaur Mega at 80/187 will also die to another Dragon Claw, but sacrificing it preserves full-HP Dragapult. Venusaur also offers a Sleep Powder gamble if Dragapult Dragon Dances again. Opponent Dragapult +1/+1, 80% HP, Life Orb; 2 unseen picks remain.",
+      "note": "",
+      "tokens": 3741,
+      "latency_ms": 164287,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2916,
+      "completion_tokens": 825,
+      "finish_reason": "stop",
+      "served_model": "muse-glimmer-1.5-30b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "muse-glimmer-1.5-30b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2916,
+          "completion_tokens": 825,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "dragonclaw",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "60% MOVE: dragonclaw, 13% MOVE: uturn, 9% MOVE: phantomforce",
+      "note": "",
+      "tokens": 2973,
+      "latency_ms": 416,
+      "cost_usd": 5.946e-05,
+      "probabilities": {
+        "MOVE: dragondance": 0.06619103806430901,
+        "MOVE: phantomforce": 0.09485891812145267,
+        "MOVE: dragonclaw": 0.6023490439749759,
+        "MOVE: uturn": 0.1313275713573579,
+        "SWITCH: garchomp": 0.06651743736010649,
+        "SWITCH: kingambit": 0.03875599112179811
+      },
+      "attempts": 1,
+      "prompt_tokens": 2973,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "perplexity/pplx-decider-v1.2-20261016",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "Perplexity",
+          "served_model": "perplexity/pplx-decider-v1.2-20261016",
+          "problem": null,
+          "prompt_tokens": 2973,
+          "cost_usd": 5.946e-05
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "sleeppowder",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Opponent Dragapult +1/+1, 80% HP, Life Orb, faster than all. It will likely Dragon Claw and KO Venusaur (80 HP) before I move, or Dragon Dance again. Switching to Dragapult risks it attacking first and KOing Dragapult too, losing my best mon. Staying preserves Dragapult if I die; if it DDs again, Sleep Powder (75%) can shut it down. Garchomp already lost.",
+      "note": "",
+      "tokens": 4275,
+      "latency_ms": 220190,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3106,
+      "completion_tokens": 1169,
+      "finish_reason": "stop",
+      "served_model": "muse-glimmer-1.5-30b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "muse-glimmer-1.5-30b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 3106,
+          "completion_tokens": 1169,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "role": "p2",
+      "action": {
+        "kind": "switch",
+        "target": "Dragapult",
+        "tera": false,
+        "mega": false
+      },
+      "source": "forced",
+      "thought": "",
+      "note": "Only one legal action: played without asking.",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 5,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "dragonclaw",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "45% MOVE: dragonclaw, 21% MOVE: phantomforce, 17% MOVE: dragondance",
+      "note": "",
+      "tokens": 3180,
+      "latency_ms": 439,
+      "cost_usd": 6.36e-05,
+      "probabilities": {
+        "MOVE: dragondance": 0.17129375362635896,
+        "MOVE: phantomforce": 0.21331579434559603,
+        "MOVE: dragonclaw": 0.446130903882298,
+        "MOVE: uturn": 0.04696632299889691,
+        "SWITCH: garchomp": 0.07132374718559124,
+        "SWITCH: kingambit": 0.050969477961258794
+      },
+      "attempts": 1,
+      "prompt_tokens": 3180,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "perplexity/pplx-decider-v1.2-20261016",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "Perplexity",
+          "served_model": "perplexity/pplx-decider-v1.2-20261016",
+          "problem": null,
+          "prompt_tokens": 3180,
+          "cost_usd": 6.36e-05
+        }
+      ]
+    },
+    {
+      "turn": 5,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "phantomforce",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Opponent Dragapult +1/+1, 70% HP, Life Orb, outspeeds me. Likely Dragon Claw KOs my Dragapult before I move, but Phantom Force would KO it next turn if it Dragon Dances again or attacks non-fatally. Other moves die with no threat. Garchomp and Venusaur-Mega already lost; 2 unseen opponent picks remain.",
+      "note": "",
+      "tokens": 5015,
+      "latency_ms": 309835,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3202,
+      "completion_tokens": 1813,
+      "finish_reason": "stop",
+      "served_model": "muse-glimmer-1.5-30b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "muse-glimmer-1.5-30b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 3202,
+          "completion_tokens": 1813,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    }
+  ]
+}

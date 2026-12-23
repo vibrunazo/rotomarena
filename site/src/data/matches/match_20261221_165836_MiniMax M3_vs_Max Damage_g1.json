@@ -1,0 +1,898 @@
+{
+  "id": "match_20261221_165836_MiniMax M3_vs_Max Damage_g1",
+  "game": "pokemon",
+  "format": "gen9championsrotomarenabssregmb",
+  "version": "c8",
+  "date": "20261221",
+  "status": "rated",
+  "rules_hash": "65024aa24eb3e9beb599f458e7159ccb91374ff9051fa47873bd73650b05fcda",
+  "tags": [],
+  "match_kind": "mirror",
+  "players": [
+    {
+      "config_id": "minimax_m3",
+      "display_name": "MiniMax M3",
+      "agent_type": "direct_llm",
+      "provider": "openrouter",
+      "model": "minimax/minimax-m3",
+      "quantization": null,
+      "username": "MiniMax M3",
+      "role": "p1",
+      "team": "MiniMax M3's team",
+      "draft_owner": "minimax_m3",
+      "draft_index": 5,
+      "team_hash": "15fa6c9ff5b404d6fbc430ff10b2c601f7f05fbe5f1f21e12d298d1d1ddf4e0d",
+      "thinking_sent": {
+        "reasoning": {
+          "max_tokens": 4096
+        }
+      },
+      "temperature_sent": 0.2,
+      "model_key": "minimax/minimax-m3",
+      "autopilot_rate": 0.0,
+      "replay_name": "MiniMax M3"
+    },
+    {
+      "config_id": "max_damage",
+      "display_name": "Max Damage",
+      "agent_type": "max_damage",
+      "provider": null,
+      "model": null,
+      "quantization": null,
+      "username": "Max Damage",
+      "role": "p2",
+      "team": "MiniMax M3's team",
+      "draft_owner": "minimax_m3",
+      "draft_index": 5,
+      "team_hash": "15fa6c9ff5b404d6fbc430ff10b2c601f7f05fbe5f1f21e12d298d1d1ddf4e0d",
+      "model_key": null,
+      "autopilot_rate": 0.0,
+      "replay_name": "Max Damage"
+    }
+  ],
+  "winner_role": "p2",
+  "turns": 9,
+  "duration_seconds": 93.02,
+  "void_reason": null,
+  "seed": "sodium,6c529765f91407d247a6fb47281db2b9",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,6c529765f91407d247a6fb47281db2b9\"}",
+    ">player p1 {\"name\":\"MiniMax M3\",\"team\":\"Kangaskhan||Kangaskhanite|Scrappy|FakeOut,DoubleEdge,Earthquake,SuckerPunch|Jolly|2,32,,,,32|F|||50|]Garchomp||ChoiceScarf|RoughSkin|Earthquake,DragonClaw,StoneEdge,IronHead|Jolly|2,32,,,,32||||50|]Rotom|RotomWash|Leftovers|Levitate|HydroPump,VoltSwitch,WillOWisp,PainSplit|Modest|32,,2,32,,|N|||50|]Skarmory||ShedShell|Sturdy|Spikes,Roost,BraveBird,Whirlwind|Impish|32,,32,,2,||||50|]Tyranitar||SmoothRock|SandStream|StealthRock,Crunch,StoneEdge,IcePunch|Adamant|32,32,,,2,||||50|]Scizor||Scizorite|Technician|BulletPunch,Uturn,KnockOff,BugBite|Adamant|32,32,2,,,||||50|\"}",
+    ">player p2 {\"name\":\"Max Damage\",\"team\":\"Kangaskhan||Kangaskhanite|Scrappy|FakeOut,DoubleEdge,Earthquake,SuckerPunch|Jolly|2,32,,,,32|F|||50|]Garchomp||ChoiceScarf|RoughSkin|Earthquake,DragonClaw,StoneEdge,IronHead|Jolly|2,32,,,,32||||50|]Rotom|RotomWash|Leftovers|Levitate|HydroPump,VoltSwitch,WillOWisp,PainSplit|Modest|32,,2,32,,|N|||50|]Skarmory||ShedShell|Sturdy|Spikes,Roost,BraveBird,Whirlwind|Impish|32,,32,,2,||||50|]Tyranitar||SmoothRock|SandStream|StealthRock,Crunch,StoneEdge,IcePunch|Adamant|32,32,,,2,||||50|]Scizor||Scizorite|Technician|BulletPunch,Uturn,KnockOff,BugBite|Adamant|32,32,2,,,||||50|\"}",
+    ">p1 team 2, 3, 4",
+    ">p2 team 5, 2, 6",
+    ">p1 move earthquake",
+    ">p2 move icepunch",
+    ">p1 switch 3",
+    ">p1 move spikes",
+    ">p2 move stoneedge",
+    ">p1 move spikes",
+    ">p2 move stoneedge",
+    ">p1 move spikes",
+    ">p2 move stoneedge",
+    ">p1 move spikes",
+    ">p2 move stoneedge",
+    ">p1 switch 2",
+    ">p1 move hydropump",
+    ">p2 move stoneedge",
+    ">p2 switch 2",
+    ">p1 move hydropump",
+    ">p2 move dragonclaw",
+    ">p1 move hydropump",
+    ">p2 move dragonclaw",
+    ">p1 move hydropump",
+    ">p2 move dragonclaw"
+  ],
+  "log": [
+    "|init|battle",
+    "|gametype|singles",
+    "|player|p1|MiniMax M3||",
+    "|player|p2|Max Damage||",
+    "|gen|9",
+    "|tier|[Gen 9 Champions] RotomArena BSS Reg M-B",
+    "|rule|Species Clause: Limit one of each Pokémon",
+    "|rule|Item Clause: Limit 1 of each item",
+    "|clearpoke",
+    "|poke|p1|Kangaskhan, L50, F|",
+    "|poke|p1|Garchomp, L50, M|",
+    "|poke|p1|Rotom-Wash, L50|",
+    "|poke|p1|Skarmory, L50, F|",
+    "|poke|p1|Tyranitar, L50, F|",
+    "|poke|p1|Scizor, L50, M|",
+    "|poke|p2|Kangaskhan, L50, F|",
+    "|poke|p2|Garchomp, L50, M|",
+    "|poke|p2|Rotom-Wash, L50|",
+    "|poke|p2|Skarmory, L50, M|",
+    "|poke|p2|Tyranitar, L50, F|",
+    "|poke|p2|Scizor, L50, F|",
+    "|teampreview|3",
+    "|",
+    "|teamsize|p1|3",
+    "|teamsize|p2|3",
+    "|start",
+    "|switch|p1a: Garchomp|Garchomp, L50, M|185/185",
+    "|switch|p2a: Tyranitar|Tyranitar, L50, F|100/100",
+    "|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar",
+    "|turn|1",
+    "|",
+    "|move|p1a: Garchomp|Earthquake|p2a: Tyranitar",
+    "|-supereffective|p2a: Tyranitar|1",
+    "|-damage|p2a: Tyranitar|14/100",
+    "|move|p2a: Tyranitar|Ice Punch|p1a: Garchomp",
+    "|-supereffective|p1a: Garchomp|2",
+    "|-damage|p1a: Garchomp|0 fnt",
+    "|-damage|p2a: Tyranitar|2/100|[from] ability: Rough Skin|[of] p1a: Garchomp",
+    "|faint|p1a: Garchomp",
+    "|",
+    "|-weather|Sandstorm|[upkeep]",
+    "|upkeep",
+    "|",
+    "|switch|p1a: Skarmory|Skarmory, L50, F|172/172",
+    "|turn|2",
+    "|",
+    "|move|p1a: Skarmory|Spikes|p2a: Tyranitar",
+    "|-sidestart|p2: Max Damage|Spikes",
+    "|move|p2a: Tyranitar|Stone Edge|p1a: Skarmory",
+    "|-damage|p1a: Skarmory|111/172",
+    "|",
+    "|-weather|Sandstorm|[upkeep]",
+    "|upkeep",
+    "|turn|3",
+    "|",
+    "|move|p1a: Skarmory|Spikes|p2a: Tyranitar",
+    "|-sidestart|p2: Max Damage|Spikes",
+    "|move|p2a: Tyranitar|Stone Edge|p1a: Skarmory",
+    "|-damage|p1a: Skarmory|48/172",
+    "|",
+    "|-weather|Sandstorm|[upkeep]",
+    "|upkeep",
+    "|turn|4",
+    "|",
+    "|move|p1a: Skarmory|Spikes|p2a: Tyranitar",
+    "|-sidestart|p2: Max Damage|Spikes",
+    "|move|p2a: Tyranitar|Stone Edge|p1a: Skarmory|[miss]",
+    "|-miss|p2a: Tyranitar|p1a: Skarmory",
+    "|",
+    "|-weather|Sandstorm|[upkeep]",
+    "|upkeep",
+    "|turn|5",
+    "|",
+    "|move|p1a: Skarmory|Spikes||[still]",
+    "|-fail|p1a: Skarmory",
+    "|move|p2a: Tyranitar|Stone Edge|p1a: Skarmory",
+    "|-damage|p1a: Skarmory|0 fnt",
+    "|faint|p1a: Skarmory",
+    "|",
+    "|-weather|Sandstorm|[upkeep]",
+    "|upkeep",
+    "|",
+    "|switch|p1a: Rotom|Rotom-Wash, L50|157/157",
+    "|turn|6",
+    "|",
+    "|move|p1a: Rotom|Hydro Pump|p2a: Tyranitar",
+    "|-supereffective|p2a: Tyranitar|1",
+    "|-damage|p2a: Tyranitar|0 fnt",
+    "|faint|p2a: Tyranitar",
+    "|",
+    "|-weather|Sandstorm|[upkeep]",
+    "|-damage|p1a: Rotom|148/157|[from] Sandstorm",
+    "|-heal|p1a: Rotom|157/157|[from] item: Leftovers",
+    "|upkeep",
+    "|",
+    "|switch|p2a: Garchomp|Garchomp, L50, M|100/100",
+    "|-damage|p2a: Garchomp|75/100|[from] Spikes",
+    "|turn|7",
+    "|",
+    "|move|p2a: Garchomp|Dragon Claw|p1a: Rotom",
+    "|-damage|p1a: Rotom|87/157",
+    "|move|p1a: Rotom|Hydro Pump|p2a: Garchomp|[miss]",
+    "|-miss|p1a: Rotom|p2a: Garchomp",
+    "|",
+    "|-weather|Sandstorm|[upkeep]",
+    "|-damage|p1a: Rotom|78/157|[from] Sandstorm",
+    "|-heal|p1a: Rotom|87/157|[from] item: Leftovers",
+    "|upkeep",
+    "|turn|8",
+    "|",
+    "|move|p2a: Garchomp|Dragon Claw|p1a: Rotom",
+    "|-damage|p1a: Rotom|17/157",
+    "|move|p1a: Rotom|Hydro Pump|p2a: Garchomp",
+    "|-damage|p2a: Garchomp|16/100",
+    "|",
+    "|-weather|none",
+    "|-heal|p1a: Rotom|26/157|[from] item: Leftovers",
+    "|upkeep",
+    "|turn|9",
+    "|",
+    "|move|p2a: Garchomp|Dragon Claw|p1a: Rotom",
+    "|-damage|p1a: Rotom|0 fnt",
+    "|faint|p1a: Rotom",
+    "|",
+    "|win|Max Damage"
+  ],
+  "reasoning_traces": 11,
+  "decisions": [
+    {
+      "turn": 0,
+      "role": "p2",
+      "action": {
+        "kind": "bring",
+        "target": "tyranitar,garchomp,scizor",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "",
+      "note": "",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 0,
+      "role": "p1",
+      "action": {
+        "kind": "bring",
+        "target": "garchomp,rotomwash,skarmory",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Plan: Lead Garchomp (Scarf) for speed control and revenge killing. Rotom-Wash pivots with Volt Switch and applies status (WoW). Skarmory walls physical attackers and sets Spikes. Watch for opponent's Kangaskhan lead (Fake Out) and Garchomp mirror match.",
+      "note": "",
+      "tokens": 3808,
+      "latency_ms": 5553,
+      "cost_usd": 0.00219641,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1999,
+      "completion_tokens": 1809,
+      "reasoning_tokens": 1718,
+      "finish_reason": "stop",
+      "upstream": "CoreWeave",
+      "served_model": "minimax/minimax-m3",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "CoreWeave",
+          "served_model": "minimax/minimax-m3",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 1999,
+          "completion_tokens": 1809,
+          "reasoning_tokens": 1718,
+          "cost_usd": 0.00219641
+        }
+      ]
+    },
+    {
+      "turn": 1,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "icepunch",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "",
+      "note": "",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 1,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "earthquake",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Garchomp outspeeds Tyranitar (253 vs 81). Earthquake is super effective STAB (Ground on Rock/Dark), will do massive damage (~75-90% to 207 HP Tyranitar). Garchomp is Ground-type so immune to sandstorm chip. Risk: if TTar switches to Skarmory, EQ fails, but unlikely turn 1. Plan: KO TTar, then pivot Rotom-Wash for status/pivot, save Skarmory for physical walls.",
+      "note": "",
+      "tokens": 5307,
+      "latency_ms": 8467,
+      "cost_usd": 0.00308745,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2655,
+      "completion_tokens": 2652,
+      "reasoning_tokens": 2530,
+      "finish_reason": "stop",
+      "upstream": "CoreWeave",
+      "served_model": "minimax/minimax-m3",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "CoreWeave",
+          "served_model": "minimax/minimax-m3",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2655,
+          "completion_tokens": 2652,
+          "reasoning_tokens": 2530,
+          "cost_usd": 0.00308745
+        }
+      ]
+    },
+    {
+      "turn": 1,
+      "role": "p1",
+      "action": {
+        "kind": "switch",
+        "target": "Skarmory",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Garchomp fainted to Tyranitar's Ice Punch (4x weakness). Tyranitar is at 2% HP but is Rock-type so immune to sandstorm chip - won't die on its own. Need to switch. Skarmory is better than Rotom-Wash here: immune to sandstorm (no chip), can set Spikes for long-term value, walls physical attackers like Kangaskhan/Scizor/Garchomp, and immune to Ground moves. Rotom-Wash would take sandstorm chip and lacks the same defensive utility. Expect Tyranitar to switch out (at 2% it won't stay in).",
+      "note": "",
+      "tokens": 7115,
+      "latency_ms": 11956,
+      "cost_usd": 0.00460003,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2645,
+      "completion_tokens": 4470,
+      "reasoning_tokens": 4322,
+      "finish_reason": "stop",
+      "upstream": "CoreWeave",
+      "served_model": "minimax/minimax-m3",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "CoreWeave",
+          "served_model": "minimax/minimax-m3",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2645,
+          "completion_tokens": 4470,
+          "reasoning_tokens": 4322,
+          "cost_usd": 0.00460003
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "stoneedge",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "",
+      "note": "",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 2,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "spikes",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Tyranitar at 2% will switch out (Rock-type immune to sand chip). Best play is Spikes to get hazards up - the switch-in takes chip, and when Tyranitar returns later, one spike layer KOs it from 2%. Brave Bird is resisted and has recoil. Roost wastes the turn. Whirlwind forces random switch but I lose Spikes value.",
+      "note": "",
+      "tokens": 3767,
+      "latency_ms": 3338,
+      "cost_usd": 0.00120304,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2864,
+      "completion_tokens": 903,
+      "reasoning_tokens": 807,
+      "finish_reason": "stop",
+      "upstream": "CoreWeave",
+      "served_model": "minimax/minimax-m3",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "CoreWeave",
+          "served_model": "minimax/minimax-m3",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2864,
+          "completion_tokens": 903,
+          "reasoning_tokens": 807,
+          "cost_usd": 0.00120304
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "stoneedge",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "",
+      "note": "",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 3,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "spikes",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Tyranitar at 2% will switch regardless. Spikes gets a second layer down - 2 layers = 1/4 HP chip, which KOs Tyranitar from 2% when it returns. Also pressures all grounded switch-ins (Kangaskhan, Garchomp, Scizor). Whirlwind forces random switch but loses Spikes value. Roost wastes the turn. Brave Bird is resisted with recoil.",
+      "note": "",
+      "tokens": 3863,
+      "latency_ms": 2501,
+      "cost_usd": 0.00118862,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3010,
+      "completion_tokens": 853,
+      "reasoning_tokens": 749,
+      "finish_reason": "stop",
+      "upstream": "CoreWeave",
+      "served_model": "minimax/minimax-m3",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "CoreWeave",
+          "served_model": "minimax/minimax-m3",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 3010,
+          "completion_tokens": 853,
+          "reasoning_tokens": 749,
+          "cost_usd": 0.00118862
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "stoneedge",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "",
+      "note": "",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 4,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "spikes",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Tyranitar at 2% switches regardless. 3rd Spikes layer = 1/4 HP chip on switch-in for Kangaskhan/Garchomp/Scizor (very valuable). Skarmory takes sandstorm chip but can switch out next turn. Roost wastes the turn since Tyranitar switches anyway. Whirlwind just forces random switch with no spikes benefit. Brave Bird is resisted with recoil.",
+      "note": "",
+      "tokens": 5711,
+      "latency_ms": 7067,
+      "cost_usd": 0.00290722,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3086,
+      "completion_tokens": 2625,
+      "reasoning_tokens": 2523,
+      "finish_reason": "stop",
+      "upstream": "CoreWeave",
+      "served_model": "minimax/minimax-m3",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "CoreWeave",
+          "served_model": "minimax/minimax-m3",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 3086,
+          "completion_tokens": 2625,
+          "reasoning_tokens": 2523,
+          "cost_usd": 0.00290722
+        }
+      ]
+    },
+    {
+      "turn": 5,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "stoneedge",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "",
+      "note": "",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 5,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "spikes",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "3rd Spikes layer = 1/4 HP chip on switch-in for Kangaskhan/Garchomp/Scizor. Tyranitar switches out at 2%. Skarmory at 48 HP can survive one more turn in sand. Roost wastes the turn. Whirlwind loses spikes value. Brave Bird is resisted with recoil.",
+      "note": "",
+      "tokens": 14583,
+      "latency_ms": 19577,
+      "cost_usd": 0.00856166,
+      "probabilities": null,
+      "attempts": 2,
+      "prompt_tokens": 6250,
+      "completion_tokens": 8333,
+      "reasoning_tokens": 8246,
+      "finish_reason": "stop",
+      "upstream": "CoreWeave",
+      "served_model": "minimax/minimax-m3",
+      "attempt_records": [
+        {
+          "finish_reason": "length",
+          "upstream": "CoreWeave",
+          "served_model": "minimax/minimax-m3",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": "answer cut off at the 8192-token budget (missing <decision>...</decision> block)",
+          "prompt_tokens": 3088,
+          "completion_tokens": 8192,
+          "reasoning_tokens": 8192,
+          "cost_usd": 0.00822896
+        },
+        {
+          "finish_reason": "stop",
+          "upstream": "CoreWeave",
+          "served_model": "minimax/minimax-m3",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 3162,
+          "completion_tokens": 141,
+          "reasoning_tokens": 54,
+          "cost_usd": 0.0003327
+        }
+      ]
+    },
+    {
+      "turn": 5,
+      "role": "p1",
+      "action": {
+        "kind": "switch",
+        "target": "Rotom",
+        "tera": false,
+        "mega": false
+      },
+      "source": "forced",
+      "thought": "",
+      "note": "Only one legal action: played without asking.",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 6,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "stoneedge",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "",
+      "note": "",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 6,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "hydropump",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Tyranitar at 2% will faint to sandstorm regardless this turn. Hydro Pump KOs it for sure (super effective, 110 BP). I have no switches available (Garchomp and Skarmory both fainted), so Volt Switch just deals damage without switching - strictly worse than Hydro Pump. Pain Split would heal Tyranitar from 2% to ~39% - terrible idea. Will-O-Wisp is wasted on a 2% target. After Tyranitar faints, opponent sends in one of Kangaskhan/Garchomp/Rotom-Wash/Skarmory/Scizor; I'll adapt with Hydro Pump/Volt Switch/Will-O-Wisp based on what comes in (Will-O-Wisp is 4x super effective on Scizor if it appears).",
+      "note": "",
+      "tokens": 7098,
+      "latency_ms": 11517,
+      "cost_usd": 0.00419964,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3108,
+      "completion_tokens": 3990,
+      "reasoning_tokens": 3808,
+      "finish_reason": "stop",
+      "upstream": "CoreWeave",
+      "served_model": "minimax/minimax-m3",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "CoreWeave",
+          "served_model": "minimax/minimax-m3",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 3108,
+          "completion_tokens": 3990,
+          "reasoning_tokens": 3808,
+          "cost_usd": 0.00419964
+        }
+      ]
+    },
+    {
+      "turn": 6,
+      "role": "p2",
+      "action": {
+        "kind": "switch",
+        "target": "Garchomp",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "",
+      "note": "",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 7,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "dragonclaw",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "",
+      "note": "",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 7,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "hydropump",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Garchomp at 75% with Choice Scarf outspeeds me. All its moves are neutral at best (Earthquake immune via Levitate). Hydro Pump is 2x SE and likely OHKOs from 75%. Volt Switch does 0 damage (Electric immune to Ground) and I have nothing to switch to. Will-O-Wisp lets Garchomp hit me first and might prompt a switch. Pain Split heals the opponent. After KO, opponent's last mon comes in - I'll adapt.",
+      "note": "",
+      "tokens": 5516,
+      "latency_ms": 5675,
+      "cost_usd": 0.00276103,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3377,
+      "completion_tokens": 2139,
+      "reasoning_tokens": 2016,
+      "finish_reason": "stop",
+      "upstream": "CoreWeave",
+      "served_model": "minimax/minimax-m3",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "CoreWeave",
+          "served_model": "minimax/minimax-m3",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 3377,
+          "completion_tokens": 2139,
+          "reasoning_tokens": 2016,
+          "cost_usd": 0.00276103
+        }
+      ]
+    },
+    {
+      "turn": 8,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "dragonclaw",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "",
+      "note": "",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 8,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "hydropump",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Rotom-Wash is my last mon. Opponent's Garchomp at 75% is locked into Dragon Claw (Choice Scarf revealed last turn). Hydro Pump is 2x SE (Water vs Dragon/Ground), 110 BP, STAB - likely OHKOs from 75%. Even if it doesn't OHKO, Dragon Claw does ~52 HP and I survive at 35 HP to try again. Volt Switch does 0 (immune). Will-O-Wisp doesn't help me win. Pain Split heals opponent. Going for the KO.",
+      "note": "",
+      "tokens": 5409,
+      "latency_ms": 6451,
+      "cost_usd": 0.00264713,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3487,
+      "completion_tokens": 1922,
+      "reasoning_tokens": 1787,
+      "finish_reason": "stop",
+      "upstream": "CoreWeave",
+      "served_model": "minimax/minimax-m3",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "CoreWeave",
+          "served_model": "minimax/minimax-m3",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 3487,
+          "completion_tokens": 1922,
+          "reasoning_tokens": 1787,
+          "cost_usd": 0.00264713
+        }
+      ]
+    },
+    {
+      "turn": 9,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "dragonclaw",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "",
+      "note": "",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 9,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "hydropump",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "I'm at 26 HP, Garchomp at 16% with Choice Scarf locked into Dragon Claw. Garchomp (253 Spe) outspeeds me (106) and KOs me with Dragon Claw (~70 damage confirmed last turn). I have no switch-ins (Garchomp and Skarmory fainted), so I lose this battle regardless. Hydro Pump is my best shot at taking Garchomp down with me - 110 BP STAB 2x SE, 80% accuracy. Going down fighting.",
+      "note": "",
+      "tokens": 6878,
+      "latency_ms": 10865,
+      "cost_usd": 0.0035832,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3600,
+      "completion_tokens": 3278,
+      "reasoning_tokens": 3150,
+      "finish_reason": "stop",
+      "upstream": "CoreWeave",
+      "served_model": "minimax/minimax-m3",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "CoreWeave",
+          "served_model": "minimax/minimax-m3",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 3600,
+          "completion_tokens": 3278,
+          "reasoning_tokens": 3150,
+          "cost_usd": 0.0035832
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1177 @@
+{
+  "id": "match_20261222_150730_GPT-6_1 Sol_vs_MiniMax M3_g1",
+  "game": "pokemon",
+  "format": "gen9championsrotomarenabssregmb",
+  "version": "c8",
+  "date": "20261222",
+  "status": "rated",
+  "rules_hash": "5dbeee56174cf434938904f52bba0662305ebeb3a1c88ce2785e49fe057462a7",
+  "tags": [
+    "batch:gpt_6_1_sol"
+  ],
+  "match_kind": "own_team",
+  "players": [
+    {
+      "config_id": "gpt_6_1_sol",
+      "display_name": "GPT-6.1 Sol",
+      "agent_type": "direct_llm",
+      "provider": "openrouter",
+      "model": "openai/gpt-6.1-sol",
+      "quantization": null,
+      "username": "GPT-6.1 Sol",
+      "role": "p1",
+      "team": "GPT-6.1 Sol's team",
+      "draft_owner": "gpt_6_1_sol",
+      "draft_index": 6,
+      "team_hash": "61db9a35f3c6075fb51459eb38680556c6e0ad36b0b5396bcfe815492b5d4b05",
+      "thinking_sent": {
+        "reasoning": {
+          "effort": "medium"
+        }
+      },
+      "temperature_sent": 0.2,
+      "model_key": "openai/gpt-6.1-sol",
+      "autopilot_rate": 0.0,
+      "replay_name": "GPT-6.1 Sol"
+    },
+    {
+      "config_id": "minimax_m3",
+      "display_name": "MiniMax M3",
+      "agent_type": "direct_llm",
+      "provider": "openrouter",
+      "model": "minimax/minimax-m3",
+      "quantization": null,
+      "username": "MiniMax M3",
+      "role": "p2",
+      "team": "MiniMax M3's team",
+      "draft_owner": "minimax_m3",
+      "draft_index": 6,
+      "team_hash": "6032521bff3c22ed02377cdc90e66ca5c1364c5dad6542e1fefefb01a5332a44",
+      "thinking_sent": {
+        "reasoning": {
+          "max_tokens": 4096
+        }
+      },
+      "temperature_sent": 0.2,
+      "model_key": "minimax/minimax-m3",
+      "autopilot_rate": 0.0,
+      "replay_name": "MiniMax M3"
+    }
+  ],
+  "winner_role": "p1",
+  "turns": 9,
+  "duration_seconds": 3079.5,
+  "void_reason": null,
+  "seed": "sodium,88bf1a878c26ab125da71911cd53047b",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,88bf1a878c26ab125da71911cd53047b\"}",
+    ">player p1 {\"name\":\"GPT-6.1 Sol\",\"team\":\"Gengar||Gengarite|CursedBody|ShadowBall,SludgeBomb,FocusBlast,WillOWisp|Timid|,,,32,2,32||||50|]Dragonite||LumBerry|Multiscale|DragonDance,ExtremeSpeed,Earthquake,IceSpinner|Jolly|,32,,,2,32||||50|]Kingambit||ChopleBerry|SupremeOverlord|KowtowCleave,SuckerPunch,IronHead,LowKick|Adamant|32,32,,,,2||||50|]Primarina||SitrusBerry|Torrent|Surf,Moonblast,CalmMind,Encore|Bold|32,,30,,,4||||50|]Garchomp||ChoiceScarf|RoughSkin|Earthquake,Outrage,StoneEdge,IronHead|Jolly|,32,2,,,32||||50|]Mimikyu||LifeOrb|Disguise|SwordsDance,PlayRough,ShadowSneak,DrainPunch|Jolly|,32,2,,,32||||50|\"}",
+    ">player p2 {\"name\":\"MiniMax M3\",\"team\":\"Blaziken||Blazikenite|SpeedBoost|FlareBlitz,CloseCombat,ThunderPunch,Protect|Jolly|,32,,,,32||||50|]Garchomp||ChoiceScarf|RoughSkin|Earthquake,DragonClaw,StoneEdge,FireBlast|Jolly|,32,,,,32||||50|]Tyranitar||SmoothRock|SandStream|StealthRock,StoneEdge,Crunch,IceBeam|Sassy|32,,,,32,||||50|]Toxapex||Leftovers|Regenerator|Recover,Surf,Haze,ToxicSpikes|Bold|32,,32,,,||||50|]Clefable||SitrusBerry|MagicGuard|Moonblast,Moonlight,Flamethrower,ThunderWave|Calm|32,,,,32,||||50|]Rotom|RotomWash|LifeOrb|Levitate|HydroPump,Thunderbolt,VoltSwitch,WillOWisp|Timid|,,,32,,32|N|||50|\"}",
+    ">p1 team 1, 4, 2",
+    ">p2 team 1, 2, 3",
+    ">p1 switch 2",
+    ">p2 move protect mega",
+    ">p1 move surf",
+    ">p2 move thunderpunch",
+    ">p2 switch 2",
+    ">p1 move moonblast",
+    ">p2 move earthquake",
+    ">p1 move surf",
+    ">p2 move earthquake",
+    ">p1 switch 2",
+    ">p1 move shadowball mega",
+    ">p2 switch 3",
+    ">p1 move focusblast",
+    ">p2 move stealthrock",
+    ">p1 move sludgebomb",
+    ">p2 move crunch",
+    ">p2 switch 3",
+    ">p1 move shadowball",
+    ">p2 move earthquake",
+    ">p1 switch 3",
+    ">p1 move extremespeed",
+    ">p2 move earthquake"
+  ],
+  "log": [
+    "|init|battle",
+    "|gametype|singles",
+    "|player|p1|GPT-6.1 Sol||",
+    "|player|p2|MiniMax M3||",
+    "|gen|9",
+    "|tier|[Gen 9 Champions] RotomArena BSS Reg M-B",
+    "|rule|Species Clause: Limit one of each Pokémon",
+    "|rule|Item Clause: Limit 1 of each item",
+    "|clearpoke",
+    "|poke|p1|Gengar, L50, M|",
+    "|poke|p1|Dragonite, L50, F|",
+    "|poke|p1|Kingambit, L50, F|",
+    "|poke|p1|Primarina, L50, M|",
+    "|poke|p1|Garchomp, L50, F|",
+    "|poke|p1|Mimikyu, L50, M|",
+    "|poke|p2|Blaziken, L50, F|",
+    "|poke|p2|Garchomp, L50, M|",
+    "|poke|p2|Tyranitar, L50, M|",
+    "|poke|p2|Toxapex, L50, F|",
+    "|poke|p2|Clefable, L50, F|",
+    "|poke|p2|Rotom-Wash, L50|",
+    "|teampreview|3",
+    "|",
+    "|teamsize|p1|3",
+    "|teamsize|p2|3",
+    "|start",
+    "|switch|p1a: Gengar|Gengar, L50, M|135/135",
+    "|switch|p2a: Blaziken|Blaziken, L50, F|100/100",
+    "|turn|1",
+    "|",
+    "|switch|p1a: Primarina|Primarina, L50, M|187/187",
+    "|detailschange|p2a: Blaziken|Blaziken-Mega, L50, F",
+    "|-mega|p2a: Blaziken|Blaziken|Blazikenite",
+    "|move|p2a: Blaziken|Protect||[still]",
+    "|-fail|p2a: Blaziken",
+    "|",
+    "|-ability|p2a: Blaziken|Speed Boost|boost",
+    "|-boost|p2a: Blaziken|spe|1",
+    "|upkeep",
+    "|turn|2",
+    "|",
+    "|move|p2a: Blaziken|Thunder Punch|p1a: Primarina",
+    "|-supereffective|p1a: Primarina|1",
+    "|-damage|p1a: Primarina|93/187",
+    "|-enditem|p1a: Primarina|Sitrus Berry|[eat]",
+    "|-heal|p1a: Primarina|139/187|[from] item: Sitrus Berry",
+    "|move|p1a: Primarina|Surf|p2a: Blaziken",
+    "|-supereffective|p2a: Blaziken|1",
+    "|-damage|p2a: Blaziken|0 fnt",
+    "|faint|p2a: Blaziken",
+    "|",
+    "|upkeep",
+    "|",
+    "|switch|p2a: Garchomp|Garchomp, L50, M|100/100",
+    "|turn|3",
+    "|",
+    "|move|p2a: Garchomp|Earthquake|p1a: Primarina",
+    "|-damage|p1a: Primarina|60/187",
+    "|move|p1a: Primarina|Moonblast|p2a: Garchomp",
+    "|-supereffective|p2a: Garchomp|1",
+    "|-damage|p2a: Garchomp|8/100",
+    "|",
+    "|upkeep",
+    "|turn|4",
+    "|",
+    "|move|p2a: Garchomp|Earthquake|p1a: Primarina",
+    "|-damage|p1a: Primarina|0 fnt",
+    "|faint|p1a: Primarina",
+    "|",
+    "|upkeep",
+    "|",
+    "|switch|p1a: Gengar|Gengar, L50, M|135/135",
+    "|turn|5",
+    "|",
+    "|switch|p2a: Tyranitar|Tyranitar, L50, M|100/100",
+    "|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar",
+    "|detailschange|p1a: Gengar|Gengar-Mega, L50, M",
+    "|-mega|p1a: Gengar|Gengar|Gengarite",
+    "|move|p1a: Gengar|Shadow Ball|p2a: Tyranitar",
+    "|-resisted|p2a: Tyranitar|1",
+    "|-damage|p2a: Tyranitar|88/100",
+    "|",
+    "|-weather|Sandstorm|[upkeep]",
+    "|-damage|p1a: Gengar|127/135|[from] Sandstorm",
+    "|upkeep",
+    "|turn|6",
+    "|",
+    "|move|p1a: Gengar|Focus Blast|p2a: Tyranitar",
+    "|-supereffective|p2a: Tyranitar|2",
+    "|-damage|p2a: Tyranitar|9/100",
+    "|move|p2a: Tyranitar|Stealth Rock|p1a: Gengar",
+    "|-sidestart|p1: GPT-6.1 Sol|move: Stealth Rock",
+    "|",
+    "|-weather|Sandstorm|[upkeep]",
+    "|-damage|p1a: Gengar|119/135|[from] Sandstorm",
+    "|upkeep",
+    "|turn|7",
+    "|",
+    "|move|p1a: Gengar|Sludge Bomb|p2a: Tyranitar",
+    "|-resisted|p2a: Tyranitar|1",
+    "|-damage|p2a: Tyranitar|0 fnt",
+    "|faint|p2a: Tyranitar",
+    "|",
+    "|-weather|Sandstorm|[upkeep]",
+    "|-damage|p1a: Gengar|111/135|[from] Sandstorm",
+    "|upkeep",
+    "|",
+    "|switch|p2a: Garchomp|Garchomp, L50, M|8/100",
+    "|turn|8",
+    "|",
+    "|move|p2a: Garchomp|Earthquake|p1a: Gengar",
+    "|-supereffective|p1a: Gengar|1",
+    "|-damage|p1a: Gengar|0 fnt",
+    "|faint|p1a: Gengar",
+    "|",
+    "|-weather|Sandstorm|[upkeep]",
+    "|upkeep",
+    "|",
+    "|switch|p1a: Dragonite|Dragonite, L50, F|166/166",
+    "|-damage|p1a: Dragonite|125/166|[from] Stealth Rock",
+    "|turn|9",
+    "|",
+    "|move|p1a: Dragonite|Extreme Speed|p2a: Garchomp",
+    "|-damage|p2a: Garchomp|0 fnt",
+    "|-damage|p1a: Dragonite|105/166|[from] ability: Rough Skin|[of] p2a: Garchomp",
+    "|faint|p2a: Garchomp",
+    "|",
+    "|win|GPT-6.1 Sol"
+  ],
+  "reasoning_traces": 12,
+  "decisions": [
+    {
+      "turn": 0,
+      "role": "p2",
+      "action": {
+        "kind": "bring",
+        "target": "blaziken,garchomp,tyranitar",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Lead Blaziken for immediate Speed Boost pressure; Close Combat threatens Kingambit/Garchomp/Dragonite, Flare Blitz hits Gengar/Mimikyu/Primarina. Garchomp Scarf back for revenge kills (Crunch Gengar, EQ Kingambit). Tyranitar back for sand (Multiscale Dragonite, Primarina) and special wall.",
+      "note": "",
+      "tokens": 3013,
+      "latency_ms": 3894,
+      "cost_usd": 0.00147482,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1942,
+      "completion_tokens": 1071,
+      "reasoning_tokens": 969,
+      "finish_reason": "stop",
+      "upstream": "CoreWeave",
+      "served_model": "minimax/minimax-m3",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "CoreWeave",
+          "served_model": "minimax/minimax-m3",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 1942,
+          "completion_tokens": 1071,
+          "reasoning_tokens": 969,
+          "cost_usd": 0.00147482
+        }
+      ]
+    },
+    {
+      "turn": 0,
+      "role": "p1",
+      "action": {
+        "kind": "bring",
+        "target": "gengar,primarina,dragonite",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Lead Mega Gengar to pressure Clefable and Rotom-Wash; preserve it for those matchups. Primarina checks Blaziken, Garchomp, and Tyranitar, with Encore punishing setup or recovery. Dragonite is the physical cleaner: preserve Multiscale, use Lum Berry to set up through status, and seek a Dragon Dance once Clefable and Rotom-Wash are weakened.",
+      "note": "",
+      "tokens": 2170,
+      "latency_ms": 93194,
+      "cost_usd": 0.00409309,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1805,
+      "completion_tokens": 365,
+      "reasoning_tokens": 251,
+      "finish_reason": "stop",
+      "upstream": "OpenAI",
+      "served_model": "openai/gpt-6.1-sol",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "OpenAI",
+          "served_model": "openai/gpt-6.1-sol",
+          "thinking_sent": {
+            "reasoning": {
+              "effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 1805,
+          "completion_tokens": 365,
+          "reasoning_tokens": 251,
+          "cost_usd": 0.00409309
+        }
+      ]
+    },
+    {
+      "turn": 1,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "protect",
+        "tera": false,
+        "mega": true
+      },
+      "source": "model",
+      "thought": "Gengar is Ghost/Poison so Close Combat is useless. All my attacks are neutral. Gengar may outspeed and OHKO with Shadow Ball (SpA up to 200). Safest play: Protect [MEGA] to scout, avoid potential OHKO, and guarantee a free Speed Boost. If Gengar switches, I still got the boost. If it attacks, I take nothing. Next turn I can decide based on what comes in.",
+      "note": "",
+      "tokens": 14211,
+      "latency_ms": 22905,
+      "cost_usd": 0.0103118,
+      "probabilities": null,
+      "attempts": 2,
+      "prompt_tokens": 4468,
+      "completion_tokens": 9743,
+      "reasoning_tokens": 9629,
+      "finish_reason": "stop",
+      "upstream": "CoreWeave",
+      "served_model": "minimax/minimax-m3",
+      "attempt_records": [
+        {
+          "finish_reason": "length",
+          "upstream": "CoreWeave",
+          "served_model": "minimax/minimax-m3",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": "answer cut off at the 8192-token budget (missing <decision>...</decision> block)",
+          "prompt_tokens": 2197,
+          "completion_tokens": 8192,
+          "reasoning_tokens": 8192,
+          "cost_usd": 0.00836963
+        },
+        {
+          "finish_reason": "stop",
+          "upstream": "CoreWeave",
+          "served_model": "minimax/minimax-m3",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2271,
+          "completion_tokens": 1551,
+          "reasoning_tokens": 1437,
+          "cost_usd": 0.00194217
+        }
+      ]
+    },
+    {
+      "turn": 1,
+      "role": "p1",
+      "action": {
+        "kind": "switch",
+        "target": "Primarina",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Preserve Gengar for Clefable/Rotom-Wash; Mega Evolution unused. Pivot Primarina into Blaziken, then threaten Surf; Encore can punish setup or Protect. Blaziken’s ability, item, and moves remain unknown. Preserve Dragonite’s Multiscale and Lum Berry for a late Dragon Dance sweep once Clefable/Rotom-Wash are weakened. Opponent’s other two picks remain unrevealed.",
+      "note": "",
+      "tokens": 2269,
+      "latency_ms": 515935,
+      "cost_usd": 0.00368558,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2055,
+      "completion_tokens": 214,
+      "reasoning_tokens": 101,
+      "finish_reason": "stop",
+      "upstream": "OpenAI",
+      "served_model": "openai/gpt-6.1-sol",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "OpenAI",
+          "served_model": "openai/gpt-6.1-sol",
+          "thinking_sent": {
+            "reasoning": {
+              "effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2055,
+          "completion_tokens": 214,
+          "reasoning_tokens": 101,
+          "cost_usd": 0.00368558
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "thunderpunch",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Primarina switched in to take Blaziken's hits better than Gengar. Thunder Punch is super effective on Water-type Primarina. I outspeed with Spe+1 (250 vs 72-123). Even if Primarina hits back with a strong special move, I deal ~50% damage and have 10% paralyze chance. Switching to Garchomp risks Moonblast (Fairy SE on Dragon), and Tyranitar is weak to both Water and Fairy. Stay in and hit hard.",
+      "note": "",
+      "tokens": 4138,
+      "latency_ms": 4652,
+      "cost_usd": 0.0022745,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2326,
+      "completion_tokens": 1812,
+      "reasoning_tokens": 1691,
+      "finish_reason": "stop",
+      "upstream": "CoreWeave",
+      "served_model": "minimax/minimax-m3",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "CoreWeave",
+          "served_model": "minimax/minimax-m3",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2326,
+          "completion_tokens": 1812,
+          "reasoning_tokens": 1691,
+          "cost_usd": 0.0022745
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "surf",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Primarina checks Mega Blaziken; use Surf now to punish attacks or setup. Blaziken has Protect and Speed Boost, currently +1 Speed. Other two foes unrevealed. Preserve Gengar for Clefable/Rotom-Wash and Dragonite’s Multiscale/Lum Berry for setup and cleanup. Interface says Mega Evolution unavailable, so do not rely on Mega Gengar.",
+      "note": "",
+      "tokens": 2180,
+      "latency_ms": 92194,
+      "cost_usd": 0.00299802,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2080,
+      "completion_tokens": 100,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop",
+      "upstream": "OpenAI",
+      "served_model": "openai/gpt-6.1-sol",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "OpenAI",
+          "served_model": "openai/gpt-6.1-sol",
+          "thinking_sent": {
+            "reasoning": {
+              "effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2080,
+          "completion_tokens": 100,
+          "reasoning_tokens": 0,
+          "cost_usd": 0.00299802
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "role": "p2",
+      "action": {
+        "kind": "switch",
+        "target": "Garchomp",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Blaziken fainted to Primarina's Surf. Need to decide between Garchomp and Tyranitar. Garchomp (Scarf, 169 Spe) outspeeds Primarina (72-123) and can hit neutral with EQ/Dragon Claw. Tyranitar is 4x weak to Primarina's Surf, so risky. Garchomp can pressure Primarina and threaten the rest of their team (Kingambit, Dragonite, Garchomp, Mimikyu). Sand from Tyranitar would be nice but not worth losing it to a 4x Surf. Send Garchomp.",
+      "note": "",
+      "tokens": 4138,
+      "latency_ms": 4998,
+      "cost_usd": 0.00209488,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2288,
+      "completion_tokens": 1850,
+      "reasoning_tokens": 1703,
+      "finish_reason": "stop",
+      "upstream": "CoreWeave",
+      "served_model": "minimax/minimax-m3",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "CoreWeave",
+          "served_model": "minimax/minimax-m3",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2288,
+          "completion_tokens": 1850,
+          "reasoning_tokens": 1703,
+          "cost_usd": 0.00209488
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "earthquake",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Primarina is Water/Fairy, so Dragon Claw is useless. EQ is my best reliable neutral hit (100 BP, 100% acc). Stone Edge has same BP but 80% acc. Fire Blast is NVE on Water. Garchomp outspeeds Primarina (253 vs 72-123), so I move first. If they switch, EQ still hits most of their team hard (Kingambit, Garchomp, Dragonite). Don't switch to Tyranitar - 4x weak to Surf.",
+      "note": "",
+      "tokens": 3613,
+      "latency_ms": 2902,
+      "cost_usd": 0.00141162,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2502,
+      "completion_tokens": 1111,
+      "reasoning_tokens": 986,
+      "finish_reason": "stop",
+      "upstream": "CoreWeave",
+      "served_model": "minimax/minimax-m3",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "CoreWeave",
+          "served_model": "minimax/minimax-m3",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2502,
+          "completion_tokens": 1111,
+          "reasoning_tokens": 986,
+          "cost_usd": 0.00141162
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "moonblast",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Mega Blaziken fainted; Garchomp and one unknown foe remain. Primarina’s Sitrus is consumed; attack Garchomp with Moonblast rather than risk setup. Preserve full-health Dragonite’s Multiscale/Lum for cleanup and Gengar for Clefable or Rotom-Wash. Mega Evolution unavailable despite Gengarite. Garchomp’s item, ability, and moves remain unknown.",
+      "note": "",
+      "tokens": 2447,
+      "latency_ms": 328252,
+      "cost_usd": 0.00338812,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2342,
+      "completion_tokens": 105,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop",
+      "upstream": "OpenAI",
+      "served_model": "openai/gpt-6.1-sol",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "OpenAI",
+          "served_model": "openai/gpt-6.1-sol",
+          "thinking_sent": {
+            "reasoning": {
+              "effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2342,
+          "completion_tokens": 105,
+          "reasoning_tokens": 0,
+          "cost_usd": 0.00338812
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "earthquake",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Garchomp at 8.2% is essentially a sacrifice, but it outspeeds Primarina (253 vs 72-123) and EQ is a guaranteed OHKO on Primarina at 32% HP (~76-90 damage vs ~50-60 HP). If Garchomp KOs Primarina, it actually survives at 8.2% HP. If Primarina switches, EQ still hits the switch-in hard. Switching to Tyranitar is risky (4x weak to Surf) and Tyranitar has no SE move on Primarina. EQ is the clear best play.",
+      "note": "",
+      "tokens": 8470,
+      "latency_ms": 14074,
+      "cost_usd": 0.00607069,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2507,
+      "completion_tokens": 5963,
+      "reasoning_tokens": 5824,
+      "finish_reason": "stop",
+      "upstream": "CoreWeave",
+      "served_model": "minimax/minimax-m3",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "CoreWeave",
+          "served_model": "minimax/minimax-m3",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2507,
+          "completion_tokens": 5963,
+          "reasoning_tokens": 5824,
+          "cost_usd": 0.00607069
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "surf",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Mega Blaziken is KO’d; Garchomp has 8% HP and Earthquake. Last foe is Tyranitar, Toxapex, Clefable, or Rotom-Wash. Sacrifice Primarina rather than risk healthy teammates; Torrent Surf punishes most switches. If Primarina falls, Gengar outspeeds Garchomp and can finish with Shadow Ball. Preserve Dragonite’s Multiscale/Lum for the last foe. Mega unavailable.",
+      "note": "",
+      "tokens": 2651,
+      "latency_ms": 92241,
+      "cost_usd": 0.00434115,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2401,
+      "completion_tokens": 250,
+      "reasoning_tokens": 132,
+      "finish_reason": "stop",
+      "upstream": "OpenAI",
+      "served_model": "openai/gpt-6.1-sol",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "OpenAI",
+          "served_model": "openai/gpt-6.1-sol",
+          "thinking_sent": {
+            "reasoning": {
+              "effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2401,
+          "completion_tokens": 250,
+          "reasoning_tokens": 132,
+          "cost_usd": 0.00434115
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "role": "p1",
+      "action": {
+        "kind": "switch",
+        "target": "Gengar",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Primarina and Mega Blaziken fainted. Garchomp has 8% HP and Earthquake; send Gengar, which outspeeds unboosted Garchomp, to finish with Shadow Ball without contact. Last foe is Tyranitar, Toxapex, Clefable, or Rotom-Wash. Preserve full-health Dragonite’s Multiscale and Lum Berry for cleanup. Gengar cannot Mega Evolve.",
+      "note": "",
+      "tokens": 2351,
+      "latency_ms": 333252,
+      "cost_usd": 0.00334821,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2240,
+      "completion_tokens": 111,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop",
+      "upstream": "OpenAI",
+      "served_model": "openai/gpt-6.1-sol",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "OpenAI",
+          "served_model": "openai/gpt-6.1-sol",
+          "thinking_sent": {
+            "reasoning": {
+              "effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2240,
+          "completion_tokens": 111,
+          "reasoning_tokens": 0,
+          "cost_usd": 0.00334821
+        }
+      ]
+    },
+    {
+      "turn": 5,
+      "role": "p2",
+      "action": {
+        "kind": "switch",
+        "target": "Tyranitar",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Garchomp at 8.2% HP is essentially a sacrifice - any hit KOs it. Switching to Tyranitar is better than attacking because: (1) Tyranitar is immune to Ghost (Dark type) and takes neutral from Poison, so it can safely switch in vs Gengar, (2) Tyranitar can set up Stealth Rock which is valuable for the rest of the battle, (3) Even if Gengar uses Destiny Bond, it's a 1-for-1 trade same as if Garchomp attacked. EQ might do 50-70% to Gengar but won't guaranteed OHKO, and Garchomp faints either way.",
+      "note": "",
+      "tokens": 6097,
+      "latency_ms": 11538,
+      "cost_usd": 0.00392031,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2553,
+      "completion_tokens": 3544,
+      "reasoning_tokens": 3386,
+      "finish_reason": "stop",
+      "upstream": "CoreWeave",
+      "served_model": "minimax/minimax-m3",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "CoreWeave",
+          "served_model": "minimax/minimax-m3",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2553,
+          "completion_tokens": 3544,
+          "reasoning_tokens": 3386,
+          "cost_usd": 0.00392031
+        }
+      ]
+    },
+    {
+      "turn": 5,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "shadowball",
+        "tera": false,
+        "mega": true
+      },
+      "source": "model",
+      "thought": "Primarina and opposing Mega Blaziken fainted. Garchomp has 8% HP and Earthquake; finish with noncontact Shadow Ball. Mega Evolution is now available: use it for stronger, faster Gengar. Last foe is Tyranitar, Toxapex, Clefable, or Rotom-Wash. Preserve full-health Dragonite’s Multiscale and Lum Berry for setup or cleanup.",
+      "note": "",
+      "tokens": 2677,
+      "latency_ms": 346289,
+      "cost_usd": 0.00357271,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2569,
+      "completion_tokens": 108,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop",
+      "upstream": "OpenAI",
+      "served_model": "openai/gpt-6.1-sol",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "OpenAI",
+          "served_model": "openai/gpt-6.1-sol",
+          "thinking_sent": {
+            "reasoning": {
+              "effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2569,
+          "completion_tokens": 108,
+          "reasoning_tokens": 0,
+          "cost_usd": 0.00357271
+        }
+      ]
+    },
+    {
+      "turn": 6,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "stealthrock",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Plan: Set up Stealth Rock to weaken opponent's switch-ins. Gengar is stuck in (Shadow Tag prevents its own switching), so hazards will definitely matter. Opponent still has one more Pokemon (Dragonite/Kingambit/Garchomp/Mimikyu) - Stealth Rock is especially valuable vs Dragonite (breaks Multiscale), Garchomp, and Kingambit. Crunch risks Destiny Bond if it KOs. Stone Edge 80% acc. Switching to 8.2% Garchomp is a wasted sacrifice.",
+      "note": "",
+      "tokens": 5581,
+      "latency_ms": 10967,
+      "cost_usd": 0.00314906,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2710,
+      "completion_tokens": 2871,
+      "reasoning_tokens": 2744,
+      "finish_reason": "stop",
+      "upstream": "CoreWeave",
+      "served_model": "minimax/minimax-m3",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "CoreWeave",
+          "served_model": "minimax/minimax-m3",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2710,
+          "completion_tokens": 2871,
+          "reasoning_tokens": 2744,
+          "cost_usd": 0.00314906
+        }
+      ]
+    },
+    {
+      "turn": 6,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "focusblast",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Mega Gengar traps Tyranitar at 88%; use 4× effective Focus Blast to remove it. Opponent’s only other survivor is Garchomp at 8% with Earthquake. Preserve full-health Dragonite to finish Garchomp with Extreme Speed if necessary. Primarina and opposing Mega Blaziken fainted. Sandstorm is active; Dragonite still has Lum Berry.",
+      "note": "",
+      "tokens": 2799,
+      "latency_ms": 333577,
+      "cost_usd": 0.00428742,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2583,
+      "completion_tokens": 216,
+      "reasoning_tokens": 114,
+      "finish_reason": "stop",
+      "upstream": "OpenAI",
+      "served_model": "openai/gpt-6.1-sol",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "OpenAI",
+          "served_model": "openai/gpt-6.1-sol",
+          "thinking_sent": {
+            "reasoning": {
+              "effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2583,
+          "completion_tokens": 216,
+          "reasoning_tokens": 114,
+          "cost_usd": 0.00428742
+        }
+      ]
+    },
+    {
+      "turn": 7,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "crunch",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Tyranitar at 9.7% HP is going to die this turn regardless (Gengar outspeeds 135-200 vs 72, and any hit KOs). Goal: maximize damage on Gengar before fainting. Crunch is super effective (Dark vs Ghost/Poison), 100% accuracy, and does ~80-100 damage. Stone Edge has higher damage potential but 80% accuracy is too risky when Tyranitar is on its last legs. Stealth Rock already set. Switching to 8.2% Garchomp is pointless (would just die, and Shadow Tag may block it anyway).",
+      "note": "",
+      "tokens": 5930,
+      "latency_ms": 8878,
+      "cost_usd": 0.00339463,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2801,
+      "completion_tokens": 3129,
+      "reasoning_tokens": 2982,
+      "finish_reason": "stop",
+      "upstream": "CoreWeave",
+      "served_model": "minimax/minimax-m3",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "CoreWeave",
+          "served_model": "minimax/minimax-m3",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2801,
+          "completion_tokens": 3129,
+          "reasoning_tokens": 2982,
+          "cost_usd": 0.00339463
+        }
+      ]
+    },
+    {
+      "turn": 7,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "sludgebomb",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Primarina and opposing Mega Blaziken fainted. Mega Gengar traps Tyranitar at 9%; accurate Sludge Bomb should finish it, avoiding Focus Blast’s miss chance. Then Shadow Ball finishes Garchomp at 8%; Gengar outspeeds both. Dragonite remains healthy with Lum Berry and Extreme Speed as backup, but Stealth Rock and sand break Multiscale upon entry.",
+      "note": "",
+      "tokens": 2834,
+      "latency_ms": 333234,
+      "cost_usd": 0.00422604,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2660,
+      "completion_tokens": 174,
+      "reasoning_tokens": 68,
+      "finish_reason": "stop",
+      "upstream": "OpenAI",
+      "served_model": "openai/gpt-6.1-sol",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "OpenAI",
+          "served_model": "openai/gpt-6.1-sol",
+          "thinking_sent": {
+            "reasoning": {
+              "effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2660,
+          "completion_tokens": 174,
+          "reasoning_tokens": 68,
+          "cost_usd": 0.00422604
+        }
+      ]
+    },
+    {
+      "turn": 7,
+      "role": "p2",
+      "action": {
+        "kind": "switch",
+        "target": "Garchomp",
+        "tera": false,
+        "mega": false
+      },
+      "source": "forced",
+      "thought": "",
+      "note": "Only one legal action: played without asking.",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 8,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "earthquake",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Garchomp at 8.2% HP will die to any hit from Gengar, so I need to maximize damage. Earthquake is super effective (Ground vs Poison), 100% accuracy, 100 BP with STAB. Should OHKO Mega Gengar at 82% HP, removing Shadow Tag and saving Garchomp (though very low). This lets me face their last Pokemon (Dragonite/Kingambit/Garchomp/Mimikyu) without being trapped.",
+      "note": "",
+      "tokens": 5998,
+      "latency_ms": 7109,
+      "cost_usd": 0.0034037,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2878,
+      "completion_tokens": 3120,
+      "reasoning_tokens": 3005,
+      "finish_reason": "stop",
+      "upstream": "CoreWeave",
+      "served_model": "minimax/minimax-m3",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "CoreWeave",
+          "served_model": "minimax/minimax-m3",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2878,
+          "completion_tokens": 3120,
+          "reasoning_tokens": 3005,
+          "cost_usd": 0.0034037
+        }
+      ]
+    },
+    {
+      "turn": 8,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "shadowball",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Only opposing Garchomp remains at 8%. Mega Gengar outspeeds and should finish with Shadow Ball. If Sand Veil causes a miss and Gengar falls, use Dragonite’s Extreme Speed; Stealth Rock and sand will break Multiscale.",
+      "note": "",
+      "tokens": 2784,
+      "latency_ms": 92177,
+      "cost_usd": 0.00371071,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2710,
+      "completion_tokens": 74,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop",
+      "upstream": "OpenAI",
+      "served_model": "openai/gpt-6.1-sol",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "OpenAI",
+          "served_model": "openai/gpt-6.1-sol",
+          "thinking_sent": {
+            "reasoning": {
+              "effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2710,
+          "completion_tokens": 74,
+          "reasoning_tokens": 0,
+          "cost_usd": 0.00371071
+        }
+      ]
+    },
+    {
+      "turn": 8,
+      "role": "p1",
+      "action": {
+        "kind": "switch",
+        "target": "Dragonite",
+        "tera": false,
+        "mega": false
+      },
+      "source": "forced",
+      "thought": "",
+      "note": "Only one legal action: played without asking.",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 9,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "earthquake",
+        "tera": false,
+        "mega": false
+      },
+      "source": "forced",
+      "thought": "",
+      "note": "Only one legal action: played without asking.",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 9,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "extremespeed",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Only opposing Garchomp remains at 8%. Use Extreme Speed to finish before it attacks. Dragonite has 125 HP; Multiscale is broken. If Sand Veil causes a miss, repeat Extreme Speed.",
+      "note": "",
+      "tokens": 2789,
+      "latency_ms": 513834,
+      "cost_usd": 0.00370738,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2724,
+      "completion_tokens": 65,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop",
+      "upstream": "OpenAI",
+      "served_model": "openai/gpt-6.1-sol",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "OpenAI",
+          "served_model": "openai/gpt-6.1-sol",
+          "thinking_sent": {
+            "reasoning": {
+              "effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2724,
+          "completion_tokens": 65,
+          "reasoning_tokens": 0,
+          "cost_usd": 0.00370738
+        }
+      ]
+    }
+  ]
+}

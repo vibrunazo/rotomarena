@@ -1,0 +1,791 @@
+{
+  "id": "match_20261215_100918_Decider V1_2_vs_GLM 5_3_g1",
+  "game": "pokemon",
+  "format": "gen9championsrotomarenabssregmb",
+  "version": "c7",
+  "date": "20261215",
+  "status": "rated",
+  "rules_hash": "7966126d79df1be1090b8bdc3a131563eb9f80440bdadb86e965d099b29e701c",
+  "tags": [],
+  "match_kind": "own_team",
+  "players": [
+    {
+      "config_id": "pplx_decider_v1_2",
+      "display_name": "Perplexity Decider V1.2",
+      "agent_type": "decision",
+      "provider": "openrouter",
+      "model": "perplexity/pplx-decider-v1.2",
+      "quantization": null,
+      "username": "Decider V1.2",
+      "role": "p1",
+      "team": "Perplexity Decider V1.2's team",
+      "draft_owner": "pplx_decider_v1_2",
+      "draft_index": 2,
+      "team_hash": "2cbd2db60c7971ed03ef1dc49d680afb0e45d86c3b8d1874a224947942c2f964",
+      "model_key": "perplexity/pplx-decider-v1.2",
+      "autopilot_rate": 0.0,
+      "replay_name": "Perplexity Decider V1.2"
+    },
+    {
+      "config_id": "glm_5_3",
+      "display_name": "GLM 5.3",
+      "agent_type": "direct_llm",
+      "provider": "openrouter",
+      "model": "z-ai/glm-5.3",
+      "quantization": null,
+      "username": "GLM 5.3",
+      "role": "p2",
+      "team": "GLM 5.3's team",
+      "draft_owner": "glm_5_3",
+      "draft_index": 5,
+      "team_hash": "6b715a06f741b8d88892beb86ca9b6e79b3d271f685328cb1405f6e8381df988",
+      "thinking_sent": {
+        "reasoning": {
+          "max_tokens": 4096
+        }
+      },
+      "temperature_sent": 0.2,
+      "model_key": "z-ai/glm-5.3",
+      "autopilot_rate": 0.0,
+      "replay_name": "GLM 5.3"
+    }
+  ],
+  "winner_role": "p2",
+  "turns": 6,
+  "duration_seconds": 12.1,
+  "void_reason": null,
+  "seed": "sodium,b9e2e768327afd59e005f6131d19c9a0",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,b9e2e768327afd59e005f6131d19c9a0\"}",
+    ">player p1 {\"name\":\"Decider V1.2\",\"team\":\"Scizor||Scizorite|Technician|XScissor,BulletPunch,KnockOff,SwordsDance|Adamant|32,32,,,2,||||50|]Tyranitar||Tyranitarite|SandStream|Earthquake,StoneEdge,KnockOff,StealthRock|Jolly|32,32,,,2,||||50|]Ceruledge||LifeOrb|FlashFire|BitterBlade,SwordsDance,CloseCombat,ShadowSneak|Jolly|,32,,,2,32||||50|]Aegislash||Leftovers|StanceChange|FlashCannon,ShadowBall,KingsShield,Protect|Calm|32,,17,,17,||||50|]Rotom|RotomWash|ChoiceScarf|Levitate|Thunderbolt,HydroPump,DarkPulse,WillOWisp|Calm|32,,17,,17,|N|||50|]Machamp||FocusSash|Guts|CloseCombat,ThunderPunch,IcePunch,FirePunch|Jolly|32,32,,,2,||||50|\"}",
+    ">player p2 {\"name\":\"GLM 5.3\",\"team\":\"Garchomp||Garchompite|RoughSkin|SwordsDance,Earthquake,DragonClaw,FireFang|Jolly|2,32,,,,32||||50|]Gholdengo||SitrusBerry|GoodasGold|MakeItRain,ShadowBall,Recover,NastyPlot|Modest|32,,,32,2,|N|||50|]Rotom|RotomWash|Leftovers|Levitate|HydroPump,VoltSwitch,WillOWisp,Protect|Calm|32,,2,,32,|N|||50|]Dragonite||LumBerry|Multiscale|DragonDance,DragonClaw,Earthquake,ExtremeSpeed|Adamant|2,32,,,,32||||50|]Greninja||LifeOrb|Protean|HydroPump,IceBeam,DarkPulse,Uturn|Timid|,,,32,2,32||||50|]Tinkaton||FocusSash|MoldBreaker|GigatonHammer,PlayRough,KnockOff,StealthRock|Jolly|2,32,,,,32|F|||50|\"}",
+    ">p1 team 2, 3, 5",
+    ">p2 team 1, 2, 5",
+    ">p1 move earthquake mega",
+    ">p2 move earthquake mega",
+    ">p1 switch 2",
+    ">p1 move closecombat",
+    ">p2 move earthquake",
+    ">p1 switch 3",
+    ">p1 move hydropump",
+    ">p2 switch 3",
+    ">p1 move hydropump",
+    ">p2 move darkpulse",
+    ">p1 move hydropump",
+    ">p2 move darkpulse",
+    ">p2 switch 2",
+    ">p1 move hydropump",
+    ">p2 move shadowball"
+  ],
+  "log": [
+    "|init|battle",
+    "|gametype|singles",
+    "|player|p1|Perplexity Decider V1.2||",
+    "|player|p2|GLM 5.3||",
+    "|gen|9",
+    "|tier|[Gen 9 Champions] RotomArena BSS Reg M-B",
+    "|rule|Species Clause: Limit one of each Pokémon",
+    "|rule|Item Clause: Limit 1 of each item",
+    "|clearpoke",
+    "|poke|p1|Scizor, L50, F|",
+    "|poke|p1|Tyranitar, L50, M|",
+    "|poke|p1|Ceruledge, L50, F|",
+    "|poke|p1|Aegislash, L50, M|",
+    "|poke|p1|Rotom-Wash, L50|",
+    "|poke|p1|Machamp, L50, F|",
+    "|poke|p2|Garchomp, L50, F|",
+    "|poke|p2|Gholdengo, L50|",
+    "|poke|p2|Rotom-Wash, L50|",
+    "|poke|p2|Dragonite, L50, F|",
+    "|poke|p2|Greninja, L50, M|",
+    "|poke|p2|Tinkaton, L50, F|",
+    "|teampreview|3",
+    "|",
+    "|teamsize|p1|3",
+    "|teamsize|p2|3",
+    "|start",
+    "|switch|p1a: Tyranitar|Tyranitar, L50, M|207/207",
+    "|switch|p2a: Garchomp|Garchomp, L50, F|100/100",
+    "|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1a: Tyranitar",
+    "|turn|1",
+    "|",
+    "|detailschange|p2a: Garchomp|Garchomp-Mega, L50, F",
+    "|-mega|p2a: Garchomp|Garchomp|Garchompite",
+    "|detailschange|p1a: Tyranitar|Tyranitar-Mega, L50, M",
+    "|-mega|p1a: Tyranitar|Tyranitar|Tyranitarite",
+    "|move|p2a: Garchomp|Earthquake|p1a: Tyranitar",
+    "|-supereffective|p1a: Tyranitar|1",
+    "|-damage|p1a: Tyranitar|0 fnt",
+    "|faint|p1a: Tyranitar",
+    "|",
+    "|-weather|Sandstorm|[upkeep]",
+    "|upkeep",
+    "|",
+    "|switch|p1a: Ceruledge|Ceruledge, L50, F|150/150",
+    "|turn|2",
+    "|",
+    "|move|p2a: Garchomp|Earthquake|p1a: Ceruledge",
+    "|-supereffective|p1a: Ceruledge|1",
+    "|-damage|p1a: Ceruledge|0 fnt",
+    "|faint|p1a: Ceruledge",
+    "|",
+    "|-weather|Sandstorm|[upkeep]",
+    "|upkeep",
+    "|",
+    "|switch|p1a: Rotom|Rotom-Wash, L50|157/157",
+    "|turn|3",
+    "|",
+    "|switch|p2a: Greninja|Greninja, L50, M|100/100",
+    "|move|p1a: Rotom|Hydro Pump|p2a: Greninja",
+    "|-resisted|p2a: Greninja|1",
+    "|-damage|p2a: Greninja|71/100",
+    "|",
+    "|-weather|Sandstorm|[upkeep]",
+    "|-damage|p2a: Greninja|65/100|[from] Sandstorm",
+    "|-damage|p1a: Rotom|148/157|[from] Sandstorm",
+    "|upkeep",
+    "|turn|4",
+    "|",
+    "|move|p2a: Greninja|Dark Pulse|p1a: Rotom",
+    "|-start|p2a: Greninja|typechange|Dark|[from] ability: Protean",
+    "|-damage|p1a: Rotom|90/157",
+    "|-damage|p2a: Greninja|55/100|[from] item: Life Orb",
+    "|move|p1a: Rotom|Hydro Pump|p2a: Greninja|[miss]",
+    "|-miss|p1a: Rotom|p2a: Greninja",
+    "|",
+    "|-weather|Sandstorm|[upkeep]",
+    "|-damage|p2a: Greninja|49/100|[from] Sandstorm",
+    "|-damage|p1a: Rotom|81/157|[from] Sandstorm",
+    "|upkeep",
+    "|turn|5",
+    "|",
+    "|move|p2a: Greninja|Dark Pulse|p1a: Rotom",
+    "|-damage|p1a: Rotom|17/157",
+    "|-damage|p2a: Greninja|40/100|[from] item: Life Orb",
+    "|move|p1a: Rotom|Hydro Pump|p2a: Greninja",
+    "|-damage|p2a: Greninja|0 fnt",
+    "|faint|p2a: Greninja",
+    "|",
+    "|-weather|none",
+    "|upkeep",
+    "|",
+    "|switch|p2a: Gholdengo|Gholdengo, L50|100/100",
+    "|turn|6",
+    "|",
+    "|move|p1a: Rotom|Hydro Pump|p2a: Gholdengo",
+    "|-damage|p2a: Gholdengo|60/100",
+    "|move|p2a: Gholdengo|Shadow Ball|p1a: Rotom",
+    "|-damage|p1a: Rotom|0 fnt",
+    "|faint|p1a: Rotom",
+    "|",
+    "|win|GLM 5.3"
+  ],
+  "reasoning_traces": 5,
+  "decisions": [
+    {
+      "turn": 0,
+      "role": "p1",
+      "action": {
+        "kind": "bring",
+        "target": "tyranitar,ceruledge,rotomwash",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Lead: 26% BRING: tyranitar, 25% BRING: ceruledge, 16% BRING: rotomwash\nPick 2: 38% BRING: ceruledge, 23% BRING: scizor, 17% BRING: rotomwash\nPick 3: 34% BRING: rotomwash, 32% BRING: scizor, 20% BRING: machamp",
+      "note": "",
+      "tokens": 5650,
+      "latency_ms": 1115,
+      "cost_usd": 0.000113,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 5650,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "perplexity/pplx-decider-v1.2-20261016",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "Perplexity",
+          "served_model": "perplexity/pplx-decider-v1.2-20261016",
+          "problem": null,
+          "prompt_tokens": 1899,
+          "cost_usd": 3.798e-05
+        },
+        {
+          "finish_reason": "decision",
+          "upstream": "Perplexity",
+          "served_model": "perplexity/pplx-decider-v1.2-20261016",
+          "problem": null,
+          "prompt_tokens": 1881,
+          "cost_usd": 3.762e-05
+        },
+        {
+          "finish_reason": "decision",
+          "upstream": "Perplexity",
+          "served_model": "perplexity/pplx-decider-v1.2-20261016",
+          "problem": null,
+          "prompt_tokens": 1870,
+          "cost_usd": 3.74e-05
+        }
+      ]
+    },
+    {
+      "turn": 0,
+      "role": "p2",
+      "action": {
+        "kind": "bring",
+        "target": "garchomp,gholdengo,greninja",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Opponent likely brings Tyranitar, Aegislash, and Scizor/Ceruledge. Mega Garchomp beats Tyranitar and Aegislash (beware Shadow Sneak/weak armor). Gholdengo walls Scizor/Aegislash but fears Dark moves. Greninja outspeeds everything and hits Tyranitar with Hydro Pump, Ceruledge with Hydro/Dark Pulse. Lead Garchomp; save Gholdengo for Scizor/Aegislash.",
+      "note": "",
+      "tokens": 2087,
+      "latency_ms": 1891,
+      "cost_usd": 0.00221325,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1799,
+      "completion_tokens": 288,
+      "reasoning_tokens": 159,
+      "finish_reason": "stop",
+      "upstream": "CoreWeave",
+      "served_model": "z-ai/glm-5.3",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "CoreWeave",
+          "served_model": "z-ai/glm-5.3",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 1799,
+          "completion_tokens": 288,
+          "reasoning_tokens": 159,
+          "cost_usd": 0.00221325
+        }
+      ]
+    },
+    {
+      "turn": 1,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "earthquake",
+        "tera": false,
+        "mega": true
+      },
+      "source": "model",
+      "thought": "27% MOVE: earthquake [MEGA], 17% MOVE: stealthrock [MEGA], 17% MOVE: stealthrock",
+      "note": "",
+      "tokens": 2199,
+      "latency_ms": 372,
+      "cost_usd": 4.398e-05,
+      "probabilities": {
+        "MOVE: earthquake": 0.10027134298211397,
+        "MOVE: earthquake [MEGA]": 0.26880208614398376,
+        "MOVE: stoneedge": 0.0166051312448221,
+        "MOVE: stoneedge [MEGA]": 0.01583074058305443,
+        "MOVE: knockoff": 0.042848666297917136,
+        "MOVE: knockoff [MEGA]": 0.10411183692667222,
+        "MOVE: stealthrock": 0.16949610862124692,
+        "MOVE: stealthrock [MEGA]": 0.17386941290639707,
+        "SWITCH: ceruledge": 0.0588099794382253,
+        "SWITCH: rotomwash": 0.04935469485556718
+      },
+      "attempts": 1,
+      "prompt_tokens": 2199,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "perplexity/pplx-decider-v1.2-20261016",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "Perplexity",
+          "served_model": "perplexity/pplx-decider-v1.2-20261016",
+          "problem": null,
+          "prompt_tokens": 2199,
+          "cost_usd": 4.398e-05
+        }
+      ]
+    },
+    {
+      "turn": 1,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "earthquake",
+        "tera": false,
+        "mega": true
+      },
+      "source": "model",
+      "thought": "Lead Garchomp vs Tyranitar in sand. Mega Evolve now and Earthquake: OHKOs or heavily dents Tyranitar (4x weak). Expect them to possibly switch to Aegislash/Ceruledge; Mega Garchomp EQ still hits Aegislash hard. Save Gholdengo for Scizor/Aegislash, Greninja for Ceruledge. Watch for Tyranitar Ice Beam/coverage.",
+      "note": "",
+      "tokens": 2201,
+      "latency_ms": 1413,
+      "cost_usd": 0.00180439,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2069,
+      "completion_tokens": 132,
+      "reasoning_tokens": 22,
+      "finish_reason": "stop",
+      "upstream": "CoreWeave",
+      "served_model": "z-ai/glm-5.3",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "CoreWeave",
+          "served_model": "z-ai/glm-5.3",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2069,
+          "completion_tokens": 132,
+          "reasoning_tokens": 22,
+          "cost_usd": 0.00180439
+        }
+      ]
+    },
+    {
+      "turn": 1,
+      "role": "p1",
+      "action": {
+        "kind": "switch",
+        "target": "Ceruledge",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "74% SWITCH: ceruledge, 26% SWITCH: rotomwash",
+      "note": "",
+      "tokens": 1659,
+      "latency_ms": 356,
+      "cost_usd": 3.318e-05,
+      "probabilities": {
+        "SWITCH: ceruledge": 0.739968342900952,
+        "SWITCH: rotomwash": 0.2600316570990481
+      },
+      "attempts": 1,
+      "prompt_tokens": 1659,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "perplexity/pplx-decider-v1.2-20261016",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "Perplexity",
+          "served_model": "perplexity/pplx-decider-v1.2-20261016",
+          "problem": null,
+          "prompt_tokens": 1659,
+          "cost_usd": 3.318e-05
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "closecombat",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "37% MOVE: closecombat, 22% MOVE: swordsdance, 16% SWITCH: rotomwash",
+      "note": "",
+      "tokens": 1981,
+      "latency_ms": 416,
+      "cost_usd": 3.962e-05,
+      "probabilities": {
+        "MOVE: bitterblade": 0.13246965132742802,
+        "MOVE: swordsdance": 0.2190463300332542,
+        "MOVE: closecombat": 0.37000379541446327,
+        "MOVE: shadowsneak": 0.11453244643985748,
+        "SWITCH: rotomwash": 0.16394777678499706
+      },
+      "attempts": 1,
+      "prompt_tokens": 1981,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "perplexity/pplx-decider-v1.2-20261016",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "Perplexity",
+          "served_model": "perplexity/pplx-decider-v1.2-20261016",
+          "problem": null,
+          "prompt_tokens": 1981,
+          "cost_usd": 3.962e-05
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "earthquake",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Turn 2: Mega Garchomp (158 Spe) outspeeds Ceruledge. Earthquake is super effective and with Sand Force likely OHKOs or nearly. Their third Pokémon is unknown (Scizor/Aegislash/Rotom-W/Machamp). If Ceruledge survives, it may hit back with Shadow Sneak/Close Combat. Plan: EQ now; keep Gholdengo for Scizor/Aegislash, Greninja for backup.",
+      "note": "",
+      "tokens": 2390,
+      "latency_ms": 1697,
+      "cost_usd": 0.0020183,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2210,
+      "completion_tokens": 180,
+      "reasoning_tokens": 67,
+      "finish_reason": "stop",
+      "upstream": "CoreWeave",
+      "served_model": "z-ai/glm-5.3",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "CoreWeave",
+          "served_model": "z-ai/glm-5.3",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2210,
+          "completion_tokens": 180,
+          "reasoning_tokens": 67,
+          "cost_usd": 0.0020183
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "role": "p1",
+      "action": {
+        "kind": "switch",
+        "target": "Rotom",
+        "tera": false,
+        "mega": false
+      },
+      "source": "forced",
+      "thought": "",
+      "note": "Only one legal action: played without asking.",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 3,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "hydropump",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "47% MOVE: hydropump, 28% MOVE: willowisp, 22% MOVE: darkpulse",
+      "note": "",
+      "tokens": 1970,
+      "latency_ms": 340,
+      "cost_usd": 3.94e-05,
+      "probabilities": {
+        "MOVE: thunderbolt": 0.026595005448174742,
+        "MOVE: hydropump": 0.4690930000166952,
+        "MOVE: darkpulse": 0.22120611627937886,
+        "MOVE: willowisp": 0.28310587825575134
+      },
+      "attempts": 1,
+      "prompt_tokens": 1970,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "perplexity/pplx-decider-v1.2-20261016",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "Perplexity",
+          "served_model": "perplexity/pplx-decider-v1.2-20261016",
+          "problem": null,
+          "prompt_tokens": 1970,
+          "cost_usd": 3.94e-05
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "role": "p2",
+      "action": {
+        "kind": "switch",
+        "target": "Greninja",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Rotom-Wash levitates: EQ immune. Garchomp only has Dragon Claw (neutral) vs it. Their team is done (Tyranitar, Ceruledge fainted; Rotom last). Greninja (191 Spe) outspeeds Rotom and hits hard with Hydro Pump/Dark Pulse. Switch Greninja in now; Gholdengo also walls Rotom's special hits. Expect Volt Switch/Hydro Pump/Will-O-Wisp from Rotom.",
+      "note": "",
+      "tokens": 2566,
+      "latency_ms": 1512,
+      "cost_usd": 0.00170222,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2394,
+      "completion_tokens": 172,
+      "reasoning_tokens": 58,
+      "finish_reason": "stop",
+      "upstream": "CoreWeave",
+      "served_model": "z-ai/glm-5.3",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "CoreWeave",
+          "served_model": "z-ai/glm-5.3",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2394,
+          "completion_tokens": 172,
+          "reasoning_tokens": 58,
+          "cost_usd": 0.00170222
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "hydropump",
+        "tera": false,
+        "mega": false
+      },
+      "source": "forced",
+      "thought": "",
+      "note": "Only one legal action: played without asking.",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 4,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "darkpulse",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Rotom-Wash is their last Pokémon at 94%. Greninja outspeeds. Dark Pulse is neutral and best (Hydro Pump resisted, Ice Beam resisted). Gholdengo walls Rotom if Greninja falls. Rotom may Volt Switch but has nothing left to switch to. Just Dark Pulse repeatedly; watch for Will-O-Wisp burn on Greninja—Gholdengo backup is immune to status moves.",
+      "note": "",
+      "tokens": 2578,
+      "latency_ms": 1351,
+      "cost_usd": 0.00152013,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2475,
+      "completion_tokens": 103,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop",
+      "upstream": "CoreWeave",
+      "served_model": "z-ai/glm-5.3",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "CoreWeave",
+          "served_model": "z-ai/glm-5.3",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2475,
+          "completion_tokens": 103,
+          "reasoning_tokens": 0,
+          "cost_usd": 0.00152013
+        }
+      ]
+    },
+    {
+      "turn": 5,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "hydropump",
+        "tera": false,
+        "mega": false
+      },
+      "source": "forced",
+      "thought": "",
+      "note": "Only one legal action: played without asking.",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 5,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "darkpulse",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Rotom-Wash is their last Pokémon at 51%. Greninja outspeeds; Dark Pulse is the best move (neutral, 100 acc). Rotom only has Hydro Pump revealed; Greninja at 73/147, sand + Life Orb chip it. If Greninja falls, Gholdengo walls Rotom. Keep Dark Pulsing; U-turn out if HP gets too low.",
+      "note": "",
+      "tokens": 2677,
+      "latency_ms": 1374,
+      "cost_usd": 0.00223275,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2577,
+      "completion_tokens": 100,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop",
+      "upstream": "CoreWeave",
+      "served_model": "z-ai/glm-5.3",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "CoreWeave",
+          "served_model": "z-ai/glm-5.3",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2577,
+          "completion_tokens": 100,
+          "reasoning_tokens": 0,
+          "cost_usd": 0.00223275
+        }
+      ]
+    },
+    {
+      "turn": 5,
+      "role": "p2",
+      "action": {
+        "kind": "switch",
+        "target": "Gholdengo",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Greninja fainted; Rotom-Wash (10% HP, Levitate) is their last Pokémon. Gholdengo walls its Hydro Pump and can Recover; Shadow Ball hits it neutrally. Garchomp can't touch Rotom (EQ immune, Dragon Claw weak). Send Gholdengo, spam Shadow Ball, Recover if needed.",
+      "note": "",
+      "tokens": 2514,
+      "latency_ms": 1245,
+      "cost_usd": 0.00143404,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2412,
+      "completion_tokens": 102,
+      "reasoning_tokens": 13,
+      "finish_reason": "stop",
+      "upstream": "CoreWeave",
+      "served_model": "z-ai/glm-5.3",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "CoreWeave",
+          "served_model": "z-ai/glm-5.3",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2412,
+          "completion_tokens": 102,
+          "reasoning_tokens": 13,
+          "cost_usd": 0.00143404
+        }
+      ]
+    },
+    {
+      "turn": 6,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "hydropump",
+        "tera": false,
+        "mega": false
+      },
+      "source": "forced",
+      "thought": "",
+      "note": "Only one legal action: played without asking.",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 6,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "shadowball",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Rotom-Wash at 10% is their last Pokémon. Gholdengo walls it; Shadow Ball should finish it off. If it survives, keep spamming Shadow Ball and Recover as needed. Garchomp can't touch Rotom (Levitate).",
+      "note": "",
+      "tokens": 2685,
+      "latency_ms": 1178,
+      "cost_usd": 0.00138727,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2613,
+      "completion_tokens": 72,
+      "reasoning_tokens": 0,
+      "finish_reason": "stop",
+      "upstream": "CoreWeave",
+      "served_model": "z-ai/glm-5.3",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "CoreWeave",
+          "served_model": "z-ai/glm-5.3",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2613,
+          "completion_tokens": 72,
+          "reasoning_tokens": 0,
+          "cost_usd": 0.00138727
+        }
+      ]
+    }
+  ]
+}

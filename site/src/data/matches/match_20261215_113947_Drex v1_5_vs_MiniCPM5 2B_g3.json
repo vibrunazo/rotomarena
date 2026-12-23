@@ -1,0 +1,595 @@
+{
+  "id": "match_20261215_113947_Drex v1_5_vs_MiniCPM5 2B_g3",
+  "game": "pokemon",
+  "format": "gen9championsrotomarenabssregmb",
+  "version": "c7",
+  "date": "20261215",
+  "status": "rated",
+  "rules_hash": "7966126d79df1be1090b8bdc3a131563eb9f80440bdadb86e965d099b29e701c",
+  "tags": [],
+  "match_kind": "own_team",
+  "players": [
+    {
+      "config_id": "drex_v1_5",
+      "display_name": "Drex v1.5",
+      "agent_type": "decision",
+      "provider": "local",
+      "model": "drex-v1.5",
+      "quantization": "Q8_0",
+      "username": "Drex v1.5",
+      "role": "p1",
+      "team": "Drex v1.5's team",
+      "draft_owner": "drex_v1_5",
+      "draft_index": 5,
+      "team_hash": "e2d020c889fbaf424a97b3dae4fcfbc3adc06842b71c71091a4305b8fe001037",
+      "model_key": "nace-ai/drex-v1.5",
+      "autopilot_rate": 0.0,
+      "replay_name": "Drex v1.5"
+    },
+    {
+      "config_id": "minicpm5_2b",
+      "display_name": "MiniCPM5 2B",
+      "agent_type": "direct_llm",
+      "provider": "local",
+      "model": "minicpm5-2b",
+      "quantization": "Q8_0",
+      "username": "MiniCPM5 2B",
+      "role": "p2",
+      "team": "MiniCPM5 2B's team",
+      "draft_owner": "minicpm5_2b",
+      "draft_index": 6,
+      "team_hash": "b458c1288b4668ea9acfa866e15cb87a36d991dcd71075bd232f77ddcf4957b2",
+      "thinking_sent": {
+        "chat_template_kwargs": {
+          "enable_thinking": true,
+          "reasoning_effort": "medium"
+        }
+      },
+      "temperature_sent": 0.2,
+      "model_key": "openbmb/minicpm5-2b",
+      "autopilot_rate": 0.0,
+      "replay_name": "MiniCPM5 2B"
+    }
+  ],
+  "winner_role": "p2",
+  "turns": 4,
+  "duration_seconds": 262.81,
+  "void_reason": null,
+  "seed": "sodium,cd4ab6c2166d8b32b8e94a095ce9685d",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,cd4ab6c2166d8b32b8e94a095ce9685d\"}",
+    ">player p1 {\"name\":\"Drex v1.5\",\"team\":\"Garchomp||Garchompite|RoughSkin|Earthquake,StealthRock,Spikes,DragonTail|Jolly|32,32,,,2,||||50|]Dragonite||Dragoninite|Multiscale|Earthquake,DragonTail,DragonDance,Roost|Jolly|32,32,,,2,||||50|]Hydreigon||LifeOrb|Levitate|Earthquake,DragonTail,Uturn,StealthRock|Serious|32,,,32,2,||||50|]Gliscor||FocusSash|PoisonHeal|StealthRock,Uturn,Earthquake,Spikes|Jolly|32,,2,,,32||||50|]Milotic||Leftovers|MarvelScale|DragonTail,AquaTail,Recover,FlipTurn|Calm|32,,,32,2,||||50|]Gyarados||ChoiceScarf|Intimidate|Earthquake,DragonTail,AquaTail,Crunch|Jolly|32,32,,,2,||||50|\"}",
+    ">player p2 {\"name\":\"MiniCPM5 2B\",\"team\":\"Rotom||ChoiceScarf|Levitate|Thunderbolt,ThunderWave,VoltSwitch|Hasty|,32,,,,32|N|||50|]Alakazam||Alakazite|Synchronize|AllySwitch,Attract,FutureSight|Hasty|,32,,,,32||||50|]Garchomp||Garchompite|SandVeil|Outrage,DragonTail,AerialAce|Brave|,32,32,,,||||50|]Lopunny||Lopunnite|Limber|Thunder,ThunderPunch,Thunderbolt|Hasty|,32,,,,32||||50|]Aegislash||FocusBand|StanceChange|AirSlash,AerialAce|Hasty|,32,,,,32||||50|]Steelix||Steelixite|RockHead|HeavySlam,SteelBeam,Payback|Hardy|,32,32,,,||||50|\"}",
+    ">p1 team 1, 3, 2",
+    ">p2 team 3, 5, 1",
+    ">p1 move dragontail",
+    ">p2 move outrage mega",
+    ">p1 switch 2",
+    ">p1 move dragontail",
+    ">p2 move outrage",
+    ">p1 switch 3",
+    ">p1 move earthquake mega",
+    ">p2 move aerialace",
+    ">p1 move earthquake",
+    ">p2 move outrage"
+  ],
+  "log": [
+    "|init|battle",
+    "|gametype|singles",
+    "|player|p1|Drex v1.5||",
+    "|player|p2|MiniCPM5 2B||",
+    "|gen|9",
+    "|tier|[Gen 9 Champions] RotomArena BSS Reg M-B",
+    "|rule|Species Clause: Limit one of each Pokémon",
+    "|rule|Item Clause: Limit 1 of each item",
+    "|clearpoke",
+    "|poke|p1|Garchomp, L50, F|",
+    "|poke|p1|Dragonite, L50, F|",
+    "|poke|p1|Hydreigon, L50, F|",
+    "|poke|p1|Gliscor, L50, F|",
+    "|poke|p1|Milotic, L50, F|",
+    "|poke|p1|Gyarados, L50, F|",
+    "|poke|p2|Rotom, L50|",
+    "|poke|p2|Alakazam, L50, M|",
+    "|poke|p2|Garchomp, L50, F|",
+    "|poke|p2|Lopunny, L50, M|",
+    "|poke|p2|Aegislash, L50, F|",
+    "|poke|p2|Steelix, L50, M|",
+    "|teampreview|3",
+    "|",
+    "|teamsize|p1|3",
+    "|teamsize|p2|3",
+    "|start",
+    "|switch|p1a: Garchomp|Garchomp, L50, F|215/215",
+    "|switch|p2a: Garchomp|Garchomp, L50, F|100/100",
+    "|turn|1",
+    "|",
+    "|detailschange|p2a: Garchomp|Garchomp-Mega, L50, F",
+    "|-mega|p2a: Garchomp|Garchomp|Garchompite",
+    "|move|p2a: Garchomp|Outrage|p1a: Garchomp",
+    "|-supereffective|p1a: Garchomp|1",
+    "|-damage|p1a: Garchomp|0 fnt",
+    "|-damage|p2a: Garchomp|87/100|[from] ability: Rough Skin|[of] p1a: Garchomp",
+    "|faint|p1a: Garchomp",
+    "|",
+    "|upkeep",
+    "|",
+    "|switch|p1a: Hydreigon|Hydreigon, L50, F|199/199",
+    "|turn|2",
+    "|",
+    "|move|p2a: Garchomp|Outrage|p1a: Hydreigon|[from] lockedmove",
+    "|-supereffective|p1a: Hydreigon|1",
+    "|-damage|p1a: Hydreigon|0 fnt",
+    "|faint|p1a: Hydreigon",
+    "|-start|p2a: Garchomp|confusion|[fatigue]",
+    "|",
+    "|upkeep",
+    "|",
+    "|switch|p1a: Dragonite|Dragonite, L50, F|198/198",
+    "|turn|3",
+    "|",
+    "|detailschange|p1a: Dragonite|Dragonite-Mega, L50, F",
+    "|-mega|p1a: Dragonite|Dragonite|Dragoninite",
+    "|move|p1a: Dragonite|Earthquake|p2a: Garchomp",
+    "|-damage|p2a: Garchomp|62/100",
+    "|-activate|p2a: Garchomp|confusion",
+    "|move|p2a: Garchomp|Aerial Ace|p1a: Dragonite",
+    "|-damage|p1a: Dragonite|174/198",
+    "|",
+    "|upkeep",
+    "|turn|4",
+    "|",
+    "|move|p1a: Dragonite|Earthquake|p2a: Garchomp",
+    "|-damage|p2a: Garchomp|37/100",
+    "|-end|p2a: Garchomp|confusion",
+    "|move|p2a: Garchomp|Outrage|p1a: Dragonite",
+    "|-supereffective|p1a: Dragonite|1",
+    "|-damage|p1a: Dragonite|0 fnt",
+    "|faint|p1a: Dragonite",
+    "|",
+    "|win|MiniCPM5 2B"
+  ],
+  "reasoning_traces": 4,
+  "decisions": [
+    {
+      "turn": 0,
+      "role": "p2",
+      "action": {
+        "kind": "bring",
+        "target": "garchomp,aegislash,rotom",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Plan: Bring garchomp to beat opponent's garchomp, aegislash for defense, rotom for electric coverage. Opponent's threats: hydreigon, milotic, gyarados. We'll need to adapt.",
+      "note": "",
+      "tokens": 2413,
+      "latency_ms": 7984,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1702,
+      "completion_tokens": 711,
+      "finish_reason": "stop",
+      "served_model": "minicpm5-2b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "minicpm5-2b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 1702,
+          "completion_tokens": 711,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 0,
+      "role": "p1",
+      "action": {
+        "kind": "bring",
+        "target": "garchomp,hydreigon,dragonite",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Lead: 50% BRING: garchomp, 22% BRING: hydreigon, 11% BRING: dragonite\nPick 2: 51% BRING: hydreigon, 22% BRING: dragonite, 10% BRING: gyarados\nPick 3: 59% BRING: dragonite, 17% BRING: gliscor, 13% BRING: milotic",
+      "note": "",
+      "tokens": 5368,
+      "latency_ms": 25210,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 5368,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "drex-v1.5",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "",
+          "served_model": "drex-v1.5",
+          "problem": null,
+          "prompt_tokens": 1804,
+          "cost_usd": 0.0
+        },
+        {
+          "finish_reason": "decision",
+          "upstream": "",
+          "served_model": "drex-v1.5",
+          "problem": null,
+          "prompt_tokens": 1787,
+          "cost_usd": 0.0
+        },
+        {
+          "finish_reason": "decision",
+          "upstream": "",
+          "served_model": "drex-v1.5",
+          "problem": null,
+          "prompt_tokens": 1777,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 1,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "dragontail",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "23% MOVE: dragontail, 22% MOVE: earthquake [MEGA], 17% MOVE: stealthrock",
+      "note": "",
+      "tokens": 2118,
+      "latency_ms": 15442,
+      "cost_usd": 0.0,
+      "probabilities": {
+        "MOVE: earthquake": 0.1011,
+        "MOVE: earthquake [MEGA]": 0.2192,
+        "MOVE: stealthrock": 0.1719,
+        "MOVE: stealthrock [MEGA]": 0.0688,
+        "MOVE: spikes": 0.0288,
+        "MOVE: spikes [MEGA]": 0.0248,
+        "MOVE: dragontail": 0.2348,
+        "MOVE: dragontail [MEGA]": 0.0972,
+        "SWITCH: hydreigon": 0.0376,
+        "SWITCH: dragonite": 0.0159
+      },
+      "attempts": 1,
+      "prompt_tokens": 2118,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "drex-v1.5",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "",
+          "served_model": "drex-v1.5",
+          "problem": null,
+          "prompt_tokens": 2118,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 1,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "outrage",
+        "tera": false,
+        "mega": true
+      },
+      "source": "model",
+      "thought": "Plan: Mega Evolve Garchomp to beat opponent's Garchomp. Keep Garchomp for now. Prepare to switch aegislash or rotom for defense later.",
+      "note": "",
+      "tokens": 3661,
+      "latency_ms": 16412,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1953,
+      "completion_tokens": 1708,
+      "finish_reason": "stop",
+      "served_model": "minicpm5-2b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "minicpm5-2b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 1953,
+          "completion_tokens": 1708,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 1,
+      "role": "p1",
+      "action": {
+        "kind": "switch",
+        "target": "Hydreigon",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "76% SWITCH: hydreigon, 24% SWITCH: dragonite",
+      "note": "",
+      "tokens": 1570,
+      "latency_ms": 4749,
+      "cost_usd": 0.0,
+      "probabilities": {
+        "SWITCH: hydreigon": 0.7567,
+        "SWITCH: dragonite": 0.2433
+      },
+      "attempts": 1,
+      "prompt_tokens": 1570,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "drex-v1.5",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "",
+          "served_model": "drex-v1.5",
+          "problem": null,
+          "prompt_tokens": 1570,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "outrage",
+        "tera": false,
+        "mega": false
+      },
+      "source": "forced",
+      "thought": "",
+      "note": "Only one legal action: played without asking.",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 2,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "dragontail",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "44% MOVE: dragontail, 25% SWITCH: dragonite, 16% MOVE: stealthrock",
+      "note": "",
+      "tokens": 1882,
+      "latency_ms": 12654,
+      "cost_usd": 0.0,
+      "probabilities": {
+        "MOVE: earthquake": 0.0384,
+        "MOVE: dragontail": 0.4439,
+        "MOVE: uturn": 0.1089,
+        "MOVE: stealthrock": 0.1597,
+        "SWITCH: dragonite": 0.2491
+      },
+      "attempts": 1,
+      "prompt_tokens": 1882,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "drex-v1.5",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "",
+          "served_model": "drex-v1.5",
+          "problem": null,
+          "prompt_tokens": 1882,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "role": "p1",
+      "action": {
+        "kind": "switch",
+        "target": "Dragonite",
+        "tera": false,
+        "mega": false
+      },
+      "source": "forced",
+      "thought": "",
+      "note": "Only one legal action: played without asking.",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 3,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "earthquake",
+        "tera": false,
+        "mega": true
+      },
+      "source": "model",
+      "thought": "46% MOVE: earthquake [MEGA], 17% MOVE: dragontail, 12% MOVE: dragontail [MEGA]",
+      "note": "",
+      "tokens": 2147,
+      "latency_ms": 16501,
+      "cost_usd": 0.0,
+      "probabilities": {
+        "MOVE: earthquake": 0.0838,
+        "MOVE: earthquake [MEGA]": 0.4636,
+        "MOVE: dragontail": 0.1738,
+        "MOVE: dragontail [MEGA]": 0.1202,
+        "MOVE: dragondance": 0.0559,
+        "MOVE: dragondance [MEGA]": 0.0746,
+        "MOVE: roost": 0.0162,
+        "MOVE: roost [MEGA]": 0.0119
+      },
+      "attempts": 1,
+      "prompt_tokens": 2147,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "drex-v1.5",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "",
+          "served_model": "drex-v1.5",
+          "problem": null,
+          "prompt_tokens": 2147,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "aerialace",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Plan: Use aerialace to hit dragonite. Opponent's dragonite is at 100% HP, possible multiscale halves damage, but aerialace is safe. Keep garchomp alive to pressure.",
+      "note": "",
+      "tokens": 6303,
+      "latency_ms": 36841,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2134,
+      "completion_tokens": 4169,
+      "finish_reason": "stop",
+      "served_model": "minicpm5-2b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "minicpm5-2b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2134,
+          "completion_tokens": 4169,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "earthquake",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "39% MOVE: earthquake, 33% MOVE: dragontail, 18% MOVE: dragondance",
+      "note": "",
+      "tokens": 1964,
+      "latency_ms": 12331,
+      "cost_usd": 0.0,
+      "probabilities": {
+        "MOVE: earthquake": 0.3873,
+        "MOVE: dragontail": 0.3262,
+        "MOVE: dragondance": 0.1812,
+        "MOVE: roost": 0.1053
+      },
+      "attempts": 1,
+      "prompt_tokens": 1964,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "drex-v1.5",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "",
+          "served_model": "drex-v1.5",
+          "problem": null,
+          "prompt_tokens": 1964,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "outrage",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Plan: Use outrage to damage dragonite. It's super effective and our garchomp is at 62.8% HP, so we can survive. After this, we'll see opponent's response. Keep garchomp alive.",
+      "note": "",
+      "tokens": 5846,
+      "latency_ms": 30763,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2223,
+      "completion_tokens": 3623,
+      "finish_reason": "stop",
+      "served_model": "minicpm5-2b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "minicpm5-2b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2223,
+          "completion_tokens": 3623,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    }
+  ]
+}

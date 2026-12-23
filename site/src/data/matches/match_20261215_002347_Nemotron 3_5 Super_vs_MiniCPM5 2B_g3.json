@@ -1,0 +1,846 @@
+{
+  "id": "match_20261215_002347_Nemotron 3_5 Super_vs_MiniCPM5 2B_g3",
+  "game": "pokemon",
+  "format": "gen9championsrotomarenabssregmb",
+  "version": "c7",
+  "date": "20261215",
+  "status": "rated",
+  "rules_hash": "7966126d79df1be1090b8bdc3a131563eb9f80440bdadb86e965d099b29e701c",
+  "tags": [],
+  "match_kind": "own_team",
+  "players": [
+    {
+      "config_id": "nemotron_3_5_super_vl",
+      "display_name": "Nemotron 3.5 Super VL",
+      "agent_type": "direct_llm",
+      "provider": "openrouter",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "quantization": null,
+      "username": "Nemotron 3.5 Super",
+      "role": "p1",
+      "team": "Nemotron 3.5 Super VL's team",
+      "draft_owner": "nemotron_3_5_super_vl",
+      "draft_index": 3,
+      "team_hash": "1c8f8e0c6cc09e788c3b5141736a809724b2405d627cf8cdac760644e9a2f2f0",
+      "thinking_sent": {
+        "reasoning": {
+          "max_tokens": 4096
+        }
+      },
+      "temperature_sent": 0.2,
+      "model_key": "nvidia/nemotron-3.5-super-vl",
+      "autopilot_rate": 0.0,
+      "replay_name": "Nemotron 3.5 Super VL"
+    },
+    {
+      "config_id": "minicpm5_2b",
+      "display_name": "MiniCPM5 2B",
+      "agent_type": "direct_llm",
+      "provider": "local",
+      "model": "minicpm5-2b",
+      "quantization": "Q8_0",
+      "username": "MiniCPM5 2B",
+      "role": "p2",
+      "team": "MiniCPM5 2B's team",
+      "draft_owner": "minicpm5_2b",
+      "draft_index": 6,
+      "team_hash": "b458c1288b4668ea9acfa866e15cb87a36d991dcd71075bd232f77ddcf4957b2",
+      "thinking_sent": {
+        "chat_template_kwargs": {
+          "enable_thinking": true,
+          "reasoning_effort": "medium"
+        }
+      },
+      "temperature_sent": 0.2,
+      "model_key": "openbmb/minicpm5-2b",
+      "autopilot_rate": 0.0,
+      "replay_name": "MiniCPM5 2B"
+    }
+  ],
+  "winner_role": "p1",
+  "turns": 6,
+  "duration_seconds": 207.65,
+  "void_reason": null,
+  "seed": "sodium,766f46dd56840ef7311a1d1b771a91e7",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,766f46dd56840ef7311a1d1b771a91e7\"}",
+    ">player p1 {\"name\":\"Nemotron 3.5 Super\",\"team\":\"Incineroar||Leftovers|Intimidate|FakeOut,PartingShot,FlareBlitz,Snarl|Impish|32,,32,,2,||||50|]Corviknight||SitrusBerry|Pressure|BraveBird,Roost,Uturn,IronHead|Impish|32,,32,,2,||||50|]Rotom|RotomWash|ChoiceScarf|Levitate|VoltSwitch,HydroPump,Thunderbolt,Trick|Timid|32,,,32,,2|N|||50|]Mawile||Mawilite|Intimidate|SwordsDance,PlayRough,IceFang,SuckerPunch|Adamant|32,32,,,,2||||50|]Dragapult||LifeOrb|ClearBody|DragonDarts,ShadowBall,Flamethrower,Uturn|Timid|2,,,32,,32||||50|]Gholdengo||ExpertBelt|GoodasGold|ShadowBall,FocusBlast,Thunderbolt,Recover|Calm|32,,,32,2,|N|||50|\"}",
+    ">player p2 {\"name\":\"MiniCPM5 2B\",\"team\":\"Rotom||ChoiceScarf|Levitate|Thunderbolt,ThunderWave,VoltSwitch|Hasty|,32,,,,32|N|||50|]Alakazam||Alakazite|Synchronize|AllySwitch,Attract,FutureSight|Hasty|,32,,,,32||||50|]Garchomp||Garchompite|SandVeil|Outrage,DragonTail,AerialAce|Brave|,32,32,,,||||50|]Lopunny||Lopunnite|Limber|Thunder,ThunderPunch,Thunderbolt|Hasty|,32,,,,32||||50|]Aegislash||FocusBand|StanceChange|AirSlash,AerialAce|Hasty|,32,,,,32||||50|]Steelix||Steelixite|RockHead|HeavySlam,SteelBeam,Payback|Hardy|,32,32,,,||||50|\"}",
+    ">p1 team 5, 6, 2",
+    ">p2 team 3, 6, 5",
+    ">p1 move dragondarts",
+    ">p2 move outrage",
+    ">p1 switch 3",
+    ">p1 move bravebird",
+    ">p2 move outrage",
+    ">p2 switch 3",
+    ">p1 switch 2",
+    ">p2 move airslash",
+    ">p1 move shadowball",
+    ">p2 switch 2",
+    ">p1 move focusblast",
+    ">p2 move payback",
+    ">p2 switch 2",
+    ">p1 move shadowball",
+    ">p2 move airslash"
+  ],
+  "log": [
+    "|init|battle",
+    "|gametype|singles",
+    "|player|p1|Nemotron 3.5 Super VL||",
+    "|player|p2|MiniCPM5 2B||",
+    "|gen|9",
+    "|tier|[Gen 9 Champions] RotomArena BSS Reg M-B",
+    "|rule|Species Clause: Limit one of each Pokémon",
+    "|rule|Item Clause: Limit 1 of each item",
+    "|clearpoke",
+    "|poke|p1|Incineroar, L50, F|",
+    "|poke|p1|Corviknight, L50, M|",
+    "|poke|p1|Rotom-Wash, L50|",
+    "|poke|p1|Mawile, L50, F|",
+    "|poke|p1|Dragapult, L50, F|",
+    "|poke|p1|Gholdengo, L50|",
+    "|poke|p2|Rotom, L50|",
+    "|poke|p2|Alakazam, L50, M|",
+    "|poke|p2|Garchomp, L50, F|",
+    "|poke|p2|Lopunny, L50, M|",
+    "|poke|p2|Aegislash, L50, M|",
+    "|poke|p2|Steelix, L50, F|",
+    "|teampreview|3",
+    "|",
+    "|teamsize|p1|3",
+    "|teamsize|p2|3",
+    "|start",
+    "|switch|p1a: Dragapult|Dragapult, L50, F|165/165",
+    "|switch|p2a: Garchomp|Garchomp, L50, F|100/100",
+    "|turn|1",
+    "|",
+    "|move|p1a: Dragapult|Dragon Darts|p2a: Garchomp",
+    "|-supereffective|p2a: Garchomp|1",
+    "|-damage|p2a: Garchomp|61/100",
+    "|-anim|p1a: Dragapult|Dragon Darts|p2a: Garchomp",
+    "|-supereffective|p2a: Garchomp|1",
+    "|-damage|p2a: Garchomp|23/100",
+    "|-damage|p1a: Dragapult|149/165|[from] item: Life Orb",
+    "|move|p2a: Garchomp|Outrage|p1a: Dragapult",
+    "|-supereffective|p1a: Dragapult|1",
+    "|-damage|p1a: Dragapult|0 fnt",
+    "|faint|p1a: Dragapult",
+    "|",
+    "|upkeep",
+    "|",
+    "|switch|p1a: Corviknight|Corviknight, L50, M|205/205",
+    "|-ability|p1a: Corviknight|Pressure",
+    "|turn|2",
+    "|",
+    "|move|p2a: Garchomp|Outrage|p1a: Corviknight|[from] lockedmove",
+    "|-resisted|p1a: Corviknight|1",
+    "|-damage|p1a: Corviknight|165/205",
+    "|move|p1a: Corviknight|Brave Bird|p2a: Garchomp",
+    "|-damage|p2a: Garchomp|0 fnt",
+    "|faint|p2a: Garchomp",
+    "|-damage|p1a: Corviknight|151/205|[from] Recoil",
+    "|",
+    "|upkeep",
+    "|",
+    "|switch|p2a: Aegislash|Aegislash, L50, M|100/100",
+    "|turn|3",
+    "|",
+    "|switch|p1a: Gholdengo|Gholdengo, L50|194/194",
+    "|-formechange|p2a: Aegislash|Aegislash-Blade|",
+    "|move|p2a: Aegislash|Air Slash|p1a: Gholdengo",
+    "|-resisted|p1a: Gholdengo|1",
+    "|-damage|p1a: Gholdengo|175/194",
+    "|",
+    "|upkeep",
+    "|turn|4",
+    "|",
+    "|switch|p2a: Steelix|Steelix, L50, F|100/100",
+    "|move|p1a: Gholdengo|Shadow Ball|p2a: Steelix",
+    "|-damage|p2a: Steelix|22/100",
+    "|",
+    "|upkeep",
+    "|turn|5",
+    "|",
+    "|move|p1a: Gholdengo|Focus Blast|p2a: Steelix",
+    "|-supereffective|p2a: Steelix|1",
+    "|-damage|p2a: Steelix|0 fnt",
+    "|faint|p2a: Steelix",
+    "|",
+    "|upkeep",
+    "|",
+    "|switch|p2a: Aegislash|Aegislash, L50, M|100/100",
+    "|turn|6",
+    "|",
+    "|-formechange|p2a: Aegislash|Aegislash-Blade|",
+    "|move|p2a: Aegislash|Air Slash|p1a: Gholdengo",
+    "|-resisted|p1a: Gholdengo|1",
+    "|-damage|p1a: Gholdengo|154/194",
+    "|move|p1a: Gholdengo|Shadow Ball|p2a: Aegislash",
+    "|-supereffective|p2a: Aegislash|1",
+    "|-damage|p2a: Aegislash|0 fnt",
+    "|faint|p2a: Aegislash",
+    "|",
+    "|win|Nemotron 3.5 Super VL"
+  ],
+  "reasoning_traces": 15,
+  "decisions": [
+    {
+      "turn": 0,
+      "role": "p2",
+      "action": {
+        "kind": "bring",
+        "target": "garchomp,steelix,aegislash",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Plan: Bring Garchomp to break through, Steelix to wall, and Aegislash to handle Fairy and Steel. Opponent's Electric/Fire threats can be handled by our Electric types if needed.",
+      "note": "",
+      "tokens": 2786,
+      "latency_ms": 9398,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1704,
+      "completion_tokens": 1082,
+      "finish_reason": "stop",
+      "served_model": "minicpm5-2b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "minicpm5-2b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 1704,
+          "completion_tokens": 1082,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 0,
+      "role": "p1",
+      "action": {
+        "kind": "bring",
+        "target": "dragapult,gholdengo,corviknight",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Lead Dragapult to outspeed all possible opponents and pressure Alakazam/Rotom with Shadow Ball. Bring Gholdengo as a special wall/recover answer and Corviknight as a bulky Ground-immune pivot/Roost user. Watch for Garchomp/Steelix Ground and faster Ice coverage.",
+      "note": "",
+      "tokens": 6338,
+      "latency_ms": 48488,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2147,
+      "completion_tokens": 4191,
+      "reasoning_tokens": 4095,
+      "finish_reason": "stop",
+      "upstream": "Nvidia",
+      "served_model": "nvidia/nemotron-3.5-super-vl:free",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "Nvidia",
+          "served_model": "nvidia/nemotron-3.5-super-vl:free",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2147,
+          "completion_tokens": 4191,
+          "reasoning_tokens": 4095,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 1,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "outrage",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Plan: Use outrage to damage Dragapult. If Dragapult has priority, dragontail can force switch. Keep Steelix as wall for later.",
+      "note": "",
+      "tokens": 3294,
+      "latency_ms": 12797,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1963,
+      "completion_tokens": 1331,
+      "finish_reason": "stop",
+      "served_model": "minicpm5-2b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "minicpm5-2b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 1963,
+          "completion_tokens": 1331,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 1,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "dragondarts",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Lead Dragapult outspeeds Garchomp. Dragon Darts is STAB + super effective, should do ~70-90% (watch Rough Skin contact chip). If it survives, Corviknight switches into Ground moves; Gholdengo is special wall/recover. Opponent has 2 hidden: Rotom, Alakazam, Lopunny, Aegislash, Steelix.",
+      "note": "",
+      "tokens": 3833,
+      "latency_ms": 15495,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2242,
+      "completion_tokens": 1591,
+      "reasoning_tokens": 1484,
+      "finish_reason": "stop",
+      "upstream": "Nvidia",
+      "served_model": "nvidia/nemotron-3.5-super-vl:free",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "Nvidia",
+          "served_model": "nvidia/nemotron-3.5-super-vl:free",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2242,
+          "completion_tokens": 1591,
+          "reasoning_tokens": 1484,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 1,
+      "role": "p1",
+      "action": {
+        "kind": "switch",
+        "target": "Corviknight",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Garchomp at 23% likely locked into Outrage; Corviknight resists Dragon and is Ground immune, switch in to Roost/take hit then Brave Bird KO. Preserve Gholdengo for special threats. Watch hidden Fire/Ice coverage.",
+      "note": "",
+      "tokens": 3786,
+      "latency_ms": 20090,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2191,
+      "completion_tokens": 1595,
+      "reasoning_tokens": 1518,
+      "finish_reason": "stop",
+      "upstream": "Nvidia",
+      "served_model": "nvidia/nemotron-3.5-super-vl:free",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "Nvidia",
+          "served_model": "nvidia/nemotron-3.5-super-vl:free",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2191,
+          "completion_tokens": 1595,
+          "reasoning_tokens": 1518,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "outrage",
+        "tera": false,
+        "mega": false
+      },
+      "source": "forced",
+      "thought": "",
+      "note": "Only one legal action: played without asking.",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 2,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "bravebird",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Garchomp at 23%, likely Outrage-locked. Corviknight resists Dragon and is Ground immune. Brave Bird should KO; accept Rough Skin recoil. Then handle unknown switch-in. Save Gholdengo for special threats.",
+      "note": "",
+      "tokens": 3510,
+      "latency_ms": 11727,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2380,
+      "completion_tokens": 1130,
+      "reasoning_tokens": 1059,
+      "finish_reason": "stop",
+      "upstream": "Nvidia",
+      "served_model": "nvidia/nemotron-3.5-super-vl:free",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "Nvidia",
+          "served_model": "nvidia/nemotron-3.5-super-vl:free",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2380,
+          "completion_tokens": 1130,
+          "reasoning_tokens": 1059,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "role": "p2",
+      "action": {
+        "kind": "switch",
+        "target": "Aegislash",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Corviknight is at 73% HP. Need to switch in Aegislash to handle Fairy/Steel threats and switch-in potential. Steelix remains as wall.",
+      "note": "",
+      "tokens": 3394,
+      "latency_ms": 12433,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1921,
+      "completion_tokens": 1473,
+      "finish_reason": "stop",
+      "served_model": "minicpm5-2b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "minicpm5-2b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 1921,
+          "completion_tokens": 1473,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "role": "p1",
+      "action": {
+        "kind": "switch",
+        "target": "Gholdengo",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Dragapult & Garchomp fainted. Corviknight 151/205 w/ Sitrus. Aegislash active 100%, StanceChange, unknown moves/item. Gholdengo 100% w/ Expert Belt resists Aegislash STAB. Opp still has Rotom/Alakazam/Lopunny/Steelix (1 more). Plan: switch to Gholdengo, threaten with Focus Blast/Tbolt, save Corviknight.",
+      "note": "",
+      "tokens": 4294,
+      "latency_ms": 14638,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2640,
+      "completion_tokens": 1654,
+      "reasoning_tokens": 1523,
+      "finish_reason": "stop",
+      "upstream": "Nvidia",
+      "served_model": "nvidia/nemotron-3.5-super-vl:free",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "Nvidia",
+          "served_model": "nvidia/nemotron-3.5-super-vl:free",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2640,
+          "completion_tokens": 1654,
+          "reasoning_tokens": 1523,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "airslash",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Plan: Use Air Slash to damage Corviknight; chance of Flinch could KO it. Keep Steelix as wall for later. Aegislash remains active.",
+      "note": "",
+      "tokens": 4189,
+      "latency_ms": 18556,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2118,
+      "completion_tokens": 2071,
+      "finish_reason": "stop",
+      "served_model": "minicpm5-2b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "minicpm5-2b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2118,
+          "completion_tokens": 2071,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "shadowball",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Dragapult & Garchomp fainted. Corviknight 151/205 Sitrus. Gholdengo active 175/194 Expert Belt. Aegislash active 100%, just attacked so Blade Forme (low SpD). Shadow Ball is super effective + Expert Belt boost. Opp remaining: Rotom/Alakazam/Lopunny/Steelix (1 more). Plan: KO Aegislash with Shadow Ball, then handle switch-in. Save Corviknight for physical threats.",
+      "note": "",
+      "tokens": 4728,
+      "latency_ms": 15387,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2727,
+      "completion_tokens": 2001,
+      "reasoning_tokens": 1864,
+      "finish_reason": "stop",
+      "upstream": "Nvidia",
+      "served_model": "nvidia/nemotron-3.5-super-vl:free",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "Nvidia",
+          "served_model": "nvidia/nemotron-3.5-super-vl:free",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2727,
+          "completion_tokens": 2001,
+          "reasoning_tokens": 1864,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "role": "p2",
+      "action": {
+        "kind": "switch",
+        "target": "Steelix",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Plan: Switch in Steelix to set up a wall for the next opponent Pokémon. Gholdengo is at 90% HP, so we want to control the field. Aegislash remains active for now.",
+      "note": "",
+      "tokens": 4486,
+      "latency_ms": 19939,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2211,
+      "completion_tokens": 2275,
+      "finish_reason": "stop",
+      "served_model": "minicpm5-2b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "minicpm5-2b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2211,
+          "completion_tokens": 2275,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 5,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "focusblast",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Steelix at 22%, Gholdengo moves first. Focus Blast is super effective + Expert Belt boost, should KO Steelix. If it misses, switch or attack next. Aegislash (100%) is the remaining threat after Steelix. Save Corviknight for physical threats.",
+      "note": "",
+      "tokens": 4258,
+      "latency_ms": 12243,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2950,
+      "completion_tokens": 1308,
+      "reasoning_tokens": 1224,
+      "finish_reason": "stop",
+      "upstream": "Nvidia",
+      "served_model": "nvidia/nemotron-3.5-super-vl:free",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "Nvidia",
+          "served_model": "nvidia/nemotron-3.5-super-vl:free",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2950,
+          "completion_tokens": 1308,
+          "reasoning_tokens": 1224,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 5,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "payback",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Plan: Steelix is at 33 HP, need to kill Gholdengo. Payback is super effective on Gholdengo and doubles if user moves after target, so use it to finish the battle. If Gholdengo survives, switch in Aegislash to handle next threat.",
+      "note": "",
+      "tokens": 6585,
+      "latency_ms": 36930,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2399,
+      "completion_tokens": 4186,
+      "finish_reason": "stop",
+      "served_model": "minicpm5-2b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "minicpm5-2b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2399,
+          "completion_tokens": 4186,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 5,
+      "role": "p2",
+      "action": {
+        "kind": "switch",
+        "target": "Aegislash",
+        "tera": false,
+        "mega": false
+      },
+      "source": "forced",
+      "thought": "",
+      "note": "Only one legal action: played without asking.",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 6,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "airslash",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Plan: Use Air Slash to damage Gholdengo; 30% chance to flinch and KO it. Aegislash remains active for follow-up if needed.",
+      "note": "",
+      "tokens": 3020,
+      "latency_ms": 5608,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2323,
+      "completion_tokens": 697,
+      "finish_reason": "stop",
+      "served_model": "minicpm5-2b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "minicpm5-2b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2323,
+          "completion_tokens": 697,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 6,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "shadowball",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Gholdengo active 175/194 vs Aegislash 100% (Blade Forme, low SpD after Air Slash). Shadow Ball is super effective + Expert Belt boosted; should KO or heavily damage. Focus Blast is immune (Fighting vs Steel/Ghost). Remaining foes: Rotom, Alakazam, Lopunny. Save Corviknight for physical threats. If Aegislash survives, watch for King's Shield/Swords Dance.",
+      "note": "",
+      "tokens": 4583,
+      "latency_ms": 23926,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2961,
+      "completion_tokens": 1622,
+      "reasoning_tokens": 1494,
+      "finish_reason": "stop",
+      "upstream": "Nvidia",
+      "served_model": "nvidia/nemotron-3.5-super-vl:free",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "Nvidia",
+          "served_model": "nvidia/nemotron-3.5-super-vl:free",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2961,
+          "completion_tokens": 1622,
+          "reasoning_tokens": 1494,
+          "cost_usd": 0.0
+        }
+      ]
+    }
+  ]
+}

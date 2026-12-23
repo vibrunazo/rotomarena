@@ -1,0 +1,824 @@
+{
+  "id": "match_20261214_053745_MiniMax M3_vs_PokeChamp_g1",
+  "game": "pokemon",
+  "format": "gen9championsrotomarenabssregmb",
+  "version": "c7",
+  "date": "20261214",
+  "status": "rated",
+  "rules_hash": "7966126d79df1be1090b8bdc3a131563eb9f80440bdadb86e965d099b29e701c",
+  "tags": [],
+  "match_kind": "mirror",
+  "players": [
+    {
+      "config_id": "minimax_m3",
+      "display_name": "MiniMax M3",
+      "agent_type": "direct_llm",
+      "provider": "openrouter",
+      "model": "minimax/minimax-m3",
+      "quantization": null,
+      "username": "MiniMax M3",
+      "role": "p1",
+      "team": "MiniMax M3's team",
+      "draft_owner": "minimax_m3",
+      "draft_index": 5,
+      "team_hash": "e70219cf6ded5b59b5563e5e8ffefe32d38e083ff264a2533b653edcd291ae92",
+      "thinking_sent": {
+        "reasoning": {
+          "max_tokens": 4096
+        }
+      },
+      "temperature_sent": 0.2,
+      "model_key": "minimax/minimax-m3",
+      "autopilot_rate": 0.111,
+      "replay_name": "MiniMax M3"
+    },
+    {
+      "config_id": "pokechamp",
+      "display_name": "PokéChamp",
+      "agent_type": "pokechamp",
+      "provider": null,
+      "model": null,
+      "quantization": null,
+      "username": "PokeChamp",
+      "role": "p2",
+      "team": "MiniMax M3's team",
+      "draft_owner": "minimax_m3",
+      "draft_index": 5,
+      "team_hash": "e70219cf6ded5b59b5563e5e8ffefe32d38e083ff264a2533b653edcd291ae92",
+      "model_key": null,
+      "autopilot_rate": 0.0,
+      "replay_name": "PokéChamp"
+    }
+  ],
+  "winner_role": "p1",
+  "turns": 8,
+  "duration_seconds": 208.02,
+  "void_reason": null,
+  "seed": "sodium,0d2b0db4ce4fb30d707e11c6521bd15a",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,0d2b0db4ce4fb30d707e11c6521bd15a\"}",
+    ">player p1 {\"name\":\"MiniMax M3\",\"team\":\"Kangaskhan||Kangaskhanite|Scrappy|FakeOut,SuckerPunch,DoubleEdge,Earthquake|Jolly|,32,2,,,32|F|||50|]Dragapult||ChoiceScarf|Infiltrator|ShadowBall,DracoMeteor,Flamethrower,Uturn|Timid|2,,,32,,32||||50|]Clefable||Leftovers|MagicGuard|Moonblast,StealthRock,Moonlight,ThunderWave|Calm|32,,2,,32,||||50|]Corviknight||ShedShell|MirrorArmor|Defog,Roost,Uturn,BodyPress|Impish|32,,32,,2,||||50|]Garchomp||LifeOrb|RoughSkin|Earthquake,DragonClaw,StoneEdge,Crunch|Jolly|2,32,,,,32||||50|]Rotom|RotomWash|SitrusBerry|Levitate|VoltSwitch,HydroPump,ShadowBall,WillOWisp|Modest|2,,,32,,32|N|||50|\"}",
+    ">player p2 {\"name\":\"PokeChamp\",\"team\":\"Kangaskhan||Kangaskhanite|Scrappy|FakeOut,SuckerPunch,DoubleEdge,Earthquake|Jolly|,32,2,,,32|F|||50|]Dragapult||ChoiceScarf|Infiltrator|ShadowBall,DracoMeteor,Flamethrower,Uturn|Timid|2,,,32,,32||||50|]Clefable||Leftovers|MagicGuard|Moonblast,StealthRock,Moonlight,ThunderWave|Calm|32,,2,,32,||||50|]Corviknight||ShedShell|MirrorArmor|Defog,Roost,Uturn,BodyPress|Impish|32,,32,,2,||||50|]Garchomp||LifeOrb|RoughSkin|Earthquake,DragonClaw,StoneEdge,Crunch|Jolly|2,32,,,,32||||50|]Rotom|RotomWash|SitrusBerry|Levitate|VoltSwitch,HydroPump,ShadowBall,WillOWisp|Modest|2,,,32,,32|N|||50|\"}",
+    ">p1 team 1, 2, 5",
+    ">p2 team 1, 2, 6",
+    ">p1 move fakeout mega",
+    ">p2 move doubleedge mega",
+    ">p1 move doubleedge",
+    ">p2 move doubleedge",
+    ">p2 switch 2",
+    ">p1 move suckerpunch",
+    ">p2 move dracometeor",
+    ">p1 move suckerpunch",
+    ">p2 switch 3",
+    ">p1 switch 2",
+    ">p2 move hydropump",
+    ">p1 move shadowball",
+    ">p2 move shadowball",
+    ">p1 move shadowball",
+    ">p2 move shadowball",
+    ">p2 switch 3",
+    ">p1 move shadowball",
+    ">p2 move dracometeor"
+  ],
+  "log": [
+    "|init|battle",
+    "|gametype|singles",
+    "|player|p1|MiniMax M3||",
+    "|player|p2|PokéChamp||",
+    "|gen|9",
+    "|tier|[Gen 9 Champions] RotomArena BSS Reg M-B",
+    "|rule|Species Clause: Limit one of each Pokémon",
+    "|rule|Item Clause: Limit 1 of each item",
+    "|clearpoke",
+    "|poke|p1|Kangaskhan, L50, F|",
+    "|poke|p1|Dragapult, L50, M|",
+    "|poke|p1|Clefable, L50, F|",
+    "|poke|p1|Corviknight, L50, M|",
+    "|poke|p1|Garchomp, L50, M|",
+    "|poke|p1|Rotom-Wash, L50|",
+    "|poke|p2|Kangaskhan, L50, F|",
+    "|poke|p2|Dragapult, L50, F|",
+    "|poke|p2|Clefable, L50, F|",
+    "|poke|p2|Corviknight, L50, F|",
+    "|poke|p2|Garchomp, L50, F|",
+    "|poke|p2|Rotom-Wash, L50|",
+    "|teampreview|3",
+    "|",
+    "|teamsize|p1|3",
+    "|teamsize|p2|3",
+    "|start",
+    "|switch|p1a: Kangaskhan|Kangaskhan, L50, F|180/180",
+    "|switch|p2a: Kangaskhan|Kangaskhan, L50, F|100/100",
+    "|turn|1",
+    "|",
+    "|detailschange|p1a: Kangaskhan|Kangaskhan-Mega, L50, F",
+    "|-mega|p1a: Kangaskhan|Kangaskhan|Kangaskhanite",
+    "|detailschange|p2a: Kangaskhan|Kangaskhan-Mega, L50, F",
+    "|-mega|p2a: Kangaskhan|Kangaskhan|Kangaskhanite",
+    "|move|p1a: Kangaskhan|Fake Out|p2a: Kangaskhan",
+    "|-damage|p2a: Kangaskhan|78/100",
+    "|-damage|p2a: Kangaskhan|73/100",
+    "|-hitcount|p2a: Kangaskhan|2",
+    "|cant|p2a: Kangaskhan|flinch",
+    "|",
+    "|upkeep",
+    "|turn|2",
+    "|",
+    "|move|p1a: Kangaskhan|Double-Edge|p2a: Kangaskhan",
+    "|-damage|p2a: Kangaskhan|10/100",
+    "|-damage|p2a: Kangaskhan|0 fnt",
+    "|faint|p2a: Kangaskhan",
+    "|-hitcount|p2: Kangaskhan|2",
+    "|-damage|p1a: Kangaskhan|136/180|[from] Recoil",
+    "|",
+    "|upkeep",
+    "|",
+    "|switch|p2a: Dragapult|Dragapult, L50, F|100/100",
+    "|turn|3",
+    "|",
+    "|move|p1a: Kangaskhan|Sucker Punch|p2a: Dragapult",
+    "|-supereffective|p2a: Dragapult|1",
+    "|-damage|p2a: Dragapult|35/100",
+    "|-supereffective|p2a: Dragapult|1",
+    "|-damage|p2a: Dragapult|20/100r",
+    "|-hitcount|p2a: Dragapult|2",
+    "|move|p2a: Dragapult|Draco Meteor|p1a: Kangaskhan",
+    "|-damage|p1a: Kangaskhan|30/180",
+    "|-unboost|p2a: Dragapult|spa|2",
+    "|",
+    "|upkeep",
+    "|turn|4",
+    "|",
+    "|switch|p2a: Rotom|Rotom-Wash, L50|100/100",
+    "|move|p1a: Kangaskhan|Sucker Punch||[still]",
+    "|-fail|p1a: Kangaskhan",
+    "|",
+    "|upkeep",
+    "|turn|5",
+    "|",
+    "|switch|p1a: Dragapult|Dragapult, L50, M|165/165",
+    "|move|p2a: Rotom|Hydro Pump|p1a: Dragapult|[miss]",
+    "|-miss|p2a: Rotom|p1a: Dragapult",
+    "|",
+    "|upkeep",
+    "|turn|6",
+    "|",
+    "|move|p1a: Dragapult|Shadow Ball|p2a: Rotom",
+    "|-damage|p2a: Rotom|51/100",
+    "|move|p2a: Rotom|Shadow Ball|p1a: Dragapult",
+    "|-supereffective|p1a: Dragapult|1",
+    "|-damage|p1a: Dragapult|51/165",
+    "|",
+    "|upkeep",
+    "|turn|7",
+    "|",
+    "|move|p1a: Dragapult|Shadow Ball|p2a: Rotom",
+    "|-crit|p2a: Rotom",
+    "|-damage|p2a: Rotom|0 fnt",
+    "|faint|p2a: Rotom",
+    "|",
+    "|upkeep",
+    "|",
+    "|switch|p2a: Dragapult|Dragapult, L50, F|20/100r",
+    "|turn|8",
+    "|",
+    "|move|p1a: Dragapult|Shadow Ball|p2a: Dragapult",
+    "|-supereffective|p2a: Dragapult|1",
+    "|-damage|p2a: Dragapult|0 fnt",
+    "|faint|p2a: Dragapult",
+    "|",
+    "|win|MiniMax M3"
+  ],
+  "reasoning_traces": 9,
+  "decisions": [
+    {
+      "turn": 0,
+      "role": "p2",
+      "action": {
+        "kind": "bring",
+        "target": "kangaskhan,dragapult,rotomwash",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "",
+      "note": "",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 0,
+      "role": "p1",
+      "action": {
+        "kind": "bring",
+        "target": "kangaskhan,dragapult,garchomp",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Mirror match. Lead Kangaskhan for Fake Out pressure and Mega Evolution power. Dragapult (Scarf) provides speed control and special offense. Garchomp (Life Orb) is a strong wallbreaker with Ground coverage. This gives a balanced offensive core that can handle most of the opponent's likely leads.",
+      "note": "",
+      "tokens": 4866,
+      "latency_ms": 13679,
+      "cost_usd": 0.00320552,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2008,
+      "completion_tokens": 2858,
+      "reasoning_tokens": 2769,
+      "finish_reason": "stop",
+      "upstream": "CoreWeave",
+      "served_model": "minimax/minimax-m3",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "CoreWeave",
+          "served_model": "minimax/minimax-m3",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2008,
+          "completion_tokens": 2858,
+          "reasoning_tokens": 2769,
+          "cost_usd": 0.00320552
+        }
+      ]
+    },
+    {
+      "turn": 1,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "doubleedge",
+        "tera": false,
+        "mega": true
+      },
+      "source": "model",
+      "thought": "",
+      "note": "",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 1,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "fakeout",
+        "tera": false,
+        "mega": true
+      },
+      "source": "model",
+      "thought": "Mirror Kangaskhan lead. Mega Evolving gives me 166 speed vs their 156, securing first turn. Fake Out only works on first turn - use it now with Mega to guarantee flinch + free hit. Save Double Edge/Sucker Punch for follow-up pressure.",
+      "note": "",
+      "tokens": 3103,
+      "latency_ms": 2036,
+      "cost_usd": 0.00090568,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2840,
+      "completion_tokens": 263,
+      "reasoning_tokens": 187,
+      "finish_reason": "stop",
+      "upstream": "CoreWeave",
+      "served_model": "minimax/minimax-m3",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "CoreWeave",
+          "served_model": "minimax/minimax-m3",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2840,
+          "completion_tokens": 263,
+          "reasoning_tokens": 187,
+          "cost_usd": 0.00090568
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "doubleedge",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "",
+      "note": "",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 2,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "doubleedge",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Opposing Kangaskhan at 73%. Want max damage to potentially KO. Double Edge with Parental Bond (120 BP STAB, second hit quartered) is strongest. Recoil risk but worth it for KO chance. If they switch, still hits hard.",
+      "note": "",
+      "tokens": 14199,
+      "latency_ms": 30043,
+      "cost_usd": 0.00948122,
+      "probabilities": null,
+      "attempts": 2,
+      "prompt_tokens": 5590,
+      "completion_tokens": 8609,
+      "reasoning_tokens": 8538,
+      "finish_reason": "stop",
+      "upstream": "CoreWeave",
+      "served_model": "minimax/minimax-m3",
+      "attempt_records": [
+        {
+          "finish_reason": "length",
+          "upstream": "CoreWeave",
+          "served_model": "minimax/minimax-m3",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": "answer cut off at the 8192-token budget (missing <decision>...</decision> block)",
+          "prompt_tokens": 2758,
+          "completion_tokens": 8192,
+          "reasoning_tokens": 8192,
+          "cost_usd": 0.00849866
+        },
+        {
+          "finish_reason": "stop",
+          "upstream": "CoreWeave",
+          "served_model": "minimax/minimax-m3",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2832,
+          "completion_tokens": 417,
+          "reasoning_tokens": 346,
+          "cost_usd": 0.00098256
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "role": "p2",
+      "action": {
+        "kind": "switch",
+        "target": "Dragapult",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "",
+      "note": "",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 3,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "dracometeor",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "",
+      "note": "",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 3,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "suckerpunch",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Plan: Sucker Punch for priority SE damage on Dragapult (Dark on Ghost). Avoid taking a hit and preserve Kangaskhan HP. Dragapult's set has no status moves, so Sucker Punch should connect. If it pivots with U-turn, punish the switch. Save Garchomp for opposing Garchomp/Ground matchups, Dragapult for cleanup.",
+      "note": "",
+      "tokens": 5558,
+      "latency_ms": 12606,
+      "cost_usd": 0.00280706,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3022,
+      "completion_tokens": 2536,
+      "reasoning_tokens": 2440,
+      "finish_reason": "stop",
+      "upstream": "CoreWeave",
+      "served_model": "minimax/minimax-m3",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "CoreWeave",
+          "served_model": "minimax/minimax-m3",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 3022,
+          "completion_tokens": 2536,
+          "reasoning_tokens": 2440,
+          "cost_usd": 0.00280706
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "role": "p2",
+      "action": {
+        "kind": "switch",
+        "target": "Rotom",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "",
+      "note": "",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 4,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "suckerpunch",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Kangaskhan at 30/180 HP (16.7%). Opposing Dragapult at 20% HP, locked into Draco Meteor (Choice Scarf, -2 SpA). Sucker Punch has +1 priority and is super effective (Dark on Ghost). With Parental Bond, two hits will easily KO the 20% Dragapult before it can attack. Even if it switches, I don't take damage. This removes their Dragapult for free, leaving them with just one unknown Pokémon.",
+      "note": "",
+      "tokens": 7084,
+      "latency_ms": 13644,
+      "cost_usd": 0.00416138,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3142,
+      "completion_tokens": 3942,
+      "reasoning_tokens": 3820,
+      "finish_reason": "stop",
+      "upstream": "CoreWeave",
+      "served_model": "minimax/minimax-m3",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "CoreWeave",
+          "served_model": "minimax/minimax-m3",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 3142,
+          "completion_tokens": 3942,
+          "reasoning_tokens": 3820,
+          "cost_usd": 0.00416138
+        }
+      ]
+    },
+    {
+      "turn": 5,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "hydropump",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "",
+      "note": "",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 5,
+      "role": "p1",
+      "action": {
+        "kind": "switch",
+        "target": "Dragapult",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Kangaskhan at 30 HP (16.7%), very risky to keep in. Opposing Rotom-Wash just switched in, likely to Volt Switch pivot or Will-O-Wisp. Sucker Punch risks failing to status moves. Switching to Dragapult preserves Kangaskhan, brings in a fresh Choice Scarf threat that outspeeds Rotom-Wash (213 vs 138). Dragapult takes neutral damage from Volt Switch and can hit hard back. Garchomp is 2x weak to Volt Switch, so Dragapult is the better switch-in.",
+      "note": "",
+      "tokens": 8019,
+      "latency_ms": 16753,
+      "cost_usd": 0.00527487,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3225,
+      "completion_tokens": 4794,
+      "reasoning_tokens": 4659,
+      "finish_reason": "stop",
+      "upstream": "CoreWeave",
+      "served_model": "minimax/minimax-m3",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "CoreWeave",
+          "served_model": "minimax/minimax-m3",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 3225,
+          "completion_tokens": 4794,
+          "reasoning_tokens": 4659,
+          "cost_usd": 0.00527487
+        }
+      ]
+    },
+    {
+      "turn": 6,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "shadowball",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "",
+      "note": "",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 6,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "shadowball",
+        "tera": false,
+        "mega": false
+      },
+      "source": "length",
+      "thought": "",
+      "note": "[CUT OFF] answer cut off at the 8192-token budget (missing <decision>...</decision> block). Default move played.\nRaw answer:\n",
+      "tokens": 23200,
+      "latency_ms": 56763,
+      "cost_usd": 0.01660512,
+      "probabilities": null,
+      "attempts": 2,
+      "prompt_tokens": 6816,
+      "completion_tokens": 16384,
+      "reasoning_tokens": 16384,
+      "finish_reason": "length",
+      "upstream": "CoreWeave",
+      "served_model": "minimax/minimax-m3",
+      "attempt_records": [
+        {
+          "finish_reason": "length",
+          "upstream": "CoreWeave",
+          "served_model": "minimax/minimax-m3",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": "answer cut off at the 8192-token budget (missing <decision>...</decision> block)",
+          "prompt_tokens": 3371,
+          "completion_tokens": 8192,
+          "reasoning_tokens": 8192,
+          "cost_usd": 0.00831709
+        },
+        {
+          "finish_reason": "length",
+          "upstream": "CoreWeave",
+          "served_model": "minimax/minimax-m3",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": "answer cut off at the 8192-token budget (missing <decision>...</decision> block)",
+          "prompt_tokens": 3445,
+          "completion_tokens": 8192,
+          "reasoning_tokens": 8192,
+          "cost_usd": 0.00828803
+        }
+      ]
+    },
+    {
+      "turn": 7,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "shadowball",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "",
+      "note": "",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 7,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "shadowball",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Dragapult at 51% HP locked into Shadow Ball (Choice Scarf). Rotom-Wash at 51% HP. Shadow Ball is neutral on Rotom (Ghost on Electric/Water). If Rotom Volt Switches, it pivots to 20% Dragapult which I can clean up next turn. If Rotom stays and attacks, I take super effective Shadow Ball but can still fight back. Staying in preserves momentum and keeps Rotom from pivoting for free.",
+      "note": "",
+      "tokens": 16432,
+      "latency_ms": 32698,
+      "cost_usd": 0.00993584,
+      "probabilities": null,
+      "attempts": 2,
+      "prompt_tokens": 6736,
+      "completion_tokens": 9696,
+      "reasoning_tokens": 9582,
+      "finish_reason": "stop",
+      "upstream": "CoreWeave",
+      "served_model": "minimax/minimax-m3",
+      "attempt_records": [
+        {
+          "finish_reason": "length",
+          "upstream": "CoreWeave",
+          "served_model": "minimax/minimax-m3",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": "answer cut off at the 8192-token budget (missing <decision>...</decision> block)",
+          "prompt_tokens": 3331,
+          "completion_tokens": 8192,
+          "reasoning_tokens": 8192,
+          "cost_usd": 0.00828485
+        },
+        {
+          "finish_reason": "stop",
+          "upstream": "CoreWeave",
+          "served_model": "minimax/minimax-m3",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 3405,
+          "completion_tokens": 1504,
+          "reasoning_tokens": 1390,
+          "cost_usd": 0.00165099
+        }
+      ]
+    },
+    {
+      "turn": 7,
+      "role": "p2",
+      "action": {
+        "kind": "switch",
+        "target": "Dragapult",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "",
+      "note": "",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 8,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "dracometeor",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "",
+      "note": "",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 8,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "shadowball",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Opposing Dragapult at 20% HP. Shadow Ball is super effective (Ghost on Ghost) and should easily KO. This removes their last Pokémon and wins the match. No reason to switch or risk anything else.",
+      "note": "",
+      "tokens": 15620,
+      "latency_ms": 29766,
+      "cost_usd": 0.00917274,
+      "probabilities": null,
+      "attempts": 2,
+      "prompt_tokens": 6966,
+      "completion_tokens": 8654,
+      "reasoning_tokens": 8591,
+      "finish_reason": "stop",
+      "upstream": "CoreWeave",
+      "served_model": "minimax/minimax-m3",
+      "attempt_records": [
+        {
+          "finish_reason": "length",
+          "upstream": "CoreWeave",
+          "served_model": "minimax/minimax-m3",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": "answer cut off at the 8192-token budget (missing <decision>...</decision> block)",
+          "prompt_tokens": 3446,
+          "completion_tokens": 8192,
+          "reasoning_tokens": 8192,
+          "cost_usd": 0.00828826
+        },
+        {
+          "finish_reason": "stop",
+          "upstream": "CoreWeave",
+          "served_model": "minimax/minimax-m3",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 3520,
+          "completion_tokens": 462,
+          "reasoning_tokens": 399,
+          "cost_usd": 0.00088448
+        }
+      ]
+    }
+  ]
+}

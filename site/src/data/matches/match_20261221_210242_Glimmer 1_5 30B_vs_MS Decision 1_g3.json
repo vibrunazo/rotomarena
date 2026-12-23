@@ -1,0 +1,939 @@
+{
+  "id": "match_20261221_210242_Glimmer 1_5 30B_vs_MS Decision 1_g3",
+  "game": "pokemon",
+  "format": "gen9championsrotomarenabssregmb",
+  "version": "c8",
+  "date": "20261221",
+  "status": "rated",
+  "rules_hash": "5dbeee56174cf434938904f52bba0662305ebeb3a1c88ce2785e49fe057462a7",
+  "tags": [],
+  "match_kind": "own_team",
+  "players": [
+    {
+      "config_id": "muse_glimmer_1_5_30b",
+      "display_name": "Muse Glimmer 1.5 30B",
+      "agent_type": "direct_llm",
+      "provider": "local",
+      "model": "muse-glimmer-1.5-30b",
+      "quantization": "INT4-Q4_K",
+      "username": "Glimmer 1.5 30B",
+      "role": "p1",
+      "team": "Muse Glimmer 1.5 30B's team",
+      "draft_owner": "muse_glimmer_1_5_30b",
+      "draft_index": 5,
+      "team_hash": "1cf5e0ed81c710572f28d846e413aee0c0af5e9b1ed65434686dd8547009d7f5",
+      "thinking_sent": {
+        "chat_template_kwargs": {
+          "enable_thinking": true,
+          "reasoning_effort": "medium"
+        }
+      },
+      "temperature_sent": 0.2,
+      "model_key": "meta-models/muse-glimmer-1.5-30b",
+      "autopilot_rate": 0.0,
+      "replay_name": "Muse Glimmer 1.5 30B"
+    },
+    {
+      "config_id": "microsoft_decision_1",
+      "display_name": "Microsoft-Decision-1",
+      "agent_type": "decision",
+      "provider": "openrouter",
+      "model": "microsoft/microsoft-decision-1",
+      "quantization": null,
+      "username": "MS Decision 1",
+      "role": "p2",
+      "team": "Microsoft-Decision-1's team",
+      "draft_owner": "microsoft_decision_1",
+      "draft_index": 2,
+      "team_hash": "a4f0ec02945b906a3de5c38095d0bd0e4e0ce26c636568e7d970ecd28c87f85a",
+      "model_key": "microsoft/microsoft-decision-1",
+      "autopilot_rate": 0.0,
+      "replay_name": "Microsoft-Decision-1"
+    }
+  ],
+  "winner_role": "p1",
+  "turns": 7,
+  "duration_seconds": 631.8,
+  "void_reason": null,
+  "seed": "sodium,9d4d1ce8d6f28edb485164181e234d2e",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,9d4d1ce8d6f28edb485164181e234d2e\"}",
+    ">player p1 {\"name\":\"Glimmer 1.5 30B\",\"team\":\"Venusaur||Venusaurite|Overgrow|SludgeBomb,GigaDrain,SleepPowder,EarthPower|Modest|32,,2,32,,||||50|]Charizard||CharizarditeX|Blaze|DragonClaw,FlareBlitz,Earthquake,RockSlide|Adamant|2,32,,,,32||||50|]Gengar||Gengarite|CursedBody|ShadowBall,SludgeBomb,FocusBlast,Thunderbolt|Timid|2,,,32,,32||||50|]Garchomp||Garchompite|SandVeil|Outrage,Earthquake,StoneEdge,FireBlast|Adamant|2,32,,,,32||||50|]Lucario||Lucarionite|InnerFocus|CloseCombat,BulletPunch,ExtremeSpeed,IcePunch|Adamant|2,32,,,,32||||50|]Rotom|RotomWash|Leftovers|Levitate|HydroPump,Thunderbolt,VoltSwitch,WillOWisp|Calm|32,,2,,32,|N|||50|\"}",
+    ">player p2 {\"name\":\"MS Decision 1\",\"team\":\"Garchomp||Garchompite|SandVeil|SwordsDance,Earthquake,StealthRock,StoneEdge|Adamant|,32,,,2,32||||50|]Hippowdon||Leftovers|SandStream|Earthquake,StealthRock,Sandstorm,Roar|Adamant|32,,32,,2,||||50|]Hydreigon||LifeOrb|Levitate|DracoMeteor,NastyPlot,Crunch,DarkPulse|Modest|,,,32,2,32||||50|]Kingambit||FocusSash|Defiant|SwordsDance,KowtowCleave,SuckerPunch,Taunt|Adamant|,32,,,2,32||||50|]Aegislash||ShedShell|StanceChange|SacredSword,KingsShield,ShadowBall,Reversal|Adamant|,32,,,2,32||||50|]Incineroar||HeatRock|Intimidate|FlareBlitz,WillOWisp,FakeOut,Taunt|Adamant|32,32,,,2,||||50|\"}",
+    ">p1 team 2, 3, 5",
+    ">p2 team 2, 1, 3",
+    ">p1 move dragonclaw",
+    ">p2 move stealthrock",
+    ">p1 switch 3",
+    ">p2 switch 2",
+    ">p1 move icepunch mega",
+    ">p2 move earthquake mega",
+    ">p2 switch 3",
+    ">p1 move closecombat",
+    ">p2 move nastyplot",
+    ">p2 switch 2",
+    ">p1 move closecombat",
+    ">p2 move earthquake",
+    ">p1 switch 3",
+    ">p1 move flareblitz",
+    ">p2 move stealthrock",
+    ">p1 move flareblitz",
+    ">p2 move roar"
+  ],
+  "log": [
+    "|init|battle",
+    "|gametype|singles",
+    "|player|p1|Muse Glimmer 1.5 30B||",
+    "|player|p2|Microsoft-Decision-1||",
+    "|gen|9",
+    "|tier|[Gen 9 Champions] RotomArena BSS Reg M-B",
+    "|rule|Species Clause: Limit one of each Pokémon",
+    "|rule|Item Clause: Limit 1 of each item",
+    "|clearpoke",
+    "|poke|p1|Venusaur, L50, F|",
+    "|poke|p1|Charizard, L50, F|",
+    "|poke|p1|Gengar, L50, F|",
+    "|poke|p1|Garchomp, L50, F|",
+    "|poke|p1|Lucario, L50, F|",
+    "|poke|p1|Rotom-Wash, L50|",
+    "|poke|p2|Garchomp, L50, M|",
+    "|poke|p2|Hippowdon, L50, F|",
+    "|poke|p2|Hydreigon, L50, M|",
+    "|poke|p2|Kingambit, L50, F|",
+    "|poke|p2|Aegislash, L50, M|",
+    "|poke|p2|Incineroar, L50, M|",
+    "|teampreview|3",
+    "|",
+    "|teamsize|p1|3",
+    "|teamsize|p2|3",
+    "|start",
+    "|switch|p1a: Charizard|Charizard, L50, F|155/155",
+    "|switch|p2a: Hippowdon|Hippowdon, L50, F|100/100",
+    "|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Hippowdon",
+    "|turn|1",
+    "|",
+    "|move|p1a: Charizard|Dragon Claw|p2a: Hippowdon",
+    "|-damage|p2a: Hippowdon|87/100",
+    "|move|p2a: Hippowdon|Stealth Rock|p1a: Charizard",
+    "|-sidestart|p1: Glimmer 1.5 30B|move: Stealth Rock",
+    "|",
+    "|-weather|Sandstorm|[upkeep]",
+    "|-damage|p1a: Charizard|146/155|[from] Sandstorm",
+    "|-heal|p2a: Hippowdon|93/100|[from] item: Leftovers",
+    "|upkeep",
+    "|turn|2",
+    "|",
+    "|switch|p1a: Lucario|Lucario, L50, F|147/147",
+    "|-damage|p1a: Lucario|143/147|[from] Stealth Rock",
+    "|switch|p2a: Garchomp|Garchomp, L50, M|100/100",
+    "|",
+    "|-weather|Sandstorm|[upkeep]",
+    "|upkeep",
+    "|turn|3",
+    "|",
+    "|detailschange|p2a: Garchomp|Garchomp-Mega, L50, M",
+    "|-mega|p2a: Garchomp|Garchomp|Garchompite",
+    "|detailschange|p1a: Lucario|Lucario-Mega, L50, F",
+    "|-mega|p1a: Lucario|Lucario|Lucarionite",
+    "|move|p1a: Lucario|Ice Punch|p2a: Garchomp",
+    "|-supereffective|p2a: Garchomp|2",
+    "|-damage|p2a: Garchomp|0 fnt",
+    "|faint|p2a: Garchomp",
+    "|",
+    "|-weather|Sandstorm|[upkeep]",
+    "|upkeep",
+    "|",
+    "|switch|p2a: Hydreigon|Hydreigon, L50, M|100/100",
+    "|turn|4",
+    "|",
+    "|move|p1a: Lucario|Close Combat|p2a: Hydreigon",
+    "|-supereffective|p2a: Hydreigon|1",
+    "|-crit|p2a: Hydreigon",
+    "|-damage|p2a: Hydreigon|0 fnt",
+    "|-unboost|p1a: Lucario|def|1",
+    "|-unboost|p1a: Lucario|spd|1",
+    "|faint|p2a: Hydreigon",
+    "|",
+    "|-weather|Sandstorm|[upkeep]",
+    "|upkeep",
+    "|",
+    "|switch|p2a: Hippowdon|Hippowdon, L50, F|93/100",
+    "|turn|5",
+    "|",
+    "|move|p1a: Lucario|Close Combat|p2a: Hippowdon",
+    "|-damage|p2a: Hippowdon|39/100",
+    "|-unboost|p1a: Lucario|def|1",
+    "|-unboost|p1a: Lucario|spd|1",
+    "|move|p2a: Hippowdon|Earthquake|p1a: Lucario",
+    "|-supereffective|p1a: Lucario|1",
+    "|-damage|p1a: Lucario|0 fnt",
+    "|faint|p1a: Lucario",
+    "|",
+    "|-weather|none",
+    "|-heal|p2a: Hippowdon|45/100|[from] item: Leftovers",
+    "|upkeep",
+    "|",
+    "|switch|p1a: Charizard|Charizard, L50, F|146/155",
+    "|-damage|p1a: Charizard|69/155|[from] Stealth Rock",
+    "|turn|6",
+    "|",
+    "|move|p1a: Charizard|Flare Blitz|p2a: Hippowdon",
+    "|-damage|p2a: Hippowdon|16/100",
+    "|-damage|p1a: Charizard|48/155|[from] Recoil",
+    "|move|p2a: Hippowdon|Stealth Rock||[still]",
+    "|-fail|p2a: Hippowdon",
+    "|",
+    "|-heal|p2a: Hippowdon|22/100|[from] item: Leftovers",
+    "|upkeep",
+    "|turn|7",
+    "|",
+    "|move|p1a: Charizard|Flare Blitz|p2a: Hippowdon",
+    "|-damage|p2a: Hippowdon|0 fnt",
+    "|faint|p2a: Hippowdon",
+    "|-damage|p1a: Charizard|32/155|[from] Recoil",
+    "|",
+    "|win|Muse Glimmer 1.5 30B"
+  ],
+  "reasoning_traces": 9,
+  "decisions": [
+    {
+      "turn": 0,
+      "role": "p2",
+      "action": {
+        "kind": "bring",
+        "target": "hippowdon,garchomp,hydreigon",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Lead: 45% BRING: hippowdon, 28% BRING: garchomp, 12% BRING: incineroar\nPick 2: 70% BRING: garchomp, 11% BRING: hydreigon, 9% BRING: incineroar\nPick 3: 43% BRING: hydreigon, 26% BRING: incineroar, 23% BRING: kingambit",
+      "note": "",
+      "tokens": 5440,
+      "latency_ms": 1103,
+      "cost_usd": 0.00022848,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 5440,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "microsoft/microsoft-decision-1-20261009",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "Azure",
+          "served_model": "microsoft/microsoft-decision-1-20261009",
+          "problem": null,
+          "prompt_tokens": 1826,
+          "cost_usd": 7.6692e-05
+        },
+        {
+          "finish_reason": "decision",
+          "upstream": "Azure",
+          "served_model": "microsoft/microsoft-decision-1-20261009",
+          "problem": null,
+          "prompt_tokens": 1811,
+          "cost_usd": 7.6062e-05
+        },
+        {
+          "finish_reason": "decision",
+          "upstream": "Azure",
+          "served_model": "microsoft/microsoft-decision-1-20261009",
+          "problem": null,
+          "prompt_tokens": 1803,
+          "cost_usd": 7.5726e-05
+        }
+      ]
+    },
+    {
+      "turn": 0,
+      "role": "p1",
+      "action": {
+        "kind": "bring",
+        "target": "charizard,gengar,lucario",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Plan: Charizard X leads, threatening ground/steel/dragon types with Rock Slide, Flare Blitz, Dragon Claw. Gengar Mega is fast anti-steel/dark with Shadow Ball/Focus Blast. Lucario Mega covers Hippowdon, Garchomp, Hydreigon, Kingambit, Aegislash and Incineroar with Ice Punch/Close Combat. All three are Megas with broad super-effective coverage.",
+      "note": "",
+      "tokens": 3995,
+      "latency_ms": 173195,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1949,
+      "completion_tokens": 2046,
+      "finish_reason": "stop",
+      "served_model": "muse-glimmer-1.5-30b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "muse-glimmer-1.5-30b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 1949,
+          "completion_tokens": 2046,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 1,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "stealthrock",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "47% MOVE: stealthrock, 20% SWITCH: garchomp, 15% MOVE: roar",
+      "note": "",
+      "tokens": 1856,
+      "latency_ms": 1029,
+      "cost_usd": 7.7952e-05,
+      "probabilities": {
+        "MOVE: earthquake": 0.009837035639504412,
+        "MOVE: roar": 0.15387709065324542,
+        "MOVE: sandstorm": 0.08236447135940231,
+        "MOVE: stealthrock": 0.4739748355437147,
+        "SWITCH: garchomp": 0.19758209544473082,
+        "SWITCH: hydreigon": 0.08236447135940231
+      },
+      "attempts": 1,
+      "prompt_tokens": 1856,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "microsoft/microsoft-decision-1-20261009",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "Azure",
+          "served_model": "microsoft/microsoft-decision-1-20261009",
+          "problem": null,
+          "prompt_tokens": 1856,
+          "cost_usd": 7.7952e-05
+        }
+      ]
+    },
+    {
+      "turn": 1,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "dragonclaw",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Plan: Stay non-Mega Charizard vs Hippowdon to keep Flying immunity to Earthquake. Dragon Claw neutral chip; avoid Mega X losing Flying. Lucario Mega Ice Punch is SE backup if Hippowdon persists. Gengar Mega for fast anti-steel/dark later. Sandstorm damages Charizard.",
+      "note": "",
+      "tokens": 3076,
+      "latency_ms": 75873,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2210,
+      "completion_tokens": 866,
+      "finish_reason": "stop",
+      "served_model": "muse-glimmer-1.5-30b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "muse-glimmer-1.5-30b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2210,
+          "completion_tokens": 866,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "role": "p2",
+      "action": {
+        "kind": "switch",
+        "target": "Garchomp",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "37% SWITCH: garchomp, 26% MOVE: roar, 18% SWITCH: hydreigon",
+      "note": "",
+      "tokens": 1963,
+      "latency_ms": 1078,
+      "cost_usd": 8.2446e-05,
+      "probabilities": {
+        "MOVE: earthquake": 0.020977610490309488,
+        "MOVE: roar": 0.25555961310818515,
+        "MOVE: sandstorm": 0.020977610490309488,
+        "MOVE: stealthrock": 0.1550047407344129,
+        "SWITCH: garchomp": 0.37183704299555853,
+        "SWITCH: hydreigon": 0.17564338218122447
+      },
+      "attempts": 1,
+      "prompt_tokens": 1963,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "microsoft/microsoft-decision-1-20261009",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "Azure",
+          "served_model": "microsoft/microsoft-decision-1-20261009",
+          "problem": null,
+          "prompt_tokens": 1963,
+          "cost_usd": 8.2446e-05
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "role": "p1",
+      "action": {
+        "kind": "switch",
+        "target": "Lucario",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Plan: Charizard stalls vs Hippowdon (Dragon Claw ~13%, sandstorm damage, Leftovers heal). Switch to Lucario Mega next turn for Ice Punch SE vs Hippowdon/Garchomp. Gengar Mega saved for fast anti-steel/dark. Stealth Rock on my side; avoid Mega Charizard X vs Ground types.",
+      "note": "",
+      "tokens": 2895,
+      "latency_ms": 49800,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2396,
+      "completion_tokens": 499,
+      "finish_reason": "stop",
+      "served_model": "muse-glimmer-1.5-30b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "muse-glimmer-1.5-30b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2396,
+          "completion_tokens": 499,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "earthquake",
+        "tera": false,
+        "mega": true
+      },
+      "source": "model",
+      "thought": "50% MOVE: earthquake [MEGA], 14% MOVE: earthquake, 11% MOVE: swordsdance [MEGA]",
+      "note": "",
+      "tokens": 2407,
+      "latency_ms": 926,
+      "cost_usd": 0.000101094,
+      "probabilities": {
+        "MOVE: earthquake": 0.14201806608587822,
+        "MOVE: earthquake [MEGA]": 0.4956917863407274,
+        "MOVE: stealthrock": 0.05920193785939508,
+        "MOVE: stealthrock [MEGA]": 0.024679039384948982,
+        "MOVE: stoneedge": 0.06708458430393191,
+        "MOVE: stoneedge [MEGA]": 0.0406888571744116,
+        "MOVE: swordsdance": 0.02796501530223022,
+        "MOVE: swordsdance [MEGA]": 0.11060378107796849,
+        "SWITCH: hippowdon": 0.021779175815980715,
+        "SWITCH: hydreigon": 0.010287756654527318
+      },
+      "attempts": 1,
+      "prompt_tokens": 2407,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "microsoft/microsoft-decision-1-20261009",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "Azure",
+          "served_model": "microsoft/microsoft-decision-1-20261009",
+          "problem": null,
+          "prompt_tokens": 2407,
+          "cost_usd": 0.000101094
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "icepunch",
+        "tera": false,
+        "mega": true
+      },
+      "source": "model",
+      "thought": "Plan: Mega Lucario Ice Punch 4x vs Garchomp now. Sandstorm active, Stealth Rock on my side. Gengar Mega saved for fast anti-steel/dark (Kingambit/Aegislash/Hydreigon). Charizard non-Mega vs Ground types to keep Flying immunity. Opponent has 1 unseen mon left.",
+      "note": "",
+      "tokens": 2878,
+      "latency_ms": 26955,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2588,
+      "completion_tokens": 290,
+      "finish_reason": "stop",
+      "served_model": "muse-glimmer-1.5-30b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "muse-glimmer-1.5-30b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2588,
+          "completion_tokens": 290,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "role": "p2",
+      "action": {
+        "kind": "switch",
+        "target": "Hydreigon",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "73% SWITCH: hydreigon, 27% SWITCH: hippowdon",
+      "note": "",
+      "tokens": 1838,
+      "latency_ms": 405,
+      "cost_usd": 7.7196e-05,
+      "probabilities": {
+        "SWITCH: hippowdon": 0.2689414213699951,
+        "SWITCH: hydreigon": 0.7310585786300049
+      },
+      "attempts": 1,
+      "prompt_tokens": 1838,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "microsoft/microsoft-decision-1-20261009",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "Azure",
+          "served_model": "microsoft/microsoft-decision-1-20261009",
+          "problem": null,
+          "prompt_tokens": 1838,
+          "cost_usd": 7.7196e-05
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "nastyplot",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "43% MOVE: nastyplot, 23% MOVE: dracometeor, 20% SWITCH: hippowdon",
+      "note": "",
+      "tokens": 2173,
+      "latency_ms": 343,
+      "cost_usd": 9.1266e-05,
+      "probabilities": {
+        "MOVE: crunch": 0.05841632912545042,
+        "MOVE: darkpulse": 0.07500805134667472,
+        "MOVE: dracometeor": 0.2310410635625363,
+        "MOVE: nastyplot": 0.4316415330015496,
+        "SWITCH: hippowdon": 0.20389302296378892
+      },
+      "attempts": 1,
+      "prompt_tokens": 2173,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "microsoft/microsoft-decision-1-20261009",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "Azure",
+          "served_model": "microsoft/microsoft-decision-1-20261009",
+          "problem": null,
+          "prompt_tokens": 2173,
+          "cost_usd": 9.1266e-05
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "closecombat",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Plan: Mega Lucario Close Combat vs Hydreigon — Fighting STAB x2 and SE vs Dark, best damage available. Hydreigon likely Draco Meteor/Dark Pulse and may outspeed; Lucario should survive one hit. If Hydreigon survives, switch to Mega Gengar for Shadow Ball. Charizard non-Mega vs Ground types. Stealth Rock on my side, sandstorm active.",
+      "note": "",
+      "tokens": 3571,
+      "latency_ms": 88874,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2545,
+      "completion_tokens": 1026,
+      "finish_reason": "stop",
+      "served_model": "muse-glimmer-1.5-30b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "muse-glimmer-1.5-30b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2545,
+          "completion_tokens": 1026,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "role": "p2",
+      "action": {
+        "kind": "switch",
+        "target": "Hippowdon",
+        "tera": false,
+        "mega": false
+      },
+      "source": "forced",
+      "thought": "",
+      "note": "Only one legal action: played without asking.",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 5,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "earthquake",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "56% MOVE: earthquake, 27% MOVE: roar, 16% MOVE: stealthrock",
+      "note": "",
+      "tokens": 2169,
+      "latency_ms": 620,
+      "cost_usd": 9.1098e-05,
+      "probabilities": {
+        "MOVE: earthquake": 0.5610447259364489,
+        "MOVE: roar": 0.26501876312412775,
+        "MOVE: sandstorm": 0.013194505705519943,
+        "MOVE: stealthrock": 0.16074200523390333
+      },
+      "attempts": 1,
+      "prompt_tokens": 2169,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "microsoft/microsoft-decision-1-20261009",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "Azure",
+          "served_model": "microsoft/microsoft-decision-1-20261009",
+          "problem": null,
+          "prompt_tokens": 2169,
+          "cost_usd": 9.1098e-05
+        }
+      ]
+    },
+    {
+      "turn": 5,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "closecombat",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Mega Lucario vs Hippowdon (93%, Leftovers, sandstorm). Close Combat with Adaptability (2x STAB, 120 BP) hits far harder than Ice Punch despite not being SE. Take the -Def/-SpD hit, likely leave Hippowdon low for Ice Punch/Extreme Speed next turn. Charizard Earthquake SE is backup; Gengar saved. Stealth Rock on my side.",
+      "note": "",
+      "tokens": 3267,
+      "latency_ms": 58370,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2675,
+      "completion_tokens": 592,
+      "finish_reason": "stop",
+      "served_model": "muse-glimmer-1.5-30b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "muse-glimmer-1.5-30b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2675,
+          "completion_tokens": 592,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 5,
+      "role": "p1",
+      "action": {
+        "kind": "switch",
+        "target": "Charizard",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Lucario fainted to Hippowdon Earthquake. Only Hippowdon remains at 45% with Leftovers. Charizard is immune to Earthquake and can tank safely; Gengar would likely die to Earthquake. Switch Charizard, Earthquake to weaken Hippowdon, then finish next turn.",
+      "note": "",
+      "tokens": 3435,
+      "latency_ms": 77197,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2573,
+      "completion_tokens": 862,
+      "finish_reason": "stop",
+      "served_model": "muse-glimmer-1.5-30b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "muse-glimmer-1.5-30b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2573,
+          "completion_tokens": 862,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 6,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "stealthrock",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "43% MOVE: stealthrock, 38% MOVE: roar, 10% MOVE: sandstorm",
+      "note": "",
+      "tokens": 2323,
+      "latency_ms": 1103,
+      "cost_usd": 9.7566e-05,
+      "probabilities": {
+        "MOVE: earthquake": 0.08551938395273263,
+        "MOVE: roar": 0.3832712426735111,
+        "MOVE: sandstorm": 0.09690615763326697,
+        "MOVE: stealthrock": 0.4343032157404893
+      },
+      "attempts": 1,
+      "prompt_tokens": 2323,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "microsoft/microsoft-decision-1-20261009",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "Azure",
+          "served_model": "microsoft/microsoft-decision-1-20261009",
+          "problem": null,
+          "prompt_tokens": 2323,
+          "cost_usd": 9.7566e-05
+        }
+      ]
+    },
+    {
+      "turn": 6,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "flareblitz",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Only Hippowdon remains at 45% with Leftovers. Charizard is faster and Flying-immune to Earthquake. Flareblitz is STAB Fire, ~75+ damage, should one-shot Hippowdon despite recoil. Mega not available this turn.",
+      "note": "",
+      "tokens": 3437,
+      "latency_ms": 60095,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2766,
+      "completion_tokens": 671,
+      "finish_reason": "stop",
+      "served_model": "muse-glimmer-1.5-30b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "muse-glimmer-1.5-30b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2766,
+          "completion_tokens": 671,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 7,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "roar",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "45% MOVE: roar, 35% MOVE: stealthrock, 10% MOVE: earthquake",
+      "note": "",
+      "tokens": 2426,
+      "latency_ms": 387,
+      "cost_usd": 0.000101892,
+      "probabilities": {
+        "MOVE: earthquake": 0.10028046412328125,
+        "MOVE: roar": 0.44942586002973794,
+        "MOVE: sandstorm": 0.10028046412328125,
+        "MOVE: stealthrock": 0.35001321172369954
+      },
+      "attempts": 1,
+      "prompt_tokens": 2426,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "microsoft/microsoft-decision-1-20261009",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "Azure",
+          "served_model": "microsoft/microsoft-decision-1-20261009",
+          "problem": null,
+          "prompt_tokens": 2426,
+          "cost_usd": 0.000101892
+        }
+      ]
+    },
+    {
+      "turn": 7,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "flareblitz",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Only Hippowdon remains at 22% HP. Charizard at 48/155 has Blaze active (under 1/3 HP), so Flare Blitz is STAB Fire boosted 1.5x and should KO. Recoil may KO Charizard too, but that still wins the battle. Mega unavailable.",
+      "note": "",
+      "tokens": 3002,
+      "latency_ms": 20997,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2827,
+      "completion_tokens": 175,
+      "finish_reason": "stop",
+      "served_model": "muse-glimmer-1.5-30b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "muse-glimmer-1.5-30b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2827,
+          "completion_tokens": 175,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    }
+  ]
+}

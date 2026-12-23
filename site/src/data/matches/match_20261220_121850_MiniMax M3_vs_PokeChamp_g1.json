@@ -1,0 +1,1135 @@
+{
+  "id": "match_20261220_121850_MiniMax M3_vs_PokeChamp_g1",
+  "game": "pokemon",
+  "format": "gen9championsrotomarenabssregmb",
+  "version": "c8",
+  "date": "20261220",
+  "status": "rated",
+  "rules_hash": "9ae2340794b9224002a5a0eda1de0fb97585f8ee316880d76ddacced95e3feb3",
+  "tags": [],
+  "match_kind": "mirror",
+  "players": [
+    {
+      "config_id": "minimax_m3",
+      "display_name": "MiniMax M3",
+      "agent_type": "direct_llm",
+      "provider": "openrouter",
+      "model": "minimax/minimax-m3",
+      "quantization": null,
+      "username": "MiniMax M3",
+      "role": "p1",
+      "team": "MiniMax M3's team",
+      "draft_owner": "minimax_m3",
+      "draft_index": 5,
+      "team_hash": "15fa6c9ff5b404d6fbc430ff10b2c601f7f05fbe5f1f21e12d298d1d1ddf4e0d",
+      "thinking_sent": {
+        "reasoning": {
+          "max_tokens": 4096
+        }
+      },
+      "temperature_sent": 0.2,
+      "model_key": "minimax/minimax-m3",
+      "autopilot_rate": 0.077,
+      "replay_name": "MiniMax M3"
+    },
+    {
+      "config_id": "pokechamp",
+      "display_name": "PokéChamp",
+      "agent_type": "pokechamp",
+      "provider": null,
+      "model": null,
+      "quantization": null,
+      "username": "PokeChamp",
+      "role": "p2",
+      "team": "MiniMax M3's team",
+      "draft_owner": "minimax_m3",
+      "draft_index": 5,
+      "team_hash": "15fa6c9ff5b404d6fbc430ff10b2c601f7f05fbe5f1f21e12d298d1d1ddf4e0d",
+      "model_key": null,
+      "autopilot_rate": 0.0,
+      "replay_name": "PokéChamp"
+    }
+  ],
+  "winner_role": "p1",
+  "turns": 11,
+  "duration_seconds": 451.43,
+  "void_reason": null,
+  "seed": "sodium,fa8481dee8550ca2cef73c7f5ab61caa",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,fa8481dee8550ca2cef73c7f5ab61caa\"}",
+    ">player p1 {\"name\":\"MiniMax M3\",\"team\":\"Kangaskhan||Kangaskhanite|Scrappy|FakeOut,DoubleEdge,Earthquake,SuckerPunch|Jolly|2,32,,,,32|F|||50|]Garchomp||ChoiceScarf|RoughSkin|Earthquake,DragonClaw,StoneEdge,IronHead|Jolly|2,32,,,,32||||50|]Rotom|RotomWash|Leftovers|Levitate|HydroPump,VoltSwitch,WillOWisp,PainSplit|Modest|32,,2,32,,|N|||50|]Skarmory||ShedShell|Sturdy|Spikes,Roost,BraveBird,Whirlwind|Impish|32,,32,,2,||||50|]Tyranitar||SmoothRock|SandStream|StealthRock,Crunch,StoneEdge,IcePunch|Adamant|32,32,,,2,||||50|]Scizor||Scizorite|Technician|BulletPunch,Uturn,KnockOff,BugBite|Adamant|32,32,2,,,||||50|\"}",
+    ">player p2 {\"name\":\"PokeChamp\",\"team\":\"Kangaskhan||Kangaskhanite|Scrappy|FakeOut,DoubleEdge,Earthquake,SuckerPunch|Jolly|2,32,,,,32|F|||50|]Garchomp||ChoiceScarf|RoughSkin|Earthquake,DragonClaw,StoneEdge,IronHead|Jolly|2,32,,,,32||||50|]Rotom|RotomWash|Leftovers|Levitate|HydroPump,VoltSwitch,WillOWisp,PainSplit|Modest|32,,2,32,,|N|||50|]Skarmory||ShedShell|Sturdy|Spikes,Roost,BraveBird,Whirlwind|Impish|32,,32,,2,||||50|]Tyranitar||SmoothRock|SandStream|StealthRock,Crunch,StoneEdge,IcePunch|Adamant|32,32,,,2,||||50|]Scizor||Scizorite|Technician|BulletPunch,Uturn,KnockOff,BugBite|Adamant|32,32,2,,,||||50|\"}",
+    ">p1 team 2, 1, 3",
+    ">p2 team 3, 5, 6",
+    ">p1 move earthquake",
+    ">p2 move hydropump",
+    ">p1 switch 2",
+    ">p2 move hydropump",
+    ">p1 move earthquake mega",
+    ">p2 move hydropump",
+    ">p1 move doubleedge",
+    ">p2 move hydropump",
+    ">p1 switch 3",
+    ">p1 move voltswitch",
+    ">p2 move voltswitch",
+    ">p1 switch 2",
+    ">p2 switch 2",
+    ">p1 move earthquake",
+    ">p2 move icepunch",
+    ">p1 switch 2",
+    ">p1 move hydropump",
+    ">p2 move crunch",
+    ">p2 switch 3",
+    ">p1 move willowisp",
+    ">p2 move uturn mega",
+    ">p1 move hydropump",
+    ">p2 move uturn",
+    ">p1 move hydropump",
+    ">p2 move uturn",
+    ">p1 move hydropump",
+    ">p2 move bulletpunch"
+  ],
+  "log": [
+    "|init|battle",
+    "|gametype|singles",
+    "|player|p1|MiniMax M3||",
+    "|player|p2|PokéChamp||",
+    "|gen|9",
+    "|tier|[Gen 9 Champions] RotomArena BSS Reg M-B",
+    "|rule|Species Clause: Limit one of each Pokémon",
+    "|rule|Item Clause: Limit 1 of each item",
+    "|clearpoke",
+    "|poke|p1|Kangaskhan, L50, F|",
+    "|poke|p1|Garchomp, L50, M|",
+    "|poke|p1|Rotom-Wash, L50|",
+    "|poke|p1|Skarmory, L50, F|",
+    "|poke|p1|Tyranitar, L50, F|",
+    "|poke|p1|Scizor, L50, F|",
+    "|poke|p2|Kangaskhan, L50, F|",
+    "|poke|p2|Garchomp, L50, F|",
+    "|poke|p2|Rotom-Wash, L50|",
+    "|poke|p2|Skarmory, L50, F|",
+    "|poke|p2|Tyranitar, L50, F|",
+    "|poke|p2|Scizor, L50, M|",
+    "|teampreview|3",
+    "|",
+    "|teamsize|p1|3",
+    "|teamsize|p2|3",
+    "|start",
+    "|switch|p1a: Garchomp|Garchomp, L50, M|185/185",
+    "|switch|p2a: Rotom|Rotom-Wash, L50|100/100",
+    "|turn|1",
+    "|",
+    "|move|p1a: Garchomp|Earthquake|p2a: Rotom",
+    "|-immune|p2a: Rotom|[from] ability: Levitate",
+    "|move|p2a: Rotom|Hydro Pump|p1a: Garchomp",
+    "|-damage|p1a: Garchomp|79/185",
+    "|",
+    "|upkeep",
+    "|turn|2",
+    "|",
+    "|switch|p1a: Kangaskhan|Kangaskhan, L50, F|182/182",
+    "|move|p2a: Rotom|Hydro Pump|p1a: Kangaskhan",
+    "|-damage|p1a: Kangaskhan|64/182",
+    "|",
+    "|upkeep",
+    "|turn|3",
+    "|",
+    "|detailschange|p1a: Kangaskhan|Kangaskhan-Mega, L50, F",
+    "|-mega|p1a: Kangaskhan|Kangaskhan|Kangaskhanite",
+    "|move|p1a: Kangaskhan|Earthquake|p2a: Rotom",
+    "|-immune|p2a: Rotom|[from] ability: Levitate",
+    "|move|p2a: Rotom|Hydro Pump|p1a: Kangaskhan|[miss]",
+    "|-miss|p2a: Rotom|p1a: Kangaskhan",
+    "|",
+    "|upkeep",
+    "|turn|4",
+    "|",
+    "|move|p1a: Kangaskhan|Double-Edge|p2a: Rotom",
+    "|-damage|p2a: Rotom|38/100",
+    "|-damage|p2a: Rotom|22/100",
+    "|-hitcount|p2a: Rotom|2",
+    "|-damage|p1a: Kangaskhan|24/182|[from] Recoil",
+    "|move|p2a: Rotom|Hydro Pump|p1a: Kangaskhan",
+    "|-damage|p1a: Kangaskhan|0 fnt",
+    "|faint|p1a: Kangaskhan",
+    "|",
+    "|-heal|p2a: Rotom|28/100|[from] item: Leftovers",
+    "|upkeep",
+    "|",
+    "|switch|p1a: Rotom|Rotom-Wash, L50|157/157",
+    "|turn|5",
+    "|",
+    "|move|p1a: Rotom|Volt Switch|p2a: Rotom",
+    "|-damage|p2a: Rotom|0 fnt",
+    "|faint|p2a: Rotom",
+    "|",
+    "|switch|p1a: Garchomp|Garchomp, L50, M|79/185|[from] Volt Switch",
+    "|",
+    "|upkeep",
+    "|",
+    "|switch|p2a: Tyranitar|Tyranitar, L50, F|100/100",
+    "|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar",
+    "|turn|6",
+    "|",
+    "|move|p1a: Garchomp|Earthquake|p2a: Tyranitar",
+    "|-supereffective|p2a: Tyranitar|1",
+    "|-damage|p2a: Tyranitar|14/100",
+    "|move|p2a: Tyranitar|Ice Punch|p1a: Garchomp",
+    "|-supereffective|p1a: Garchomp|2",
+    "|-damage|p1a: Garchomp|0 fnt",
+    "|-damage|p2a: Tyranitar|2/100|[from] ability: Rough Skin|[of] p1a: Garchomp",
+    "|faint|p1a: Garchomp",
+    "|",
+    "|-weather|Sandstorm|[upkeep]",
+    "|upkeep",
+    "|",
+    "|switch|p1a: Rotom|Rotom-Wash, L50|157/157",
+    "|turn|7",
+    "|",
+    "|move|p1a: Rotom|Hydro Pump|p2a: Tyranitar",
+    "|-supereffective|p2a: Tyranitar|1",
+    "|-damage|p2a: Tyranitar|0 fnt",
+    "|faint|p2a: Tyranitar",
+    "|",
+    "|-weather|Sandstorm|[upkeep]",
+    "|-damage|p1a: Rotom|148/157|[from] Sandstorm",
+    "|-heal|p1a: Rotom|157/157|[from] item: Leftovers",
+    "|upkeep",
+    "|",
+    "|switch|p2a: Scizor|Scizor, L50, M|100/100",
+    "|turn|8",
+    "|",
+    "|detailschange|p2a: Scizor|Scizor-Mega, L50, M",
+    "|-mega|p2a: Scizor|Scizor|Scizorite",
+    "|move|p1a: Rotom|Will-O-Wisp|p2a: Scizor",
+    "|-status|p2a: Scizor|brn",
+    "|move|p2a: Scizor|U-turn|p1a: Rotom",
+    "|-damage|p1a: Rotom|118/157",
+    "|",
+    "|-weather|Sandstorm|[upkeep]",
+    "|-damage|p1a: Rotom|109/157|[from] Sandstorm",
+    "|-heal|p1a: Rotom|118/157|[from] item: Leftovers",
+    "|-damage|p2a: Scizor|93/100 brn|[from] brn",
+    "|upkeep",
+    "|turn|9",
+    "|",
+    "|move|p1a: Rotom|Hydro Pump|p2a: Scizor|[miss]",
+    "|-miss|p1a: Rotom|p2a: Scizor",
+    "|move|p2a: Scizor|U-turn|p1a: Rotom",
+    "|-damage|p1a: Rotom|81/157",
+    "|",
+    "|-weather|Sandstorm|[upkeep]",
+    "|-damage|p1a: Rotom|72/157|[from] Sandstorm",
+    "|-heal|p1a: Rotom|81/157|[from] item: Leftovers",
+    "|-damage|p2a: Scizor|87/100 brn|[from] brn",
+    "|upkeep",
+    "|turn|10",
+    "|",
+    "|move|p1a: Rotom|Hydro Pump|p2a: Scizor",
+    "|-damage|p2a: Scizor|34/100 brn",
+    "|move|p2a: Scizor|U-turn|p1a: Rotom",
+    "|-damage|p1a: Rotom|46/157",
+    "|",
+    "|-weather|Sandstorm|[upkeep]",
+    "|-damage|p1a: Rotom|37/157|[from] Sandstorm",
+    "|-heal|p1a: Rotom|46/157|[from] item: Leftovers",
+    "|-damage|p2a: Scizor|28/100 brn|[from] brn",
+    "|upkeep",
+    "|turn|11",
+    "|",
+    "|move|p2a: Scizor|Bullet Punch|p1a: Rotom",
+    "|-resisted|p1a: Rotom|2",
+    "|-damage|p1a: Rotom|38/157",
+    "|move|p1a: Rotom|Hydro Pump|p2a: Scizor",
+    "|-damage|p2a: Scizor|0 fnt",
+    "|faint|p2a: Scizor",
+    "|",
+    "|win|MiniMax M3"
+  ],
+  "reasoning_traces": 13,
+  "decisions": [
+    {
+      "turn": 0,
+      "role": "p2",
+      "action": {
+        "kind": "bring",
+        "target": "rotomwash,tyranitar,scizor",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "",
+      "note": "",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 0,
+      "role": "p1",
+      "action": {
+        "kind": "bring",
+        "target": "garchomp,kangaskhan,rotomwash",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Team: Garchomp (scarf, fast revenge killer), Kangaskhan (mega, strong physical attacker with Fake Out priority), Rotom-Wash (special attacker, pivot with Volt Switch, threatens Skarmory with Hydro Pump). Garchomp leads to outspeed and threaten EQ on Kangaskhan/Tyranitar. Kangaskhan covers Scizor/Garchomp with Fake Out + Sucker Punch. Rotom-Wash handles Skarmory and provides special coverage.",
+      "note": "",
+      "tokens": 7203,
+      "latency_ms": 15760,
+      "cost_usd": 0.00681108,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2002,
+      "completion_tokens": 5201,
+      "reasoning_tokens": 5074,
+      "finish_reason": "stop",
+      "upstream": "PrimaLabs",
+      "served_model": "minimax/minimax-m3",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "PrimaLabs",
+          "served_model": "minimax/minimax-m3",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2002,
+          "completion_tokens": 5201,
+          "reasoning_tokens": 5074,
+          "cost_usd": 0.00681108
+        }
+      ]
+    },
+    {
+      "turn": 1,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "hydropump",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "",
+      "note": "",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 1,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "earthquake",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Garchomp with Scarf outspeeds Rotom-Wash. Game says EQ is super effective on Rotom-Wash (2x due to Electric weakness). If Levitate blocks it, I learn that for next time. Going for max damage to potentially OHKO their Rotom-Wash pivot. Locked into Scarf so need to commit.",
+      "note": "",
+      "tokens": 5248,
+      "latency_ms": 8481,
+      "cost_usd": 0.00375552,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2688,
+      "completion_tokens": 2560,
+      "reasoning_tokens": 2469,
+      "finish_reason": "stop",
+      "upstream": "PrimaLabs",
+      "served_model": "minimax/minimax-m3",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "PrimaLabs",
+          "served_model": "minimax/minimax-m3",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2688,
+          "completion_tokens": 2560,
+          "reasoning_tokens": 2469,
+          "cost_usd": 0.00375552
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "hydropump",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "",
+      "note": "",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 2,
+      "role": "p1",
+      "action": {
+        "kind": "switch",
+        "target": "Kangaskhan",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Garchomp locked into EQ (immune to Rotom-Wash due to Levitate). At 42.7% HP, taking another Hydro Pump risks KO. Need to switch. Kangaskhan is best switch-in: threatens Rotom-Wash with Fake Out/Sucker Punch priority, can Mega Evolve next turn for huge power, and has good matchups vs likely opponent team (Skarmory/Tyranitar weak to EQ, Scizor/Kangaskhan/Garchomp manageable). Preserves Garchomp for later revenge killing.",
+      "note": "",
+      "tokens": 5630,
+      "latency_ms": 9980,
+      "cost_usd": 0.00387432,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2724,
+      "completion_tokens": 2906,
+      "reasoning_tokens": 2774,
+      "finish_reason": "stop",
+      "upstream": "PrimaLabs",
+      "served_model": "minimax/minimax-m3",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "PrimaLabs",
+          "served_model": "minimax/minimax-m3",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2724,
+          "completion_tokens": 2906,
+          "reasoning_tokens": 2774,
+          "cost_usd": 0.00387432
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "hydropump",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "",
+      "note": "",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 3,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "earthquake",
+        "tera": false,
+        "mega": true
+      },
+      "source": "model",
+      "thought": "Kangaskhan at 35% HP, another Hydro Pump likely KOs me. Need to remove Rotom-Wash now. Mega Evolve for Parental Bond, then Earthquake: 100 BP Ground, 2x SE on Electric, hits twice with Parental Bond = massive damage, should OHKO. Removes their special pivot and special attacker. Whatever comes in next, I can pivot to Garchomp or Rotom-Wash. Fake Out is weaker and lets Rotom-Wash survive to threaten me next turn.",
+      "note": "",
+      "tokens": 5330,
+      "latency_ms": 8074,
+      "cost_usd": 0.0031335,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3113,
+      "completion_tokens": 2217,
+      "reasoning_tokens": 2089,
+      "finish_reason": "stop",
+      "upstream": "PrimaLabs",
+      "served_model": "minimax/minimax-m3",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "PrimaLabs",
+          "served_model": "minimax/minimax-m3",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 3113,
+          "completion_tokens": 2217,
+          "reasoning_tokens": 2089,
+          "cost_usd": 0.0031335
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "hydropump",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "",
+      "note": "",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 4,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "doubleedge",
+        "tera": false,
+        "mega": false
+      },
+      "source": "length",
+      "thought": "",
+      "note": "[CUT OFF] answer cut off at the 8192-token budget (missing <decision>...</decision> block). Default move played.\nRaw answer:\n",
+      "tokens": 22432,
+      "latency_ms": 175355,
+      "cost_usd": 0.02073792,
+      "probabilities": null,
+      "attempts": 2,
+      "prompt_tokens": 6048,
+      "completion_tokens": 16384,
+      "reasoning_tokens": 16382,
+      "finish_reason": "length",
+      "upstream": "PrimaLabs",
+      "served_model": "minimax/minimax-m3",
+      "attempt_records": [
+        {
+          "finish_reason": "length",
+          "upstream": "PrimaLabs",
+          "served_model": "minimax/minimax-m3",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": "answer cut off at the 8192-token budget (missing <decision>...</decision> block)",
+          "prompt_tokens": 2987,
+          "completion_tokens": 8192,
+          "reasoning_tokens": 8191,
+          "cost_usd": 0.01069578
+        },
+        {
+          "finish_reason": "length",
+          "upstream": "PrimaLabs",
+          "served_model": "minimax/minimax-m3",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": "answer cut off at the 8192-token budget (missing <decision>...</decision> block)",
+          "prompt_tokens": 3061,
+          "completion_tokens": 8192,
+          "reasoning_tokens": 8191,
+          "cost_usd": 0.01004214
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "role": "p1",
+      "action": {
+        "kind": "switch",
+        "target": "Rotom",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Kangaskhan-Mega fainted from recoil. Opposing Rotom-Wash at 28% HP. Garchomp at 42.7% HP would be OHKO'd by Hydro Pump (135 dmg vs 79 HP). Rotom-Wash at 100% HP can survive Hydro Pump (~112 dmg on 157 HP) and KO back with Hydro Pump. Rotom-Wash also has good matchups vs likely opponent switches (Tyranitar/Scizor weak to Volt Switch, immune to EQ). Safer pivot.",
+      "note": "",
+      "tokens": 5352,
+      "latency_ms": 36934,
+      "cost_usd": 0.00311406,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2925,
+      "completion_tokens": 2427,
+      "reasoning_tokens": 2296,
+      "finish_reason": "stop",
+      "upstream": "PrimaLabs",
+      "served_model": "minimax/minimax-m3",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "PrimaLabs",
+          "served_model": "minimax/minimax-m3",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2925,
+          "completion_tokens": 2427,
+          "reasoning_tokens": 2296,
+          "cost_usd": 0.00311406
+        }
+      ]
+    },
+    {
+      "turn": 5,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "voltswitch",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "",
+      "note": "",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 5,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "voltswitch",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Opposing Rotom-Wash at 28% HP threatens my weakened Garchomp. Hydro Pump NVE + 80% acc is bad. Pain Split heals them. Will-O-Wisp doesn't remove. Direct switch to Garchomp takes Hydro Pump on switch-in. Volt Switch is best: chunks them, then pivot to Garchomp who revenge kills next turn.",
+      "note": "",
+      "tokens": 14803,
+      "latency_ms": 79776,
+      "cost_usd": 0.0106776,
+      "probabilities": null,
+      "attempts": 2,
+      "prompt_tokens": 6508,
+      "completion_tokens": 8295,
+      "reasoning_tokens": 8056,
+      "finish_reason": "stop",
+      "upstream": "PrimaLabs",
+      "served_model": "minimax/minimax-m3",
+      "attempt_records": [
+        {
+          "finish_reason": "length",
+          "upstream": "PrimaLabs",
+          "served_model": "minimax/minimax-m3",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": "answer cut off at the 8192-token budget (missing <decision>...</decision> block)",
+          "prompt_tokens": 3148,
+          "completion_tokens": 8192,
+          "reasoning_tokens": 8049,
+          "cost_usd": 0.01028328
+        },
+        {
+          "finish_reason": "stop",
+          "upstream": "PrimaLabs",
+          "served_model": "minimax/minimax-m3",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 3360,
+          "completion_tokens": 103,
+          "reasoning_tokens": 7,
+          "cost_usd": 0.00039432
+        }
+      ]
+    },
+    {
+      "turn": 5,
+      "role": "p1",
+      "action": {
+        "kind": "switch",
+        "target": "Garchomp",
+        "tera": false,
+        "mega": false
+      },
+      "source": "forced",
+      "thought": "",
+      "note": "Only one legal action: played without asking.",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 5,
+      "role": "p2",
+      "action": {
+        "kind": "switch",
+        "target": "Tyranitar",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "",
+      "note": "",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 6,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "icepunch",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "",
+      "note": "",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 6,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "earthquake",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Garchomp outspeeds Tyranitar with Scarf. Earthquake is 4x SE (Ground on Rock/Dark). Should OHKO or near-OHKO. Removes their sand setter and wallbreaker. If Tyranitar survives, it threatens back with Crunch/Stone Edge, but 4x SE EQ is too strong. Scizor is the last unrevealed mon, and Garchomp handles it with Stone Edge.",
+      "note": "",
+      "tokens": 15060,
+      "latency_ms": 24884,
+      "cost_usd": 0.010903079999999999,
+      "probabilities": null,
+      "attempts": 2,
+      "prompt_tokens": 6566,
+      "completion_tokens": 8494,
+      "reasoning_tokens": 8385,
+      "finish_reason": "stop",
+      "upstream": "PrimaLabs",
+      "served_model": "minimax/minimax-m3",
+      "attempt_records": [
+        {
+          "finish_reason": "length",
+          "upstream": "PrimaLabs",
+          "served_model": "minimax/minimax-m3",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": "answer cut off at the 8192-token budget (missing <decision>...</decision> block)",
+          "prompt_tokens": 3246,
+          "completion_tokens": 8192,
+          "reasoning_tokens": 8191,
+          "cost_usd": 0.01031268
+        },
+        {
+          "finish_reason": "stop",
+          "upstream": "PrimaLabs",
+          "served_model": "minimax/minimax-m3",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 3320,
+          "completion_tokens": 302,
+          "reasoning_tokens": 194,
+          "cost_usd": 0.0005904
+        }
+      ]
+    },
+    {
+      "turn": 6,
+      "role": "p1",
+      "action": {
+        "kind": "switch",
+        "target": "Rotom",
+        "tera": false,
+        "mega": false
+      },
+      "source": "forced",
+      "thought": "",
+      "note": "Only one legal action: played without asking.",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 7,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "crunch",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "",
+      "note": "",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 7,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "hydropump",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Tyranitar at 2% HP, any hit KOs. Hydro Pump is SE and OHKOs. Pain Split would heal Tyranitar to ~80 HP (bad). Volt Switch forces a switch I can't make (no mons left). Will-o-Wisp wasted on 2% HP. After KO, I face opponent's last mon (likely Scizor or Skarmory) at full HP with Rotom-Wash.",
+      "note": "",
+      "tokens": 5135,
+      "latency_ms": 6692,
+      "cost_usd": 0.00267696,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3292,
+      "completion_tokens": 1843,
+      "reasoning_tokens": 1732,
+      "finish_reason": "stop",
+      "upstream": "PrimaLabs",
+      "served_model": "minimax/minimax-m3",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "PrimaLabs",
+          "served_model": "minimax/minimax-m3",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 3292,
+          "completion_tokens": 1843,
+          "reasoning_tokens": 1732,
+          "cost_usd": 0.00267696
+        }
+      ]
+    },
+    {
+      "turn": 7,
+      "role": "p2",
+      "action": {
+        "kind": "switch",
+        "target": "Scizor",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "",
+      "note": "",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 8,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "uturn",
+        "tera": false,
+        "mega": true
+      },
+      "source": "model",
+      "thought": "",
+      "note": "",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 8,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "willowisp",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Scizor is opponent's last mon at 100% HP. All its moves are physical (Bullet Punch, U-turn, Knock Off, Bug Bite), so Will-O-Wisp halves its damage output. Burn first, then chip with Hydro Pump/Volt Switch. Sandstorm chips Scizor but not Rotom (Levitate + Leftovers heal). Rotom outspeeds Scizor 106 vs 85.",
+      "note": "",
+      "tokens": 7284,
+      "latency_ms": 12672,
+      "cost_usd": 0.00512436,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3438,
+      "completion_tokens": 3846,
+      "reasoning_tokens": 3740,
+      "finish_reason": "stop",
+      "upstream": "PrimaLabs",
+      "served_model": "minimax/minimax-m3",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "PrimaLabs",
+          "served_model": "minimax/minimax-m3",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 3438,
+          "completion_tokens": 3846,
+          "reasoning_tokens": 3740,
+          "cost_usd": 0.00512436
+        }
+      ]
+    },
+    {
+      "turn": 9,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "uturn",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "",
+      "note": "",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 9,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "hydropump",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Rotom-Wash is my last mon vs burned Mega Scizor. I outspeed 106>85. Hydro Pump is resisted (1/2x on Bug/Steel) but still my best damage option (~47% per hit). 2 Hydro Pumps should KO. Scizor is burned (halves its physical damage) and takes sandstorm chip. Volt Switch forces a switch I can't make. Will-O-Wisp already burned it. Pain Split heals Scizor relatively. Just Hydro Pump and win the damage race.",
+      "note": "",
+      "tokens": 6225,
+      "latency_ms": 8082,
+      "cost_usd": 0.00373554,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3535,
+      "completion_tokens": 2690,
+      "reasoning_tokens": 2563,
+      "finish_reason": "stop",
+      "upstream": "PrimaLabs",
+      "served_model": "minimax/minimax-m3",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "PrimaLabs",
+          "served_model": "minimax/minimax-m3",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 3535,
+          "completion_tokens": 2690,
+          "reasoning_tokens": 2563,
+          "cost_usd": 0.00373554
+        }
+      ]
+    },
+    {
+      "turn": 10,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "uturn",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "",
+      "note": "",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 10,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "hydropump",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Rotom-Wash vs burned Mega Scizor. I outspeed 106>85. Hydro Pump is resisted (1/2x) but still best damage. Scizor at 87%, needs 2 Hydro Pumps to KO. Volt Switch is 1/4x resisted and forces a switch I can't make. Will-O-Wisp wasted (already burned). Pain Split heals Scizor relatively. Just Hydro Pump and win the damage race.",
+      "note": "",
+      "tokens": 4322,
+      "latency_ms": 2592,
+      "cost_usd": 0.00131412,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3654,
+      "completion_tokens": 668,
+      "reasoning_tokens": 557,
+      "finish_reason": "stop",
+      "upstream": "PrimaLabs",
+      "served_model": "minimax/minimax-m3",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "PrimaLabs",
+          "served_model": "minimax/minimax-m3",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 3654,
+          "completion_tokens": 668,
+          "reasoning_tokens": 557,
+          "cost_usd": 0.00131412
+        }
+      ]
+    },
+    {
+      "turn": 11,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "bulletpunch",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "",
+      "note": "",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 11,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "hydropump",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Rotom-Wash at 46 HP vs burned Mega Scizor at 28%. I outspeed 106>85. Hydro Pump is resisted (1/2x) but last turn did 53% damage, so another should KO from 28%. Even if I miss, Scizor's U-turn/Bullet Punch won't OHKO me at ~46 HP, and I win the damage race with sandstorm+burn chipping it. Volt Switch forces a switch I can't make (both mons fainted). Will-O-Wisp wasted (already burned). Pain Split heals Scizor. Just Hydro Pump to finish.",
+      "note": "",
+      "tokens": 17276,
+      "latency_ms": 24578,
+      "cost_usd": 0.01238412,
+      "probabilities": null,
+      "attempts": 2,
+      "prompt_tokens": 7602,
+      "completion_tokens": 9674,
+      "reasoning_tokens": 9526,
+      "finish_reason": "stop",
+      "upstream": "PrimaLabs",
+      "served_model": "minimax/minimax-m3",
+      "attempt_records": [
+        {
+          "finish_reason": "length",
+          "upstream": "PrimaLabs",
+          "served_model": "minimax/minimax-m3",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": "answer cut off at the 8192-token budget (missing <decision>...</decision> block)",
+          "prompt_tokens": 3764,
+          "completion_tokens": 8192,
+          "reasoning_tokens": 8191,
+          "cost_usd": 0.0103452
+        },
+        {
+          "finish_reason": "stop",
+          "upstream": "PrimaLabs",
+          "served_model": "minimax/minimax-m3",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 3838,
+          "completion_tokens": 1482,
+          "reasoning_tokens": 1335,
+          "cost_usd": 0.00203892
+        }
+      ]
+    }
+  ]
+}

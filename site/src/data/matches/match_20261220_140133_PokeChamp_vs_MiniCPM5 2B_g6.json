@@ -1,0 +1,926 @@
+{
+  "id": "match_20261220_140133_PokeChamp_vs_MiniCPM5 2B_g6",
+  "game": "pokemon",
+  "format": "gen9championsrotomarenabssregmb",
+  "version": "c8",
+  "date": "20261220",
+  "status": "rated",
+  "rules_hash": "9ae2340794b9224002a5a0eda1de0fb97585f8ee316880d76ddacced95e3feb3",
+  "tags": [],
+  "match_kind": "mirror",
+  "players": [
+    {
+      "config_id": "pokechamp",
+      "display_name": "PokéChamp",
+      "agent_type": "pokechamp",
+      "provider": null,
+      "model": null,
+      "quantization": null,
+      "username": "PokeChamp",
+      "role": "p1",
+      "team": "MiniCPM5 2B's team",
+      "draft_owner": "minicpm5_2b",
+      "draft_index": 3,
+      "team_hash": "2132b2022294a364bb675479b389614c464df8ae295af4dc6578416d3b0d2835",
+      "model_key": null,
+      "autopilot_rate": 0.0,
+      "replay_name": "PokéChamp"
+    },
+    {
+      "config_id": "minicpm5_2b",
+      "display_name": "MiniCPM5 2B",
+      "agent_type": "direct_llm",
+      "provider": "local",
+      "model": "minicpm5-2b",
+      "quantization": "Q8_0",
+      "username": "MiniCPM5 2B",
+      "role": "p2",
+      "team": "MiniCPM5 2B's team",
+      "draft_owner": "minicpm5_2b",
+      "draft_index": 3,
+      "team_hash": "2132b2022294a364bb675479b389614c464df8ae295af4dc6578416d3b0d2835",
+      "thinking_sent": {
+        "chat_template_kwargs": {
+          "enable_thinking": true,
+          "reasoning_effort": "medium"
+        }
+      },
+      "temperature_sent": 0.2,
+      "model_key": "openbmb/minicpm5-2b",
+      "autopilot_rate": 0.0,
+      "replay_name": "MiniCPM5 2B"
+    }
+  ],
+  "winner_role": "p1",
+  "turns": 10,
+  "duration_seconds": 264.94,
+  "void_reason": null,
+  "seed": "sodium,3fc4d82f836f8717f62ad95a6c89a825",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,3fc4d82f836f8717f62ad95a6c89a825\"}",
+    ">player p1 {\"name\":\"PokeChamp\",\"team\":\"Rotom||Charcoal|Levitate|Protect,Substitute,LightScreen,Thunderbolt|Jolly|32,,32,,,2|N|||50|]Alcremie||LifeOrb|SweetVeil|Charm,HyperBeam,Protect,Substitute|Jolly|,32,2,,32,|F|||50|]Garchomp||Garchompite|SandVeil|AerialAce,Bite,BodySlam,Outrage|Calm|,32,32,,,2||||50|]Polteageist||ChoiceScarf|WeakArmor|ConfuseRay,DarkPulse,Protect,Substitute|Jolly|2,32,32,,,|N|||50|]Krookodile||FocusBand|Intimidate|AerialAce,AquaTail,BodySlam,Outrage|Jolly|,32,32,,,2||||50|]Crabominable||Crabominite|HyperCutter|Amnesia,Avalanche,BodySlam,HyperBeam|Jolly|,32,32,,,2||||50|\"}",
+    ">player p2 {\"name\":\"MiniCPM5 2B\",\"team\":\"Rotom||Charcoal|Levitate|Protect,Substitute,LightScreen,Thunderbolt|Jolly|32,,32,,,2|N|||50|]Alcremie||LifeOrb|SweetVeil|Charm,HyperBeam,Protect,Substitute|Jolly|,32,2,,32,|F|||50|]Garchomp||Garchompite|SandVeil|AerialAce,Bite,BodySlam,Outrage|Calm|,32,32,,,2||||50|]Polteageist||ChoiceScarf|WeakArmor|ConfuseRay,DarkPulse,Protect,Substitute|Jolly|2,32,32,,,|N|||50|]Krookodile||FocusBand|Intimidate|AerialAce,AquaTail,BodySlam,Outrage|Jolly|,32,32,,,2||||50|]Crabominable||Crabominite|HyperCutter|Amnesia,Avalanche,BodySlam,HyperBeam|Jolly|,32,32,,,2||||50|\"}",
+    ">p1 team 3, 6, 5",
+    ">p2 team 3, 6, 1",
+    ">p1 move outrage mega",
+    ">p2 move aerialace mega",
+    ">p1 move outrage",
+    ">p2 switch 3",
+    ">p1 move outrage",
+    ">p2 move protect",
+    ">p1 move outrage",
+    ">p2 move protect",
+    ">p2 switch 2",
+    ">p1 move outrage",
+    ">p2 move avalanche",
+    ">p1 switch 2",
+    ">p1 move hyperbeam",
+    ">p2 move amnesia",
+    ">p1 move bodyslam",
+    ">p2 move amnesia",
+    ">p1 move bodyslam",
+    ">p2 move hyperbeam",
+    ">p2 switch 3",
+    ">p1 switch 3",
+    ">p2 move outrage",
+    ">p1 move aerialace",
+    ">p2 move outrage"
+  ],
+  "log": [
+    "|init|battle",
+    "|gametype|singles",
+    "|player|p1|PokéChamp||",
+    "|player|p2|MiniCPM5 2B||",
+    "|gen|9",
+    "|tier|[Gen 9 Champions] RotomArena BSS Reg M-B",
+    "|rule|Species Clause: Limit one of each Pokémon",
+    "|rule|Item Clause: Limit 1 of each item",
+    "|clearpoke",
+    "|poke|p1|Rotom, L50|",
+    "|poke|p1|Alcremie, L50, F|",
+    "|poke|p1|Garchomp, L50, M|",
+    "|poke|p1|Polteageist, L50|",
+    "|poke|p1|Krookodile, L50, M|",
+    "|poke|p1|Crabominable, L50, M|",
+    "|poke|p2|Rotom, L50|",
+    "|poke|p2|Alcremie, L50, F|",
+    "|poke|p2|Garchomp, L50, F|",
+    "|poke|p2|Polteageist, L50|",
+    "|poke|p2|Krookodile, L50, M|",
+    "|poke|p2|Crabominable, L50, M|",
+    "|teampreview|3",
+    "|",
+    "|teamsize|p1|3",
+    "|teamsize|p2|3",
+    "|start",
+    "|switch|p1a: Garchomp|Garchomp, L50, M|183/183",
+    "|switch|p2a: Garchomp|Garchomp, L50, F|100/100",
+    "|turn|1",
+    "|",
+    "|detailschange|p2a: Garchomp|Garchomp-Mega, L50, F",
+    "|-mega|p2a: Garchomp|Garchomp|Garchompite",
+    "|detailschange|p1a: Garchomp|Garchomp-Mega, L50, M",
+    "|-mega|p1a: Garchomp|Garchomp|Garchompite",
+    "|move|p2a: Garchomp|Aerial Ace|p1a: Garchomp",
+    "|-damage|p1a: Garchomp|154/183",
+    "|move|p1a: Garchomp|Outrage|p2a: Garchomp",
+    "|-supereffective|p2a: Garchomp|1",
+    "|-damage|p2a: Garchomp|4/100",
+    "|",
+    "|upkeep",
+    "|turn|2",
+    "|",
+    "|switch|p2a: Rotom|Rotom, L50|100/100",
+    "|move|p1a: Garchomp|Outrage|p2a: Rotom|[from] lockedmove",
+    "|-damage|p2a: Rotom|31/100",
+    "|",
+    "|upkeep",
+    "|turn|3",
+    "|",
+    "|move|p2a: Rotom|Protect|p2a: Rotom",
+    "|-singleturn|p2a: Rotom|Protect",
+    "|move|p1a: Garchomp|Outrage|p2a: Rotom|[from] lockedmove",
+    "|-activate|p2a: Rotom|move: Protect",
+    "|-start|p1a: Garchomp|confusion|[fatigue]",
+    "|",
+    "|upkeep",
+    "|turn|4",
+    "|",
+    "|move|p2a: Rotom|Protect||[still]",
+    "|-fail|p2a: Rotom",
+    "|-activate|p1a: Garchomp|confusion",
+    "|move|p1a: Garchomp|Outrage|p2a: Rotom",
+    "|-damage|p2a: Rotom|0 fnt",
+    "|faint|p2a: Rotom",
+    "|",
+    "|upkeep",
+    "|",
+    "|switch|p2a: Crabominable|Crabominable, L50, M|100/100",
+    "|turn|5",
+    "|",
+    "|-activate|p1a: Garchomp|confusion",
+    "|move|p1a: Garchomp|Outrage|p2a: Crabominable|[from] lockedmove",
+    "|-damage|p2a: Crabominable|35/100",
+    "|move|p2a: Crabominable|Avalanche|p1a: Garchomp",
+    "|-supereffective|p1a: Garchomp|2",
+    "|-damage|p1a: Garchomp|0 fnt",
+    "|faint|p1a: Garchomp",
+    "|",
+    "|upkeep",
+    "|",
+    "|switch|p1a: Crabominable|Crabominable, L50, M|172/172",
+    "|turn|6",
+    "|",
+    "|move|p1a: Crabominable|Hyper Beam|p2a: Crabominable|[miss]",
+    "|-miss|p1a: Crabominable|p2a: Crabominable",
+    "|move|p2a: Crabominable|Amnesia|p2a: Crabominable",
+    "|-boost|p2a: Crabominable|spd|2",
+    "|",
+    "|upkeep",
+    "|turn|7",
+    "|",
+    "|move|p1a: Crabominable|Body Slam|p2a: Crabominable",
+    "|-damage|p2a: Crabominable|7/100",
+    "|move|p2a: Crabominable|Amnesia|p2a: Crabominable",
+    "|-boost|p2a: Crabominable|spd|2",
+    "|",
+    "|upkeep",
+    "|turn|8",
+    "|",
+    "|move|p2a: Crabominable|Hyper Beam|p1a: Crabominable",
+    "|-damage|p1a: Crabominable|118/172",
+    "|-mustrecharge|p2a: Crabominable",
+    "|move|p1a: Crabominable|Body Slam|p2a: Crabominable",
+    "|-damage|p2a: Crabominable|0 fnt",
+    "|faint|p2a: Crabominable",
+    "|",
+    "|upkeep",
+    "|",
+    "|switch|p2a: Garchomp|Garchomp-Mega, L50, F|4/100",
+    "|turn|9",
+    "|",
+    "|switch|p1a: Krookodile|Krookodile, L50, M|170/170",
+    "|-ability|p1a: Krookodile|Intimidate|boost",
+    "|-unboost|p2a: Garchomp|atk|1",
+    "|move|p2a: Garchomp|Outrage|p1a: Krookodile",
+    "|-damage|p1a: Krookodile|94/170",
+    "|",
+    "|upkeep",
+    "|turn|10",
+    "|",
+    "|move|p1a: Krookodile|Aerial Ace|p2a: Garchomp",
+    "|-damage|p2a: Garchomp|0 fnt",
+    "|faint|p2a: Garchomp",
+    "|",
+    "|win|PokéChamp"
+  ],
+  "reasoning_traces": 11,
+  "decisions": [
+    {
+      "turn": 0,
+      "role": "p1",
+      "action": {
+        "kind": "bring",
+        "target": "garchomp,crabominable,krookodile",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "",
+      "note": "",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 0,
+      "role": "p2",
+      "action": {
+        "kind": "bring",
+        "target": "garchomp,crabominable,rotom",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Plan: Bring our strongest three: Garchomp, Crabominable, and Rotom. The opponent's choice is unknown, but these are our best options. The rest sit out.",
+      "note": "",
+      "tokens": 3280,
+      "latency_ms": 13137,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1879,
+      "completion_tokens": 1401,
+      "finish_reason": "stop",
+      "served_model": "minicpm5-2b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "minicpm5-2b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 1879,
+          "completion_tokens": 1401,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 1,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "outrage",
+        "tera": false,
+        "mega": true
+      },
+      "source": "model",
+      "thought": "",
+      "note": "",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 1,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "aerialace",
+        "tera": false,
+        "mega": true
+      },
+      "source": "model",
+      "thought": "Plan: Mega Evolve garchomp to gain speed advantage over opponent's garchomp (not Mega Evolved). Then use aerialace to attack. Opponent's garchomp is same set, so no immediate threats.",
+      "note": "",
+      "tokens": 4983,
+      "latency_ms": 21443,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2691,
+      "completion_tokens": 2292,
+      "finish_reason": "stop",
+      "served_model": "minicpm5-2b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "minicpm5-2b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2691,
+          "completion_tokens": 2292,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "outrage",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "",
+      "note": "",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 2,
+      "role": "p2",
+      "action": {
+        "kind": "switch",
+        "target": "Rotom",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Plan: Our garchomp is at 9% HP and likely dead, so we must switch to a healthy Pokémon. Rotom is 100% HP and can switch in to use protect/substitute/lightscreen to survive the opponent's garchomp at 84% HP. Bring Rotom back to the field.",
+      "note": "",
+      "tokens": 4587,
+      "latency_ms": 18479,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2664,
+      "completion_tokens": 1923,
+      "finish_reason": "stop",
+      "served_model": "minicpm5-2b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "minicpm5-2b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2664,
+          "completion_tokens": 1923,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "outrage",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "",
+      "note": "",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 3,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "protect",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Plan: Protect Rotom from Garchomp's Outrage. Our Garchomp is dead, so we need to survive. Rotom is at 49% HP, so it's vulnerable. Using protect will prevent Garchomp's moves from affecting Rotom. Then next turn, switch in Crabominable and use protect.",
+      "note": "",
+      "tokens": 5592,
+      "latency_ms": 26648,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2751,
+      "completion_tokens": 2841,
+      "finish_reason": "stop",
+      "served_model": "minicpm5-2b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "minicpm5-2b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2751,
+          "completion_tokens": 2841,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "outrage",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "",
+      "note": "",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 4,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "protect",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Plan: Use Protect to stop Garchomp's Outrage from harming Rotom at 49% HP. Then switch in Crabominable next turn to survive.",
+      "note": "",
+      "tokens": 5095,
+      "latency_ms": 21351,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2820,
+      "completion_tokens": 2275,
+      "finish_reason": "stop",
+      "served_model": "minicpm5-2b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "minicpm5-2b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2820,
+          "completion_tokens": 2275,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "role": "p2",
+      "action": {
+        "kind": "switch",
+        "target": "Crabominable",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Plan: Rotom is dead, so switch in Crabominable to survive opponent's Garchomp at 84% HP. Next turn use Protect.",
+      "note": "",
+      "tokens": 3141,
+      "latency_ms": 4712,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2644,
+      "completion_tokens": 497,
+      "finish_reason": "stop",
+      "served_model": "minicpm5-2b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "minicpm5-2b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2644,
+          "completion_tokens": 497,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 5,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "outrage",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "",
+      "note": "",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 5,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "avalanche",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Turn 5: Opposing Garchomp at 84% HP. Crabominable active. Switching Garchomp is pointless at 4.9% HP. Use Avalanche to deal super effective Ice damage to the opponent's Garchomp.",
+      "note": "",
+      "tokens": 10565,
+      "latency_ms": 45779,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 2,
+      "prompt_tokens": 5757,
+      "completion_tokens": 4808,
+      "finish_reason": "stop",
+      "served_model": "minicpm5-2b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "minicpm5-2b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": "missing <decision>...</decision> block",
+          "prompt_tokens": 2845,
+          "completion_tokens": 4110,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        },
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "minicpm5-2b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2912,
+          "completion_tokens": 698,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 5,
+      "role": "p1",
+      "action": {
+        "kind": "switch",
+        "target": "Crabominable",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "",
+      "note": "",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 6,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "hyperbeam",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "",
+      "note": "",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 6,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "amnesia",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Turn 6: Our garchomp is dead. Crabominable is active at 35.5% HP. Opponent's next Pokémon is unknown but likely a threat. Using avalanche on the opponent's next Pokémon would be super effective Ice on Ice if it's a crabominable, but we don't know. However, we can use amnesia to raise SpDef, then avalanche to damage. But the opponent's next Pokémon could be a strong one. We need to survive. The safest move is to use avalanche to damage the opponent's next Pokémon, assuming it's a crabominable? Actually, we don't know. But we have no other options. We could switch garchomp but it's dead. So we must use a move. I'll use amnesia to raise SpDef, then avalanche next turn. But we need to act now. The legal actions include amnesia, avalanche, bodyslam, hyperbeam, switch. Switch is pointless. Hyperbeam would end our team. So I'll use amnesia to prepare for the next move.",
+      "note": "",
+      "tokens": 7377,
+      "latency_ms": 41779,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3036,
+      "completion_tokens": 4341,
+      "finish_reason": "stop",
+      "served_model": "minicpm5-2b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "minicpm5-2b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 3036,
+          "completion_tokens": 4341,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 7,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "bodyslam",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "",
+      "note": "",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 7,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "amnesia",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Plan: Use amnesia to raise SpDef, then avalanche next turn to damage opponent's next Pokémon. No hazards to worry about. Opponent's next Pokémon is unknown but likely a threat.",
+      "note": "",
+      "tokens": 4127,
+      "latency_ms": 8959,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3196,
+      "completion_tokens": 931,
+      "finish_reason": "stop",
+      "served_model": "minicpm5-2b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "minicpm5-2b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 3196,
+          "completion_tokens": 931,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 8,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "bodyslam",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "",
+      "note": "",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 8,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "hyperbeam",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Plan: Finish off the opponent's Crabominable with hyperbeam. It's our only active threat; if we miss, the opponent's Crabominable may use bodyslam and we'd be at 13 HP. Use hyperbeam to maximize damage chance.",
+      "note": "",
+      "tokens": 5614,
+      "latency_ms": 23216,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3263,
+      "completion_tokens": 2351,
+      "finish_reason": "stop",
+      "served_model": "minicpm5-2b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "minicpm5-2b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 3263,
+          "completion_tokens": 2351,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 8,
+      "role": "p2",
+      "action": {
+        "kind": "switch",
+        "target": "Garchomp",
+        "tera": false,
+        "mega": false
+      },
+      "source": "forced",
+      "thought": "",
+      "note": "Only one legal action: played without asking.",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 9,
+      "role": "p1",
+      "action": {
+        "kind": "switch",
+        "target": "Krookodile",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "",
+      "note": "",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 9,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "outrage",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Plan: Garchomp-Mega is at 9 HP, must survive to kill Crabominable. Use Outrage (highest power) to damage. Crabominable can counter with hyperbeam, but we need to maximize damage chance. If we miss, Crabominable may use hyperbeam to counter, but we still need to kill it. Use Outrage to deal damage.",
+      "note": "",
+      "tokens": 7517,
+      "latency_ms": 39375,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3313,
+      "completion_tokens": 4204,
+      "finish_reason": "stop",
+      "served_model": "minicpm5-2b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "minicpm5-2b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 3313,
+          "completion_tokens": 4204,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 10,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "aerialace",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "",
+      "note": "",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 10,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "outrage",
+        "tera": false,
+        "mega": false
+      },
+      "source": "forced",
+      "thought": "",
+      "note": "Only one legal action: played without asking.",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    }
+  ]
+}

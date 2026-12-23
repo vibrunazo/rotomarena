@@ -1,0 +1,824 @@
+{
+  "id": "match_20261222_072639_Solar Decide_vs_GPT-OSS 20B_g2",
+  "game": "pokemon",
+  "format": "gen9championsrotomarenabssregmb",
+  "version": "c8",
+  "date": "20261222",
+  "status": "void",
+  "reason": "solar_decide_flash: 11 of its 11 decisions failed for the infrastructure (API errors, timeouts, harness errors, context)",
+  "rules_hash": "5dbeee56174cf434938904f52bba0662305ebeb3a1c88ce2785e49fe057462a7",
+  "tags": [],
+  "match_kind": "mirror",
+  "players": [
+    {
+      "config_id": "solar_decide_flash",
+      "display_name": "Solar Decide Flash",
+      "agent_type": "decision",
+      "provider": "openrouter",
+      "model": "upstage/solar-decide-flash",
+      "quantization": null,
+      "username": "Solar Decide",
+      "role": "p1",
+      "team": "GPT-OSS 20B's team",
+      "draft_owner": "gpt_oss_20b",
+      "draft_index": 2,
+      "team_hash": "4e15dbaa1f4f5245c7db39534f4f4deac21a360b400fe6164e9bdad0ee421337",
+      "model_key": "upstage/solar-decide-flash",
+      "autopilot_rate": 1.0,
+      "replay_name": "Solar Decide Flash"
+    },
+    {
+      "config_id": "gpt_oss_20b",
+      "display_name": "GPT-OSS 20B",
+      "agent_type": "direct_llm",
+      "provider": "local",
+      "model": "gpt-oss-20b",
+      "quantization": "MXFP4",
+      "username": "GPT-OSS 20B",
+      "role": "p2",
+      "team": "GPT-OSS 20B's team",
+      "draft_owner": "gpt_oss_20b",
+      "draft_index": 2,
+      "team_hash": "4e15dbaa1f4f5245c7db39534f4f4deac21a360b400fe6164e9bdad0ee421337",
+      "thinking_sent": {
+        "chat_template_kwargs": {
+          "enable_thinking": true,
+          "reasoning_effort": "medium"
+        }
+      },
+      "temperature_sent": 0.2,
+      "model_key": "openai/gpt-oss-20b",
+      "autopilot_rate": 0.0,
+      "replay_name": "GPT-OSS 20B"
+    }
+  ],
+  "winner_role": "p2",
+  "turns": 9,
+  "duration_seconds": 137.99,
+  "void_reason": "solar_decide_flash: 11 of its 11 decisions failed for the infrastructure (API errors, timeouts, harness errors, context)",
+  "seed": "sodium,54d289da0ea588b1a05fe18e2130ba43",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,54d289da0ea588b1a05fe18e2130ba43\"}",
+    ">player p1 {\"name\":\"Solar Decide\",\"team\":\"Gyarados||Gyaradosite|Moxie|DragonDance,Waterfall,Crunch,AquaTail|Jolly|,32,2,,,32||||50|]Alakazam||Alakazite|MagicGuard|Psychic,FocusBlast,ShadowBall,EnergyBall|Timid|,,,32,2,32||||50|]Toxapex||Leftovers|Regenerator|BanefulBunker,Recover,ToxicSpikes,Haze|Bold|32,,2,,32,||||50|]Rotom|RotomWash|LifeOrb|Levitate|VoltSwitch,HydroPump,Thunderbolt,WillOWisp|Calm|32,,2,,32,|N|||50|]Scizor||Scizorite|Technician|BugBite,BulletPunch,Superpower,Uturn|Jolly|,32,2,,,32||||50|]Clefable||Clefablite|Unaware|Wish,Protect,HealPulse,Moonblast|Calm|32,,2,,32,||||50|\"}",
+    ">player p2 {\"name\":\"GPT-OSS 20B\",\"team\":\"Gyarados||Gyaradosite|Moxie|DragonDance,Waterfall,Crunch,AquaTail|Jolly|,32,2,,,32||||50|]Alakazam||Alakazite|MagicGuard|Psychic,FocusBlast,ShadowBall,EnergyBall|Timid|,,,32,2,32||||50|]Toxapex||Leftovers|Regenerator|BanefulBunker,Recover,ToxicSpikes,Haze|Bold|32,,2,,32,||||50|]Rotom|RotomWash|LifeOrb|Levitate|VoltSwitch,HydroPump,Thunderbolt,WillOWisp|Calm|32,,2,,32,|N|||50|]Scizor||Scizorite|Technician|BugBite,BulletPunch,Superpower,Uturn|Jolly|,32,2,,,32||||50|]Clefable||Clefablite|Unaware|Wish,Protect,HealPulse,Moonblast|Calm|32,,2,,32,||||50|\"}",
+    ">p1 team 1, 2, 3",
+    ">p2 team 1, 4, 3",
+    ">p1 move dragondance",
+    ">p2 move dragondance mega",
+    ">p1 move dragondance",
+    ">p2 move crunch",
+    ">p1 switch 2",
+    ">p1 move psychic",
+    ">p2 move crunch",
+    ">p1 switch 3",
+    ">p1 move banefulbunker",
+    ">p2 move dragondance",
+    ">p1 move banefulbunker",
+    ">p2 move dragondance",
+    ">p1 move banefulbunker",
+    ">p2 move crunch",
+    ">p1 move banefulbunker",
+    ">p2 move crunch",
+    ">p1 move banefulbunker",
+    ">p2 move crunch",
+    ">p1 move banefulbunker",
+    ">p2 move crunch"
+  ],
+  "log": [
+    "|init|battle",
+    "|gametype|singles",
+    "|player|p1|Solar Decide Flash||",
+    "|player|p2|GPT-OSS 20B||",
+    "|gen|9",
+    "|tier|[Gen 9 Champions] RotomArena BSS Reg M-B",
+    "|rule|Species Clause: Limit one of each Pokémon",
+    "|rule|Item Clause: Limit 1 of each item",
+    "|clearpoke",
+    "|poke|p1|Gyarados, L50, M|",
+    "|poke|p1|Alakazam, L50, M|",
+    "|poke|p1|Toxapex, L50, F|",
+    "|poke|p1|Rotom-Wash, L50|",
+    "|poke|p1|Scizor, L50, M|",
+    "|poke|p1|Clefable, L50, F|",
+    "|poke|p2|Gyarados, L50, F|",
+    "|poke|p2|Alakazam, L50, M|",
+    "|poke|p2|Toxapex, L50, M|",
+    "|poke|p2|Rotom-Wash, L50|",
+    "|poke|p2|Scizor, L50, F|",
+    "|poke|p2|Clefable, L50, F|",
+    "|teampreview|3",
+    "|",
+    "|teamsize|p1|3",
+    "|teamsize|p2|3",
+    "|start",
+    "|switch|p1a: Gyarados|Gyarados, L50, M|170/170",
+    "|switch|p2a: Gyarados|Gyarados, L50, F|100/100",
+    "|turn|1",
+    "|",
+    "|detailschange|p2a: Gyarados|Gyarados-Mega, L50, F",
+    "|-mega|p2a: Gyarados|Gyarados|Gyaradosite",
+    "|-ability|p2a: Gyarados|Mold Breaker",
+    "|move|p2a: Gyarados|Dragon Dance|p2a: Gyarados",
+    "|-boost|p2a: Gyarados|atk|1",
+    "|-boost|p2a: Gyarados|spe|1",
+    "|move|p1a: Gyarados|Dragon Dance|p1a: Gyarados",
+    "|-boost|p1a: Gyarados|atk|1",
+    "|-boost|p1a: Gyarados|spe|1",
+    "|",
+    "|upkeep",
+    "|turn|2",
+    "|",
+    "|move|p2a: Gyarados|Crunch|p1a: Gyarados",
+    "|-crit|p1a: Gyarados",
+    "|-damage|p1a: Gyarados|0 fnt",
+    "|faint|p1a: Gyarados",
+    "|",
+    "|upkeep",
+    "|",
+    "|switch|p1a: Alakazam|Alakazam, L50, M|130/130",
+    "|turn|3",
+    "|",
+    "|move|p2a: Gyarados|Crunch|p1a: Alakazam",
+    "|-supereffective|p1a: Alakazam|1",
+    "|-damage|p1a: Alakazam|0 fnt",
+    "|faint|p1a: Alakazam",
+    "|",
+    "|upkeep",
+    "|",
+    "|switch|p1a: Toxapex|Toxapex, L50, F|157/157",
+    "|turn|4",
+    "|",
+    "|move|p1a: Toxapex|Baneful Bunker|p1a: Toxapex",
+    "|-singleturn|p1a: Toxapex|move: Protect",
+    "|move|p2a: Gyarados|Dragon Dance|p2a: Gyarados",
+    "|-boost|p2a: Gyarados|atk|1",
+    "|-boost|p2a: Gyarados|spe|1",
+    "|",
+    "|upkeep",
+    "|turn|5",
+    "|",
+    "|move|p1a: Toxapex|Baneful Bunker|p1a: Toxapex",
+    "|-singleturn|p1a: Toxapex|move: Protect",
+    "|move|p2a: Gyarados|Dragon Dance|p2a: Gyarados",
+    "|-boost|p2a: Gyarados|atk|1",
+    "|-boost|p2a: Gyarados|spe|1",
+    "|",
+    "|upkeep",
+    "|turn|6",
+    "|",
+    "|move|p1a: Toxapex|Baneful Bunker||[still]",
+    "|-fail|p1a: Toxapex",
+    "|move|p2a: Gyarados|Crunch|p1a: Toxapex",
+    "|-damage|p1a: Toxapex|31/157",
+    "|",
+    "|-heal|p1a: Toxapex|40/157|[from] item: Leftovers",
+    "|upkeep",
+    "|turn|7",
+    "|",
+    "|move|p1a: Toxapex|Baneful Bunker|p1a: Toxapex",
+    "|-singleturn|p1a: Toxapex|move: Protect",
+    "|move|p2a: Gyarados|Crunch|p1a: Toxapex",
+    "|-activate|p1a: Toxapex|move: Protect",
+    "|-status|p2a: Gyarados|psn",
+    "|",
+    "|-heal|p1a: Toxapex|49/157|[from] item: Leftovers",
+    "|-damage|p2a: Gyarados|87/100 psn|[from] psn",
+    "|upkeep",
+    "|turn|8",
+    "|",
+    "|move|p1a: Toxapex|Baneful Bunker|p1a: Toxapex",
+    "|-singleturn|p1a: Toxapex|move: Protect",
+    "|move|p2a: Gyarados|Crunch|p1a: Toxapex",
+    "|-activate|p1a: Toxapex|move: Protect",
+    "|",
+    "|-heal|p1a: Toxapex|58/157|[from] item: Leftovers",
+    "|-damage|p2a: Gyarados|75/100 psn|[from] psn",
+    "|upkeep",
+    "|turn|9",
+    "|",
+    "|move|p1a: Toxapex|Baneful Bunker||[still]",
+    "|-fail|p1a: Toxapex",
+    "|move|p2a: Gyarados|Crunch|p1a: Toxapex",
+    "|-damage|p1a: Toxapex|0 fnt",
+    "|faint|p1a: Toxapex",
+    "|",
+    "|win|GPT-OSS 20B"
+  ],
+  "reasoning_traces": 10,
+  "decisions": [
+    {
+      "turn": 0,
+      "role": "p1",
+      "action": {
+        "kind": "bring",
+        "target": "gyarados,alakazam,toxapex",
+        "tera": false,
+        "mega": false
+      },
+      "source": "api_error",
+      "thought": "",
+      "note": "[API ERROR] decision request failed after 3 attempts: Cannot connect to host openrouter.ai:443 ssl:default [getaddrinfo failed]. Bringing gyarados, alakazam, toxapex.",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 0,
+      "role": "p2",
+      "action": {
+        "kind": "bring",
+        "target": "gyarados,rotomwash,toxapex",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Plan: Bring gyarados, rotomwash, and toxapex. Gyarados handles rotomwash with water moves; rotomwash counters gyarados with water/electric; toxapex sets hazards and recovers. This covers most opponent combos and gives a balanced mix of offense, support, and hazard control.",
+      "note": "",
+      "tokens": 6130,
+      "latency_ms": 48116,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1917,
+      "completion_tokens": 4213,
+      "finish_reason": "stop",
+      "served_model": "gpt-oss-20b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "gpt-oss-20b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 1917,
+          "completion_tokens": 4213,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 1,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "dragondance",
+        "tera": false,
+        "mega": true
+      },
+      "source": "model",
+      "thought": "Plan: Mega Gyarados and use Dragondance to boost Attack and Speed, countering any Intimidate. Keep rotomwash and toxapex ready for support and hazards.",
+      "note": "",
+      "tokens": 3076,
+      "latency_ms": 4679,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2744,
+      "completion_tokens": 332,
+      "finish_reason": "stop",
+      "served_model": "gpt-oss-20b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "gpt-oss-20b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2744,
+          "completion_tokens": 332,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 1,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "dragondance",
+        "tera": false,
+        "mega": false
+      },
+      "source": "api_error",
+      "thought": "",
+      "note": "[API ERROR] decision request failed after 3 attempts: Cannot connect to host openrouter.ai:443 ssl:default [getaddrinfo failed]. Default move played.",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 2,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "crunch",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Plan: Use Crunch to finish the opposing Gyarados. Water moves are not very effective; Crunch has the highest power and a chance to lower defense. Keep rotomwash and toxapex ready for later turns if needed.",
+      "note": "",
+      "tokens": 3010,
+      "latency_ms": 3181,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2764,
+      "completion_tokens": 246,
+      "finish_reason": "stop",
+      "served_model": "gpt-oss-20b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "gpt-oss-20b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2764,
+          "completion_tokens": 246,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "dragondance",
+        "tera": false,
+        "mega": false
+      },
+      "source": "api_error",
+      "thought": "",
+      "note": "[API ERROR] decision request failed after 3 attempts: Cannot connect to host openrouter.ai:443 ssl:default [getaddrinfo failed]. Default move played.",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 2,
+      "role": "p1",
+      "action": {
+        "kind": "switch",
+        "target": "Alakazam",
+        "tera": false,
+        "mega": false
+      },
+      "source": "api_error",
+      "thought": "",
+      "note": "[API ERROR] decision request failed after 3 attempts: Cannot connect to host openrouter.ai:443 ssl:default [getaddrinfo failed]. Default move played.",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 3,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "crunch",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Plan: Finish Alakazam with Crunch (super effective). Keep Dragondance boosts for later turns if needed. Rotomwash ready to counter any future water or electric threats. Watch for Alakazam’s potential special moves; if it survives, consider switching to Rotomwash or Toxapex next turn.",
+      "note": "",
+      "tokens": 3199,
+      "latency_ms": 3745,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2912,
+      "completion_tokens": 287,
+      "finish_reason": "stop",
+      "served_model": "gpt-oss-20b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "gpt-oss-20b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2912,
+          "completion_tokens": 287,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "psychic",
+        "tera": false,
+        "mega": false
+      },
+      "source": "api_error",
+      "thought": "",
+      "note": "[API ERROR] decision request failed after 3 attempts: Cannot connect to host openrouter.ai:443 ssl:default [getaddrinfo failed]. Default move played.",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 3,
+      "role": "p1",
+      "action": {
+        "kind": "switch",
+        "target": "Toxapex",
+        "tera": false,
+        "mega": false
+      },
+      "source": "forced",
+      "thought": "",
+      "note": "Only one legal action: played without asking.",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 4,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "banefulbunker",
+        "tera": false,
+        "mega": false
+      },
+      "source": "api_error",
+      "thought": "",
+      "note": "[API ERROR] decision request failed after 3 attempts: Cannot connect to host openrouter.ai:443 ssl:default [getaddrinfo failed]. Default move played.",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 4,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "dragondance",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Plan: Use Dragondance now to stack Attack and Speed boosts, then finish Toxapex with Crunch next turn. Keep Rotomwash and Toxapex ready for hazards or support if needed. Watch for opponent’s next move; if they switch to a water or electric threat, consider switching to Rotomwash or Toxapex.",
+      "note": "",
+      "tokens": 4104,
+      "latency_ms": 12719,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3031,
+      "completion_tokens": 1073,
+      "finish_reason": "stop",
+      "served_model": "gpt-oss-20b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "gpt-oss-20b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 3031,
+          "completion_tokens": 1073,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 5,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "banefulbunker",
+        "tera": false,
+        "mega": false
+      },
+      "source": "api_error",
+      "thought": "",
+      "note": "[API ERROR] decision request failed after 3 attempts: Cannot connect to host openrouter.ai:443 ssl:default [getaddrinfo failed]. Default move played.",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 5,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "dragondance",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Plan: Stack Attack and Speed with Dragondance to KO Toxapex next turn with Crunch. Keep Gyarados in play; no need to switch. Toxapex’s low speed means we’ll always move first. No hazards yet, so no immediate threat. Continue to finish Toxapex on next turn.",
+      "note": "",
+      "tokens": 4377,
+      "latency_ms": 15158,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3122,
+      "completion_tokens": 1255,
+      "finish_reason": "stop",
+      "served_model": "gpt-oss-20b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "gpt-oss-20b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 3122,
+          "completion_tokens": 1255,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 6,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "banefulbunker",
+        "tera": false,
+        "mega": false
+      },
+      "source": "api_error",
+      "thought": "",
+      "note": "[API ERROR] decision request failed after 3 attempts: Cannot connect to host openrouter.ai:443 ssl:default [getaddrinfo failed]. Default move played.",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 6,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "crunch",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Plan: Finish Toxapex with Crunch. No hazards on the field, and Toxapex’s low speed means we move first. Our Attack +3 gives a huge damage boost, enough to KO it in one hit. No need to switch or set up; keep Gyarados in play for the next turn.",
+      "note": "",
+      "tokens": 3828,
+      "latency_ms": 7635,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3190,
+      "completion_tokens": 638,
+      "finish_reason": "stop",
+      "served_model": "gpt-oss-20b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "gpt-oss-20b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 3190,
+          "completion_tokens": 638,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 7,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "banefulbunker",
+        "tera": false,
+        "mega": false
+      },
+      "source": "api_error",
+      "thought": "",
+      "note": "[API ERROR] decision request failed after 3 attempts: Cannot connect to host openrouter.ai:443 ssl:default [getaddrinfo failed]. Default move played.",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 7,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "crunch",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Plan: Finish Toxapex with Crunch now. No hazards or threats on the field. Gyaradosmega has +3 Attack and Speed, so Crunch will KO Toxapex in one hit. Keep Gyarados in play for the next turn; no need to switch or set up.",
+      "note": "",
+      "tokens": 4003,
+      "latency_ms": 8563,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3281,
+      "completion_tokens": 722,
+      "finish_reason": "stop",
+      "served_model": "gpt-oss-20b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "gpt-oss-20b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 3281,
+          "completion_tokens": 722,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 8,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "crunch",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Plan: Finish Toxapex with Crunch. It’s 31% HP and poisoned; Crunch will almost certainly KO it. No hazards or other threats. Keep Gyaradosmega in play; no need to switch or set up.",
+      "note": "",
+      "tokens": 3820,
+      "latency_ms": 5605,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3364,
+      "completion_tokens": 456,
+      "finish_reason": "stop",
+      "served_model": "gpt-oss-20b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "gpt-oss-20b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 3364,
+          "completion_tokens": 456,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 8,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "banefulbunker",
+        "tera": false,
+        "mega": false
+      },
+      "source": "api_error",
+      "thought": "",
+      "note": "[API ERROR] decision request failed after 3 attempts: Cannot connect to host openrouter.ai:443 ssl:default [getaddrinfo failed]. Default move played.",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 9,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "banefulbunker",
+        "tera": false,
+        "mega": false
+      },
+      "source": "api_error",
+      "thought": "",
+      "note": "[API ERROR] decision request failed after 3 attempts: Cannot connect to host openrouter.ai:443 ssl:default [getaddrinfo failed]. Default move played.",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 9,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "crunch",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Plan: Finish Toxapex with Crunch. It will drop him to ~7 HP; Leftovers will heal 10 next turn, leaving ~17 HP. We can kill him next turn with another Crunch. No hazards or other threats. Keep Gyaradosmega in play; no need to switch or set up.",
+      "note": "",
+      "tokens": 4782,
+      "latency_ms": 15500,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3424,
+      "completion_tokens": 1358,
+      "finish_reason": "stop",
+      "served_model": "gpt-oss-20b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "gpt-oss-20b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 3424,
+          "completion_tokens": 1358,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    }
+  ]
+}

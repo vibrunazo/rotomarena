@@ -1,0 +1,808 @@
+{
+  "id": "match_20261221_165159_GPT-OSS 20B_vs_Bonsai 2 27B_g2",
+  "game": "pokemon",
+  "format": "gen9championsrotomarenabssregmb",
+  "version": "c8",
+  "date": "20261221",
+  "status": "rated",
+  "rules_hash": "65024aa24eb3e9beb599f458e7159ccb91374ff9051fa47873bd73650b05fcda",
+  "tags": [],
+  "match_kind": "own_team",
+  "players": [
+    {
+      "config_id": "gpt_oss_20b",
+      "display_name": "GPT-OSS 20B",
+      "agent_type": "direct_llm",
+      "provider": "local",
+      "model": "gpt-oss-20b",
+      "quantization": "MXFP4",
+      "username": "GPT-OSS 20B",
+      "role": "p1",
+      "team": "GPT-OSS 20B's team",
+      "draft_owner": "gpt_oss_20b",
+      "draft_index": 5,
+      "team_hash": "9c23644e98e09a7cc0beee6f6ca7f7811f558e9f51e3cd5aa18c223b73fb6e00",
+      "thinking_sent": {
+        "chat_template_kwargs": {
+          "enable_thinking": true,
+          "reasoning_effort": "medium"
+        }
+      },
+      "temperature_sent": 0.2,
+      "model_key": "openai/gpt-oss-20b",
+      "autopilot_rate": 0.0,
+      "replay_name": "GPT-OSS 20B"
+    },
+    {
+      "config_id": "bonsai_2_27b",
+      "display_name": "Bonsai 2 27B",
+      "agent_type": "direct_llm",
+      "provider": "local",
+      "model": "bonsai",
+      "quantization": "PQ2_0",
+      "username": "Bonsai 2 27B",
+      "role": "p2",
+      "team": "Bonsai 2 27B's team",
+      "draft_owner": "bonsai_2_27b",
+      "draft_index": 3,
+      "team_hash": "79a9dbe5093148e7c4b5da100eebb4eb46cba14bbbf2a86ebdef80127c7b20f5",
+      "thinking_sent": {
+        "chat_template_kwargs": {
+          "enable_thinking": true,
+          "reasoning_effort": "medium"
+        }
+      },
+      "temperature_sent": 0.2,
+      "model_key": "prism-ml/ternary-bonsai-2-27b",
+      "autopilot_rate": 0.0,
+      "replay_name": "Bonsai 2 27B"
+    }
+  ],
+  "winner_role": "p2",
+  "turns": 6,
+  "duration_seconds": 839.59,
+  "void_reason": null,
+  "seed": "sodium,73bb6c76c610472377526b461b8edc7e",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,73bb6c76c610472377526b461b8edc7e\"}",
+    ">player p1 {\"name\":\"GPT-OSS 20B\",\"team\":\"Rotom|RotomHeat|Leftovers|Levitate|VoltSwitch,Thunderbolt,Overheat,WillOWisp|Modest|2,,,32,,32|N|||50|]Gengar||Gengarite|CursedBody|ShadowBall,SludgeBomb,FocusBlast,NastyPlot|Modest|2,,,32,,32||||50|]Tyranitar||Tyranitarite|SandStream|StealthRock,StoneEdge,Crunch,Earthquake|Bold|32,,32,,,2||||50|]Venusaur||Venusaurite|Overgrow|GrassyTerrain,SleepPowder,GigaDrain,SludgeBomb|Bold|32,,32,,,2||||50|]Charizard||CharizarditeX|Blaze|FlareBlitz,DragonClaw,FocusBlast,SolarBeam|Adamant|32,32,,,,2||||50|]Alakazam||Alakazite|MagicGuard|Psychic,ShadowBall,NastyPlot,FocusBlast|Modest|2,,,32,,32||||50|\"}",
+    ">player p2 {\"name\":\"Bonsai 2 27B\",\"team\":\"Garchomp||Garchompite|SandVeil|Earthquake,DragonClaw,StoneEdge,SwordsDance|Jolly|,32,2,,,32||||50|]Scizor||Scizorite|Technician|BulletPunch,Uturn,KnockOff,Roost|Bold|32,2,,,32,||||50|]Starmie||Starminite|Analytic|HydroPump,Psychic,RapidSpin,Recover|Rash|,,2,32,,32|N|||50|]Toxapex||Leftovers|Regenerator|Toxic,Haze,SludgeBomb,Recover|Calm|32,2,,,32,||||50|]Hydreigon||LifeOrb|Levitate|NastyPlot,DracoMeteor,DarkPulse,Uturn|Rash|,,2,32,,32||||50|]Gengar||Gengarite|CursedBody|ShadowBall,SludgeBomb,DarkPulse,KnockOff|Rash|,,2,32,,32||||50|\"}",
+    ">p1 team 5, 4, 6",
+    ">p2 team 1, 2, 5",
+    ">p1 move dragonclaw mega",
+    ">p2 move stoneedge mega",
+    ">p1 switch 3",
+    ">p1 move nastyplot",
+    ">p2 move stoneedge",
+    ">p1 switch 2",
+    ">p2 move earthquake",
+    ">p1 switch 2",
+    ">p2 move earthquake",
+    ">p1 switch 2",
+    ">p1 move grassyterrain",
+    ">p2 move earthquake",
+    ">p1 move sleeppowder",
+    ">p2 move earthquake"
+  ],
+  "log": [
+    "|init|battle",
+    "|gametype|singles",
+    "|player|p1|GPT-OSS 20B||",
+    "|player|p2|Bonsai 2 27B||",
+    "|gen|9",
+    "|tier|[Gen 9 Champions] RotomArena BSS Reg M-B",
+    "|rule|Species Clause: Limit one of each Pokémon",
+    "|rule|Item Clause: Limit 1 of each item",
+    "|clearpoke",
+    "|poke|p1|Rotom-Heat, L50|",
+    "|poke|p1|Gengar, L50, F|",
+    "|poke|p1|Tyranitar, L50, M|",
+    "|poke|p1|Venusaur, L50, F|",
+    "|poke|p1|Charizard, L50, M|",
+    "|poke|p1|Alakazam, L50, F|",
+    "|poke|p2|Garchomp, L50, M|",
+    "|poke|p2|Scizor, L50, M|",
+    "|poke|p2|Starmie, L50|",
+    "|poke|p2|Toxapex, L50, F|",
+    "|poke|p2|Hydreigon, L50, M|",
+    "|poke|p2|Gengar, L50, M|",
+    "|teampreview|3",
+    "|",
+    "|teamsize|p1|3",
+    "|teamsize|p2|3",
+    "|start",
+    "|switch|p1a: Charizard|Charizard, L50, M|185/185",
+    "|switch|p2a: Garchomp|Garchomp, L50, M|100/100",
+    "|turn|1",
+    "|",
+    "|detailschange|p2a: Garchomp|Garchomp-Mega, L50, M",
+    "|-mega|p2a: Garchomp|Garchomp|Garchompite",
+    "|detailschange|p1a: Charizard|Charizard-Mega-X, L50, M",
+    "|-mega|p1a: Charizard|Charizard|Charizardite X",
+    "|move|p2a: Garchomp|Stone Edge|p1a: Charizard",
+    "|-supereffective|p1a: Charizard|1",
+    "|-crit|p1a: Charizard",
+    "|-damage|p1a: Charizard|0 fnt",
+    "|faint|p1a: Charizard",
+    "|",
+    "|upkeep",
+    "|",
+    "|switch|p1a: Alakazam|Alakazam, L50, F|132/132",
+    "|turn|2",
+    "|",
+    "|move|p1a: Alakazam|Nasty Plot|p1a: Alakazam",
+    "|-boost|p1a: Alakazam|spa|2",
+    "|move|p2a: Garchomp|Stone Edge|p1a: Alakazam|[miss]",
+    "|-miss|p2a: Garchomp|p1a: Alakazam",
+    "|",
+    "|upkeep",
+    "|turn|3",
+    "|",
+    "|switch|p1a: Venusaur|Venusaur, L50, F|187/187",
+    "|move|p2a: Garchomp|Earthquake|p1a: Venusaur",
+    "|-damage|p1a: Venusaur|90/187",
+    "|",
+    "|upkeep",
+    "|turn|4",
+    "|",
+    "|switch|p1a: Alakazam|Alakazam, L50, F|132/132",
+    "|move|p2a: Garchomp|Earthquake|p1a: Alakazam",
+    "|-damage|p1a: Alakazam|0 fnt",
+    "|faint|p1a: Alakazam",
+    "|",
+    "|upkeep",
+    "|",
+    "|switch|p1a: Venusaur|Venusaur, L50, F|90/187",
+    "|turn|5",
+    "|",
+    "|move|p2a: Garchomp|Earthquake|p1a: Venusaur",
+    "|-damage|p1a: Venusaur|2/187",
+    "|move|p1a: Venusaur|Grassy Terrain|p1a: Venusaur",
+    "|-fieldstart|move: Grassy Terrain",
+    "|",
+    "|-heal|p1a: Venusaur|13/187|[from] Grassy Terrain",
+    "|upkeep",
+    "|turn|6",
+    "|",
+    "|move|p2a: Garchomp|Earthquake|p1a: Venusaur",
+    "|-damage|p1a: Venusaur|0 fnt",
+    "|faint|p1a: Venusaur",
+    "|",
+    "|win|Bonsai 2 27B"
+  ],
+  "reasoning_traces": 15,
+  "decisions": [
+    {
+      "turn": 0,
+      "role": "p1",
+      "action": {
+        "kind": "bring",
+        "target": "charizard,venusaur,alakazam",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Plan: Lead with Charizard to handle any opponent leader (Garchomp, Scizor, Starmie, Toxapex, Hydreigon, Gengar). Bring Venusaur to counter Toxapex, Starmie, Gengar, and Alakazam to counter Hydreigon, Gengar, and any remaining threats. Keep Charizard for setup and damage, Venusaur for Grass coverage, Alakazam for Psychic/Shadow coverage.",
+      "note": "",
+      "tokens": 9133,
+      "latency_ms": 179898,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1868,
+      "completion_tokens": 7265,
+      "finish_reason": "stop",
+      "served_model": "gpt-oss-20b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "gpt-oss-20b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 1868,
+          "completion_tokens": 7265,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 0,
+      "role": "p2",
+      "action": {
+        "kind": "bring",
+        "target": "garchomp,scizor,hydreigon",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Lead trio: Garchomp (fast, immune to Ghost/Electric, Sandveil vs Tyranitar's sand), Scizor (0.25x Venusaur, resists Rock from Titar, Technician BP), Hydreigon (immune to Alakazam's Psychic, Nasty Plot + Life Orb sweeper). Covers all 6 threats. Save Starmie/Toxapex/Gengar for later if needed.",
+      "note": "",
+      "tokens": 5253,
+      "latency_ms": 78437,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2122,
+      "completion_tokens": 3131,
+      "finish_reason": "stop",
+      "served_model": "bonsai",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "bonsai",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2122,
+          "completion_tokens": 3131,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 1,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "dragonclaw",
+        "tera": false,
+        "mega": true
+      },
+      "source": "model",
+      "thought": "Plan: Mega Charizard X to hit Garchomp with super effective Dragonclaw. Keep Charizard for setup, later switch to Venusaur if needed. Expect Garchomp to use Earthquake or Dragon Claw. Keep Alakazam for Psychic threats. Watch for speed advantage.",
+      "note": "",
+      "tokens": 2817,
+      "latency_ms": 15303,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2175,
+      "completion_tokens": 642,
+      "finish_reason": "stop",
+      "served_model": "gpt-oss-20b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "gpt-oss-20b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2175,
+          "completion_tokens": 642,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 1,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "stoneedge",
+        "tera": false,
+        "mega": true
+      },
+      "source": "model",
+      "thought": "Lead Garchomp vs Charizard (Fire/Flying). Earthquake does nothing to Flying types, but Stoneedge is 4x super effective. Mega Evolve for +50% Attack/Speed to ensure clean KO. After KO, switch to Scizor or Hydreigon depending on what comes next. Remaining threats: Rotom-Heat, Gengar, Tyranitar, Venusaur, Alakazam (2 of 5 still hidden).",
+      "note": "",
+      "tokens": 4562,
+      "latency_ms": 51207,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2391,
+      "completion_tokens": 2171,
+      "finish_reason": "stop",
+      "served_model": "bonsai",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "bonsai",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2391,
+          "completion_tokens": 2171,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 1,
+      "role": "p1",
+      "action": {
+        "kind": "switch",
+        "target": "Alakazam",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Plan: Switch to Alakazam to avoid Garchomp’s likely Earthquake (super‑effective on Venusaur). Alakazam is safe from Stone Edge and Dragon Claw. Keep Venusaur for later threats (Toxapex, Starmie, Gengar). Expect Garchomp to use Earthquake or Dragon Claw next; Alakazam will survive and can counter future Psychic/Dragon threats.",
+      "note": "",
+      "tokens": 2723,
+      "latency_ms": 17437,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1899,
+      "completion_tokens": 824,
+      "finish_reason": "stop",
+      "served_model": "gpt-oss-20b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "gpt-oss-20b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 1899,
+          "completion_tokens": 824,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "nastyplot",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Plan: Keep Alakazam on the field to set up Nasty Plot and then use Shadowball or Psychic to damage Garchomp. Garchomp’s next move will likely be Earthquake or Dragon Claw; Alakazam can survive. Switching to Venusaur would set up Grassy Terrain but offers less damage. Nasty Plot maximizes future damage output.",
+      "note": "",
+      "tokens": 5090,
+      "latency_ms": 65572,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2123,
+      "completion_tokens": 2967,
+      "finish_reason": "stop",
+      "served_model": "gpt-oss-20b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "gpt-oss-20b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2123,
+          "completion_tokens": 2967,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "stoneedge",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Garchomp (immune to Psychic) vs Alakazam. Garchomp tanks most specials (SpD 115, HP 183). No super effective move against Psychic, but neutral Rock/Dragon hits still do big damage with Atk 222. Speed uncertain (158 vs 126-189). One more opponent Pokémon to reveal from Rotom-Heat/Gengar/Tyranitar/Venusaur. Garchomp handles all four well. KO Alakazam, then adapt.",
+      "note": "",
+      "tokens": 4290,
+      "latency_ms": 43589,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2506,
+      "completion_tokens": 1784,
+      "finish_reason": "stop",
+      "served_model": "bonsai",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "bonsai",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2506,
+          "completion_tokens": 1784,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "role": "p1",
+      "action": {
+        "kind": "switch",
+        "target": "Venusaur",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Plan: Avoid Stone Edge damage by switching to Venusaur. Venusaur resists Rock and can set up Grassy Terrain later if needed. Keep Alakazam for future turns; it will survive Garchomp’s next move and can set up Nasty Plot again. No immediate damage to Garchomp, so survival is priority.",
+      "note": "",
+      "tokens": 3235,
+      "latency_ms": 22364,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2251,
+      "completion_tokens": 984,
+      "finish_reason": "stop",
+      "served_model": "gpt-oss-20b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "gpt-oss-20b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2251,
+          "completion_tokens": 984,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "earthquake",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Alakazam used Nasty Plot (SpA+2) but is Psychic type - immune to my Ground/Dragon attacks. My Stone Edge missed last turn (80% acc), so I'll use Earthquake (100% acc, same BP 100, neutral vs Psychic). Garchomp tanks Alakazam well: immune to Psychic, decent SpD. If it survives, switch to Hydreigon for Nasty Plot + Life Orb sweeper. Remaining unknowns: Rotom-Heat/Gengar/Tyranitar/Venusaur (1 more to reveal).",
+      "note": "",
+      "tokens": 4239,
+      "latency_ms": 37759,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2687,
+      "completion_tokens": 1552,
+      "finish_reason": "stop",
+      "served_model": "bonsai",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "bonsai",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2687,
+          "completion_tokens": 1552,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "role": "p1",
+      "action": {
+        "kind": "switch",
+        "target": "Alakazam",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Plan: Switch to Alakazam to avoid Garchomp’s likely Earthquake, which would likely KO Venusaur. Alakazam can set up Nasty Plot or use Shadowball later. Keep Venusaur for future turns; it can be re‑entered once Garchomp is weakened or switched out. Expect Garchomp to use Stone Edge or Earthquake next.",
+      "note": "",
+      "tokens": 3065,
+      "latency_ms": 17566,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2278,
+      "completion_tokens": 787,
+      "finish_reason": "stop",
+      "served_model": "gpt-oss-20b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "gpt-oss-20b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2278,
+          "completion_tokens": 787,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "earthquake",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Opponent's full team revealed: Charizard (fainted), Alakazam (Nasty Plot +2, still alive), Venusaur (48% HP, active). I move first every turn. Garchomp is immune to Psychic, so it tanks Alakazam well after KOing Venusaur. Earthquake should bring Venusaur to near-zero or KO it. Then face Alakazam with neutral Dragonclaw/Stoneedge.",
+      "note": "",
+      "tokens": 5098,
+      "latency_ms": 53897,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2821,
+      "completion_tokens": 2277,
+      "finish_reason": "stop",
+      "served_model": "bonsai",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "bonsai",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2821,
+          "completion_tokens": 2277,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "role": "p1",
+      "action": {
+        "kind": "switch",
+        "target": "Venusaur",
+        "tera": false,
+        "mega": false
+      },
+      "source": "forced",
+      "thought": "",
+      "note": "Only one legal action: played without asking.",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 5,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "grassyterrain",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Plan: Use Grassy Terrain to halve Earthquake damage and heal 1/16 HP each turn. Next turn, use Gigadrain to damage Garchomp while terrain protects us. Keep track of Garchomp’s HP and move order; if it uses Stone Edge, consider Sleep Powder. No switches available; stay with Venusaur.",
+      "note": "",
+      "tokens": 6500,
+      "latency_ms": 104029,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2295,
+      "completion_tokens": 4205,
+      "finish_reason": "stop",
+      "served_model": "gpt-oss-20b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "gpt-oss-20b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2295,
+          "completion_tokens": 4205,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 5,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "earthquake",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Venusaur at 48% HP is the opponent's last Pokémon (they only brought 3: Charizard, Alakazam, Venusaur - all seen). Earthquake with STAB (1.5x) and Garchomp's 222 Atk will easily KO it. This ends the battle.",
+      "note": "",
+      "tokens": 4068,
+      "latency_ms": 30069,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2863,
+      "completion_tokens": 1205,
+      "finish_reason": "stop",
+      "served_model": "bonsai",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "bonsai",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2863,
+          "completion_tokens": 1205,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 6,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "sleeppowder",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Plan: Mega‑Evolve Venusaur to survive Earthquake and gain higher defenses. Use Sleep Powder to try to put Garchomp to sleep, then Gigadrain to chip away. If Sleep fails, we’ll die, so we must Mega‑Evolve first. Keep track of Garchomp’s HP and move order; next turn we’ll aim to finish it off while it’s asleep.",
+      "note": "",
+      "tokens": 6574,
+      "latency_ms": 112606,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2352,
+      "completion_tokens": 4222,
+      "finish_reason": "stop",
+      "served_model": "gpt-oss-20b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "gpt-oss-20b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2352,
+          "completion_tokens": 4222,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 6,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "earthquake",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Venusaur at 6% HP - Earthquake (100% acc, STAB Ground) will KO it for sure. This ends the battle since opponent only brought 3 Pokémon and all are now fainted or about to be. Simple KO with Earthquake.",
+      "note": "",
+      "tokens": 2995,
+      "latency_ms": 9833,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2887,
+      "completion_tokens": 108,
+      "finish_reason": "stop",
+      "served_model": "bonsai",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "bonsai",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2887,
+          "completion_tokens": 108,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    }
+  ]
+}

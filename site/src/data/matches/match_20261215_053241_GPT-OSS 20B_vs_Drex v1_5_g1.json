@@ -1,0 +1,964 @@
+{
+  "id": "match_20261215_053241_GPT-OSS 20B_vs_Drex v1_5_g1",
+  "game": "pokemon",
+  "format": "gen9championsrotomarenabssregmb",
+  "version": "c7",
+  "date": "20261215",
+  "status": "rated",
+  "rules_hash": "7966126d79df1be1090b8bdc3a131563eb9f80440bdadb86e965d099b29e701c",
+  "tags": [],
+  "match_kind": "mirror",
+  "players": [
+    {
+      "config_id": "gpt_oss_20b",
+      "display_name": "GPT-OSS 20B",
+      "agent_type": "direct_llm",
+      "provider": "local",
+      "model": "gpt-oss-20b",
+      "quantization": "MXFP4",
+      "username": "GPT-OSS 20B",
+      "role": "p1",
+      "team": "Drex v1.5's team",
+      "draft_owner": "drex_v1_5",
+      "draft_index": 2,
+      "team_hash": "fb22611d83e168fb62f24c35d66de403c929e667acba3bf86c65f9093e44b0b7",
+      "thinking_sent": {
+        "chat_template_kwargs": {
+          "enable_thinking": true,
+          "reasoning_effort": "medium"
+        }
+      },
+      "temperature_sent": 0.2,
+      "model_key": "openai/gpt-oss-20b",
+      "autopilot_rate": 0.111,
+      "replay_name": "GPT-OSS 20B"
+    },
+    {
+      "config_id": "drex_v1_5",
+      "display_name": "Drex v1.5",
+      "agent_type": "decision",
+      "provider": "local",
+      "model": "drex-v1.5",
+      "quantization": "Q8_0",
+      "username": "Drex v1.5",
+      "role": "p2",
+      "team": "Drex v1.5's team",
+      "draft_owner": "drex_v1_5",
+      "draft_index": 2,
+      "team_hash": "fb22611d83e168fb62f24c35d66de403c929e667acba3bf86c65f9093e44b0b7",
+      "model_key": "nace-ai/drex-v1.5",
+      "autopilot_rate": 0.0,
+      "replay_name": "Drex v1.5"
+    }
+  ],
+  "winner_role": "p2",
+  "turns": 7,
+  "duration_seconds": 1233.04,
+  "void_reason": null,
+  "seed": "sodium,fbf60c201aae63378cd9495dee150a5c",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,fbf60c201aae63378cd9495dee150a5c\"}",
+    ">player p1 {\"name\":\"GPT-OSS 20B\",\"team\":\"Dragapult||LifeOrb|Infiltrator|DragonDance,HydroPump,Uturn,DragonTail|Jolly|,,,32,2,32||||50|]Garchomp||FocusSash|RoughSkin|Earthquake,StealthRock,Crunch,DragonTail|Jolly|32,32,,,2,||||50|]Dragonite||Leftovers|Multiscale|Earthquake,HydroPump,DragonTail,Roost|Modest|32,32,,,2,||||50|]Quaquaval||ChoiceScarf|Moxie|Uturn,CloseCombat,FlipTurn,KnockOff|Jolly|,32,,,2,32||||50|]Palafin||ShedShell|ZerotoHero|CloseCombat,FlipTurn,AquaTail,HydroPump|Jolly|,32,,,2,32||||50|]Hatterene||ExpertBelt|MagicBounce|TrickRoom,DazzlingGleam,Quash,ExpandingForce|Modest|32,,,32,2,|F|||50|\"}",
+    ">player p2 {\"name\":\"Drex v1.5\",\"team\":\"Dragapult||LifeOrb|Infiltrator|DragonDance,HydroPump,Uturn,DragonTail|Jolly|,,,32,2,32||||50|]Garchomp||FocusSash|RoughSkin|Earthquake,StealthRock,Crunch,DragonTail|Jolly|32,32,,,2,||||50|]Dragonite||Leftovers|Multiscale|Earthquake,HydroPump,DragonTail,Roost|Modest|32,32,,,2,||||50|]Quaquaval||ChoiceScarf|Moxie|Uturn,CloseCombat,FlipTurn,KnockOff|Jolly|,32,,,2,32||||50|]Palafin||ShedShell|ZerotoHero|CloseCombat,FlipTurn,AquaTail,HydroPump|Jolly|,32,,,2,32||||50|]Hatterene||ExpertBelt|MagicBounce|TrickRoom,DazzlingGleam,Quash,ExpandingForce|Modest|32,,,32,2,|F|||50|\"}",
+    ">p1 team 1, 2, 6",
+    ">p2 team 2, 3, 6",
+    ">p1 move dragondance",
+    ">p2 move dragontail",
+    ">p1 move earthquake",
+    ">p2 move dragontail",
+    ">p1 move uturn",
+    ">p2 move dragontail",
+    ">p1 switch 2",
+    ">p2 switch 2",
+    ">p1 move earthquake",
+    ">p2 move dragontail",
+    ">p1 switch 3",
+    ">p1 move dazzlinggleam",
+    ">p2 move hydropump",
+    ">p2 switch 3",
+    ">p1 move quash",
+    ">p2 move dazzlinggleam",
+    ">p1 move quash",
+    ">p2 move dazzlinggleam"
+  ],
+  "log": [
+    "|init|battle",
+    "|gametype|singles",
+    "|player|p1|GPT-OSS 20B||",
+    "|player|p2|Drex v1.5||",
+    "|gen|9",
+    "|tier|[Gen 9 Champions] RotomArena BSS Reg M-B",
+    "|rule|Species Clause: Limit one of each Pokémon",
+    "|rule|Item Clause: Limit 1 of each item",
+    "|clearpoke",
+    "|poke|p1|Dragapult, L50, M|",
+    "|poke|p1|Garchomp, L50, F|",
+    "|poke|p1|Dragonite, L50, M|",
+    "|poke|p1|Quaquaval, L50, F|",
+    "|poke|p1|Palafin, L50, F|",
+    "|poke|p1|Hatterene, L50, F|",
+    "|poke|p2|Dragapult, L50, M|",
+    "|poke|p2|Garchomp, L50, F|",
+    "|poke|p2|Dragonite, L50, M|",
+    "|poke|p2|Quaquaval, L50, F|",
+    "|poke|p2|Palafin, L50, M|",
+    "|poke|p2|Hatterene, L50, F|",
+    "|teampreview|3",
+    "|",
+    "|teamsize|p1|3",
+    "|teamsize|p2|3",
+    "|start",
+    "|switch|p1a: Dragapult|Dragapult, L50, M|163/163",
+    "|switch|p2a: Garchomp|Garchomp, L50, F|100/100",
+    "|turn|1",
+    "|",
+    "|move|p1a: Dragapult|Dragon Dance|p1a: Dragapult",
+    "|-boost|p1a: Dragapult|atk|1",
+    "|-boost|p1a: Dragapult|spe|1",
+    "|move|p2a: Garchomp|Dragon Tail|p1a: Dragapult",
+    "|-supereffective|p1a: Dragapult|1",
+    "|-damage|p1a: Dragapult|31/163",
+    "|drag|p1a: Garchomp|Garchomp, L50, F|215/215",
+    "|",
+    "|upkeep",
+    "|turn|2",
+    "|",
+    "|move|p1a: Garchomp|Earthquake|p2a: Garchomp",
+    "|-crit|p2a: Garchomp",
+    "|-damage|p2a: Garchomp|31/100",
+    "|move|p2a: Garchomp|Dragon Tail|p1a: Garchomp",
+    "|-supereffective|p1a: Garchomp|1",
+    "|-damage|p1a: Garchomp|95/215",
+    "|-damage|p2a: Garchomp|19/100|[from] ability: Rough Skin|[of] p1a: Garchomp",
+    "|drag|p1a: Dragapult|Dragapult, L50, M|31/163",
+    "|",
+    "|upkeep",
+    "|turn|3",
+    "|",
+    "|move|p1a: Dragapult|U-turn|p2a: Garchomp",
+    "|-damage|p2a: Garchomp|0 fnt",
+    "|-damage|p1a: Dragapult|11/163|[from] ability: Rough Skin|[of] p2a: Garchomp",
+    "|faint|p2a: Garchomp",
+    "|-damage|p1a: Dragapult|0 fnt|[from] item: Life Orb",
+    "|faint|p1a: Dragapult",
+    "|",
+    "|upkeep",
+    "|",
+    "|switch|p1a: Garchomp|Garchomp, L50, F|95/215",
+    "|switch|p2a: Dragonite|Dragonite, L50, M|100/100",
+    "|turn|4",
+    "|",
+    "|move|p1a: Garchomp|Earthquake|p2a: Dragonite",
+    "|-immune|p2a: Dragonite",
+    "|move|p2a: Dragonite|Dragon Tail|p1a: Garchomp",
+    "|-supereffective|p1a: Garchomp|1",
+    "|-damage|p1a: Garchomp|0 fnt",
+    "|-damage|p2a: Dragonite|87/100|[from] ability: Rough Skin|[of] p1a: Garchomp",
+    "|faint|p1a: Garchomp",
+    "|",
+    "|-heal|p2a: Dragonite|93/100|[from] item: Leftovers",
+    "|upkeep",
+    "|",
+    "|switch|p1a: Hatterene|Hatterene, L50, F|164/164",
+    "|turn|5",
+    "|",
+    "|move|p2a: Dragonite|Hydro Pump|p1a: Hatterene|[miss]",
+    "|-miss|p2a: Dragonite|p1a: Hatterene",
+    "|move|p1a: Hatterene|Dazzling Gleam|p2a: Dragonite",
+    "|-supereffective|p2a: Dragonite|1",
+    "|-damage|p2a: Dragonite|0 fnt",
+    "|faint|p2a: Dragonite",
+    "|",
+    "|upkeep",
+    "|",
+    "|switch|p2a: Hatterene|Hatterene, L50, F|100/100",
+    "|turn|6",
+    "|",
+    "|move|p2a: Hatterene|Dazzling Gleam|p1a: Hatterene",
+    "|-damage|p1a: Hatterene|77/164",
+    "|move|p1a: Hatterene|Quash||[still]",
+    "|-fail|p1a: Hatterene",
+    "|",
+    "|upkeep",
+    "|turn|7",
+    "|",
+    "|move|p2a: Hatterene|Dazzling Gleam|p1a: Hatterene",
+    "|-damage|p1a: Hatterene|0 fnt",
+    "|faint|p1a: Hatterene",
+    "|",
+    "|win|Drex v1.5"
+  ],
+  "reasoning_traces": 9,
+  "decisions": [
+    {
+      "turn": 0,
+      "role": "p1",
+      "action": {
+        "kind": "bring",
+        "target": "dragapult,garchomp,hatterene",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Plan: Bring Dragapult, Garchomp, Hatterene. Dragapult for speed and pivot, Garchomp for bulk and STAB, Hatterene for support (Trickroom/Quash). Mega Garchomp if needed. Expect opponent to field a dragon team; Hatterene will counter their support. Keep track of opponent’s moves and item usage for later turns.",
+      "note": "",
+      "tokens": 6139,
+      "latency_ms": 157517,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1915,
+      "completion_tokens": 4224,
+      "finish_reason": "stop",
+      "served_model": "gpt-oss-20b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "gpt-oss-20b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 1915,
+          "completion_tokens": 4224,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 0,
+      "role": "p2",
+      "action": {
+        "kind": "bring",
+        "target": "garchomp,dragonite,hatterene",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Lead: 30% BRING: garchomp, 27% BRING: dragapult, 15% BRING: dragonite\nPick 2: 42% BRING: dragonite, 23% BRING: hatterene, 19% BRING: quaquaval\nPick 3: 38% BRING: hatterene, 27% BRING: dragapult, 27% BRING: quaquaval",
+      "note": "",
+      "tokens": 5561,
+      "latency_ms": 40875,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 5561,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "drex-v1.5",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "",
+          "served_model": "drex-v1.5",
+          "problem": null,
+          "prompt_tokens": 1868,
+          "cost_usd": 0.0
+        },
+        {
+          "finish_reason": "decision",
+          "upstream": "",
+          "served_model": "drex-v1.5",
+          "problem": null,
+          "prompt_tokens": 1851,
+          "cost_usd": 0.0
+        },
+        {
+          "finish_reason": "decision",
+          "upstream": "",
+          "served_model": "drex-v1.5",
+          "problem": null,
+          "prompt_tokens": 1842,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 1,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "dragondance",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Plan: Start with Dragondance to boost Speed and Attack, gaining priority over Garchomp’s moves. Next turn, use Uturn to switch into Garchomp or Hatterene, or Hydropump for damage. Keep track of opponent’s switch choices and item usage for later turns.",
+      "note": "",
+      "tokens": 4684,
+      "latency_ms": 55778,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2610,
+      "completion_tokens": 2074,
+      "finish_reason": "stop",
+      "served_model": "gpt-oss-20b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "gpt-oss-20b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2610,
+          "completion_tokens": 2074,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 1,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "dragontail",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "33% MOVE: dragontail, 29% MOVE: crunch, 19% MOVE: stealthrock",
+      "note": "",
+      "tokens": 2610,
+      "latency_ms": 12322,
+      "cost_usd": 0.0,
+      "probabilities": {
+        "MOVE: earthquake": 0.1217,
+        "MOVE: stealthrock": 0.1875,
+        "MOVE: crunch": 0.2915,
+        "MOVE: dragontail": 0.3314,
+        "SWITCH: dragonite": 0.0206,
+        "SWITCH: hatterene": 0.0472
+      },
+      "attempts": 1,
+      "prompt_tokens": 2610,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "drex-v1.5",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "",
+          "served_model": "drex-v1.5",
+          "problem": null,
+          "prompt_tokens": 2610,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "dragontail",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "36% MOVE: dragontail, 19% MOVE: earthquake, 18% MOVE: crunch",
+      "note": "",
+      "tokens": 2781,
+      "latency_ms": 14730,
+      "cost_usd": 0.0,
+      "probabilities": {
+        "MOVE: earthquake": 0.1949,
+        "MOVE: stealthrock": 0.123,
+        "MOVE: crunch": 0.179,
+        "MOVE: dragontail": 0.3603,
+        "SWITCH: dragonite": 0.0493,
+        "SWITCH: hatterene": 0.0935
+      },
+      "attempts": 1,
+      "prompt_tokens": 2781,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "drex-v1.5",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "",
+          "served_model": "drex-v1.5",
+          "problem": null,
+          "prompt_tokens": 2781,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "earthquake",
+        "tera": false,
+        "mega": false
+      },
+      "source": "invalid",
+      "thought": "",
+      "note": "[INVALID] 'SWITCH: garchomp' is not a legal action. Default move played.\nOriginal reasoning:\nPlan: Switch to Garchomp to survive Earthquake (Focussash). Then set up Stealth Rock next turn. Keep Dragapult alive for future turns.",
+      "tokens": 7699,
+      "latency_ms": 84118,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 2,
+      "prompt_tokens": 5624,
+      "completion_tokens": 2075,
+      "finish_reason": "stop",
+      "served_model": "gpt-oss-20b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "gpt-oss-20b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": "'MOVE: uturn' is not a legal action",
+          "prompt_tokens": 2756,
+          "completion_tokens": 1519,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        },
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "gpt-oss-20b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": "'SWITCH: garchomp' is not a legal action",
+          "prompt_tokens": 2868,
+          "completion_tokens": 556,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "uturn",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Plan: Preserve Dragapult for future turns. Switch to our Garchomp to finish off the opponent’s Garchomp with Earthquake next turn. Keep Hatterene ready for support. Avoid Life Orb damage and unnecessary risk.",
+      "note": "",
+      "tokens": 5299,
+      "latency_ms": 85516,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2871,
+      "completion_tokens": 2428,
+      "finish_reason": "stop",
+      "served_model": "gpt-oss-20b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "gpt-oss-20b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2871,
+          "completion_tokens": 2428,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "dragontail",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "29% MOVE: dragontail, 24% SWITCH: dragonite, 22% MOVE: crunch",
+      "note": "",
+      "tokens": 2899,
+      "latency_ms": 18717,
+      "cost_usd": 0.0,
+      "probabilities": {
+        "MOVE: earthquake": 0.0629,
+        "MOVE: stealthrock": 0.0628,
+        "MOVE: crunch": 0.2246,
+        "MOVE: dragontail": 0.2893,
+        "SWITCH: dragonite": 0.2392,
+        "SWITCH: hatterene": 0.1212
+      },
+      "attempts": 1,
+      "prompt_tokens": 2899,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "drex-v1.5",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "",
+          "served_model": "drex-v1.5",
+          "problem": null,
+          "prompt_tokens": 2899,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "role": "p1",
+      "action": {
+        "kind": "switch",
+        "target": "Garchomp",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Plan: Switch to Garchomp to use Earthquake next turn and finish opponent's next Pokémon. Focussash protects against Earthquake. Keep Hatterene ready for support. Watch for opponent's choice: Dragapult, Dragonite, Quaquaval, Palafin, or Hatterene. Set up Stealth Rock later if needed.",
+      "note": "",
+      "tokens": 4158,
+      "latency_ms": 41855,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2631,
+      "completion_tokens": 1527,
+      "finish_reason": "stop",
+      "served_model": "gpt-oss-20b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "gpt-oss-20b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2631,
+          "completion_tokens": 1527,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "role": "p2",
+      "action": {
+        "kind": "switch",
+        "target": "Dragonite",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "64% SWITCH: dragonite, 36% SWITCH: hatterene",
+      "note": "",
+      "tokens": 2557,
+      "latency_ms": 11559,
+      "cost_usd": 0.0,
+      "probabilities": {
+        "SWITCH: dragonite": 0.6378,
+        "SWITCH: hatterene": 0.3622
+      },
+      "attempts": 1,
+      "prompt_tokens": 2557,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "drex-v1.5",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "",
+          "served_model": "drex-v1.5",
+          "problem": null,
+          "prompt_tokens": 2557,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "earthquake",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Plan: Finish Dragonite with Earthquake. Dragonite’s multiscale halves damage, so Earthquake will do 50 → 150 HP. Then use Dragontail to force Dragonite to switch to Hatterene, which will faint (fainted Dragapult). Keep Garchomp alive; no switch needed.",
+      "note": "",
+      "tokens": 7199,
+      "latency_ms": 114370,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2999,
+      "completion_tokens": 4200,
+      "finish_reason": "stop",
+      "served_model": "gpt-oss-20b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "gpt-oss-20b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2999,
+          "completion_tokens": 4200,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "dragontail",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "44% MOVE: dragontail, 20% MOVE: earthquake, 15% SWITCH: hatterene",
+      "note": "",
+      "tokens": 2885,
+      "latency_ms": 12277,
+      "cost_usd": 0.0,
+      "probabilities": {
+        "MOVE: earthquake": 0.1997,
+        "MOVE: hydropump": 0.1339,
+        "MOVE: dragontail": 0.4379,
+        "MOVE: roost": 0.082,
+        "SWITCH: hatterene": 0.1465
+      },
+      "attempts": 1,
+      "prompt_tokens": 2885,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "drex-v1.5",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "",
+          "served_model": "drex-v1.5",
+          "problem": null,
+          "prompt_tokens": 2885,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "role": "p1",
+      "action": {
+        "kind": "switch",
+        "target": "Hatterene",
+        "tera": false,
+        "mega": false
+      },
+      "source": "forced",
+      "thought": "",
+      "note": "Only one legal action: played without asking.",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 5,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "dazzlinggleam",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Finish Dragonite with Dazzlinggleam. Keep Hatterene active. Watch for opponent's next pick.",
+      "note": "",
+      "tokens": 3576,
+      "latency_ms": 14509,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3095,
+      "completion_tokens": 481,
+      "finish_reason": "stop",
+      "served_model": "gpt-oss-20b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "gpt-oss-20b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 3095,
+          "completion_tokens": 481,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 5,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "hydropump",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "32% MOVE: hydropump, 31% MOVE: earthquake, 16% SWITCH: hatterene",
+      "note": "",
+      "tokens": 3123,
+      "latency_ms": 11261,
+      "cost_usd": 0.0,
+      "probabilities": {
+        "MOVE: earthquake": 0.3133,
+        "MOVE: hydropump": 0.3195,
+        "MOVE: dragontail": 0.1317,
+        "MOVE: roost": 0.0751,
+        "SWITCH: hatterene": 0.1604
+      },
+      "attempts": 1,
+      "prompt_tokens": 3123,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "drex-v1.5",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "",
+          "served_model": "drex-v1.5",
+          "problem": null,
+          "prompt_tokens": 3123,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 5,
+      "role": "p2",
+      "action": {
+        "kind": "switch",
+        "target": "Hatterene",
+        "tera": false,
+        "mega": false
+      },
+      "source": "forced",
+      "thought": "",
+      "note": "Only one legal action: played without asking.",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 6,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "quash",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Plan: Finish opponent’s Hatterene in two turns. Use Quash to force them to move last this turn, then Dazzlinggleam next turn. Keep Trickroom for later if needed. No hazards to set.",
+      "note": "",
+      "tokens": 7415,
+      "latency_ms": 176164,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3232,
+      "completion_tokens": 4183,
+      "finish_reason": "stop",
+      "served_model": "gpt-oss-20b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "gpt-oss-20b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 3232,
+          "completion_tokens": 4183,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 6,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "dazzlinggleam",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "48% MOVE: dazzlinggleam, 31% MOVE: trickroom, 13% MOVE: quash",
+      "note": "",
+      "tokens": 3155,
+      "latency_ms": 25074,
+      "cost_usd": 0.0,
+      "probabilities": {
+        "MOVE: trickroom": 0.3115,
+        "MOVE: dazzlinggleam": 0.4754,
+        "MOVE: quash": 0.1331,
+        "MOVE: expandingforce": 0.0799
+      },
+      "attempts": 1,
+      "prompt_tokens": 3155,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "drex-v1.5",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "",
+          "served_model": "drex-v1.5",
+          "problem": null,
+          "prompt_tokens": 3155,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 7,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "quash",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Plan: Use Quash to force opponent Hatterene to move last next turn, then hit with Dazzling Gleam. No hazards or Trickroom needed. Keep Expert Belt for future super‑effective moves if opponent switches.",
+      "note": "",
+      "tokens": 4167,
+      "latency_ms": 36836,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 3266,
+      "completion_tokens": 901,
+      "finish_reason": "stop",
+      "served_model": "gpt-oss-20b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "gpt-oss-20b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 3266,
+          "completion_tokens": 901,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 7,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "dazzlinggleam",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "76% MOVE: dazzlinggleam, 10% MOVE: trickroom, 10% MOVE: quash",
+      "note": "",
+      "tokens": 3214,
+      "latency_ms": 22956,
+      "cost_usd": 0.0,
+      "probabilities": {
+        "MOVE: trickroom": 0.1018,
+        "MOVE: dazzlinggleam": 0.7592,
+        "MOVE: quash": 0.0997,
+        "MOVE: expandingforce": 0.0393
+      },
+      "attempts": 1,
+      "prompt_tokens": 3214,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "drex-v1.5",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "",
+          "served_model": "drex-v1.5",
+          "problem": null,
+          "prompt_tokens": 3214,
+          "cost_usd": 0.0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,885 @@
+{
+  "id": "match_20261214_174241_DeepSeek V4_1_vs_Bonsai 2 27B_g2",
+  "game": "pokemon",
+  "format": "gen9championsrotomarenabssregmb",
+  "version": "c7",
+  "date": "20261214",
+  "status": "rated",
+  "rules_hash": "7966126d79df1be1090b8bdc3a131563eb9f80440bdadb86e965d099b29e701c",
+  "tags": [],
+  "match_kind": "own_team",
+  "players": [
+    {
+      "config_id": "deepseek_v4_1_flash",
+      "display_name": "DeepSeek V4.1 Flash",
+      "agent_type": "direct_llm",
+      "provider": "openrouter",
+      "model": "deepseek/deepseek-v4.1-flash",
+      "quantization": null,
+      "username": "DeepSeek V4.1",
+      "role": "p1",
+      "team": "DeepSeek V4.1 Flash's team",
+      "draft_owner": "deepseek_v4_1_flash",
+      "draft_index": 6,
+      "team_hash": "5483e836e1764656e21344b5be9aeeab5991e714a3bd0b23556b1a1a01bcf1ea",
+      "thinking_sent": {
+        "reasoning": {
+          "max_tokens": 4096
+        }
+      },
+      "temperature_sent": 0.2,
+      "model_key": "deepseek/deepseek-v4.1-flash",
+      "autopilot_rate": 0.0,
+      "replay_name": "DeepSeek V4.1 Flash"
+    },
+    {
+      "config_id": "bonsai_2_27b",
+      "display_name": "Bonsai 2 27B",
+      "agent_type": "direct_llm",
+      "provider": "local",
+      "model": "bonsai",
+      "quantization": "PQ2_0",
+      "username": "Bonsai 2 27B",
+      "role": "p2",
+      "team": "Bonsai 2 27B's team",
+      "draft_owner": "bonsai_2_27b",
+      "draft_index": 2,
+      "team_hash": "bb8469bb7b3da76b0285544c622becfb44b05c09238ba08c5e184d25b1acefc7",
+      "thinking_sent": {
+        "chat_template_kwargs": {
+          "enable_thinking": true,
+          "reasoning_effort": "medium"
+        }
+      },
+      "temperature_sent": 0.2,
+      "model_key": "prism-ml/ternary-bonsai-2-27b",
+      "autopilot_rate": 0.0,
+      "replay_name": "Bonsai 2 27B"
+    }
+  ],
+  "winner_role": "p1",
+  "turns": 6,
+  "duration_seconds": 642.68,
+  "void_reason": null,
+  "seed": "sodium,dd1311099206484f523249be6f4a1f16",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,dd1311099206484f523249be6f4a1f16\"}",
+    ">player p1 {\"name\":\"DeepSeek V4.1\",\"team\":\"Gengar||Gengarite|CursedBody|ShadowBall,SludgeBomb,FocusBlast,Thunderbolt|Timid|2,,,32,,32||||50|]Medicham||Medichamite|PurePower|CloseCombat,ZenHeadbutt,IcePunch,BulletPunch|Jolly|2,32,,,,32||||50|]Charizard||CharizarditeY|Blaze|FireBlast,SolarBeam,FocusBlast,Roost|Timid|2,,,32,,32||||50|]Ditto||ChoiceScarf|Imposter|Transform|Bold|32,,32,,2,|N|||50|]Mimikyu||LifeOrb|Disguise|SwordsDance,PlayRough,ShadowSneak,ShadowClaw|Jolly|2,32,,,,32||||50|]Toxapex||Leftovers|Regenerator|Recover,Toxic,Haze,Surf|Bold|32,,32,,2,||||50|\"}",
+    ">player p2 {\"name\":\"Bonsai 2 27B\",\"team\":\"Garchomp||Garchompite|SandVeil|Earthquake,StoneEdge,DracoMeteor,SwordsDance|Jolly|,32,2,,,32||||50|]Lucario||Lucarionite|InnerFocus|CloseCombat,FlashCannon,DarkPulse,IcePunch|Jolly|,32,2,,,32||||50|]Starmie||Starminite|Analytic|Dive,GyroBall,IceBeam,Thunderbolt|Jolly|,32,2,,,32|N|||50|]Skarmory||Skarmorite|Sturdy|BodyPress,BraveBird,Roost,Taunt|Impish|32,,32,,,2||||50|]Gengar||Gengarite|CursedBody|ShadowBall,SludgeBomb,DarkPulse,NastyPlot|Rash|,,2,32,,32||||50|]Tyranitar||Tyranitarite|SandStream|Earthquake,StoneEdge,Superpower,DragonClaw|Jolly|,32,,,2,32||||50|\"}",
+    ">p1 team 5, 1, 2",
+    ">p2 team 1, 2, 3",
+    ">p1 move playrough",
+    ">p2 move swordsdance mega",
+    ">p1 move playrough",
+    ">p2 switch 3",
+    ">p2 switch 2",
+    ">p1 move playrough",
+    ">p2 move flashcannon",
+    ">p1 move playrough",
+    ">p2 move closecombat",
+    ">p2 switch 3",
+    ">p1 move playrough",
+    ">p2 move earthquake",
+    ">p1 switch 3",
+    ">p1 move icepunch mega",
+    ">p2 move swordsdance"
+  ],
+  "log": [
+    "|init|battle",
+    "|gametype|singles",
+    "|player|p1|DeepSeek V4.1 Flash||",
+    "|player|p2|Bonsai 2 27B||",
+    "|gen|9",
+    "|tier|[Gen 9 Champions] RotomArena BSS Reg M-B",
+    "|rule|Species Clause: Limit one of each Pokémon",
+    "|rule|Item Clause: Limit 1 of each item",
+    "|clearpoke",
+    "|poke|p1|Gengar, L50, M|",
+    "|poke|p1|Medicham, L50, F|",
+    "|poke|p1|Charizard, L50, F|",
+    "|poke|p1|Ditto, L50|",
+    "|poke|p1|Mimikyu, L50, M|",
+    "|poke|p1|Toxapex, L50, F|",
+    "|poke|p2|Garchomp, L50, M|",
+    "|poke|p2|Lucario, L50, F|",
+    "|poke|p2|Starmie, L50|",
+    "|poke|p2|Skarmory, L50, M|",
+    "|poke|p2|Gengar, L50, M|",
+    "|poke|p2|Tyranitar, L50, M|",
+    "|teampreview|3",
+    "|",
+    "|teamsize|p1|3",
+    "|teamsize|p2|3",
+    "|start",
+    "|switch|p1a: Mimikyu|Mimikyu, L50, M|132/132",
+    "|switch|p2a: Garchomp|Garchomp, L50, M|100/100",
+    "|turn|1",
+    "|",
+    "|detailschange|p2a: Garchomp|Garchomp-Mega, L50, M",
+    "|-mega|p2a: Garchomp|Garchomp|Garchompite",
+    "|move|p1a: Mimikyu|Play Rough|p2a: Garchomp",
+    "|-supereffective|p2a: Garchomp|1",
+    "|-damage|p2a: Garchomp|9/100",
+    "|-damage|p1a: Mimikyu|119/132|[from] item: Life Orb",
+    "|move|p2a: Garchomp|Swords Dance|p2a: Garchomp",
+    "|-boost|p2a: Garchomp|atk|2",
+    "|",
+    "|upkeep",
+    "|turn|2",
+    "|",
+    "|switch|p2a: Starmie|Starmie, L50|100/100",
+    "|move|p1a: Mimikyu|Play Rough|p2a: Starmie",
+    "|-crit|p2a: Starmie",
+    "|-damage|p2a: Starmie|0 fnt",
+    "|faint|p2a: Starmie",
+    "|-damage|p1a: Mimikyu|106/132|[from] item: Life Orb",
+    "|",
+    "|upkeep",
+    "|",
+    "|switch|p2a: Lucario|Lucario, L50, F|100/100",
+    "|turn|3",
+    "|",
+    "|move|p1a: Mimikyu|Play Rough|p2a: Lucario",
+    "|-damage|p2a: Lucario|21/100",
+    "|-damage|p1a: Mimikyu|93/132|[from] item: Life Orb",
+    "|move|p2a: Lucario|Flash Cannon|p1a: Mimikyu",
+    "|-activate|p1a: Mimikyu|ability: Disguise",
+    "|-damage|p1a: Mimikyu|93/132",
+    "|-unboost|p1a: Mimikyu|spd|1",
+    "|detailschange|p1a: Mimikyu|Mimikyu-Busted, L50, M",
+    "|-damage|p1a: Mimikyu|77/132|[from] pokemon: Mimikyu-Busted",
+    "|",
+    "|upkeep",
+    "|turn|4",
+    "|",
+    "|move|p1a: Mimikyu|Play Rough|p2a: Lucario",
+    "|-damage|p2a: Lucario|0 fnt",
+    "|faint|p2a: Lucario",
+    "|-damage|p1a: Mimikyu|64/132|[from] item: Life Orb",
+    "|",
+    "|upkeep",
+    "|",
+    "|switch|p2a: Garchomp|Garchomp-Mega, L50, M|9/100",
+    "|turn|5",
+    "|",
+    "|move|p1a: Mimikyu|Play Rough|p2a: Garchomp|[miss]",
+    "|-miss|p1a: Mimikyu|p2a: Garchomp",
+    "|move|p2a: Garchomp|Earthquake|p1a: Mimikyu",
+    "|-damage|p1a: Mimikyu|0 fnt",
+    "|faint|p1a: Mimikyu",
+    "|",
+    "|upkeep",
+    "|",
+    "|switch|p1a: Medicham|Medicham, L50, F|137/137",
+    "|turn|6",
+    "|",
+    "|detailschange|p1a: Medicham|Medicham-Mega, L50, F",
+    "|-mega|p1a: Medicham|Medicham|Medichamite",
+    "|move|p1a: Medicham|Ice Punch|p2a: Garchomp",
+    "|-supereffective|p2a: Garchomp|2",
+    "|-damage|p2a: Garchomp|0 fnt",
+    "|faint|p2a: Garchomp",
+    "|",
+    "|win|DeepSeek V4.1 Flash"
+  ],
+  "reasoning_traces": 16,
+  "decisions": [
+    {
+      "turn": 0,
+      "role": "p1",
+      "action": {
+        "kind": "bring",
+        "target": "mimikyu,gengar,medicham",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Plan: Lead Mimikyu to handle Garchomp/Tyranitar with Disguise + Play Rough. Mega Gengar traps and kills Starmie, Lucario, Skarmory, opposing Gengar. Medicham breaks Tyranitar/Skarmory with Close Combat. Watch for Tyranitar's Crunch on Gengar and Earthquake on Gengar/Medicham. Save Mega for Gengar.",
+      "note": "",
+      "tokens": 7865,
+      "latency_ms": 24749,
+      "cost_usd": 0.0014824,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 1812,
+      "completion_tokens": 6053,
+      "reasoning_tokens": 5977,
+      "finish_reason": "stop",
+      "upstream": "Relace",
+      "served_model": "deepseek/deepseek-v4.1-flash",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "Relace",
+          "served_model": "deepseek/deepseek-v4.1-flash",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 1812,
+          "completion_tokens": 6053,
+          "reasoning_tokens": 5977,
+          "cost_usd": 0.0014824
+        }
+      ]
+    },
+    {
+      "turn": 0,
+      "role": "p2",
+      "action": {
+        "kind": "bring",
+        "target": "garchomp,lucario,starmie",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Opponent has Gengar, Medicham, Charizard, Ditto, Mimikyu, Toxapex. Bringing Garchomp (leads, fast physical sweeper, Sandveil), Lucario (covers Fighting/Steel, Inner Focus), Starmie (special attacker, Analytic, covers Water/Flying and Ghost/Fairy). Need to watch for Imposter from Ditto and Disguise on Mimikyu.",
+      "note": "",
+      "tokens": 4756,
+      "latency_ms": 63023,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2126,
+      "completion_tokens": 2630,
+      "finish_reason": "stop",
+      "served_model": "bonsai",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "bonsai",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2126,
+          "completion_tokens": 2630,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 1,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "playrough",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Turn 1: Mimikyu vs Garchomp. Play Rough is safest: Disguise blocks first hit, we deal big damage. Watch for Rough Skin recoil and Life Orb. If Garchomp survives, switch out to preserve Mimikyu. Plan: Mega Gengar later traps Starmie/Lucario/Skarmory. Medicham handles Tyranitar.",
+      "note": "",
+      "tokens": 5282,
+      "latency_ms": 13317,
+      "cost_usd": 0.0009554,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2020,
+      "completion_tokens": 3262,
+      "reasoning_tokens": 3243,
+      "finish_reason": "stop",
+      "upstream": "Relace",
+      "served_model": "deepseek/deepseek-v4.1-flash",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "Relace",
+          "served_model": "deepseek/deepseek-v4.1-flash",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2020,
+          "completion_tokens": 3262,
+          "reasoning_tokens": 3243,
+          "cost_usd": 0.0009554
+        }
+      ]
+    },
+    {
+      "turn": 1,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "swordsdance",
+        "tera": false,
+        "mega": true
+      },
+      "source": "model",
+      "thought": "Mimikyu has Disguise (first hit = 1/8 damage), so attacking now is wasteful. Plan: Mega Evolve + Swords Dance this turn to boost Attack massively, then next turn break Disguise with a devastating Earthquake/Stone Edge. Remaining opponent threats from {gengar, medicham, charizard, ditto, toxapex} — Earthquake is SE on Charizard (Flying), neutral elsewhere. Watch for Imposter from Ditto.",
+      "note": "",
+      "tokens": 4410,
+      "latency_ms": 52690,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2351,
+      "completion_tokens": 2059,
+      "finish_reason": "stop",
+      "served_model": "bonsai",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "bonsai",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2351,
+          "completion_tokens": 2059,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "playrough",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Turn 2: Garchomp at 9% HP with +2 Atk. Mimikyu outspeeds (162 vs max 158) and Play Rough KOs. Disguise still intact as backup. After Garchomp falls, expect Lucario/Starmie/Skarmory/Tyranitar. Save Mega Gengar for trapping Starmie/Lucario/Skarmory; Medicham handles Tyranitar.",
+      "note": "",
+      "tokens": 2378,
+      "latency_ms": 1461,
+      "cost_usd": 0.00026696,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2176,
+      "completion_tokens": 202,
+      "reasoning_tokens": 137,
+      "finish_reason": "stop",
+      "upstream": "Relace",
+      "served_model": "deepseek/deepseek-v4.1-flash",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "Relace",
+          "served_model": "deepseek/deepseek-v4.1-flash",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2176,
+          "completion_tokens": 202,
+          "reasoning_tokens": 137,
+          "cost_usd": 0.00026696
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "role": "p2",
+      "action": {
+        "kind": "switch",
+        "target": "Starmie",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Garchomp at 17/183 HP is essentially dead bait. Mimikyu went first in Turn 1, so it's faster than Garchomp (Spe 158 vs up to 162). If I Earthquake, Mimikyu KOs Garchomp before it moves — wasted turn. Switch to Starmie (Spe 183, Analytic) to take a neutral Play Rough (~30 dmg), then next turn outspeed Mimikyu and hit with Ice Beam/Thunderbolt. Save Lucario for later threats. Watch for Imposter from Ditto.",
+      "note": "",
+      "tokens": 5967,
+      "latency_ms": 89464,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2451,
+      "completion_tokens": 3516,
+      "finish_reason": "stop",
+      "served_model": "bonsai",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "bonsai",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2451,
+          "completion_tokens": 3516,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "role": "p2",
+      "action": {
+        "kind": "switch",
+        "target": "Lucario",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Starmie fainted to a crit Play Rough from Mimikyu (Life Orb, 80% HP). Garchomp at 17/183 is useless bait. Switch Lucario in. Next turn: Close Combat (STAB, BP 120) to chip Mimikyu (~73 dmg, not KO). Watch for Imposter from Ditto later. Remaining threats: gengar, medicham, charizard, ditto, toxapex.",
+      "note": "",
+      "tokens": 6624,
+      "latency_ms": 105130,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2390,
+      "completion_tokens": 4234,
+      "finish_reason": "stop",
+      "served_model": "bonsai",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "bonsai",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2390,
+          "completion_tokens": 4234,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "playrough",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Turn 3: Mimikyu (80%, Disguise intact) vs Lucario. Mega unavailable (opponent already Mega'd). Play Rough is neutral vs Lucario (Fairy 2x Fighting, 0.5x Steel) and Disguise blocks its first hit. Shadow moves are 0.5x. Attack with Play Rough; keep Gengar (Focus Blast 2x on Lucario) and Medicham (Close Combat) as backups. Watch for Lucario priority Bullet Punch.",
+      "note": "",
+      "tokens": 14113,
+      "latency_ms": 37961,
+      "cost_usd": 0.00256865,
+      "probabilities": null,
+      "attempts": 2,
+      "prompt_tokens": 5079,
+      "completion_tokens": 9034,
+      "reasoning_tokens": 8984,
+      "finish_reason": "stop",
+      "upstream": "Relace",
+      "served_model": "deepseek/deepseek-v4.1-flash",
+      "attempt_records": [
+        {
+          "finish_reason": "length",
+          "upstream": "Relace",
+          "served_model": "deepseek/deepseek-v4.1-flash",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": "answer cut off at the 8192-token budget (missing <decision>...</decision> block)",
+          "prompt_tokens": 2504,
+          "completion_tokens": 8192,
+          "reasoning_tokens": 8192,
+          "cost_usd": 0.002014
+        },
+        {
+          "finish_reason": "stop",
+          "upstream": "Relace",
+          "served_model": "deepseek/deepseek-v4.1-flash",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2575,
+          "completion_tokens": 842,
+          "reasoning_tokens": 792,
+          "cost_usd": 0.00055465
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "flashcannon",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Lucario active at full HP. Mimikyu (Ghost/Fairy, Life Orb, Disguise) at 80%. Disguise still intact - first hit reduced to 1/8. Flash Cannon is 4x SE on Ghost/Fairy, so even at 1/8 it's the best Disguise-breaker (equivalent to neutral BP 40). Next turn I can use Close Combat for STAB damage. Garchomp at 9.3% HP is useless - don't switch. Watch for Imposter from remaining threats (gengar, medicham, charizard, ditto, toxapex).",
+      "note": "",
+      "tokens": 4160,
+      "latency_ms": 40440,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2615,
+      "completion_tokens": 1545,
+      "finish_reason": "stop",
+      "served_model": "bonsai",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "bonsai",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2615,
+          "completion_tokens": 1545,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "playrough",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Mimikyu (77 HP) vs Lucario (21%). Play Rough is neutral (Fairy 2x Fighting, 0.5x Steel) and KOs easily. Lucario's Bullet Punch (priority, 2x vs Fairy) can't KO from 77 HP. After this, only Garchomp (9%) and Tyranitar/Skarmory remain. Keep Gengar for trapping, Medicham for Tyranitar.",
+      "note": "",
+      "tokens": 3053,
+      "latency_ms": 2736,
+      "cost_usd": 0.00044442,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2658,
+      "completion_tokens": 395,
+      "reasoning_tokens": 395,
+      "finish_reason": "stop",
+      "upstream": "Relace",
+      "served_model": "deepseek/deepseek-v4.1-flash",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "Relace",
+          "served_model": "deepseek/deepseek-v4.1-flash",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2658,
+          "completion_tokens": 395,
+          "reasoning_tokens": 395,
+          "cost_usd": 0.00044442
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "closecombat",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Disguise is BROKEN (Mimikyu-Busted). Lucario at 31/145 HP must KO Mimikyu before it hits again. Close Combat: Fighting STAB, BP 120, 2x SE on Fairy typing — should easily KO Mimikyu at 58%. Garchomp Mega at 9.3% is useless bait. After KO, expect opponent to bring in one of {gengar, medicham, charizard, ditto, toxapex}. Watch for Imposter from Ditto.",
+      "note": "",
+      "tokens": 7037,
+      "latency_ms": 104063,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2788,
+      "completion_tokens": 4249,
+      "finish_reason": "stop",
+      "served_model": "bonsai",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "bonsai",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2788,
+          "completion_tokens": 4249,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "role": "p2",
+      "action": {
+        "kind": "switch",
+        "target": "Garchomp",
+        "tera": false,
+        "mega": false
+      },
+      "source": "forced",
+      "thought": "",
+      "note": "Only one legal action: played without asking.",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 5,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "playrough",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Turn 5: Garchomp-Mega at 9%, Mimikyu outspeeds (162 vs max 158). Play Rough is super effective and KOs. After this, opponent's last mon is Tyranitar or Skarmory. Keep Gengar (Focus Blast) and Medicham (Close Combat) healthy for Tyranitar; Skarmory walls Mimikyu, so switch to Gengar/Medicham if it appears.",
+      "note": "",
+      "tokens": 2896,
+      "latency_ms": 1650,
+      "cost_usd": 0.00041047,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2709,
+      "completion_tokens": 187,
+      "reasoning_tokens": 140,
+      "finish_reason": "stop",
+      "upstream": "Relace",
+      "served_model": "deepseek/deepseek-v4.1-flash",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "Relace",
+          "served_model": "deepseek/deepseek-v4.1-flash",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2709,
+          "completion_tokens": 187,
+          "reasoning_tokens": 140,
+          "cost_usd": 0.00041047
+        }
+      ]
+    },
+    {
+      "turn": 5,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "earthquake",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Only Garchomp-Mega remains (9.3% HP, +2 Atk). Cannot switch - Lucario and Starmie fainted. Must KO Mimikyu (48%, Ghost/Fairy, Life Orb) or it KOs me with Play Rough. Speed is a coin flip (158 vs 104-162). Earthquake: neutral STAB, BP 100, 100% acc - should KO if I go first. No alternative; must commit.",
+      "note": "",
+      "tokens": 5244,
+      "latency_ms": 59277,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2822,
+      "completion_tokens": 2422,
+      "finish_reason": "stop",
+      "served_model": "bonsai",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "bonsai",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2822,
+          "completion_tokens": 2422,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 5,
+      "role": "p1",
+      "action": {
+        "kind": "switch",
+        "target": "Medicham",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Garchomp-Mega at 9%, +2 Atk, opponent's last mon. Sacrifice Medicham to its Earthquake, then Gengar (178 Spe > Garchomp's max 158) outspeeds and KOs with Shadow Ball. Do NOT switch Gengar in directly — it dies to 2x Earthquake. If Garchomp instead uses Swords Dance, Medicham Ice Punch (4x) KOs.",
+      "note": "",
+      "tokens": 8553,
+      "latency_ms": 23819,
+      "cost_usd": 0.00145058,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2538,
+      "completion_tokens": 6015,
+      "reasoning_tokens": 5961,
+      "finish_reason": "stop",
+      "upstream": "Relace",
+      "served_model": "deepseek/deepseek-v4.1-flash",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "Relace",
+          "served_model": "deepseek/deepseek-v4.1-flash",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2538,
+          "completion_tokens": 6015,
+          "reasoning_tokens": 5961,
+          "cost_usd": 0.00145058
+        }
+      ]
+    },
+    {
+      "turn": 6,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "icepunch",
+        "tera": false,
+        "mega": true
+      },
+      "source": "model",
+      "thought": "Garchomp-Mega at 9% is opponent's last mon. Ice Punch (4x) KOs easily. Mega Evolve to guarantee outspeeding its Earthquake and avoid any risk. No need to save Mega since opponent already used theirs and this is the final mon. After this, battle ends.",
+      "note": "",
+      "tokens": 3261,
+      "latency_ms": 3059,
+      "cost_usd": 0.00034135,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2889,
+      "completion_tokens": 372,
+      "reasoning_tokens": 372,
+      "finish_reason": "stop",
+      "upstream": "Relace",
+      "served_model": "deepseek/deepseek-v4.1-flash",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "Relace",
+          "served_model": "deepseek/deepseek-v4.1-flash",
+          "thinking_sent": {
+            "reasoning": {
+              "max_tokens": 4096
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2889,
+          "completion_tokens": 372,
+          "reasoning_tokens": 372,
+          "cost_usd": 0.00034135
+        }
+      ]
+    },
+    {
+      "turn": 6,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "swordsdance",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Last Pokémon at 9.3% HP (+2 Atk). Medicham (Fighting/Psychic) full HP, unknown moves/ability. Can't KO in one hit with EQ (~40 dmg vs 135-167 HP). SD to +3 gives ~80 dmg next turn - still not guaranteed KO. Risk: PP doubles Atk, BP120 STAB does ~12 dmg, I'd faint on 2nd SD. Best chance: SD now, EQ next turn for potential KO. If Medicham is weaker (no PP), I survive both turns.",
+      "note": "",
+      "tokens": 7204,
+      "latency_ms": 104724,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2943,
+      "completion_tokens": 4261,
+      "finish_reason": "stop",
+      "served_model": "bonsai",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "bonsai",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2943,
+          "completion_tokens": 4261,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    }
+  ]
+}

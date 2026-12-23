@@ -1,0 +1,643 @@
+{
+  "id": "match_20261214_220031_Drex v1_5_vs_Ling 3_0 Tiny_g2",
+  "game": "pokemon",
+  "format": "gen9championsrotomarenabssregmb",
+  "version": "c7",
+  "date": "20261214",
+  "status": "rated",
+  "rules_hash": "7966126d79df1be1090b8bdc3a131563eb9f80440bdadb86e965d099b29e701c",
+  "tags": [],
+  "match_kind": "own_team",
+  "players": [
+    {
+      "config_id": "drex_v1_5",
+      "display_name": "Drex v1.5",
+      "agent_type": "decision",
+      "provider": "local",
+      "model": "drex-v1.5",
+      "quantization": "Q8_0",
+      "username": "Drex v1.5",
+      "role": "p1",
+      "team": "Drex v1.5's team",
+      "draft_owner": "drex_v1_5",
+      "draft_index": 1,
+      "team_hash": "c36155a64609e59eee08b9f4c22e672c1c3c76996d9ff622f1eceea2e2333c54",
+      "model_key": "nace-ai/drex-v1.5",
+      "autopilot_rate": 0.0,
+      "replay_name": "Drex v1.5"
+    },
+    {
+      "config_id": "ling_3_0_tiny",
+      "display_name": "Ling 3.0 Tiny",
+      "agent_type": "direct_llm",
+      "provider": "local",
+      "model": "ling-3.0-tiny",
+      "quantization": "Q8_0",
+      "username": "Ling 3.0 Tiny",
+      "role": "p2",
+      "team": "Ling 3.0 Tiny's team",
+      "draft_owner": "ling_3_0_tiny",
+      "draft_index": 3,
+      "team_hash": "355b189d4cb99cfb3ca8a94eddaf449cca298bc0745fa6332f89a9143f9b277d",
+      "thinking_sent": {
+        "chat_template_kwargs": {
+          "enable_thinking": true,
+          "reasoning_effort": "medium"
+        }
+      },
+      "temperature_sent": 0.2,
+      "model_key": "inclusionai/ling-3.0-tiny",
+      "autopilot_rate": 0.0,
+      "replay_name": "Ling 3.0 Tiny"
+    }
+  ],
+  "winner_role": "p1",
+  "turns": 4,
+  "duration_seconds": 435.11,
+  "void_reason": null,
+  "seed": "sodium,77c92c6caf9c14882558d95f3247d0fb",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,77c92c6caf9c14882558d95f3247d0fb\"}",
+    ">player p1 {\"name\":\"Drex v1.5\",\"team\":\"Garchomp||LifeOrb|RoughSkin|Earthquake,StealthRock,Liquidation,Crunch|Naive|32,32,,,2,||||50|]Gengar||FocusSash|CursedBody|ToxicSpikes,SludgeWave,BrickBreak,FocusBlast|Naive|32,,,32,2,||||50|]Metagross||Metagrossite|ClearBody|Earthquake,StealthRock,FlashCannon,ShadowBall|Naive|32,32,,,2,|N|||50|]Hydreigon||Charcoal|Levitate|StealthRock,Earthquake,Crunch,Uturn|Naive|32,,,32,2,||||50|]Goodra||Leftovers|SapSipper|Earthquake,DragonTail,KnockOff,Bulldoze|Naive|32,,,32,2,||||50|]Kingambit||ChoiceScarf|SupremeOverlord|StealthRock,BrickBreak,StoneEdge,FocusBlast|Naive|32,32,,,2,||||50|\"}",
+    ">player p2 {\"name\":\"Ling 3.0 Tiny\",\"team\":\"Rotom||Leftovers|Levitate|VoltSwitch,Thunder,Substitute,RainDance|Jolly|32,,2,,,32|N|||50|]Charizard||CharizarditeY|Blaze|SwordsDance,FireBlast,Earthquake,Substitute|Calm|32,,2,,32,||||50|]Gengar||Gengarite|CursedBody|NastyPlot,ShadowBall,GigaImpact,Hex|Timid|32,,2,,32,||||50|]Blaziken||Blazikenite|SpeedBoost|SwordsDance,FireBlast,Earthquake,Substitute|Bold|32,,2,,32,||||50|]Toxapex||LifeOrb|Merciless|BanefulBunker,Liquidation,WaterPulse,ToxicSpikes|Serious|32,,32,,2,||||50|]Mimikyu||LightClay|Disguise|Thief,SwordsDance,Substitute,SleepTalk|Modest|32,,2,,32,||||50|\"}",
+    ">p1 team 1, 3, 2",
+    ">p2 team 1, 2, 3",
+    ">p1 move stealthrock",
+    ">p2 move raindance",
+    ">p1 move crunch",
+    ">p2 move thunder",
+    ">p2 switch 3",
+    ">p1 move earthquake",
+    ">p2 move hex mega",
+    ">p2 switch 2",
+    ">p1 move liquidation",
+    ">p2 move substitute"
+  ],
+  "log": [
+    "|init|battle",
+    "|gametype|singles",
+    "|player|p1|Drex v1.5||",
+    "|player|p2|Ling 3.0 Tiny||",
+    "|gen|9",
+    "|tier|[Gen 9 Champions] RotomArena BSS Reg M-B",
+    "|rule|Species Clause: Limit one of each Pokémon",
+    "|rule|Item Clause: Limit 1 of each item",
+    "|clearpoke",
+    "|poke|p1|Garchomp, L50, M|",
+    "|poke|p1|Gengar, L50, M|",
+    "|poke|p1|Metagross, L50|",
+    "|poke|p1|Hydreigon, L50, F|",
+    "|poke|p1|Goodra, L50, F|",
+    "|poke|p1|Kingambit, L50, M|",
+    "|poke|p2|Rotom, L50|",
+    "|poke|p2|Charizard, L50, F|",
+    "|poke|p2|Gengar, L50, F|",
+    "|poke|p2|Blaziken, L50, M|",
+    "|poke|p2|Toxapex, L50, F|",
+    "|poke|p2|Mimikyu, L50, M|",
+    "|teampreview|3",
+    "|",
+    "|teamsize|p1|3",
+    "|teamsize|p2|3",
+    "|start",
+    "|switch|p1a: Garchomp|Garchomp, L50, M|215/215",
+    "|switch|p2a: Rotom|Rotom, L50|100/100",
+    "|turn|1",
+    "|",
+    "|move|p2a: Rotom|Rain Dance|p2a: Rotom",
+    "|-weather|RainDance",
+    "|move|p1a: Garchomp|Stealth Rock|p2a: Rotom",
+    "|-sidestart|p2: Ling 3.0 Tiny|move: Stealth Rock",
+    "|",
+    "|-weather|RainDance|[upkeep]",
+    "|upkeep",
+    "|turn|2",
+    "|",
+    "|move|p2a: Rotom|Thunder|p1a: Garchomp",
+    "|-immune|p1a: Garchomp",
+    "|move|p1a: Garchomp|Crunch|p2a: Rotom",
+    "|-supereffective|p2a: Rotom|1",
+    "|-damage|p2a: Rotom|0 fnt",
+    "|faint|p2a: Rotom",
+    "|-damage|p1a: Garchomp|194/215|[from] item: Life Orb",
+    "|",
+    "|-weather|RainDance|[upkeep]",
+    "|upkeep",
+    "|",
+    "|switch|p2a: Gengar|Gengar, L50, F|100/100",
+    "|-damage|p2a: Gengar|88/100|[from] Stealth Rock",
+    "|turn|3",
+    "|",
+    "|detailschange|p2a: Gengar|Gengar-Mega, L50, F",
+    "|-mega|p2a: Gengar|Gengar|Gengarite",
+    "|move|p2a: Gengar|Hex|p1a: Garchomp",
+    "|-damage|p1a: Garchomp|116/215",
+    "|move|p1a: Garchomp|Earthquake|p2a: Gengar",
+    "|-supereffective|p2a: Gengar|1",
+    "|-damage|p2a: Gengar|0 fnt",
+    "|faint|p2a: Gengar",
+    "|-damage|p1a: Garchomp|95/215|[from] item: Life Orb",
+    "|",
+    "|-weather|RainDance|[upkeep]",
+    "|upkeep",
+    "|",
+    "|switch|p2a: Charizard|Charizard, L50, F|100/100",
+    "|-damage|p2a: Charizard|50/100g|[from] Stealth Rock",
+    "|turn|4",
+    "|",
+    "|move|p1a: Garchomp|Liquidation|p2a: Charizard",
+    "|-supereffective|p2a: Charizard|1",
+    "|-damage|p2a: Charizard|0 fnt",
+    "|faint|p2a: Charizard",
+    "|-damage|p1a: Garchomp|74/215|[from] item: Life Orb",
+    "|",
+    "|win|Drex v1.5"
+  ],
+  "reasoning_traces": 6,
+  "decisions": [
+    {
+      "turn": 0,
+      "role": "p2",
+      "action": {
+        "kind": "bring",
+        "target": "rotom,charizard,gengar",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Plan: Lead with Rotom to set up VoltSwitch and Thunder, then switch to Charizard to SwordsDance and Earthquake. Gengar will set up Nastyplot to pressure the opponent. Rotom's Levitate and Thunder can handle Garchomp and Hydreigon.",
+      "note": "",
+      "tokens": 6343,
+      "latency_ms": 30748,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2145,
+      "completion_tokens": 4198,
+      "finish_reason": "stop",
+      "served_model": "ling-3.0-tiny",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "ling-3.0-tiny",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2145,
+          "completion_tokens": 4198,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 0,
+      "role": "p1",
+      "action": {
+        "kind": "bring",
+        "target": "garchomp,metagross,gengar",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Lead: 44% BRING: garchomp, 19% BRING: metagross, 17% BRING: hydreigon\nPick 2: 43% BRING: metagross, 24% BRING: hydreigon, 20% BRING: gengar\nPick 3: 50% BRING: gengar, 33% BRING: hydreigon, 10% BRING: goodra",
+      "note": "",
+      "tokens": 5395,
+      "latency_ms": 4898,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 5395,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "drex-v1.5",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "",
+          "served_model": "drex-v1.5",
+          "problem": null,
+          "prompt_tokens": 1813,
+          "cost_usd": 0.0
+        },
+        {
+          "finish_reason": "decision",
+          "upstream": "",
+          "served_model": "drex-v1.5",
+          "problem": null,
+          "prompt_tokens": 1796,
+          "cost_usd": 0.0
+        },
+        {
+          "finish_reason": "decision",
+          "upstream": "",
+          "served_model": "drex-v1.5",
+          "problem": null,
+          "prompt_tokens": 1786,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 1,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "stealthrock",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "41% MOVE: stealthrock, 30% MOVE: crunch, 17% MOVE: earthquake",
+      "note": "",
+      "tokens": 1844,
+      "latency_ms": 2411,
+      "cost_usd": 0.0,
+      "probabilities": {
+        "MOVE: earthquake": 0.1663,
+        "MOVE: stealthrock": 0.4135,
+        "MOVE: liquidation": 0.051,
+        "MOVE: crunch": 0.3029,
+        "SWITCH: metagross": 0.0453,
+        "SWITCH: gengar": 0.0211
+      },
+      "attempts": 1,
+      "prompt_tokens": 1844,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "drex-v1.5",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "",
+          "served_model": "drex-v1.5",
+          "problem": null,
+          "prompt_tokens": 1844,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 1,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "raindance",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Plan: Use Raindance to set up rain, then switch to Charizard to Earthquake. Rotom’s Substitute will protect while rain builds. Gengar will set up Nastyplot later.",
+      "note": "",
+      "tokens": 6402,
+      "latency_ms": 37947,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2226,
+      "completion_tokens": 4176,
+      "finish_reason": "stop",
+      "served_model": "ling-3.0-tiny",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "ling-3.0-tiny",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2226,
+          "completion_tokens": 4176,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "crunch",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "47% MOVE: crunch, 22% MOVE: earthquake, 16% MOVE: stealthrock",
+      "note": "",
+      "tokens": 1901,
+      "latency_ms": 1732,
+      "cost_usd": 0.0,
+      "probabilities": {
+        "MOVE: earthquake": 0.2164,
+        "MOVE: stealthrock": 0.1649,
+        "MOVE: liquidation": 0.05,
+        "MOVE: crunch": 0.466,
+        "SWITCH: metagross": 0.0721,
+        "SWITCH: gengar": 0.0306
+      },
+      "attempts": 1,
+      "prompt_tokens": 1901,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "drex-v1.5",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "",
+          "served_model": "drex-v1.5",
+          "problem": null,
+          "prompt_tokens": 1901,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "thunder",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Plan: Rotom is faster than Garchomp and has Levitate, so Thunder can hit Garchomp and paralyze it. Use Thunder now to pressure Garchomp and set up rain for future turns. Keep Rotom alive to continue rain and VoltSwitch.\n</decision>",
+      "note": "",
+      "tokens": 6517,
+      "latency_ms": 37204,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2331,
+      "completion_tokens": 4186,
+      "finish_reason": "stop",
+      "served_model": "ling-3.0-tiny",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "ling-3.0-tiny",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2331,
+          "completion_tokens": 4186,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "role": "p2",
+      "action": {
+        "kind": "switch",
+        "target": "Gengar",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Plan: Gengar sets up Nastyplot to pressure Garchomp, then Charizard uses Earthquake to finish it. Rotom is gone, so Gengar is the next threat. Garchomp has Life Orb, so Earthquake will be strong.\n</decision>",
+      "note": "",
+      "tokens": 6447,
+      "latency_ms": 31788,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2259,
+      "completion_tokens": 4188,
+      "finish_reason": "stop",
+      "served_model": "ling-3.0-tiny",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "ling-3.0-tiny",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2259,
+          "completion_tokens": 4188,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "earthquake",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "46% MOVE: earthquake, 29% MOVE: crunch, 11% SWITCH: metagross",
+      "note": "",
+      "tokens": 2119,
+      "latency_ms": 2801,
+      "cost_usd": 0.0,
+      "probabilities": {
+        "MOVE: earthquake": 0.4623,
+        "MOVE: stealthrock": 0.0553,
+        "MOVE: liquidation": 0.0346,
+        "MOVE: crunch": 0.2871,
+        "SWITCH: metagross": 0.1083,
+        "SWITCH: gengar": 0.0524
+      },
+      "attempts": 1,
+      "prompt_tokens": 2119,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "drex-v1.5",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "",
+          "served_model": "drex-v1.5",
+          "problem": null,
+          "prompt_tokens": 2119,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "hex",
+        "tera": false,
+        "mega": true
+      },
+      "source": "model",
+      "thought": "Plan: Gengar-Mega sets up Nastyplot to pressure Garchomp, then use a strong move. Gengar-Mega is fast and can Mega Evolve. Garchomp is at 90% HP with Life Orb, so a powerful move like Giga Impact or Hex will be effective. Gengar-Mega can also use Nastyplot to raise Sp. Atk. The opponent's Garchomp has Stealth Rock, but we are not setting up hazards. Gengar-Mega can use Hex or Giga Impact to finish Garchomp.\n</decision>",
+      "note": "",
+      "tokens": 6905,
+      "latency_ms": 38623,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2649,
+      "completion_tokens": 4256,
+      "finish_reason": "stop",
+      "served_model": "ling-3.0-tiny",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "ling-3.0-tiny",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2649,
+          "completion_tokens": 4256,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "role": "p2",
+      "action": {
+        "kind": "switch",
+        "target": "Charizard",
+        "tera": false,
+        "mega": false
+      },
+      "source": "forced",
+      "thought": "",
+      "note": "Only one legal action: played without asking.",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 4,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "liquidation",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "48% MOVE: liquidation, 35% SWITCH: metagross, 8% SWITCH: gengar",
+      "note": "",
+      "tokens": 2381,
+      "latency_ms": 2041,
+      "cost_usd": 0.0,
+      "probabilities": {
+        "MOVE: earthquake": 0.0441,
+        "MOVE: stealthrock": 0.0155,
+        "MOVE: liquidation": 0.4847,
+        "MOVE: crunch": 0.0231,
+        "SWITCH: metagross": 0.3549,
+        "SWITCH: gengar": 0.0777
+      },
+      "attempts": 1,
+      "prompt_tokens": 2381,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "drex-v1.5",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "",
+          "served_model": "drex-v1.5",
+          "problem": null,
+          "prompt_tokens": 2381,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "substitute",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Charizard is at 50% HP and Garchomp is at 44% HP. Substitute will protect Charizard from Stealth Rock while we build up. Swords Dance raises Attack, then Earthquake finishes Garchomp. </decision>",
+      "note": "",
+      "tokens": 14033,
+      "latency_ms": 74056,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 2,
+      "prompt_tokens": 5591,
+      "completion_tokens": 8442,
+      "finish_reason": "stop",
+      "served_model": "ling-3.0-tiny",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "ling-3.0-tiny",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": "'SWITCH: substitute' is not a legal action",
+          "prompt_tokens": 2686,
+          "completion_tokens": 4262,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        },
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "ling-3.0-tiny",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2905,
+          "completion_tokens": 4180,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    }
+  ]
+}

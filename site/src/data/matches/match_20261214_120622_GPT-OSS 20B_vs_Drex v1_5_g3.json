@@ -1,0 +1,770 @@
+{
+  "id": "match_20261214_120622_GPT-OSS 20B_vs_Drex v1_5_g3",
+  "game": "pokemon",
+  "format": "gen9championsrotomarenabssregmb",
+  "version": "c7",
+  "date": "20261214",
+  "status": "rated",
+  "rules_hash": "7966126d79df1be1090b8bdc3a131563eb9f80440bdadb86e965d099b29e701c",
+  "tags": [],
+  "match_kind": "own_team",
+  "players": [
+    {
+      "config_id": "gpt_oss_20b",
+      "display_name": "GPT-OSS 20B",
+      "agent_type": "direct_llm",
+      "provider": "local",
+      "model": "gpt-oss-20b",
+      "quantization": "MXFP4",
+      "username": "GPT-OSS 20B",
+      "role": "p1",
+      "team": "GPT-OSS 20B's team",
+      "draft_owner": "gpt_oss_20b",
+      "draft_index": 1,
+      "team_hash": "aff71049c6ec0e1b3011c9f5be1e8f5e720518a062840326cf3caf756aeac2bd",
+      "thinking_sent": {
+        "chat_template_kwargs": {
+          "enable_thinking": true,
+          "reasoning_effort": "medium"
+        }
+      },
+      "temperature_sent": 0.2,
+      "model_key": "openai/gpt-oss-20b",
+      "autopilot_rate": 0.0,
+      "replay_name": "GPT-OSS 20B"
+    },
+    {
+      "config_id": "drex_v1_5",
+      "display_name": "Drex v1.5",
+      "agent_type": "decision",
+      "provider": "local",
+      "model": "drex-v1.5",
+      "quantization": "Q8_0",
+      "username": "Drex v1.5",
+      "role": "p2",
+      "team": "Drex v1.5's team",
+      "draft_owner": "drex_v1_5",
+      "draft_index": 1,
+      "team_hash": "c36155a64609e59eee08b9f4c22e672c1c3c76996d9ff622f1eceea2e2333c54",
+      "model_key": "nace-ai/drex-v1.5",
+      "autopilot_rate": 0.0,
+      "replay_name": "Drex v1.5"
+    }
+  ],
+  "winner_role": "p1",
+  "turns": 5,
+  "duration_seconds": 1320.69,
+  "void_reason": null,
+  "seed": "sodium,b918bb7b80583820073c5ea13ae78a56",
+  "input_log": [
+    ">start {\"formatid\":\"gen9championsrotomarenabssregmb\",\"seed\":\"sodium,b918bb7b80583820073c5ea13ae78a56\"}",
+    ">player p1 {\"name\":\"GPT-OSS 20B\",\"team\":\"Charizard||CharizarditeX|Blaze|DragonClaw,Flamethrower,AirSlash,FocusBlast|Jolly|,32,2,,,32||||50|]Gengar||Gengarite|CursedBody|ShadowBall,SludgeBomb,FocusBlast,Trick|Timid|,,2,32,,32||||50|]Venusaur||Venusaurite|Overgrow|GigaDrain,SludgeBomb,SolarBeam,LeechSeed|Timid|,,2,32,,32||||50|]Blastoise||Blastoisinite|Torrent|HydroPump,IceBeam,DarkPulse,RapidSpin|Timid|,,2,32,,32||||50|]Alakazam||Alakazite|Synchronize|Psychic,FocusBlast,NastyPlot,ShadowBall|Timid|,,2,32,,32||||50|]Steelix||Steelixite|RockHead|StealthRock,Earthquake,IronHead,StoneEdge|Jolly|,32,2,,,32||||50|\"}",
+    ">player p2 {\"name\":\"Drex v1.5\",\"team\":\"Garchomp||LifeOrb|RoughSkin|Earthquake,StealthRock,Liquidation,Crunch|Naive|32,32,,,2,||||50|]Gengar||FocusSash|CursedBody|ToxicSpikes,SludgeWave,BrickBreak,FocusBlast|Naive|32,,,32,2,||||50|]Metagross||Metagrossite|ClearBody|Earthquake,StealthRock,FlashCannon,ShadowBall|Naive|32,32,,,2,|N|||50|]Hydreigon||Charcoal|Levitate|StealthRock,Earthquake,Crunch,Uturn|Naive|32,,,32,2,||||50|]Goodra||Leftovers|SapSipper|Earthquake,DragonTail,KnockOff,Bulldoze|Naive|32,,,32,2,||||50|]Kingambit||ChoiceScarf|SupremeOverlord|StealthRock,BrickBreak,StoneEdge,FocusBlast|Naive|32,32,,,2,||||50|\"}",
+    ">p1 team 1, 2, 5",
+    ">p2 team 1, 3, 2",
+    ">p1 move dragonclaw mega",
+    ">p2 move liquidation",
+    ">p2 switch 2",
+    ">p1 move flamethrower",
+    ">p2 move earthquake mega",
+    ">p1 switch 3",
+    ">p1 move shadowball",
+    ">p2 move shadowball",
+    ">p2 switch 3",
+    ">p1 move psychic",
+    ">p2 move sludgewave",
+    ">p1 move shadowball",
+    ">p2 move sludgewave"
+  ],
+  "log": [
+    "|init|battle",
+    "|gametype|singles",
+    "|player|p1|GPT-OSS 20B||",
+    "|player|p2|Drex v1.5||",
+    "|gen|9",
+    "|tier|[Gen 9 Champions] RotomArena BSS Reg M-B",
+    "|rule|Species Clause: Limit one of each Pokémon",
+    "|rule|Item Clause: Limit 1 of each item",
+    "|clearpoke",
+    "|poke|p1|Charizard, L50, M|",
+    "|poke|p1|Gengar, L50, F|",
+    "|poke|p1|Venusaur, L50, M|",
+    "|poke|p1|Blastoise, L50, M|",
+    "|poke|p1|Alakazam, L50, M|",
+    "|poke|p1|Steelix, L50, M|",
+    "|poke|p2|Garchomp, L50, M|",
+    "|poke|p2|Gengar, L50, M|",
+    "|poke|p2|Metagross, L50|",
+    "|poke|p2|Hydreigon, L50, M|",
+    "|poke|p2|Goodra, L50, M|",
+    "|poke|p2|Kingambit, L50, M|",
+    "|teampreview|3",
+    "|",
+    "|teamsize|p1|3",
+    "|teamsize|p2|3",
+    "|start",
+    "|switch|p1a: Charizard|Charizard, L50, M|153/153",
+    "|switch|p2a: Garchomp|Garchomp, L50, M|100/100",
+    "|turn|1",
+    "|",
+    "|detailschange|p1a: Charizard|Charizard-Mega-X, L50, M",
+    "|-mega|p1a: Charizard|Charizard|Charizardite X",
+    "|move|p1a: Charizard|Dragon Claw|p2a: Garchomp",
+    "|-supereffective|p2a: Garchomp|1",
+    "|-damage|p2a: Garchomp|6/100",
+    "|-damage|p1a: Charizard|134/153|[from] ability: Rough Skin|[of] p2a: Garchomp",
+    "|move|p2a: Garchomp|Liquidation|p1a: Charizard",
+    "|-damage|p1a: Charizard|70/153",
+    "|-damage|p2a: Garchomp|0 fnt|[from] item: Life Orb",
+    "|faint|p2a: Garchomp",
+    "|",
+    "|upkeep",
+    "|",
+    "|switch|p2a: Metagross|Metagross, L50|100/100",
+    "|turn|2",
+    "|",
+    "|detailschange|p2a: Metagross|Metagross-Mega, L50",
+    "|-mega|p2a: Metagross|Metagross|Metagrossite",
+    "|move|p1a: Charizard|Flamethrower|p2a: Metagross",
+    "|-supereffective|p2a: Metagross|1",
+    "|-damage|p2a: Metagross|28/100",
+    "|move|p2a: Metagross|Earthquake|p1a: Charizard",
+    "|-supereffective|p1a: Charizard|1",
+    "|-crit|p1a: Charizard",
+    "|-damage|p1a: Charizard|0 fnt",
+    "|faint|p1a: Charizard",
+    "|",
+    "|upkeep",
+    "|",
+    "|switch|p1a: Alakazam|Alakazam, L50, M|130/130",
+    "|turn|3",
+    "|",
+    "|move|p1a: Alakazam|Shadow Ball|p2a: Metagross",
+    "|-supereffective|p2a: Metagross|1",
+    "|-damage|p2a: Metagross|0 fnt",
+    "|faint|p2a: Metagross",
+    "|",
+    "|upkeep",
+    "|",
+    "|switch|p2a: Gengar|Gengar, L50, M|100/100",
+    "|turn|4",
+    "|",
+    "|move|p1a: Alakazam|Psychic|p2a: Gengar",
+    "|-supereffective|p2a: Gengar|1",
+    "|-enditem|p2a: Gengar|Focus Sash",
+    "|-damage|p2a: Gengar|1/100",
+    "|-start|p1a: Alakazam|Disable|Psychic|[from] ability: Cursed Body|[of] p2a: Gengar",
+    "|move|p2a: Gengar|Sludge Wave|p1a: Alakazam",
+    "|-damage|p1a: Alakazam|36/130",
+    "|",
+    "|upkeep",
+    "|turn|5",
+    "|",
+    "|move|p1a: Alakazam|Shadow Ball|p2a: Gengar",
+    "|-supereffective|p2a: Gengar|1",
+    "|-damage|p2a: Gengar|0 fnt",
+    "|faint|p2a: Gengar",
+    "|",
+    "|win|GPT-OSS 20B"
+  ],
+  "reasoning_traces": 7,
+  "decisions": [
+    {
+      "turn": 0,
+      "role": "p1",
+      "action": {
+        "kind": "bring",
+        "target": "charizard,gengar,alakazam",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Plan: Bring Charizard as leader for speed and coverage, Gengar for Ghost/Poison coverage and speed, Alakazam for Psychic coverage and speed. This covers Garchomp, Gengar, Metagross, Hydreigon, Goodra, Kingambit.",
+      "note": "",
+      "tokens": 15228,
+      "latency_ms": 270202,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 2,
+      "prompt_tokens": 3784,
+      "completion_tokens": 11444,
+      "finish_reason": "stop",
+      "served_model": "gpt-oss-20b",
+      "attempt_records": [
+        {
+          "finish_reason": "length",
+          "upstream": "",
+          "served_model": "gpt-oss-20b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": "missing <decision>...</decision> block",
+          "prompt_tokens": 1862,
+          "completion_tokens": 8192,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        },
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "gpt-oss-20b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 1922,
+          "completion_tokens": 3252,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 0,
+      "role": "p2",
+      "action": {
+        "kind": "bring",
+        "target": "garchomp,metagross,gengar",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Lead: 46% BRING: garchomp, 17% BRING: metagross, 15% BRING: hydreigon\nPick 2: 42% BRING: metagross, 24% BRING: hydreigon, 20% BRING: gengar\nPick 3: 50% BRING: gengar, 32% BRING: hydreigon, 10% BRING: goodra",
+      "note": "",
+      "tokens": 5416,
+      "latency_ms": 75599,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 5416,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "drex-v1.5",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "",
+          "served_model": "drex-v1.5",
+          "problem": null,
+          "prompt_tokens": 1820,
+          "cost_usd": 0.0
+        },
+        {
+          "finish_reason": "decision",
+          "upstream": "",
+          "served_model": "drex-v1.5",
+          "problem": null,
+          "prompt_tokens": 1803,
+          "cost_usd": 0.0
+        },
+        {
+          "finish_reason": "decision",
+          "upstream": "",
+          "served_model": "drex-v1.5",
+          "problem": null,
+          "prompt_tokens": 1793,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 1,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "dragonclaw",
+        "tera": false,
+        "mega": true
+      },
+      "source": "model",
+      "thought": "Plan: Mega X Charizard to KO Garchomp with dragonclaw. Keep Charizard as lead, switch to Gengar if Garchomp survives. Watch for future threats: Gengar, Metagross, Hydreigon, Goodra, Kingambit.",
+      "note": "",
+      "tokens": 2615,
+      "latency_ms": 19528,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2119,
+      "completion_tokens": 496,
+      "finish_reason": "stop",
+      "served_model": "gpt-oss-20b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "gpt-oss-20b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2119,
+          "completion_tokens": 496,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 1,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "liquidation",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "61% MOVE: liquidation, 23% MOVE: stealthrock, 7% MOVE: earthquake",
+      "note": "",
+      "tokens": 1890,
+      "latency_ms": 22402,
+      "cost_usd": 0.0,
+      "probabilities": {
+        "MOVE: earthquake": 0.0663,
+        "MOVE: stealthrock": 0.2305,
+        "MOVE: liquidation": 0.6099,
+        "MOVE: crunch": 0.0425,
+        "SWITCH: metagross": 0.0401,
+        "SWITCH: gengar": 0.0108
+      },
+      "attempts": 1,
+      "prompt_tokens": 1890,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "drex-v1.5",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "",
+          "served_model": "drex-v1.5",
+          "problem": null,
+          "prompt_tokens": 1890,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 1,
+      "role": "p2",
+      "action": {
+        "kind": "switch",
+        "target": "Metagross",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "90% SWITCH: metagross, 10% SWITCH: gengar",
+      "note": "",
+      "tokens": 1607,
+      "latency_ms": 12737,
+      "cost_usd": 0.0,
+      "probabilities": {
+        "SWITCH: metagross": 0.8971,
+        "SWITCH: gengar": 0.1029
+      },
+      "attempts": 1,
+      "prompt_tokens": 1607,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "drex-v1.5",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "",
+          "served_model": "drex-v1.5",
+          "problem": null,
+          "prompt_tokens": 1607,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "earthquake",
+        "tera": false,
+        "mega": true
+      },
+      "source": "model",
+      "thought": "48% MOVE: earthquake [MEGA], 32% MOVE: earthquake, 6% MOVE: stealthrock [MEGA]",
+      "note": "",
+      "tokens": 2187,
+      "latency_ms": 27823,
+      "cost_usd": 0.0,
+      "probabilities": {
+        "MOVE: earthquake": 0.3154,
+        "MOVE: earthquake [MEGA]": 0.4767,
+        "MOVE: stealthrock": 0.0355,
+        "MOVE: stealthrock [MEGA]": 0.0554,
+        "MOVE: flashcannon": 0.0094,
+        "MOVE: flashcannon [MEGA]": 0.0141,
+        "MOVE: shadowball": 0.0221,
+        "MOVE: shadowball [MEGA]": 0.0176,
+        "SWITCH: gengar": 0.0539
+      },
+      "attempts": 1,
+      "prompt_tokens": 2187,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "drex-v1.5",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "",
+          "served_model": "drex-v1.5",
+          "problem": null,
+          "prompt_tokens": 2187,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "flamethrower",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Plan: Finish Metagross with Flamethrower, keep Charizard for speed, watch for next opponent. Keep track of HP and PP.",
+      "note": "",
+      "tokens": 2949,
+      "latency_ms": 38960,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2208,
+      "completion_tokens": 741,
+      "finish_reason": "stop",
+      "served_model": "gpt-oss-20b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "gpt-oss-20b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2208,
+          "completion_tokens": 741,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 2,
+      "role": "p1",
+      "action": {
+        "kind": "switch",
+        "target": "Alakazam",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Plan: Switch to Alakazam to finish Metagross with Psychic (90) or Shadowball (80). Preserve Gengar for later threats. Keep track of Metagross HP and PP usage. Expect next opponent to be Gengar, Hydreigon, Goodra, or Kingambit.",
+      "note": "",
+      "tokens": 3052,
+      "latency_ms": 51352,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2085,
+      "completion_tokens": 967,
+      "finish_reason": "stop",
+      "served_model": "gpt-oss-20b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "gpt-oss-20b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2085,
+          "completion_tokens": 967,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "shadowball",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "57% MOVE: shadowball, 23% SWITCH: gengar, 10% MOVE: earthquake",
+      "note": "",
+      "tokens": 2168,
+      "latency_ms": 29664,
+      "cost_usd": 0.0,
+      "probabilities": {
+        "MOVE: earthquake": 0.105,
+        "MOVE: stealthrock": 0.0306,
+        "MOVE: flashcannon": 0.0635,
+        "MOVE: shadowball": 0.5678,
+        "SWITCH: gengar": 0.233
+      },
+      "attempts": 1,
+      "prompt_tokens": 2168,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "drex-v1.5",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "",
+          "served_model": "drex-v1.5",
+          "problem": null,
+          "prompt_tokens": 2168,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "shadowball",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Finish Metagross with Shadowball. Preserve Alakazam for later threats. Expect next opponent from gengar, hydreigon, goodra, kingambit. Keep track of HP and PP usage.",
+      "note": "",
+      "tokens": 3018,
+      "latency_ms": 27100,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2339,
+      "completion_tokens": 679,
+      "finish_reason": "stop",
+      "served_model": "gpt-oss-20b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "gpt-oss-20b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2339,
+          "completion_tokens": 679,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 3,
+      "role": "p2",
+      "action": {
+        "kind": "switch",
+        "target": "Gengar",
+        "tera": false,
+        "mega": false
+      },
+      "source": "forced",
+      "thought": "",
+      "note": "Only one legal action: played without asking.",
+      "tokens": 0,
+      "latency_ms": 0,
+      "cost_usd": 0.0,
+      "probabilities": null
+    },
+    {
+      "turn": 4,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "sludgewave",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "53% MOVE: sludgewave, 16% MOVE: focusblast, 16% MOVE: brickbreak",
+      "note": "",
+      "tokens": 2208,
+      "latency_ms": 18715,
+      "cost_usd": 0.0,
+      "probabilities": {
+        "MOVE: toxicspikes": 0.1448,
+        "MOVE: sludgewave": 0.5263,
+        "MOVE: brickbreak": 0.1644,
+        "MOVE: focusblast": 0.1645
+      },
+      "attempts": 1,
+      "prompt_tokens": 2208,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "drex-v1.5",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "",
+          "served_model": "drex-v1.5",
+          "problem": null,
+          "prompt_tokens": 2208,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 4,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "psychic",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Plan: Finish Gengar with Psychic. Keep Nastyplot for later threats (Goodra, Kingambit). No hazards or items to consider. Gengar is 135 HP, Psychic 90 damage will KO it. After KO, switch to next opponent (likely Gengar again or Goodra). Maintain high SpA for future battles.",
+      "note": "",
+      "tokens": 3312,
+      "latency_ms": 45170,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2436,
+      "completion_tokens": 876,
+      "finish_reason": "stop",
+      "served_model": "gpt-oss-20b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "gpt-oss-20b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2436,
+          "completion_tokens": 876,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 5,
+      "role": "p2",
+      "action": {
+        "kind": "move",
+        "target": "sludgewave",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "70% MOVE: sludgewave, 13% MOVE: focusblast, 13% MOVE: brickbreak",
+      "note": "",
+      "tokens": 2273,
+      "latency_ms": 30939,
+      "cost_usd": 0.0,
+      "probabilities": {
+        "MOVE: toxicspikes": 0.041,
+        "MOVE: sludgewave": 0.6996,
+        "MOVE: brickbreak": 0.1291,
+        "MOVE: focusblast": 0.1302
+      },
+      "attempts": 1,
+      "prompt_tokens": 2273,
+      "completion_tokens": 0,
+      "finish_reason": "decision",
+      "served_model": "drex-v1.5",
+      "attempt_records": [
+        {
+          "finish_reason": "decision",
+          "upstream": "",
+          "served_model": "drex-v1.5",
+          "problem": null,
+          "prompt_tokens": 2273,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "turn": 5,
+      "role": "p1",
+      "action": {
+        "kind": "move",
+        "target": "shadowball",
+        "tera": false,
+        "mega": false
+      },
+      "source": "model",
+      "thought": "Plan: Finish Gengar with Shadowball (100% accuracy). Preserve Focus Blast and Nastyplot for later. Switch to next opponent after KO. Keep track of PP usage. Expect next opponent to be Hydreigon, Goodra, or Kingambit. Maintain high SpA for future battles.",
+      "note": "",
+      "tokens": 3656,
+      "latency_ms": 92197,
+      "cost_usd": 0.0,
+      "probabilities": null,
+      "attempts": 1,
+      "prompt_tokens": 2499,
+      "completion_tokens": 1157,
+      "finish_reason": "stop",
+      "served_model": "gpt-oss-20b",
+      "attempt_records": [
+        {
+          "finish_reason": "stop",
+          "upstream": "",
+          "served_model": "gpt-oss-20b",
+          "thinking_sent": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "medium"
+            }
+          },
+          "temperature_sent": 0.2,
+          "problem": null,
+          "prompt_tokens": 2499,
+          "completion_tokens": 1157,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0
+        }
+      ]
+    }
+  ]
+}
