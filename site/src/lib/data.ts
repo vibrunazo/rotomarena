@@ -62,11 +62,14 @@ export async function allModels(): Promise<Model[]> {
 }
 
 /** The models on one leaderboard, with that board's figures, best first; unrated ones last. A model whose games there
- *  were all voided or excluded has an entry (its counts) but no row. */
+ *  were all voided or excluded has an entry (its counts) but no row. A model's own fields repeat its home board's
+ *  figures, so any figure this board lacks is dropped: a one-ladder board must not show another's Mirror rating. */
 export async function boardModels(board: string = mainBoard.id): Promise<Model[]> {
-  return (await allModels())
+  const all = await allModels();
+  const figures = new Set(all.flatMap((m) => Object.values(m.boards).flatMap(Object.keys)));
+  return all
     .filter((m) => m.boards[board]?.games)
-    .map((m) => ({ ...m, ...m.boards[board] }))
+    .map((m) => ({ ...(Object.fromEntries(Object.entries(m).filter(([k]) => !figures.has(k))) as Model), ...m.boards[board] }))
     .sort((a, b) => (b.rating ?? -Infinity) - (a.rating ?? -Infinity));
 }
 
@@ -95,6 +98,17 @@ export const fmtDuration = (s: number) => (s < 90 ? `${Math.round(s)} s` : s < 5
 export const fmtRating = (r: number | null) => (r === null ? '—' : Math.round(r).toString());
 export const fmtPct = (x: number, digits = 0) => `${(x * 100).toFixed(digits)}%`;
 export const fmtInt = (n: number) => n.toLocaleString('en-US');
+
+/** A model's wins–losses(–draws) on one of a two-ladder board's ladders: own-team games are recorded per draft, and
+ *  every other rated game there is a mirror. `winRate` is what the column sorts by (-1: no games). */
+export function ladderRecord(m: Model, ladder: 'own_team' | 'mirror'): { text: string; winRate: number } {
+  const [wins, losses, draws] = (['wins', 'losses', 'draws'] as const).map((k) => {
+    const own = (m.drafts ?? []).reduce((n, d) => n + d[k], 0);
+    return ladder === 'own_team' ? own : m[k] - own;
+  });
+  const games = wins + losses + draws;
+  return games ? { text: `${wins}–${losses}${draws ? `–${draws}` : ''}`, winRate: (wins + draws / 2) / games } : { text: '—', winRate: -1 };
+}
 
 export function roleLabel(role: string): string | null {
   return { anchor: 'anchor', sparring: 'sparring partner', control: 'control group' }[role] ?? null;

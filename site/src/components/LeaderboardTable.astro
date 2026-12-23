@@ -2,7 +2,7 @@
 // The main table. Click a column header to sort. Only rated models (language and decision) get a rank; bots are scenery.
 import { routes } from '../lib/routes';
 import Rating from './Rating.astro';
-import { fmtCost, fmtPct, isModel, meta, provisionalTitle, quantTitle, roleLabel, roleTitle, THINKING_TAG_ANCHOR, thinkingTagDetail, thinkingTagLabel, type Model } from '../lib/data';
+import { fmtCost, fmtPct, isModel, ladderRecord, meta, provisionalTitle, quantTitle, roleLabel, roleTitle, THINKING_TAG_ANCHOR, thinkingTagDetail, thinkingTagLabel, type Model } from '../lib/data';
 
 interface Props { models: Model[]; compact?: boolean; anchor?: string; methods?: string }
 // `methods`: the board's /methods page, where the thinking tag's test is (its section's anchor below)
@@ -10,8 +10,8 @@ const { models, compact = false, anchor, methods = routes.methods } = Astro.prop
 // The anchor pill marks this board's anchor; a model that anchors another board is just a model here
 const role = (m: Model) => (m.config_id === anchor ? 'anchor' : m.role === 'anchor' ? 'contestant' : m.role);
 // c6's boards have two ladders: Main (the mean of the two, the rank), Mirror (the only scale the bots are on) and
-// Own-Team; a bot has no Main and no Own-Team. Its columns are the plan's: no pooled wins, losses or win rate,
-// which would mix the two kinds of game. Other boards have one rating.
+// Own-Team; a bot has no Main and no Own-Team. Wins and losses are shown per ladder, never pooled: a pooled record
+// would mix the two kinds of game. Other boards have one rating.
 const ladders = models.some((m) => m.mirror);
 let rank = 0;
 const rows = models.map((m) => ({ m, rank: m.rating !== null && isModel(m) ? ++rank : null }));
@@ -59,8 +59,10 @@ const tierTitle = (t: { name: string; low: number; high: number | null }) =>
         <th data-sort="text">Model</th>
         <th class="r" data-sort="num" title={ladders ? 'Main: the mean of Mirror and Own-Team, so play counts in both halves (play plus half the draft effect)' : undefined}>{ladders ? 'Main' : 'Rating'} (95% CI){!compact && <sup class="fn-ref"><a href="#fn-ci">1</a></sup>}</th>
         {ladders && <th class="r" data-sort="num" title="Bring and play when both sides hold the same six and are told so: the only scale the control bots are on. Sort by it to see them in line">Mirror Elo</th>}
+        {ladders && <th class="r" data-sort="num" aria-label="Mirror wins–losses" title="Mirror: wins–losses in rated games (sorts by win rate)">W–L</th>}
         {ladders && <th class="r" data-sort="num" title="Draft, bring and play, against others doing the same">Own-Team Elo</th>}
-        <th class="r" data-sort="num" title={ladders ? 'Rated games: own-team / mirror' : undefined}>{ladders ? 'Games (Own/Mirror)' : 'Games'}</th>
+        {ladders && <th class="r" data-sort="num" aria-label="Own-Team wins–losses" title="Own-Team: wins–losses in rated games (sorts by win rate)">W–L</th>}
+        {!ladders && <th class="r" data-sort="num">Games</th>}
         {!compact && !ladders && <th class="r" data-sort="num" title="Wins">W</th>}
         {!compact && !ladders && <th class="r" data-sort="num" title="Losses">L</th>}
         {!ladders && <th class="r" data-sort="num">Win rate</th>}
@@ -87,8 +89,10 @@ const tierTitle = (t: { name: string; low: number; high: number | null }) =>
           </td>
           <td class="r" data-value={m.rating ?? -1}><Rating model={m} /></td>
           {ladders && <td class="r" data-value={m.mirror?.rating ?? -1}><Rating model={m.mirror ?? none} /></td>}
+          {ladders && <td class="r num" data-value={ladderRecord(m, 'mirror').winRate}>{ladderRecord(m, 'mirror').text}</td>}
           {ladders && <td class="r" data-value={m.own_team?.rating ?? -1}><Rating model={m.own_team ?? none} /></td>}
-          <td class="r num" data-value={m.games}>{ladders ? `${m.games_own ?? 0}/${m.games_mirror ?? 0}` : m.games}</td>
+          {ladders && <td class="r num" data-value={ladderRecord(m, 'own_team').winRate}>{ladderRecord(m, 'own_team').text}</td>}
+          {!ladders && <td class="r num" data-value={m.games}>{m.games}</td>}
           {!compact && !ladders && <td class="r num" data-value={m.wins}>{m.wins}</td>}
           {!compact && !ladders && <td class="r num" data-value={m.losses}>{m.losses}</td>}
           {!ladders && <td class="r num" data-value={m.win_rate}>{fmtPct(m.win_rate)}</td>}
