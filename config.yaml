@@ -401,8 +401,8 @@ rulesets:
         deepseek_v4_1_flash_1214, gpt_6_luna_pro, mimo_v2_6_pro, qwen3_8_27b, amazon_ergo_1_0, beam_1_0,
         gemini_3_8_flash, kimi_k3, muse_spark_open, claude_sonnet_5_5, gpt_6_2_sol, gpt_6_1_sol, minimax_m3,
         gemini_helium, gemini_4_hydrogen,
-        # very expensive (gemini_4_argon removed 22 Dec: deprecated, superseded by gemini_4_neon)
-        qwen3_8_max_prime, gemini_4_neon, muse_wonder, claude_opus_5_5, claude_opus_5_6, grok_4_7, gpt_6_3_astra]
+        # very expensive (gemini_4_argon & grok_4_7 removed Dec 22-24: deprecated / superseded)
+        qwen3_8_max_prime, gemini_4_neon, muse_wonder, claude_opus_5_5, claude_opus_5_6, gpt_6_3_astra]
       not_run_before:
         gpt_6_astra: "Not run (cost): $10/$50 per million tokens at list price"
         drex_v2_0: "Not run (unavailable): removed from OpenRouter (404, no endpoints)"
@@ -587,7 +587,6 @@ ladder:
       # Unbatched expensive models: capped to stay under per_entrant_usd ($10) while playing bridges + neighbours
       qwen3_8_max_prime: {own_team: 9, mirror: 2}
       muse_wonder: {own_team: 9, mirror: 2}
-      grok_4_7: {own_team: 6, mirror: 2}
       # Superseded / older-version models (22 Dec, user): capped at low counts so budget goes to current generation
       claude_sonnet_5_5: {own_team: 6, mirror: 2}       # superseded by claude-sonnet-5.6
       claude_opus_5_5: {own_team: 6, mirror: 2}         # superseded by claude_opus_5_6
