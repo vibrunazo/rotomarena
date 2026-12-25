@@ -79,6 +79,12 @@
   .controls button.danger:hover { border-color: var(--bad); color: var(--bad); }
   .controls button:disabled { opacity: 0.5; cursor: wait; }
   #notice { margin: -6px 0 14px; color: var(--text-dim); }
+  .games-filter { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+  .games-filter input { flex: 0 1 20rem; }
+  .games-filter input, .games-filter select { background: var(--inset); color: var(--text); border: 1px solid var(--line-strong);
+    border-radius: 8px; padding: 6px 8px; font: 0.9rem var(--font-body); }
+  td.watch { white-space: nowrap; text-align: right; }
+  @media (max-width: 640px) { #games .wide { display: none; } td.watch { white-space: normal; } }  /* the phone keeps the game, its date and the link */
   /* Relay: a model's turns answered by hand through its chat app */
   .relay-start { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
   .relay-start select, .relay-start input, .relay textarea { background: var(--inset); color: var(--text); border: 1px solid var(--line-strong);
@@ -135,10 +141,18 @@
     <p class="small faint" id="models-note" style="margin:8px 0 0"></p>
   </section>
 
-  <section class="grid cols">
-    <div class="panel"><h2>Recent games</h2><div class="scroll"><table id="recent"></table></div></div>
-    <div class="panel"><h2>Machinery</h2><div id="machinery"></div></div>
+  <section class="panel" style="margin-bottom:14px">
+    <h2>Past games</h2>
+    <div class="games-filter">
+      <input id="games-q" type="search" placeholder="Model names, e.g. opus 5.6 neon" aria-label="Search past games by model">
+      <select id="games-version" aria-label="Version"><option value="">All versions</option></select>
+      <span class="small muted" id="games-count"></span>
+    </div>
+    <div class="scroll"><table id="games"></table></div>
+    <div class="controls" style="margin-top:10px"><button id="games-more" type="button" hidden>Show more</button></div>
   </section>
+
+  <section class="panel" style="margin-bottom:14px"><h2>Machinery</h2><div id="machinery"></div></section>
 
   <section class="panel">
     <details><summary id="plan-summary">Every pair in the schedule</summary><div class="scroll" style="margin-top:10px"><table id="plan"></table></div></details>
@@ -218,12 +232,6 @@ function render(s) {
       <td class="num">${m.sec_per_turn ?? '—'}</td><td class="num">${money(m.cost_per_game_usd)}</td><td class="num">${money(m.games_cost_usd)}</td><td class="num">${money(m.draft_cost_usd)}</td><td class="num"><b>${money(m.cost_usd)}</b></td></tr>`).join('') + '</tbody>';
   document.getElementById('models-note').textContent = 'Games played counts this version’s rated games; planned is what the schedule still gives each model under its cap.';
 
-  document.getElementById('recent').innerHTML = s.recent.length
-    ? `<thead><tr><th>Game (winner first)</th><th class="num">Turns</th><th class="num">Min</th></tr></thead><tbody>` +
-      s.recent.map((g) => `<tr><td>${result(g)}${g.void ? ` <span class="chip" title="${esc(g.void)}">void</span>` : ''}</td>
-        <td class="num">${g.turns}</td><td class="num">${g.minutes}</td></tr>`).join('') + '</tbody>'
-    : '<tbody><tr><td class="muted">No finished games in this version yet.</td></tr></tbody>';
-
   const rows = [
     ['Run', s.run.running ? `running since ${day(s.run.started)} (PID ${s.run.driver_pid})` : 'not running'],
     s.run.engine === 'simulator' ? ['Games', "Showdown's simulator (no server)"]
@@ -245,7 +253,45 @@ function render(s) {
       <td class="small">${p.done >= p.planned ? '✓ done' : playing.has(p.index) ? '<b>playing</b>' : '<span class="faint">waiting</span>'}</td></tr>`).join('') + '</tbody>';
 }
 
-document.querySelectorAll('.controls button').forEach((btn) => btn.addEventListener('click', async () => {
+// Past games: the monitor searches them, since there are thousands; the list follows the run as games end
+const PAGE_OF_GAMES = 25;
+let gamesLimit = PAGE_OF_GAMES, gamesAsked = 0;
+const date = (iso) => (iso ? new Date(iso).toLocaleDateString([], {day: 'numeric', month: 'short'}) + ' ' + time(iso) : '—');
+async function gamesRefresh() {
+  const asked = ++gamesAsked, version = document.getElementById('games-version'), count = document.getElementById('games-count');
+  let d;
+  try {
+    const r = await fetch('api/matches?' + new URLSearchParams({q: document.getElementById('games-q').value, version: version.value, limit: gamesLimit}), {cache: 'no-store'});
+    if (!r.ok) throw new Error(r.status);
+    d = await r.json();
+  } catch (e) {
+    count.textContent = 'The monitor did not send the games. If it was started before this list was added, restart it.';
+    return;
+  }
+  if (asked !== gamesAsked) return;  // an older search that answered late
+  if (version.options.length !== d.versions.length + 1) {
+    const chosen = version.value;
+    version.innerHTML = '<option value="">All versions</option>' + d.versions.map((v) => `<option>${esc(v)}</option>`).join('');
+    version.value = chosen;
+  }
+  count.textContent = `${d.total.toLocaleString()} game${d.total === 1 ? '' : 's'}`;
+  document.getElementById('games').innerHTML = d.games.length
+    ? `<thead><tr><th>Game (winner first)</th><th class="wide">Version</th><th>Started</th><th class="num wide">Turns</th><th class="num wide">Min</th><th></th></tr></thead><tbody>` +
+      d.games.map((g) => `<tr><td>${result(g)}${g.kind === 'mirror' ? ' <span class="chip" title="Both sides played the same team">mirror</span>' : ''}${g.void ? ` <span class="chip" title="${esc(g.void)}">void</span>` : ''}</td>
+        <td class="muted wide">${esc(g.version)}</td><td class="muted">${date(g.started)}</td><td class="num wide">${g.turns}</td><td class="num wide">${g.minutes}</td>
+        <td class="watch">${g.replay ? `<a class="small" href="replay/${encodeURIComponent(g.match_id)}" target="_blank" rel="noopener">Watch replay ↗</a>` : '<span class="faint small">no log kept</span>'}</td></tr>`).join('') + '</tbody>'
+    : '<tbody><tr><td class="muted">No games match.</td></tr></tbody>';
+  document.getElementById('games-more').hidden = d.games.length >= d.total;
+}
+let gamesTyping;
+const gamesSearch = () => { gamesLimit = PAGE_OF_GAMES; gamesRefresh(); };
+document.getElementById('games-q').addEventListener('input', () => { clearTimeout(gamesTyping); gamesTyping = setTimeout(gamesSearch, 300); });
+document.getElementById('games-version').addEventListener('change', gamesSearch);
+document.getElementById('games-more').addEventListener('click', () => { gamesLimit += PAGE_OF_GAMES; gamesRefresh(); });
+gamesRefresh();
+setInterval(gamesRefresh, 15000);
+
+document.querySelectorAll('header .controls button').forEach((btn) => btn.addEventListener('click', async () => {
   if (btn.dataset.confirm && !confirm(btn.dataset.confirm)) return;
   btn.disabled = true;
   const notice = document.getElementById('notice');

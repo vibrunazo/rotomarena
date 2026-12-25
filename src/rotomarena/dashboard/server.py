@@ -1,6 +1,7 @@
 """The run monitor's web server: the page, /api/status (cached for a few seconds, since every page on the LAN
-polls it), and live battles: /watch/<room> plays a battle in Showdown's player and /api/battle/<room> hands it the
-new log lines. Its buttons POST to /api/run/start, /api/run/stop and /api/monitor/stop."""
+polls it), live battles: /watch/<room> plays a battle in Showdown's player and /api/battle/<room> hands it the new
+log lines, and past ones: /api/matches lists them and /replay/<match id> plays one in the same page, with its
+decisions from /api/replay/<match id>. Its buttons POST to /api/run/start, /api/run/stop and /api/monitor/stop."""
 
 from __future__ import annotations
 
@@ -14,11 +15,13 @@ import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any, Dict, Tuple
+from urllib.parse import parse_qs, unquote
 
 from rotomarena.config import AppConfig
 from rotomarena.dashboard.control import publish_now, relay_pid, start_relay, start_run, stop_relay, stop_run
 from rotomarena.llm import relay as hand_relay
 from rotomarena.dashboard.relay import relay
+from rotomarena.dashboard.replays import past_games, replay
 from rotomarena.dashboard.status import live_battles, sim_battle_lines, status
 from rotomarena.replay_names import live_names, rename_players
 
@@ -26,6 +29,17 @@ PAGE = Path(__file__).with_name("page.html")
 WATCH = Path(__file__).with_name("watch.html")
 ROOM = re.compile(r"^battle-[a-z0-9]+-\d+$")
 CACHE_SECONDS = 10
+
+
+def _player_page(title: str, battle: str, lines: list) -> bytes:
+    """The watch page for a live battle (its room) or a past one (its match id), with the log so far."""
+    page = (WATCH.read_text(encoding="utf-8")
+            .replace("__TITLE__", html.escape(title))
+            .replace("__ROOM_JSON__", json.dumps(battle))
+            .replace("__COUNT__", str(len(lines)))
+            # Showdown's convention for a log inlined in <script>: "/" becomes "\/", so it can't close the tag
+            .replace("__LOG__", "\n".join(lines).replace("/", "\\/")))
+    return page.encode("utf-8")
 
 
 def serve(config_file: str, host: str, port: int) -> None:
@@ -75,13 +89,7 @@ def serve(config_file: str, host: str, port: int) -> None:
         lines = rename_players(lines, names(room))
         players = {l.split("|")[2]: l.split("|")[3] for l in lines if l.startswith("|player|") and len(l.split("|")) > 3}
         title = " vs ".join(players.get(p, "?") for p in ("p1", "p2")) if players else room
-        page = (WATCH.read_text(encoding="utf-8")
-                .replace("__TITLE__", html.escape(title))
-                .replace("__ROOM_JSON__", json.dumps(room))
-                .replace("__COUNT__", str(len(lines)))
-                # Showdown's convention for a log inlined in <script>: "/" becomes "\/", so it can't close the tag
-                .replace("__LOG__", "\n".join(lines).replace("/", "\\/")))
-        return page.encode("utf-8")
+        return _player_page(title, room, lines)
 
     def current() -> bytes:
         with lock:
@@ -114,6 +122,20 @@ def serve(config_file: str, host: str, port: int) -> None:
                 lines = rename_players(lines, names(room))
                 body = {"lines": lines, "ended": ended, "thoughts": thoughts(room, tstart)}
                 self._send(200, "application/json", json.dumps(body).encode("utf-8"))
+            elif path == "/api/matches":
+                query = {k: v[0] for k, v in parse_qs(self.path.partition("?")[2]).items()}
+                limit = int(query["limit"]) if query.get("limit", "").isdecimal() else 25
+                body = past_games(AppConfig.load(config_file), query.get("q", ""), query.get("version", ""), limit)
+                self._send(200, "application/json", json.dumps(body).encode("utf-8"))
+            elif path.startswith(("/replay/", "/api/replay/")):
+                match_id = unquote(path.partition("/replay/")[2])
+                game = replay(AppConfig.load(config_file), match_id)
+                if game is None:
+                    self._send(404, "text/plain", b"no replay of that game")
+                elif path.startswith("/api/"):
+                    self._send(200, "application/json", json.dumps({"thoughts": game["thoughts"]}).encode("utf-8"))
+                else:
+                    self._send(200, "text/html; charset=utf-8", _player_page(game["title"], match_id, game["lines"]))
             elif path == "/api/relay":  # prompts of a model played by hand, waiting for their answers
                 body = {"running": bool(relay_pid()), "pending": hand_relay.pending(),
                         "models": [k for k, a in AppConfig.load(config_file).agents.items()

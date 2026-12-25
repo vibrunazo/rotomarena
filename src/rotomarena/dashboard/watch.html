@@ -107,7 +107,8 @@
     window.markBrought.refresh = apply;
   };
   var picks = {};  // username -> the species it brought, from its team preview decision
-  var room = __ROOM_JSON__;
+  var room = __ROOM_JSON__;  // a past game's match id on /replay/
+  var past = location.pathname.indexOf('/replay/') >= 0;
   var next = __COUNT__;
   var tnext = 0;
   var decisions = [];
@@ -127,11 +128,10 @@
     m = /lead=(.+)$/.exec(a || '');
     return m ? 'lead ' + m[1] : a;
   }
-  function renderThoughts() {
-    if (!decisions.length) return;
-    document.getElementById('nothoughts').style.display = 'none';
+  function renderThoughts(shown) {
+    document.getElementById('nothoughts').style.display = shown.length ? 'none' : '';
     var side = sides(), byTurn = {};
-    decisions.forEach(function (d) { (byTurn[d.turn] = byTurn[d.turn] || []).push(d); });
+    shown.forEach(function (d) { (byTurn[d.turn] = byTurn[d.turn] || []).push(d); });
     var turns = Object.keys(byTurn).map(Number).sort(function (a, b) { return b - a; });
     document.getElementById('thoughts').innerHTML = turns.map(function (t) {
       return '<div class="turn-block"><div class="turn-label">' + (t === 0 ? 'Team preview' : 'Turn ' + t) + '</div><div class="decisions">' +
@@ -143,6 +143,14 @@
         }).join('') + '</div></div>';
     }).join('');
   }
+  function addDecisions(more) {
+    decisions = decisions.concat(more);
+    more.forEach(function (x) {
+      var m = x.turn === 0 && /bring=(\S+)/.exec(x.action || '');
+      if (m) picks[x.player] = m[1].split(',');
+    });
+    window.markBrought(picks);
+  }
   var live = document.getElementById('live');
   function pinDark() { document.body.classList.add('dark'); }
   window.addEventListener('load', pinDark);
@@ -153,8 +161,29 @@
     }, 200);
   }
 
+  // A past game plays as Showdown's own replay, from its Play button. Each thought shows once the replay reaches its
+  // turn, so the page doesn't give the ending away.
+  async function playPast(battle) {
+    var none = document.getElementById('nothoughts');
+    none.textContent = 'Each player\'s thought appears here as the replay reaches its turn.';
+    try {
+      var r = await fetch('../api/replay/' + encodeURIComponent(room), {cache: 'no-store'});
+      addDecisions((await r.json()).thoughts);
+    } catch (e) {
+      none.textContent = 'The monitor did not send this game\'s thoughts: reload the page to try again.';
+    }
+    var count = -1;
+    setInterval(function () {
+      var turn = Math.max(0, battle.turn || 0);
+      var shown = decisions.filter(function (d) { return battle.ended || d.turn <= turn; });
+      if (shown.length !== count) { count = shown.length; renderThoughts(shown); }
+      live.textContent = 'Replay · ' + (battle.ended ? 'over' : turn ? 'turn ' + turn : 'team preview');
+    }, 300);
+  }
+
   whenReady(function (battle) {
     pinDark();
+    if (past) { playPast(battle); return; }
     // Keep live mode on while the battle is ongoing: otherwise replay-embed.js calls prematureEnd() ("This replay
     // ends here.") as soon as it catches up to the current turn, which pauses playback and permanently kills BGM.
     battle.isReplay = false;
@@ -199,12 +228,7 @@
         d.lines.forEach(function (line) { battle.add(line); });
         next += d.lines.length;
         if (d.thoughts.length) {
-          decisions = decisions.concat(d.thoughts); tnext += d.thoughts.length; renderThoughts();
-          decisions.forEach(function (x) {
-            var m = x.turn === 0 && /bring=(\S+)/.exec(x.action || '');
-            if (m) picks[x.player] = m[1].split(',');
-          });
-          window.markBrought(picks);
+          addDecisions(d.thoughts); tnext += d.thoughts.length; renderThoughts(decisions);
         }
         ended = d.ended;
         syncMusicPrompt();

@@ -1,6 +1,6 @@
 """What the run monitor shows: the round robin's plan and progress (recomputed from the same schedule the run
 follows), the games being played right now (asked of the Showdown server as a spectator), the local model servers,
-recent games, spending and a rough finish time. Read-only: nothing here changes a run."""
+spending and a rough finish time. Read-only: nothing here changes a run."""
 
 from __future__ import annotations
 
@@ -303,15 +303,7 @@ def status(app_cfg: AppConfig) -> Dict[str, Any]:
         })
     models.sort(key=lambda m: (-(m["done"] / m["planned"]) if m["planned"] else 0, m["name"]))
 
-    recent = sorted(matches, key=lambda m: m.match_id, reverse=True)[:8]
     names = {k: (app_cfg.agents[k].display_name or k) for k in app_cfg.agents}
-    recent_rows = [{
-        "match_id": m.match_id,
-        "players": [names.get(p.config_id, p.config_id) for p in m.players],
-        "winner": next((names.get(p.config_id, p.config_id) for p in m.players if p.username == m.winner), None),
-        "turns": m.total_turns, "minutes": round((m.duration_seconds or 0) / 60, 1),
-        "void": void_reason(m, max_autopilot),
-    } for m in recent]
 
     try:
         log_tail = (RUNS / "roundrobin-publisher.log").read_text(encoding="utf-8").splitlines()[-3:]
@@ -349,7 +341,6 @@ def status(app_cfg: AppConfig) -> Dict[str, Any]:
         "models": models,
         "names": names,
         "local_servers": local_servers,
-        "recent": recent_rows,
         "publisher": log_tail,
         "errors": errors,
         "spend_usd": round(sum(m["cost_usd"] for m in models), 4),
