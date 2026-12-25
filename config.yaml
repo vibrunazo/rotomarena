@@ -565,10 +565,10 @@ ladder:
       tiers: ["very expensive"]
       estimates: {gemini_4_argon: 0.2396, qwen3_8_max_prime: 0.254, gemini_4_neon: 0.26, muse_wonder: 0.263,
                   claude_opus_5_5: 0.2752, grok_4_7: 0.3034, gpt_6_2_sol: 0.11, gpt_6_3_astra: 0.44}
-    c8:   # 22 Dec (user): lifted very expensive hold to test the waters with small game_targets below;
-          # gemini_4_argon removed from c8 roster (deprecated, superseded by gemini_4_neon)
+    c8:   # 25 Dec (user): hold muse_wonder, qwen3_8_max_prime (unbatched expensive) and amazon_ergo_1_0 (batch
+          # failures); let batched flagships (Opus 5.6/5.5, Astra 6.3, Neon), Helium and free models finish cleanly
       tiers: []
-      models: []
+      models: ["muse_wonder", "qwen3_8_max_prime", "amazon_ergo_1_0"]
       estimates: {gemini_4_argon: 0.2396, qwen3_8_max_prime: 0.254, gemini_4_neon: 0.26, muse_wonder: 0.263,
                   claude_opus_5_5: 0.2752, grok_4_7: 0.3034, gpt_6_2_sol: 0.11, gpt_6_3_astra: 0.44}
   # A layered version's money: run settings outside its frozen rules, published with each run (BudgetConfig).
@@ -576,17 +576,13 @@ ladder:
   # every $20 for a look (raise pause_at_usd to go on)
   budget:
     c7: {cap_usd: 60, pause_at_usd: 40}
-    c8: {cap_usd: 60, pause_at_usd: 60}
+    c8: {cap_usd: 70, pause_at_usd: 70}
   # Optional per-model game-count targets (outside frozen rules in c8), e.g. to play more games on a temporarily free
   # model or cap an expensive one: {c8: {some_model: {own_team: 40, mirror: 16}}}
-  # 23 Dec (user): pause raised to $60; batched flagships (claude_opus_5_6, gpt_6_3_astra, gemini_4_neon,
-  # amazon_ergo_1_0) run the full very_expensive schedule (30g); unbatched expensive models stay capped just under
-  # per_entrant_usd ($10) so they admit and play cleanly; superseded models stay capped at low counts.
+  # 25 Dec (user): cap raised to $70 to finish batched flagships (Opus 5.6/5.5, Astra 6.3, Neon), Helium & free models;
+  # muse_wonder, qwen3_8_max_prime and amazon_ergo_1_0 held above; superseded models stay capped at low counts.
   game_targets:
     c8:
-      # Unbatched expensive models: capped to stay under per_entrant_usd ($10) while playing bridges + neighbours
-      qwen3_8_max_prime: {own_team: 9, mirror: 2}
-      muse_wonder: {own_team: 9, mirror: 2}
       # Superseded / older-version models (22 Dec, user): capped at low counts so budget goes to current generation
       claude_sonnet_5_5: {own_team: 6, mirror: 2}       # superseded by claude-sonnet-5.6
       claude_opus_5_5: {own_team: 6, mirror: 2}         # superseded by claude_opus_5_6
